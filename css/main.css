@@ -388,6 +388,48 @@ button.chipx:hover{transform:translateY(-2px)}
 .casita__coc{min-height:1.6em;padding-left:2.6em;color:#880E4F;letter-spacing:.08em}
 .casita__fila{display:flex;align-items:stretch}
 .casita__dsor{min-width:2.2em;text-align:right;padding-right:.35em;color:#1565C0}
+
+/* ===== MAT1-U1-T03 · relación de orden ===== */
+.tarjetas--3{grid-template-columns:1fr}
+@media (min-width:768px){.tarjetas--3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.orden-lab{border-top:5px solid #1565C0}
+.orden-ejemplos{display:flex;flex-wrap:wrap;gap:.3rem}
+.orden-ejemplos .chipx{cursor:pointer;min-height:40px}
+.orden-form{align-items:flex-end}
+.orden-form label{flex:1 1 10rem}
+.orden-form input{width:100%;max-width:18rem;font-variant-numeric:tabular-nums}
+.orden-versus{padding:0 .25rem .55rem;font-size:1.15rem;font-weight:800;color:var(--texto-suave)}
+.orden-ayuda{display:block;color:var(--texto-suave)}
+.orden-resultado{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.6rem;margin:1.25rem auto .5rem;text-align:center}
+.orden-resultado p{flex:1 1 100%;margin:0;color:var(--texto-suave)}
+.orden-valor{display:inline-flex;align-items:center;justify-content:center;min-width:5rem;min-height:2.8rem;padding:.3rem .8rem;border:2px solid #1565C0;border-radius:999px;background:#fff;font-size:1.15rem;font-weight:800;color:#0B3B8C}
+.orden-valor[data-valor="b"]{border-color:#EF6C00;color:#8A3B00}
+.orden-simbolo{font-size:2rem;color:#2E7D32;line-height:1}
+.orden-figura{margin:.75rem 0 0;text-align:center}
+.orden-recta{width:100%;max-width:760px;height:auto;overflow:visible}
+.orden-recta text{font-family:Arial,sans-serif}
+.orden-figura figcaption{font-size:.85rem;color:var(--texto-suave)}
+.orden-punto{animation:ordenPunto .45s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes ordenPunto{from{opacity:.3;transform:scale(.4)}to{opacity:1;transform:scale(1)}}
+.orden-estrategia{position:relative;padding-top:1.25rem;transition:transform .2s,box-shadow .2s}
+.orden-estrategia:hover{transform:translateY(-3px);box-shadow:var(--sombra-md)}
+.orden-paso{display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;margin-bottom:.6rem;border-radius:50%;background:#E8F5E9;color:#1B5E20;font-weight:800}
+.orden-mate{margin:.75rem 0;padding:.6rem .5rem;border-radius:.75rem;background:#fff;text-align:center;color:#0B3B8C;font-family:'Cambria Math','Segoe UI Symbol',serif;font-size:clamp(1.05rem,2.4vw,1.35rem);font-weight:800}
+.orden-nota{display:flex;flex-wrap:wrap;gap:.5rem .75rem;margin-top:1rem;padding:.85rem 1rem;border-left:5px solid #C9A227;border-radius:.6rem;background:#FFF8E1}
+.orden-nota strong{color:#0B3B8C}
+.orden-quiz{border-top:5px solid #880E4F;text-align:center}
+.orden-quiz__meta{display:flex;justify-content:space-between;gap:.5rem;color:var(--texto-suave);font-size:.9rem;font-weight:700}
+.orden-quiz__pregunta{margin:1.25rem 0;font-family:'Cambria Math','Segoe UI Symbol',serif;font-size:clamp(1.8rem,5vw,2.7rem);font-weight:800;color:#0B3B8C}
+.orden-opciones{display:flex;justify-content:center;gap:.7rem}
+.orden-opcion{min-width:4rem;font-family:'Cambria Math','Segoe UI Symbol',serif;font-size:1.5rem;transition:transform .18s,background .18s}
+.orden-opcion:hover:not(:disabled){transform:translateY(-3px)}
+.orden-retro{min-height:1.6rem;margin:1rem 0;color:var(--texto-suave);font-weight:600}
+.orden-retro.ok{color:#1B5E20}.orden-retro.no{color:#B71C1C}
+@media (prefers-reduced-motion:reduce){
+  .orden-punto{animation:none}
+  .orden-estrategia,.orden-opcion{transition:none}
+  .orden-estrategia:hover,.orden-opcion:hover:not(:disabled){transform:none}
+}
 .casita__dndo{border-top:3px solid #002663;border-left:3px solid #002663;border-top-left-radius:10px;padding:.05em .5em 0;letter-spacing:.08em;color:#002663}
 .divl__tabla{min-width:420px}
 .divl__tabla tbody tr{animation:none}
