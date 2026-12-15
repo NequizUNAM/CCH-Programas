@@ -12,7 +12,7 @@
       if (ub.asignatura && !ub.unidad && window.VistaAsignatura) return VistaAsignatura.render(ub.asignatura);
       if (ub.tema && window.VistaTema) {
         return Modelo.asignatura(ub.asignatura.carpeta).then(function (asig) {
-          var r = VistaTema.render(asig, codigo); VistaTema.nav(ub);
+          var r = VistaTema.render(asig, codigo); VistaTema.estructura();
           document.dispatchEvent(new CustomEvent('tema:listo', { detail: r }));
         });
       }

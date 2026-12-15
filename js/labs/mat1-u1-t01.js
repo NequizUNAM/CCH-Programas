@@ -1,4 +1,4 @@
-/* LABORATORIOS · MAT1-U1-T01 (1.1 Significado de los números) · Aprendizaje 1: números naturales.
+/* LABORATORIOS · MAT1-U1-T01 (1.1 Significado de los números) · Aprendizajes 1 a 3 (ℕ, ℤ, ℚ), mapa y clasificador.
    Ejemplos interactivos: se guardan en localStorage (README §11.1). */
 (function () {
   'use strict';
@@ -386,5 +386,355 @@
     if (calcular()) listo();
   }
 
-  document.addEventListener('DOMContentLoaded', function () { labContar(); labSucesor(); axiomas(); labMedir(); labCero(); labFalta(); labNivel(); });
+  /* =================== Aprendizaje 3: números racionales =================== */
+  var ROJO = '#C62828', GUINDA = '#880E4F';
+  function mcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+  /* División larga de |p| entre q: parte entera, filas (residuo×10, cifra, nuevo residuo) y dónde empieza el periodo. */
+  function divLarga(p, q) {
+    var neg = p < 0, a = Math.abs(p), ent = Math.floor(a / q), r = a % q, filas = [], vistos = {}, ini = -1;
+    while (r !== 0) {
+      if (vistos[r] !== undefined) { ini = vistos[r]; break; }
+      vistos[r] = filas.length;
+      var d = r * 10, c = Math.floor(d / q), nr = d % q;
+      filas.push({ r: r, d: d, c: c, nr: nr }); r = nr;
+    }
+    var cif = filas.map(function (f) { return f.c; }).join('');
+    return { neg: neg && p !== 0, ent: ent, r0: a % q, filas: filas, ini: ini, pre: ini < 0 ? cif : cif.slice(0, ini), per: ini < 0 ? '' : cif.slice(ini) };
+  }
+  function decTex(D) {
+    var s = (D.neg ? '-' : '') + D.ent;
+    if (!D.filas.length) return s;
+    return s + '.' + D.pre + (D.per ? '\\overline{' + D.per + '}' : '');
+  }
+  function decTxt(D) {
+    var s = (D.neg ? MENOS : '') + D.ent;
+    if (!D.filas.length) return s;
+    return s + '.' + D.pre + (D.per ? D.per + D.per.slice(0, Math.max(1, 3 - D.per.length)) + '…' : '');
+  }
+  function fracTex(p, q) { return (p < 0 ? '-' : '') + '\\dfrac{' + Math.abs(p) + '}{' + q + '}'; }
+
+  /* ---------- 8. Explora: la subunidad que cabe exacta ---------- */
+  function labSub() {
+    var raiz = $('#lab-sub'); if (!raiz) return;
+    var ID = 'MAT1-U1-T01-EJ08', PROP = { p: 7, q: 4, n: 1 };
+    var rng = $('#sub-n', raiz), out = $('#sub-n-out', raiz), fp = $('#sub-p', raiz), fq = $('#sub-q', raiz), msg = $('.lab-msg', raiz),
+      sal = $('.sub-salida', raiz), reps = $('.sub-reps', raiz), svg = $('svg', raiz);
+    var gb = $('[data-g="base"]', svg), gpz = $('[data-g="piezas"]', svg), gr = $('[data-g="recta"]', svg);
+    var st = Util.ejemplo.leer(ID) || PROP, d = { p: st.p, q: st.q }, n = st.n || 1;
+    fp.value = d.p; fq.value = d.q;
+    var X0 = 20, ANCHO = 600;
+    function U() { return Math.max(2, Math.ceil(d.p / d.q)); }
+    function W() { return ANCHO / U(); }
+    function guardar() { Util.ejemplo.guardar(ID, { p: d.p, q: d.q, n: n }); }
+    function base(exacta, k) {
+      gb.innerHTML = '';
+      var w = W(), u = U();
+      for (var i = 0; i < u; i++) {
+        gb.appendChild(el('rect', { x: X0 + i * w, y: 22, width: w, height: 24, rx: 3, fill: i % 2 ? '#C5E1A5' : '#E8F5E9', stroke: VE, 'stroke-width': 1.5 }));
+        gb.appendChild(el('text', { x: X0 + i * w + w / 2, y: 40, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#1B5E20' }, 'u'));
+      }
+      gb.appendChild(el('text', { x: X0, y: 15, 'font-size': 14, 'font-weight': 700, fill: '#475569' }, 'Unidad u (' + u + ' copias)'));
+      var mw = w * d.p / d.q;
+      gb.appendChild(el('rect', { x: X0, y: 62, width: mw, height: 26, rx: 4, fill: '#FDF6E3', stroke: '#C9A227', 'stroke-width': 2.5 }));
+      gb.appendChild(el('text', { x: X0 + mw / 2, y: 81, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: '#7a5c00' },
+        exacta ? 'M = ' + k + '/' + n + ' u' : 'M = ?'));
+    }
+    function piezas(k, exacta) {
+      gpz.innerHTML = '';
+      var s = W() / n, mw = W() * d.p / d.q;
+      for (var i = 0; i < k; i++) {
+        var r = el('rect', { x: X0 + i * s, y: 104, width: s, height: 26, rx: 2, fill: i % 2 ? '#A5D6A7' : '#E8F5E9', stroke: VE, 'stroke-width': 1.3 });
+        if (!R) { r.classList.add('svg-in'); r.style.animationDelay = Math.min(i * 70, 2000) + 'ms'; }
+        gpz.appendChild(r);
+        if (s > 20) gpz.appendChild(el('text', { x: X0 + i * s + s / 2, y: 122, 'text-anchor': 'middle', 'font-size': Math.min(13, s / 2.4), 'font-weight': 700, fill: '#1B5E20' }, i + 1));
+      }
+      if (!exacta) {
+        var x0 = X0 + k * s, wr = mw - k * s;
+        gpz.appendChild(el('rect', { x: x0, y: 104, width: wr, height: 26, rx: 2, fill: '#FDECEC', stroke: ROJO, 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }));
+        gpz.appendChild(el('text', { x: Math.min(x0 + wr / 2, 600), y: 148, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700, fill: ROJO }, 'sobra'));
+      }
+    }
+    function recta(k, exacta) {
+      gr.innerHTML = '';
+      var w = W(), u = U(), y0 = 185;
+      gr.appendChild(el('line', { x1: X0, y1: y0, x2: X0 + ANCHO, y2: y0, stroke: '#002663', 'stroke-width': 2 }));
+      for (var j = 0; j <= u * n; j++) {
+        var x = X0 + j * w / n, ent = j % n === 0;
+        gr.appendChild(el('line', { x1: x, y1: y0 - (ent ? 9 : 5), x2: x, y2: y0 + (ent ? 9 : 5), stroke: '#002663', 'stroke-width': ent ? 2 : 1 }));
+        if (ent) gr.appendChild(el('text', { x: x, y: y0 + 27, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#002663' }, j / n));
+      }
+      if (exacta) {
+        var xm = X0 + w * d.p / d.q, g = el('g', {});
+        g.appendChild(el('circle', { cx: xm, cy: y0, r: 8, fill: GUINDA }));
+        g.appendChild(el('text', { x: xm, y: y0 - 14, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: GUINDA }, k + '/' + n));
+        if (!R) g.classList.add('svg-in');
+        gr.appendChild(g);
+      }
+    }
+    function representaciones(k) {
+      var g = mcd(k, n), ps = k / g, qs = n / g, D = divLarga(k, n), ent = Math.floor(k / n), res = k % n;
+      var cajas = [['Fracción', '\\dfrac{' + k + '}{' + n + '}']];
+      if (g > 1) cajas.push(['Simplificada', '\\dfrac{' + ps + '}{' + qs + '}']);
+      if (ent > 0 && res) cajas.push(['Número mixto', ent + '\\tfrac{' + res + '}{' + n + '}']);
+      cajas.push(['Decimal', decTex(D)]);
+      reps.innerHTML = '<p class="sub-reps__t">El mismo número racional, en sus diferentes representaciones:</p><div class="sub-reps__g">' +
+        cajas.map(function (c, i) { return '<div class="sub-rep" style="--i:' + i + '"><span>' + c[0] + '</span><b data-tex="' + c[1] + '"></b></div>'; }).join('') +
+        '<div class="sub-rep" style="--i:' + cajas.length + '"><span>Recta numérica</span><b>el punto ' + k + '/' + n + '</b></div></div>';
+      Util.tex(reps);
+    }
+    function pintar() {
+      rng.value = n; out.textContent = n;
+      var pn = d.p * n, k = Math.floor(pn / d.q), exacta = pn % d.q === 0;
+      base(exacta, k); piezas(k, exacta); recta(k, exacta);
+      var sub = n === 1 ? 'La unidad entera' : 'La subunidad 1/' + n;
+      if (exacta) {
+        sal.innerHTML = '<span class="c-sol">¡Cabe exacta!</span> ' + sub + ' cabe ' + k + ' veces en M, sin que sobre nada: M mide <b>' + k + '/' + n + '</b> de la unidad.' +
+          (n > d.q / mcd(d.p, d.q) ? ' Prueba también con menos partes: hay una subunidad más grande que también cabe exacta.' : '');
+        representaciones(k);
+      } else {
+        sal.innerHTML = sub + ' cabe <b>' + k + '</b> ' + (k === 1 ? 'vez' : 'veces') + ' y <span class="c-res">sobra un pedazo</span>: todavía no es una medida exacta. Parte la unidad en más partes.';
+        reps.innerHTML = '';
+      }
+    }
+    function cambiar(m) { if (m < 1 || m > 12) return; n = m; sinAviso(msg); guardar(); pintar(); }
+    rng.addEventListener('input', function () { cambiar(+rng.value); });
+    $('[data-accion="mas"]', raiz).addEventListener('click', function () { if (n >= 12) return aviso(msg, 'El dibujo llega hasta 12 partes.'); cambiar(n + 1); });
+    $('[data-accion="menos"]', raiz).addEventListener('click', function () { if (n <= 1) return aviso(msg, 'Con 1 parte la subunidad es la unidad entera: no se puede partir en menos.'); cambiar(n - 1); });
+    $('form', raiz).addEventListener('submit', function (e) {
+      e.preventDefault();
+      var p = +fp.value, q = +fq.value;
+      if (fp.value === '' || fq.value === '' || !Number.isInteger(p) || !Number.isInteger(q)) return aviso(msg, 'Escribe números enteros en p y q, sin decimales.');
+      if (q < 2 || q > 12) return aviso(msg, 'Usa un denominador q de 2 a 12 para que se vean las partes.');
+      if (p < 1 || p > 4 * q) return aviso(msg, 'Usa p de 1 a ' + (4 * q) + ': así M es mayor que 0 y mide a lo más 4 unidades.');
+      if (p % q === 0) return aviso(msg, 'Con p = ' + p + ' y q = ' + q + ' la unidad cabe exacta ' + (p / q) + ' veces: la medida es un número natural y no hace falta subunidad. Elige otro p.');
+      d = { p: p, q: q }; n = 1; sinAviso(msg); guardar(); pintar();
+    });
+    $('[data-accion="restablecer"]', raiz).addEventListener('click', function () { d = { p: PROP.p, q: PROP.q }; n = 1; fp.value = PROP.p; fq.value = PROP.q; sinAviso(msg); Util.ejemplo.borrar(ID); pintar(); });
+    pintar();
+  }
+
+  /* ---------- 9. Ejemplo paso a paso: de fracción a decimal con la división larga ---------- */
+  function labDiv() {
+    var raiz = $('#lab-div'); if (!raiz) return;
+    var ID = 'MAT1-U1-T01-EJ09', PROP = { p: 5, q: 6 };
+    var fp = $('#div-p', raiz), fq = $('#div-q', raiz), msg = $('.lab-msg', raiz), ol = $('.pasos ol', raiz), caja = $('.divl', raiz),
+      coc = $('.casita__coc', raiz), dsor = $('.casita__dsor', raiz), dndo = $('.casita__dndo', raiz), tb = $('.divl__tabla tbody', raiz), res = $('.divl__res', raiz), d = null;
+    var st = Util.ejemplo.leer(ID) || PROP; fp.value = st.p; fq.value = st.q;
+    function filasHTML(anim) {
+      var D = d.D;
+      return D.filas.map(function (f, i) {
+        var cls = D.ini >= 0 && i >= D.ini ? ' class="divl__per"' : '';
+        return '<tr' + cls + ' style="--i:' + i + '"' + (anim ? ' data-anim' : '') + '><td>' + f.r + ' × 10 = ' + f.d + '</td><td>' + f.d + ' ÷ ' + d.q + '</td><td><b class="divl__c">' + f.c + '</b></td><td><span class="divl__r" data-r="' + f.nr + '">' + f.nr + '</span></td></tr>';
+      }).join('');
+    }
+    function dibujar(i) {
+      var D = d.D, cif = D.filas.map(function (f) { return f.c; }).join('');
+      caja.classList.toggle('divl--on', i >= 1);
+      caja.classList.toggle('divl--rep', i >= 3);
+      dsor.textContent = d.q;
+      dndo.textContent = Math.abs(d.p) + (D.filas.length && i >= 2 ? '.' + '0'.repeat(D.filas.length) : '');
+      coc.textContent = i < 1 ? '' : D.ent + (i >= 2 && D.filas.length ? '.' + cif : '');
+      tb.innerHTML = i >= 2 ? filasHTML(i === 2 && !R) : '';
+      if (i >= 3 && D.ini >= 0) {
+        var rr = D.filas[D.ini].r;
+        tb.querySelectorAll('.divl__r[data-r="' + rr + '"]').forEach(function (s) { s.classList.add('divl__r--rep'); });
+        var r0 = tb.rows[D.ini] && tb.rows[D.ini].cells[0]; if (r0) r0.classList.add('divl__ini');
+      }
+      res.innerHTML = i >= 4 ? '<span data-tex="' + fracTex(d.p, d.q) + ' = ' + decTex(D) + '"></span>' : '';
+      if (i >= 4) Util.tex(res);
+    }
+    var pasos = new Util.Pasos($('.pasos', raiz), {
+      alPaso: function (i) { if (d) dibujar(i); },
+      pausa: function (i) { return i === 2 && d ? Math.min(220 * d.D.filas.length + 1800, 9000) : 2200; }
+    });
+    function construirPasos() {
+      var D = d.D, P = Math.abs(d.p), Q = d.q, nf = D.filas.length, signo = D.neg ? 'El signo negativo se escribe al final, delante del resultado. ' : '';
+      var html =
+        '<li class="paso"><span class="paso__regla">Datos</span><div>Fracción: <span class="c-par" data-tex="' + fracTex(d.p, Q) + '"></span>. «Para convertir una fracción a decimal, divida el numerador de la fracción por el denominador de la fracción.» ' + signo + 'Se divide <b>' + P + ' entre ' + Q + '</b>.</div></li>' +
+        '<li class="paso"><span class="paso__regla">Parte entera</span><div>' + Q + ' cabe <span class="c-sol">' + D.ent + '</span> ' + (D.ent === 1 ? 'vez' : 'veces') + ' en ' + P + ' y sobra ' + D.r0 + ':' +
+          '<div data-tex="' + P + ' = (' + Q + ')(' + D.ent + ') + ' + D.r0 + '" data-display></div></div></li>';
+      if (!nf) {
+        html += '<li class="paso"><span class="paso__regla">Cifras decimales</span><div>El residuo es <b>0</b>: la división termina sin cifras decimales.</div></li>' +
+          '<li class="paso"><span class="paso__regla">¿Se detiene o se repite?</span><div>Se detiene de inmediato: la fracción es un <b>número entero</b>.</div></li>';
+      } else {
+        html += '<li class="paso"><span class="paso__regla">Cifras decimales</span><div>Se pone el punto decimal en el cociente. A cada residuo se le agrega un 0 (residuo × 10) y se vuelve a dividir entre ' + Q + '; la cifra que sale va al cociente (mira la tabla).</div></li>';
+        html += D.ini < 0
+          ? '<li class="paso"><span class="paso__regla">¿Se detiene o se repite?</span><div>Después de ' + nf + (nf === 1 ? ' cifra' : ' cifras') + ' el residuo llega a <b>0</b>: la división termina. El decimal <b>se detiene</b>.</div></li>'
+          : '<li class="paso"><span class="paso__regla">¿Se detiene o se repite?</span><div>El residuo <span class="c-res">' + D.filas[D.ini].r + '</span> vuelve a aparecer (está marcado en la tabla). Desde ahí la división se repite igual, así que ' + (D.per.length === 1 ? 'la cifra <b>' + D.per + '</b> se repite' : 'las cifras <b>' + D.per + '</b> se repiten') + ' sin cesar: es un <b>decimal repetido</b> y se escribe con una línea sobre ' + (D.per.length === 1 ? 'la cifra que se repite' : 'las cifras que se repiten') + '.</div></li>';
+      }
+      html += '<li class="paso"><span class="paso__regla">Resultado</span><div><div data-tex="' + fracTex(d.p, Q) + ' = \\color{#880E4F}{' + decTex(D) + '}" data-display></div>' +
+          (D.per ? '<p>Se lee: ' + decTxt(D) + '</p>' : '') + '</div></li>' +
+        '<li class="paso"><span class="paso__regla">Conclusión</span><div class="tarjeta tarjeta--ej"><span data-tex="' + fracTex(d.p, Q) + '"></span> es un <b>número racional</b> (cociente de enteros con denominador distinto de 0) y su forma decimal ' +
+          (!nf ? 'no tiene cifras decimales: es el entero ' + (D.neg ? MENOS : '') + D.ent + '.' : D.ini < 0 ? '<b>se detiene</b>.' : '<b>se repite</b>.') +
+          ' «Cada número racional se puede escribir tanto como una relación de enteros como como un decimal que se detiene o se repite.»</div></li>';
+      ol.innerHTML = html; Util.tex(ol);
+    }
+    function calcular() {
+      var p = +fp.value, q = +fq.value;
+      if (fp.value === '' || fq.value === '' || !Number.isInteger(p) || !Number.isInteger(q)) { aviso(msg, 'Escribe números enteros en el numerador y el denominador, sin decimales.'); return false; }
+      if (q === 0) { aviso(msg, 'El denominador no puede ser 0: en p/q se pide q ≠ 0.'); return false; }
+      if (q < 0) { aviso(msg, 'Escribe el denominador positivo; si la fracción es negativa, pon el signo en el numerador.'); return false; }
+      if (q > 30) { aviso(msg, 'Usa un denominador de 1 a 30 para que la tabla de la división quepa.'); return false; }
+      if (Math.abs(p) > 999) { aviso(msg, 'Usa un numerador de −999 a 999.'); return false; }
+      sinAviso(msg);
+      d = { p: p, q: q, D: divLarga(p, q) }; Util.ejemplo.guardar(ID, { p: p, q: q });
+      construirPasos(); pasos.reiniciar(); return true;
+    }
+    $('form', raiz).addEventListener('submit', function (e) { e.preventDefault(); if (calcular()) pasos.reproducir(); });
+    raiz.querySelectorAll('[data-div]').forEach(function (b) {
+      b.addEventListener('click', function () { var v = b.getAttribute('data-div').split('/'); fp.value = v[0]; fq.value = v[1]; if (calcular()) pasos.reproducir(); });
+    });
+    $('[data-accion="restablecer"]', raiz).addEventListener('click', function () { fp.value = PROP.p; fq.value = PROP.q; Util.ejemplo.borrar(ID); calcular(); });
+    calcular();
+  }
+
+  /* =================== Mapa de los conjuntos y clasificador =================== */
+  var TRADLER = 'Tradler y Carley, <i>Precálculo</i>, 1.1', OPENSTAX = 'OpenStax, <i>Prealgebra</i>, 7.1';
+  var SETS = {
+    N: { sym: 'ℕ', nombre: 'Números naturales', c: '#1565C0', tex: '\\mathbb{N} = \\{1,\\, 2,\\, 3,\\, 4,\\, 5,\\, \\dots\\}',
+      def: '«Los números naturales (denotados por ℕ) son los números 1, 2, 3, 4, 5, …»', fuente: TRADLER,
+      nota: 'Otros textos incluyen el 0 en ℕ: es una convención (Aprendizaje 1).', si: ['1', '7', '42'], no: ['−3', '1/2', '√2'], cont: 'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ', ir: '#a1' },
+    Z: { sym: 'ℤ', nombre: 'Números enteros', c: '#00838F', tex: '\\mathbb{Z} = \\{\\dots,\\, -2,\\, -1,\\, 0,\\, 1,\\, 2,\\, \\dots\\}',
+      def: '«Los enteros (denotados por ℤ) son los números …, −4, −3, −2, −1, 0, 1, 2, 3, 4, 5, …»', fuente: TRADLER,
+      si: ['−5', '0', '8'], no: ['1/2', '0.75', 'π'], cont: 'ℤ ⊂ ℚ ⊂ ℝ', ir: '#a2' },
+    Q: { sym: 'ℚ', nombre: 'Números racionales', c: '#2E7D32', tex: '\\mathbb{Q} = \\left\\{ \\tfrac{a}{b} \\;:\\; a, b \\in \\mathbb{Z},\\ b \\neq 0 \\right\\}',
+      def: '«Los números racionales (denotados por ℚ) son las fracciones a/b de enteros a y b con b≠0.»', fuente: TRADLER,
+      nota: '«Si la forma decimal de un número se detiene o repite, el número es racional.» (' + OPENSTAX + ')', si: ['1/2', '−3/4', '0.75', '5'], no: ['√2', 'π'], cont: 'ℚ ⊂ ℝ', ir: '#a3' },
+    I: { sym: 'ℝ∖ℚ', nombre: 'Números irracionales', c: '#BF360C', tex: '\\mathbb{R} \\setminus \\mathbb{Q}',
+      def: '«Un número real que no es un número racional se llama número irracional.»', fuente: TRADLER,
+      nota: '«Su forma decimal no se detiene y no se repite.» (' + OPENSTAX + ')', si: ['√2', 'π', 'e'], no: ['√4 = 2', '0.25', '1/3'], cont: 'Están en ℝ, pero ninguno está en ℚ' },
+    R: { sym: 'ℝ', nombre: 'Números reales', c: '#6A1B9A', tex: '\\mathbb{R} = \\mathbb{Q} \\cup (\\mathbb{R} \\setminus \\mathbb{Q})',
+      def: '«Los números reales son números que son racionales o irracionales.»', fuente: OPENSTAX,
+      nota: 'Tradler y Carley: «los números en la línea numérica real».', si: ['−2', '0.5', '√2', 'π'], no: [], cont: 'Contiene a todos los anteriores' }
+  };
+  var ORDEN = ['R', 'Q', 'Z', 'N', 'I'];
+  var mapa = null;
+
+  function labMapa() {
+    var raiz = $('#lab-mapa'); if (!raiz) return;
+    var svg = $('svg', raiz), botones = $('.nsel', raiz), info = $('.mapa__info', raiz), sel = 'N';
+    var FORMAS = {
+      R: { shp: ['rect', { x: 14, y: 14, width: 732, height: 412, rx: 34 }], lbl: [[44, 56, 'ℝ', 30], [86, 52, 'reales', 18]] },
+      Q: { shp: ['ellipse', { cx: 268, cy: 240, rx: 228, ry: 172 }], lbl: [[268, 106, 'ℚ', 28], [268, 128, '1/2 · −3/4 · 0.333…', 18]] },
+      Z: { shp: ['ellipse', { cx: 268, cy: 262, rx: 158, ry: 114 }], lbl: [[268, 182, 'ℤ', 28], [268, 204, '… −2 · −1 · 0', 18]] },
+      N: { shp: ['ellipse', { cx: 268, cy: 294, rx: 88, ry: 56 }], lbl: [[268, 286, 'ℕ', 28], [268, 314, '1 · 2 · 3 · …', 18]] },
+      I: { shp: ['ellipse', { cx: 612, cy: 240, rx: 112, ry: 150 }], lbl: [[612, 198, 'irracionales', 21], [612, 232, 'ℝ ∖ ℚ', 20], [612, 270, '√2 · π · e', 21]] }
+    };
+    ORDEN.forEach(function (k, i) {
+      var f = FORMAS[k], d = SETS[k];
+      var g = el('g', { class: 'reg', 'data-set': k, tabindex: 0, role: 'button', 'aria-label': d.nombre, style: '--c:' + d.c + ';--d:' + (i * .15) + 's' });
+      g.appendChild(el(f.shp[0], Object.assign({ class: 'shp' }, f.shp[1])));
+      f.lbl.forEach(function (l, j) {
+        var t = el('text', { x: l[0], y: l[1], 'font-size': l[3], 'font-weight': 800, fill: d.c }, l[2]);
+        if (k !== 'R') t.setAttribute('text-anchor', 'middle');
+        if (k === 'R' && j === 1) t.setAttribute('font-weight', 700);
+        g.appendChild(t);
+      });
+      svg.appendChild(g);
+    });
+    botones.innerHTML = ['N', 'Z', 'Q', 'I', 'R'].map(function (k) {
+      return '<button type="button" class="mbtn" data-set="' + k + '" style="--c:' + SETS[k].c + '" aria-pressed="false">' + SETS[k].sym + ' ' + SETS[k].nombre.replace('Números ', '') + '</button>';
+    }).join('');
+    function chips(a, no) { return a.map(function (x, i) { return '<span class="chipx' + (no ? ' no' : '') + '" style="animation-delay:' + i * 60 + 'ms">' + x + '</span>'; }).join(''); }
+    function pintar(k) {
+      sel = k; var d = SETS[k];
+      info.style.setProperty('--c', d.c);
+      info.innerHTML = '<div class="mapa__cab"><span class="bigsym">' + d.sym + '</span><h3>' + d.nombre + '</h3></div>' +
+        '<div class="setdef" data-tex="' + d.tex + '" data-display></div>' +
+        '<blockquote class="def">' + d.def + '</blockquote><p class="cita">' + d.fuente + ' (LibreTexts Español).</p>' +
+        (d.nota ? '<p class="mapa__nota">' + d.nota + '</p>' : '') +
+        '<p class="mapa__et">Sí pertenecen</p>' + chips(d.si) +
+        (d.no.length ? '<p class="mapa__et">No pertenecen</p>' + chips(d.no, true) : '') +
+        '<p class="mapa__cont"><b>Contención:</b> ' + d.cont + '</p>' +
+        (d.ir ? '<a class="btn-lab mapa__ir" href="' + d.ir + '" style="background:' + d.c + ';border-color:' + d.c + '">Ir al aprendizaje ↓</a>' : '');
+      Util.tex(info);
+      svg.querySelectorAll('.reg').forEach(function (g) { var s = g.getAttribute('data-set') === k; g.classList.toggle('sel', s); g.classList.toggle('dim', !s); g.setAttribute('aria-pressed', s); });
+      botones.querySelectorAll('button').forEach(function (b) { var s = b.dataset.set === k; b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); });
+    }
+    function elegir(e) { var t = e.target.closest('[data-set]'); if (t && raiz.contains(t)) { e.stopPropagation(); pintar(t.getAttribute('data-set')); } }
+    raiz.addEventListener('click', elegir);
+    svg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); elegir(e); } });
+    pintar(sel);
+    mapa = { seleccionar: pintar };
+  }
+
+  /* Clasificador: lee el número, dice a qué conjuntos pertenece y lo ubica en la recta. */
+  var mcd = function (a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; };
+  function leerNumero(txt) {
+    var s = String(txt).trim().replace(/\s+/g, '').replace(/[−–]/g, '-').replace(/^sqrt\((.*)\)$/i, '√$1').replace(/^sqrt/i, '√');
+    if (!s) return null;
+    if (s === 'π' || s.toLowerCase() === 'pi') return { v: Math.PI, irr: true, tex: '\\pi', por: 'π es irracional: L. Moser presenta la prueba de I. Niven (1947); Tradler y Carley lo dan como ejemplo de irracional.' };
+    if (s === 'e') return { v: Math.E, irr: true, tex: 'e', por: 'Tradler y Carley dan a e como ejemplo de número irracional.' };
+    var m;
+    if ((m = s.match(/^√\(?(-?\d+)\)?$/))) {
+      var n = +m[1];
+      if (n < 0) return { err: 'La raíz cuadrada de un número negativo no es un número real.' };
+      var r = Math.round(Math.sqrt(n));
+      if (r * r === n) return { v: r, p: r, q: 1, tex: '\\sqrt{' + n + '} = ' + r, por: '√' + n + ' = ' + r + ' porque ' + r + '² = ' + n + ': es un entero.' };
+      if (n === 2) return { v: Math.SQRT2, irr: true, tex: '\\sqrt{2}', por: '√2 no se puede escribir como fracción de enteros (L. Moser, 1.4).' };
+      return { err: 'Por ahora el clasificador reconoce raíces de cuadrados perfectos (√9, √16, …) y √2.' };
+    }
+    if ((m = s.match(/^(-?\d+)\/(-?\d+)$/))) {
+      var p = +m[1], q = +m[2];
+      if (q === 0) return { err: 'El denominador no puede ser 0: la división entre 0 no está definida.' };
+      return { v: p / q, p: p, q: q, tex: '\\frac{' + p + '}{' + q + '}', por: 'Es una fracción de enteros con denominador distinto de 0.' };
+    }
+    if ((m = s.match(/^(-?)(\d+)\.(\d*)\((\d+)\)$/))) {
+      var I = m[2], A = m[3], B = m[4], num = parseInt(I + A + B, 10) - parseInt(I + A, 10), den = Math.pow(10, A.length) * (Math.pow(10, B.length) - 1);
+      if (m[1]) num = -num;
+      return { v: num / den, p: num, q: den, tex: (m[1] ? '-' : '') + I + '.' + A + '\\overline{' + B + '}', por: 'Su forma decimal se repite (el bloque ' + B + '), así que es racional.' };
+    }
+    if ((m = s.match(/^(-?)(\d+)(?:\.(\d+))?$/))) {
+      var dec = m[3] || '', p2 = parseInt(m[2] + dec, 10) * (m[1] ? -1 : 1), q2 = Math.pow(10, dec.length);
+      if (dec.length > 9) return { err: 'Usa a lo más 9 decimales.' };
+      return { v: p2 / q2, p: p2, q: q2, tex: s, por: dec ? 'Su forma decimal se detiene, así que es racional.' : 'Es un número entero.' };
+    }
+    return { err: 'No lo reconozco. Prueba con 7, −3, 1/2, 0.75, 0.(3), √16, √2, π o e.' };
+  }
+  function labClasif() {
+    var raiz = $('#lab-clasif'); if (!raiz) return;
+    var ID = 'MAT1-U1-T01-EJ07', inp = $('#cl-in', raiz), out = $('.cl-out', raiz), recta = $('.cl-recta', raiz), INI = '-3';
+    var st = Util.ejemplo.leer(ID); if (st && typeof st.x === 'string') inp.value = st.x;
+    function dibujarRecta(v, col) {
+      recta.innerHTML = '';
+      var span = Math.max(4, Math.ceil(Math.abs(v)) + 1), paso = span > 12 ? Math.ceil(span / 10) : 1, sx = function (t) { return 30 + (t + span) / (2 * span) * 640; };
+      recta.appendChild(el('line', { x1: 14, y1: 50, x2: 686, y2: 50, stroke: '#334155', 'stroke-width': 2.4 }));
+      recta.appendChild(el('path', { d: 'M686 50 l-9 -5 v10z M14 50 l9 -5 v10z', fill: '#334155' }));
+      for (var t = -span; t <= span; t += paso) {
+        recta.appendChild(el('line', { x1: sx(t), y1: 44, x2: sx(t), y2: 56, stroke: '#334155' }));
+        recta.appendChild(el('text', { x: sx(t), y: 76, 'font-size': 13, 'text-anchor': 'middle', fill: t === 0 ? '#002663' : '#475569', 'font-weight': t === 0 ? 800 : 400 }, ent(t)));
+      }
+      var g = el('g', { class: 'cl-punto' });
+      g.appendChild(el('line', { x1: sx(v), y1: 16, x2: sx(v), y2: 46, stroke: col, 'stroke-width': 2.4 }));
+      g.appendChild(el('circle', { cx: sx(v), cy: 50, r: 7, fill: col, stroke: '#fff', 'stroke-width': 2 }));
+      g.appendChild(el('text', { x: sx(v), y: 12, 'font-size': 13, 'font-weight': 800, 'text-anchor': 'middle', fill: col }, ent(+v.toFixed(4))));
+      recta.appendChild(g);
+    }
+    function clasificar() {
+      var x = leerNumero(inp.value);
+      if (!x) { out.innerHTML = '<p class="lab-msg">Escribe un número para clasificarlo.</p>'; recta.innerHTML = ''; return; }
+      if (x.err) { out.innerHTML = '<p class="lab-msg tarjeta tarjeta--alerta">' + x.err + '</p>'; recta.innerHTML = ''; return; }
+      Util.ejemplo.guardar(ID, { x: inp.value });
+      var ent0 = !x.irr && x.p % x.q === 0, val = ent0 ? x.p / x.q : null;
+      var m = { N: ent0 && val >= 1 ? 1 : ent0 && val === 0 ? 'dep' : 0, Z: ent0 ? 1 : 0, Q: x.irr ? 0 : 1, I: x.irr ? 1 : 0, R: 1 };
+      var menor = x.irr ? 'I' : m.N === 1 ? 'N' : m.Z ? 'Z' : 'Q';
+      var frac = '';
+      if (!x.irr && !ent0) { var g = mcd(x.p, x.q), a = x.p / g, b = x.q / g; if (b < 0) { a = -a; b = -b; } frac = '<div class="cl-frac" data-tex="' + x.tex + ' = \\frac{' + a + '}{' + b + '}" data-display></div>'; }
+      else frac = '<div class="cl-frac" data-tex="' + x.tex + (ent0 && x.q !== 1 && x.tex.indexOf('=') < 0 ? ' = ' + val : '') + '" data-display></div>';
+      out.innerHTML = frac + '<div class="cl-res">' + ['N', 'Z', 'Q', 'I', 'R'].map(function (k, i) {
+        var e = m[k] === 1 ? 'si' : m[k] === 'dep' ? 'dep' : 'no';
+        return '<div class="cl-box cl-box--' + e + '" style="--c:' + SETS[k].c + ';--i:' + i + '"><span class="cl-box__s">' + SETS[k].sym + '</span><span class="cl-box__t">' + (e === 'si' ? '✓ sí' : e === 'dep' ? '≈ depende' : '✗ no') + '</span></div>';
+      }).join('') + '</div>' +
+        '<p class="tarjeta tarjeta--ej cl-por">' + x.por + (m.N === 'dep' ? ' El 0 es natural solo en la convención ℕ = {0, 1, 2, …}.' : '') + '</p>';
+      Util.tex(out);
+      dibujarRecta(x.v, SETS[menor].c);
+      if (mapa) mapa.seleccionar(menor);
+    }
+    inp.addEventListener('input', clasificar);
+    raiz.addEventListener('click', function (e) { var b = e.target.closest('[data-cl]'); if (b) { inp.value = b.dataset.cl; clasificar(); } });
+    $('[data-accion="restablecer"]', raiz).addEventListener('click', function () { inp.value = INI; Util.ejemplo.borrar(ID); clasificar(); });
+    clasificar();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () { labMapa(); labClasif(); labContar(); labSucesor(); axiomas(); labMedir(); labCero(); labFalta(); labNivel(); labSub(); labDiv(); });
 })();

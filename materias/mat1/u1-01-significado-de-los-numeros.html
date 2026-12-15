@@ -12,21 +12,74 @@
   <div id="site-header"></div>
   <main id="contenido">
     <!-- 1. Título de la unidad (literal, desde JSON) -->
-    <header class="tema-hero">
+    <header class="tema-hero" data-barras>
       <div class="contenedor">
         <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad 1</h1>
         <p class="tema-hero__tema" data-tema-titulo>1.1 Significado de los números</p>
+        <p class="tema-hero__sub" aria-label="Los naturales están contenidos en los enteros, los enteros en los racionales y los racionales en los reales">ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ</p>
         <div class="tema-hero__acciones">
           <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
-          <span data-unidad-horas></span>
+          <span class="tema-hero__horas" data-unidad-horas></span>
         </div>
       </div>
     </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
 
     <div class="contenedor pagina">
+      <!-- Mapa de los conjuntos numéricos (vista general de la temática) -->
+      <section class="leccion revela" id="mapa" data-nav="Mapa" style="--c:#002663" aria-labelledby="mapa-t">
+        <div class="leccion__head">
+          <span class="leccion__num" aria-hidden="true">⊂</span>
+          <div><h2 class="leccion__tit" id="mapa-t">Mapa de los conjuntos numéricos</h2><small>Toca un conjunto: ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ y los irracionales dentro de ℝ</small></div>
+        </div>
+        <div class="leccion__body">
+          <div class="mapa" id="lab-mapa">
+            <div class="mapa__fig">
+              <svg class="nsvg" viewBox="0 0 760 440" role="img" aria-label="Diagrama de los conjuntos numéricos: ℕ dentro de ℤ, ℤ dentro de ℚ, ℚ dentro de ℝ; los irracionales también dentro de ℝ"></svg>
+              <div class="nsel" role="toolbar" aria-label="Elegir un conjunto"></div>
+            </div>
+            <div class="panel mapa__info" aria-live="polite"></div>
+          </div>
+
+          <h3 class="seccion-titulo">¿Por qué hay varios conjuntos?</h3>
+          <p>Cada conjunto agrega números que el anterior no tiene. Una forma de verlo: hay ecuaciones sencillas cuya solución no está en un conjunto, pero sí en el siguiente.</p>
+          <div class="tabla-wrap">
+            <table class="tabla-eq">
+              <thead><tr><th>Ecuación</th><th>Su solución</th><th>No está en…</th><th>Sí está en…</th></tr></thead>
+              <tbody>
+                <tr style="--i:0"><td data-tex="x + 5 = 2"></td><td data-tex="x = -3"></td><td>ℕ (no es natural)</td><td><span class="chipx" style="--c:#00838F">ℤ enteros</span></td></tr>
+                <tr style="--i:1"><td data-tex="2x = 1"></td><td data-tex="x = \tfrac{1}{2}"></td><td>ℤ (no es entero)</td><td><span class="chipx" style="--c:#2E7D32">ℚ racionales</span></td></tr>
+                <tr style="--i:2"><td data-tex="x^2 = 2,\; x > 0"></td><td data-tex="x = \sqrt{2}"></td><td>ℚ (no es fracción)</td><td><span class="chipx" style="--c:#BF360C">irracionales, en ℝ</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="cita">Que √2 no es racional: L. Moser, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Combinatoria_y_Matematicas_Discretas/Una_introducci%C3%B3n_a_la_teor%C3%ADa_de_los_n%C3%BAmeros_(Moser)/01%3A_Cap%C3%ADtulos/1.04%3A_N%C3%BAmeros_irracionales" target="_blank" rel="noopener"><i>Una introducción a la teoría de los números</i>, 1.4 «Números irracionales»</a> (LibreTexts Español).</p>
+
+          <h3 class="seccion-titulo">Clasificador: ¿a qué conjuntos pertenece?</h3>
+          <div class="clasif" id="lab-clasif">
+            <div class="lab-form">
+              <label for="cl-in">Escribe un número<input id="cl-in" class="cl-in" value="-3" autocomplete="off" spellcheck="false" aria-describedby="cl-ayuda"></label>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer</button>
+            </div>
+            <p class="cita" id="cl-ayuda">Acepta enteros (−3), fracciones (1/2), decimales (0.75), decimales periódicos con el periodo entre paréntesis (0.(3) = 0.333…), raíces de cuadrados perfectos (√16), √2, π y e.</p>
+            <div class="cl-chips">
+              <button type="button" class="chipx" data-cl="7">7</button><button type="button" class="chipx" data-cl="0">0</button><button type="button" class="chipx" data-cl="-3">−3</button><button type="button" class="chipx" data-cl="1/2">1/2</button><button type="button" class="chipx" data-cl="0.75">0.75</button><button type="button" class="chipx" data-cl="0.(3)">0.(3)</button><button type="button" class="chipx" data-cl="√16">√16</button><button type="button" class="chipx" data-cl="√2">√2</button><button type="button" class="chipx" data-cl="π">π</button><button type="button" class="chipx" data-cl="e">e</button>
+            </div>
+            <div class="cl-out" aria-live="polite"></div>
+            <svg class="lab-svg cl-recta" viewBox="0 0 700 90" role="img" aria-label="Recta numérica con el número escrito"></svg>
+          </div>
+          <p class="cita">Definiciones: Tradler y Carley, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Precalculo_y_Trigonometria/Prec%C3%A1lculo_(Tradler_y_Carley)/01%3A_El_valor_absoluto/1.01%3A_Antecedentes_respecto_a_los_n%C3%BAmeros" target="_blank" rel="noopener"><i>Precálculo</i>, 1.1 «Antecedentes respecto a los números»</a>; decimales que se detienen o se repiten: OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/07%3A_Las_propiedades_de_los_n%C3%BAmeros_reales/7.01%3A_N%C3%BAmeros_racionales_e_irracionales" target="_blank" rel="noopener"><i>Prealgebra</i>, 7.1 «Números racionales e irracionales»</a> (LibreTexts Español).</p>
+        </div>
+      </section>
+
       <!-- 2. Aprendizaje (literal, desde JSON) -->
-      <section aria-labelledby="apr-1" data-aprendizaje-seccion="MAT1-U1-A01">
-        <h2 class="aprendizaje" id="apr-1" data-aprendizaje="1">Aprendizaje 1</h2>
+      <section class="leccion revela" id="a1" data-nav="1. ℕ Naturales" style="--c:#1565C0" aria-labelledby="apr-1" data-aprendizaje-seccion="MAT1-U1-A01">
+        <div class="leccion__head">
+          <span class="leccion__num" aria-hidden="true">ℕ</span>
+          <div><h2 class="leccion__apr" id="apr-1" data-aprendizaje="1">Aprendizaje 1</h2><small>Números naturales</small></div>
+        </div>
+        <div class="leccion__body">
+        <div class="setdef" data-tex="\mathbb{N} = \{1,\, 2,\, 3,\, 4,\, \dots\}\quad\text{o}\quad \mathbb{N} = \{0,\, 1,\, 2,\, 3,\, \dots\}" data-display></div>
 
         <!-- 3. Conceptos y descripciones formales (con fuente) -->
         <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
@@ -128,11 +181,17 @@
             <ol></ol>
           </div>
         </article>
+        </div>
       </section>
 
       <!-- ===== Aprendizaje 2: números enteros ===== -->
-      <section aria-labelledby="apr-2" data-aprendizaje-seccion="MAT1-U1-A02">
-        <h2 class="aprendizaje" id="apr-2" data-aprendizaje="2">Aprendizaje 2</h2>
+      <section class="leccion revela" id="a2" data-nav="2. ℤ Enteros" style="--c:#00838F" aria-labelledby="apr-2" data-aprendizaje-seccion="MAT1-U1-A02">
+        <div class="leccion__head">
+          <span class="leccion__num" aria-hidden="true">ℤ</span>
+          <div><h2 class="leccion__apr" id="apr-2" data-aprendizaje="2">Aprendizaje 2</h2><small>Números enteros</small></div>
+        </div>
+        <div class="leccion__body">
+        <div class="setdef" data-tex="\mathbb{Z} = \{\dots,\, -3,\, -2,\, -1,\, 0,\, 1,\, 2,\, 3,\, \dots\}" data-display></div>
 
         <!-- 3. Conceptos y descripciones formales (con fuente) -->
         <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
@@ -235,9 +294,118 @@
             <ol></ol>
           </div>
         </article>
+        </div>
       </section>
 
-      <h3 class="seccion-titulo">Fuentes</h3>
+      <!-- ================= Aprendizaje 3 · ℚ ================= -->
+      <section class="leccion revela" id="a3" data-nav="3. ℚ Racionales" style="--c:#2E7D32" aria-labelledby="apr-3" data-aprendizaje-seccion="MAT1-U1-A03">
+        <div class="leccion__head">
+          <span class="leccion__num" aria-hidden="true">ℚ</span>
+          <div><h2 class="leccion__apr" id="apr-3" data-aprendizaje="3">Aprendizaje 3</h2><small>Números racionales</small></div>
+        </div>
+        <div class="leccion__body">
+        <div class="setdef" data-tex="\mathbb{Q} = \left\{ \dfrac{p}{q} \;:\; p,\, q \in \mathbb{Z},\ q \neq 0 \right\}" data-display></div>
+
+        <div class="tarjetas tarjetas--2">
+          <article class="tarjeta tarjeta--def">
+            <h3>Cuando la unidad no cabe exacta: la subunidad</h3>
+            <blockquote class="def">«La unidad no cabe un número exacto de veces, pero sí una subunidad (número racional en sus diferentes representaciones).»</blockquote>
+            <p class="cita">Programa de Estudio de Matemáticas I (2024), Unidad 1, estrategias sugeridas.</p>
+            <p>Si la unidad se parte en <span data-tex="q"></span> partes iguales, cada parte es la subunidad <span data-tex="\tfrac{1}{q}"></span>. Si esa subunidad cabe exactamente <span data-tex="p"></span> veces en la magnitud, la medida es <span data-tex="\tfrac{p}{q}"></span> de la unidad.</p>
+          </article>
+          <article class="tarjeta tarjeta--def">
+            <h3>Números racionales</h3>
+            <blockquote class="def">«Un número racional es un número que se puede escribir en la forma p/q, donde p y q son enteros y q ≠ 0.»</blockquote>
+            <blockquote class="def">«Dado que cualquier entero puede escribirse como la relación de dos enteros, todos los enteros son números racionales.»</blockquote>
+            <div data-tex="5 = \tfrac{5}{1} \qquad -3 = \tfrac{-3}{1} \qquad \mathbb{Z} \subset \mathbb{Q}" data-display></div>
+            <p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/07%3A_Las_propiedades_de_los_n%C3%BAmeros_reales/7.01%3A_N%C3%BAmeros_racionales_e_irracionales" target="_blank" rel="noopener"><i>Prealgebra</i>, 7.1 «Números racionales e irracionales»</a> (LibreTexts Español).</p>
+          </article>
+        </div>
+
+        <div class="tarjetas" style="margin-top:1rem">
+          <article class="tarjeta tarjeta--def">
+            <h3>Sus diferentes representaciones: fracción y decimal</h3>
+            <div class="tarjetas tarjetas--2">
+              <div>
+                <blockquote class="def">«Para convertir una fracción a decimal, divida el numerador de la fracción por el denominador de la fracción.»</blockquote>
+                <blockquote class="def">«Un decimal repetido es un decimal en el que el último dígito o grupo de dígitos se repite sin cesar.» Se escribe «colocando una línea sobre los dígitos que repiten».</blockquote>
+                <div data-tex="\tfrac{3}{4} = 0.75 \qquad \tfrac{4}{3} = 1.333\ldots = 1.\overline{3}" data-display></div>
+                <p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/05%3A_Decimales/5.05%3A_Decimales_y_Fracciones_(Parte_1)" target="_blank" rel="noopener"><i>Prealgebra</i>, 5.5 «Decimales y fracciones»</a> (LibreTexts Español).</p>
+              </div>
+              <div>
+                <blockquote class="def">«Cada número racional se puede escribir tanto como una relación de enteros como como un decimal que se detiene o se repite.»</blockquote>
+                <p>Una misma cantidad tiene muchas fracciones equivalentes (<span data-tex="\tfrac{7}{4} = \tfrac{14}{8}"></span>), una forma decimal y un lugar en la recta numérica: son <b>representaciones</b> del mismo número racional.</p>
+                <p class="cita">OpenStax, <i>Prealgebra</i>, 7.1.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <h3 class="seccion-titulo">Explora: busca la subunidad que cabe exacta</h3>
+        <article class="tarjeta tarjeta--lab" id="lab-sub">
+          <p>La barra dorada es una magnitud <b>M</b> que queremos medir con la unidad <b>u</b>. La unidad no cabe exacta. Parte la unidad en más partes iguales hasta que la subunidad <span class="c-par">quepa un número exacto de veces</span>.</p>
+          <div class="lab-form">
+            <label for="sub-n" class="sub-lbl"><span>La unidad partida en <output id="sub-n-out" class="sub-n">1</output> partes</span>
+              <input id="sub-n" class="rango" type="range" min="1" max="12" step="1" value="1">
+            </label>
+            <button type="button" class="btn-lab btn-lab--sec" data-accion="menos" aria-label="Menos partes">− parte</button>
+            <button type="button" class="btn-lab" data-accion="mas" aria-label="Más partes">+ parte</button>
+          </div>
+          <svg class="lab-svg" viewBox="0 0 640 230" role="img" aria-label="Magnitud M y la unidad partida en subunidades colocadas una tras otra">
+            <g data-g="base"></g><g data-g="piezas"></g><g data-g="recta"></g>
+          </svg>
+          <p class="suc-salida sub-salida" aria-live="polite"></p>
+          <div class="sub-reps" aria-live="polite"></div>
+          <details class="sub-otra">
+            <summary>Construir otra magnitud</summary>
+            <form class="lab-form" novalidate>
+              <label for="sub-p">Numerador p<input id="sub-p" type="number" min="1" max="48" step="1" value="7" inputmode="numeric"></label>
+              <label for="sub-q">Denominador q<input id="sub-q" type="number" min="2" max="12" step="1" value="4" inputmode="numeric"></label>
+              <button type="submit" class="btn-lab">Usar esta magnitud</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button>
+            </form>
+            <p class="nota-sub">M mide <span data-tex="\tfrac{p}{q}"></span> de la unidad; usa q de 2 a 12 y M de hasta 4 unidades.</p>
+          </details>
+          <p class="lab-msg" role="alert"></p>
+        </article>
+
+        <!-- Ejemplo interactivo con el paso a paso -->
+        <h3 class="seccion-titulo">Ejemplo interactivo: de fracción a decimal con la división larga</h3>
+        <article class="tarjeta tarjeta--lab" id="lab-div">
+          <p><b>Propuesta inicial:</b> escribe <span class="c-par">5/6</span> en forma decimal y decide si el decimal <b>se detiene</b> o <b>se repite</b>. Cambia la fracción o elige otra y vuelve a resolver.</p>
+          <form class="lab-form" novalidate>
+            <label for="div-p">Numerador<input id="div-p" type="number" min="-999" max="999" step="1" value="5" inputmode="numeric"></label>
+            <label for="div-q">Denominador<input id="div-q" type="number" min="1" max="30" step="1" value="6" inputmode="numeric"></label>
+            <button type="submit" class="btn-lab">Resolver</button>
+            <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button>
+          </form>
+          <div class="cl-chips div-chips">
+            <button type="button" class="chipx" data-div="3/8">3/8</button><button type="button" class="chipx" data-div="2/3">2/3</button><button type="button" class="chipx" data-div="7/4">7/4</button><button type="button" class="chipx" data-div="1/7">1/7</button><button type="button" class="chipx" data-div="-5/12">−5/12</button>
+          </div>
+          <p class="lab-msg" role="alert"></p>
+          <div class="divl" aria-hidden="true">
+            <div class="casita"><div class="casita__coc"></div><div class="casita__fila"><span class="casita__dsor"></span><span class="casita__dndo"></span></div></div>
+            <div class="tabla-wrap"><table class="tabla-eq divl__tabla">
+              <thead><tr><th>Residuo × 10</th><th>÷ divisor</th><th>Cifra</th><th>Residuo</th></tr></thead>
+              <tbody></tbody>
+            </table></div>
+            <div class="divl__res"></div>
+          </div>
+          <div class="pasos">
+            <div class="pasos__barra">
+              <button type="button" class="btn-lab btn-lab--sec" data-paso="prev">◀ Anterior</button>
+              <button type="button" class="btn-lab" data-paso="next">Siguiente ▶</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-paso="play">⏵ Reproducir</button>
+              <span class="pasos__contador" aria-live="polite"></span>
+            </div>
+            <ol></ol>
+          </div>
+        </article>
+        </div>
+      </section>
+
+      <section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t">
+      <h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3>
       <ol class="fuentes">
         <li>ENCCH-UNAM. <i>Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a IV</i>. Primera edición, julio de 2024. Unidad 1, carta descriptiva.</li>
         <li>Real Academia Española. <a href="https://dle.rae.es/n%C3%BAmero" target="_blank" rel="noopener"><i>Diccionario de la lengua española</i>, «número»</a> (número, número natural, número ordinal).</li>
@@ -246,10 +414,13 @@
         <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Logica_Matematica_y_Pruebas/Transici%C3%B3n_a_las_Matem%C3%A1ticas_Superiores_(Dumas_y_McCarthy)/08%3A_Los_n%C3%BAmeros_reales/8.01%3A_Los_n%C3%BAmeros_naturales" target="_blank" rel="noopener">Dumas y McCarthy, <i>Transición a las matemáticas superiores</i>, 8.1 «Los números naturales»</a>.</li>
         <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/03%3A_Enteros/3.01%3A_Introducci%C3%B3n_a_los_n%C3%BAmeros_enteros_(Parte_1)" target="_blank" rel="noopener">OpenStax, <i>Prealgebra</i>, 3.1 «Introducción a los números enteros»</a> (números negativos, opuesto, enteros, valor absoluto).</li>
         <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Algebra_Intermedia_(OpenStax)/01%3A_Fundaciones/1.03%3A_Enteros" target="_blank" rel="noopener">OpenStax, <i>Álgebra intermedia</i>, 1.3 «Enteros»</a>.</li>
+        <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Precalculo_y_Trigonometria/Prec%C3%A1lculo_(Tradler_y_Carley)/01%3A_El_valor_absoluto/1.01%3A_Antecedentes_respecto_a_los_n%C3%BAmeros" target="_blank" rel="noopener">Tradler y Carley, <i>Precálculo</i>, 1.1 «Antecedentes respecto a los números»</a> (ℕ, ℤ, ℚ, ℝ e irracionales).</li>
+        <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/07%3A_Las_propiedades_de_los_n%C3%BAmeros_reales/7.01%3A_N%C3%BAmeros_racionales_e_irracionales" target="_blank" rel="noopener">OpenStax, <i>Prealgebra</i>, 7.1 «Números racionales e irracionales»</a>.</li>
+        <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/05%3A_Decimales/5.05%3A_Decimales_y_Fracciones_(Parte_1)" target="_blank" rel="noopener">OpenStax, <i>Prealgebra</i>, 5.5 «Decimales y fracciones»</a> (fracción a decimal, decimal repetido).</li>
+        <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Combinatoria_y_Matematicas_Discretas/Una_introducci%C3%B3n_a_la_teor%C3%ADa_de_los_n%C3%BAmeros_(Moser)/01%3A_Cap%C3%ADtulos/1.04%3A_N%C3%BAmeros_irracionales" target="_blank" rel="noopener">L. Moser, <i>Una introducción a la teoría de los números</i>, 1.4 «Números irracionales»</a> (√2 y π son irracionales).</li>
       </ol>
+      </section>
 
-      <!-- 7. Navegación -->
-      <nav class="nav-tema" id="nav-tema" aria-label="Lecciones"></nav>
     </div>
   </main>
   <div id="site-footer"></div>

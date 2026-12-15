@@ -192,6 +192,11 @@
  "bitacora": [
   {
    "fecha": "2026-12-15",
+   "descripcion": "Se quitó la navegación del final de todas las subpáginas (botón de índice y botones a la lección o aprendizaje anterior y siguiente): VistaTema.nav, #nav-tema y sus estilos. README §11 actualizado.",
+   "aplicado": false
+  },
+  {
+   "fecha": "2026-12-15",
    "descripcion": "Proyecto reiniciado desde cero: estructura, datos, index, header, footer y páginas vacías",
    "aplicado": false
   },
@@ -219,6 +224,11 @@
    "fecha": "2026-12-15",
    "descripcion": "Regla nueva (README §11.0): ninguna página lleva la lista «Siguientes aprendizajes de esta temática»; se quitó de 1.1 (era la única que la tenía). Aplica a todas las materias y unidades.",
    "aplicado": false
+  },
+  {
+   "fecha": "2026-12-15",
+   "descripcion": "Diseño compartido de temáticas (README §11): VistaTema.estructura() agrega barras al hero, arma la barra de secciones con section[data-nav] y anima .revela; CSS de .leccion, .setdef, .chipx, .mbtn y .panel en main.css. Primera página que lo usa: 1.1.",
+   "aplicado": false
   }
  ],
  "paginas": [
@@ -243,6 +253,11 @@
     {
      "fecha": "2026-12-15",
      "descripcion": "Index con cards por asignatura (unidades en fila; 2x2 en celular), header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Rediseño estilo Aula Digital con colores UNAM: hero con símbolos flotantes, buscador (asignatura, unidad y temática, sin acentos, con resaltado y lista de temáticas que coinciden), cifras, chips por área, encabezados por área y cards de ancho completo con borde superior por área. Revisado a 1280 y 500 px sin desborde.",
      "aplicado": false
     }
    ]
@@ -314,12 +329,22 @@
      "fecha": "2026-12-15",
      "descripcion": "Se quitó la lista «Siguientes aprendizajes de esta temática»",
      "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Diseño adaptado de los_numeros.html (estilo Aula con colores UNAM): hero con barras animadas, barra de secciones fija, tarjetas de lección por aprendizaje (ℕ azul, ℤ verde azulado) y sección «Mapa» con diagrama interactivo de ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ e irracionales, tabla «¿por qué hay varios conjuntos?» y clasificador de números con recta (EJ07). Definiciones citadas de Tradler y Carley (Precálculo 1.1), OpenStax (Prealgebra 7.1) y Moser (1.4). Del ejemplo no se trajeron ℂ, constantes, simbología, manual docente ni líneas de tiempo (fuera de la temática o sin fuente). Revisado a 1280 y 500 px.",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Aprendizaje 3 (ℚ, verde): definición de conjunto, subunidad (cita literal del programa), definiciones de OpenStax Prealgebra 7.1 y 5.5 (fracción a decimal, decimal repetido), laboratorio «busca la subunidad que cabe exacta» (EJ08) con representaciones (fracción, simplificada, número mixto, decimal, recta) y ejemplo paso a paso de la división larga con residuo que se repite (EJ09). Fuente 5.5 agregada. Revisado a 1280 y 500 px.",
+     "aplicado": false
     }
    ],
    "aprendizajes": {
     "MAT1-U1-A01": "hecho",
     "MAT1-U1-A02": "hecho",
-    "MAT1-U1-A03": "pendiente",
+    "MAT1-U1-A03": "hecho",
     "MAT1-U1-A04": "pendiente",
     "MAT1-U1-A05": "pendiente",
     "MAT1-U1-A06": "pendiente"

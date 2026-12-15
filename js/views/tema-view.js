@@ -32,16 +32,51 @@
       document.body.insertAdjacentHTML('beforeend', MODAL.render({ asig: asig.nombre, u: u, t: t }));
       return { unidad: u, tema: t };
     },
-    /* Bloque 7: lección anterior / siguiente dentro de la asignatura (desde catalogo.json). */
-    nav: function (ub) {
-      var host = document.getElementById('nav-tema'); if (!host) return;
-      var lista = [], base = Modelo.base(), A = ub.asignatura;
-      A.unidades.forEach(function (u) { u.temas.forEach(function (t) { lista.push(t); }); });
-      var i = lista.map(function (t) { return t.codigo; }).indexOf(ub.tema.codigo), ant = lista[i - 1], sig = lista[i + 1];
-      var a = function (t, txt, cls) { return t ? '<a class="btn-lab ' + cls + '" href="' + base + t.archivo + '">' + txt + '</a>' : '<span></span>'; };
-      host.innerHTML = a(ant, '← ' + (ant ? ant.numeracion + ' ' + Util.esc(ant.titulo) : ''), 'btn-lab--sec') +
-        '<a class="btn-lab btn-lab--sec" href="' + base + 'materias/' + A.carpeta + '/index.html#u' + ub.unidad.numero + '">Índice de ' + Util.esc(A.nombre) + '</a>' +
-        a(sig, (sig ? sig.numeracion + ' ' + Util.esc(sig.titulo) : '') + ' →', '');
+    /* Diseño Aula de la página de temática (sirve a todas las temáticas):
+       - barras animadas en el hero ([data-barras]);
+       - barra de secciones pegajosa (#sec-nav) armada con las <section data-nav="…">, que marca la sección visible;
+       - aparición de las tarjetas .revela al llegar a ellas. */
+    estructura: function () {
+      var reduce = Util.reduceMotion;
+      var hero = document.querySelector('.tema-hero[data-barras]');
+      if (hero && !hero.querySelector('.hero-bars')) {
+        var b = document.createElement('div'); b.className = 'hero-bars'; b.setAttribute('aria-hidden', 'true');
+        b.innerHTML = [30, 48, 70, 92, 100, 80, 58, 38, 22].map(function (h, i) { return '<span style="--h:' + h + '%;--i:' + i + '"></span>'; }).join('');
+        hero.insertBefore(b, hero.firstChild);
+      }
+      /* La barra de secciones se pega justo debajo del header (cuya altura cambia con las migas). */
+      var header = document.getElementById('site-header');
+      function alto() { if (header) document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px'); }
+      alto(); window.addEventListener('resize', alto);
+      if (window.ResizeObserver && header) new ResizeObserver(alto).observe(header);
+
+      var nav = document.getElementById('sec-nav'), secs = [].slice.call(document.querySelectorAll('section[data-nav][id]'));
+      if (nav && secs.length) {
+        nav.innerHTML = '<div class="contenedor">' + secs.map(function (s) {
+          return '<a href="#' + s.id + '"' + (s.style.getPropertyValue('--c') ? ' style="--c:' + s.style.getPropertyValue('--c') + '"' : '') + '>' + Util.esc(s.getAttribute('data-nav')) + '</a>';
+        }).join('') + '</div>';
+        var links = [].slice.call(nav.querySelectorAll('a'));
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) {
+              if (!e.isIntersecting) return;
+              links.forEach(function (l) {
+                var act = l.getAttribute('href') === '#' + e.target.id;
+                l.classList.toggle('activo', act);
+                if (act) { l.setAttribute('aria-current', 'location'); if (nav.scrollWidth > nav.clientWidth) nav.scrollLeft = l.offsetLeft - 16; }
+                else l.removeAttribute('aria-current');
+              });
+            });
+          }, { rootMargin: '-35% 0px -60% 0px' });
+          secs.forEach(function (s) { io.observe(s); });
+        }
+      }
+      var rv = document.querySelectorAll('.revela');
+      if (reduce || !('IntersectionObserver' in window)) return;
+      /* solo se ocultan si este código corre: sin JS el contenido queda visible */
+      document.documentElement.classList.add('rv-on');
+      var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('visto'); io2.unobserve(e.target); } }); }, { threshold: .08 });
+      rv.forEach(function (el) { io2.observe(el); });
     }
   };
 })();

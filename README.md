@@ -89,7 +89,7 @@ Reglas: el HTML solo contiene estructura; los datos viven en JSON; el acceso a d
 
 - **Header compartido** (`js/views/header.js`): navbar fija azul UNAM con filete oro, selector de las 8 asignaturas y migas (Inicio › Asignatura › Unidad › Temática). Se inyecta en `#site-header` de todas las páginas.
 - **Footer compartido** (`js/views/footer.js`): una sola línea pequeña, azul UNAM, en `#site-footer`.
-- **Index:** `Programas de Estudio 2024` y una card por asignatura (color por área: Matemáticas azul cielo, Estadística menta, Cibernética lavanda), con sus unidades (número, título, horas, nº de temáticas) enlazadas a `materias/{asig}/index.html#u{n}`.
+- **Index** (estilo Aula Digital con colores UNAM): hero azul UNAM con filete oro, símbolos flotantes, buscador y cifras (asignaturas, unidades, temáticas); chips pegajosos para filtrar por área; un encabezado por área (insignia oro) y una card de ancho completo por asignatura (borde superior del color del área: Matemáticas `#1565C0`, Estadística `#1B7A3E`, Cibernética `#7B3FA0`, con sus pasteles), con sus unidades (número, título, horas, nº de temáticas) enlazadas a `materias/{asig}/index.html#u{n}`. La búsqueda ignora acentos, resalta coincidencias y lista las temáticas que coinciden con enlace directo.
 - **Páginas de temática e índices de asignatura:** el `<main id="contenido">` empieza **vacío**; solo traen header y footer compartidos. Se construyen una por una, en el orden del `checklist.json`.
 
 ## 7. Datos desacoplados
@@ -138,7 +138,14 @@ Las páginas leen estos JSON con **jsrender**; no se copian textos a mano dentro
 4. Elemento visual en SVG nativo interactivo (`viewBox` fluido, hover/focus, tooltips).
 5. Laboratorio / mini-simulador en Vanilla JS + enlaces oficiales (GeoGebra, PhET, Seeing Theory, RossmanChance, Stapplet, OnlineStatBook, BlueJ).
 6. Banco de actividades y autoevaluación con pistas y resolución (ver §11.1).
-7. Navegación `← Lección Anterior` / `Siguiente Lección →`, retorno al índice y pie institucional (`footer.js`).
+7. Pie institucional (`footer.js`). **Sin navegación al final**: las subpáginas no llevan botón de índice ni botones a la lección o aprendizaje anterior o siguiente (se navega con el header y la barra de secciones).
+
+### Diseño de las páginas de temática (estilo Aula Digital con colores UNAM)
+
+- **Hero** `.tema-hero[data-barras]`: degradado azul UNAM, filete oro de 5 px y barras que crecen (las pone `VistaTema.estructura()`).
+- **Barra de secciones** `#sec-nav`: se arma sola con cada `<section id data-nav="Texto">`, se pega debajo del header y marca la sección visible.
+- **Una tarjeta `.leccion` por aprendizaje** (`style="--c:color"`): cabecera de color con el símbolo o número y el aprendizaje literal (`data-aprendizaje`); su `--c` tiñe títulos, laboratorios y chips. Colores de conjuntos en Mat I: ℕ `#1565C0`, ℤ `#00838F`, ℚ `#2E7D32`, irracionales `#BF360C`, ℝ `#6A1B9A`.
+- Componentes: `.setdef` (definición del conjunto en grande), `.chipx` (ejemplos; `.no` = no pertenece), `.mbtn` (botón píldora), `.panel`, aparición al hacer scroll con `.revela`.
 
 ### 11.0 Regla general: animado, dinámico e interactivo (todas las materias y unidades)
 
