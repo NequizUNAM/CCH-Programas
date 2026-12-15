@@ -357,14 +357,14 @@
    "archivo": "materias/mat1/u1-02-representaciones-de-un-numero-racional-y-conversion.html",
    "numeracion": "1.2",
    "titulo": "Representaciones de un número racional y conversión entre sus equivalencias",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
@@ -372,8 +372,22 @@
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
      "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Diseño completo de 1.2 (estilo Aula con colores UNAM): visor sincronizado de las 4 representaciones (fracción, decimal con/sin periodo, porcentaje, área y recta numérica), tabla de referencia, Aprendizaje 7 (definiciones citadas, explorador interactivo de barra/círculo y ejemplo en contexto paso a paso), Aprendizaje 8 (reglas de tránsito incluyendo decimal periódico, conversor paso a paso, laboratorio en la recta numérica y enlaces PhET) y banco de 5 ejercicios sin guardado con ícono desplegable de resolución.",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Elemento visual e interactivo del círculo y barra (#lab-circulo, EJ06) estilo Cuadernillos: deslizadores de Numerador y Denominador, sectores circulares clicables (.pie-slice), barra unitaria, tarjetas .mini-grid y explicación por factorización prima del denominador.",
+     "aplicado": false
     }
-   ]
+   ],
+   "aprendizajes": {
+    "MAT1-U1-A07": "hecho",
+    "MAT1-U1-A08": "hecho"
+   }
   },
   {
    "orden": 5,

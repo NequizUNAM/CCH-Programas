@@ -400,3 +400,42 @@ button.chipx:hover{transform:translateY(-2px)}
 .divl__res{margin-top:.7rem;font-size:1.2rem;text-align:center;overflow-x:auto}
 @media (prefers-reduced-motion:reduce){.sub-rep,.divl--on,.divl__tabla tbody tr[data-anim],.divl__r--rep{animation:none!important}}
 .sub-rep .katex{font-size:1.45em}
+
+/* ===== MAT1 1.2 · Representaciones de un número racional y ejercicios ===== */
+.rep4-grid{display:grid;grid-template-columns:1fr;gap:.75rem;margin-top:.75rem}
+@media (min-width:576px){.rep4-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:992px){.rep4-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rep4-card{background:var(--blanco);border:2px solid var(--c,var(--unam-azul));border-top-width:5px;border-radius:14px;padding:.75rem .9rem;
+  display:flex;flex-direction:column;gap:.3rem;min-width:0;box-shadow:var(--sombra-sm)}
+.rep4-card__et{font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:color-mix(in srgb,var(--c) 85%,#000)}
+.rep4-card__val{font-size:1.35rem;font-weight:800;color:var(--c);min-height:2.4rem;display:flex;align-items:center;overflow-x:auto}
+.rep4-card__nota{font-size:.8rem;color:var(--texto-suave)}
+.pieza-todo{cursor:pointer;transition:fill .2s,stroke .2s,opacity .2s}
+.pieza-todo:hover{opacity:.85}
+.pieza-todo:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+.conv-in{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end}
+.conv-in[hidden]{display:none}
+.conv-resumen{margin:.5rem 0 .8rem}
+.reto-badge{display:inline-flex;align-items:center;min-height:44px;padding:.25rem .9rem;border-radius:999px;font-size:1.15rem;font-weight:800;
+  background:var(--pastel-crema);border:2px solid var(--oro);color:var(--unam-azul)}
+.ej-lista{display:grid;gap:1rem}
+.ej-card{border-color:var(--borde);background:var(--blanco);border-left:5px solid var(--c,var(--unam-azul))}
+.ej-card__cab{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem .75rem;align-items:start}
+@media (max-width:575px){.ej-card__cab{grid-template-columns:1fr auto}.ej-card__num{grid-column:1 / -1;justify-self:start}}
+.ej-card__num{background:var(--pastel-lavanda);color:var(--c,#880E4F);font-weight:800;font-size:.8rem;padding:.25rem .65rem;border-radius:999px;white-space:nowrap}
+.ej-card__enun{margin:0;font-weight:500;min-width:0}
+.btn-resp{min-width:44px;min-height:44px;border-radius:50%;border:1.5px solid var(--c,#880E4F);background:var(--blanco);color:var(--c,#880E4F);
+  display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;transition:background .15s,color .15s}
+.btn-resp:hover,.btn-resp[aria-expanded="true"]{background:var(--c,#880E4F);color:var(--blanco)}
+.ej-resp{margin-top:.75rem;padding:.75rem 1rem;border-radius:12px;background:var(--pastel-menta);border:1px solid var(--borde-menta);animation:pop .35s both}
+.ej-resp[hidden]{display:none}
+/* Elemento visual interactivo de círculo y barra (MAT1 1.2) */
+.pie-slice{transition:fill .25s ease,fill-opacity .25s ease}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.75rem}
+.mini-grid .cell{border:1px solid var(--borde);border-top:4px solid var(--unam-azul);border-radius:14px;padding:.6rem .8rem;background:var(--blanco);text-align:center;box-shadow:var(--sombra-sm)}
+.mini-grid .cell--frac{border-top-color:#2E7D32;background:var(--pastel-menta)}
+.mini-grid .cell--dec{border-top-color:#1565C0;background:var(--pastel-azul)}
+.mini-grid .cell--pct{border-top-color:#880E4F;background:var(--pastel-lavanda)}
+.mini-grid .cell small{display:block;font-size:.76rem;font-weight:700;color:var(--texto-suave);text-transform:uppercase;letter-spacing:.03em}
+.mini-grid .cell .sym{display:block;font-size:1.45rem;font-weight:800;color:var(--unam-azul);margin:.2rem 0}
+@media (prefers-reduced-motion:reduce){.pieza-todo,.ej-resp,.pie-slice{transition:none!important;animation:none!important}}

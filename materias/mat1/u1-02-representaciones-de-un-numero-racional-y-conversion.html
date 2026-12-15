@@ -5,13 +5,500 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1.2 Representaciones de un número racional y conversión entre sus equivalencias · Matemáticas I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="MAT1-U1-T02">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <!-- 1. Título de la unidad (literal, desde JSON) -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad 1</h1>
+        <p class="tema-hero__tema" data-tema-titulo>1.2 Representaciones de un número racional y conversión entre sus equivalencias</p>
+        <p class="tema-hero__sub" aria-label="Tres cuartos equivale a cero punto setenta y cinco y a setenta y cinco por ciento">¾ = 0.75 = 75 %</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+
+    <div class="contenedor pagina">
+      <!-- Panorama interactivo: un mismo número racional, cuatro representaciones -->
+      <section class="leccion revela" id="panorama" data-nav="Representaciones" style="--c:#002663" aria-labelledby="pan-t">
+        <div class="leccion__head">
+          <span class="leccion__num" aria-hidden="true">⇄</span>
+          <div>
+            <h2 class="leccion__tit" id="pan-t">Un mismo número racional, cuatro representaciones</h2>
+            <small>Fracción (parte de un todo) · Decimal (con y sin periodo) · Porcentaje · Representación gráfica</small>
+          </div>
+        </div>
+        <div class="leccion__body">
+          <p>Un mismo número racional puede escribirse y mostrarse de distintas maneras sin cambiar su valor. Elige un ejemplo o ajusta el numerador y el denominador para ver cómo se transforman simultáneamente sus cuatro representaciones.</p>
+
+          <article class="tarjeta tarjeta--lab" id="lab-visor">
+            <div class="cl-chips" role="group" aria-label="Ejemplos frecuentes">
+              <button type="button" class="chipx" data-visor="1/2">1/2</button>
+              <button type="button" class="chipx" data-visor="3/4">3/4</button>
+              <button type="button" class="chipx" data-visor="2/5">2/5</button>
+              <button type="button" class="chipx" data-visor="1/3">1/3 (periódico)</button>
+              <button type="button" class="chipx" data-visor="5/8">5/8</button>
+              <button type="button" class="chipx" data-visor="1/6">1/6 (mixto)</button>
+              <button type="button" class="chipx" data-visor="5/4">5/4 (125 %)</button>
+            </div>
+            <form class="lab-form" novalidate>
+              <label for="vis-p">Numerador p<input id="vis-p" type="number" min="0" max="24" step="1" value="3" inputmode="numeric"></label>
+              <label for="vis-q">Denominador q<input id="vis-q" type="number" min="1" max="12" step="1" value="4" inputmode="numeric"></label>
+              <button type="submit" class="btn-lab">Actualizar</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer</button>
+            </form>
+            <p class="lab-msg" role="alert"></p>
+
+            <div class="rep4-grid" aria-live="polite">
+              <div class="rep4-card" style="--c:#2E7D32">
+                <span class="rep4-card__et">1. Fracción (parte de un todo)</span>
+                <div class="rep4-card__val" data-out="frac"></div>
+                <small class="rep4-card__nota" data-out="frac-nota"></small>
+              </div>
+              <div class="rep4-card" style="--c:#1565C0">
+                <span class="rep4-card__et">2. Decimal</span>
+                <div class="rep4-card__val" data-out="dec"></div>
+                <small class="rep4-card__nota" data-out="dec-nota"></small>
+              </div>
+              <div class="rep4-card" style="--c:#EF6C00">
+                <span class="rep4-card__et">3. Porcentaje</span>
+                <div class="rep4-card__val" data-out="pct"></div>
+                <small class="rep4-card__nota" data-out="pct-nota"></small>
+              </div>
+              <div class="rep4-card" style="--c:#880E4F">
+                <span class="rep4-card__et">4. Valor en la recta</span>
+                <div class="rep4-card__val" data-out="recta-val"></div>
+                <small class="rep4-card__nota">Todas ocupan el mismo punto</small>
+              </div>
+            </div>
+
+            <div class="tarjetas tarjetas--2" style="margin-top:1rem">
+              <div class="panel">
+                <h3 class="h6 fw-bold mb-2">Modelo de área (barra y cuadrícula 10×10)</h3>
+                <svg class="lab-svg" data-svg="area" viewBox="0 0 640 210" role="img" aria-label="Representación gráfica del número racional como barra dividida y cuadrícula de cien partes"></svg>
+              </div>
+              <div class="panel">
+                <h3 class="h6 fw-bold mb-2">Recta numérica compartida</h3>
+                <svg class="lab-svg" data-svg="recta" viewBox="0 0 640 210" role="img" aria-label="Recta numérica con el mismo punto expresado en fracción, decimal y porcentaje"></svg>
+              </div>
+            </div>
+          </article>
+
+          <h3 class="seccion-titulo">Representación visual interactiva (círculo y barra)</h3>
+          <article class="tarjeta tarjeta--lab" id="lab-circulo">
+            <p>Ajusta los deslizadores (o haz clic directamente sobre las porciones del círculo) para observar cómo cambian la fracción, el decimal, el porcentaje y el área sombreada.</p>
+
+            <div class="row g-3 align-items-center">
+              <div class="col-md-5">
+                <div class="panel">
+                  <label for="circ-p" class="d-flex justify-content-between fw-bold mb-1" style="color:var(--unam-azul)">
+                    <span>Numerador</span><output id="circ-p-out" class="c-x">3</output>
+                  </label>
+                  <input id="circ-p" class="rango" type="range" min="0" max="24" step="1" value="3">
+                  <label for="circ-q" class="d-flex justify-content-between fw-bold mb-1" style="color:var(--unam-azul)">
+                    <span>Denominador</span><output id="circ-q-out" class="c-par">4</output>
+                  </label>
+                  <input id="circ-q" class="rango" type="range" min="1" max="12" step="1" value="4">
+                  <div class="d-flex flex-wrap gap-2 mt-2">
+                    <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer</button>
+                  </div>
+                </div>
+              </div>
+              <div class="col-md-7">
+                <div class="panel">
+                  <svg class="lab-svg" data-svg="pie" viewBox="0 0 520 220" role="img" aria-label="Representación circular y en barra de la fracción"></svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="mini-grid mt-3" aria-live="polite"></div>
+            <p class="cita tbl-porque mb-0 mt-2" aria-live="polite"></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= Aprendizaje 7 ================= -->
+      <section class="leccion revela" id="a7" data-nav="7. Representaciones" style="--c:#2E7D32" aria-labelledby="apr-7" data-aprendizaje-seccion="MAT1-U1-A07">
+        <div class="leccion__head">
+          <span class="leccion__num" aria-hidden="true">7</span>
+          <div>
+            <h2 class="leccion__apr" id="apr-7" data-aprendizaje="7">Aprendizaje 7</h2>
+            <small>Uso de las diversas representaciones en contexto</small>
+          </div>
+        </div>
+        <div class="leccion__body">
+          <div class="setdef" data-tex="\dfrac{p}{q} \;\longleftrightarrow\; \text{decimal (finito o periódico)} \;\longleftrightarrow\; \text{porcentaje } (\%) \;\longleftrightarrow\; \text{gráfica}" data-display></div>
+
+          <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+          <div class="tarjetas tarjetas--2">
+            <article class="tarjeta tarjeta--def">
+              <h3>Fracción (parte de un todo)</h3>
+              <blockquote class="def">«Una fracción se escribe <span data-tex="\tfrac{a}{b}"></span>, donde <span data-tex="b \neq 0"></span>, y <span data-tex="a"></span> es el numerador y <span data-tex="b"></span> es el denominador. El denominador indica cuántas partes iguales forman un entero y el numerador indica cuántas partes se consideran.»</blockquote>
+              <p>Si <span data-tex="0 \le a < b"></span> la fracción es <b>propia</b> (menor que 1 entero); si <span data-tex="a \ge b"></span> es <b>impropia</b> (1 entero o más, y puede escribirse como número mixto).</p>
+              <p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/4%3A_Fracciones/4.1%3A_Visualizar_fracciones_(Parte_1)" target="_blank" rel="noopener"><i>Prealgebra</i>, 4.1 «Visualizar fracciones»</a> (LibreTexts Español); RAE, «fracción».</p>
+            </article>
+
+            <article class="tarjeta tarjeta--def">
+              <h3>Decimal, con y sin periodo</h3>
+              <blockquote class="def">«Cada número racional se puede escribir tanto como una relación de enteros como como un decimal que se detiene o se repite.»</blockquote>
+              <ul class="mb-2">
+                <li><b>Decimal sin periodo (finito o exacto):</b> sus cifras decimales terminan, como <span data-tex="\tfrac{3}{4} = 0.75"></span> o <span data-tex="\tfrac{5}{8} = 0.625"></span>.</li>
+                <li><b>Decimal con periodo (periódico):</b> una cifra o bloque de cifras se repite indefinidamente. Se marca con una barra horizontal sobre el periodo: <span data-tex="\tfrac{1}{3} = 0.\overline{3}"></span> (puro) o <span data-tex="\tfrac{1}{6} = 0.1\overline{6}"></span> (mixto, con anteperiodo 1 y periodo 6).</li>
+              </ul>
+              <p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/05%3A_Decimales/5.05%3A_Decimales_y_Fracciones_(Parte_1)" target="_blank" rel="noopener"><i>Prealgebra</i>, 5.5</a> y <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/07%3A_Las_propiedades_de_los_n%C3%BAmeros_reales/7.01%3A_N%C3%BAmeros_racionales_e_irracionales" target="_blank" rel="noopener">7.1</a> (LibreTexts Español).</p>
+            </article>
+
+            <article class="tarjeta tarjeta--ctx">
+              <h3>Porcentaje</h3>
+              <blockquote class="def">«Un porcentaje es una proporción cuyo denominador es 100.»</blockquote>
+              <p>La palabra <i>por ciento</i> significa «por cada cien»: <span data-tex="35\% = \dfrac{35}{100} = 0.35"></span>. Es muy útil para comparar proporciones sobre una misma base de 100 (descuentos, encuestas, calificaciones o baterías).</p>
+              <p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/6%3A_Porcentaje/6.1%3A_Entender_por_ciento" target="_blank" rel="noopener"><i>Prealgebra</i>, 6.1 «Entender por ciento»</a> (LibreTexts Español); RAE, «porcentaje».</p>
+            </article>
+
+            <article class="tarjeta tarjeta--ctx">
+              <h3>Representación gráfica</h3>
+              <p>Un racional puede representarse mediante <b>modelos de área</b> (barras, círculos o cuadrículas divididos en partes iguales) y como un <b>punto en la recta numérica</b>.</p>
+              <p>Mientras los modelos de área muestran visualmente la relación <i>parte–todo</i>, la recta numérica permite ubicar y comparar cualquier representación (fracción, decimal o porcentaje) en una escala común.</p>
+              <p class="cita">Programa de Estudio de Matemáticas I (2024), Unidad 1, estrategias sugeridas.</p>
+            </article>
+          </div>
+
+          <!-- Exploración interactiva: construir fracciones tocando las piezas -->
+          <h3 class="seccion-titulo">Explora: construye parte de un todo y obsérvalo en la recta</h3>
+          <article class="tarjeta tarjeta--lab" id="lab-todo">
+            <p>Elige en cuántas partes iguales se divide cada unidad (<span class="c-par">q</span>), cambia entre barra o círculo y <b>haz clic sobre las piezas</b> (o ajusta <span class="c-x">p</span>) para observar cómo cambian todas las representaciones.</p>
+            <div class="lab-form">
+              <label for="todo-p">Partes tomadas p<input id="todo-p" type="number" min="0" max="24" step="1" value="5" inputmode="numeric"></label>
+              <label for="todo-q">Partes por unidad q<input id="todo-q" type="number" min="1" max="12" step="1" value="8" inputmode="numeric"></label>
+              <div class="d-flex flex-wrap gap-2 align-items-end">
+                <button type="button" class="mbtn on" data-forma="barra" aria-pressed="true">Barra</button>
+                <button type="button" class="mbtn" data-forma="circulo" aria-pressed="false">Círculo</button>
+                <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer</button>
+              </div>
+            </div>
+            <p class="lab-msg" role="alert"></p>
+            <svg class="lab-svg" viewBox="0 0 640 250" role="img" aria-label="Modelo gráfico interactivo de parte de un todo y recta numérica">
+              <g data-g="fig"></g><g data-g="recta"></g>
+            </svg>
+            <div class="sub-reps" aria-live="polite"></div>
+          </article>
+
+          <!-- Ejemplo interactivo paso a paso en contexto -->
+          <h3 class="seccion-titulo">Ejemplo interactivo: encuesta en el plantel (uso de representaciones en contexto)</h3>
+          <article class="tarjeta tarjeta--lab" id="lab-ej7">
+            <p><b>Propuesta inicial:</b> en una encuesta a <span class="c-par">40</span> estudiantes del CCH Oriente, <span class="c-par">28</span> llegan en transporte público. Expresa esa parte en sus diferentes representaciones y ubícala en la recta numérica. Cambia los datos para probar otro caso.</p>
+            <form class="lab-form" novalidate>
+              <label for="ej7-parte">Estudiantes (parte)<input id="ej7-parte" type="number" min="0" max="500" step="1" value="28" inputmode="numeric"></label>
+              <label for="ej7-total">Encuestados (total)<input id="ej7-total" type="number" min="1" max="500" step="1" value="40" inputmode="numeric"></label>
+              <button type="submit" class="btn-lab">Resolver</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button>
+            </form>
+            <p class="lab-msg" role="alert"></p>
+            <svg class="lab-svg" viewBox="0 0 640 190" role="img" aria-label="Barra porcentual y recta numérica de la encuesta">
+              <g data-g="barra"></g><g data-g="recta"></g>
+            </svg>
+            <div class="pasos">
+              <div class="pasos__barra">
+                <button type="button" class="btn-lab btn-lab--sec" data-paso="prev">◀ Anterior</button>
+                <button type="button" class="btn-lab" data-paso="next">Siguiente ▶</button>
+                <button type="button" class="btn-lab btn-lab--sec" data-paso="play">⏵ Reproducir</button>
+                <span class="pasos__contador" aria-live="polite"></span>
+              </div>
+              <ol></ol>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= Aprendizaje 8 ================= -->
+      <section class="leccion revela" id="a8" data-nav="8. Conversión" style="--c:#1565C0" aria-labelledby="apr-8" data-aprendizaje-seccion="MAT1-U1-A08">
+        <div class="leccion__head">
+          <span class="leccion__num" aria-hidden="true">8</span>
+          <div>
+            <h2 class="leccion__apr" id="apr-8" data-aprendizaje="8">Aprendizaje 8</h2>
+            <small>Transitar entre fracción, decimal, porcentaje y gráfica</small>
+          </div>
+        </div>
+        <div class="leccion__body">
+          <h3 class="seccion-titulo">Reglas de tránsito entre representaciones</h3>
+          <div class="tarjetas tarjetas--2">
+            <article class="tarjeta tarjeta--def">
+              <h3>De fracción a decimal y porcentaje</h3>
+              <ol class="mb-2">
+                <li><b>Fracción → Decimal:</b> divide el numerador entre el denominador (<span data-tex="\tfrac{p}{q} = p \div q"></span>). Si el residuo llega a 0, el decimal es finito; si un residuo se repite, aparece el periodo.</li>
+                <li><b>Decimal → Porcentaje:</b> multiplica por 100 (recorre el punto decimal dos lugares a la derecha) y agrega <span data-tex="\%"></span>.</li>
+              </ol>
+              <div data-tex="\dfrac{3}{8} \;\xrightarrow{\;3 \div 8\;}\; 0.375 \;\xrightarrow{\;\times 100\;}\; 37.5\%" data-display></div>
+              <p class="cita">OpenStax, <i>Prealgebra</i>, 5.5 y 6.1.</p>
+            </article>
+
+            <article class="tarjeta tarjeta--def">
+              <h3>De porcentaje o decimal finito a fracción</h3>
+              <ol class="mb-2">
+                <li><b>Porcentaje → Decimal:</b> divide entre 100 (dos lugares a la izquierda).</li>
+                <li><b>Porcentaje o decimal finito → Fracción:</b> escribe sobre una potencia de 10 (<span data-tex="10, 100, 1000\dots"></span>) y simplifica dividiendo entre el máximo común divisor (MCD).</li>
+              </ol>
+              <div data-tex="35\% = \dfrac{35}{100} = \dfrac{35 \div 5}{100 \div 5} = \dfrac{7}{20}" data-display></div>
+              <p class="cita">OpenStax, <i>Prealgebra</i>, 6.1.</p>
+            </article>
+          </div>
+
+          <div class="tarjetas" style="margin-top:1rem">
+            <article class="tarjeta tarjeta--ej">
+              <h3>¿Cómo convertir un decimal periódico a fracción?</h3>
+              <p>Para eliminar las infinitas cifras que se repiten, se multiplica el número por una potencia de 10 y se resta:</p>
+              <div class="tarjetas tarjetas--2">
+                <div>
+                  <p class="fw-bold mb-1">Caso puro: <span data-tex="x = 0.\overline{3}"></span></p>
+                  <div data-tex="\begin{aligned} 10x &= 3.\overline{3} \\ -\;\; x &= 0.\overline{3} \\ \hline 9x &= 3 \;\Longrightarrow\; x = \dfrac{3}{9} = \dfrac{1}{3} \end{aligned}" data-display></div>
+                </div>
+                <div>
+                  <p class="fw-bold mb-1">Caso mixto: <span data-tex="x = 0.1\overline{6}"></span></p>
+                  <div data-tex="\begin{aligned} 100x &= 16.\overline{6} \\ -\; 10x &= \phantom{1}1.\overline{6} \\ \hline 90x &= 15 \;\Longrightarrow\; x = \dfrac{15}{90} = \dfrac{1}{6} \end{aligned}" data-display></div>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Ejemplo interactivo: Conversor paso a paso -->
+          <h3 class="seccion-titulo">Ejemplo interactivo: conversor paso a paso</h3>
+          <article class="tarjeta tarjeta--lab" id="lab-conv">
+            <p><b>Propuesta inicial:</b> convierte <span class="c-par">0.35</span> a fracción irreducible y porcentaje. Cambia el formato de entrada (fracción, decimal con o sin periodo, o porcentaje) o prueba uno de los botones.</p>
+            <div class="d-flex flex-wrap gap-2 mb-2" role="tablist" aria-label="Formato de entrada">
+              <button type="button" class="mbtn" data-modo="frac" role="tab" aria-selected="false">Desde Fracción</button>
+              <button type="button" class="mbtn on" data-modo="dec" role="tab" aria-selected="true">Desde Decimal</button>
+              <button type="button" class="mbtn" data-modo="pct" role="tab" aria-selected="false">Desde Porcentaje</button>
+            </div>
+            <div class="cl-chips">
+              <button type="button" class="chipx" data-preset="dec:0.35">0.35</button>
+              <button type="button" class="chipx" data-preset="frac:3/8">3/8</button>
+              <button type="button" class="chipx" data-preset="dec:0.(3)">0.(3)</button>
+              <button type="button" class="chipx" data-preset="dec:0.1(6)">0.1(6)</button>
+              <button type="button" class="chipx" data-preset="pct:62.5">62.5 %</button>
+              <button type="button" class="chipx" data-preset="pct:125">125 %</button>
+            </div>
+            <form class="lab-form" novalidate>
+              <div class="conv-in" data-grupo="frac" hidden>
+                <label for="conv-p">Numerador p<input id="conv-p" type="number" min="-999" max="999" step="1" value="3" inputmode="numeric"></label>
+                <label for="conv-q">Denominador q<input id="conv-q" type="number" min="1" max="100" step="1" value="8" inputmode="numeric"></label>
+              </div>
+              <div class="conv-in" data-grupo="dec">
+                <label for="conv-dec">Decimal (usa paréntesis para el periodo, ej. 0.(3) o 0.1(6))<input id="conv-dec" class="cl-in" type="text" value="0.35" autocomplete="off" spellcheck="false"></label>
+              </div>
+              <div class="conv-in" data-grupo="pct" hidden>
+                <label for="conv-pct">Porcentaje (%)<input id="conv-pct" type="number" min="0" max="500" step="any" value="62.5" inputmode="decimal"></label>
+              </div>
+              <button type="submit" class="btn-lab">Convertir paso a paso</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button>
+            </form>
+            <p class="lab-msg" role="alert"></p>
+
+            <div class="conv-resumen" aria-live="polite"></div>
+
+            <svg class="lab-svg" viewBox="0 0 640 160" role="img" aria-label="Cuadrícula de 100 partes y recta numérica del valor convertido">
+              <g data-g="grid"></g><g data-g="recta"></g>
+            </svg>
+
+            <div class="pasos">
+              <div class="pasos__barra">
+                <button type="button" class="btn-lab btn-lab--sec" data-paso="prev">◀ Anterior</button>
+                <button type="button" class="btn-lab" data-paso="next">Siguiente ▶</button>
+                <button type="button" class="btn-lab btn-lab--sec" data-paso="play">⏵ Reproducir</button>
+                <span class="pasos__contador" aria-live="polite"></span>
+              </div>
+              <ol></ol>
+            </div>
+          </article>
+
+          <!-- Laboratorio: ubicar equivalencias en la recta numérica -->
+          <h3 class="seccion-titulo">Laboratorio: ubica distintas representaciones en la recta numérica</h3>
+          <article class="tarjeta tarjeta--lab" id="lab-recta-eq">
+            <p>Mueve el deslizador (o elige un reto) para ubicar el punto en la recta numérica entre <span data-tex="0"></span> y <span data-tex="1"></span>, y comprueba cuándo coinciden la fracción, el decimal y el porcentaje.</p>
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+              <span class="fw-bold">Objetivo:</span>
+              <span class="reto-badge" data-out="objetivo" aria-live="polite"></span>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="nuevo">Otro reto</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer</button>
+            </div>
+            <label for="req-rango" class="d-block fw-bold" style="color:var(--unam-azul)">
+              Posición en la recta: <output id="req-val" class="c-sol">0.50</output>
+            </label>
+            <input id="req-rango" class="rango" type="range" min="0" max="100" step="1" value="50">
+            <svg class="lab-svg" viewBox="0 0 640 175" role="img" aria-label="Recta numérica de 0 a 1 con el objetivo y la posición elegida"></svg>
+            <p class="lab-msg" aria-live="polite"></p>
+          </article>
+
+          <h3 class="seccion-titulo">Simuladores externos recomendados</h3>
+          <div class="tarjetas tarjetas--2">
+            <article class="tarjeta tarjeta--ctx">
+              <h3>PhET: Fracciones: Intro</h3>
+              <p>Construye fracciones con modelos de área y ubícalas de inmediato en la recta numérica.</p>
+              <p><a class="btn-lab btn-lab--sec d-inline-flex align-items-center text-decoration-none" href="https://phet.colorado.edu/sims/html/fractions-intro/latest/fractions-intro_es.html" target="_blank" rel="noopener">Abrir simulador PhET <i class="bi bi-box-arrow-up-right ms-2" aria-hidden="true"></i></a></p>
+            </article>
+            <article class="tarjeta tarjeta--ctx">
+              <h3>PhET: Fracciones: Igualdades</h3>
+              <p>Empareja representaciones gráficas y fracciones equivalentes en distintos niveles de reto.</p>
+              <p><a class="btn-lab btn-lab--sec d-inline-flex align-items-center text-decoration-none" href="https://phet.colorado.edu/sims/html/fractions-equality/latest/fractions-equality_es.html" target="_blank" rel="noopener">Abrir simulador PhET <i class="bi bi-box-arrow-up-right ms-2" aria-hidden="true"></i></a></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Bloque 6: Actividades y autoevaluación ================= -->
+      <section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="ej-t">
+        <div class="leccion__head">
+          <span class="leccion__num" aria-hidden="true">✎</span>
+          <div>
+            <h2 class="leccion__tit" id="ej-t">Actividades y autoevaluación</h2>
+            <small>Pon en práctica tus conversiones. Tus respuestas no se guardan al recargar; usa el ícono para ver o ocultar la resolución paso a paso.</small>
+          </div>
+        </div>
+        <div class="leccion__body">
+          <div class="ej-lista" id="banco-ejercicios">
+            <!-- Ejercicio 1 -->
+            <article class="tarjeta ej-card" data-ej="pr1">
+              <div class="ej-card__cab">
+                <span class="ej-card__num">Ejercicio 1</span>
+                <p class="ej-card__enun">En un grupo de <span data-tex="25"></span> estudiantes, <span data-tex="18"></span> entregaron la práctica a tiempo. ¿Qué <b>porcentaje</b> y qué <b>decimal</b> representan?</p>
+                <button type="button" class="btn-resp" aria-expanded="false" aria-controls="resp-pr1" aria-label="Mostrar respuesta del ejercicio 1" title="Mostrar respuesta">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="lab-form">
+                <label for="pr1-dec">Decimal<input id="pr1-dec" type="text" placeholder="ej. 0.72" autocomplete="off"></label>
+                <label for="pr1-pct">Porcentaje (%)<input id="pr1-pct" type="text" placeholder="ej. 72" autocomplete="off"></label>
+                <button type="button" class="btn-lab" data-accion="comprobar">Comprobar</button>
+                <button type="button" class="btn-lab btn-lab--sec" data-accion="reiniciar">Reiniciar</button>
+              </div>
+              <p class="lab-msg" aria-live="polite"></p>
+              <div class="ej-resp" id="resp-pr1" hidden>
+                <p class="fw-bold mb-1">Resolución paso a paso:</p>
+                <div data-tex="\dfrac{18}{25} = \dfrac{18 \times 4}{25 \times 4} = \dfrac{72}{100} = \color{#1565C0}{0.72} = \color{#880E4F}{72\%}" data-display></div>
+              </div>
+            </article>
+
+            <!-- Ejercicio 2 -->
+            <article class="tarjeta ej-card" data-ej="pr2">
+              <div class="ej-card__cab">
+                <span class="ej-card__num">Ejercicio 2</span>
+                <p class="ej-card__enun">Convierte el decimal periódico <span data-tex="0.\overline{6}"></span> a su <b>fracción irreducible</b> (en la forma <span data-tex="p/q"></span>).</p>
+                <button type="button" class="btn-resp" aria-expanded="false" aria-controls="resp-pr2" aria-label="Mostrar respuesta del ejercicio 2" title="Mostrar respuesta">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="lab-form">
+                <label for="pr2-p">Numerador p<input id="pr2-p" type="number" step="1" placeholder="p" inputmode="numeric"></label>
+                <label for="pr2-q">Denominador q<input id="pr2-q" type="number" step="1" placeholder="q" inputmode="numeric"></label>
+                <button type="button" class="btn-lab" data-accion="comprobar">Comprobar</button>
+                <button type="button" class="btn-lab btn-lab--sec" data-accion="reiniciar">Reiniciar</button>
+              </div>
+              <p class="lab-msg" aria-live="polite"></p>
+              <div class="ej-resp" id="resp-pr2" hidden>
+                <p class="fw-bold mb-1">Resolución paso a paso:</p>
+                <div data-tex="10x = 6.\overline{6},\;\; x = 0.\overline{6} \;\Longrightarrow\; 9x = 6 \;\Longrightarrow\; x = \dfrac{6}{9} = \color{#880E4F}{\dfrac{2}{3}}" data-display></div>
+              </div>
+            </article>
+
+            <!-- Ejercicio 3 -->
+            <article class="tarjeta ej-card" data-ej="pr3">
+              <div class="ej-card__cab">
+                <span class="ej-card__num">Ejercicio 3</span>
+                <p class="ej-card__enun">Una memoria USB tiene ocupado el <span data-tex="12.5\%"></span> de su capacidad. Exprésalo como <b>decimal</b> y como <b>fracción irreducible</b>.</p>
+                <button type="button" class="btn-resp" aria-expanded="false" aria-controls="resp-pr3" aria-label="Mostrar respuesta del ejercicio 3" title="Mostrar respuesta">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="lab-form">
+                <label for="pr3-dec">Decimal<input id="pr3-dec" type="text" placeholder="ej. 0.125" autocomplete="off"></label>
+                <label for="pr3-p">Numerador p<input id="pr3-p" type="number" step="1" placeholder="p" inputmode="numeric"></label>
+                <label for="pr3-q">Denominador q<input id="pr3-q" type="number" step="1" placeholder="q" inputmode="numeric"></label>
+                <button type="button" class="btn-lab" data-accion="comprobar">Comprobar</button>
+                <button type="button" class="btn-lab btn-lab--sec" data-accion="reiniciar">Reiniciar</button>
+              </div>
+              <p class="lab-msg" aria-live="polite"></p>
+              <div class="ej-resp" id="resp-pr3" hidden>
+                <p class="fw-bold mb-1">Resolución paso a paso:</p>
+                <div data-tex="12.5\% = \dfrac{12.5}{100} = \color{#1565C0}{0.125} = \dfrac{125}{1000} = \color{#880E4F}{\dfrac{1}{8}}" data-display></div>
+              </div>
+            </article>
+
+            <!-- Ejercicio 4 -->
+            <article class="tarjeta ej-card" data-ej="pr4">
+              <div class="ej-card__cab">
+                <span class="ej-card__num">Ejercicio 4</span>
+                <p class="ej-card__enun">De los siguientes números racionales: <span data-tex="\dfrac{3}{5}"></span>, <span data-tex="65\%"></span> y <span data-tex="0.62"></span>, ¿cuál queda <b>más a la derecha</b> en la recta numérica?</p>
+                <button type="button" class="btn-resp" aria-expanded="false" aria-controls="resp-pr4" aria-label="Mostrar respuesta del ejercicio 4" title="Mostrar respuesta">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="lab-form">
+                <label for="pr4-sel">El mayor es
+                  <select id="pr4-sel">
+                    <option value="">Elige una opción…</option>
+                    <option value="3/5">3/5</option>
+                    <option value="65%">65 %</option>
+                    <option value="0.62">0.62</option>
+                  </select>
+                </label>
+                <button type="button" class="btn-lab" data-accion="comprobar">Comprobar</button>
+                <button type="button" class="btn-lab btn-lab--sec" data-accion="reiniciar">Reiniciar</button>
+              </div>
+              <p class="lab-msg" aria-live="polite"></p>
+              <div class="ej-resp" id="resp-pr4" hidden>
+                <p class="fw-bold mb-1">Resolución paso a paso:</p>
+                <div data-tex="\dfrac{3}{5} = 0.60,\qquad 0.62 = 0.62,\qquad 65\% = \color{#880E4F}{0.65}" data-display></div>
+                <p class="mb-0">Al pasarlos todos a decimal se observa que <span data-tex="0.60 < 0.62 < 0.65"></span>, por lo que <span data-tex="65\%"></span> está más a la derecha.</p>
+              </div>
+            </article>
+
+            <!-- Ejercicio 5 -->
+            <article class="tarjeta ej-card" data-ej="pr5">
+              <div class="ej-card__cab">
+                <span class="ej-card__num">Ejercicio 5</span>
+                <p class="ej-card__enun">En una barra de progreso dividida en <span data-tex="8"></span> bloques iguales, están iluminados <span data-tex="6"></span> bloques. ¿Qué <b>fracción simplificada</b> y qué <b>porcentaje</b> representan la parte iluminada?</p>
+                <button type="button" class="btn-resp" aria-expanded="false" aria-controls="resp-pr5" aria-label="Mostrar respuesta del ejercicio 5" title="Mostrar respuesta">
+                  <i class="bi bi-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+              <div class="lab-form">
+                <label for="pr5-p">Numerador p<input id="pr5-p" type="number" step="1" placeholder="p" inputmode="numeric"></label>
+                <label for="pr5-q">Denominador q<input id="pr5-q" type="number" step="1" placeholder="q" inputmode="numeric"></label>
+                <label for="pr5-pct">Porcentaje (%)<input id="pr5-pct" type="text" placeholder="ej. 75" autocomplete="off"></label>
+                <button type="button" class="btn-lab" data-accion="comprobar">Comprobar</button>
+                <button type="button" class="btn-lab btn-lab--sec" data-accion="reiniciar">Reiniciar</button>
+              </div>
+              <p class="lab-msg" aria-live="polite"></p>
+              <div class="ej-resp" id="resp-pr5" hidden>
+                <p class="fw-bold mb-1">Resolución paso a paso:</p>
+                <div data-tex="\dfrac{6}{8} = \dfrac{6 \div 2}{8 \div 2} = \color{#2E7D32}{\dfrac{3}{4}} = 0.75 = \color{#880E4F}{75\%}" data-display></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= Fuentes ================= -->
+      <section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t">
+        <h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3>
+        <ol class="fuentes">
+          <li>ENCCH-UNAM. <i>Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a IV</i>. Primera edición, julio de 2024. Unidad 1, carta descriptiva.</li>
+          <li>Real Academia Española. <a href="https://dle.rae.es/fracci%C3%B3n" target="_blank" rel="noopener"><i>Diccionario de la lengua española</i>, «fracción»</a> y <a href="https://dle.rae.es/porcentaje" target="_blank" rel="noopener">«porcentaje»</a>.</li>
+          <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/4%3A_Fracciones/4.1%3A_Visualizar_fracciones_(Parte_1)" target="_blank" rel="noopener">OpenStax, <i>Prealgebra</i>, 4.1 «Visualizar fracciones (Parte 1)»</a>.</li>
+          <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/05%3A_Decimales/5.05%3A_Decimales_y_Fracciones_(Parte_1)" target="_blank" rel="noopener">OpenStax, <i>Prealgebra</i>, 5.5 «Decimales y fracciones (Parte 1)»</a>.</li>
+          <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/6%3A_Porcentaje/6.1%3A_Entender_por_ciento" target="_blank" rel="noopener">OpenStax, <i>Prealgebra</i>, 6.1 «Entender por ciento»</a>.</li>
+          <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/07%3A_Las_propiedades_de_los_n%C3%BAmeros_reales/7.01%3A_N%C3%BAmeros_racionales_e_irracionales" target="_blank" rel="noopener">OpenStax, <i>Prealgebra</i>, 7.1 «Números racionales e irracionales»</a>.</li>
+          <li>PhET Interactive Simulations (Universidad de Colorado). <a href="https://phet.colorado.edu/sims/html/fractions-intro/latest/fractions-intro_es.html" target="_blank" rel="noopener"><i>Fracciones: Intro</i></a> y <a href="https://phet.colorado.edu/sims/html/fractions-equality/latest/fractions-equality_es.html" target="_blank" rel="noopener"><i>Fracciones: Igualdades</i></a>.</li>
+        </ol>
+      </section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +512,6 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/mat1-u1-t02.js"></script>
 </body>
 </html>
