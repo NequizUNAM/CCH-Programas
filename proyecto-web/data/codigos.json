@@ -1,0 +1,43 @@
+{
+  "version": "1.0",
+  "nota_control": "Catálogo COD-U#-# visible y claves internas CIB1/CIB2 ocultas conforme a 0056.5",
+  "codigos": [
+    {
+      "id": "COD-U3-01",
+      "clave_interna": "CIB1-U3-T6-COD01",
+      "asignatura": "cibernetica-1",
+      "archivo_html": "u3-06-lenguaje-java-entorno-entrada-datos.html",
+      "titulo": "Lectura de datos y cálculo de promedio en consola con Scanner",
+      "entorno": "consola",
+      "archivos": [
+        {
+          "nombre_archivo": "PromedioConsola.java",
+          "lenguaje": "java",
+          "codigo": "import java.util.Scanner;\n\npublic class PromedioConsola {\n\tpublic static void main(String[] args) {\n\t\tScanner entrada = new Scanner(System.in);\n\t\tSystem.out.print(\"Ingresa la primera calificación: \");\n\t\tdouble c1 = entrada.nextDouble();\n\t\tSystem.out.print(\"Ingresa la segunda calificación: \");\n\t\tdouble c2 = entrada.nextDouble();\n\t\tdouble promedio = (c1 + c2) / 2.0;\n\t\tSystem.out.printf(\"Promedio semestral: %.2f%n\", promedio);\n\t\tentrada.close();\n\t}\n}"
+        }
+      ],
+      "salida_esperada": "Ingresa la primera calificación: 8.5\nIngresa la segunda calificación: 9.5\nPromedio semestral: 9.00"
+    },
+    {
+      "id": "COD-U1-01",
+      "clave_interna": "CIB2-U1-T4-COD01",
+      "asignatura": "cibernetica-2",
+      "archivo_html": "u1-04-arquitectura-mvc-instanciacion.html",
+      "titulo": "Clase Modelo encapsulada y Controlador en consola (Arquitectura MVC)",
+      "entorno": "consola",
+      "archivos": [
+        {
+          "nombre_archivo": "Estudiante.java",
+          "lenguaje": "java",
+          "codigo": "public class Estudiante {\n\tprivate String nombre;\n\tprivate double promedio;\n\n\tpublic Estudiante(String nombre, double promedio) {\n\t\tthis.nombre = nombre;\n\t\tsetPromedio(promedio);\n\t}\n\n\tpublic String getNombre() {\n\t\treturn nombre;\n\t}\n\n\tpublic double getPromedio() {\n\t\treturn promedio;\n\t}\n\n\tpublic void setPromedio(double promedio) {\n\t\tif (promedio >= 0.0 && promedio <= 10.0) {\n\t\t\tthis.promedio = promedio;\n\t\t}\n\t}\n}"
+        },
+        {
+          "nombre_archivo": "ControladorConsola.java",
+          "lenguaje": "java",
+          "codigo": "public class ControladorConsola {\n\tpublic static void main(String[] args) {\n\t\tEstudiante alumno = new Estudiante(\"Ana López\", 9.4);\n\t\tSystem.out.println(\"Estudiante: \" + alumno.getNombre());\n\t\tSystem.out.println(\"Promedio validado: \" + alumno.getPromedio());\n\t}\n}"
+        }
+      ],
+      "salida_esperada": "Estudiante: Ana López\nPromedio validado: 9.4"
+    }
+  ]
+}

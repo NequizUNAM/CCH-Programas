@@ -1,0 +1,243 @@
+{
+  "asignatura_id": "matematicas-4",
+  "clave_interna": "MAT4-PROGRAMA-2024",
+  "titulo": "Matemáticas IV",
+  "plan_estudios": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+  "institucion": "Universidad Nacional Autónoma de México (UNAM) — Escuela Nacional Colegio de Ciencias y Humanidades (ENCCH)",
+  "area": "Área de Matemáticas",
+  "semestre": "Cuarto semestre (tronco común)",
+  "horas_totales": 80,
+  "autor": "Prof. Pedro Ernesto Nequiz Medina — CCH Plantel Oriente | NEQUIZ",
+  "propositos_generales": [
+    "Reafirmará los conceptos de variables independiente y dependiente para formular expresiones algebraicas que las relacionen.",
+    "Recuperará la noción de función para llegar a su formalización como una regla de correspondencia que asocia a cada elemento de la primera variable un único elemento de la segunda variable.",
+    "Modelará diversas situaciones que involucran variación mediante funciones polinomiales, racionales, con radicales, exponenciales, logarítmicas y trigonométricas, transitando entre sus registros verbal, tabular, algebraico y gráfico.",
+    "Analizará la relación entre los parámetros de las expresiones analíticas de distintos tipos de funciones y sus gráficas correspondientes."
+  ],
+  "unidades": [
+    {
+      "numero": 1,
+      "titulo": "Noción del concepto de función y funciones polinomiales",
+      "horas": 25,
+      "proposito": "Al finalizar la unidad, el alumnado estudiará el concepto de función, la notación funcional, así como la distinción entre variables dependiente e independiente; transitará entre las representaciones tabular, gráfica, algebraica y de lenguaje natural de las funciones polinomiales, analizando su comportamiento y utilizándolas para resolver problemas en diferentes contextos.",
+      "paginas": [
+        {
+          "orden": "1.1",
+          "archivo": "u1-01-relacion-funcion-dominio-codominio-rango.html",
+          "clave_interna": "MAT4-U1-T1",
+          "titulo": "Relación, noción generalizada de función, dominio, codominio y rango",
+          "aprendizajes": [
+            "1. Distingue entre relaciones y funciones, diferencia dominio, codominio y rango y utiliza múltiples registros de representación."
+          ],
+          "tematica": [
+            "Relación, función, regla de correspondencia, dominio, codominio y rango"
+          ]
+        },
+        {
+          "orden": "1.2",
+          "archivo": "u1-02-funciones-polinomiales-notacion-intervalos.html",
+          "clave_interna": "MAT4-U1-T2",
+          "titulo": "Funciones polinomiales, notación funcional e intervalos",
+          "aprendizajes": [
+            "2. Caracteriza funciones polinomiales, emplea la notación funcional f(x) y representa dominio y rango mediante intervalos."
+          ],
+          "tematica": [
+            "Funciones polinomiales, notación funcional f(x) y notación de intervalos"
+          ]
+        },
+        {
+          "orden": "1.3",
+          "archivo": "u1-03-division-sintetica-teoremas-ceros-polinomio.html",
+          "clave_interna": "MAT4-U1-T3",
+          "titulo": "División sintética y teoremas del residuo, del factor y raíces racionales",
+          "aprendizajes": [
+            "3. Aplica división sintética y los teoremas del residuo, del factor, fundamental del álgebra y de raíces racionales para hallar ceros."
+          ],
+          "tematica": [
+            "División sintética, teoremas polinomiales y multiplicidad de raíces"
+          ]
+        },
+        {
+          "orden": "1.4",
+          "archivo": "u1-04-grafica-funciones-polinomiales-aplicaciones.html",
+          "clave_interna": "MAT4-U1-T4",
+          "titulo": "Gráfica de funciones polinomiales y problemas de aplicación",
+          "aprendizajes": [
+            "4. Bosqueja gráficas polinomiales a partir de ceros y comportamiento extremo y modela problemas de variación y volumen."
+          ],
+          "tematica": [
+            "Comportamiento extremo, bosquejo gráfico de polinomios y aplicaciones"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Funciones racionales y funciones con radicales",
+      "horas": 15,
+      "proposito": "Al finalizar la unidad, el alumnado modelará algunas situaciones que dan lugar a funciones racionales y con radicales, a través del planteamiento de problemas diversos, identificando dominios, rangos, asíntotas, bosquejando sus gráficas y relacionando estas características con la problemática planteada para resolverla.",
+      "paginas": [
+        {
+          "orden": "2.1",
+          "archivo": "u2-01-funciones-racionales-variacion-inversa.html",
+          "clave_interna": "MAT4-U2-T1",
+          "titulo": "Funciones racionales y situaciones de variación inversa",
+          "aprendizajes": [
+            "1. Analiza el comportamiento de funciones racionales f(x) = p(x)/q(x) y fenómenos de variación inversamente proporcional."
+          ],
+          "tematica": [
+            "Variación inversa y funciones racionales f(x) = p(x)/q(x)"
+          ]
+        },
+        {
+          "orden": "2.2",
+          "archivo": "u2-02-elementos-grafica-funciones-racionales.html",
+          "clave_interna": "MAT4-U2-T2",
+          "titulo": "Elementos y gráfica de funciones racionales (asíntotas y huecos)",
+          "aprendizajes": [
+            "2. Determina dominio, ceros, asíntotas verticales, asíntota horizontal, discontinuidades removibles (huecos) y rango."
+          ],
+          "tematica": [
+            "Asíntotas verticales y horizontales, huecos, dominio y Curva de Agnesi"
+          ]
+        },
+        {
+          "orden": "2.3",
+          "archivo": "u2-03-funciones-racionales-aplicaciones.html",
+          "clave_interna": "MAT4-U2-T3",
+          "titulo": "Problemas de aplicación de funciones racionales",
+          "aprendizajes": [
+            "3. Resuelve problemas aplicados en física, química y circuitos mediante funciones racionales."
+          ],
+          "tematica": [
+            "Modelación con funciones racionales (Boyle, Coulomb, Ohm, concentraciones)"
+          ]
+        },
+        {
+          "orden": "2.4",
+          "archivo": "u2-04-funciones-con-radicales-elementos-aplicaciones.html",
+          "clave_interna": "MAT4-U2-T4",
+          "titulo": "Funciones con radicales: elementos, gráfica y aplicaciones",
+          "aprendizajes": [
+            "4. Determina ceros, dominio y rango, grafica funciones con radicales y resuelve problemas contextualizados."
+          ],
+          "tematica": [
+            "Funciones radicales f(x) = √(ax ± b) y f(x) = √(ax² + bx + c), dominio y gráfica"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "Funciones exponenciales y logarítmicas",
+      "horas": 20,
+      "proposito": "Al finalizar la unidad, el alumnado utilizará las funciones exponencial y logarítmica para analizar e interpretar distintas situaciones o fenómenos de la naturaleza, retomando los conceptos de dominio y rango, así como el análisis de las relaciones entre los parámetros de estas funciones y su representación gráfica, para modelar y resolver problemas en diferentes contextos.",
+      "paginas": [
+        {
+          "orden": "3.1",
+          "archivo": "u3-01-funciones-exponenciales-crecimiento-decaimiento.html",
+          "clave_interna": "MAT4-U3-T1",
+          "titulo": "Crecimiento y decaimiento exponencial f(x) = abˣ",
+          "aprendizajes": [
+            "1. Identifica fenómenos de crecimiento y decaimiento exponencial y analiza los parámetros a y b en f(x) = abˣ."
+          ],
+          "tematica": [
+            "Crecimiento y decaimiento exponencial f(x) = abˣ y asíntota horizontal"
+          ]
+        },
+        {
+          "orden": "3.2",
+          "archivo": "u3-02-funcion-exponencial-base-e-aplicaciones.html",
+          "clave_interna": "MAT4-U3-T2",
+          "titulo": "Función exponencial natural base e y aplicaciones",
+          "aprendizajes": [
+            "2. Determina dominio, rango y gráfica de f(x) = ae^(kx) y resuelve problemas de interés continuo, decaimiento y enfriamiento."
+          ],
+          "tematica": [
+            "Número e, función exponencial natural f(x) = ae^(kx) y aplicaciones"
+          ]
+        },
+        {
+          "orden": "3.3",
+          "archivo": "u3-03-funcion-logaritmica-propiedades-cambio-base.html",
+          "clave_interna": "MAT4-U3-T3",
+          "titulo": "Concepto de logaritmo base b, propiedades y cambio de base",
+          "aprendizajes": [
+            "3. Define log_b(x) mediante su equivalencia exponencial y opera utilizando propiedades de logaritmos y cambio de base."
+          ],
+          "tematica": [
+            "Logaritmo base b, leyes de logaritmos y fórmula de cambio de base"
+          ]
+        },
+        {
+          "orden": "3.4",
+          "archivo": "u3-04-funcion-logaritmica-inversa-aplicaciones.html",
+          "clave_interna": "MAT4-U3-T4",
+          "titulo": "Función logarítmica como inversa de la exponencial y aplicaciones",
+          "aprendizajes": [
+            "4. Analiza f(x) = k log_b(x) como inversa de la exponencial por simetría respecto a y = x y resuelve aplicaciones (sismos, pH, PEMBU)."
+          ],
+          "tematica": [
+            "Función logarítmica inversa, simetría y = x y escalas logarítmicas"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "Funciones trigonométricas",
+      "horas": 20,
+      "proposito": "Al finalizar la unidad, el alumnado comprenderá las funciones trigonométricas como extensión del concepto de razón trigonométrica, en particular el estudio de las funciones seno, coseno y su forma característica de variación, retomando los conceptos abordados a lo largo de las unidades anteriores y el análisis de sus parámetros, para modelar situaciones de comportamiento periódico y resolver problemas.",
+      "paginas": [
+        {
+          "orden": "4.1",
+          "archivo": "u4-01-variacion-periodica-circulo-unitario-radianes.html",
+          "clave_interna": "MAT4-U4-T1",
+          "titulo": "Variación periódica, círculo unitario y radianes",
+          "aprendizajes": [
+            "1. Identifica fenómenos periódicos, define el radián en el círculo unitario y convierte entre grados y radianes."
+          ],
+          "tematica": [
+            "Variación periódica, círculo unitario y conversión grados-radianes"
+          ]
+        },
+        {
+          "orden": "4.2",
+          "archivo": "u4-02-razones-trigonometricas-cualquier-angulo.html",
+          "clave_interna": "MAT4-U4-T2",
+          "titulo": "Razones trigonométricas seno, coseno y tangente para cualquier ángulo",
+          "aprendizajes": [
+            "2. Extiende las razones seno, coseno y tangente a ángulos de cualquier magnitud en los cuatro cuadrantes usando ángulos de referencia."
+          ],
+          "tematica": [
+            "Razones trigonométricas en los cuatro cuadrantes y ángulos de referencia"
+          ]
+        },
+        {
+          "orden": "4.3",
+          "archivo": "u4-03-funciones-seno-coseno-graficas-parametros.html",
+          "clave_interna": "MAT4-U4-T3",
+          "titulo": "Funciones seno y coseno: gráficas y parámetros A, B, C y D",
+          "aprendizajes": [
+            "3. Construye gráficas de f(x) = sen x y f(x) = cos x y analiza amplitud, periodo, desfasamiento y desplazamiento vertical con A, B, C y D."
+          ],
+          "tematica": [
+            "Funciones f(x) = A sen(Bx + C) + D y f(x) = A cos(Bx + C) + D"
+          ]
+        },
+        {
+          "orden": "4.4",
+          "archivo": "u4-04-aplicaciones-funciones-trigonometricas.html",
+          "clave_interna": "MAT4-U4-T4",
+          "titulo": "Problemas de aplicación de variación periódica",
+          "aprendizajes": [
+            "4. Modela y resuelve problemas de fenómenos periódicos (mareas, temperatura ambiental, ondas mecánicas)."
+          ],
+          "tematica": [
+            "Modelación sinusoidal de mareas, temperatura y oscilaciones periódicas"
+          ]
+        }
+      ]
+    }
+  ]
+}

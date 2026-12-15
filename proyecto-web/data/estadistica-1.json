@@ -1,0 +1,228 @@
+{
+  "asignatura_id": "estadistica-1",
+  "clave_interna": "EST1-PROGRAMA-2024",
+  "titulo": "Estadística y Probabilidad I",
+  "plan_estudios": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+  "institucion": "Universidad Nacional Autónoma de México (UNAM) — Escuela Nacional Colegio de Ciencias y Humanidades (ENCCH)",
+  "area": "Área de Matemáticas",
+  "semestre": "Quinto semestre (optativa)",
+  "horas_totales": 64,
+  "autor": "Prof. Pedro Ernesto Nequiz Medina — CCH Plantel Oriente | NEQUIZ",
+  "propositos_generales": [
+    "Analizará la información que brinda una colección de datos acerca de una característica de interés, a partir de su distribución, tendencia y variabilidad, y usando diversas representaciones, en el contexto de una toma de decisión o la resolución de un problema, para desarrollar su cultura y razonamiento estadísticos.",
+    "Analizará la relación entre dos variables estadísticas tanto cualitativas como cuantitativas y realizará predicciones válidas, a partir de la modelación de la tendencia de esa relación y midiendo su grado de intensidad, con la finalidad de interpretar y evaluar críticamente la información estadística en dos variables aparejadas.",
+    "Iniciará el estudio formal de la probabilidad mediante el tratamiento de experiencias aleatorias, aplicando los tres enfoques para la asignación de probabilidades a eventos y deduciendo las reglas básicas para el cálculo de probabilidades con la finalidad de desarrollar su razonamiento probabilístico."
+  ],
+  "unidades": [
+    {
+      "numero": 1,
+      "titulo": "Análisis de información estadística para una variable",
+      "horas": 28,
+      "proposito": "Al finalizar la unidad, el alumnado analizará la información que brinda una colección de datos acerca de una característica de interés, a partir de su distribución, tendencia y variabilidad, y usando diversas representaciones, en el contexto de una toma de decisión o la resolución de un problema, para desarrollar su cultura y razonamiento estadístico.",
+      "paginas": [
+        {
+          "orden": "1.1",
+          "archivo": "u1-01-nociones-basicas.html",
+          "clave_interna": "EST1-U1-T1",
+          "titulo": "Nociones básicas de estadística y variabilidad",
+          "aprendizajes": [
+            "1. Discute que la estadística estudia la variabilidad de las características de la población, considerando la homogeneidad y la heterogeneidad en los valores observados.",
+            "2. Explica las nociones de variable estadística, población y muestra.",
+            "3. Reconoce que los datos se obtienen por levantamiento o por experimentación.",
+            "4. Examina la importancia de la recopilación y representación de datos en la investigación estadística.",
+            "5. Reconoce la importancia del muestreo.",
+            "6. Aplica algún procedimiento de selección aleatoria que le permita comparar una característica de una población conocida con la misma característica en muestras aleatorias.",
+            "7. Concluye que el azar es una de las causas de la variabilidad en los datos estadísticos."
+          ],
+          "tematica": [
+            "Variable, población y muestra",
+            "Variabilidad estadística (homogeneidad y heterogeneidad)",
+            "Investigación estadística y recolección de datos (levantamiento y experimentación)",
+            "Muestreo, azar y probabilidad"
+          ]
+        },
+        {
+          "orden": "1.2",
+          "archivo": "u1-02-representacion-tabular.html",
+          "clave_interna": "EST1-U1-T2",
+          "titulo": "Representación tabular y tablas de distribución de frecuencias",
+          "aprendizajes": [
+            "8. Distingue los diferentes tipos de variables estadísticas.",
+            "9. Construye tablas de distribución de frecuencias, incorporando el uso de la computadora, para describir el comportamiento de una variable.",
+            "10. Formula conclusiones e inferencias informales con base en datos reales o realistas organizados en tablas de frecuencias, argumentando su validez y señalando posibles sesgos o limitaciones."
+          ],
+          "tematica": [
+            "Clasificación de variables estadísticas (cualitativas nominales/ordinales; cuantitativas discretas/continuas)",
+            "Tablas de distribución de frecuencias de 8 columnas (intervalos, fronteras, marca de clase, fi, fri, fri%, Fi, Fri)",
+            "Criterio alterno: estimación de k mediante Regla de Sturges e intervalos con amplitudes diferentes"
+          ]
+        },
+        {
+          "orden": "1.3",
+          "archivo": "u1-03-representacion-grafica.html",
+          "clave_interna": "EST1-U1-T3",
+          "titulo": "Representación gráfica de datos estadísticos",
+          "aprendizajes": [
+            "11. Construye gráficas, incorporando el uso de herramientas tecnológicas, para interpretar la información que brindan los datos en el contexto de una investigación o problema."
+          ],
+          "tematica": [
+            "Gráfica de barras y gráfica circular (variables cualitativas)",
+            "Gráfica de puntos",
+            "Histograma de frecuencias, polígono de frecuencias y ojivas (variables cuantitativas)"
+          ]
+        },
+        {
+          "orden": "1.4",
+          "archivo": "u1-04-medidas-estadisticas.html",
+          "clave_interna": "EST1-U1-T4",
+          "titulo": "Medidas estadísticas de tendencia central, dispersión y posición",
+          "aprendizajes": [
+            "12. Calcula medidas de tendencia central, de dispersión y de posición con apoyo de herramientas tecnológicas para describir el comportamiento de una variable.",
+            "13. Interpreta los valores de las medidas de tendencia central y escoge la más adecuada para representar los datos en el contexto de una investigación o problema.",
+            "14. Interpreta los valores del rango, la desviación estándar y los cuartiles en el contexto de una investigación o problema.",
+            "15. Compara la variabilidad entre colecciones de datos con medias muy distintas por medio de sus coeficientes de variación.",
+            "16. Formula inferencias informales con base en medidas estadísticas de datos reales o realistas, argumentando su validez y señalando posibles sesgos o limitaciones.",
+            "17. Discute la Regla empírica en distribuciones aproximadamente simétricas y unimodales en términos de relación entre tendencia y dispersión.",
+            "18. Analiza el comportamiento de diversas colecciones de datos a partir de su distribución, tendencia y dispersión para compararlas y tomar decisiones en el contexto de una investigación o problema."
+          ],
+          "tematica": [
+            "Tendencia central: media aritmética (punto de equilibrio), mediana y moda",
+            "Dispersión: rango, varianza, desviación estándar y coeficiente de variación",
+            "Posición: cuartiles, diagrama de caja y bigotes, deciles y percentiles",
+            "Regla empírica (68% - 95% - 99.7%)"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Datos Bivariados",
+      "horas": 10,
+      "proposito": "Al finalizar la unidad, el alumnado analizará la relación entre dos variables estadísticas tanto cualitativas como cuantitativas y realizará predicciones válidas, a partir de la modelación de la tendencia de esa relación y midiendo su grado de intensidad, con la finalidad de interpretar y evaluar críticamente la información estadística en dos variables aparejadas.",
+      "paginas": [
+        {
+          "orden": "2.1",
+          "archivo": "u2-01-correlacion-dos-variables.html",
+          "clave_interna": "EST1-U2-T1",
+          "titulo": "Correlación entre dos variables estadísticas",
+          "aprendizajes": [
+            "1. Reconoce que los datos bivariados se obtienen al observar dos características en cada elemento de la población.",
+            "2. Distingue que, entre dos variables estadísticas representadas en datos bivariados, puede existir alguna relación."
+          ],
+          "tematica": [
+            "Observaciones aparejadas y datos bivariados",
+            "Ejemplos de covariación de variables cualitativas y cuantitativas"
+          ]
+        },
+        {
+          "orden": "2.2",
+          "archivo": "u2-02-relacion-variables-cualitativas.html",
+          "clave_interna": "EST1-U2-T2",
+          "titulo": "Relación entre dos variables estadísticas cualitativas",
+          "aprendizajes": [
+            "3. Construye tablas de contingencia, barras múltiples o barras con subdivisiones para presentar e interpretar la información correspondiente a dos variables estadísticas cualitativas aparejadas.",
+            "4. Examina la información vertida en una tabla de contingencia, en términos de la relación entre dos variables estadísticas cualitativas, dentro del contexto de una investigación o problema.",
+            "5. Formula inferencias informales acerca del comportamiento de dos variables estadísticas cualitativas en el contexto de una investigación o problema."
+          ],
+          "tematica": [
+            "Tablas de contingencia (frecuencias absolutas, marginales y condicionadas)",
+            "Gráficas de barras múltiples y barras apiladas con subdivisiones"
+          ]
+        },
+        {
+          "orden": "2.3",
+          "archivo": "u2-03-relacion-variables-cuantitativas.html",
+          "clave_interna": "EST1-U2-T3",
+          "titulo": "Relación entre dos variables estadísticas cuantitativas",
+          "aprendizajes": [
+            "6. Construye diagramas de dispersión para describir el comportamiento de dos variables estadísticas cuantitativas aparejadas.",
+            "7. Examina la información vertida en un diagrama de dispersión en el contexto de una investigación o problema.",
+            "8. Formula inferencias informales acerca del comportamiento de dos variables estadísticas cuantitativas aparejadas en el contexto de una investigación o problema.",
+            "9. Interpreta el valor del coeficiente de correlación lineal al ajustar los puntos del diagrama de dispersión desde una relación aproximadamente lineal hasta datos no relacionados.",
+            "10. Descubre que la recta de mínimos cuadrados es la que mejor modela la correlación entre dos variables estadísticas cuantitativas, cuando ésta se presenta de manera aproximadamente lineal.",
+            "11. Analiza los parámetros de la recta de mejor ajuste interpretándolos dentro del contexto de una investigación o problema.",
+            "12. Aproxima, considerando las limitaciones del dominio y el valor del coeficiente de correlación, el valor de una variable regresora de un valor de la variable de respuesta, por medio de la recta de mejor ajuste."
+          ],
+          "tematica": [
+            "Diagrama de dispersión y sentido de asociación",
+            "Coeficiente de correlación lineal de Pearson (r)",
+            "Regresión lineal simple (recta de mínimos cuadrados)"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "Azar y probabilidad",
+      "horas": 26,
+      "proposito": "Al finalizar la unidad, el alumnado iniciará el estudio formal de la probabilidad mediante el tratamiento de experiencias aleatorias, aplicando los tres enfoques para la asignación de probabilidades a eventos y deduciendo las reglas básicas para el cálculo de probabilidades con la finalidad de desarrollar su razonamiento probabilístico.",
+      "paginas": [
+        {
+          "orden": "3.1",
+          "archivo": "u3-01-probabilidad-objeto-estudio.html",
+          "clave_interna": "EST1-U3-T1",
+          "titulo": "La probabilidad y su objeto de estudio",
+          "aprendizajes": [
+            "1. Reconoce la relación entre la probabilidad y la cantidad de ocurrencias de un resultado en un gran número de repeticiones.",
+            "2. Comprende las características de experimentos aleatorios y experimentos deterministas.",
+            "3. Identifica a la probabilidad como la medida de la posibilidad de ocurrencia de un resultado en un experimento aleatorio.",
+            "4. Define los conceptos de espacio muestral y evento."
+          ],
+          "tematica": [
+            "Experimentos aleatorios vs. experimentos deterministas",
+            "Espacio muestral (S) y eventos"
+          ]
+        },
+        {
+          "orden": "3.2",
+          "archivo": "u3-02-enfoques-probabilidad.html",
+          "clave_interna": "EST1-U3-T2",
+          "titulo": "Enfoques de la probabilidad",
+          "aprendizajes": [
+            "5. Comprende el enfoque clásico para el cálculo de probabilidades cuando los resultados son igualmente probables y lo aplica en experimentos sencillos.",
+            "6. Observa la tendencia a estabilizarse de las frecuencias relativas de un evento al realizar un gran número de repeticiones mediante simulaciones físicas y por computadora.",
+            "7. Aproxima la probabilidad de ocurrencia de algún resultado de un experimento aleatorio a partir de observaciones experimentales o de simulaciones físicas y por computadora.",
+            "8. Identifica condiciones en las que puede ser necesario acudir a una aproximación subjetiva de la probabilidad."
+          ],
+          "tematica": [
+            "Enfoque clásico (Laplace)",
+            "Enfoque frecuencial y regularidad estadística (Ley de los Grandes Números)",
+            "Enfoque subjetivo"
+          ]
+        },
+        {
+          "orden": "3.3",
+          "archivo": "u3-03-calculo-eventos-simples-compuestos.html",
+          "clave_interna": "EST1-U3-T3",
+          "titulo": "Cálculo de la probabilidad de eventos simples y compuestos",
+          "aprendizajes": [
+            "9. Construye espacios muestrales, eventos simples, y eventos compuestos aplicando operaciones entre conjuntos: unión, intersección y complemento.",
+            "10. Calcula probabilidades de eventos simples y compuestos mediante conteo directo y construyendo tablas de contingencia para representar las relaciones entre dos eventos.",
+            "11. Explica el concepto de mutua exclusividad entre eventos y aplica la regla de la suma."
+          ],
+          "tematica": [
+            "Operaciones entre eventos (unión, intersección, complemento) y Diagramas de Venn",
+            "Eventos mutuamente excluyentes y regla general de la suma"
+          ]
+        },
+        {
+          "orden": "3.4",
+          "archivo": "u3-04-probabilidad-condicional-independencia.html",
+          "clave_interna": "EST1-U3-T4",
+          "titulo": "Probabilidad condicional y de eventos independientes",
+          "aprendizajes": [
+            "12. Construye la expresión para el cálculo de la probabilidad condicional entre dos eventos, a partir de una tabla de contingencia o usando diagramas de Venn.",
+            "13. Calcula probabilidades condicionales utilizando la expresión correspondiente.",
+            "14. Calcula probabilidades conjuntas.",
+            "15. Reconoce el concepto de independencia y deduce la regla del producto."
+          ],
+          "tematica": [
+            "Reducción del espacio muestral y probabilidad condicional P(A|B)",
+            "Probabilidad conjunta y regla del producto",
+            "Independencia estadística entre eventos"
+          ]
+        }
+      ]
+    }
+  ]
+}

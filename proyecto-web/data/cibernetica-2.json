@@ -1,0 +1,279 @@
+{
+  "asignatura_id": "cibernetica-2",
+  "clave_interna": "CIB2-PROGRAMA-2024",
+  "titulo": "Cibernética y Computación II",
+  "plan_estudios": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+  "institucion": "Universidad Nacional Autónoma de México (UNAM) — Escuela Nacional Colegio de Ciencias y Humanidades (ENCCH)",
+  "area": "Área de Matemáticas",
+  "semestre": "Sexto semestre (optativa)",
+  "horas_totales": 64,
+  "autor": "Prof. Pedro Ernesto Nequiz Medina — CCH Plantel Oriente | NEQUIZ",
+  "propositos_generales": [
+    "Conocerá las características de la programación orientada a objetos, así como las del lenguaje de programación Java y su entorno de desarrollo para la solución de problemas de diferentes áreas del conocimiento.",
+    "Utilizará las estructuras de control de secuencia: incondicionales, condicionales, de ciclo y arreglos a través del uso del lenguaje de programación orientado a objetos para potenciar las estrategias en la solución del sistema a realizar.",
+    "Implementará características de la programación orientada a objetos, como la herencia y el polimorfismo, la comunicación entre clases para la especialización y reutilización del código.",
+    "Realizará interfaces gráficas reutilizando los objetos del paquete Swing, retomando la importancia de los métodos set y get, así como la comunicación entre ellos para reforzar los aprendizajes adquiridos durante el curso."
+  ],
+  "unidades": [
+    {
+      "numero": 1,
+      "titulo": "Fundamentos de programación orientada a objetos con Java",
+      "horas": 10,
+      "proposito": "Al finalizar la unidad, el alumnado conocerá las características de la programación orientada a objetos en el lenguaje Java, para resolver problemas desde la definición de las clases hasta la instanciación de objetos.",
+      "paginas": [
+        {
+          "orden": "1.1",
+          "archivo": "u1-01-conceptos-principios-poo.html",
+          "clave_interna": "CIB2-U1-T1",
+          "titulo": "Conceptos y principios básicos de la POO",
+          "aprendizajes": [
+            "1. Conoce los conceptos básicos de la programación orientada a objetos.",
+            "2. Conoce la organización general de un programa en Java como lenguaje orientado a objetos."
+          ],
+          "tematica": [
+            "Paquete, Clase, Atributos, Métodos y Objeto",
+            "Pilares de la POO: Abstracción, Encapsulamiento, Herencia y Polimorfismo"
+          ]
+        },
+        {
+          "orden": "1.2",
+          "archivo": "u1-02-modelado-uml-clases-objetos.html",
+          "clave_interna": "CIB2-U1-T2",
+          "titulo": "Modelado UML de diagramas de clase y de objeto",
+          "aprendizajes": [
+            "3. Conoce los estándares del Lenguaje Unificado de Modelado (UML) para la elaboración de un diagrama de clase y de objeto.",
+            "4. Elabora los diagramas de clase y de objetos usando el Lenguaje Unificado de Modelado (UML)."
+          ],
+          "tematica": [
+            "Estructura de diagramas de clase y de objeto en UML",
+            "Modificadores de acceso y visibilidad (private, public, protected, static)"
+          ]
+        },
+        {
+          "orden": "1.3",
+          "archivo": "u1-03-implementacion-modelo-clase-java.html",
+          "clave_interna": "CIB2-U1-T3",
+          "titulo": "Implementación del modelo de clase en Java",
+          "aprendizajes": [
+            "5. Implementa la codificación en Java del modelo de clase, utilizando el diagrama de clase (atributos y los 3 métodos constructor, setter y getter)."
+          ],
+          "tematica": [
+            "Declaración de clase, atributos encapsulados, constructores, getters y setters"
+          ]
+        },
+        {
+          "orden": "1.4",
+          "archivo": "u1-04-arquitectura-mvc-instanciacion.html",
+          "clave_interna": "CIB2-U1-T4",
+          "titulo": "Arquitectura Modelo-Vista-Controlador (MVC) e instanciación",
+          "aprendizajes": [
+            "6. Emplea la arquitectura modelo-vista-controlador para instanciar una clase.",
+            "7. Escribe el código del controlador para la instanciación de la clase."
+          ],
+          "tematica": [
+            "Separación Modelo, Vista y Controlador",
+            "Instanciación con operador new y notación punto"
+          ]
+        },
+        {
+          "orden": "1.5",
+          "archivo": "u1-05-metodos-clase-instancia-solucion.html",
+          "clave_interna": "CIB2-U1-T5",
+          "titulo": "Métodos de clase y de instancia en la solución de problemas",
+          "aprendizajes": [
+            "8. Elabora la solución a un problema definiendo la clase e instanciando el objeto."
+          ],
+          "tematica": [
+            "Métodos de clase (static) y de instancia",
+            "Firma, tipo de retorno, parámetros y casos aplicados"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Estructuras de control de secuencia en Java",
+      "horas": 24,
+      "proposito": "Al finalizar la unidad, el alumnado utilizará las estructuras de control de secuencia para la resolución de problemas a través del lenguaje de programación orientado a objetos con Java.",
+      "paginas": [
+        {
+          "orden": "2.1",
+          "archivo": "u2-01-estructuras-condicionales-java.html",
+          "clave_interna": "CIB2-U2-T1",
+          "titulo": "Estructuras condicionales en Java",
+          "aprendizajes": [
+            "1. Desarrolla programas que involucren las estructuras condicionales simples, compuestas, anidadas y múltiples en los métodos de una clase."
+          ],
+          "tematica": [
+            "if, if-else, condicionales anidadas, operador ternario y switch"
+          ]
+        },
+        {
+          "orden": "2.2",
+          "archivo": "u2-02-manejo-excepciones-try-catch.html",
+          "clave_interna": "CIB2-U2-T2",
+          "titulo": "Manejo de excepciones mediante try y catch",
+          "aprendizajes": [
+            "2. Identifica y codifica excepciones a través de las sentencias try y catch."
+          ],
+          "tematica": [
+            "Concepto de excepción y bloques try-catch en validaciones y operaciones"
+          ]
+        },
+        {
+          "orden": "2.3",
+          "archivo": "u2-03-estructuras-repetitivas-java.html",
+          "clave_interna": "CIB2-U2-T3",
+          "titulo": "Estructuras repetitivas (for, while y do-while) en métodos de clase",
+          "aprendizajes": [
+            "3. Codifica programas para resolver problemas que involucren estructuras repetitivas for, while y do-while.",
+            "4. Desarrolla programas que involucren la estructura repetitiva while y do-while en los métodos de una clase."
+          ],
+          "tematica": [
+            "Bucles for, while y do-while encapsulados en métodos de clase"
+          ]
+        },
+        {
+          "orden": "2.4",
+          "archivo": "u2-04-arreglos-unidimensionales-bidimensionales.html",
+          "clave_interna": "CIB2-U2-T4",
+          "titulo": "Estructuras de datos estáticas: arreglos unidimensionales y bidimensionales",
+          "aprendizajes": [
+            "5. Resuelve problemas que involucren el uso de los arreglos unidimensionales en los métodos de una clase.",
+            "6. Codifica programas con arreglos unidimensionales y estructura repetitiva for-each.",
+            "7. Describe y codifica programas que involucren arreglos bidimensionales en los métodos de una clase."
+          ],
+          "tematica": [
+            "Arreglos 1D, recorrido con for y for-each, ordenamiento",
+            "Arreglos 2D (matrices) y recorrido por filas y columnas"
+          ]
+        },
+        {
+          "orden": "2.5",
+          "archivo": "u2-05-estructuras-dinamicas-arraylist.html",
+          "clave_interna": "CIB2-U2-T5",
+          "titulo": "Estructuras de datos dinámicas: ArrayList",
+          "aprendizajes": [
+            "8. Conoce el concepto de estructura de datos dinámica, describe el concepto de ArrayList y codifica programas que involucren el uso de ArrayList en los métodos de una clase."
+          ],
+          "tematica": [
+            "Declaración y métodos add, remove, get, size y recorrido de ArrayList<T>"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "Herencia y polimorfismo",
+      "horas": 14,
+      "proposito": "Al finalizar la unidad, el alumnado implementará programas en Java utilizando herencia, polimorfismo y colaboración de clases para aprovechar las bondades de la programación orientada a objetos como mecanismos de reutilización de código y especialización de clases.",
+      "paginas": [
+        {
+          "orden": "3.1",
+          "archivo": "u3-01-herencia-jerarquia-objetos.html",
+          "clave_interna": "CIB2-U3-T1",
+          "titulo": "Herencia y jerarquía de objetos",
+          "aprendizajes": [
+            "1. Conoce el concepto de herencia como mecanismo de especialización y reutilización de código."
+          ],
+          "tematica": [
+            "Superclase, subclase, extends, super y this, clase Object y clases wrapper"
+          ]
+        },
+        {
+          "orden": "3.2",
+          "archivo": "u3-02-colaboracion-de-clases.html",
+          "clave_interna": "CIB2-U3-T2",
+          "titulo": "Colaboración de clases",
+          "aprendizajes": [
+            "2. Comprende la colaboración de clases."
+          ],
+          "tematica": [
+            "Composición, agregación y arreglos polimórficos de Object"
+          ]
+        },
+        {
+          "orden": "3.3",
+          "archivo": "u3-03-polimorfismo-sobrecarga-sobreescritura.html",
+          "clave_interna": "CIB2-U3-T3",
+          "titulo": "Polimorfismo estático y dinámico (sobrecarga y sobreescritura)",
+          "aprendizajes": [
+            "3. Comprende el concepto de polimorfismo como mecanismo de especialización y automatización."
+          ],
+          "tematica": [
+            "Sobrecarga de constructores y métodos (firma)",
+            "Sobreescritura (@Override) y redefinición de toString()"
+          ]
+        },
+        {
+          "orden": "3.4",
+          "archivo": "u3-04-clases-abstractas-jerarquia-uml.html",
+          "clave_interna": "CIB2-U3-T4",
+          "titulo": "Clases abstractas, clases anónimas y modelado de jerarquías",
+          "aprendizajes": [
+            "4. Interpreta y modela una jerarquía de objetos."
+          ],
+          "tematica": [
+            "Métodos y clases abstractas, clases anónimas y jerarquías UML completas"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "Interfaz Gráfica de Usuario",
+      "horas": 16,
+      "proposito": "El alumnado retomará todos los aprendizajes adquiridos a lo largo del curso para resolver problemas y/o proyectos en un ambiente de modo gráfico utilizando las clases del paquete Swing (javax.swing), integrando la lógica de negocio POO con componentes visuales y eventos.",
+      "paginas": [
+        {
+          "orden": "4.1",
+          "archivo": "u4-01-interfaces-consola-formularios-mvc.html",
+          "clave_interna": "CIB2-U4-T1",
+          "titulo": "Interfaces de usuario (consola vs. formularios) y colaboración de clases",
+          "aprendizajes": [
+            "1. Implementa programas con colaboración de clases en Java utilizando interfaces gráficas de usuario con formularios y su comparación con las interfaces de consola."
+          ],
+          "tematica": [
+            "Consola vs. formularios GUI, diagramas de secuencia UML y sistema de coordenadas"
+          ]
+        },
+        {
+          "orden": "4.2",
+          "archivo": "u4-02-jerarquia-swing-contenedores-texto.html",
+          "clave_interna": "CIB2-U4-T2",
+          "titulo": "Jerarquía de clases Swing, contenedores y componentes de texto",
+          "aprendizajes": [
+            "2. Reconoce la jerarquía de clases del paquete Swing y construye interfaces gráficas básicas mediante contenedores y componentes de captura y presentación de texto."
+          ],
+          "tematica": [
+            "JFrame, JPanel, JLabel, JTextField, JTextArea y Event Dispatch Thread"
+          ]
+        },
+        {
+          "orden": "4.3",
+          "archivo": "u4-03-botones-seleccion-manejo-eventos.html",
+          "clave_interna": "CIB2-U4-T3",
+          "titulo": "Botones, controles de selección y manejo de eventos",
+          "aprendizajes": [
+            "3. Implementa la ejecución de acciones y selección de opciones en interfaces gráficas mediante botones, controles de selección y escuchadores de eventos vinculados con objetos del modelo."
+          ],
+          "tematica": [
+            "JButton, ActionListener, JCheckBox, JRadioButton y ChangeListener"
+          ]
+        },
+        {
+          "orden": "4.4",
+          "archivo": "u4-04-menus-proyecto-integrador-gui.html",
+          "clave_interna": "CIB2-U4-T4",
+          "titulo": "Menús en Swing y proyecto integrador en modo gráfico",
+          "aprendizajes": [
+            "4. Desarrolla aplicaciones completas con menús gráficos en Swing que integran la lógica de negocio POO con la interfaz gráfica de usuario."
+          ],
+          "tematica": [
+            "JMenuBar, JMenu, JMenuItem e integración MVC completa"
+          ]
+        }
+      ]
+    }
+  ]
+}

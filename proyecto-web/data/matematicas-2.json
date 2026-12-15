@@ -1,0 +1,268 @@
+{
+  "asignatura_id": "matematicas-2",
+  "clave_interna": "MAT2-PROGRAMA-2024",
+  "titulo": "Matemáticas II",
+  "plan_estudios": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+  "institucion": "Universidad Nacional Autónoma de México (UNAM) — Escuela Nacional Colegio de Ciencias y Humanidades (ENCCH)",
+  "area": "Área de Matemáticas",
+  "semestre": "Segundo semestre (tronco común)",
+  "horas_totales": 80,
+  "autor": "Prof. Pedro Ernesto Nequiz Medina — CCH Plantel Oriente | NEQUIZ",
+  "propositos_generales": [
+    "Resolverá ecuaciones cuadráticas mediante diversos métodos algebraicos y gráficos, identificando la naturaleza de sus soluciones a partir del discriminante, y modelará situaciones problemáticas que conduzcan a ellas.",
+    "Analizará el comportamiento de las funciones cuadráticas en sus distintos registros de representación (verbal, tabular, algebraico y gráfico), interpretando sus parámetros y aplicándolas en problemas de optimización (máximos y mínimos).",
+    "Comprenderá y aplicará las propiedades básicas de los elementos de la geometría plana (ángulos, rectas paralelas, triángulos, polígonos y circunferencia), calculando perímetros, áreas y volúmenes en diversos contextos.",
+    "Desarrollará el razonamiento deductivo mediante el uso de los criterios de congruencia y semejanza de triángulos, el teorema de Tales y el teorema de Pitágoras para justificar propiedades geométricas y resolver problemas."
+  ],
+  "unidades": [
+    {
+      "numero": 1,
+      "titulo": "Ecuaciones cuadráticas",
+      "horas": 15,
+      "proposito": "Al finalizar la unidad, el alumnado resolverá ecuaciones cuadráticas por diversos métodos, analizará la naturaleza de sus soluciones mediante el discriminante y modelará problemas de diversos contextos para su solución.",
+      "paginas": [
+        {
+          "orden": "1.1",
+          "archivo": "u1-01-problemas-ecuaciones-cuadraticas-planteamiento.html",
+          "clave_interna": "MAT2-U1-T1",
+          "titulo": "Problemas que dan lugar a ecuaciones cuadráticas",
+          "aprendizajes": [
+            "1. Identifica constantes e incógnitas y modela relaciones cuadráticas a partir de enunciados verbales y figuras geométricas."
+          ],
+          "tematica": [
+            "Planteamiento de ecuaciones cuadráticas ax² + bx + c = 0 (a ≠ 0)"
+          ]
+        },
+        {
+          "orden": "1.2",
+          "archivo": "u1-02-resolucion-transposicion-interpretacion-soluciones.html",
+          "clave_interna": "MAT2-U1-T2",
+          "titulo": "Resolución por transposición e interpretación de soluciones",
+          "aprendizajes": [
+            "2. Resuelve ecuaciones cuadráticas incompletas y canónicas mediante operaciones inversas y propiedad del producto cero.",
+            "3. Evalúa la pertinencia física o geométrica de las raíces obtenidas."
+          ],
+          "tematica": [
+            "Ecuaciones incompletas, operaciones inversas y propiedad del producto cero"
+          ]
+        },
+        {
+          "orden": "1.3",
+          "archivo": "u1-03-factorizacion-completar-tcp-formula-general.html",
+          "clave_interna": "MAT2-U1-T3",
+          "titulo": "Factorización, completar el TCP y fórmula general",
+          "aprendizajes": [
+            "4. Resuelve ecuaciones cuadráticas completas mediante factorización, completando el trinomio cuadrado perfecto y deduciendo la fórmula general."
+          ],
+          "tematica": [
+            "Factorización de trinomios, completar TCP y fórmula general cuadrática"
+          ]
+        },
+        {
+          "orden": "1.4",
+          "archivo": "u1-04-discriminante-naturaleza-soluciones-cuadratica.html",
+          "clave_interna": "MAT2-U1-T4",
+          "titulo": "El discriminante y la naturaleza de las soluciones",
+          "aprendizajes": [
+            "5. Analiza el discriminante D = b² - 4ac para determinar el número y naturaleza real o compleja de las soluciones."
+          ],
+          "tematica": [
+            "Discriminante D = b² - 4ac (D > 0, D = 0, D < 0) e interpretación gráfica"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "titulo": "Funciones cuadráticas y aplicaciones",
+      "horas": 15,
+      "proposito": "Al finalizar la unidad, el alumnado analizará el comportamiento de las funciones cuadráticas mediante sus representaciones tabular, gráfica y algebraica, interpretará sus parámetros y las utilizará para resolver problemas en diversos contextos, incluidos problemas de máximos y mínimos.",
+      "paginas": [
+        {
+          "orden": "2.1",
+          "archivo": "u2-01-modelo-funcion-cuadratica-diferencias-finitas.html",
+          "clave_interna": "MAT2-U2-T1",
+          "titulo": "Modelo de función cuadrática y diferencias finitas",
+          "aprendizajes": [
+            "1. Identifica relaciones cuadráticas en tablas de valores verificando que las segundas diferencias finitas son constantes."
+          ],
+          "tematica": [
+            "Variación cuadrática y método de primeras y segundas diferencias finitas"
+          ]
+        },
+        {
+          "orden": "2.2",
+          "archivo": "u2-02-representaciones-elementos-grafica-cuadratica.html",
+          "clave_interna": "MAT2-U2-T2",
+          "titulo": "Representaciones y elementos de la gráfica cuadrática",
+          "aprendizajes": [
+            "2. Determina vértice, eje de simetría, concavidad, ceros e intersección con el eje Y a partir de sus registros de representación."
+          ],
+          "tematica": [
+            "Elementos de la parábola: vértice, eje de simetría, concavidad y ceros"
+          ]
+        },
+        {
+          "orden": "2.3",
+          "archivo": "u2-03-forma-general-estandar-parametros-ceros.html",
+          "clave_interna": "MAT2-U2-T3",
+          "titulo": "Formas general y estándar, parámetros y ceros",
+          "aprendizajes": [
+            "3. Analiza el efecto gráfico de los parámetros a, h y k en la forma estándar y = a(x - h)² + k y su equivalencia con y = ax² + bx + c."
+          ],
+          "tematica": [
+            "Formas general, estándar y factorizada; transformaciones de a, h y k"
+          ]
+        },
+        {
+          "orden": "2.4",
+          "archivo": "u2-04-transito-general-estandar-completando-tcp.html",
+          "clave_interna": "MAT2-U2-T4",
+          "titulo": "Tránsito de forma general a estándar completando el TCP",
+          "aprendizajes": [
+            "4. Transita de la forma general y = ax² + bx + c a la forma estándar completando el trinomio cuadrado perfecto."
+          ],
+          "tematica": [
+            "Conversión algebraica general a estándar mediante completación de TCP"
+          ]
+        },
+        {
+          "orden": "2.5",
+          "archivo": "u2-05-aplicaciones-maximos-minimos-optimizacion.html",
+          "clave_interna": "MAT2-U2-T5",
+          "titulo": "Aplicaciones de máximos, mínimos y optimización",
+          "aprendizajes": [
+            "5. Modela y resuelve problemas de optimización (áreas máximas, tiro parabólico, ingresos y costos) hallando el vértice."
+          ],
+          "tematica": [
+            "Optimización cuadrática: máximos y mínimos en contextos reales"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "titulo": "Elementos básicos de geometría plana",
+      "horas": 25,
+      "proposito": "Al finalizar la unidad, el alumnado comprenderá los conceptos y propiedades fundamentales de la geometría plana (ángulos, triángulos, polígonos y circunferencia) y los aplicará en el cálculo de perímetros, áreas y volúmenes y en la resolución de problemas.",
+      "paginas": [
+        {
+          "orden": "3.1",
+          "archivo": "u3-01-historia-geometria-elementos-construcciones.html",
+          "clave_interna": "MAT2-U3-T1",
+          "titulo": "Origen de la geometría, elementos y construcciones con regla y compás",
+          "aprendizajes": [
+            "1. Reconoce el desarrollo histórico de la geometría, los conceptos primitivos y ejecuta construcciones fundamentales con regla y compás."
+          ],
+          "tematica": [
+            "Historia de la geometría, conceptos primitivos y trazos con regla y compás"
+          ]
+        },
+        {
+          "orden": "3.2",
+          "archivo": "u3-02-angulos-clasificacion-rectas-paralelas.html",
+          "clave_interna": "MAT2-U3-T2",
+          "titulo": "Clasificación de ángulos y rectas paralelas con transversal",
+          "aprendizajes": [
+            "2. Clasifica ángulos y determina medidas angulares en sistemas de rectas paralelas cortadas por una secante."
+          ],
+          "tematica": [
+            "Ángulos complementarios, suplementarios y paralelas cortadas por transversal"
+          ]
+        },
+        {
+          "orden": "3.3",
+          "archivo": "u3-03-triangulos-propiedades-rectas-puntos-notables.html",
+          "clave_interna": "MAT2-U3-T3",
+          "titulo": "Triángulos, propiedades y rectas y puntos notables",
+          "aprendizajes": [
+            "3. Aplica teoremas angulares y desigualdad triangular, e identifica alturas, medianas, mediatrices, bisectrices y la recta de Euler."
+          ],
+          "tematica": [
+            "Propiedades de triángulos, puntos notables y Recta de Euler"
+          ]
+        },
+        {
+          "orden": "3.4",
+          "archivo": "u3-04-poligonos-circunferencia-propiedades-angulos.html",
+          "clave_interna": "MAT2-U3-T4",
+          "titulo": "Polígonos y circunferencia: propiedades y ángulos",
+          "aprendizajes": [
+            "4. Calcula diagonales y ángulos en polígonos y determina ángulos central, inscrito, interior y exterior en la circunferencia."
+          ],
+          "tematica": [
+            "Propiedades de polígonos y ángulos en la circunferencia"
+          ]
+        },
+        {
+          "orden": "3.5",
+          "archivo": "u3-05-perimetros-areas-volumenes-aplicaciones.html",
+          "clave_interna": "MAT2-U3-T5",
+          "titulo": "Perímetros, áreas y volúmenes en diversos contextos",
+          "aprendizajes": [
+            "5. Calcula perímetros, áreas de figuras compuestas y volúmenes de prismas, pirámides, cilindros, conos y esferas."
+          ],
+          "tematica": [
+            "Perímetros, áreas planas y volúmenes de cuerpos geométricos"
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "horas": 25,
+      "proposito": "Al finalizar la unidad, el alumnado aplicará los criterios de congruencia y semejanza de triángulos, el teorema de Tales y el teorema de Pitágoras para justificar propiedades geométricas y resolver problemas en diversos contextos.",
+      "paginas": [
+        {
+          "orden": "4.1",
+          "archivo": "u4-01-congruencia-triangulos-criterios.html",
+          "clave_interna": "MAT2-U4-T1",
+          "titulo": "Congruencia de triángulos y criterios LLL, LAL y ALA",
+          "aprendizajes": [
+            "1. Aplica los criterios LLL, LAL y ALA para demostrar la congruencia entre triángulos y deducir elementos homólogos."
+          ],
+          "tematica": [
+            "Congruencia de triángulos y criterios LLL, LAL y ALA"
+          ]
+        },
+        {
+          "orden": "4.2",
+          "archivo": "u4-02-semejanza-triangulos-criterios.html",
+          "clave_interna": "MAT2-U4-T2",
+          "titulo": "Semejanza de triángulos y criterios AA, LAL y LLL",
+          "aprendizajes": [
+            "2. Aplica los criterios de semejanza AA, LAL y LLL y la razón de escala en problemas de medición indirecta y áreas."
+          ],
+          "tematica": [
+            "Semejanza de triángulos, razón de semejanza k y criterios AA, LAL, LLL"
+          ]
+        },
+        {
+          "orden": "4.3",
+          "archivo": "u4-03-teorema-de-tales-aplicaciones.html",
+          "clave_interna": "MAT2-U4-T3",
+          "titulo": "Teorema de Tales y división proporcional de segmentos",
+          "aprendizajes": [
+            "3. Aplica el teorema de Tales y su recíproco en haces de paralelas y división proporcional de segmentos."
+          ],
+          "tematica": [
+            "Teorema de Tales, recíproco y división de un segmento en razón dada"
+          ]
+        },
+        {
+          "orden": "4.4",
+          "archivo": "u4-04-teorema-de-pitagoras-aplicaciones.html",
+          "clave_interna": "MAT2-U4-T4",
+          "titulo": "Teorema de Pitágoras, recíproco y aplicaciones",
+          "aprendizajes": [
+            "4. Explora demostraciones visuales del teorema de Pitágoras, clasifica triángulos con su recíproco y resuelve problemas 2D y 3D."
+          ],
+          "tematica": [
+            "Teorema de Pitágoras, demostraciones visuales (Bhaskara/Perigal) y recíproco"
+          ]
+        }
+      ]
+    }
+  ]
+}

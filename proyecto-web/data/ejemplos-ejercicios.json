@@ -1,0 +1,51 @@
+{
+  "version": "1.0",
+  "nota_control": "Claves internas ocultas en interfaz web conforme a 0056.5",
+  "reactivos": [
+    {
+      "clave_interna": "EST1-U1-T4-EJ01",
+      "asignatura": "estadistica-1",
+      "archivo_html": "u1-04-medidas-estadisticas.html",
+      "titulo": "La media aritmética como punto de equilibrio",
+      "enunciado": "Cinco estudiantes del CCH Oriente registraron sus tiempos de traslado (en minutos) al plantel: 25, 30, 35, 45 y 65. Calcula la media aritmética y verifica que la suma de las desviaciones respecto a la media sea igual a cero.",
+      "respuesta_esperada": 40,
+      "tolerancia": 0.01,
+      "pista": "Suma los cinco tiempos y divide entre n = 5; luego resta 40 a cada observación.",
+      "solucion_pasos": [
+        "Fórmula: \\bar{x} = \\dfrac{\\sum_{i=1}^{n} x_i}{n}",
+        "Sustitución: \\bar{x} = \\dfrac{(25) + (30) + (35) + (45) + (65)}{5} = \\dfrac{200}{5}",
+        "Solución: \\bar{x} = 40\\text{ minutos}. Verificación: (-15) + (-10) + (-5) + (+5) + (+25) = 0."
+      ]
+    },
+    {
+      "clave_interna": "EST2-U1-T2-EJ01",
+      "asignatura": "estadistica-2",
+      "archivo_html": "u1-02-distribucion-binomial.html",
+      "titulo": "Probabilidad puntual en ensayos de Bernoulli",
+      "enunciado": "En un cuestionario de 4 reactivos de opción múltiple con probabilidad de acierto p = 0.25 al responder al azar, calcula la probabilidad de obtener exactamente k = 2 aciertos.",
+      "respuesta_esperada": 0.2109,
+      "tolerancia": 0.002,
+      "pista": "Usa el coeficiente binomial C(4, 2) = 6 multiplicado por (0.25)^2 y (0.75)^2.",
+      "solucion_pasos": [
+        "Fórmula: P(X = k) = \\binom{n}{k} p^k (1 - p)^{n - k}",
+        "Sustitución: P(X = 2) = \\binom{4}{2} (0.25)^2 (0.75)^{4 - 2} = 6(0.0625)(0.5625)",
+        "Solución: P(X = 2) = 0.2109 (21.09%)."
+      ]
+    },
+    {
+      "clave_interna": "EST2-U1-T4-EJ05",
+      "asignatura": "estadistica-2",
+      "archivo_html": "u1-04-distribucion-normal.html",
+      "titulo": "Estandarización Z en distribución normal",
+      "enunciado": "Los puntajes de una evaluación diagnóstica siguen una distribución normal con media \\mu = 72 y desviación estándar \\sigma = 8. Calcula el valor estandarizado Z correspondiente a una calificación de X = 84.",
+      "respuesta_esperada": 1.5,
+      "tolerancia": 0.01,
+      "pista": "Resta la media poblacional (72) al valor observado (84) y divide entre la desviación estándar (8).",
+      "solucion_pasos": [
+        "Fórmula: Z = \\dfrac{X - \\mu}{\\sigma}",
+        "Sustitución: Z = \\dfrac{(84) - (72)}{8} = \\dfrac{12}{8}",
+        "Solución: Z = 1.50 desviaciones estándar por encima de la media."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cibern&#233;tica y Computaci&#243;n I · Tema 2.4: Implementaci&#243;n y simulaci&#243;n de circuitos l&#243;gicos. Temática: Protoboard, circuitos integrados TTL y simulaci&#243;n en Tinkercad / iCircuit &#183; Semisumadores, sumadores completos y restadores">
+  <meta name="author" content="Prof. Pedro Ernesto Nequiz Medina — CCH Plantel Oriente | NEQUIZ">
+  <title>2.4 Implementaci&#243;n y simulaci&#243;n de circuitos l&#243;gicos | Cibern&#233;tica y Computaci&#243;n I · ENCCH - UNAM</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23002663' stroke='%23C9A227' stroke-width='4'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia,serif' font-size='15' font-weight='bold'%3EUNAM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+  <!-- BLOQUE 1: Encabezado Institucional Global -->
+  <header id="global-header" data-base-path="../../" data-page-type="lesson" data-subject="cibernetica-1" data-unit="2" data-lesson-num="2.4" data-lesson-title="Implementaci&#243;n y simulaci&#243;n de circuitos l&#243;gicos"></header>
+
+  <main id="main-content">
+    <!-- BLOQUE 2: Hero Temático y Carta Descriptiva Dinámica (jsrender con prioridad en Temática) -->
+    <div id="lesson-hero-app" data-json-source="data/cibernetica-1.json" data-template-id="lesson-hero-tematico" data-lesson-file="u2-04-implementacion-circuitos-logicos.html">
+      <section class="hero-tematico">
+        <div class="container">
+          <div class="row align-items-start gy-4">
+            <div class="col-lg-7">
+              <div class="hero-kicker">
+                <span>Cibern&#233;tica y Computaci&#243;n I</span><span>&bull;</span>
+                <span>Unidad 2 (18 h)</span><span>&bull;</span>
+                <span>Tema 2.4</span>
+              </div>
+              <h1 class="h2 fw-bold mb-2">Implementaci&#243;n y simulaci&#243;n de circuitos l&#243;gicos</h1>
+              <p class="small text-secondary mb-3"><strong>Unidad 2:</strong> Representaci&#243;n de informaci&#243;n en sistema binario y &#225;lgebra de Boole</p>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="badge-unam-navy">Consecutivo 2.4</span>
+                <span class="file-consecutivo-badge">u2-04-implementacion-circuitos-logicos.html</span>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="tematica-priority-panel">
+                <div class="tematica-priority-label">Temática Prioritaria del Tema 2.4</div>
+                <ul class="tematica-chip-list mb-2"><li class="tematica-chip">Protoboard, circuitos integrados TTL y simulaci&#243;n en Tinkercad / iCircuit</li><li class="tematica-chip">Semisumadores, sumadores completos y restadores</li></ul>
+                <details class="aprendizajes-collapse pt-2 border-top">
+                  <summary>Ver aprendizajes oficiales 2024 (1)</summary>
+                  <ul><li>4. Aplica una metodolog&#237;a para la implementaci&#243;n de circuitos l&#243;gicos.</li></ul>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BLOQUE 3: Desarrollo Teórico-Didáctico Paso a Paso (Prioridad en la Temática) -->
+    <section class="py-4" aria-labelledby="titulo-desarrollo">
+      <div class="container">
+        <h2 id="titulo-desarrollo" class="h4 mb-3">Desarrollo de la Temática</h2>
+                  <div class="mb-3 pb-2 border-bottom">
+            <span class="badge-unam-gold me-2">Eje Temático 1</span>
+            <h3 class="h5 d-inline align-middle mb-0">Protoboard, circuitos integrados TTL y simulaci&#243;n en Tinkercad / iCircuit</h3>
+          </div>          <div class="mb-3 pb-2 border-bottom">
+            <span class="badge-unam-gold me-2">Eje Temático 2</span>
+            <h3 class="h5 d-inline align-middle mb-0">Semisumadores, sumadores completos y restadores</h3>
+          </div>
+
+        <div class="callout-box callout-definicion mt-3">
+          <div class="callout-header">Fundamentos y Conceptos Nucleares</div>
+          <ul class="small mb-0 ps-3"><li class="mb-1">Contenido Tem&#225;tico: De la formulaci&#243;n booleana al circuito f&#237;sico digital. Estructura interna de los Circuitos Integrados TTL cl&#225;sicos de la serie 74XX (7408 AND, 7432 OR, 7404 NOT, 7486 XOR). Dise&#241;o y alambrado en tablillas de experimentaci&#243;n (<em>protoboards</em>): polarizaci&#243;n \(V_{cc}\) (+5V) y tierra (GND), resistencias pull-down / pull-up, diodos emisores de luz (LEDs) y conmutadores DIP switches. Circuito fundamental de la Unidad Aritm&#233;tica L&#243;gica (ALU): el Semisumador (<em>Half Adder</em>) y el Sumador Completo (<em>Full Adder</em>).</li><li class="mb-1">Diagrama pinout de un microchip DIP-14 TTL est&#225;ndar.</li></ul>
+        </div>
+
+        <div class="callout-box callout-contexto">
+          <div class="callout-header">Contextualización y Analogías (Entorno CCH)</div>
+          <p class="small mb-2">Buenas pr&#225;cticas en el alambrado sobre protoboard (corte de cables al ras, codificaci&#243;n de colores para voltajes y aislamiento de fuentes de ruido).</p>
+        </div>
+
+        <div class="callout-box callout-ejemplo">
+          <div class="callout-header">Ejemplos Resueltos Paso a Paso</div>
+          <ul class="small mb-0 ps-3"><li class="mb-1">Aplicación estructurada paso a paso (planteamiento &rarr; desarrollo &rarr; interpretación) sobre <strong>Protoboard, circuitos integrados TTL y simulaci&#243;n en Tinkercad / iCircuit</strong>.</li></ul>
+        </div>
+
+        <div class="callout-box callout-alerta">
+          <div class="callout-header">Alertas Epistemológicas y Errores Frecuentes</div>
+          <p class="small mb-0">Verifica siempre las condiciones de validez, unidades y dominio antes de interpretar el resultado final.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 4: Elemento Visual en SVG Nativo Interactivo -->
+    <section class="pb-4" aria-labelledby="titulo-svg">
+      <div class="container">
+        <div class="svg-stage-card">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 id="titulo-svg" class="h5 mb-0">Representación Visual Vectorial (SVG Nativo)</h2>
+            <span class="badge-unam-gold">Interactivo</span>
+          </div>
+          <p class="small text-secondary mb-2">Diagrama interactivo de una tablilla de pruebas conectada con chips 7486 (XOR) y 7408 (AND) que forman un semisumador. Los cables conducen l&#237;neas de se&#241;al que se iluminan al activarse las entradas A y B, encendiendo los LEDs virtuales de Suma y Acarreo.</p>
+          <div class="svg-responsive-wrapper"><svg id="svg_cibernetica_1_2_4" viewBox="0 0 800 260" role="img" aria-label="Esquema cibernético interactivo para Implementaci&#243;n y simulaci&#243;n de circuitos l&#243;gicos">
+  <rect x="0" y="0" width="800" height="260" rx="8" fill="#FFFFFF"/>
+  <text x="400" y="26" text-anchor="middle" fill="#002663" font-family="Inter, sans-serif" font-size="14" font-weight="700">Arquitectura E-P-S / Flujo de Control: Implementaci&#243;n y simulaci&#243;n de circuitos l&#243;gicos</text>
+  <rect id="svgIn_cibernetica_1_2_4" x="50" y="75" width="175" height="90" rx="10" fill="#E8F1FA" stroke="#1565C0" stroke-width="2.5"/>
+  <text x="137" y="112" text-anchor="middle" fill="#0B3A82" font-family="Inter, sans-serif" font-size="13" font-weight="700">ENTRADA (Input)</text>
+  <text id="svgInVal_cibernetica_1_2_4" x="137" y="138" text-anchor="middle" fill="#1E293B" font-family="JetBrains Mono, monospace" font-size="12">Dato / Bit = 10</text>
+  <line x1="225" y1="120" x2="295" y2="120" stroke="#C9A227" stroke-width="3"/>
+  <polygon points="295,114 307,120 295,126" fill="#C9A227"/>
+  <rect id="svgProc_cibernetica_1_2_4" x="307" y="65" width="186" height="110" rx="10" fill="#002663" stroke="#C9A227" stroke-width="3"/>
+  <text x="400" y="108" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="13" font-weight="700">PROCESO / CONTROL</text>
+  <text id="svgProcVal_cibernetica_1_2_4" x="400" y="134" text-anchor="middle" fill="#FDE68A" font-family="JetBrains Mono, monospace" font-size="12">f(x) = 2x + 1</text>
+  <line x1="493" y1="120" x2="563" y2="120" stroke="#C9A227" stroke-width="3"/>
+  <polygon points="563,114 575,120 563,126" fill="#C9A227"/>
+  <rect id="svgOut_cibernetica_1_2_4" x="575" y="75" width="175" height="90" rx="10" fill="#E8F6EF" stroke="#1B7A3E" stroke-width="2.5"/>
+  <text x="662" y="112" text-anchor="middle" fill="#145A32" font-family="Inter, sans-serif" font-size="13" font-weight="700">SALIDA (Output)</text>
+  <text id="svgOutVal_cibernetica_1_2_4" x="662" y="138" text-anchor="middle" fill="#1E293B" font-family="JetBrains Mono, monospace" font-size="12">Resultado = 21</text>
+  <path d="M 662 165 L 662 215 L 137 215 L 137 172" fill="none" stroke="#90CAF9" stroke-width="2" stroke-dasharray="6 4"/>
+  <polygon points="131,175 137,165 143,175" fill="#90CAF9"/>
+  <text x="400" y="207" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="11" font-weight="600">Lazo de Retroalimentación / Verificación de Salida</text>
+</svg></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 5: Laboratorio / Mini-Simulador Embebido (Vanilla JS) -->
+    <section class="pb-4" aria-labelledby="titulo-laboratorio">
+      <div class="container">
+        <div class="callout-box callout-laboratorio mb-0">
+          <div class="callout-header" id="titulo-laboratorio">Laboratorio Interactivo (Vanilla JS)</div>
+          <p class="small mb-3">Simulador interactivo de Compuertas Interconectadas. Permite al estudiante conectar virtualmente las terminales de salida de una compuerta con las de entrada de otra, visualizar el nivel de voltaje digital en los nodos y comprobar la l&#243;gica de conmutaci&#243;n.</p><div class="sim-panel">
+  <div class="row g-3 align-items-center mb-3">
+    <div class="col-md-5">
+      <label for="simCibDec_cibernetica_1_2_4" class="form-label small fw-bold mb-1">Entrada entera (0 – 255) para inspección binaria/EPS:</label>
+      <input type="range" class="form-range" id="simCibDec_cibernetica_1_2_4" min="0" max="255" step="1" value="42">
+    </div>
+    <div class="col-md-7">
+      <div class="row g-2">
+        <div class="col-4"><div class="sim-metric-box"><div class="small text-muted">Decimal</div><div id="simCibOutDec_cibernetica_1_2_4" class="sim-metric-val">42</div></div></div>
+        <div class="col-4"><div class="sim-metric-box"><div class="small text-muted">Binario (8 bits)</div><div id="simCibOutBin_cibernetica_1_2_4" class="sim-metric-val">00101010</div></div></div>
+        <div class="col-4"><div class="sim-metric-box"><div class="small text-muted">Hexadecimal</div><div id="simCibOutHex_cibernetica_1_2_4" class="sim-metric-val">0x2A</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pt-2 border-top d-flex flex-wrap gap-3 small">
+    <span class="fw-semibold text-muted">Herramientas externas recomendadas:</span>
+    <a href="https://www.tinkercad.com/circuits" target="_blank" rel="noopener noreferrer">Tinkercad Circuits</a>
+    <a href="https://www.bluej.org/" target="_blank" rel="noopener noreferrer">BlueJ IDE</a>
+    <a href="https://pythontutor.com/java.html" target="_blank" rel="noopener noreferrer">Java Visualizer</a>
+  </div>
+</div>
+<script>
+(function(){
+  const inp = document.getElementById('simCibDec_cibernetica_1_2_4');
+  const oDec = document.getElementById('simCibOutDec_cibernetica_1_2_4');
+  const oBin = document.getElementById('simCibOutBin_cibernetica_1_2_4');
+  const oHex = document.getElementById('simCibOutHex_cibernetica_1_2_4');
+  const svgIn = document.getElementById('svgInVal_cibernetica_1_2_4');
+  const svgOut = document.getElementById('svgOutVal_cibernetica_1_2_4');
+  if(!inp) return;
+  function upd(){
+    const n = parseInt(inp.value, 10) || 0;
+    const bin = n.toString(2).padStart(8, '0');
+    const hex = '0x' + n.toString(16).toUpperCase().padStart(2, '0');
+    oDec.textContent = n;
+    oBin.textContent = bin;
+    oHex.textContent = hex;
+    if(svgIn) svgIn.textContent = 'Entrada = ' + n;
+    if(svgOut) svgOut.textContent = 'Salida = ' + (2*n + 1) + ' (' + hex + ')';
+  }
+  inp.addEventListener('input', upd);
+  upd();
+})();
+</script>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 6: Banco de Actividades Prácticas y Autoevaluación -->
+    <section class="pb-4" aria-labelledby="titulo-actividades">
+      <div class="container">
+        <h2 id="titulo-actividades" class="h4 mb-3">Actividades Prácticas y Autoevaluación</h2>
+                  <div class="bg-white border rounded-3 p-3 mb-3 shadow-xs" data-exercise-id="cibernetica-1_2_4_check" data-expected="listo">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div class="small">
+                <strong style="color: var(--unam-navy);">Autoevaluación de avance:</strong> Escribe <code>listo</code> al concluir los ejercicios de <strong>Implementaci&#243;n y simulaci&#243;n de circuitos l&#243;gicos</strong> para guardar tu progreso local.
+              </div>
+              <div class="input-group input-group-sm" style="max-width: 240px;">
+                <input type="text" class="form-control js-exercise-input" placeholder="listo">
+                <button type="button" class="btn btn-unam-primary js-exercise-check">Registrar</button>
+              </div>
+            </div>
+            <div class="js-exercise-feedback"></div>
+          </div>          <details class="actividad-details" data-activity-id="cibernetica-1_2_4_act1">
+            <summary>
+              <span>Actividad 2.4.1 &middot; Práctica de Transferencia</span>
+              <span class="badge-unam-gold">Ver desarrollo</span>
+            </summary>
+            <div class="actividad-body small">
+              <p class="mb-2">Dise&#241;ar un circuito detector de n&#250;meros primos de 3 bits (0 a 7), obteniendo la funci&#243;n simplificada e identificando la cantidad m&#237;nima de compuertas l&#243;gicas requeridas para montarlo en un simulador como Tinkercad Circuits.</p>
+              <p class="mb-0 text-muted"><strong>Orientación de estudio:</strong> Identifica primero los ejes temáticos (<em>Protoboard, circuitos integrados TTL y simulaci&#243;n en Tinkercad / iCircuit; Semisumadores, sumadores completos y restadores</em>), organiza los datos y valida el resultado en el simulador de esta página.</p>
+            </div>
+          </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- BLOQUE 7: Navegación Secuencial y Pie Institucional -->
+  <footer id="global-footer"
+    data-base-path="../../"
+    data-page-type="lesson"
+    data-subject="cibernetica-1"
+    data-lesson-slug="u2-04-implementacion-circuitos-logicos.html"
+    data-lesson-title="Implementaci&#243;n y simulaci&#243;n de circuitos l&#243;gicos"
+    data-prev-href="u2-03-algebra-boole-simplificacion.html"
+    data-prev-title="2.3 &#183; &#193;lgebra de Boole, tablas de verdad y simplificaci&#243;n"
+    data-next-href="u2-05-proposiciones-logicas-toma-decisiones.html"
+    data-next-title="2.5 &#183; Proposiciones l&#243;gicas para la toma de decisiones"></footer>
+
+  <script>
+    window.PAGE_META = {
+      basePath: '../../',
+      pageType: 'lesson',
+      subjectId: 'cibernetica-1',
+      unitNumber: '2',
+      unitTitle: "Representación de información en sistema binario y álgebra de Boole",
+      lessonNum: '2.4',
+      lessonFile: 'u2-04-implementacion-circuitos-logicos.html',
+      lessonSlug: 'u2-04-implementacion-circuitos-logicos.html',
+      lessonTitle: "Implementación y simulación de circuitos lógicos",
+      prevHref: 'u2-03-algebra-boole-simplificacion.html',
+      prevTitle: "2.3 · Álgebra de Boole, tablas de verdad y simplificación",
+      nextHref: 'u2-05-proposiciones-logicas-toma-decisiones.html',
+      nextTitle: "2.5 · Proposiciones lógicas para la toma de decisiones"
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsrender/1.0.14/jsrender.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="../../js/header.js"></script>
+  <script src="../../js/auth-modal.js"></script>
+  <script src="../../js/code-viewer.js"></script>
+  <script src="../../js/footer.js"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>

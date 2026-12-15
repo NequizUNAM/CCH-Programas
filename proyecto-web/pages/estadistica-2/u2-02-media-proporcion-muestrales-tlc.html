@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Estad&#237;stica y Probabilidad II · Tema 2.2: Las variables aleatorias media y proporci&#243;n muestrales y el Teorema del L&#237;mite Central. Temática: Teorema del L&#237;mite Central (TLC) y error est&#225;ndar &#183; Distribuci&#243;n muestral de la media &#183; Distribuci&#243;n muestral de la proporci&#243;n">
+  <meta name="author" content="Prof. Pedro Ernesto Nequiz Medina — CCH Plantel Oriente | NEQUIZ">
+  <title>2.2 Las variables aleatorias media y proporci&#243;n muestrales y el Teorema del L&#237;mite Central | Estad&#237;stica y Probabilidad II · ENCCH - UNAM</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23002663' stroke='%23C9A227' stroke-width='4'/%3E%3Ctext x='32' y='38' text-anchor='middle' fill='%23FFFFFF' font-family='Georgia,serif' font-size='15' font-weight='bold'%3EUNAM%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="../../css/main.css">
+</head>
+<body>
+  <!-- BLOQUE 1: Encabezado Institucional Global -->
+  <header id="global-header" data-base-path="../../" data-page-type="lesson" data-subject="estadistica-2" data-unit="2" data-lesson-num="2.2" data-lesson-title="Las variables aleatorias media y proporci&#243;n muestrales y el Teorema del L&#237;mite Central"></header>
+
+  <main id="main-content">
+    <!-- BLOQUE 2: Hero Temático y Carta Descriptiva Dinámica (jsrender con prioridad en Temática) -->
+    <div id="lesson-hero-app" data-json-source="data/estadistica-2.json" data-template-id="lesson-hero-tematico" data-lesson-file="u2-02-media-proporcion-muestrales-tlc.html">
+      <section class="hero-tematico">
+        <div class="container">
+          <div class="row align-items-start gy-4">
+            <div class="col-lg-7">
+              <div class="hero-kicker">
+                <span>Estad&#237;stica y Probabilidad II</span><span>&bull;</span>
+                <span>Unidad 2 (18 h)</span><span>&bull;</span>
+                <span>Tema 2.2</span>
+              </div>
+              <h1 class="h2 fw-bold mb-2">Las variables aleatorias media y proporci&#243;n muestrales y el Teorema del L&#237;mite Central</h1>
+              <p class="small text-secondary mb-3"><strong>Unidad 2:</strong> Distribuciones Muestrales</p>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="badge-unam-navy">Consecutivo 2.2</span>
+                <span class="file-consecutivo-badge">u2-02-media-proporcion-muestrales-tlc.html</span>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="tematica-priority-panel">
+                <div class="tematica-priority-label">Temática Prioritaria del Tema 2.2</div>
+                <ul class="tematica-chip-list mb-2"><li class="tematica-chip">Teorema del L&#237;mite Central (TLC) y error est&#225;ndar</li><li class="tematica-chip">Distribuci&#243;n muestral de la media</li><li class="tematica-chip">Distribuci&#243;n muestral de la proporci&#243;n</li></ul>
+                <details class="aprendizajes-collapse pt-2 border-top">
+                  <summary>Ver aprendizajes oficiales 2024 (3)</summary>
+                  <ul><li>6. Comprueba que los estimadores media y proporci&#243;n muestral se distribuyen de manera aproximadamente normal, al trabajar con muestras grandes con la ayuda de la simulaci&#243;n por computadora.</li><li>7. Construye las distribuciones muestrales para la media y la proporci&#243;n, bajo las condiciones del Teorema del L&#237;mite Central.</li><li>8. Emplea las distribuciones muestrales para calcular probabilidades sobre la media y la proporci&#243;n muestral cuando se conocen los par&#225;metros.</li></ul>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- BLOQUE 3: Desarrollo Teórico-Didáctico Paso a Paso (Prioridad en la Temática) -->
+    <section class="py-4" aria-labelledby="titulo-desarrollo">
+      <div class="container">
+        <h2 id="titulo-desarrollo" class="h4 mb-3">Desarrollo de la Temática</h2>
+                  <div class="mb-3 pb-2 border-bottom">
+            <span class="badge-unam-gold me-2">Eje Temático 1</span>
+            <h3 class="h5 d-inline align-middle mb-0">Teorema del L&#237;mite Central (TLC) y error est&#225;ndar</h3>
+          </div>          <div class="mb-3 pb-2 border-bottom">
+            <span class="badge-unam-gold me-2">Eje Temático 2</span>
+            <h3 class="h5 d-inline align-middle mb-0">Distribuci&#243;n muestral de la media</h3>
+          </div>          <div class="mb-3 pb-2 border-bottom">
+            <span class="badge-unam-gold me-2">Eje Temático 3</span>
+            <h3 class="h5 d-inline align-middle mb-0">Distribuci&#243;n muestral de la proporci&#243;n</h3>
+          </div>
+
+        <div class="callout-box callout-definicion mt-3">
+          <div class="callout-header">Fundamentos y Conceptos Nucleares</div>
+          <ul class="small mb-0 ps-3"><li class="mb-1">Dada una poblaci&#243;n de media \(\mu\) y desviaci&#243;n est&#225;ndar finita \(\sigma\), sin importar la forma funcional de su distribuci&#243;n original (asim&#233;trica, bimodal o uniforme), la distribuci&#243;n de las medias muestrales \(\bar{x}\) provenientes de muestras aleatorias independientes de tama&#241;o \(n\) tender&#225; asint&#243;ticamente a una distribuci&#243;n Normal \(N(\mu, \sigma^2 / n)\) a medida que el tama&#241;o muestral \(n\) crece (convenci&#243;n emp&#237;rica de suficiencia: \(n \ge 30\)).</li><li class="mb-1">Para la Media Muestral:</li><li class="mb-1">Esperanza: \(E(\bar{x}) = \mu_{\bar{x}} = \mu\)</li><li class="mb-1">Error Est&#225;ndar: \(\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}\) (con factor de correcci&#243;n por finitud si \(n/N &gt; 0.05\))</li></ul>
+        </div>
+
+        <div class="callout-box callout-contexto">
+          <div class="callout-header">Contextualización y Analogías (Entorno CCH)</div>
+          <p class="small mb-0">Contextualización cotidiana en el entorno estudiantil del CCH para comprender <strong>Las variables aleatorias media y proporci&#243;n muestrales y el Teorema del L&#237;mite Central</strong>.</p>
+        </div>
+
+        <div class="callout-box callout-ejemplo">
+          <div class="callout-header">Ejemplos Resueltos Paso a Paso</div>
+          <ul class="small mb-0 ps-3"><li class="mb-1"><em>Contexto:</em> El consumo diario de energ&#237;a el&#233;ctrica en los hogares de una colonia aleda&#241;a al plantel tiene una media de \(\mu = 8.5\text{ kWh}\) con desviaci&#243;n est&#225;ndar poblacional \(\sigma = 2.4\text{ kWh}\), con una marcada asimetr&#237;a hacia la derecha. Se toma una muestra aleatoria simple de \(n = 36\) hogares. Calcular la probabilidad de que la media muestral \(\bar{x}\) supere los \(9.0\text{ kWh}\).</li><li class="mb-1"><em>Comprobaci&#243;n de condiciones:</em> \(n = 36 \ge 30\), aplica el TLC garantizando que \(\bar{x} \sim N(8.5, (2.4 / \sqrt{36})^2)\).</li><li class="mb-1"><em>C&#225;lculo del Error Est&#225;ndar:</em> \(\sigma_{\bar{x}} = 2.4 / \sqrt{36} = 2.4 / 6 = 0.40\text{ kWh}\).</li><li class="mb-1"><em>Estandarizaci&#243;n:</em> \(z = (9.0 - 8.5) / 0.40 = 0.50 / 0.40 = 1.25\).</li></ul>
+        </div>
+
+        <div class="callout-box callout-alerta">
+          <div class="callout-header">Alertas Epistemológicas y Errores Frecuentes</div>
+          <p class="small mb-0">Verifica siempre las condiciones de validez, unidades y dominio antes de interpretar el resultado final.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 4: Elemento Visual en SVG Nativo Interactivo -->
+    <section class="pb-4" aria-labelledby="titulo-svg">
+      <div class="container">
+        <div class="svg-stage-card">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+            <h2 id="titulo-svg" class="h5 mb-0">Representación Visual Vectorial (SVG Nativo)</h2>
+            <span class="badge-unam-gold">Interactivo</span>
+          </div>
+          
+          <div class="svg-responsive-wrapper"><svg id="svg_estadistica_2_2_2" viewBox="0 0 800 280" role="img" aria-label="Visualización estadística interactiva para Las variables aleatorias media y proporci&#243;n muestrales y el Teorema del L&#237;mite Central">
+  <rect x="0" y="0" width="800" height="280" rx="8" fill="#FFFFFF"/>
+  <line x1="65" y1="225" x2="745" y2="225" stroke="#334155" stroke-width="2"/>
+  <line x1="65" y1="35" x2="65" y2="225" stroke="#334155" stroke-width="2"/>
+  <text x="400" y="25" text-anchor="middle" fill="#002663" font-family="Inter, sans-serif" font-size="14" font-weight="700">Modelo Visual Dinámico: Las variables aleatorias media y proporci&#243;n muestrales y el Teorema del L&#237;mite Central</text>
+  <g id="svgBars_estadistica_2_2_2"></g>
+  <path id="svgCurve_estadistica_2_2_2" d="" fill="rgba(0,38,99,0.12)" stroke="#002663" stroke-width="3"/>
+  <line id="svgMeanLine_estadistica_2_2_2" x1="400" y1="40" x2="400" y2="225" stroke="#C9A227" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <text id="svgCaption_estadistica_2_2_2" x="400" y="260" text-anchor="middle" fill="#475569" font-family="Inter, sans-serif" font-size="12" font-weight="600">Ajusta los parámetros en el simulador inferior para observar el cambio en tiempo real.</text>
+</svg></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 5: Laboratorio / Mini-Simulador Embebido (Vanilla JS) -->
+    <section class="pb-4" aria-labelledby="titulo-laboratorio">
+      <div class="container">
+        <div class="callout-box callout-laboratorio mb-0">
+          <div class="callout-header" id="titulo-laboratorio">Laboratorio Interactivo (Vanilla JS)</div>
+          <p class="small mb-3">Simulador del Teorema del L&#237;mite Central (Engine Vanilla JS):</p><div class="sim-panel">
+  <div class="row g-3 align-items-center mb-3">
+    <div class="col-md-4">
+      <label for="simParamA_estadistica_2_2_2" class="form-label small fw-bold mb-1">Media / Centro (\(\mu\)): <span id="simValA_estadistica_2_2_2" class="text-primary">10</span></label>
+      <input type="range" class="form-range" id="simParamA_estadistica_2_2_2" min="2" max="30" step="1" value="10">
+    </div>
+    <div class="col-md-4">
+      <label for="simParamB_estadistica_2_2_2" class="form-label small fw-bold mb-1">Desviación (\(\sigma\)): <span id="simValB_estadistica_2_2_2" class="text-primary">0.50</span></label>
+      <input type="range" class="form-range" id="simParamB_estadistica_2_2_2" min="0.10" max="0.90" step="0.05" value="0.50">
+    </div>
+    <div class="col-md-4 d-flex gap-2 flex-wrap">
+      <button type="button" class="btn btn-sm btn-unam-primary" onclick="window.UnamStatModals && window.UnamStatModals.openTablas()">Tablas Z / Binomial</button>
+      <button type="button" class="btn btn-sm btn-unam-outline" onclick="window.UnamStatModals && window.UnamStatModals.openPascal()">Pascal</button>
+      <button type="button" class="btn btn-sm btn-unam-outline" onclick="window.UnamStatModals && window.UnamStatModals.openFormulario()">Fórmulas</button>
+    </div>
+  </div>
+  <div class="row g-2">
+    <div class="col-4"><div class="sim-metric-box"><div class="small text-muted">Valor Esperado (\(\mu\))</div><div id="simOutMean_estadistica_2_2_2" class="sim-metric-val">5.00</div></div></div>
+    <div class="col-4"><div class="sim-metric-box"><div class="small text-muted">Desv. Estándar (\(\sigma\))</div><div id="simOutSd_estadistica_2_2_2" class="sim-metric-val">1.58</div></div></div>
+    <div class="col-4"><div class="sim-metric-box"><div class="small text-muted">Varianza (\(\sigma^2\))</div><div id="simOutVar_estadistica_2_2_2" class="sim-metric-val">2.50</div></div></div>
+  </div>
+  <div class="mt-3 pt-2 border-top d-flex flex-wrap gap-3 small">
+    <span class="fw-semibold text-muted">Simuladores externos recomendados:</span>
+    <a href="https://seeing-theory.brown.edu/es.html" target="_blank" rel="noopener noreferrer">Seeing Theory (Brown)</a>
+    <a href="https://www.rossmanchance.com/applets/" target="_blank" rel="noopener noreferrer">Rossman/Chance</a>
+    <a href="https://stapplet.com/" target="_blank" rel="noopener noreferrer">Stapplet</a>
+    <a href="https://www.geogebra.org/" target="_blank" rel="noopener noreferrer">GeoGebra</a>
+  </div>
+</div>
+<script>
+(function(){
+  const sA = document.getElementById('simParamA_estadistica_2_2_2');
+  const sB = document.getElementById('simParamB_estadistica_2_2_2');
+  const vA = document.getElementById('simValA_estadistica_2_2_2');
+  const vB = document.getElementById('simValB_estadistica_2_2_2');
+  const oM = document.getElementById('simOutMean_estadistica_2_2_2');
+  const oS = document.getElementById('simOutSd_estadistica_2_2_2');
+  const oV = document.getElementById('simOutVar_estadistica_2_2_2');
+  const barsG = document.getElementById('svgBars_estadistica_2_2_2');
+  const curveP = document.getElementById('svgCurve_estadistica_2_2_2');
+  const meanLine = document.getElementById('svgMeanLine_estadistica_2_2_2');
+  if(!sA || !sB || !barsG) return;
+
+  function comb(n,k){
+    if(k<0||k>n) return 0;
+    let r=1;
+    for(let i=1;i<=k;i++){ r = r*(n-k+i)/i; }
+    return r;
+  }
+
+  function updateStatSim(){
+    const n = parseInt(sA.value, 10);
+    const p = parseFloat(sB.value);
+    vA.textContent = n;
+    vB.textContent = p.toFixed(2);
+    const mean = n * p;
+    const variance = n * p * (1 - p);
+    const sd = Math.sqrt(variance);
+    oM.textContent = mean.toFixed(2);
+    oV.textContent = variance.toFixed(2);
+    oS.textContent = sd.toFixed(2);
+
+    const probs = [];
+    let maxP = 0;
+    for(let k=0;k<=n;k++){
+      const pk = comb(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k);
+      probs.push(pk);
+      if(pk>maxP) maxP = pk;
+    }
+    const plotW = 660, leftX = 75, baseY = 225, maxH = 165;
+    const bw = Math.max(8, (plotW / (n + 1)) - 4);
+    let html = '';
+    let pathD = 'M ' + leftX + ' ' + baseY;
+    for(let k=0;k<=n;k++){
+      const x = leftX + (k + 0.5) * (plotW / (n + 1));
+      const h = maxP > 0 ? (probs[k] / maxP) * maxH : 0;
+      const y = baseY - h;
+      html += '<rect x="' + (x - bw/2).toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="#1565C0" opacity="0.82"><title>k=' + k + ': ' + (probs[k]*100).toFixed(2) + '%</title></rect>';
+      pathD += ' L ' + x.toFixed(1) + ' ' + y.toFixed(1);
+    }
+    pathD += ' L ' + (leftX + plotW) + ' ' + baseY + ' Z';
+    barsG.innerHTML = html;
+    if(curveP) curveP.setAttribute('d', pathD);
+    if(meanLine){
+      const mx = leftX + ((mean + 0.5) * (plotW / (n + 1)));
+      meanLine.setAttribute('x1', mx.toFixed(1));
+      meanLine.setAttribute('x2', mx.toFixed(1));
+    }
+  }
+  sA.addEventListener('input', updateStatSim);
+  sB.addEventListener('input', updateStatSim);
+  updateStatSim();
+})();
+</script>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 6: Banco de Actividades Prácticas y Autoevaluación -->
+    <section class="pb-4" aria-labelledby="titulo-actividades">
+      <div class="container">
+        <h2 id="titulo-actividades" class="h4 mb-3">Actividades Prácticas y Autoevaluación</h2>
+                  <div class="bg-white border rounded-3 p-3 mb-3 shadow-xs" data-exercise-id="estadistica-2_2_2_check" data-expected="listo">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+              <div class="small">
+                <strong style="color: var(--unam-navy);">Autoevaluación de avance:</strong> Escribe <code>listo</code> al concluir los ejercicios de <strong>Las variables aleatorias media y proporci&#243;n muestrales y el Teorema del L&#237;mite Central</strong> para guardar tu progreso local.
+              </div>
+              <div class="input-group input-group-sm" style="max-width: 240px;">
+                <input type="text" class="form-control js-exercise-input" placeholder="listo">
+                <button type="button" class="btn btn-unam-primary js-exercise-check">Registrar</button>
+              </div>
+            </div>
+            <div class="js-exercise-feedback"></div>
+          </div>          <details class="actividad-details" data-activity-id="estadistica-2_2_2_act1">
+            <summary>
+              <span>Actividad 2.2.1 &middot; Práctica de Transferencia</span>
+              <span class="badge-unam-gold">Ver desarrollo</span>
+            </summary>
+            <div class="actividad-body small">
+              <p class="mb-2"><em>Problema 1:</em> En una muestra de \(n = 64\) estudiantes, se analiza la proporci&#243;n que aprueba un curso sabiendo que la proporci&#243;n hist&#243;rica del plantel es \(p = 0.60\). Calcular el error est&#225;ndar de la proporci&#243;n y la probabilidad de que en la muestra la proporci&#243;n observada difiera de la poblacional en m&#225;s de 5 puntos porcentuales. Desarrollo completo colapsado.</p>
+              <p class="mb-0 text-muted"><strong>Orientación de estudio:</strong> Identifica primero los ejes temáticos (<em>Teorema del L&#237;mite Central (TLC) y error est&#225;ndar; Distribuci&#243;n muestral de la media; Distribuci&#243;n muestral de la proporci&#243;n</em>), organiza los datos y valida el resultado en el simulador de esta página.</p>
+            </div>
+          </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- BLOQUE 7: Navegación Secuencial y Pie Institucional -->
+  <footer id="global-footer"
+    data-base-path="../../"
+    data-page-type="lesson"
+    data-subject="estadistica-2"
+    data-lesson-slug="u2-02-media-proporcion-muestrales-tlc.html"
+    data-lesson-title="Las variables aleatorias media y proporci&#243;n muestrales y el Teorema del L&#237;mite Central"
+    data-prev-href="u2-01-poblacion-y-muestra.html"
+    data-prev-title="2.1 &#183; Poblaci&#243;n, muestra y variabilidad muestral"
+    data-next-href="u3-01-tipos-inferencias-estadisticas.html"
+    data-next-title="3.1 &#183; Tipos de inferencias estad&#237;sticas"></footer>
+
+  <script>
+    window.PAGE_META = {
+      basePath: '../../',
+      pageType: 'lesson',
+      subjectId: 'estadistica-2',
+      unitNumber: '2',
+      unitTitle: "Distribuciones Muestrales",
+      lessonNum: '2.2',
+      lessonFile: 'u2-02-media-proporcion-muestrales-tlc.html',
+      lessonSlug: 'u2-02-media-proporcion-muestrales-tlc.html',
+      lessonTitle: "Las variables aleatorias media y proporción muestrales y el Teorema del Límite Central",
+      prevHref: 'u2-01-poblacion-y-muestra.html',
+      prevTitle: "2.1 · Población, muestra y variabilidad muestral",
+      nextHref: 'u3-01-tipos-inferencias-estadisticas.html',
+      nextTitle: "3.1 · Tipos de inferencias estadísticas"
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsrender/1.0.14/jsrender.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+  <script src="../../js/header.js"></script>
+  <script src="../../js/auth-modal.js"></script>
+  <script src="../../js/modales-estadistica.js"></script>
+  <script src="../../js/footer.js"></script>
+  <script src="../../js/app.js"></script>
+</body>
+</html>
