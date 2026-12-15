@@ -1,0 +1,550 @@
+{
+ "proyecto": "0056 Pagina Web CCH",
+ "programa": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+ "escuela": "ENCCH-UNAM, Plantel Oriente",
+ "autor": "Pedro Ernesto Nequiz Medina (NEQUIZ)",
+ "nomenclatura": "Código interno ASIG-U{unidad}-T{tema:02d} (uso interno: JSON, data-*; nunca visible al alumnado). Numeración visible {unidad}.{consecutivo}. Tema = renglón de la carta con temática; filas sin temática se anexan a la temática previa; encabezados de bloque (Mat IV) agrupan temas. Cada aprendizaje individual (una frase o viñeta de la columna «Aprendizajes») lleva código ASIG-U{n}-A{nn} y los campos numero (en la unidad), numeroMateria (en la asignatura) y numeroGlobal (en el programa, orden MAT1-4, EST1-2, CIB1-2). Cada unidad lleva numeroEnMateria y numeroGlobal; cada asignatura lleva orden. «El alumnado:» no es aprendizaje.",
+ "codigo": "EST2",
+ "slug": "estadistica-2",
+ "nombre": "Estadística y Probabilidad II",
+ "unidades": [
+  {
+   "codigo": "EST2-U1",
+   "numero": 1,
+   "titulo": "Modelos de probabilidad y sus aplicaciones",
+   "horas": "24 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nSe apropiará del concepto de variable aleatoria y analizará las distribuciones de probabilidad con sus medidas de tendencia y variabilidad, abordando en particular los modelos Binomial y Normal para resolver problemas.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\n1. Reconoce una variable aleatoria discreta y construye su distribución de probabilidad.\n2. Construye distribuciones aproximadas frecuencialmente, utilizando simuladores digitales.\n3. Interpreta el valor de la esperanza matemática y la desviación estándar en el contexto de una investigación o problema.",
+     "tematica": "Variables aleatorias discretas y sus distribuciones de probabilidad\n• Ejemplos de variables aleatorias discretas y sus distribuciones de probabilidad.\n• Esperanza matemática y desviación estándar de una variable aleatoria discreta."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "4. Identifica las características de un proceso binomial.\n5. Construye el modelo para la distribución binomial y visualiza su forma para distintos valores de n y p, apoyándose en simuladores digitales.\n6. Aplica el modelo binomial, su valor esperado y su desviación estándar en problemas contextualizados interpretando los resultados.",
+     "tematica": "Distribución binomial\n• Experimentos Bernoulli y Binomial.\n• Función de distribución binomial, esperanza matemática y desviación estándar.\n• Aplicaciones."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "7. Comprende que, en el caso de variables aleatorias continuas, la probabilidad debe calcularse para valores dentro de un intervalo.\n8. Identifica que la probabilidad de que una variable continua tome valores en un intervalo es el área debajo de su función de densidad y sobre el intervalo.",
+     "tematica": "Variables aleatorias continuas y sus funciones de densidad\n• Modelos de probabilidad continuos.\n• La probabilidad como área bajo la curva."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "9. Esboza la curva de densidad para una variable aleatoria aproximadamente normal, a partir de la suavización de un polígono de frecuencias con ayuda de un simulador digital.\n10. Identifica a la media como el punto donde se levanta el eje de simetría y descubre que la probabilidad de obtener valores cercanos a esa media es grande.\n11. Calcula probabilidades en una distribución normal aplicando la Regla Empírica, dentro de problemas contextualizados interpretando los resultados.\n12. Calcula probabilidades en una distribución normal estándar.\n13. Aplica el proceso de estandarización para resolver problemas con cualquier distribución normal.\n14. Contrasta el área bajo la gráfica para una situación de comportamiento normal con su correspondiente área en la gráfica del modelo estandarizado.",
+     "tematica": "Distribución normal\n• Características de una distribución normal y su utilidad.\n• Identificación geométrica de la esperanza y la desviación estándar.\n• Normal estándar y el cálculo de probabilidades.\n• Otras distribuciones normales y su relación con la normal estándar.\n• Problemas de aplicaciones."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "",
+     "tematica": ""
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "EST2-U1-T01",
+     "numeracion": "1.1",
+     "titulo": "Variables aleatorias discretas y sus distribuciones de probabilidad",
+     "bloque": null,
+     "filas": [
+      0,
+      1
+     ],
+     "tematicaLiteral": "Variables aleatorias discretas y sus distribuciones de probabilidad\n• Ejemplos de variables aleatorias discretas y sus distribuciones de probabilidad.\n• Esperanza matemática y desviación estándar de una variable aleatoria discreta.",
+     "aprendizajesLiteral": "1. Reconoce una variable aleatoria discreta y construye su distribución de probabilidad.\n2. Construye distribuciones aproximadas frecuencialmente, utilizando simuladores digitales.\n3. Interpreta el valor de la esperanza matemática y la desviación estándar en el contexto de una investigación o problema.",
+     "aprendizajes": [
+      {
+       "codigo": "EST2-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 235,
+       "texto": "Reconoce una variable aleatoria discreta y construye su distribución de probabilidad.",
+       "tema": "EST2-U1-T01",
+       "numeroOficial": 1
+      },
+      {
+       "codigo": "EST2-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 236,
+       "texto": "Construye distribuciones aproximadas frecuencialmente, utilizando simuladores digitales.",
+       "tema": "EST2-U1-T01",
+       "numeroOficial": 2
+      },
+      {
+       "codigo": "EST2-U1-A03",
+       "numero": 3,
+       "numeroMateria": 3,
+       "numeroGlobal": 237,
+       "texto": "Interpreta el valor de la esperanza matemática y la desviación estándar en el contexto de una investigación o problema.",
+       "tema": "EST2-U1-T01",
+       "numeroOficial": 3
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "variables-aleatorias-discretas-y-sus-distribuciones",
+     "archivo": "materias/est2/u1-01-variables-aleatorias-discretas-y-sus-distribuciones.html"
+    },
+    {
+     "codigo": "EST2-U1-T02",
+     "numeracion": "1.2",
+     "titulo": "Distribución binomial",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Distribución binomial\n• Experimentos Bernoulli y Binomial.\n• Función de distribución binomial, esperanza matemática y desviación estándar.\n• Aplicaciones.",
+     "aprendizajesLiteral": "4. Identifica las características de un proceso binomial.\n5. Construye el modelo para la distribución binomial y visualiza su forma para distintos valores de n y p, apoyándose en simuladores digitales.\n6. Aplica el modelo binomial, su valor esperado y su desviación estándar en problemas contextualizados interpretando los resultados.",
+     "aprendizajes": [
+      {
+       "codigo": "EST2-U1-A04",
+       "numero": 4,
+       "numeroMateria": 4,
+       "numeroGlobal": 238,
+       "texto": "Identifica las características de un proceso binomial.",
+       "tema": "EST2-U1-T02",
+       "numeroOficial": 4
+      },
+      {
+       "codigo": "EST2-U1-A05",
+       "numero": 5,
+       "numeroMateria": 5,
+       "numeroGlobal": 239,
+       "texto": "Construye el modelo para la distribución binomial y visualiza su forma para distintos valores de n y p, apoyándose en simuladores digitales.",
+       "tema": "EST2-U1-T02",
+       "numeroOficial": 5
+      },
+      {
+       "codigo": "EST2-U1-A06",
+       "numero": 6,
+       "numeroMateria": 6,
+       "numeroGlobal": 240,
+       "texto": "Aplica el modelo binomial, su valor esperado y su desviación estándar en problemas contextualizados interpretando los resultados.",
+       "tema": "EST2-U1-T02",
+       "numeroOficial": 6
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "distribucion-binomial",
+     "archivo": "materias/est2/u1-02-distribucion-binomial.html"
+    },
+    {
+     "codigo": "EST2-U1-T03",
+     "numeracion": "1.3",
+     "titulo": "Variables aleatorias continuas y sus funciones de densidad",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Variables aleatorias continuas y sus funciones de densidad\n• Modelos de probabilidad continuos.\n• La probabilidad como área bajo la curva.",
+     "aprendizajesLiteral": "7. Comprende que, en el caso de variables aleatorias continuas, la probabilidad debe calcularse para valores dentro de un intervalo.\n8. Identifica que la probabilidad de que una variable continua tome valores en un intervalo es el área debajo de su función de densidad y sobre el intervalo.",
+     "aprendizajes": [
+      {
+       "codigo": "EST2-U1-A07",
+       "numero": 7,
+       "numeroMateria": 7,
+       "numeroGlobal": 241,
+       "texto": "Comprende que, en el caso de variables aleatorias continuas, la probabilidad debe calcularse para valores dentro de un intervalo.",
+       "tema": "EST2-U1-T03",
+       "numeroOficial": 7
+      },
+      {
+       "codigo": "EST2-U1-A08",
+       "numero": 8,
+       "numeroMateria": 8,
+       "numeroGlobal": 242,
+       "texto": "Identifica que la probabilidad de que una variable continua tome valores en un intervalo es el área debajo de su función de densidad y sobre el intervalo.",
+       "tema": "EST2-U1-T03",
+       "numeroOficial": 8
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "variables-aleatorias-continuas-y-sus-funciones-de-densidad",
+     "archivo": "materias/est2/u1-03-variables-aleatorias-continuas-y-sus-funciones-de-densidad.html"
+    },
+    {
+     "codigo": "EST2-U1-T04",
+     "numeracion": "1.4",
+     "titulo": "Distribución normal",
+     "bloque": null,
+     "filas": [
+      4,
+      5
+     ],
+     "tematicaLiteral": "Distribución normal\n• Características de una distribución normal y su utilidad.\n• Identificación geométrica de la esperanza y la desviación estándar.\n• Normal estándar y el cálculo de probabilidades.\n• Otras distribuciones normales y su relación con la normal estándar.\n• Problemas de aplicaciones.",
+     "aprendizajesLiteral": "9. Esboza la curva de densidad para una variable aleatoria aproximadamente normal, a partir de la suavización de un polígono de frecuencias con ayuda de un simulador digital.\n10. Identifica a la media como el punto donde se levanta el eje de simetría y descubre que la probabilidad de obtener valores cercanos a esa media es grande.\n11. Calcula probabilidades en una distribución normal aplicando la Regla Empírica, dentro de problemas contextualizados interpretando los resultados.\n12. Calcula probabilidades en una distribución normal estándar.\n13. Aplica el proceso de estandarización para resolver problemas con cualquier distribución normal.\n14. Contrasta el área bajo la gráfica para una situación de comportamiento normal con su correspondiente área en la gráfica del modelo estandarizado.",
+     "aprendizajes": [
+      {
+       "codigo": "EST2-U1-A09",
+       "numero": 9,
+       "numeroMateria": 9,
+       "numeroGlobal": 243,
+       "texto": "Esboza la curva de densidad para una variable aleatoria aproximadamente normal, a partir de la suavización de un polígono de frecuencias con ayuda de un simulador digital.",
+       "tema": "EST2-U1-T04",
+       "numeroOficial": 9
+      },
+      {
+       "codigo": "EST2-U1-A10",
+       "numero": 10,
+       "numeroMateria": 10,
+       "numeroGlobal": 244,
+       "texto": "Identifica a la media como el punto donde se levanta el eje de simetría y descubre que la probabilidad de obtener valores cercanos a esa media es grande.",
+       "tema": "EST2-U1-T04",
+       "numeroOficial": 10
+      },
+      {
+       "codigo": "EST2-U1-A11",
+       "numero": 11,
+       "numeroMateria": 11,
+       "numeroGlobal": 245,
+       "texto": "Calcula probabilidades en una distribución normal aplicando la Regla Empírica, dentro de problemas contextualizados interpretando los resultados.",
+       "tema": "EST2-U1-T04",
+       "numeroOficial": 11
+      },
+      {
+       "codigo": "EST2-U1-A12",
+       "numero": 12,
+       "numeroMateria": 12,
+       "numeroGlobal": 246,
+       "texto": "Calcula probabilidades en una distribución normal estándar.",
+       "tema": "EST2-U1-T04",
+       "numeroOficial": 12
+      },
+      {
+       "codigo": "EST2-U1-A13",
+       "numero": 13,
+       "numeroMateria": 13,
+       "numeroGlobal": 247,
+       "texto": "Aplica el proceso de estandarización para resolver problemas con cualquier distribución normal.",
+       "tema": "EST2-U1-T04",
+       "numeroOficial": 13
+      },
+      {
+       "codigo": "EST2-U1-A14",
+       "numero": 14,
+       "numeroMateria": 14,
+       "numeroGlobal": 248,
+       "texto": "Contrasta el área bajo la gráfica para una situación de comportamiento normal con su correspondiente área en la gráfica del modelo estandarizado.",
+       "tema": "EST2-U1-T04",
+       "numeroOficial": 14
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "distribucion-normal",
+     "archivo": "materias/est2/u1-04-distribucion-normal.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 1,
+   "numeroGlobal": 21,
+   "numeroTemas": 4,
+   "numeroAprendizajes": 14
+  },
+  {
+   "codigo": "EST2-U2",
+   "numero": 2,
+   "titulo": "Distribuciones Muestrales",
+   "horas": "18 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nComprenderá la relación de la probabilidad con la estadística mediante el análisis de las distribuciones de la media y la proporción muestrales a través del Teorema del Límite Central, para desarrollar su razonamiento estadístico.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\n1. Identifica a los estadísticos como indicadores del posible valor puntual de sus correspondientes parámetros.\n2. Construye muestras aleatorias simples a partir de una población con distribución conocida y calcula los valores de un estimador en cada muestra.\n3. Concluye que los estimadores son variables aleatorias.\n4. Elabora la distribución de probabilidad de un estimador en un ejemplo sencillo.\n5. Fórmula conjeturas acerca del comportamiento de una variable en la población, a partir de los datos de una muestra, en el contexto de una investigación o un problema.",
+     "tematica": "Población y muestra\n• Variabilidad muestral.\n• Parámetros y estadísticos\n• Muestreo aleatorio simple.\n• Cálculo de una distribución muestral."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "6. Comprueba que los estimadores media y proporción muestral se distribuyen de manera aproximadamente normal, al trabajar con muestras grandes con la ayuda de la simulación por computadora.\n7. Construye las distribuciones muestrales para la media y la proporción, bajo las condiciones del Teorema del Límite Central.\n8. Emplea las distribuciones muestrales para calcular probabilidades sobre la media y la proporción muestral cuando se conocen los parámetros.",
+     "tematica": "Las variables aleatorias media y proporción muestrales\n• Teorema del Límite Central.\n• Distribución muestral de medias.\n• Distribución muestral de proporciones."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "",
+     "tematica": ""
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "EST2-U2-T01",
+     "numeracion": "2.1",
+     "titulo": "Población y muestra",
+     "bloque": null,
+     "filas": [
+      0,
+      1
+     ],
+     "tematicaLiteral": "Población y muestra\n• Variabilidad muestral.\n• Parámetros y estadísticos\n• Muestreo aleatorio simple.\n• Cálculo de una distribución muestral.",
+     "aprendizajesLiteral": "1. Identifica a los estadísticos como indicadores del posible valor puntual de sus correspondientes parámetros.\n2. Construye muestras aleatorias simples a partir de una población con distribución conocida y calcula los valores de un estimador en cada muestra.\n3. Concluye que los estimadores son variables aleatorias.\n4. Elabora la distribución de probabilidad de un estimador en un ejemplo sencillo.\n5. Fórmula conjeturas acerca del comportamiento de una variable en la población, a partir de los datos de una muestra, en el contexto de una investigación o un problema.",
+     "aprendizajes": [
+      {
+       "codigo": "EST2-U2-A01",
+       "numero": 1,
+       "numeroMateria": 15,
+       "numeroGlobal": 249,
+       "texto": "Identifica a los estadísticos como indicadores del posible valor puntual de sus correspondientes parámetros.",
+       "tema": "EST2-U2-T01",
+       "numeroOficial": 1
+      },
+      {
+       "codigo": "EST2-U2-A02",
+       "numero": 2,
+       "numeroMateria": 16,
+       "numeroGlobal": 250,
+       "texto": "Construye muestras aleatorias simples a partir de una población con distribución conocida y calcula los valores de un estimador en cada muestra.",
+       "tema": "EST2-U2-T01",
+       "numeroOficial": 2
+      },
+      {
+       "codigo": "EST2-U2-A03",
+       "numero": 3,
+       "numeroMateria": 17,
+       "numeroGlobal": 251,
+       "texto": "Concluye que los estimadores son variables aleatorias.",
+       "tema": "EST2-U2-T01",
+       "numeroOficial": 3
+      },
+      {
+       "codigo": "EST2-U2-A04",
+       "numero": 4,
+       "numeroMateria": 18,
+       "numeroGlobal": 252,
+       "texto": "Elabora la distribución de probabilidad de un estimador en un ejemplo sencillo.",
+       "tema": "EST2-U2-T01",
+       "numeroOficial": 4
+      },
+      {
+       "codigo": "EST2-U2-A05",
+       "numero": 5,
+       "numeroMateria": 19,
+       "numeroGlobal": 253,
+       "texto": "Fórmula conjeturas acerca del comportamiento de una variable en la población, a partir de los datos de una muestra, en el contexto de una investigación o un problema.",
+       "tema": "EST2-U2-T01",
+       "numeroOficial": 5
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "poblacion-y-muestra",
+     "archivo": "materias/est2/u2-01-poblacion-y-muestra.html"
+    },
+    {
+     "codigo": "EST2-U2-T02",
+     "numeracion": "2.2",
+     "titulo": "Las variables aleatorias media y proporción muestrales",
+     "bloque": null,
+     "filas": [
+      2,
+      3
+     ],
+     "tematicaLiteral": "Las variables aleatorias media y proporción muestrales\n• Teorema del Límite Central.\n• Distribución muestral de medias.\n• Distribución muestral de proporciones.",
+     "aprendizajesLiteral": "6. Comprueba que los estimadores media y proporción muestral se distribuyen de manera aproximadamente normal, al trabajar con muestras grandes con la ayuda de la simulación por computadora.\n7. Construye las distribuciones muestrales para la media y la proporción, bajo las condiciones del Teorema del Límite Central.\n8. Emplea las distribuciones muestrales para calcular probabilidades sobre la media y la proporción muestral cuando se conocen los parámetros.",
+     "aprendizajes": [
+      {
+       "codigo": "EST2-U2-A06",
+       "numero": 6,
+       "numeroMateria": 20,
+       "numeroGlobal": 254,
+       "texto": "Comprueba que los estimadores media y proporción muestral se distribuyen de manera aproximadamente normal, al trabajar con muestras grandes con la ayuda de la simulación por computadora.",
+       "tema": "EST2-U2-T02",
+       "numeroOficial": 6
+      },
+      {
+       "codigo": "EST2-U2-A07",
+       "numero": 7,
+       "numeroMateria": 21,
+       "numeroGlobal": 255,
+       "texto": "Construye las distribuciones muestrales para la media y la proporción, bajo las condiciones del Teorema del Límite Central.",
+       "tema": "EST2-U2-T02",
+       "numeroOficial": 7
+      },
+      {
+       "codigo": "EST2-U2-A08",
+       "numero": 8,
+       "numeroMateria": 22,
+       "numeroGlobal": 256,
+       "texto": "Emplea las distribuciones muestrales para calcular probabilidades sobre la media y la proporción muestral cuando se conocen los parámetros.",
+       "tema": "EST2-U2-T02",
+       "numeroOficial": 8
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "las-variables-aleatorias-media-y-proporcion-muestrales",
+     "archivo": "materias/est2/u2-02-las-variables-aleatorias-media-y-proporcion-muestrales.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 2,
+   "numeroGlobal": 22,
+   "numeroTemas": 2,
+   "numeroAprendizajes": 8
+  },
+  {
+   "codigo": "EST2-U3",
+   "numero": 3,
+   "titulo": "Inferencia Estadística",
+   "horas": "22 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nRealizará inferencias formales sobre los valores de los parámetros, a partir del análisis de los estimadores en una muestra aleatoria, para respaldar la toma de decisiones en una investigación estadística, iniciando el desarrollo de su pensamiento estadístico.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\n1. Distingue los tipos de inferencias estadísticas que se abordarán y reconoce cuándo se requiere estimar un parámetro y cuándo verificar una hipótesis respecto a un parámetro desconocido.",
+     "tematica": "Tipos de inferencias estadísticas\n• Estimación.\n• Contraste de hipótesis."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "2. Identifica el concepto de estimación por intervalos en el contexto de una investigación o un problema.\n3. Construye las expresiones para el cálculo de intervalos de confianza para la media y la proporción, bajo las condiciones del Teorema del Límite Central.\n4. Calcula el intervalo de confianza para la media y la proporción e interpreta el resultado obtenido en el contexto de una investigación o problema.",
+     "tematica": "Intervalos de confianza para la media y la proporción de la población\n• Estimación puntual y por intervalos.\n• Significado del nivel de confianza.\n• Determinación de un intervalo de confianza para la media y la proporción de la población.\n• Relaciones entre nivel de confianza, tamaño de muestra y longitud del intervalo.\n• Aplicación e interpretación de resultados."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "5. Comprende el concepto de contraste de hipótesis, para una media y para una proporción, bajo las condiciones del Teorema del Límite Central.\n6. Construye contrastes de hipótesis para la media y para la proporción, preferentemente con el uso de herramientas tecnológicas, en el contexto de una investigación o un problema.\n7. Concluye si se rechaza o no una hipótesis estadística para la media o para la proporción, en el contexto de una investigación o un problema.",
+     "tematica": "Contraste de hipótesis para la media y la proporción de la población.\n• T ipos de parejas de Hipótesis.\n• Interpretación del nivel de significancia.\n• Estadístico de Prueba.\n• Desarrollo del contraste: región de rechazo o valor p.\n• Aplicación e interpretación de resultados."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "EST2-U3-T01",
+     "numeracion": "3.1",
+     "titulo": "Tipos de inferencias estadísticas",
+     "bloque": null,
+     "filas": [
+      0,
+      1
+     ],
+     "tematicaLiteral": "Tipos de inferencias estadísticas\n• Estimación.\n• Contraste de hipótesis.",
+     "aprendizajesLiteral": "1. Distingue los tipos de inferencias estadísticas que se abordarán y reconoce cuándo se requiere estimar un parámetro y cuándo verificar una hipótesis respecto a un parámetro desconocido.",
+     "aprendizajes": [
+      {
+       "codigo": "EST2-U3-A01",
+       "numero": 1,
+       "numeroMateria": 23,
+       "numeroGlobal": 257,
+       "texto": "Distingue los tipos de inferencias estadísticas que se abordarán y reconoce cuándo se requiere estimar un parámetro y cuándo verificar una hipótesis respecto a un parámetro desconocido.",
+       "tema": "EST2-U3-T01",
+       "numeroOficial": 1
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "tipos-de-inferencias-estadisticas",
+     "archivo": "materias/est2/u3-01-tipos-de-inferencias-estadisticas.html"
+    },
+    {
+     "codigo": "EST2-U3-T02",
+     "numeracion": "3.2",
+     "titulo": "Intervalos de confianza para la media y la proporción de la población",
+     "bloque": null,
+     "filas": [
+      2,
+      3
+     ],
+     "tematicaLiteral": "Intervalos de confianza para la media y la proporción de la población\n• Estimación puntual y por intervalos.\n• Significado del nivel de confianza.\n• Determinación de un intervalo de confianza para la media y la proporción de la población.\n• Relaciones entre nivel de confianza, tamaño de muestra y longitud del intervalo.\n• Aplicación e interpretación de resultados.",
+     "aprendizajesLiteral": "2. Identifica el concepto de estimación por intervalos en el contexto de una investigación o un problema.\n3. Construye las expresiones para el cálculo de intervalos de confianza para la media y la proporción, bajo las condiciones del Teorema del Límite Central.\n4. Calcula el intervalo de confianza para la media y la proporción e interpreta el resultado obtenido en el contexto de una investigación o problema.",
+     "aprendizajes": [
+      {
+       "codigo": "EST2-U3-A02",
+       "numero": 2,
+       "numeroMateria": 24,
+       "numeroGlobal": 258,
+       "texto": "Identifica el concepto de estimación por intervalos en el contexto de una investigación o un problema.",
+       "tema": "EST2-U3-T02",
+       "numeroOficial": 2
+      },
+      {
+       "codigo": "EST2-U3-A03",
+       "numero": 3,
+       "numeroMateria": 25,
+       "numeroGlobal": 259,
+       "texto": "Construye las expresiones para el cálculo de intervalos de confianza para la media y la proporción, bajo las condiciones del Teorema del Límite Central.",
+       "tema": "EST2-U3-T02",
+       "numeroOficial": 3
+      },
+      {
+       "codigo": "EST2-U3-A04",
+       "numero": 4,
+       "numeroMateria": 26,
+       "numeroGlobal": 260,
+       "texto": "Calcula el intervalo de confianza para la media y la proporción e interpreta el resultado obtenido en el contexto de una investigación o problema.",
+       "tema": "EST2-U3-T02",
+       "numeroOficial": 4
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "intervalos-de-confianza-para-la-media-y-la-proporcion",
+     "archivo": "materias/est2/u3-02-intervalos-de-confianza-para-la-media-y-la-proporcion.html"
+    },
+    {
+     "codigo": "EST2-U3-T03",
+     "numeracion": "3.3",
+     "titulo": "Contraste de hipótesis para la media y la proporción de la población",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Contraste de hipótesis para la media y la proporción de la población.\n• T ipos de parejas de Hipótesis.\n• Interpretación del nivel de significancia.\n• Estadístico de Prueba.\n• Desarrollo del contraste: región de rechazo o valor p.\n• Aplicación e interpretación de resultados.",
+     "aprendizajesLiteral": "5. Comprende el concepto de contraste de hipótesis, para una media y para una proporción, bajo las condiciones del Teorema del Límite Central.\n6. Construye contrastes de hipótesis para la media y para la proporción, preferentemente con el uso de herramientas tecnológicas, en el contexto de una investigación o un problema.\n7. Concluye si se rechaza o no una hipótesis estadística para la media o para la proporción, en el contexto de una investigación o un problema.",
+     "aprendizajes": [
+      {
+       "codigo": "EST2-U3-A05",
+       "numero": 5,
+       "numeroMateria": 27,
+       "numeroGlobal": 261,
+       "texto": "Comprende el concepto de contraste de hipótesis, para una media y para una proporción, bajo las condiciones del Teorema del Límite Central.",
+       "tema": "EST2-U3-T03",
+       "numeroOficial": 5
+      },
+      {
+       "codigo": "EST2-U3-A06",
+       "numero": 6,
+       "numeroMateria": 28,
+       "numeroGlobal": 262,
+       "texto": "Construye contrastes de hipótesis para la media y para la proporción, preferentemente con el uso de herramientas tecnológicas, en el contexto de una investigación o un problema.",
+       "tema": "EST2-U3-T03",
+       "numeroOficial": 6
+      },
+      {
+       "codigo": "EST2-U3-A07",
+       "numero": 7,
+       "numeroMateria": 29,
+       "numeroGlobal": 263,
+       "texto": "Concluye si se rechaza o no una hipótesis estadística para la media o para la proporción, en el contexto de una investigación o un problema.",
+       "tema": "EST2-U3-T03",
+       "numeroOficial": 7
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "contraste-de-hipotesis-para-la-media-y-la-proporcion",
+     "archivo": "materias/est2/u3-03-contraste-de-hipotesis-para-la-media-y-la-proporcion.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 3,
+   "numeroGlobal": 23,
+   "numeroTemas": 3,
+   "numeroAprendizajes": 7
+  }
+ ],
+ "orden": 6,
+ "numeroUnidades": 3,
+ "numeroAprendizajes": 29,
+ "carpeta": "est2"
+}

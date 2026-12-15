@@ -1,0 +1,1382 @@
+{
+ "proyecto": "0056 Pagina Web CCH",
+ "programa": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+ "escuela": "ENCCH-UNAM, Plantel Oriente",
+ "autor": "Pedro Ernesto Nequiz Medina (NEQUIZ)",
+ "nomenclatura": "Código interno ASIG-U{unidad}-T{tema:02d} (uso interno: JSON, data-*; nunca visible al alumnado). Numeración visible {unidad}.{consecutivo}. Tema = renglón de la carta con temática; filas sin temática se anexan a la temática previa; encabezados de bloque (Mat IV) agrupan temas. Cada aprendizaje individual (una frase o viñeta de la columna «Aprendizajes») lleva código ASIG-U{n}-A{nn} y los campos numero (en la unidad), numeroMateria (en la asignatura) y numeroGlobal (en el programa, orden MAT1-4, EST1-2, CIB1-2). Cada unidad lleva numeroEnMateria y numeroGlobal; cada asignatura lleva orden. «El alumnado:» no es aprendizaje.",
+ "codigo": "MAT3",
+ "slug": "matematicas-3",
+ "nombre": "Matemáticas III",
+ "unidades": [
+  {
+   "codigo": "MAT3-U1",
+   "numero": 1,
+   "titulo": "Elementos de trigonometría",
+   "horas": "15 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nUtilizará las razones e identidades trigonométricas, así como las leyes de senos y cosenos mediante la resolución de problemas en distintos contextos que involucren triángulos, con la finalidad de construir conocimientos que serán empleados en asignaturas posteriores.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado; que contemple la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Conoce el origen de la trigonometría y su sistematización.\nReconoce que el concepto de razón trigonométrica se deriva de la relación de los lados de un triángulo rectángulo.\nInfiere que las razones trigonométricas son invariantes en triángulos semejantes.",
+     "tematica": "Bosquejo histórico de la trigonometría.\nRazones trigonométricas para ángulos agudos de un triángulo rectángulo.",
+     "estrategiasSugeridas": "El profesorado inicia con un breve bosquejo histórico de la trigonometría y propone que el alumnado elabore una investigación al respecto. Dentro de la investigación se sugiere incluir un apartado donde se hable del papel de la mujer en el desarrollo de esta rama de las matemáticas. En discusión plenaria sobre lo anterior, el grupo explora, a través de la elaboración de una línea de tiempo, el desarrollo de la trigonometría, desde el inicio de la civilización (por ejemplo, las desarrolladas en Egipto, Babilonia y Roma, entre otras) hasta la época moderna, para que se comprendan y aprecien sus beneficios en la sociedad. Como parte de la discusión, el profesorado guiará al alumnado en la reflexión sobre la poca visualización de las aportaciones de la mujer en el desarrollo del conocimiento matemático.\nEl profesorado muestra la construcción de razones con los lados de un triángulo rectángulo. A continuación, solicita al alumnado que investigue los nombres de los lados respecto a un ángulo y los de dichas razones (seno, coseno, tangente, cotangente, secante y cosecante; esto puede ser con ayuda de sus dispositivos inteligentes, o acudiendo a la biblioteca del plantel, etcétera).\nEn plenaria se analizará un conjunto de triángulos rectángulos semejantes, con la finalidad de que el alumnado identifique que las razones trigonométricas son invariantes.\nEl alumnado puede elaborar un organizador gráfico en el que defina las razones trigonométricas, destaque su utilidad para resolver problemas, y presente conclusiones al respecto."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Calcula los valores de las razones trigonométricas para los ángulos de 30°, 45° y 60°.",
+     "tematica": "Solución de triángulos rectángulos especiales.",
+     "estrategiasSugeridas": "El profesorado implementa actividades para que el alumnado obtenga, sin calculadora, las magnitudes exactas de las razones trigonométricas para los ángulos de 30°, 60° y 45°. Para los dos primeros ángulos se sugiere el uso de un triángulo equilátero y para el tercero se puede emplear un triángulo rectángulo isósceles. Al cierre de la sesión, el alumnado discute y presenta los pasos detallados necesarios con los que se obtuvieron dichas magnitudes.\nSe sugiere complementar con ejercicios que involucren esos ángulos para ser resueltos sin calculadora.\nSe puede utilizar algún recurso tecnológico para contrastar las magnitudes obtenidas y se forme en el uso adecuado de la calculadora en los distintos modos: grado (DEG), radianes (RAD) y gradianes (GRAD)."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Resuelve problemas que involucren triángulos rectángulos.",
+     "tematica": "Solución de problemas de aplicación:\n• Ángulo de elevación.\n• Ángulo de depresión.\n• Distancias inaccesibles.\n• Cálculo de áreas.",
+     "estrategiasSugeridas": "El profesorado propone problemas o situaciones donde el alumnado pueda aplicar la relación entre los lados y los ángulos de un triángulo rectángulo, en los cuales estén presentes los ángulos de elevación, de depresión o de distancias inaccesibles. Como sugerencia se puede:\n• Resolver problemas de corte geométrico.\n• Calcular componentes axiales de una fuerza.\n• Determinar el área de un polígono regular.\n• Resolver problemas de lugares inaccesibles, por ejemplo, el perímetro de la Tierra, distancia de la Tierra al Sol, el cálculo del diámetro del Sol, etcétera."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Deduce algunas identidades trigonométricas fundamentales. Emplea las identidades trigonométricas fundamentales para mostrar la equivalencia de expresiones trigonométricas.",
+     "tematica": "Identidades trigonométricas fundamentales:\nDe cocientes:\nRecíprocas\nPitagóricas:\nsen2 A + cos2 A = 1 1 + tan2 A = sec2 A 1 + cot2 A= csc2 A",
+     "estrategiasSugeridas": "El grupo, con la orientación del profesorado, deduce las identidades trigonométricas fundamentales.\nPara garantizar la retención de tales identidades, el profesorado propone ejercicios tipo que involucren tales identidades. Se sugiere que el alumnado revise materiales interactivos propuestos por el profesorado como complemento.\nEl alumnado puede elaborar materiales audiovisuales (carteles, videos en redes sociales, etcétera) en los que demuestre alguna de estas identidades o presente su aplicación."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Deduce la ley de senos.\nDeduce la ley de cosenos.\nResuelve problemas que involucren la ley de senos, la ley de cosenos o ambas sobre triángulos oblicuángulos.",
+     "tematica": "Resolución de triángulos oblicuángulos:\nLey de senos.\nLey de cosenos.\nProblemas de aplicación.",
+     "estrategiasSugeridas": "El grupo, con orientación del profesorado, deduce la ley de senos y la ley de cosenos. Resuelve problemas de aplicación: Cálculo de distancias inaccesibles en construcciones o accidentes geográficos.\nCálculo de áreas de terrenos de contornos poligonales por triangulación, etcétera."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT3-U1-T01",
+     "numeracion": "1.1",
+     "titulo": "Bosquejo histórico de la trigonometría",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Bosquejo histórico de la trigonometría.\nRazones trigonométricas para ángulos agudos de un triángulo rectángulo.",
+     "aprendizajesLiteral": "Conoce el origen de la trigonometría y su sistematización.\nReconoce que el concepto de razón trigonométrica se deriva de la relación de los lados de un triángulo rectángulo.\nInfiere que las razones trigonométricas son invariantes en triángulos semejantes.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 81,
+       "texto": "Conoce el origen de la trigonometría y su sistematización.",
+       "tema": "MAT3-U1-T01"
+      },
+      {
+       "codigo": "MAT3-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 82,
+       "texto": "Reconoce que el concepto de razón trigonométrica se deriva de la relación de los lados de un triángulo rectángulo.",
+       "tema": "MAT3-U1-T01"
+      },
+      {
+       "codigo": "MAT3-U1-A03",
+       "numero": 3,
+       "numeroMateria": 3,
+       "numeroGlobal": 83,
+       "texto": "Infiere que las razones trigonométricas son invariantes en triángulos semejantes.",
+       "tema": "MAT3-U1-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado inicia con un breve bosquejo histórico de la trigonometría y propone que el alumnado elabore una investigación al respecto. Dentro de la investigación se sugiere incluir un apartado donde se hable del papel de la mujer en el desarrollo de esta rama de las matemáticas. En discusión plenaria sobre lo anterior, el grupo explora, a través de la elaboración de una línea de tiempo, el desarrollo de la trigonometría, desde el inicio de la civilización (por ejemplo, las desarrolladas en Egipto, Babilonia y Roma, entre otras) hasta la época moderna, para que se comprendan y aprecien sus beneficios en la sociedad. Como parte de la discusión, el profesorado guiará al alumnado en la reflexión sobre la poca visualización de las aportaciones de la mujer en el desarrollo del conocimiento matemático.\nEl profesorado muestra la construcción de razones con los lados de un triángulo rectángulo. A continuación, solicita al alumnado que investigue los nombres de los lados respecto a un ángulo y los de dichas razones (seno, coseno, tangente, cotangente, secante y cosecante; esto puede ser con ayuda de sus dispositivos inteligentes, o acudiendo a la biblioteca del plantel, etcétera).\nEn plenaria se analizará un conjunto de triángulos rectángulos semejantes, con la finalidad de que el alumnado identifique que las razones trigonométricas son invariantes.\nEl alumnado puede elaborar un organizador gráfico en el que defina las razones trigonométricas, destaque su utilidad para resolver problemas, y presente conclusiones al respecto.",
+     "tituloDerivado": false,
+     "slug": "bosquejo-historico-de-la-trigonometria",
+     "archivo": "materias/mat3/u1-01-bosquejo-historico-de-la-trigonometria.html"
+    },
+    {
+     "codigo": "MAT3-U1-T02",
+     "numeracion": "1.2",
+     "titulo": "Solución de triángulos rectángulos especiales",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Solución de triángulos rectángulos especiales.",
+     "aprendizajesLiteral": "Calcula los valores de las razones trigonométricas para los ángulos de 30°, 45° y 60°.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U1-A04",
+       "numero": 4,
+       "numeroMateria": 4,
+       "numeroGlobal": 84,
+       "texto": "Calcula los valores de las razones trigonométricas para los ángulos de 30°, 45° y 60°.",
+       "tema": "MAT3-U1-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado implementa actividades para que el alumnado obtenga, sin calculadora, las magnitudes exactas de las razones trigonométricas para los ángulos de 30°, 60° y 45°. Para los dos primeros ángulos se sugiere el uso de un triángulo equilátero y para el tercero se puede emplear un triángulo rectángulo isósceles. Al cierre de la sesión, el alumnado discute y presenta los pasos detallados necesarios con los que se obtuvieron dichas magnitudes.\nSe sugiere complementar con ejercicios que involucren esos ángulos para ser resueltos sin calculadora.\nSe puede utilizar algún recurso tecnológico para contrastar las magnitudes obtenidas y se forme en el uso adecuado de la calculadora en los distintos modos: grado (DEG), radianes (RAD) y gradianes (GRAD).",
+     "tituloDerivado": false,
+     "slug": "solucion-de-triangulos-rectangulos-especiales",
+     "archivo": "materias/mat3/u1-02-solucion-de-triangulos-rectangulos-especiales.html"
+    },
+    {
+     "codigo": "MAT3-U1-T03",
+     "numeracion": "1.3",
+     "titulo": "Solución de problemas de aplicación",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Solución de problemas de aplicación:\n• Ángulo de elevación.\n• Ángulo de depresión.\n• Distancias inaccesibles.\n• Cálculo de áreas.",
+     "aprendizajesLiteral": "Resuelve problemas que involucren triángulos rectángulos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U1-A05",
+       "numero": 5,
+       "numeroMateria": 5,
+       "numeroGlobal": 85,
+       "texto": "Resuelve problemas que involucren triángulos rectángulos.",
+       "tema": "MAT3-U1-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone problemas o situaciones donde el alumnado pueda aplicar la relación entre los lados y los ángulos de un triángulo rectángulo, en los cuales estén presentes los ángulos de elevación, de depresión o de distancias inaccesibles. Como sugerencia se puede:\n• Resolver problemas de corte geométrico.\n• Calcular componentes axiales de una fuerza.\n• Determinar el área de un polígono regular.\n• Resolver problemas de lugares inaccesibles, por ejemplo, el perímetro de la Tierra, distancia de la Tierra al Sol, el cálculo del diámetro del Sol, etcétera.",
+     "tituloDerivado": false,
+     "slug": "solucion-de-problemas-de-aplicacion",
+     "archivo": "materias/mat3/u1-03-solucion-de-problemas-de-aplicacion.html"
+    },
+    {
+     "codigo": "MAT3-U1-T04",
+     "numeracion": "1.4",
+     "titulo": "Identidades trigonométricas fundamentales",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Identidades trigonométricas fundamentales:\nDe cocientes:\ntan A = sen A / cos A\ncot A = cos A / sen A\nRecíprocas\nsen A = 1 / csc A\ncos A = 1 / sec A\ntan A = 1 / cot A\nPitagóricas:\nsen² A + cos² A = 1\n1 + tan² A = sec² A\n1 + cot² A = csc² A",
+     "aprendizajesLiteral": "Deduce algunas identidades trigonométricas fundamentales. Emplea las identidades trigonométricas fundamentales para mostrar la equivalencia de expresiones trigonométricas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U1-A06",
+       "numero": 6,
+       "numeroMateria": 6,
+       "numeroGlobal": 86,
+       "texto": "Deduce algunas identidades trigonométricas fundamentales. Emplea las identidades trigonométricas fundamentales para mostrar la equivalencia de expresiones trigonométricas.",
+       "tema": "MAT3-U1-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El grupo, con la orientación del profesorado, deduce las identidades trigonométricas fundamentales.\nPara garantizar la retención de tales identidades, el profesorado propone ejercicios tipo que involucren tales identidades. Se sugiere que el alumnado revise materiales interactivos propuestos por el profesorado como complemento.\nEl alumnado puede elaborar materiales audiovisuales (carteles, videos en redes sociales, etcétera) en los que demuestre alguna de estas identidades o presente su aplicación.",
+     "tituloDerivado": false,
+     "tematicaLatex": [
+      "De cocientes: \\tan A=\\frac{\\operatorname{sen}A}{\\cos A}",
+      "\\cot A=\\frac{\\cos A}{\\operatorname{sen}A}",
+      "Recíprocas: \\operatorname{sen}A=\\frac{1}{\\csc A}",
+      "\\cos A=\\frac{1}{\\sec A}",
+      "\\tan A=\\frac{1}{\\cot A}",
+      "Pitagóricas: \\operatorname{sen}^{2}A+\\cos^{2}A=1",
+      "1+\\tan^{2}A=\\sec^{2}A",
+      "1+\\cot^{2}A=\\csc^{2}A"
+     ],
+     "slug": "identidades-trigonometricas-fundamentales",
+     "archivo": "materias/mat3/u1-04-identidades-trigonometricas-fundamentales.html"
+    },
+    {
+     "codigo": "MAT3-U1-T05",
+     "numeracion": "1.5",
+     "titulo": "Resolución de triángulos oblicuángulos",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Resolución de triángulos oblicuángulos:\nLey de senos.\nLey de cosenos.\nProblemas de aplicación.",
+     "aprendizajesLiteral": "Deduce la ley de senos.\nDeduce la ley de cosenos.\nResuelve problemas que involucren la ley de senos, la ley de cosenos o ambas sobre triángulos oblicuángulos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U1-A07",
+       "numero": 7,
+       "numeroMateria": 7,
+       "numeroGlobal": 87,
+       "texto": "Deduce la ley de senos.",
+       "tema": "MAT3-U1-T05"
+      },
+      {
+       "codigo": "MAT3-U1-A08",
+       "numero": 8,
+       "numeroMateria": 8,
+       "numeroGlobal": 88,
+       "texto": "Deduce la ley de cosenos.",
+       "tema": "MAT3-U1-T05"
+      },
+      {
+       "codigo": "MAT3-U1-A09",
+       "numero": 9,
+       "numeroMateria": 9,
+       "numeroGlobal": 89,
+       "texto": "Resuelve problemas que involucren la ley de senos, la ley de cosenos o ambas sobre triángulos oblicuángulos.",
+       "tema": "MAT3-U1-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El grupo, con orientación del profesorado, deduce la ley de senos y la ley de cosenos. Resuelve problemas de aplicación: Cálculo de distancias inaccesibles en construcciones o accidentes geográficos.\nCálculo de áreas de terrenos de contornos poligonales por triangulación, etcétera.",
+     "tituloDerivado": false,
+     "slug": "resolucion-de-triangulos-oblicuangulos",
+     "archivo": "materias/mat3/u1-05-resolucion-de-triangulos-oblicuangulos.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 1,
+   "numeroGlobal": 9,
+   "numeroTemas": 5,
+   "numeroAprendizajes": 9
+  },
+  {
+   "codigo": "MAT3-U2",
+   "numero": 2,
+   "titulo": "Elementos básicos de geometría analítica",
+   "horas": "10 hrs.",
+   "proposito": "Al finalizar la unidad el alumnado:\nUtilizará algunos conceptos básicos de la geometría euclidiana y algunos lugares geométricos a través del método analítico, para representar y analizar a las curvas y los objetos geométricos que, desde el punto de vista euclidiano, sólo admiten formas particulares de construcción, estudio y análisis de sus elementos.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado; que contemple la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Ubica un punto en el plano cartesiano dadas sus coordenadas. Obtiene las coordenadas de un punto dado en el plano cartesiano.\nIdentifica las abscisas y las ordenadas como distancias dirigidas en el plano cartesiano.",
+     "tematica": "Representación de puntos en el plano cartesiano.",
+     "estrategiasSugeridas": "El profesorado introduce los sistemas de coordenadas a través de problemas que hagan ver la necesidad de contar con un sistema de referencia para localizar puntos en un plano, por ejemplo, en mapas, una batalla naval, entre otros.\nEl profesorado puede retomar problemas de variación lineal y cuadrática para que el alumnado ubique puntos en el plano cartesiano, integrando los tres aprendizajes, por ejemplo:\n• Ubicar en el plano cartesiano todos los puntos que cumplan con que la abscisa sea el doble de su ordenada.\n• Ubicar los puntos cuya ordenada sea el cuadrado de su abscisa."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Traza un segmento en el plano cartesiano. Describe las condiciones necesarias y suficientes para que otro estudiante pueda localizar un segmento en el plano.",
+     "tematica": "Condiciones necesarias y suficientes para determinar un segmento:\n• Los puntos extremos.\n• Un extremo (punto inicial o final), la longitud, y el ángulo de inclinación. Se considera punto inicial el que tiene la menor ordenada.",
+     "estrategiasSugeridas": "El alumnado localiza segmentos en el plano a partir de diversas condiciones, haciendo uso exclusivo de herramientas de trazado (físicas o digitales)."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Deduce la fórmula para determinar la distancia entre dos puntos.\nResuelve problemas en los que se tenga que obtener la distancia entre dos puntos.",
+     "tematica": "Distancia entre dos puntos (longitud de un segmento).",
+     "estrategiasSugeridas": "El alumnado utiliza sus conocimientos previos para la deducción de la fórmula para la distancia entre dos puntos. El profesorado puede ubicar puntos sobre los ejes cartesianos con la finalidad de obtener la distancia que los separa. Se puede trabajar primero con puntos que formen segmentos paralelos a los ejes y posteriormente emplear segmentos no paralelos a los ejes. El alumnado puede calcular la distancia entre diferentes puntos de un mapa, auxiliándose del plano cartesiano y la fórmula para la distancia entre dos puntos. Con ello también puede calcular áreas de regiones poligonales en el mapa, retomando, por ejemplo, la fórmula de Herón o lo visto en la unidad anterior."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Calcula el ángulo de inclinación de un segmento a partir de las coordenadas de sus puntos extremos. Calcula la pendiente de un segmento a partir de las coordenadas de sus puntos extremos.",
+     "tematica": "Ángulo de inclinación.\nPendiente.",
+     "estrategiasSugeridas": "El profesorado induce la aplicación del conocimiento adquirido en la primera unidad para obtener la fórmula que proporcione el ángulo de inclinación, aprovechando esto para definir la pendiente como la tangente del ángulo de inclinación.\nEl alumnado puede investigar las características que deben cumplir las rampas de acceso, en particular su pendiente, y determinar si las que existen en su plantel satisfacen dichas condiciones. Para ello, puede ser de utilidad recurrir a aplicaciones de libre acceso como Math City Map."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Localiza un segmento dadas sus condiciones necesarias y suficientes, distintas a su determinación por sus puntos extremos.",
+     "tematica": "Condiciones analíticas necesarias y suficientes para localizar un segmento:\n• Punto extremo (inicial o final), longitud y ángulo de inclinación.\n• Punto extremo (inicial o final), longitud y pendiente.",
+     "estrategiasSugeridas": "El alumnado, con orientación del profesorado, retoma el aprendizaje acerca de las condiciones necesarias y suficientes para localizar un segmento y lo comprueba analíticamente, haciendo el ejercicio en el que un integrante del grupo proporciona a otro dichas condiciones para su construcción."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Obtiene las coordenadas del punto que divide a un segmento en una razón dada.\nObtiene las coordenadas de los extremos de un segmento, a partir de las coordenadas del punto que lo divide en una razón dada.",
+     "tematica": "Punto que divide al segmento en una razón dada (punto medio, interiores y extremos).",
+     "estrategiasSugeridas": "El alumnado, orientado por el profesorado, deduce las fórmulas para determinar las coordenadas del punto que divide a un segmento en una razón dada,\ny las aplica, por ejemplo, para determinar las coordenadas del punto medio, los vértices de un triángulo dados los puntos medios de sus lados, etcétera."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Obtiene la expresión algebraica y la gráfica de un lugar geométrico.",
+     "tematica": "Lugares geométricos en el plano cartesiano.",
+     "estrategiasSugeridas": "Se recomienda proponer al alumnado la obtención de la expresión algebraica de lugares geométricos sencillos, por ejemplo:\n• El conjunto de puntos cuya ordenada sea el doble de su abscisa.\n• La mediatriz de un segmento dado.\n• Usando la fórmula de la distancia determinar la ecuación del conjunto de puntos que equidistan del origen."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT3-U2-T01",
+     "numeracion": "2.1",
+     "titulo": "Representación de puntos en el plano cartesiano",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Representación de puntos en el plano cartesiano.",
+     "aprendizajesLiteral": "Ubica un punto en el plano cartesiano dadas sus coordenadas. Obtiene las coordenadas de un punto dado en el plano cartesiano.\nIdentifica las abscisas y las ordenadas como distancias dirigidas en el plano cartesiano.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U2-A01",
+       "numero": 1,
+       "numeroMateria": 10,
+       "numeroGlobal": 90,
+       "texto": "Ubica un punto en el plano cartesiano dadas sus coordenadas. Obtiene las coordenadas de un punto dado en el plano cartesiano.",
+       "tema": "MAT3-U2-T01"
+      },
+      {
+       "codigo": "MAT3-U2-A02",
+       "numero": 2,
+       "numeroMateria": 11,
+       "numeroGlobal": 91,
+       "texto": "Identifica las abscisas y las ordenadas como distancias dirigidas en el plano cartesiano.",
+       "tema": "MAT3-U2-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado introduce los sistemas de coordenadas a través de problemas que hagan ver la necesidad de contar con un sistema de referencia para localizar puntos en un plano, por ejemplo, en mapas, una batalla naval, entre otros.\nEl profesorado puede retomar problemas de variación lineal y cuadrática para que el alumnado ubique puntos en el plano cartesiano, integrando los tres aprendizajes, por ejemplo:\n• Ubicar en el plano cartesiano todos los puntos que cumplan con que la abscisa sea el doble de su ordenada.\n• Ubicar los puntos cuya ordenada sea el cuadrado de su abscisa.",
+     "tituloDerivado": false,
+     "slug": "representacion-de-puntos-en-el-plano-cartesiano",
+     "archivo": "materias/mat3/u2-01-representacion-de-puntos-en-el-plano-cartesiano.html"
+    },
+    {
+     "codigo": "MAT3-U2-T02",
+     "numeracion": "2.2",
+     "titulo": "Condiciones necesarias y suficientes para determinar un segmento",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Condiciones necesarias y suficientes para determinar un segmento:\n• Los puntos extremos.\n• Un extremo (punto inicial o final), la longitud, y el ángulo de inclinación. Se considera punto inicial el que tiene la menor ordenada.",
+     "aprendizajesLiteral": "Traza un segmento en el plano cartesiano. Describe las condiciones necesarias y suficientes para que otro estudiante pueda localizar un segmento en el plano.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U2-A03",
+       "numero": 3,
+       "numeroMateria": 12,
+       "numeroGlobal": 92,
+       "texto": "Traza un segmento en el plano cartesiano. Describe las condiciones necesarias y suficientes para que otro estudiante pueda localizar un segmento en el plano.",
+       "tema": "MAT3-U2-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado localiza segmentos en el plano a partir de diversas condiciones, haciendo uso exclusivo de herramientas de trazado (físicas o digitales).",
+     "tituloDerivado": true,
+     "slug": "condiciones-necesarias-y-suficientes-para-determinar",
+     "archivo": "materias/mat3/u2-02-condiciones-necesarias-y-suficientes-para-determinar.html"
+    },
+    {
+     "codigo": "MAT3-U2-T03",
+     "numeracion": "2.3",
+     "titulo": "Distancia entre dos puntos (longitud de un segmento)",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Distancia entre dos puntos (longitud de un segmento).",
+     "aprendizajesLiteral": "Deduce la fórmula para determinar la distancia entre dos puntos.\nResuelve problemas en los que se tenga que obtener la distancia entre dos puntos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U2-A04",
+       "numero": 4,
+       "numeroMateria": 13,
+       "numeroGlobal": 93,
+       "texto": "Deduce la fórmula para determinar la distancia entre dos puntos.",
+       "tema": "MAT3-U2-T03"
+      },
+      {
+       "codigo": "MAT3-U2-A05",
+       "numero": 5,
+       "numeroMateria": 14,
+       "numeroGlobal": 94,
+       "texto": "Resuelve problemas en los que se tenga que obtener la distancia entre dos puntos.",
+       "tema": "MAT3-U2-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado utiliza sus conocimientos previos para la deducción de la fórmula para la distancia entre dos puntos. El profesorado puede ubicar puntos sobre los ejes cartesianos con la finalidad de obtener la distancia que los separa. Se puede trabajar primero con puntos que formen segmentos paralelos a los ejes y posteriormente emplear segmentos no paralelos a los ejes. El alumnado puede calcular la distancia entre diferentes puntos de un mapa, auxiliándose del plano cartesiano y la fórmula para la distancia entre dos puntos. Con ello también puede calcular áreas de regiones poligonales en el mapa, retomando, por ejemplo, la fórmula de Herón o lo visto en la unidad anterior.",
+     "tituloDerivado": false,
+     "slug": "distancia-entre-dos-puntos-longitud-de-un-segmento",
+     "archivo": "materias/mat3/u2-03-distancia-entre-dos-puntos-longitud-de-un-segmento.html"
+    },
+    {
+     "codigo": "MAT3-U2-T04",
+     "numeracion": "2.4",
+     "titulo": "Ángulo de inclinación y pendiente",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Ángulo de inclinación.\nPendiente.",
+     "aprendizajesLiteral": "Calcula el ángulo de inclinación de un segmento a partir de las coordenadas de sus puntos extremos. Calcula la pendiente de un segmento a partir de las coordenadas de sus puntos extremos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U2-A06",
+       "numero": 6,
+       "numeroMateria": 15,
+       "numeroGlobal": 95,
+       "texto": "Calcula el ángulo de inclinación de un segmento a partir de las coordenadas de sus puntos extremos. Calcula la pendiente de un segmento a partir de las coordenadas de sus puntos extremos.",
+       "tema": "MAT3-U2-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado induce la aplicación del conocimiento adquirido en la primera unidad para obtener la fórmula que proporcione el ángulo de inclinación, aprovechando esto para definir la pendiente como la tangente del ángulo de inclinación.\nEl alumnado puede investigar las características que deben cumplir las rampas de acceso, en particular su pendiente, y determinar si las que existen en su plantel satisfacen dichas condiciones. Para ello, puede ser de utilidad recurrir a aplicaciones de libre acceso como Math City Map.",
+     "tituloDerivado": true,
+     "slug": "angulo-de-inclinacion-y-pendiente",
+     "archivo": "materias/mat3/u2-04-angulo-de-inclinacion-y-pendiente.html"
+    },
+    {
+     "codigo": "MAT3-U2-T05",
+     "numeracion": "2.5",
+     "titulo": "Condiciones analíticas necesarias y suficientes para localizar un segmento",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Condiciones analíticas necesarias y suficientes para localizar un segmento:\n• Punto extremo (inicial o final), longitud y ángulo de inclinación.\n• Punto extremo (inicial o final), longitud y pendiente.",
+     "aprendizajesLiteral": "Localiza un segmento dadas sus condiciones necesarias y suficientes, distintas a su determinación por sus puntos extremos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U2-A07",
+       "numero": 7,
+       "numeroMateria": 16,
+       "numeroGlobal": 96,
+       "texto": "Localiza un segmento dadas sus condiciones necesarias y suficientes, distintas a su determinación por sus puntos extremos.",
+       "tema": "MAT3-U2-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con orientación del profesorado, retoma el aprendizaje acerca de las condiciones necesarias y suficientes para localizar un segmento y lo comprueba analíticamente, haciendo el ejercicio en el que un integrante del grupo proporciona a otro dichas condiciones para su construcción.",
+     "tituloDerivado": false,
+     "slug": "condiciones-analiticas-necesarias-y-suficientes",
+     "archivo": "materias/mat3/u2-05-condiciones-analiticas-necesarias-y-suficientes.html"
+    },
+    {
+     "codigo": "MAT3-U2-T06",
+     "numeracion": "2.6",
+     "titulo": "Punto que divide al segmento en una razón dada",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Punto que divide al segmento en una razón dada (punto medio, interiores y extremos).",
+     "aprendizajesLiteral": "Obtiene las coordenadas del punto que divide a un segmento en una razón dada.\nObtiene las coordenadas de los extremos de un segmento, a partir de las coordenadas del punto que lo divide en una razón dada.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U2-A08",
+       "numero": 8,
+       "numeroMateria": 17,
+       "numeroGlobal": 97,
+       "texto": "Obtiene las coordenadas del punto que divide a un segmento en una razón dada.",
+       "tema": "MAT3-U2-T06"
+      },
+      {
+       "codigo": "MAT3-U2-A09",
+       "numero": 9,
+       "numeroMateria": 18,
+       "numeroGlobal": 98,
+       "texto": "Obtiene las coordenadas de los extremos de un segmento, a partir de las coordenadas del punto que lo divide en una razón dada.",
+       "tema": "MAT3-U2-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, orientado por el profesorado, deduce las fórmulas para determinar las coordenadas del punto que divide a un segmento en una razón dada,\ny las aplica, por ejemplo, para determinar las coordenadas del punto medio, los vértices de un triángulo dados los puntos medios de sus lados, etcétera.",
+     "tituloDerivado": true,
+     "slug": "punto-que-divide-al-segmento-en-una-razon-dada",
+     "archivo": "materias/mat3/u2-06-punto-que-divide-al-segmento-en-una-razon-dada.html"
+    },
+    {
+     "codigo": "MAT3-U2-T07",
+     "numeracion": "2.7",
+     "titulo": "Lugares geométricos en el plano cartesiano",
+     "bloque": null,
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "Lugares geométricos en el plano cartesiano.",
+     "aprendizajesLiteral": "Obtiene la expresión algebraica y la gráfica de un lugar geométrico.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U2-A10",
+       "numero": 10,
+       "numeroMateria": 19,
+       "numeroGlobal": 99,
+       "texto": "Obtiene la expresión algebraica y la gráfica de un lugar geométrico.",
+       "tema": "MAT3-U2-T07"
+      }
+     ],
+     "estrategiasSugeridas": "Se recomienda proponer al alumnado la obtención de la expresión algebraica de lugares geométricos sencillos, por ejemplo:\n• El conjunto de puntos cuya ordenada sea el doble de su abscisa.\n• La mediatriz de un segmento dado.\n• Usando la fórmula de la distancia determinar la ecuación del conjunto de puntos que equidistan del origen.",
+     "tituloDerivado": false,
+     "slug": "lugares-geometricos-en-el-plano-cartesiano",
+     "archivo": "materias/mat3/u2-07-lugares-geometricos-en-el-plano-cartesiano.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 2,
+   "numeroGlobal": 10,
+   "numeroTemas": 7,
+   "numeroAprendizajes": 10
+  },
+  {
+   "codigo": "MAT3-U3",
+   "numero": 3,
+   "titulo": "La recta y su ecuación cartesiana",
+   "horas": "20 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nTransitará entre las representaciones gráfica y algebraica de la recta dados los diversos elementos que la definen, utilizando el método analítico que, en conjunto, le permitirá resolver problemas geométricos en diversos contextos.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individual, en equipo o en plenarias, propuestas por el profesorado; estas deben contemplar la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Conoce el origen del estudio de las secciones cónicas y su importancia. Identifica los elementos que definen la recta. Describe a la recta como un lugar geométrico, utilizando el concepto de pendiente. Obtiene la ecuación de una recta, dadas dos condiciones.",
+     "tematica": "Bosquejo histórico del estudio de las secciones cónicas.\nElementos que determinan una recta:\n• Dos puntos.\n• Un punto y la pendiente.\n• Un punto y el ángulo de inclinación.\nLa recta como lugar geométrico Ecuación de la recta dados: Dos puntos\nUn punto y la pendiente y – y1 = m (x – x1)\nLa pendiente y la ordenada al origen y = mx + b Un punto y el ángulo de inclinación y–y1 = tan a (x – x1)",
+     "estrategiasSugeridas": "El profesorado inicia con un breve bosquejo histórico del estudio de las secciones cónicas, y propone que el alumnado elabore una investigación sobre las aportaciones de Menecmo, Apolonio de Perga, Johannes Kepler, René Descartes, Fermat, Euler y Gauss, entre otros.\nEl profesorado:\nPide al alumnado proporcionar una definición de la recta y partiendo de ésta se identifican los elementos que la definen, haciendo énfasis en su pendiente para aterrizar al concepto de recta como lugar geométrico.\nPlantea ejercicios donde se proporcionan dos de los elementos de la recta y se traza su gráfica para la comprensión de la representación analítica de la recta. Se puede generalizar a través del uso de un software dinámico.\nA partir de la fórmula de la pendiente y el análisis gráfico de una recta, obtiene las ecuaciones de la recta dadas dos condiciones. Propone ejercicios donde el alumnado obtenga la ecuación de la recta dadas dos condiciones y su representación gráfica. El alumnado, con orientación del profesorado, analiza el papel que juegan los parámetros m y b en la ecuación y = mx + b."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Determina el ángulo que se forma cuando dos rectas se cortan, en términos de sus pendientes.",
+     "tematica": "Ángulo entre dos rectas en términos de sus pendientes.",
+     "estrategiasSugeridas": "El profesorado guía la obtención de la relación entre el ángulo de corte de dos rectas y los ángulos de inclinación de éstas, así como la interpretación de la relación anterior en términos de pendientes y tangentes; posteriormente, puede proporcionar la fórmula de ángulos entre dos rectas\ny realizar un análisis geométrico de los ángulos de dichas rectas θ trasladando el origen al punto de intersección de ellas."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Identifica cuando dos rectas son paralelas, perpendiculares o ninguna de las dos, a partir de sus ecuaciones.\nDetermina las ecuaciones de rectas paralelas o perpendiculares a otra dada.",
+     "tematica": "Condiciones y relaciones de paralelismo y perpendicularidad.",
+     "estrategiasSugeridas": "Con orientación del profesorado, el alumnado: A partir del análisis de los valores de las pendientes en la fórmula del ángulo entre dos rectas, estudia los casos en que el ángulo es de 0° y 90°.\nResuelve ejercicios donde se tenga la necesidad de obtener la ecuación de una recta perpendicular o paralela a otra (mediatriz, alturas, entre otras)."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Identifica los elementos que conforman la estructura de las diferentes ecuaciones de la recta (ordinaria o canónica, general y simétrica) y su importancia.\nTransita en las diferentes formas de la ecuación de la recta (ordinaria o canónica, general y simétrica).",
+     "tematica": "Ecuación de la recta:\nOrdinaria o canónica\ny = mx + b General\nAx + By + C = 0\nSimétrica.",
+     "estrategiasSugeridas": "El profesorado propone ejercicios con las diferentes formas de la recta, para que el alumnado transite de una forma de la ecuación de la recta a las demás."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Calcula la distancia de un punto a una recta.\nResuelve problemas en diferentes contextos, que involucran las distintas formas de la ecuación de la recta.",
+     "tematica": "Distancia de una recta a un punto.\nProblemas en diferentes contextos que empleen las distintas formas de la ecuación de la recta.\nEcuaciones de las rectas notables del triángulo (mediatrices, medianas y alturas).",
+     "estrategiasSugeridas": "El profesorado discute con el alumnado el proceso para calcular la distancia entre un punto y una recta, así como su extensión al caso general, llegando a:\nSi l tiene por ecuación Ax + By + C = 0 y P tiene coordenadas (x1, y1), entonces la distancia de P a l está dada por:\nPuede plantear problemas para que el alumnado calcule la distancia entre dos rectas paralelas.\nPlantea problemas para que el alumnado los resuelva utilizando la temática indicada. Puede sugerir el uso de estrategias pertinentes, por ejemplo: verificar que la suma de los ángulos interiores de un triángulo es 180°, la determinación de los puntos notables de un triángulo.\nEl alumnado:\nUtiliza software dinámico para resolver problemas relacionados con la temática.\nResuelve problemas en contexto que lleven a la ecuación de una recta.\nResuelve problemas que permitan la interpretación de los parámetros de la recta en diversos contextos. Resuelve problemas que se modelicen con una ecuación lineal, y lleven a la predicción de eventos.\nResuelve problemas que involucren todos los conceptos vistos en la unidad.\nSe pueden plantear situaciones que sean susceptibles de modelarse con la ecuación de la recta, proporcionando parejas de datos; por ejemplo, sobre derretimiento del hielo polar en relación con la concentración de CO2 en la atmósfera, el nivel del mar respecto a la temperatura media global, entre otros."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT3-U3-T01",
+     "numeracion": "3.1",
+     "titulo": "Bosquejo histórico del estudio de las secciones cónicas y elementos que determinan una recta",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Bosquejo histórico del estudio de las secciones cónicas.\nElementos que determinan una recta:\n• Dos puntos.\n• Un punto y la pendiente.\n• Un punto y el ángulo de inclinación.\nLa recta como lugar geométrico\nEcuación de la recta dados:\nDos puntos\ny – y1 = (y2 – y1)/(x2 – x1) (x – x1)\nUn punto y la pendiente\ny – y1 = m (x – x1)\nLa pendiente y la ordenada al origen\ny = mx + b\nUn punto y el ángulo de inclinación\ny – y1 = tan α (x – x1)",
+     "aprendizajesLiteral": "Conoce el origen del estudio de las secciones cónicas y su importancia. Identifica los elementos que definen la recta. Describe a la recta como un lugar geométrico, utilizando el concepto de pendiente. Obtiene la ecuación de una recta, dadas dos condiciones.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U3-A01",
+       "numero": 1,
+       "numeroMateria": 20,
+       "numeroGlobal": 100,
+       "texto": "Conoce el origen del estudio de las secciones cónicas y su importancia. Identifica los elementos que definen la recta. Describe a la recta como un lugar geométrico, utilizando el concepto de pendiente. Obtiene la ecuación de una recta, dadas dos condiciones.",
+       "tema": "MAT3-U3-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado inicia con un breve bosquejo histórico del estudio de las secciones cónicas, y propone que el alumnado elabore una investigación sobre las aportaciones de Menecmo, Apolonio de Perga, Johannes Kepler, René Descartes, Fermat, Euler y Gauss, entre otros.\nEl profesorado:\nPide al alumnado proporcionar una definición de la recta y partiendo de ésta se identifican los elementos que la definen, haciendo énfasis en su pendiente para aterrizar al concepto de recta como lugar geométrico.\nPlantea ejercicios donde se proporcionan dos de los elementos de la recta y se traza su gráfica para la comprensión de la representación analítica de la recta. Se puede generalizar a través del uso de un software dinámico.\nA partir de la fórmula de la pendiente y el análisis gráfico de una recta, obtiene las ecuaciones de la recta dadas dos condiciones. Propone ejercicios donde el alumnado obtenga la ecuación de la recta dadas dos condiciones y su representación gráfica. El alumnado, con orientación del profesorado, analiza el papel que juegan los parámetros m y b en la ecuación y = mx + b.",
+     "tituloDerivado": true,
+     "tematicaLatex": [
+      "y-y_{1}=\\frac{y_{2}-y_{1}}{x_{2}-x_{1}}\\,(x-x_{1})",
+      "y-y_{1}=m\\,(x-x_{1})",
+      "y=mx+b",
+      "y-y_{1}=\\tan\\alpha\\,(x-x_{1})"
+     ],
+     "slug": "bosquejo-historico-del-estudio-de-las-secciones-conicas",
+     "archivo": "materias/mat3/u3-01-bosquejo-historico-del-estudio-de-las-secciones-conicas.html"
+    },
+    {
+     "codigo": "MAT3-U3-T02",
+     "numeracion": "3.2",
+     "titulo": "Ángulo entre dos rectas en términos de sus pendientes",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Ángulo entre dos rectas en términos de sus pendientes.",
+     "aprendizajesLiteral": "Determina el ángulo que se forma cuando dos rectas se cortan, en términos de sus pendientes.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U3-A02",
+       "numero": 2,
+       "numeroMateria": 21,
+       "numeroGlobal": 101,
+       "texto": "Determina el ángulo que se forma cuando dos rectas se cortan, en términos de sus pendientes.",
+       "tema": "MAT3-U3-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado guía la obtención de la relación entre el ángulo de corte de dos rectas y los ángulos de inclinación de éstas, así como la interpretación de la relación anterior en términos de pendientes y tangentes; posteriormente, puede proporcionar la fórmula de ángulos entre dos rectas\ny realizar un análisis geométrico de los ángulos de dichas rectas θ trasladando el origen al punto de intersección de ellas.",
+     "tituloDerivado": false,
+     "slug": "angulo-entre-dos-rectas-en-terminos-de-sus-pendientes",
+     "archivo": "materias/mat3/u3-02-angulo-entre-dos-rectas-en-terminos-de-sus-pendientes.html"
+    },
+    {
+     "codigo": "MAT3-U3-T03",
+     "numeracion": "3.3",
+     "titulo": "Condiciones y relaciones de paralelismo y perpendicularidad",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Condiciones y relaciones de paralelismo y perpendicularidad.",
+     "aprendizajesLiteral": "Identifica cuando dos rectas son paralelas, perpendiculares o ninguna de las dos, a partir de sus ecuaciones.\nDetermina las ecuaciones de rectas paralelas o perpendiculares a otra dada.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U3-A03",
+       "numero": 3,
+       "numeroMateria": 22,
+       "numeroGlobal": 102,
+       "texto": "Identifica cuando dos rectas son paralelas, perpendiculares o ninguna de las dos, a partir de sus ecuaciones.",
+       "tema": "MAT3-U3-T03"
+      },
+      {
+       "codigo": "MAT3-U3-A04",
+       "numero": 4,
+       "numeroMateria": 23,
+       "numeroGlobal": 103,
+       "texto": "Determina las ecuaciones de rectas paralelas o perpendiculares a otra dada.",
+       "tema": "MAT3-U3-T03"
+      }
+     ],
+     "estrategiasSugeridas": "Con orientación del profesorado, el alumnado: A partir del análisis de los valores de las pendientes en la fórmula del ángulo entre dos rectas, estudia los casos en que el ángulo es de 0° y 90°.\nResuelve ejercicios donde se tenga la necesidad de obtener la ecuación de una recta perpendicular o paralela a otra (mediatriz, alturas, entre otras).",
+     "tituloDerivado": false,
+     "slug": "condiciones-y-relaciones-de-paralelismo-y-perpendicularidad",
+     "archivo": "materias/mat3/u3-03-condiciones-y-relaciones-de-paralelismo-y-perpendicularidad.html"
+    },
+    {
+     "codigo": "MAT3-U3-T04",
+     "numeracion": "3.4",
+     "titulo": "Ecuación de la recta",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Ecuación de la recta:\nOrdinaria o canónica\ny = mx + b\nGeneral\nAx + By + C = 0\nSimétrica.\nx/a + y/b = 1",
+     "aprendizajesLiteral": "Identifica los elementos que conforman la estructura de las diferentes ecuaciones de la recta (ordinaria o canónica, general y simétrica) y su importancia.\nTransita en las diferentes formas de la ecuación de la recta (ordinaria o canónica, general y simétrica).",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U3-A05",
+       "numero": 5,
+       "numeroMateria": 24,
+       "numeroGlobal": 104,
+       "texto": "Identifica los elementos que conforman la estructura de las diferentes ecuaciones de la recta (ordinaria o canónica, general y simétrica) y su importancia.",
+       "tema": "MAT3-U3-T04"
+      },
+      {
+       "codigo": "MAT3-U3-A06",
+       "numero": 6,
+       "numeroMateria": 25,
+       "numeroGlobal": 105,
+       "texto": "Transita en las diferentes formas de la ecuación de la recta (ordinaria o canónica, general y simétrica).",
+       "tema": "MAT3-U3-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone ejercicios con las diferentes formas de la recta, para que el alumnado transite de una forma de la ecuación de la recta a las demás.",
+     "tituloDerivado": false,
+     "tematicaLatex": [
+      "y=mx+b",
+      "Ax+By+C=0",
+      "\\frac{x}{a}+\\frac{y}{b}=1"
+     ],
+     "slug": "ecuacion-de-la-recta",
+     "archivo": "materias/mat3/u3-04-ecuacion-de-la-recta.html"
+    },
+    {
+     "codigo": "MAT3-U3-T05",
+     "numeracion": "3.5",
+     "titulo": "Distancia de una recta a un punto",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Distancia de una recta a un punto.\nProblemas en diferentes contextos que empleen las distintas formas de la ecuación de la recta.\nEcuaciones de las rectas notables del triángulo (mediatrices, medianas y alturas).",
+     "aprendizajesLiteral": "Calcula la distancia de un punto a una recta.\nResuelve problemas en diferentes contextos, que involucran las distintas formas de la ecuación de la recta.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U3-A07",
+       "numero": 7,
+       "numeroMateria": 26,
+       "numeroGlobal": 106,
+       "texto": "Calcula la distancia de un punto a una recta.",
+       "tema": "MAT3-U3-T05"
+      },
+      {
+       "codigo": "MAT3-U3-A08",
+       "numero": 8,
+       "numeroMateria": 27,
+       "numeroGlobal": 107,
+       "texto": "Resuelve problemas en diferentes contextos, que involucran las distintas formas de la ecuación de la recta.",
+       "tema": "MAT3-U3-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado discute con el alumnado el proceso para calcular la distancia entre un punto y una recta, así como su extensión al caso general, llegando a:\nSi l tiene por ecuación Ax + By + C = 0 y P tiene coordenadas (x1, y1), entonces la distancia de P a l está dada por:\nPuede plantear problemas para que el alumnado calcule la distancia entre dos rectas paralelas.\nPlantea problemas para que el alumnado los resuelva utilizando la temática indicada. Puede sugerir el uso de estrategias pertinentes, por ejemplo: verificar que la suma de los ángulos interiores de un triángulo es 180°, la determinación de los puntos notables de un triángulo.\nEl alumnado:\nUtiliza software dinámico para resolver problemas relacionados con la temática.\nResuelve problemas en contexto que lleven a la ecuación de una recta.\nResuelve problemas que permitan la interpretación de los parámetros de la recta en diversos contextos. Resuelve problemas que se modelicen con una ecuación lineal, y lleven a la predicción de eventos.\nResuelve problemas que involucren todos los conceptos vistos en la unidad.\nSe pueden plantear situaciones que sean susceptibles de modelarse con la ecuación de la recta, proporcionando parejas de datos; por ejemplo, sobre derretimiento del hielo polar en relación con la concentración de CO2 en la atmósfera, el nivel del mar respecto a la temperatura media global, entre otros.",
+     "tituloDerivado": false,
+     "slug": "distancia-de-una-recta-a-un-punto",
+     "archivo": "materias/mat3/u3-05-distancia-de-una-recta-a-un-punto.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 3,
+   "numeroGlobal": 11,
+   "numeroTemas": 5,
+   "numeroAprendizajes": 8
+  },
+  {
+   "codigo": "MAT3-U4",
+   "numero": 4,
+   "titulo": "La parábola y su ecuación cartesiana",
+   "horas": "15 hrs.",
+   "proposito": "Al finalizar la unidad,el alumnado:\nIdentificará a la parábola en sus representaciones algebraica y geométrica, y transitará entre estas formas de representación. Resolverá problemas en el ámbito matemático y de contexto que involucren a la parábola y sus propiedades.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individual, en equipo o en plenarias propuestas por el profesorado, que contemple la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "• Identifica los elementos que definen la parábola.\n• Reconoce la simetría de esta curva.\n• Determina por inducción la propiedad que define a la parábola como lugar geométrico.",
+     "tematica": "• La parábola como lugar geométrico.\n• Elementos que la determinan: foco, directriz, eje de simetría, vértice y lado recto.",
+     "estrategiasSugeridas": "El profesorado propone la construcción de una parábola con material concreto (por ejemplo, doblado de papel) o mediante el uso de software de geometría dinámica. En plenaria o en equipo, el alumnado analiza la propiedad común que tienen los puntos generados, con el propósito de llegar a la definición como lugar geométrico.\nAprovechando una construcción, el profesorado señala algunos puntos y rectas especiales como foco y directriz y plantea actividades para que el alumnado identifique la propiedad de equidistancia de los puntos de la parábola respecto al foco y directriz."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "• Determina la ecuación de una parábola con vértice en el origen con base en su definición.\n• Determina la ecuación de una parábola con vértice fuera del origen, con base en su definición.\n• Determina que un punto pertenece a una parábola si y sólo si, sus coordenadas satisfacen la ecuación correspondiente.",
+     "tematica": "Ecuación ordinaria de la parábola, vertical u horizontal. con vértice en el origen o fuera de él.",
+     "estrategiasSugeridas": "Con base en la gráfica de una parábola, en la que se señalan foco, directriz y un punto P(x, y) sobre la curva, el alumnado –con la ayuda mínima del profesorado– determina la ecuación de la parábola. Para una parábola determinada, el profesorado proporciona algunos puntos y pide al alumnado que verifique si le pertenecen."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Traza la gráfica de una parábola a partir de dos datos: foco-vértice, vértice-directriz, etcétera, y determina su ecuación ordinaria.\nObtiene la ecuación general de una parábola a partir de la ecuación ordinaria.",
+     "tematica": "Vértice, eje de simetría, foco, directriz y lado recto de una parábola.\nEcuación ordinaria de la parábola e interpretación de sus parámetros, h, k y p en (x – h)2 = ± 4p(y – k), (y–k)2 = ± 4p(x – h).\nEcuación general de la parábola.",
+     "estrategiasSugeridas": "El profesorado plantea problemas en los que el alumnado deba encontrar los elementos de una parábola a partir de su ecuación ordinaria. El alumnado resuelve problemas en los que, dados dos datos (foco-vértice, vértice-directriz, lado recto-vértice y lado recto-directriz) obtenga el bosquejo de la parábola, así como su ecuación ordinaria y a partir de ésta la ecuación general."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Transita de la representación algebraica a la geométrica de una parábola.\nTransita de la representación geométrica a la algebraica de una parábola.",
+     "tematica": "Representación algebraica y gráfica de la parábola.",
+     "estrategiasSugeridas": "El profesorado propone ecuaciones ordinarias de parábolas y el alumnado las grafica. Asimismo, el profesorado propone el problema inverso: a partir de la gráfica de una parábola, obtener su ecuación ordinaria. Se sugiere trabajar con software dinámico para que el alumnado induzca el papel que juegan los parámetros en la gráfica. En caso de no disponer de tecnología, se puede trabajar con impresiones en papel de distintas parábolas, que muestren diversas orientaciones y posiciones del vértice y las ecuaciones ordinarias correspondientes, para ayudar al alumnado a determinar el papel de los parámetros h, k y p."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Transforma la ecuación general a la ordinaria para determinar sus elementos.",
+     "tematica": "Transformación de la ecuación general a la ordinaria.",
+     "estrategiasSugeridas": "El profesorado, a partir de la discusión de lo que representan los parámetros de la ecuación ordinaria, plantea a los y las estudiantes el problema de encontrar los elementos de una parábola cuando sólo se conoce su ecuación en la forma general.\nSe sugiere inducir al alumnado a que desarrolle el binomio de la forma ordinaria para llegar a la forma general, y luego de la general completar el cuadrado para llegar de nuevo a la ordinaria; enseguida relacionar ambas y encontrar los elementos."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Resuelve problemas que involucren la intersección de una recta con una parábola.\nResuelve problemas que involucren la intersección de dos parábolas.",
+     "tematica": "Sistemas 2x2 formados por las ecuaciones de:\n• Una línea recta y una parábola. Dos parábolas.",
+     "estrategiasSugeridas": "El profesorado podría aprovechar la discusión de problemas que conlleven el planteamiento de sistemas de ecuaciones 2x2 no lineales, para plantear métodos de solución y luego pedir que el alumnado verifique sus soluciones; al principio con lápiz y papel, y posteriormente empleando software dinámico."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Resuelve problemas de aplicación.",
+     "tematica": "Resolución de problemas en diversos contextos.",
+     "estrategiasSugeridas": "El profesorado puede proponer problemas con diferentes contextos:\n• Arcos, puentes o socavones para que el alumnado determine si es posible ajustarlos a una parábola.\n• Determinar los elementos de la cónica en antenas parabólicas, espejos de telescopios, radiotelescopios, espejos de linternas, reflectores de proyectores, trayectorias de cuerpos en movimiento parabólico, etcétera.\nLa forma de atacar estos problemas y su solución puede debatirse en sesión plenaria, en donde todos tengan posibilidad de hacer aportaciones y contribuir al avance del grupo.\nPromover discusiones en las que se valore la utilidad e importancia de los conocimientos construidos sobre parábolas.\nPlantear al alumnado la realización de un proyecto en el que se diseñe y elabore una estufa solar que aproveche las propiedades de la parábola para concentrar los rayos solares, con lo que podría incorporarse una discusión sobre ahorro de energía, energías renovables, temas relativos a la sustentabilidad."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT3-U4-T01",
+     "numeracion": "4.1",
+     "titulo": "La parábola como lugar geométrico",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "• La parábola como lugar geométrico.\n• Elementos que la determinan: foco, directriz, eje de simetría, vértice y lado recto.",
+     "aprendizajesLiteral": "• Identifica los elementos que definen la parábola.\n• Reconoce la simetría de esta curva.\n• Determina por inducción la propiedad que define a la parábola como lugar geométrico.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U4-A01",
+       "numero": 1,
+       "numeroMateria": 28,
+       "numeroGlobal": 108,
+       "texto": "Identifica los elementos que definen la parábola.",
+       "tema": "MAT3-U4-T01"
+      },
+      {
+       "codigo": "MAT3-U4-A02",
+       "numero": 2,
+       "numeroMateria": 29,
+       "numeroGlobal": 109,
+       "texto": "Reconoce la simetría de esta curva.",
+       "tema": "MAT3-U4-T01"
+      },
+      {
+       "codigo": "MAT3-U4-A03",
+       "numero": 3,
+       "numeroMateria": 30,
+       "numeroGlobal": 110,
+       "texto": "Determina por inducción la propiedad que define a la parábola como lugar geométrico.",
+       "tema": "MAT3-U4-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone la construcción de una parábola con material concreto (por ejemplo, doblado de papel) o mediante el uso de software de geometría dinámica. En plenaria o en equipo, el alumnado analiza la propiedad común que tienen los puntos generados, con el propósito de llegar a la definición como lugar geométrico.\nAprovechando una construcción, el profesorado señala algunos puntos y rectas especiales como foco y directriz y plantea actividades para que el alumnado identifique la propiedad de equidistancia de los puntos de la parábola respecto al foco y directriz.",
+     "tituloDerivado": false,
+     "slug": "la-parabola-como-lugar-geometrico",
+     "archivo": "materias/mat3/u4-01-la-parabola-como-lugar-geometrico.html"
+    },
+    {
+     "codigo": "MAT3-U4-T02",
+     "numeracion": "4.2",
+     "titulo": "Ecuación ordinaria de la parábola",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Ecuación ordinaria de la parábola, vertical u horizontal. con vértice en el origen o fuera de él.",
+     "aprendizajesLiteral": "• Determina la ecuación de una parábola con vértice en el origen con base en su definición.\n• Determina la ecuación de una parábola con vértice fuera del origen, con base en su definición.\n• Determina que un punto pertenece a una parábola si y sólo si, sus coordenadas satisfacen la ecuación correspondiente.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U4-A04",
+       "numero": 4,
+       "numeroMateria": 31,
+       "numeroGlobal": 111,
+       "texto": "Determina la ecuación de una parábola con vértice en el origen con base en su definición.",
+       "tema": "MAT3-U4-T02"
+      },
+      {
+       "codigo": "MAT3-U4-A05",
+       "numero": 5,
+       "numeroMateria": 32,
+       "numeroGlobal": 112,
+       "texto": "Determina la ecuación de una parábola con vértice fuera del origen, con base en su definición.",
+       "tema": "MAT3-U4-T02"
+      },
+      {
+       "codigo": "MAT3-U4-A06",
+       "numero": 6,
+       "numeroMateria": 33,
+       "numeroGlobal": 113,
+       "texto": "Determina que un punto pertenece a una parábola si y sólo si, sus coordenadas satisfacen la ecuación correspondiente.",
+       "tema": "MAT3-U4-T02"
+      }
+     ],
+     "estrategiasSugeridas": "Con base en la gráfica de una parábola, en la que se señalan foco, directriz y un punto P(x, y) sobre la curva, el alumnado –con la ayuda mínima del profesorado– determina la ecuación de la parábola. Para una parábola determinada, el profesorado proporciona algunos puntos y pide al alumnado que verifique si le pertenecen.",
+     "tituloDerivado": true,
+     "slug": "ecuacion-ordinaria-de-la-parabola",
+     "archivo": "materias/mat3/u4-02-ecuacion-ordinaria-de-la-parabola.html"
+    },
+    {
+     "codigo": "MAT3-U4-T03",
+     "numeracion": "4.3",
+     "titulo": "Vértice, eje de simetría, foco, directriz y lado recto",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Vértice, eje de simetría, foco, directriz y lado recto de una parábola.\nEcuación ordinaria de la parábola e interpretación de sus parámetros, h, k y p en (x – h)2 = ± 4p(y – k), (y–k)2 = ± 4p(x – h).\nEcuación general de la parábola.",
+     "aprendizajesLiteral": "Traza la gráfica de una parábola a partir de dos datos: foco-vértice, vértice-directriz, etcétera, y determina su ecuación ordinaria.\nObtiene la ecuación general de una parábola a partir de la ecuación ordinaria.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U4-A07",
+       "numero": 7,
+       "numeroMateria": 34,
+       "numeroGlobal": 114,
+       "texto": "Traza la gráfica de una parábola a partir de dos datos: foco-vértice, vértice-directriz, etcétera, y determina su ecuación ordinaria.",
+       "tema": "MAT3-U4-T03"
+      },
+      {
+       "codigo": "MAT3-U4-A08",
+       "numero": 8,
+       "numeroMateria": 35,
+       "numeroGlobal": 115,
+       "texto": "Obtiene la ecuación general de una parábola a partir de la ecuación ordinaria.",
+       "tema": "MAT3-U4-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado plantea problemas en los que el alumnado deba encontrar los elementos de una parábola a partir de su ecuación ordinaria. El alumnado resuelve problemas en los que, dados dos datos (foco-vértice, vértice-directriz, lado recto-vértice y lado recto-directriz) obtenga el bosquejo de la parábola, así como su ecuación ordinaria y a partir de ésta la ecuación general.",
+     "tituloDerivado": true,
+     "tematicaLatex": [
+      "(x-h)^{2}=\\pm 4p\\,(y-k)",
+      "(y-k)^{2}=\\pm 4p\\,(x-h)"
+     ],
+     "slug": "vertice-eje-de-simetria-foco-directriz-y-lado-recto",
+     "archivo": "materias/mat3/u4-03-vertice-eje-de-simetria-foco-directriz-y-lado-recto.html"
+    },
+    {
+     "codigo": "MAT3-U4-T04",
+     "numeracion": "4.4",
+     "titulo": "Representación algebraica y gráfica de la parábola",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Representación algebraica y gráfica de la parábola.",
+     "aprendizajesLiteral": "Transita de la representación algebraica a la geométrica de una parábola.\nTransita de la representación geométrica a la algebraica de una parábola.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U4-A09",
+       "numero": 9,
+       "numeroMateria": 36,
+       "numeroGlobal": 116,
+       "texto": "Transita de la representación algebraica a la geométrica de una parábola.",
+       "tema": "MAT3-U4-T04"
+      },
+      {
+       "codigo": "MAT3-U4-A10",
+       "numero": 10,
+       "numeroMateria": 37,
+       "numeroGlobal": 117,
+       "texto": "Transita de la representación geométrica a la algebraica de una parábola.",
+       "tema": "MAT3-U4-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone ecuaciones ordinarias de parábolas y el alumnado las grafica. Asimismo, el profesorado propone el problema inverso: a partir de la gráfica de una parábola, obtener su ecuación ordinaria. Se sugiere trabajar con software dinámico para que el alumnado induzca el papel que juegan los parámetros en la gráfica. En caso de no disponer de tecnología, se puede trabajar con impresiones en papel de distintas parábolas, que muestren diversas orientaciones y posiciones del vértice y las ecuaciones ordinarias correspondientes, para ayudar al alumnado a determinar el papel de los parámetros h, k y p.",
+     "tituloDerivado": false,
+     "slug": "representacion-algebraica-y-grafica-de-la-parabola",
+     "archivo": "materias/mat3/u4-04-representacion-algebraica-y-grafica-de-la-parabola.html"
+    },
+    {
+     "codigo": "MAT3-U4-T05",
+     "numeracion": "4.5",
+     "titulo": "Transformación de la ecuación general a la ordinaria",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Transformación de la ecuación general a la ordinaria.",
+     "aprendizajesLiteral": "Transforma la ecuación general a la ordinaria para determinar sus elementos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U4-A11",
+       "numero": 11,
+       "numeroMateria": 38,
+       "numeroGlobal": 118,
+       "texto": "Transforma la ecuación general a la ordinaria para determinar sus elementos.",
+       "tema": "MAT3-U4-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado, a partir de la discusión de lo que representan los parámetros de la ecuación ordinaria, plantea a los y las estudiantes el problema de encontrar los elementos de una parábola cuando sólo se conoce su ecuación en la forma general.\nSe sugiere inducir al alumnado a que desarrolle el binomio de la forma ordinaria para llegar a la forma general, y luego de la general completar el cuadrado para llegar de nuevo a la ordinaria; enseguida relacionar ambas y encontrar los elementos.",
+     "tituloDerivado": false,
+     "slug": "transformacion-de-la-ecuacion-general-a-la-ordinaria",
+     "archivo": "materias/mat3/u4-05-transformacion-de-la-ecuacion-general-a-la-ordinaria.html"
+    },
+    {
+     "codigo": "MAT3-U4-T06",
+     "numeracion": "4.6",
+     "titulo": "Sistemas 2×2: recta-parábola y parábola-parábola",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Sistemas 2x2 formados por las ecuaciones de:\n• Una línea recta y una parábola. Dos parábolas.",
+     "aprendizajesLiteral": "Resuelve problemas que involucren la intersección de una recta con una parábola.\nResuelve problemas que involucren la intersección de dos parábolas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U4-A12",
+       "numero": 12,
+       "numeroMateria": 39,
+       "numeroGlobal": 119,
+       "texto": "Resuelve problemas que involucren la intersección de una recta con una parábola.",
+       "tema": "MAT3-U4-T06"
+      },
+      {
+       "codigo": "MAT3-U4-A13",
+       "numero": 13,
+       "numeroMateria": 40,
+       "numeroGlobal": 120,
+       "texto": "Resuelve problemas que involucren la intersección de dos parábolas.",
+       "tema": "MAT3-U4-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado podría aprovechar la discusión de problemas que conlleven el planteamiento de sistemas de ecuaciones 2x2 no lineales, para plantear métodos de solución y luego pedir que el alumnado verifique sus soluciones; al principio con lápiz y papel, y posteriormente empleando software dinámico.",
+     "tituloDerivado": true,
+     "slug": "sistemas-2-2-recta-parabola-y-parabola-parabola",
+     "archivo": "materias/mat3/u4-06-sistemas-2-2-recta-parabola-y-parabola-parabola.html"
+    },
+    {
+     "codigo": "MAT3-U4-T07",
+     "numeracion": "4.7",
+     "titulo": "Resolución de problemas en diversos contextos",
+     "bloque": null,
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "Resolución de problemas en diversos contextos.",
+     "aprendizajesLiteral": "Resuelve problemas de aplicación.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U4-A14",
+       "numero": 14,
+       "numeroMateria": 41,
+       "numeroGlobal": 121,
+       "texto": "Resuelve problemas de aplicación.",
+       "tema": "MAT3-U4-T07"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado puede proponer problemas con diferentes contextos:\n• Arcos, puentes o socavones para que el alumnado determine si es posible ajustarlos a una parábola.\n• Determinar los elementos de la cónica en antenas parabólicas, espejos de telescopios, radiotelescopios, espejos de linternas, reflectores de proyectores, trayectorias de cuerpos en movimiento parabólico, etcétera.\nLa forma de atacar estos problemas y su solución puede debatirse en sesión plenaria, en donde todos tengan posibilidad de hacer aportaciones y contribuir al avance del grupo.\nPromover discusiones en las que se valore la utilidad e importancia de los conocimientos construidos sobre parábolas.\nPlantear al alumnado la realización de un proyecto en el que se diseñe y elabore una estufa solar que aproveche las propiedades de la parábola para concentrar los rayos solares, con lo que podría incorporarse una discusión sobre ahorro de energía, energías renovables, temas relativos a la sustentabilidad.",
+     "tituloDerivado": false,
+     "slug": "resolucion-de-problemas-en-diversos-contextos",
+     "archivo": "materias/mat3/u4-07-resolucion-de-problemas-en-diversos-contextos.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 4,
+   "numeroGlobal": 12,
+   "numeroTemas": 7,
+   "numeroAprendizajes": 14
+  },
+  {
+   "codigo": "MAT3-U5",
+   "numero": 5,
+   "titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+   "horas": "20 hrs.",
+   "proposito": "Al finalizar la unidad el alumnado:\nObtendrá las ecuaciones cartesianas de la circunferencia y la elipse, así como sus gráficas, dado cualquier conjunto de elementos definitorios y viceversa. Resolverá problemas donde tales curvas se presenten, con el fin de avanzar en la consolidación del método analítico y desarrollar su habilidad de reconocimiento de formas y estructuras.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Identifica los elementos que definen a la circunferencia.\nObtiene la definición de circunferencia como lugar geométrico.\nDeduce la ecuación ordinaria de la circunferencia con centro en el origen.\nDeduce la ecuación ordinaria de la circunferencia con centro fuera del origen.\nGrafica una circunferencia a partir de su ecuación ordinaria.",
+     "tematica": "• La circunferencia como lugar geométrico.\n• Elementos que definen a la circunferencia.\n• Ecuación ordinaria de la circunferencia con centro en el origen y fuera de él.",
+     "estrategiasSugeridas": "Usando lápiz y papel, o con ayuda de un software de geometría dinámica, el alumnado, junto con el profesorado, explora algunos problemas para identificar qué puntos satisfacen la definición de circunferencia como lugar geométrico e identifica sus elementos.\nA partir de la definición de circunferencia, el alumnado deduce la ecuación ordinaria de varias circunferencias con centro en el origen y fuera del origen.\nA fin de garantizar la comprensión de la representación algebraica, el profesorado proporciona las coordenadas de varios puntos para verificar si éstos pertenecen o no a una circunferencia.\nEs importante que el alumnado trabaje varios ejemplos para determinar la representación gráfica de la circunferencia a partir de su ecuación ordinaria."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Obtiene la ecuación general de la circunferencia a partir de: • La forma ordinaria. • Sus elementos (centro y radio). • Su gráfica.",
+     "tematica": "Ecuación general.",
+     "estrategiasSugeridas": "El profesorado propone:\nEcuaciones de la circunferencia en forma ordinaria, para que el alumnado desarrolle las operaciones indicadas y obtenga la ecuación general e identifique el tipo de términos que la componen.\nLas coordenadas del centro y el radio de una circunferencia para que el alumnado determine la ecuación en su forma ordinaria y posteriormente la ecuación general.\nGráficas de circunferencias en las cuales se pueda localizar el centro y obtener el radio para llegar a la ecuación general. Para esta última parte, el profesorado puede emplear algún software de geometría dinámica para proyectar varias circunferencias en el plano cartesiano."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Obtiene la ecuación ordinaria de la circunferencia a partir de la ecuación general.\nGrafica una circunferencia a partir de su ecuación general.",
+     "tematica": "Relación entre ecuación ordinaria y ecuación general.",
+     "estrategiasSugeridas": "El profesorado propone ecuaciones de la circunferencia en su forma general, y con su orientación solicita que el alumnado realice las operaciones pertinentes para obtener la ecuación ordinaria (método de completar cuadrados), identifique sus elementos y los emplee para graficar."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Resuelve problemas de corte geométrico.",
+     "tematica": "Problemas de aplicación.",
+     "estrategiasSugeridas": "Resuelve problemas, por ejemplo, determinar las ecuaciones de:\n• La tangente a una circunferencia.\n• La circunferencia con centro en un punto dado y que es tangente a una recta dada.\n• La circunferencia que pasa por tres puntos.\n• Determinar la intersección entre una recta y una circunferencia.\nResuelve problemas con diferentes contextos en los que intervenga la ecuación cartesiana de la circunferencia:\n• Ruedas de la fortuna.\n• Ruedas de bicicletas.\n• Relojes analógicos.\n• Especificaciones sobre llantas de automóviles.\n• Propagación de ondas sísmicas desde su epicentro.\n• Etcétera."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Identifica los elementos y la propiedad de simetría de la elipse.\nObtiene la definición de elipse como lugar geométrico.",
+     "tematica": "Elementos de la elipse: centro, vértices, extremos del eje menor, focos, eje mayor, eje menor, distancia focal, excentricidad y lado recto.\nPropiedad de simetría de la elipse.\nDefinición de la elipse como lugar geométrico.",
+     "estrategiasSugeridas": "• El alumnado realiza una pequeña investigación sobre los elementos de la elipse para que posteriormente se revisen en el salón de clase.\n• El profesorado propone la construcción de una elipse usando el método del jardinero o con doblado de papel, y guía el análisis de lo realizado a fin de que se arribe a la definición como lugar geométrico y se identifiquen sus elementos más importantes.\n• Propone las definiciones de otros elementos importantes de la elipse y plantea actividades de identificación de manera colaborativa."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Obtiene la ecuación ordinaria de la elipse a partir de sus elementos, con ejes paralelos a los ejes cartesianos y con centro en el origen.\nObtiene la ecuación ordinaria de la elipse a partir de sus elementos, con ejes paralelos a los ejes cartesianos con centro fuera del origen.",
+     "tematica": "Ecuación ordinaria de la elipse.",
+     "estrategiasSugeridas": "El profesorado orienta la obtención de la ecuación ordinaria de la elipse con centro en el origen, luego con centro sobre uno de los ejes y la posterior generalización a la ecuación con centro fuera de los ejes.\nEs conveniente que el profesorado, para garantizar la comprensión de la ecuación, pida al alumnado decidir si un conjunto dado de puntos pertenece o no a la elipse dada su ecuación."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Bosqueja la gráfica de la elipse a partir de los parámetros de su ecuación ordinaria.\nIdentifica la relación entre la excentricidad y la forma de la elipse.",
+     "tematica": "La elipse y los parámetros de su representación algebraica.\n• Excentricidad.",
+     "estrategiasSugeridas": "El profesorado propone ejercicios para bosquejar la elipse a partir de sus parámetros. Utiliza la relación pitagórica de los parámetros a , b , c y los extremos del lado recto para realizar el bosquejo de la gráfica de la elipse.\nEl profesorado puede promover entre el alumnado el uso de software dinámico en el análisis de los parámetros y la excentricidad de la elipse para establecer la relación con su gráfica."
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "Transforma la ecuación general de la elipse a su forma ordinaria.\nBosqueja la gráfica de la elipse a partir de la ecuación general.",
+     "tematica": "Ecuación general.",
+     "estrategiasSugeridas": "El profesorado guía la transformación de la ecuación general de la elipse a su forma ordinaria, empleando el método de completar cuadrados para identificar sus elementos y graficarla."
+    },
+    {
+     "fila": 9,
+     "aprendizaje": "Resuelve problemas geométricos y en otros contextos.",
+     "tematica": "Problemas de aplicación.",
+     "estrategiasSugeridas": "El profesorado puede:\nSolicitar una investigación sobre aplicaciones de la elipse y propone problemas utilizando los resultados obtenidos.\nProponer problemas sobre recintos históricos, estadios u otro tipo de artefactos de forma elíptica para analizar la reflexión del sonido y la luz, relativos a las propiedades de la elipse en diferentes contextos: arcos de túneles, órbitas de planetas, reflectores elípticos, galerías susurrantes, etcétera."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT3-U5-T01",
+     "numeracion": "5.1",
+     "titulo": "La circunferencia como lugar geométrico y su ecuación ordinaria",
+     "bloque": "La circunferencia",
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "• La circunferencia como lugar geométrico.\n• Elementos que definen a la circunferencia.\n• Ecuación ordinaria de la circunferencia con centro en el origen y fuera de él.",
+     "aprendizajesLiteral": "Identifica los elementos que definen a la circunferencia.\nObtiene la definición de circunferencia como lugar geométrico.\nDeduce la ecuación ordinaria de la circunferencia con centro en el origen.\nDeduce la ecuación ordinaria de la circunferencia con centro fuera del origen.\nGrafica una circunferencia a partir de su ecuación ordinaria.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U5-A01",
+       "numero": 1,
+       "numeroMateria": 42,
+       "numeroGlobal": 122,
+       "texto": "Identifica los elementos que definen a la circunferencia.",
+       "tema": "MAT3-U5-T01"
+      },
+      {
+       "codigo": "MAT3-U5-A02",
+       "numero": 2,
+       "numeroMateria": 43,
+       "numeroGlobal": 123,
+       "texto": "Obtiene la definición de circunferencia como lugar geométrico.",
+       "tema": "MAT3-U5-T01"
+      },
+      {
+       "codigo": "MAT3-U5-A03",
+       "numero": 3,
+       "numeroMateria": 44,
+       "numeroGlobal": 124,
+       "texto": "Deduce la ecuación ordinaria de la circunferencia con centro en el origen.",
+       "tema": "MAT3-U5-T01"
+      },
+      {
+       "codigo": "MAT3-U5-A04",
+       "numero": 4,
+       "numeroMateria": 45,
+       "numeroGlobal": 125,
+       "texto": "Deduce la ecuación ordinaria de la circunferencia con centro fuera del origen.",
+       "tema": "MAT3-U5-T01"
+      },
+      {
+       "codigo": "MAT3-U5-A05",
+       "numero": 5,
+       "numeroMateria": 46,
+       "numeroGlobal": 126,
+       "texto": "Grafica una circunferencia a partir de su ecuación ordinaria.",
+       "tema": "MAT3-U5-T01"
+      }
+     ],
+     "estrategiasSugeridas": "Usando lápiz y papel, o con ayuda de un software de geometría dinámica, el alumnado, junto con el profesorado, explora algunos problemas para identificar qué puntos satisfacen la definición de circunferencia como lugar geométrico e identifica sus elementos.\nA partir de la definición de circunferencia, el alumnado deduce la ecuación ordinaria de varias circunferencias con centro en el origen y fuera del origen.\nA fin de garantizar la comprensión de la representación algebraica, el profesorado proporciona las coordenadas de varios puntos para verificar si éstos pertenecen o no a una circunferencia.\nEs importante que el alumnado trabaje varios ejemplos para determinar la representación gráfica de la circunferencia a partir de su ecuación ordinaria.",
+     "tituloDerivado": true,
+     "slug": "la-circunferencia-como-lugar-geometrico-y-su-ecuacion",
+     "archivo": "materias/mat3/u5-01-la-circunferencia-como-lugar-geometrico-y-su-ecuacion.html"
+    },
+    {
+     "codigo": "MAT3-U5-T02",
+     "numeracion": "5.2",
+     "titulo": "Ecuación general de la circunferencia",
+     "bloque": "La circunferencia",
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Ecuación general.",
+     "aprendizajesLiteral": "Obtiene la ecuación general de la circunferencia a partir de: • La forma ordinaria. • Sus elementos (centro y radio). • Su gráfica.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U5-A06",
+       "numero": 6,
+       "numeroMateria": 47,
+       "numeroGlobal": 127,
+       "texto": "Obtiene la ecuación general de la circunferencia a partir de: • La forma ordinaria. • Sus elementos (centro y radio). • Su gráfica.",
+       "tema": "MAT3-U5-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone:\nEcuaciones de la circunferencia en forma ordinaria, para que el alumnado desarrolle las operaciones indicadas y obtenga la ecuación general e identifique el tipo de términos que la componen.\nLas coordenadas del centro y el radio de una circunferencia para que el alumnado determine la ecuación en su forma ordinaria y posteriormente la ecuación general.\nGráficas de circunferencias en las cuales se pueda localizar el centro y obtener el radio para llegar a la ecuación general. Para esta última parte, el profesorado puede emplear algún software de geometría dinámica para proyectar varias circunferencias en el plano cartesiano.",
+     "tituloDerivado": true,
+     "slug": "ecuacion-general-de-la-circunferencia",
+     "archivo": "materias/mat3/u5-02-ecuacion-general-de-la-circunferencia.html"
+    },
+    {
+     "codigo": "MAT3-U5-T03",
+     "numeracion": "5.3",
+     "titulo": "Relación entre ecuación ordinaria y ecuación general",
+     "bloque": "La circunferencia",
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Relación entre ecuación ordinaria y ecuación general.",
+     "aprendizajesLiteral": "Obtiene la ecuación ordinaria de la circunferencia a partir de la ecuación general.\nGrafica una circunferencia a partir de su ecuación general.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U5-A07",
+       "numero": 7,
+       "numeroMateria": 48,
+       "numeroGlobal": 128,
+       "texto": "Obtiene la ecuación ordinaria de la circunferencia a partir de la ecuación general.",
+       "tema": "MAT3-U5-T03"
+      },
+      {
+       "codigo": "MAT3-U5-A08",
+       "numero": 8,
+       "numeroMateria": 49,
+       "numeroGlobal": 129,
+       "texto": "Grafica una circunferencia a partir de su ecuación general.",
+       "tema": "MAT3-U5-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone ecuaciones de la circunferencia en su forma general, y con su orientación solicita que el alumnado realice las operaciones pertinentes para obtener la ecuación ordinaria (método de completar cuadrados), identifique sus elementos y los emplee para graficar.",
+     "tituloDerivado": false,
+     "slug": "relacion-entre-ecuacion-ordinaria-y-ecuacion-general",
+     "archivo": "materias/mat3/u5-03-relacion-entre-ecuacion-ordinaria-y-ecuacion-general.html"
+    },
+    {
+     "codigo": "MAT3-U5-T04",
+     "numeracion": "5.4",
+     "titulo": "Problemas de aplicación de la circunferencia",
+     "bloque": "La circunferencia",
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Problemas de aplicación.",
+     "aprendizajesLiteral": "Resuelve problemas de corte geométrico.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U5-A09",
+       "numero": 9,
+       "numeroMateria": 50,
+       "numeroGlobal": 130,
+       "texto": "Resuelve problemas de corte geométrico.",
+       "tema": "MAT3-U5-T04"
+      }
+     ],
+     "estrategiasSugeridas": "Resuelve problemas, por ejemplo, determinar las ecuaciones de:\n• La tangente a una circunferencia.\n• La circunferencia con centro en un punto dado y que es tangente a una recta dada.\n• La circunferencia que pasa por tres puntos.\n• Determinar la intersección entre una recta y una circunferencia.\nResuelve problemas con diferentes contextos en los que intervenga la ecuación cartesiana de la circunferencia:\n• Ruedas de la fortuna.\n• Ruedas de bicicletas.\n• Relojes analógicos.\n• Especificaciones sobre llantas de automóviles.\n• Propagación de ondas sísmicas desde su epicentro.\n• Etcétera.",
+     "tituloDerivado": true,
+     "slug": "problemas-de-aplicacion-de-la-circunferencia",
+     "archivo": "materias/mat3/u5-04-problemas-de-aplicacion-de-la-circunferencia.html"
+    },
+    {
+     "codigo": "MAT3-U5-T05",
+     "numeracion": "5.5",
+     "titulo": "Elementos y definición de la elipse",
+     "bloque": "La elipse",
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Elementos de la elipse: centro, vértices, extremos del eje menor, focos, eje mayor, eje menor, distancia focal, excentricidad y lado recto.\nPropiedad de simetría de la elipse.\nDefinición de la elipse como lugar geométrico.",
+     "aprendizajesLiteral": "Identifica los elementos y la propiedad de simetría de la elipse.\nObtiene la definición de elipse como lugar geométrico.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U5-A10",
+       "numero": 10,
+       "numeroMateria": 51,
+       "numeroGlobal": 131,
+       "texto": "Identifica los elementos y la propiedad de simetría de la elipse.",
+       "tema": "MAT3-U5-T05"
+      },
+      {
+       "codigo": "MAT3-U5-A11",
+       "numero": 11,
+       "numeroMateria": 52,
+       "numeroGlobal": 132,
+       "texto": "Obtiene la definición de elipse como lugar geométrico.",
+       "tema": "MAT3-U5-T05"
+      }
+     ],
+     "estrategiasSugeridas": "• El alumnado realiza una pequeña investigación sobre los elementos de la elipse para que posteriormente se revisen en el salón de clase.\n• El profesorado propone la construcción de una elipse usando el método del jardinero o con doblado de papel, y guía el análisis de lo realizado a fin de que se arribe a la definición como lugar geométrico y se identifiquen sus elementos más importantes.\n• Propone las definiciones de otros elementos importantes de la elipse y plantea actividades de identificación de manera colaborativa.",
+     "tituloDerivado": true,
+     "slug": "elementos-y-definicion-de-la-elipse",
+     "archivo": "materias/mat3/u5-05-elementos-y-definicion-de-la-elipse.html"
+    },
+    {
+     "codigo": "MAT3-U5-T06",
+     "numeracion": "5.6",
+     "titulo": "Ecuación ordinaria de la elipse",
+     "bloque": "La elipse",
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Ecuación ordinaria de la elipse.",
+     "aprendizajesLiteral": "Obtiene la ecuación ordinaria de la elipse a partir de sus elementos, con ejes paralelos a los ejes cartesianos y con centro en el origen.\nObtiene la ecuación ordinaria de la elipse a partir de sus elementos, con ejes paralelos a los ejes cartesianos con centro fuera del origen.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U5-A12",
+       "numero": 12,
+       "numeroMateria": 53,
+       "numeroGlobal": 133,
+       "texto": "Obtiene la ecuación ordinaria de la elipse a partir de sus elementos, con ejes paralelos a los ejes cartesianos y con centro en el origen.",
+       "tema": "MAT3-U5-T06"
+      },
+      {
+       "codigo": "MAT3-U5-A13",
+       "numero": 13,
+       "numeroMateria": 54,
+       "numeroGlobal": 134,
+       "texto": "Obtiene la ecuación ordinaria de la elipse a partir de sus elementos, con ejes paralelos a los ejes cartesianos con centro fuera del origen.",
+       "tema": "MAT3-U5-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado orienta la obtención de la ecuación ordinaria de la elipse con centro en el origen, luego con centro sobre uno de los ejes y la posterior generalización a la ecuación con centro fuera de los ejes.\nEs conveniente que el profesorado, para garantizar la comprensión de la ecuación, pida al alumnado decidir si un conjunto dado de puntos pertenece o no a la elipse dada su ecuación.",
+     "tituloDerivado": true,
+     "slug": "ecuacion-ordinaria-de-la-elipse",
+     "archivo": "materias/mat3/u5-06-ecuacion-ordinaria-de-la-elipse.html"
+    },
+    {
+     "codigo": "MAT3-U5-T07",
+     "numeracion": "5.7",
+     "titulo": "La elipse y los parámetros de su representación algebraica",
+     "bloque": "La elipse",
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "La elipse y los parámetros de su representación algebraica.\n• Excentricidad.",
+     "aprendizajesLiteral": "Bosqueja la gráfica de la elipse a partir de los parámetros de su ecuación ordinaria.\nIdentifica la relación entre la excentricidad y la forma de la elipse.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U5-A14",
+       "numero": 14,
+       "numeroMateria": 55,
+       "numeroGlobal": 135,
+       "texto": "Bosqueja la gráfica de la elipse a partir de los parámetros de su ecuación ordinaria.",
+       "tema": "MAT3-U5-T07"
+      },
+      {
+       "codigo": "MAT3-U5-A15",
+       "numero": 15,
+       "numeroMateria": 56,
+       "numeroGlobal": 136,
+       "texto": "Identifica la relación entre la excentricidad y la forma de la elipse.",
+       "tema": "MAT3-U5-T07"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone ejercicios para bosquejar la elipse a partir de sus parámetros. Utiliza la relación pitagórica de los parámetros a , b , c y los extremos del lado recto para realizar el bosquejo de la gráfica de la elipse.\nEl profesorado puede promover entre el alumnado el uso de software dinámico en el análisis de los parámetros y la excentricidad de la elipse para establecer la relación con su gráfica.",
+     "tituloDerivado": false,
+     "slug": "la-elipse-y-los-parametros-de-su-representacion-algebraica",
+     "archivo": "materias/mat3/u5-07-la-elipse-y-los-parametros-de-su-representacion-algebraica.html"
+    },
+    {
+     "codigo": "MAT3-U5-T08",
+     "numeracion": "5.8",
+     "titulo": "Ecuación general de la elipse",
+     "bloque": "La elipse",
+     "filas": [
+      8
+     ],
+     "tematicaLiteral": "Ecuación general.",
+     "aprendizajesLiteral": "Transforma la ecuación general de la elipse a su forma ordinaria.\nBosqueja la gráfica de la elipse a partir de la ecuación general.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U5-A16",
+       "numero": 16,
+       "numeroMateria": 57,
+       "numeroGlobal": 137,
+       "texto": "Transforma la ecuación general de la elipse a su forma ordinaria.",
+       "tema": "MAT3-U5-T08"
+      },
+      {
+       "codigo": "MAT3-U5-A17",
+       "numero": 17,
+       "numeroMateria": 58,
+       "numeroGlobal": 138,
+       "texto": "Bosqueja la gráfica de la elipse a partir de la ecuación general.",
+       "tema": "MAT3-U5-T08"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado guía la transformación de la ecuación general de la elipse a su forma ordinaria, empleando el método de completar cuadrados para identificar sus elementos y graficarla.",
+     "tituloDerivado": true,
+     "slug": "ecuacion-general-de-la-elipse",
+     "archivo": "materias/mat3/u5-08-ecuacion-general-de-la-elipse.html"
+    },
+    {
+     "codigo": "MAT3-U5-T09",
+     "numeracion": "5.9",
+     "titulo": "Problemas de aplicación de la elipse",
+     "bloque": "La elipse",
+     "filas": [
+      9
+     ],
+     "tematicaLiteral": "Problemas de aplicación.",
+     "aprendizajesLiteral": "Resuelve problemas geométricos y en otros contextos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT3-U5-A18",
+       "numero": 18,
+       "numeroMateria": 59,
+       "numeroGlobal": 139,
+       "texto": "Resuelve problemas geométricos y en otros contextos.",
+       "tema": "MAT3-U5-T09"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado puede:\nSolicitar una investigación sobre aplicaciones de la elipse y propone problemas utilizando los resultados obtenidos.\nProponer problemas sobre recintos históricos, estadios u otro tipo de artefactos de forma elíptica para analizar la reflexión del sonido y la luz, relativos a las propiedades de la elipse en diferentes contextos: arcos de túneles, órbitas de planetas, reflectores elípticos, galerías susurrantes, etcétera.",
+     "tituloDerivado": true,
+     "slug": "problemas-de-aplicacion-de-la-elipse",
+     "archivo": "materias/mat3/u5-09-problemas-de-aplicacion-de-la-elipse.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 5,
+   "numeroGlobal": 13,
+   "numeroTemas": 9,
+   "numeroAprendizajes": 18
+  }
+ ],
+ "orden": 3,
+ "numeroUnidades": 5,
+ "numeroAprendizajes": 59,
+ "carpeta": "mat3"
+}

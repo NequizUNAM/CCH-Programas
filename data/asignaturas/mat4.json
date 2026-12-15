@@ -1,0 +1,1240 @@
+{
+ "proyecto": "0056 Pagina Web CCH",
+ "programa": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+ "escuela": "ENCCH-UNAM, Plantel Oriente",
+ "autor": "Pedro Ernesto Nequiz Medina (NEQUIZ)",
+ "nomenclatura": "Código interno ASIG-U{unidad}-T{tema:02d} (uso interno: JSON, data-*; nunca visible al alumnado). Numeración visible {unidad}.{consecutivo}. Tema = renglón de la carta con temática; filas sin temática se anexan a la temática previa; encabezados de bloque (Mat IV) agrupan temas. Cada aprendizaje individual (una frase o viñeta de la columna «Aprendizajes») lleva código ASIG-U{n}-A{nn} y los campos numero (en la unidad), numeroMateria (en la asignatura) y numeroGlobal (en el programa, orden MAT1-4, EST1-2, CIB1-2). Cada unidad lleva numeroEnMateria y numeroGlobal; cada asignatura lleva orden. «El alumnado:» no es aprendizaje.",
+ "codigo": "MAT4",
+ "slug": "matematicas-4",
+ "nombre": "Matemáticas IV",
+ "unidades": [
+  {
+   "codigo": "MAT4-U1",
+   "numero": 1,
+   "titulo": "Noción del concepto de función y funciones polinomiales",
+   "horas": "25 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nEstudiará el concepto de función, la notación funcional, así como la distinción entre variables dependiente e independiente; transitará entre las representaciones tabular, gráfica, algebraica y de lenguaje natural de las funciones polinomiales, analizando su comportamiento y utilizándolas para resolver problemas en diferentes contextos, continuando el desarrollo de sus habilidades de razonamiento, reflexión, análisis, resolución de problemas, entre otras.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Distingue entre relaciones y funciones en diferentes contextos.\nDefine el concepto de función como una relación entre dos conjuntos.\nDiferencia dominio, codominio y rango de una función.\nUtiliza diferentes registros para la representación de funciones.",
+     "tematica": "• Relación.\n• Noción generalizada de función.\n• Dominio, codominio y rango.\n- Relación entre dos variables.\n- Regla de correspondencia.",
+     "estrategiasSugeridas": "El profesorado propone una investigación sobre el desarrollo histórico del concepto de función.\nA través del planteamiento de problemas de reconocimiento (Blanco, 1993)3 se sugiere que el alumnado:\n• Identifique relaciones y funciones, señalando dominio, codominio, rango y reglas de correspondencia.\n• Elabore diferentes representaciones (sagitales, tabulares, algebraicas, verbales y gráficas) de relaciones y funciones.\n• Distinga la gráfica de una relación de la de una función.\n• Utilice software dinámico para la verificación de bosquejos a lápiz y papel de gráficas de funciones."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "• Identifica situaciones que se modelan con una función polinomial.\n• Comprende el significado de la notación funcional.\n• Utiliza la notación funcional para representar y evaluar funciones polinomiales.\n• Usa la notación de intervalos para representar dominio y rango de una función.",
+     "tematica": "• Situaciones que se modelan con una función polinomial.\n• Notación funcional: f(x) = anxn + … + a1 x + a0\n• Intervalos.",
+     "estrategiasSugeridas": "Organizado en equipos o de manera individual y con la orientación del profesorado, el alumnado:\n• Explora situaciones que pueden modelarse con una función polinomial e identifica los elementos y características del polinomio correspondiente.\n• Evalúa funciones polinomiales empleando la notación pertinente, registra los resultados en una tabla y los grafica.\n• Identifica el dominio y el rango para dichas funciones, expresándolos en forma de intervalo."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Utiliza la división sintética como herramienta para determinar algunos de los posibles ceros de una función polinomial Aplica los teoremas: de las raíces racionales, del residuo, del factor y su recíproco en una función polinomial f(x), para determinar los ceros de f(x) y obtener su expresión factorizada.",
+     "tematica": "• División sintética, teorema del residuo, teorema del factor y su recíproco.\n• Ceros de la función y raíces reales y complejas de la ecuación asociada.\n• Raíces de multiplicidad impar o par, para observar el comportamiento gráfico.\n• Teorema fundamental del álgebra.\n• Teorema de las raíces racionales.",
+     "estrategiasSugeridas": "El alumnado, con orientación del profesorado:\nInvestiga la división sintética en fuentes sugeridas por el profesorado. A través de problemas de reconocimiento4, retoma las características de las funciones lineales y cuadráticas (raíces enteras, raíces racionales, raíces complejas, ceros, gráfica) para extenderlas a las funciones polinomiales de grado mayor a dos.\nObserva que cuando hay raíces racionales, existe una relación entre coeficientes principales, términos independientes y dichas raíces. Calcula raíces (o ceros) racionales de funciones polinomiales diversas. Aproxima raíces irracionales de funciones polinomiales con lápiz y papel, y posteriormente con ayuda de software."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Construye la representación algebraica de una función polinomial a partir de sus ceros.\nBosqueja la gráfica de una función polinomial a partir del cálculo de sus ceros.",
+     "tematica": "• Representación algebraica y gráfica de una función polinomial.",
+     "estrategiasSugeridas": "El alumnado:\nIdentifica las diferencias entre las representaciones gráficas de funciones polinomiales de grados par e impar.\nCon ayuda de un software dinámico analiza los parámetros de f(x) = axn + b para mejorar su comprensión de la graficación de funciones polinomiales.\nConstruye la representación algebraica de una función polinomial a partir de sus ceros, bosqueja la gráfica correspondiente y verifica que la función obtenida efectivamente tiene esas raíces.\nTransita entre diferentes formas de representación algebraica de una función polinomial (factorizada, desarrollada) y su representación gráfica. Calcula los ceros de una función polinomial y obtiene valores de la función en puntos diferentes a sus raíces para bosquejar su gráfica. Con ayuda de un software dinámico verifica sus bosquejos a lápiz y papel."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Emplea funciones polinomiales como modelos de variación de fenómenos naturales, económicos y sociales.",
+     "tematica": "Problemas de aplicación.",
+     "estrategiasSugeridas": "El alumnado:\nTrabaja en la solución de problemas en diferentes contextos (por ejemplo, sobre áreas y volúmenes) que pueden resolverse modelando la situación con una función polinomial.\nReconoce el dominio y el rango de una función tomando en cuenta el contexto del problema.\nAnaliza y explica funciones que modelicen situaciones que involucren cambio climático, cambios económicos, fenómenos sociales (perspectiva de género, formación para la ciudadanía, etcétera) empleando diversas representaciones. Este análisis puede llevarse a cabo con apoyo de simuladores y software dinámico."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT4-U1-T01",
+     "numeracion": "1.1",
+     "titulo": "Relación, función, dominio, codominio y rango",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "• Relación.\n• Noción generalizada de función.\n• Dominio, codominio y rango.\n- Relación entre dos variables.\n- Regla de correspondencia.",
+     "aprendizajesLiteral": "Distingue entre relaciones y funciones en diferentes contextos.\nDefine el concepto de función como una relación entre dos conjuntos.\nDiferencia dominio, codominio y rango de una función.\nUtiliza diferentes registros para la representación de funciones.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 140,
+       "texto": "Distingue entre relaciones y funciones en diferentes contextos.",
+       "tema": "MAT4-U1-T01"
+      },
+      {
+       "codigo": "MAT4-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 141,
+       "texto": "Define el concepto de función como una relación entre dos conjuntos.",
+       "tema": "MAT4-U1-T01"
+      },
+      {
+       "codigo": "MAT4-U1-A03",
+       "numero": 3,
+       "numeroMateria": 3,
+       "numeroGlobal": 142,
+       "texto": "Diferencia dominio, codominio y rango de una función.",
+       "tema": "MAT4-U1-T01"
+      },
+      {
+       "codigo": "MAT4-U1-A04",
+       "numero": 4,
+       "numeroMateria": 4,
+       "numeroGlobal": 143,
+       "texto": "Utiliza diferentes registros para la representación de funciones.",
+       "tema": "MAT4-U1-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone una investigación sobre el desarrollo histórico del concepto de función.\nA través del planteamiento de problemas de reconocimiento (Blanco, 1993)3 se sugiere que el alumnado:\n• Identifique relaciones y funciones, señalando dominio, codominio, rango y reglas de correspondencia.\n• Elabore diferentes representaciones (sagitales, tabulares, algebraicas, verbales y gráficas) de relaciones y funciones.\n• Distinga la gráfica de una relación de la de una función.\n• Utilice software dinámico para la verificación de bosquejos a lápiz y papel de gráficas de funciones.",
+     "tituloDerivado": true,
+     "slug": "relacion-funcion-dominio-codominio-y-rango",
+     "archivo": "materias/mat4/u1-01-relacion-funcion-dominio-codominio-y-rango.html"
+    },
+    {
+     "codigo": "MAT4-U1-T02",
+     "numeracion": "1.2",
+     "titulo": "Función polinomial: notación funcional e intervalos",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "• Situaciones que se modelan con una función polinomial.\n• Notación funcional: f(x) = aₙxⁿ + … + a₁x + a₀\n• Intervalos.",
+     "aprendizajesLiteral": "• Identifica situaciones que se modelan con una función polinomial.\n• Comprende el significado de la notación funcional.\n• Utiliza la notación funcional para representar y evaluar funciones polinomiales.\n• Usa la notación de intervalos para representar dominio y rango de una función.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U1-A05",
+       "numero": 5,
+       "numeroMateria": 5,
+       "numeroGlobal": 144,
+       "texto": "Identifica situaciones que se modelan con una función polinomial.",
+       "tema": "MAT4-U1-T02"
+      },
+      {
+       "codigo": "MAT4-U1-A06",
+       "numero": 6,
+       "numeroMateria": 6,
+       "numeroGlobal": 145,
+       "texto": "Comprende el significado de la notación funcional.",
+       "tema": "MAT4-U1-T02"
+      },
+      {
+       "codigo": "MAT4-U1-A07",
+       "numero": 7,
+       "numeroMateria": 7,
+       "numeroGlobal": 146,
+       "texto": "Utiliza la notación funcional para representar y evaluar funciones polinomiales.",
+       "tema": "MAT4-U1-T02"
+      },
+      {
+       "codigo": "MAT4-U1-A08",
+       "numero": 8,
+       "numeroMateria": 8,
+       "numeroGlobal": 147,
+       "texto": "Usa la notación de intervalos para representar dominio y rango de una función.",
+       "tema": "MAT4-U1-T02"
+      }
+     ],
+     "estrategiasSugeridas": "Organizado en equipos o de manera individual y con la orientación del profesorado, el alumnado:\n• Explora situaciones que pueden modelarse con una función polinomial e identifica los elementos y características del polinomio correspondiente.\n• Evalúa funciones polinomiales empleando la notación pertinente, registra los resultados en una tabla y los grafica.\n• Identifica el dominio y el rango para dichas funciones, expresándolos en forma de intervalo.",
+     "tituloDerivado": true,
+     "tematicaLatex": [
+      "f(x)=a_{n}x^{n}+\\cdots+a_{1}x+a_{0}"
+     ],
+     "slug": "funcion-polinomial-notacion-funcional-e-intervalos",
+     "archivo": "materias/mat4/u1-02-funcion-polinomial-notacion-funcional-e-intervalos.html"
+    },
+    {
+     "codigo": "MAT4-U1-T03",
+     "numeracion": "1.3",
+     "titulo": "División sintética, teorema del residuo, teorema del factor y su recíproco",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "• División sintética, teorema del residuo, teorema del factor y su recíproco.\n• Ceros de la función y raíces reales y complejas de la ecuación asociada.\n• Raíces de multiplicidad impar o par, para observar el comportamiento gráfico.\n• Teorema fundamental del álgebra.\n• Teorema de las raíces racionales.",
+     "aprendizajesLiteral": "Utiliza la división sintética como herramienta para determinar algunos de los posibles ceros de una función polinomial Aplica los teoremas: de las raíces racionales, del residuo, del factor y su recíproco en una función polinomial f(x), para determinar los ceros de f(x) y obtener su expresión factorizada.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U1-A09",
+       "numero": 9,
+       "numeroMateria": 9,
+       "numeroGlobal": 148,
+       "texto": "Utiliza la división sintética como herramienta para determinar algunos de los posibles ceros de una función polinomial Aplica los teoremas: de las raíces racionales, del residuo, del factor y su recíproco en una función polinomial f(x), para determinar los ceros de f(x) y obtener su expresión factorizada.",
+       "tema": "MAT4-U1-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con orientación del profesorado:\nInvestiga la división sintética en fuentes sugeridas por el profesorado. A través de problemas de reconocimiento4, retoma las características de las funciones lineales y cuadráticas (raíces enteras, raíces racionales, raíces complejas, ceros, gráfica) para extenderlas a las funciones polinomiales de grado mayor a dos.\nObserva que cuando hay raíces racionales, existe una relación entre coeficientes principales, términos independientes y dichas raíces. Calcula raíces (o ceros) racionales de funciones polinomiales diversas. Aproxima raíces irracionales de funciones polinomiales con lápiz y papel, y posteriormente con ayuda de software.",
+     "tituloDerivado": true,
+     "slug": "division-sintetica-teorema-del-residuo-teorema-del-factor",
+     "archivo": "materias/mat4/u1-03-division-sintetica-teorema-del-residuo-teorema-del-factor.html"
+    },
+    {
+     "codigo": "MAT4-U1-T04",
+     "numeracion": "1.4",
+     "titulo": "Representación algebraica y gráfica de una función polinomial",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "• Representación algebraica y gráfica de una función polinomial.",
+     "aprendizajesLiteral": "Construye la representación algebraica de una función polinomial a partir de sus ceros.\nBosqueja la gráfica de una función polinomial a partir del cálculo de sus ceros.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U1-A10",
+       "numero": 10,
+       "numeroMateria": 10,
+       "numeroGlobal": 149,
+       "texto": "Construye la representación algebraica de una función polinomial a partir de sus ceros.",
+       "tema": "MAT4-U1-T04"
+      },
+      {
+       "codigo": "MAT4-U1-A11",
+       "numero": 11,
+       "numeroMateria": 11,
+       "numeroGlobal": 150,
+       "texto": "Bosqueja la gráfica de una función polinomial a partir del cálculo de sus ceros.",
+       "tema": "MAT4-U1-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado:\nIdentifica las diferencias entre las representaciones gráficas de funciones polinomiales de grados par e impar.\nCon ayuda de un software dinámico analiza los parámetros de f(x) = axn + b para mejorar su comprensión de la graficación de funciones polinomiales.\nConstruye la representación algebraica de una función polinomial a partir de sus ceros, bosqueja la gráfica correspondiente y verifica que la función obtenida efectivamente tiene esas raíces.\nTransita entre diferentes formas de representación algebraica de una función polinomial (factorizada, desarrollada) y su representación gráfica. Calcula los ceros de una función polinomial y obtiene valores de la función en puntos diferentes a sus raíces para bosquejar su gráfica. Con ayuda de un software dinámico verifica sus bosquejos a lápiz y papel.",
+     "tituloDerivado": false,
+     "slug": "representacion-algebraica-y-grafica-de-una-funcion",
+     "archivo": "materias/mat4/u1-04-representacion-algebraica-y-grafica-de-una-funcion.html"
+    },
+    {
+     "codigo": "MAT4-U1-T05",
+     "numeracion": "1.5",
+     "titulo": "Problemas de aplicación",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Problemas de aplicación.",
+     "aprendizajesLiteral": "Emplea funciones polinomiales como modelos de variación de fenómenos naturales, económicos y sociales.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U1-A12",
+       "numero": 12,
+       "numeroMateria": 12,
+       "numeroGlobal": 151,
+       "texto": "Emplea funciones polinomiales como modelos de variación de fenómenos naturales, económicos y sociales.",
+       "tema": "MAT4-U1-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado:\nTrabaja en la solución de problemas en diferentes contextos (por ejemplo, sobre áreas y volúmenes) que pueden resolverse modelando la situación con una función polinomial.\nReconoce el dominio y el rango de una función tomando en cuenta el contexto del problema.\nAnaliza y explica funciones que modelicen situaciones que involucren cambio climático, cambios económicos, fenómenos sociales (perspectiva de género, formación para la ciudadanía, etcétera) empleando diversas representaciones. Este análisis puede llevarse a cabo con apoyo de simuladores y software dinámico.",
+     "tituloDerivado": false,
+     "slug": "problemas-de-aplicacion",
+     "archivo": "materias/mat4/u1-05-problemas-de-aplicacion.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 1,
+   "numeroGlobal": 14,
+   "numeroTemas": 5,
+   "numeroAprendizajes": 12
+  },
+  {
+   "codigo": "MAT4-U2",
+   "numero": 2,
+   "titulo": "Funciones racionales y con radicales",
+   "horas": "15 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nModelará algunas situaciones que dan lugar a funciones racionales y con radicales, a través del planteamiento de problemas diversos, identificando dominios, rangos, asíntotas, bosquejando sus gráficas y relacionando estas características con la problemática planteada para resolverla.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizajes individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": "Funciones racionales",
+     "estrategiasSugeridas": ""
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Identifica el comportamiento de funciones racionales a través de la exploración de distintas situaciones.",
+     "tematica": "Funciones de la forma:\ncon p(x) y q(x), polinomios de coeficientes reales, de grado menor o igual a dos.",
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos, trabajar con problemas que involucren situaciones de variación inversa, como por ejemplo la relación entre velocidad y tiempo en un movimiento rectilíneo uniforme\npara analizar qué sucede con los valores de v cuando d es constante y t se acerca a cero, o adopta valores positivos muy grandes o negativos muy pequeños.\nEl alumnado identifica las diferencias entre las gráficas de las funciones racionales y polinomiales."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Determina el dominio de una función racional.\nDetermina los elementos de una función racional cuyo denominador es de grado mayor que el numerador: ceros, asíntotas verticales, asíntota horizontal, puntos de discontinuidad (huecos) y rango. Realiza el bosquejo de una función racional.",
+     "tematica": "Elementos de las funciones racionales:\n• Dominio\n• Asíntotas verticales.\n• Ceros de la función.\n• Asíntota horizontal.\n• Puntos de discontinuidad.\n• Rango.",
+     "estrategiasSugeridas": "Haciendo uso de ejemplos cuidadosamente seleccionados, el profesorado guía al alumnado para que, a través de una tabulación, identifique los valores de x para los cuales la función se indetermina, obteniendo a partir de ello el dominio de la función. Con la orientación del profesorado, el alumnado determina algebraicamente las asíntotas verticales y horizontales, los huecos y los ceros de la función. Asigna valores en x, entre cada uno de estos elementos para bosquejar la función.\nEl alumnado, en equipos, trabaja diversos problemas con funciones racionales de diferente grado de dificultad y explora la función alrededor de los puntos de discontinuidad.\nEl alumnado verifica, por medio de un software dinámico, los bosquejos de las gráficas.\nEl alumnado realiza una breve investigación sobre las aportaciones de María Gaetana Agnesi a las matemáticas, y específicamente sobre la llamada “Curva de Agnesi”\nelabora una comparación de las diferencias y similitudes que existen entre esta función y las funciones racionales que ha estudiado hasta este momento, incluyendo sus distintas representaciones. El profesorado puede ahondar en la historia de Agnesi y las circunstancias que llevaron al sobrenombre de “Bruja de Agnesi”."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Calcula la asíntota horizontal de funciones racionales cuyo denominador y numerador tienen el mismo grado.\nElabora la gráfica de una función racional a partir de sus elementos (ceros, asíntotas verticales y horizontal, huecos). Estima el rango de una función racional.",
+     "tematica": "Gráfica de funciones racionales con asíntotas verticales y asíntota horizontal diferente al eje de las abscisas.",
+     "estrategiasSugeridas": "El profesorado proporciona al alumnado organizado en equipos problemas que impliquen el cálculo de la asíntota horizontal. Ejemplo:\ndando valores para x = 10, x = 100, x = 1000 y ver a qué valor tiende la función.\nEl profesorado formaliza el teorema de la asíntota horizontal. El profesorado propone al alumnado, organizado en equipos, graficar diferentes funciones racionales. Primero, localiza las asíntotas verticales, horizontal, huecos, ceros y da valores entre estos elementos para realizar su gráfica y estima el rango de la función. El alumnado, por medio de un software dinámico, grafica diferentes funciones y traza las asíntotas verticales y horizontal."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Resuelve problemas de aplicación.",
+     "tematica": "Problemas de aplicación.",
+     "estrategiasSugeridas": "El profesorado propone, como tema de investigación en equipos, la aplicación de estas funciones en diferentes campos del conocimiento: ley de Coulomb, ley de gravitación universal, ley de Boyle, ley de Ohm, resistencias en paralelo."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "",
+     "tematica": "Funciones con radicales",
+     "estrategiasSugeridas": ""
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Reconoce situaciones que se pueden modelar mediante funciones con radicales.",
+     "tematica": "• Funciones de la forma:",
+     "estrategiasSugeridas": "El alumnado explora diversas situaciones en donde las relaciones entre dos variables den lugar a funciones con radicales, observa su comportamiento y, de ser posible, lo compara con otro tipo de funciones estudiadas con anterioridad. Por ejemplo, el problema del gato sobre la escalera (determinación de la trayectoria de un objeto sobre una escalera que, apoyada en una pared, se desliza sobre el suelo), la determinación del lado de un triángulo rectángulo, conociendo uno que tiene longitud fija, determinación del tiempo que tarda en llegar al suelo un objeto en caída libre o en tiro vertical sabiendo su posición inicial, etcétera."
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "Determina los elementos de una función con radicales (ceros, dominio y rango).\nBosqueja la representación gráfica de una función con radicales a partir de sus elementos (ceros, dominio y rango).",
+     "tematica": "Elementos de las funciones con radicales:\n• Ceros.\n• Dominio.\n• Rango.\nGráfica de funciones con radicales.",
+     "estrategiasSugeridas": "El alumnado, organizado en equipos, grafica funciones cuyo radicando sea una función polinomial de primer o segundo grado, y determina los ceros, el dominio y el rango algebraica o gráficamente. El alumnado verifica, por medio de un software dinámico, los bosquejos de las gráficas elaboradas con lápiz y papel."
+    },
+    {
+     "fila": 9,
+     "aprendizaje": "Resuelve problemas en diferentes contextos que involucren funciones con radicales.",
+     "tematica": "Problemas de aplicación.",
+     "estrategiasSugeridas": "El alumnado establece las relaciones entre las variables de los elementos de una situación propuesta y determina el modelo matemático correspondiente. Explica y reflexiona sobre los resultados obtenidos. Por ejemplo, el teorema de Bernoulli, problemas sobre parábolas horizontales o que requieran el despeje de una variable en la ecuación de una elipse o una circunferencia."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT4-U2-T01",
+     "numeracion": "2.1",
+     "titulo": "Funciones racionales: forma general",
+     "bloque": "Funciones racionales",
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Funciones de la forma:\nf(x) = p(x)/q(x), q(x) ≠ 0\ncon p(x) y q(x), polinomios de coeficientes reales, de grado menor o igual a dos.",
+     "aprendizajesLiteral": "Identifica el comportamiento de funciones racionales a través de la exploración de distintas situaciones.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U2-A01",
+       "numero": 1,
+       "numeroMateria": 13,
+       "numeroGlobal": 152,
+       "texto": "Identifica el comportamiento de funciones racionales a través de la exploración de distintas situaciones.",
+       "tema": "MAT4-U2-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos, trabajar con problemas que involucren situaciones de variación inversa, como por ejemplo la relación entre velocidad y tiempo en un movimiento rectilíneo uniforme\npara analizar qué sucede con los valores de v cuando d es constante y t se acerca a cero, o adopta valores positivos muy grandes o negativos muy pequeños.\nEl alumnado identifica las diferencias entre las gráficas de las funciones racionales y polinomiales.",
+     "tituloDerivado": true,
+     "tematicaLatex": [
+      "f(x)=\\frac{p(x)}{q(x)},\\quad q(x)\\neq 0"
+     ],
+     "slug": "funciones-racionales-forma-general",
+     "archivo": "materias/mat4/u2-01-funciones-racionales-forma-general.html"
+    },
+    {
+     "codigo": "MAT4-U2-T02",
+     "numeracion": "2.2",
+     "titulo": "Elementos de las funciones racionales",
+     "bloque": "Funciones racionales",
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Elementos de las funciones racionales:\n• Dominio\n• Asíntotas verticales.\n• Ceros de la función.\n• Asíntota horizontal.\n• Puntos de discontinuidad.\n• Rango.",
+     "aprendizajesLiteral": "Determina el dominio de una función racional.\nDetermina los elementos de una función racional cuyo denominador es de grado mayor que el numerador: ceros, asíntotas verticales, asíntota horizontal, puntos de discontinuidad (huecos) y rango. Realiza el bosquejo de una función racional.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U2-A02",
+       "numero": 2,
+       "numeroMateria": 14,
+       "numeroGlobal": 153,
+       "texto": "Determina el dominio de una función racional.",
+       "tema": "MAT4-U2-T02"
+      },
+      {
+       "codigo": "MAT4-U2-A03",
+       "numero": 3,
+       "numeroMateria": 15,
+       "numeroGlobal": 154,
+       "texto": "Determina los elementos de una función racional cuyo denominador es de grado mayor que el numerador: ceros, asíntotas verticales, asíntota horizontal, puntos de discontinuidad (huecos) y rango. Realiza el bosquejo de una función racional.",
+       "tema": "MAT4-U2-T02"
+      }
+     ],
+     "estrategiasSugeridas": "Haciendo uso de ejemplos cuidadosamente seleccionados, el profesorado guía al alumnado para que, a través de una tabulación, identifique los valores de x para los cuales la función se indetermina, obteniendo a partir de ello el dominio de la función. Con la orientación del profesorado, el alumnado determina algebraicamente las asíntotas verticales y horizontales, los huecos y los ceros de la función. Asigna valores en x, entre cada uno de estos elementos para bosquejar la función.\nEl alumnado, en equipos, trabaja diversos problemas con funciones racionales de diferente grado de dificultad y explora la función alrededor de los puntos de discontinuidad.\nEl alumnado verifica, por medio de un software dinámico, los bosquejos de las gráficas.\nEl alumnado realiza una breve investigación sobre las aportaciones de María Gaetana Agnesi a las matemáticas, y específicamente sobre la llamada “Curva de Agnesi”\nelabora una comparación de las diferencias y similitudes que existen entre esta función y las funciones racionales que ha estudiado hasta este momento, incluyendo sus distintas representaciones. El profesorado puede ahondar en la historia de Agnesi y las circunstancias que llevaron al sobrenombre de “Bruja de Agnesi”.",
+     "tituloDerivado": false,
+     "slug": "elementos-de-las-funciones-racionales",
+     "archivo": "materias/mat4/u2-02-elementos-de-las-funciones-racionales.html"
+    },
+    {
+     "codigo": "MAT4-U2-T03",
+     "numeracion": "2.3",
+     "titulo": "Gráfica de funciones racionales",
+     "bloque": "Funciones racionales",
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Gráfica de funciones racionales con asíntotas verticales y asíntota horizontal diferente al eje de las abscisas.",
+     "aprendizajesLiteral": "Calcula la asíntota horizontal de funciones racionales cuyo denominador y numerador tienen el mismo grado.\nElabora la gráfica de una función racional a partir de sus elementos (ceros, asíntotas verticales y horizontal, huecos). Estima el rango de una función racional.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U2-A04",
+       "numero": 4,
+       "numeroMateria": 16,
+       "numeroGlobal": 155,
+       "texto": "Calcula la asíntota horizontal de funciones racionales cuyo denominador y numerador tienen el mismo grado.",
+       "tema": "MAT4-U2-T03"
+      },
+      {
+       "codigo": "MAT4-U2-A05",
+       "numero": 5,
+       "numeroMateria": 17,
+       "numeroGlobal": 156,
+       "texto": "Elabora la gráfica de una función racional a partir de sus elementos (ceros, asíntotas verticales y horizontal, huecos). Estima el rango de una función racional.",
+       "tema": "MAT4-U2-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado proporciona al alumnado organizado en equipos problemas que impliquen el cálculo de la asíntota horizontal. Ejemplo:\ndando valores para x = 10, x = 100, x = 1000 y ver a qué valor tiende la función.\nEl profesorado formaliza el teorema de la asíntota horizontal. El profesorado propone al alumnado, organizado en equipos, graficar diferentes funciones racionales. Primero, localiza las asíntotas verticales, horizontal, huecos, ceros y da valores entre estos elementos para realizar su gráfica y estima el rango de la función. El alumnado, por medio de un software dinámico, grafica diferentes funciones y traza las asíntotas verticales y horizontal.",
+     "tituloDerivado": true,
+     "slug": "grafica-de-funciones-racionales",
+     "archivo": "materias/mat4/u2-03-grafica-de-funciones-racionales.html"
+    },
+    {
+     "codigo": "MAT4-U2-T04",
+     "numeracion": "2.4",
+     "titulo": "Problemas de aplicación",
+     "bloque": "Funciones racionales",
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Problemas de aplicación.",
+     "aprendizajesLiteral": "Resuelve problemas de aplicación.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U2-A06",
+       "numero": 6,
+       "numeroMateria": 18,
+       "numeroGlobal": 157,
+       "texto": "Resuelve problemas de aplicación.",
+       "tema": "MAT4-U2-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone, como tema de investigación en equipos, la aplicación de estas funciones en diferentes campos del conocimiento: ley de Coulomb, ley de gravitación universal, ley de Boyle, ley de Ohm, resistencias en paralelo.",
+     "tituloDerivado": false,
+     "slug": "problemas-de-aplicacion",
+     "archivo": "materias/mat4/u2-04-problemas-de-aplicacion.html"
+    },
+    {
+     "codigo": "MAT4-U2-T05",
+     "numeracion": "2.5",
+     "titulo": "Funciones con radicales: forma general",
+     "bloque": "Funciones con radicales",
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "• Funciones de la forma:\nf(x) = √(ax ± b)\nf(x) = √(ax² + bx + c)\ncon a, b, c ∈ R.",
+     "aprendizajesLiteral": "Reconoce situaciones que se pueden modelar mediante funciones con radicales.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U2-A07",
+       "numero": 7,
+       "numeroMateria": 19,
+       "numeroGlobal": 158,
+       "texto": "Reconoce situaciones que se pueden modelar mediante funciones con radicales.",
+       "tema": "MAT4-U2-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado explora diversas situaciones en donde las relaciones entre dos variables den lugar a funciones con radicales, observa su comportamiento y, de ser posible, lo compara con otro tipo de funciones estudiadas con anterioridad. Por ejemplo, el problema del gato sobre la escalera (determinación de la trayectoria de un objeto sobre una escalera que, apoyada en una pared, se desliza sobre el suelo), la determinación del lado de un triángulo rectángulo, conociendo uno que tiene longitud fija, determinación del tiempo que tarda en llegar al suelo un objeto en caída libre o en tiro vertical sabiendo su posición inicial, etcétera.",
+     "tituloDerivado": true,
+     "tematicaLatex": [
+      "f(x)=\\sqrt{ax\\pm b}",
+      "f(x)=\\sqrt{ax^{2}+bx+c}",
+      "a,b,c\\in\\mathbb{R}"
+     ],
+     "slug": "funciones-con-radicales-forma-general",
+     "archivo": "materias/mat4/u2-05-funciones-con-radicales-forma-general.html"
+    },
+    {
+     "codigo": "MAT4-U2-T06",
+     "numeracion": "2.6",
+     "titulo": "Elementos de las funciones con radicales",
+     "bloque": "Funciones con radicales",
+     "filas": [
+      8
+     ],
+     "tematicaLiteral": "Elementos de las funciones con radicales:\n• Ceros.\n• Dominio.\n• Rango.\nGráfica de funciones con radicales.",
+     "aprendizajesLiteral": "Determina los elementos de una función con radicales (ceros, dominio y rango).\nBosqueja la representación gráfica de una función con radicales a partir de sus elementos (ceros, dominio y rango).",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U2-A08",
+       "numero": 8,
+       "numeroMateria": 20,
+       "numeroGlobal": 159,
+       "texto": "Determina los elementos de una función con radicales (ceros, dominio y rango).",
+       "tema": "MAT4-U2-T06"
+      },
+      {
+       "codigo": "MAT4-U2-A09",
+       "numero": 9,
+       "numeroMateria": 21,
+       "numeroGlobal": 160,
+       "texto": "Bosqueja la representación gráfica de una función con radicales a partir de sus elementos (ceros, dominio y rango).",
+       "tema": "MAT4-U2-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, organizado en equipos, grafica funciones cuyo radicando sea una función polinomial de primer o segundo grado, y determina los ceros, el dominio y el rango algebraica o gráficamente. El alumnado verifica, por medio de un software dinámico, los bosquejos de las gráficas elaboradas con lápiz y papel.",
+     "tituloDerivado": false,
+     "slug": "elementos-de-las-funciones-con-radicales",
+     "archivo": "materias/mat4/u2-06-elementos-de-las-funciones-con-radicales.html"
+    },
+    {
+     "codigo": "MAT4-U2-T07",
+     "numeracion": "2.7",
+     "titulo": "Problemas de aplicación",
+     "bloque": "Funciones con radicales",
+     "filas": [
+      9
+     ],
+     "tematicaLiteral": "Problemas de aplicación.",
+     "aprendizajesLiteral": "Resuelve problemas en diferentes contextos que involucren funciones con radicales.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U2-A10",
+       "numero": 10,
+       "numeroMateria": 22,
+       "numeroGlobal": 161,
+       "texto": "Resuelve problemas en diferentes contextos que involucren funciones con radicales.",
+       "tema": "MAT4-U2-T07"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado establece las relaciones entre las variables de los elementos de una situación propuesta y determina el modelo matemático correspondiente. Explica y reflexiona sobre los resultados obtenidos. Por ejemplo, el teorema de Bernoulli, problemas sobre parábolas horizontales o que requieran el despeje de una variable en la ecuación de una elipse o una circunferencia.",
+     "tituloDerivado": false,
+     "slug": "problemas-de-aplicacion",
+     "archivo": "materias/mat4/u2-07-problemas-de-aplicacion.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 2,
+   "numeroGlobal": 15,
+   "numeroTemas": 7,
+   "numeroAprendizajes": 10
+  },
+  {
+   "codigo": "MAT4-U3",
+   "numero": 3,
+   "titulo": "Funciones exponenciales y logarítmicas",
+   "horas": "20 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nUtilizará las funciones exponencial y logarítmica para analizar e interpretar distintas situaciones o fenómenos de la naturaleza, retomando los conceptos de dominio y rango, así como el análisis de las relaciones entre los parámetros de estas funciones y su representación gráfica, para modelar y resolver problemas en diferentes contextos.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": "Funciones exponenciales",
+     "estrategiasSugeridas": ""
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Identifica situaciones o fenómenos que corresponden a crecimiento o decaimiento exponencial.\nReconoce a través de las diferentes formas de representación de la función exponencial, las relaciones o condiciones existentes entre el crecimiento o decaimiento y sus formas de variación.",
+     "tematica": "Situaciones que involucran crecimiento o decaimiento exponencial.\nFunciones exponenciales del tipo:\nf(x) = abx con b > 1 ó 0 < b < 1 y a ≠ 0",
+     "estrategiasSugeridas": "Se sugiere presentar las situaciones de crecimiento de población, interés compuesto, decaimiento radiactivo y depreciación, meramente para que el alumnado observe el comportamiento y posteriormente analice la variabilidad.\nEl profesorado presenta modelos de crecimiento o decaimiento exponencial y pide al alumnado analizar el comportamiento de la variación mediante tabulación para series de intervalos de igual longitud, y gráficamente observe que el eje de las abscisas es una asíntota horizontal para esta curva. Esta actividad es propuesta para ser trabajada en equipos."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Analiza los efectos de los parámetros a y b en la gráfica de la función exponencial.",
+     "tematica": "Estudio analítico y gráfico del comportamiento de funciones exponenciales del tipo:\nf(x) = abx, con b > 1 ó 0 < b < 1, a ≠ 0.",
+     "estrategiasSugeridas": "El alumnado en equipos realiza las gráficas de diferentes funciones exponenciales de la forma f(x) = abx, con b > 1 ó 0 < b < 1, a ≠ 0.\nEl alumnado, con software dinámico, verifica el bosquejo de las gráficas realizadas a lápiz y papel, y analiza el efecto de los parámetros a y b en la gráfica de la función exponencial."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Determina el dominio y el rango de una función exponencial y lo expresa por medio de intervalos.\nBosqueja la gráfica de una función exponencial.",
+     "tematica": "Dominio, rango y gráfica de funciones exponenciales",
+     "estrategiasSugeridas": "El alumnado, en equipos, realiza la gráfica de funciones exponenciales y simboliza su dominio y rango por medio de intervalos. El profesorado debe destacar que en el modelo general el dominio son los números reales y que el rango debe estar constituido por los valores positivos o negativos de y dependiendo del valor de a.\nEl alumnado, con el uso de un software dinámico, verifica las gráficas realizadas a lápiz y papel."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Distingue la gráfica de funciones exponenciales con diferentes bases, incluyendo el número e.\nUtiliza la función exponencial de base e para resolver problemas en distintos contextos.",
+     "tematica": "La función:\nf(x) = aekx, a ≠ 0 y k ≠ 0",
+     "estrategiasSugeridas": "El profesorado propone problemas diversos, por ejemplo, de interés compuesto que permitan aproximarse al número e y se hace énfasis en su importancia.\nEl alumnado analiza, por medio de un software dinámico, las gráficas de distintas funciones exponenciales de base e."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Resuelve problemas en diferentes contextos que involucren funciones exponenciales.",
+     "tematica": "Uso de funciones exponenciales para modelar y resolver problemas teóricos o de aplicación práctica.",
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos, resolver ecuaciones exponenciales sencillas.\nEl profesorado propone al alumnado, organizado en equipos, resolver problemas relacionados con cultivos de bacterias, desintegración radioactiva, interés compuesto, Torres de Hanoi, tablero de ajedrez, ley de enfriamiento de Newton, entre otros."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "",
+     "tematica": "Funciones logarítmicas",
+     "estrategiasSugeridas": ""
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "Define el concepto de logaritmo base b de un número y las relaciones:\nby = x ←→ y = logbx",
+     "tematica": "Logaritmo base b de un número y su relación con la potencia base b.",
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos, cambiar expresiones sencillas en forma logarítmica a forma exponencial y viceversa."
+    },
+    {
+     "fila": 9,
+     "aprendizaje": "Opera con logaritmos de distintas bases utilizando sus propiedades básicas.",
+     "tematica": "Propiedades básicas de los logaritmos\n• logb 1 = 0\n• logb b = 1\n• logb xn = n logb x Cambio de base",
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos y con base en las leyes de los logaritmos, resolver diferentes ecuaciones logarítmicas de la misma base o diferente base, enfatizando en los logaritmos de base 10 y base e."
+    },
+    {
+     "fila": 10,
+     "aprendizaje": "Determina el dominio y el rango de una función logarítmica y lo expresa por medio de intervalos.\nAnaliza los efectos de los parámetros b y k en f(x) = k logb (x) Elabora el bosquejo de la gráfica de una función logarítmica.",
+     "tematica": "La función f(x) = k logb (x)\nDefinición, gráfica, dominio y rango de la función logarítmica.",
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos, graficar diferentes funciones logarítmicas identificando el dominio y rango. En plenaria que propongan una definición de función logarítmica."
+    },
+    {
+     "fila": 11,
+     "aprendizaje": "Verifica mediante gráficas o tablas que la función logarítmica es la función inversa de la exponencial.",
+     "tematica": "La función logaritmo como inversa de la función exponencial.",
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos, obtener la inversa de la función logarítmica y su gráfica, con ejemplos sencillos. El profesorado grafica:\nf(x) = bX, y = x, f(x) = logb x En esta construcción hay que señalar que una gráfica es la imagen de la otra y viceversa, si y = x se considera un espejo. El alumnado, por medio de un software dinámico, grafica diferentes funciones y sus inversas."
+    },
+    {
+     "fila": 12,
+     "aprendizaje": "Resuelve problemas en diferentes contextos que se modelicen con funciones logarítmicas y exponenciales.\nModela y resuelve problemas en diferentes contextos que involucren funciones logarítmicas.",
+     "tematica": "• Situaciones que involucren variación de tipo logarítmico.\n• Ecuaciones logarítmicas y exponenciales.\n• Funciones exponenciales y logarítmicas como modelos para resolver problemas teóricos o de aplicación práctica.",
+     "estrategiasSugeridas": "El profesorado analiza un caso de aplicación de funciones logarítmicas como la medición de la intensidad de sismos.\nEl alumnado, en equipo, resuelve problemas sencillos que involucren el uso de las propiedades de logaritmos.\nEl profesorado propone realizar un proyecto de algún fenómeno natural relacionado con la sustentabilidad, que sea posible modelar a través de una función exponencial o logarítmica, empleando datos obtenidos con los sensores de la Estación Meteorológica del Colegio (PEMBU), entre otros."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT4-U3-T01",
+     "numeracion": "3.1",
+     "titulo": "Situaciones de crecimiento o decaimiento exponencial",
+     "bloque": "Funciones exponenciales",
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Situaciones que involucran crecimiento o decaimiento exponencial.\nFunciones exponenciales del tipo:\nf(x) = abx con b > 1 ó 0 < b < 1 y a ≠ 0",
+     "aprendizajesLiteral": "Identifica situaciones o fenómenos que corresponden a crecimiento o decaimiento exponencial.\nReconoce a través de las diferentes formas de representación de la función exponencial, las relaciones o condiciones existentes entre el crecimiento o decaimiento y sus formas de variación.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U3-A01",
+       "numero": 1,
+       "numeroMateria": 23,
+       "numeroGlobal": 162,
+       "texto": "Identifica situaciones o fenómenos que corresponden a crecimiento o decaimiento exponencial.",
+       "tema": "MAT4-U3-T01"
+      },
+      {
+       "codigo": "MAT4-U3-A02",
+       "numero": 2,
+       "numeroMateria": 24,
+       "numeroGlobal": 163,
+       "texto": "Reconoce a través de las diferentes formas de representación de la función exponencial, las relaciones o condiciones existentes entre el crecimiento o decaimiento y sus formas de variación.",
+       "tema": "MAT4-U3-T01"
+      }
+     ],
+     "estrategiasSugeridas": "Se sugiere presentar las situaciones de crecimiento de población, interés compuesto, decaimiento radiactivo y depreciación, meramente para que el alumnado observe el comportamiento y posteriormente analice la variabilidad.\nEl profesorado presenta modelos de crecimiento o decaimiento exponencial y pide al alumnado analizar el comportamiento de la variación mediante tabulación para series de intervalos de igual longitud, y gráficamente observe que el eje de las abscisas es una asíntota horizontal para esta curva. Esta actividad es propuesta para ser trabajada en equipos.",
+     "tituloDerivado": true,
+     "tematicaLatex": [
+      "f(x)=ab^{x}\\ \\text{con}\\ b>1\\ \\text{ó}\\ 0<b<1\\ \\text{y}\\ a\\neq 0"
+     ],
+     "slug": "situaciones-de-crecimiento-o-decaimiento-exponencial",
+     "archivo": "materias/mat4/u3-01-situaciones-de-crecimiento-o-decaimiento-exponencial.html"
+    },
+    {
+     "codigo": "MAT4-U3-T02",
+     "numeracion": "3.2",
+     "titulo": "Funciones exponenciales: estudio analítico y gráfico",
+     "bloque": "Funciones exponenciales",
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Estudio analítico y gráfico del comportamiento de funciones exponenciales del tipo:\nf(x) = abx, con b > 1 ó 0 < b < 1, a ≠ 0.",
+     "aprendizajesLiteral": "Analiza los efectos de los parámetros a y b en la gráfica de la función exponencial.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U3-A03",
+       "numero": 3,
+       "numeroMateria": 25,
+       "numeroGlobal": 164,
+       "texto": "Analiza los efectos de los parámetros a y b en la gráfica de la función exponencial.",
+       "tema": "MAT4-U3-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado en equipos realiza las gráficas de diferentes funciones exponenciales de la forma f(x) = abx, con b > 1 ó 0 < b < 1, a ≠ 0.\nEl alumnado, con software dinámico, verifica el bosquejo de las gráficas realizadas a lápiz y papel, y analiza el efecto de los parámetros a y b en la gráfica de la función exponencial.",
+     "tituloDerivado": true,
+     "tematicaLatex": [
+      "f(x)=ab^{x},\\ \\text{con}\\ b>1\\ \\text{ó}\\ 0<b<1,\\ a\\neq 0"
+     ],
+     "slug": "funciones-exponenciales-estudio-analitico-y-grafico",
+     "archivo": "materias/mat4/u3-02-funciones-exponenciales-estudio-analitico-y-grafico.html"
+    },
+    {
+     "codigo": "MAT4-U3-T03",
+     "numeracion": "3.3",
+     "titulo": "Dominio, rango y gráfica de funciones exponenciales",
+     "bloque": "Funciones exponenciales",
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Dominio, rango y gráfica de funciones exponenciales",
+     "aprendizajesLiteral": "Determina el dominio y el rango de una función exponencial y lo expresa por medio de intervalos.\nBosqueja la gráfica de una función exponencial.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U3-A04",
+       "numero": 4,
+       "numeroMateria": 26,
+       "numeroGlobal": 165,
+       "texto": "Determina el dominio y el rango de una función exponencial y lo expresa por medio de intervalos.",
+       "tema": "MAT4-U3-T03"
+      },
+      {
+       "codigo": "MAT4-U3-A05",
+       "numero": 5,
+       "numeroMateria": 27,
+       "numeroGlobal": 166,
+       "texto": "Bosqueja la gráfica de una función exponencial.",
+       "tema": "MAT4-U3-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, en equipos, realiza la gráfica de funciones exponenciales y simboliza su dominio y rango por medio de intervalos. El profesorado debe destacar que en el modelo general el dominio son los números reales y que el rango debe estar constituido por los valores positivos o negativos de y dependiendo del valor de a.\nEl alumnado, con el uso de un software dinámico, verifica las gráficas realizadas a lápiz y papel.",
+     "tituloDerivado": false,
+     "slug": "dominio-rango-y-grafica-de-funciones-exponenciales",
+     "archivo": "materias/mat4/u3-03-dominio-rango-y-grafica-de-funciones-exponenciales.html"
+    },
+    {
+     "codigo": "MAT4-U3-T04",
+     "numeracion": "3.4",
+     "titulo": "Función exponencial de base e",
+     "bloque": "Funciones exponenciales",
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "La función:\nf(x) = aekx, a ≠ 0 y k ≠ 0",
+     "aprendizajesLiteral": "Distingue la gráfica de funciones exponenciales con diferentes bases, incluyendo el número e.\nUtiliza la función exponencial de base e para resolver problemas en distintos contextos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U3-A06",
+       "numero": 6,
+       "numeroMateria": 28,
+       "numeroGlobal": 167,
+       "texto": "Distingue la gráfica de funciones exponenciales con diferentes bases, incluyendo el número e.",
+       "tema": "MAT4-U3-T04"
+      },
+      {
+       "codigo": "MAT4-U3-A07",
+       "numero": 7,
+       "numeroMateria": 29,
+       "numeroGlobal": 168,
+       "texto": "Utiliza la función exponencial de base e para resolver problemas en distintos contextos.",
+       "tema": "MAT4-U3-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone problemas diversos, por ejemplo, de interés compuesto que permitan aproximarse al número e y se hace énfasis en su importancia.\nEl alumnado analiza, por medio de un software dinámico, las gráficas de distintas funciones exponenciales de base e.",
+     "tituloDerivado": true,
+     "tematicaLatex": [
+      "f(x)=ae^{kx},\\ a\\neq 0\\ \\text{y}\\ k\\neq 0"
+     ],
+     "slug": "funcion-exponencial-de-base",
+     "archivo": "materias/mat4/u3-04-funcion-exponencial-de-base.html"
+    },
+    {
+     "codigo": "MAT4-U3-T05",
+     "numeracion": "3.5",
+     "titulo": "Uso de funciones exponenciales para modelar y resolver problemas",
+     "bloque": "Funciones exponenciales",
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Uso de funciones exponenciales para modelar y resolver problemas teóricos o de aplicación práctica.",
+     "aprendizajesLiteral": "Resuelve problemas en diferentes contextos que involucren funciones exponenciales.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U3-A08",
+       "numero": 8,
+       "numeroMateria": 30,
+       "numeroGlobal": 169,
+       "texto": "Resuelve problemas en diferentes contextos que involucren funciones exponenciales.",
+       "tema": "MAT4-U3-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos, resolver ecuaciones exponenciales sencillas.\nEl profesorado propone al alumnado, organizado en equipos, resolver problemas relacionados con cultivos de bacterias, desintegración radioactiva, interés compuesto, Torres de Hanoi, tablero de ajedrez, ley de enfriamiento de Newton, entre otros.",
+     "tituloDerivado": true,
+     "slug": "uso-de-funciones-exponenciales-para-modelar-y-resolver",
+     "archivo": "materias/mat4/u3-05-uso-de-funciones-exponenciales-para-modelar-y-resolver.html"
+    },
+    {
+     "codigo": "MAT4-U3-T06",
+     "numeracion": "3.6",
+     "titulo": "Logaritmo base b de un número",
+     "bloque": "Funciones logarítmicas",
+     "filas": [
+      8
+     ],
+     "tematicaLiteral": "Logaritmo base b de un número y su relación con la potencia base b.",
+     "aprendizajesLiteral": "Define el concepto de logaritmo base b de un número y las relaciones:\nby = x ←→ y = logbx",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U3-A09",
+       "numero": 9,
+       "numeroMateria": 31,
+       "numeroGlobal": 170,
+       "texto": "Define el concepto de logaritmo base b de un número y las relaciones: by = x ←→ y = logbx",
+       "tema": "MAT4-U3-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos, cambiar expresiones sencillas en forma logarítmica a forma exponencial y viceversa.",
+     "tituloDerivado": true,
+     "slug": "logaritmo-base-b-de-un-numero",
+     "archivo": "materias/mat4/u3-06-logaritmo-base-b-de-un-numero.html"
+    },
+    {
+     "codigo": "MAT4-U3-T07",
+     "numeracion": "3.7",
+     "titulo": "Propiedades básicas de los logaritmos",
+     "bloque": "Funciones logarítmicas",
+     "filas": [
+      9
+     ],
+     "tematicaLiteral": "Propiedades básicas de los logaritmos\n• logb 1 = 0\n• logb b = 1\n• logb (xy) = logb x + logb y\n• logb (x/y) = logb x – logb y\n• logb xⁿ = n logb x\nCambio de base\nlogb a = logc a / logc b",
+     "aprendizajesLiteral": "Opera con logaritmos de distintas bases utilizando sus propiedades básicas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U3-A10",
+       "numero": 10,
+       "numeroMateria": 32,
+       "numeroGlobal": 171,
+       "texto": "Opera con logaritmos de distintas bases utilizando sus propiedades básicas.",
+       "tema": "MAT4-U3-T07"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos y con base en las leyes de los logaritmos, resolver diferentes ecuaciones logarítmicas de la misma base o diferente base, enfatizando en los logaritmos de base 10 y base e.",
+     "tituloDerivado": false,
+     "tematicaLatex": [
+      "\\log_{b}1=0",
+      "\\log_{b}b=1",
+      "\\log_{b}(xy)=\\log_{b}x+\\log_{b}y",
+      "\\log_{b}\\left(\\frac{x}{y}\\right)=\\log_{b}x-\\log_{b}y",
+      "\\log_{b}x^{n}=n\\log_{b}x",
+      "\\log_{b}a=\\frac{\\log_{c}a}{\\log_{c}b}"
+     ],
+     "slug": "propiedades-basicas-de-los-logaritmos",
+     "archivo": "materias/mat4/u3-07-propiedades-basicas-de-los-logaritmos.html"
+    },
+    {
+     "codigo": "MAT4-U3-T08",
+     "numeracion": "3.8",
+     "titulo": "La función f(x) = k logb (x)",
+     "bloque": "Funciones logarítmicas",
+     "filas": [
+      10
+     ],
+     "tematicaLiteral": "La función f(x) = k logb (x)\nDefinición, gráfica, dominio y rango de la función logarítmica.",
+     "aprendizajesLiteral": "Determina el dominio y el rango de una función logarítmica y lo expresa por medio de intervalos.\nAnaliza los efectos de los parámetros b y k en f(x) = k logb (x) Elabora el bosquejo de la gráfica de una función logarítmica.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U3-A11",
+       "numero": 11,
+       "numeroMateria": 33,
+       "numeroGlobal": 172,
+       "texto": "Determina el dominio y el rango de una función logarítmica y lo expresa por medio de intervalos.",
+       "tema": "MAT4-U3-T08"
+      },
+      {
+       "codigo": "MAT4-U3-A12",
+       "numero": 12,
+       "numeroMateria": 34,
+       "numeroGlobal": 173,
+       "texto": "Analiza los efectos de los parámetros b y k en f(x) = k logb (x) Elabora el bosquejo de la gráfica de una función logarítmica.",
+       "tema": "MAT4-U3-T08"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos, graficar diferentes funciones logarítmicas identificando el dominio y rango. En plenaria que propongan una definición de función logarítmica.",
+     "tituloDerivado": false,
+     "tematicaLatex": [
+      "f(x)=k\\log_{b}(x)"
+     ],
+     "slug": "la-funcion-f-x-k-logb-x",
+     "archivo": "materias/mat4/u3-08-la-funcion-f-x-k-logb-x.html"
+    },
+    {
+     "codigo": "MAT4-U3-T09",
+     "numeracion": "3.9",
+     "titulo": "El logaritmo como función inversa de la exponencial",
+     "bloque": "Funciones logarítmicas",
+     "filas": [
+      11
+     ],
+     "tematicaLiteral": "La función logaritmo como inversa de la función exponencial.",
+     "aprendizajesLiteral": "Verifica mediante gráficas o tablas que la función logarítmica es la función inversa de la exponencial.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U3-A13",
+       "numero": 13,
+       "numeroMateria": 35,
+       "numeroGlobal": 174,
+       "texto": "Verifica mediante gráficas o tablas que la función logarítmica es la función inversa de la exponencial.",
+       "tema": "MAT4-U3-T09"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone al alumnado, organizado en equipos, obtener la inversa de la función logarítmica y su gráfica, con ejemplos sencillos. El profesorado grafica:\nf(x) = bX, y = x, f(x) = logb x En esta construcción hay que señalar que una gráfica es la imagen de la otra y viceversa, si y = x se considera un espejo. El alumnado, por medio de un software dinámico, grafica diferentes funciones y sus inversas.",
+     "tituloDerivado": true,
+     "slug": "el-logaritmo-como-funcion-inversa-de-la-exponencial",
+     "archivo": "materias/mat4/u3-09-el-logaritmo-como-funcion-inversa-de-la-exponencial.html"
+    },
+    {
+     "codigo": "MAT4-U3-T10",
+     "numeracion": "3.10",
+     "titulo": "Situaciones de variación de tipo logarítmico",
+     "bloque": "Funciones logarítmicas",
+     "filas": [
+      12
+     ],
+     "tematicaLiteral": "• Situaciones que involucren variación de tipo logarítmico.\n• Ecuaciones logarítmicas y exponenciales.\n• Funciones exponenciales y logarítmicas como modelos para resolver problemas teóricos o de aplicación práctica.",
+     "aprendizajesLiteral": "Resuelve problemas en diferentes contextos que se modelicen con funciones logarítmicas y exponenciales.\nModela y resuelve problemas en diferentes contextos que involucren funciones logarítmicas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U3-A14",
+       "numero": 14,
+       "numeroMateria": 36,
+       "numeroGlobal": 175,
+       "texto": "Resuelve problemas en diferentes contextos que se modelicen con funciones logarítmicas y exponenciales.",
+       "tema": "MAT4-U3-T10"
+      },
+      {
+       "codigo": "MAT4-U3-A15",
+       "numero": 15,
+       "numeroMateria": 37,
+       "numeroGlobal": 176,
+       "texto": "Modela y resuelve problemas en diferentes contextos que involucren funciones logarítmicas.",
+       "tema": "MAT4-U3-T10"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado analiza un caso de aplicación de funciones logarítmicas como la medición de la intensidad de sismos.\nEl alumnado, en equipo, resuelve problemas sencillos que involucren el uso de las propiedades de logaritmos.\nEl profesorado propone realizar un proyecto de algún fenómeno natural relacionado con la sustentabilidad, que sea posible modelar a través de una función exponencial o logarítmica, empleando datos obtenidos con los sensores de la Estación Meteorológica del Colegio (PEMBU), entre otros.",
+     "tituloDerivado": true,
+     "slug": "situaciones-de-variacion-de-tipo-logaritmico",
+     "archivo": "materias/mat4/u3-10-situaciones-de-variacion-de-tipo-logaritmico.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 3,
+   "numeroGlobal": 16,
+   "numeroTemas": 10,
+   "numeroAprendizajes": 15
+  },
+  {
+   "codigo": "MAT4-U4",
+   "numero": 4,
+   "titulo": "Funciones trigonométricas",
+   "horas": "20 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nComprenderá las funciones trigonométricas como extensión del concepto de razón trigonométrica, en particular el estudio de las funciones seno, coseno y su forma característica de variación, retomando los conceptos abordados a lo largo de las unidades anteriores y el análisis de sus parámetros, para modelar situaciones de comportamiento periódico y resolver problemas.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": "Funciones trigonométricas",
+     "estrategiasSugeridas": ""
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Reconoce situaciones o fenómenos que presenten variación periódica.",
+     "tematica": "Situaciones o fenómenos de variación periódica.",
+     "estrategiasSugeridas": "El profesorado presenta algunos ejemplos de situaciones o fenómenos que tienen variación periódica, como fases lunares, horas de luz solar, mareas, movimiento circular, de un péndulo o de un resorte, ondas electromagnéticas, sonoras, etcétera, para que sean analizadas e identificar qué tienen en común.\nEl alumnado explora otros ejemplos para identificar la característica por la cual considera que existe variación periódica. Se pueden definir los conceptos de periodo y amplitud."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Reconoce el ángulo en el círculo unitario como una rotación de su radio, identificando su lado inicial y su lado final.",
+     "tematica": "Círculo unitario.",
+     "estrategiasSugeridas": "El profesorado explica qué es el círculo unitario y junto con el alumnado lo construyen en el plano cartesiano.\nEl profesorado, a través de preguntas dirigidas, guiará al alumnado para recordar el concepto de ángulo y la forma en que se mide (positivo o negativo). Construirán ángulos mayores a 360° (o menores a -360°) y el significado de radian, empleando el circulo unitario. Es importante indicar al alumnado las razones por las que el radian es la unidad adecuada en la medición de ángulos para la modelación de algunas situaciones o fenómenos con variación periódica."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Convierte medidas angulares de grados a radianes.\nConvierte medidas angulares de radianes a grados.",
+     "tematica": "Medidas angulares en grados y radianes. Conversiones.",
+     "estrategiasSugeridas": "El alumnado, trabajando en equipo, convierte las medidas angulares de grados a radianes y viceversa, con ayuda de su calculadora. El profesorado puede proponer la construcción de una tabla que relacione los ángulos de 0°, 30°, 45°, 60°, 90°, 120°, 135°, 150°, 180°, 210°, 225°, 240°, 270°, 300°, 315°, 330° y 360°, con sus respectivos valores en radianes."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Describe la forma en que se extienden o generalizan las razones trigonométricas para ángulos de cualquier magnitud.\nCalcula valores de las razones trigonométricas para ángulos de cualquier magnitud dados en radianes.",
+     "tematica": "Razones trigonométricas seno, coseno y tangente para cualquier ángulo.",
+     "estrategiasSugeridas": "El profesorado explica la forma de calcular valores de las razones trigonométricas para cualquier ángulo, auxiliándose de ángulos de referencia inscritos en el círculo unitario.\nEl alumnado, trabajando en equipo, elabora una tabla para obtener seno, coseno y tangente de algunos ángulos como\nempleando los triángulos rectángulos que tienen ángulos de 30° y 45° en el círculo unitario.\nEl alumnado resuelve algunos ejercicios donde calcule el seno, coseno y tangente de distintos ángulos dados en radianes, empleando su calculadora."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Generaliza el concepto de razón trigonométrica al de función trigonométrica. Construye la gráfica de f(x) = senx a partir de su registro tabular.\nConstruye la gráfica de f(x) = cos x, a partir de su registro tabular.\nDetermina dominio y rango, amplitud y periodo de las funciones f(x) = senx, f(x) = cos x",
+     "tematica": "Funciones trigonométricas: f(x) = senx, f(x) = cos x, Gráfica, dominio, rango, ceros, amplitud, periodo.",
+     "estrategiasSugeridas": "El alumnado, junto con el profesorado, analizan el comportamiento del seno y coseno en el círculo unitario, cuando el ángulo varía de\nempleando algún software de geometría dinámica, para obtener conclusiones sobre el signo, repetición de valores, los ceros, los máximos y mínimos, etcétera.\nEl alumnado, en equipos, grafica las funciones seno y coseno con el uso de tablas e identifica sus ceros, y sus valores máximos y mínimos, periodo, amplitud, dominio, rango."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Analiza los efectos de los parámetros A, B, C y D en las gráficas de las funciones:\nf(x) =A sen (Bx + C) + D f(x) =A cos (Bx + C) + D\nIdentifica en las funciones:\nf(x) =A sen (Bx + C) + D f(x) = A cos (Bx +C) + D\nla amplitud, frecuencia, desfasamiento y desplazamiento vertical.\nGrafica las funciones: f(x) =A sen (Bx + C) + D f(x)= A cos (Bx+C) + D\na partir de sus parámetros:\namplitud, frecuencia, desfasamiento y desplazamiento vertical.",
+     "tematica": "Funciones trigonométricas: f(x) = A sen (Bx + C) + D f(x) = A cos (Bx + C) + D\nComportamiento de las gráficas respecto de los parámetros: A, B, C y D (amplitud, periodo, frecuencia, desfasamiento y desplazamiento vertical).\nGráfica de las funciones a partir de sus valores máximos, mínimos, ceros, periodo y frecuencia.",
+     "estrategiasSugeridas": "El alumnado bosqueja la gráfica de funciones seno y coseno, obteniendo algebraicamente periodo, desplazamiento de fase, desplazamiento vertical, amplitud y por medio de un software de geometría dinámica valida su trabajo.\nEl alumnado, con ayuda de software, analiza diferentes gráficas haciendo variar los parámetros A, B, C y D. El profesorado puede dejar como actividad extra clase que el alumnado realice un reporte escrito de sus observaciones del papel que juega cada uno de los parámetros en la gráfica.\nEl alumnado, en equipo, realiza gráficas de las funciones seno y coseno que contengan cada uno de los parámetros. Es importante que el profesorado plantee también ejercicios en donde se presente la gráfica y que el alumnado obtenga la representación algebraica de la función trigonométrica asociada."
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "Resuelve problemas de situaciones que involucren variación periódica.",
+     "tematica": "Problemas de aplicación.",
+     "estrategiasSugeridas": "El alumnado trabaja en equipo en la solución de problemas de variación periódica (propagación de ondas sísmicas, mareas, oscilación de la temperatura ambiente, variación de la temperatura ambiente y la humedad atmosférica, variación de la altura de la cabeza al andar, entre otros) planteados por el profesorado. Para comprender o modelar las situaciones, el alumnado puede apoyarse con un software dinámico o un simulador."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT4-U4-T01",
+     "numeracion": "4.1",
+     "titulo": "Situaciones o fenómenos de variación periódica",
+     "bloque": "Funciones trigonométricas",
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Situaciones o fenómenos de variación periódica.",
+     "aprendizajesLiteral": "Reconoce situaciones o fenómenos que presenten variación periódica.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U4-A01",
+       "numero": 1,
+       "numeroMateria": 38,
+       "numeroGlobal": 177,
+       "texto": "Reconoce situaciones o fenómenos que presenten variación periódica.",
+       "tema": "MAT4-U4-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado presenta algunos ejemplos de situaciones o fenómenos que tienen variación periódica, como fases lunares, horas de luz solar, mareas, movimiento circular, de un péndulo o de un resorte, ondas electromagnéticas, sonoras, etcétera, para que sean analizadas e identificar qué tienen en común.\nEl alumnado explora otros ejemplos para identificar la característica por la cual considera que existe variación periódica. Se pueden definir los conceptos de periodo y amplitud.",
+     "tituloDerivado": false,
+     "slug": "situaciones-o-fenomenos-de-variacion-periodica",
+     "archivo": "materias/mat4/u4-01-situaciones-o-fenomenos-de-variacion-periodica.html"
+    },
+    {
+     "codigo": "MAT4-U4-T02",
+     "numeracion": "4.2",
+     "titulo": "Círculo unitario",
+     "bloque": "Funciones trigonométricas",
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Círculo unitario.",
+     "aprendizajesLiteral": "Reconoce el ángulo en el círculo unitario como una rotación de su radio, identificando su lado inicial y su lado final.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U4-A02",
+       "numero": 2,
+       "numeroMateria": 39,
+       "numeroGlobal": 178,
+       "texto": "Reconoce el ángulo en el círculo unitario como una rotación de su radio, identificando su lado inicial y su lado final.",
+       "tema": "MAT4-U4-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado explica qué es el círculo unitario y junto con el alumnado lo construyen en el plano cartesiano.\nEl profesorado, a través de preguntas dirigidas, guiará al alumnado para recordar el concepto de ángulo y la forma en que se mide (positivo o negativo). Construirán ángulos mayores a 360° (o menores a -360°) y el significado de radian, empleando el circulo unitario. Es importante indicar al alumnado las razones por las que el radian es la unidad adecuada en la medición de ángulos para la modelación de algunas situaciones o fenómenos con variación periódica.",
+     "tituloDerivado": false,
+     "slug": "circulo-unitario",
+     "archivo": "materias/mat4/u4-02-circulo-unitario.html"
+    },
+    {
+     "codigo": "MAT4-U4-T03",
+     "numeracion": "4.3",
+     "titulo": "Medidas angulares en grados y radianes. Conversiones",
+     "bloque": "Funciones trigonométricas",
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Medidas angulares en grados y radianes. Conversiones.",
+     "aprendizajesLiteral": "Convierte medidas angulares de grados a radianes.\nConvierte medidas angulares de radianes a grados.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U4-A03",
+       "numero": 3,
+       "numeroMateria": 40,
+       "numeroGlobal": 179,
+       "texto": "Convierte medidas angulares de grados a radianes.",
+       "tema": "MAT4-U4-T03"
+      },
+      {
+       "codigo": "MAT4-U4-A04",
+       "numero": 4,
+       "numeroMateria": 41,
+       "numeroGlobal": 180,
+       "texto": "Convierte medidas angulares de radianes a grados.",
+       "tema": "MAT4-U4-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, trabajando en equipo, convierte las medidas angulares de grados a radianes y viceversa, con ayuda de su calculadora. El profesorado puede proponer la construcción de una tabla que relacione los ángulos de 0°, 30°, 45°, 60°, 90°, 120°, 135°, 150°, 180°, 210°, 225°, 240°, 270°, 300°, 315°, 330° y 360°, con sus respectivos valores en radianes.",
+     "tituloDerivado": false,
+     "slug": "medidas-angulares-en-grados-y-radianes-conversiones",
+     "archivo": "materias/mat4/u4-03-medidas-angulares-en-grados-y-radianes-conversiones.html"
+    },
+    {
+     "codigo": "MAT4-U4-T04",
+     "numeracion": "4.4",
+     "titulo": "Razones trigonométricas para cualquier ángulo",
+     "bloque": "Funciones trigonométricas",
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Razones trigonométricas seno, coseno y tangente para cualquier ángulo.",
+     "aprendizajesLiteral": "Describe la forma en que se extienden o generalizan las razones trigonométricas para ángulos de cualquier magnitud.\nCalcula valores de las razones trigonométricas para ángulos de cualquier magnitud dados en radianes.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U4-A05",
+       "numero": 5,
+       "numeroMateria": 42,
+       "numeroGlobal": 181,
+       "texto": "Describe la forma en que se extienden o generalizan las razones trigonométricas para ángulos de cualquier magnitud.",
+       "tema": "MAT4-U4-T04"
+      },
+      {
+       "codigo": "MAT4-U4-A06",
+       "numero": 6,
+       "numeroMateria": 43,
+       "numeroGlobal": 182,
+       "texto": "Calcula valores de las razones trigonométricas para ángulos de cualquier magnitud dados en radianes.",
+       "tema": "MAT4-U4-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado explica la forma de calcular valores de las razones trigonométricas para cualquier ángulo, auxiliándose de ángulos de referencia inscritos en el círculo unitario.\nEl alumnado, trabajando en equipo, elabora una tabla para obtener seno, coseno y tangente de algunos ángulos como\nempleando los triángulos rectángulos que tienen ángulos de 30° y 45° en el círculo unitario.\nEl alumnado resuelve algunos ejercicios donde calcule el seno, coseno y tangente de distintos ángulos dados en radianes, empleando su calculadora.",
+     "tituloDerivado": true,
+     "slug": "razones-trigonometricas-para-cualquier-angulo",
+     "archivo": "materias/mat4/u4-04-razones-trigonometricas-para-cualquier-angulo.html"
+    },
+    {
+     "codigo": "MAT4-U4-T05",
+     "numeracion": "4.5",
+     "titulo": "Funciones seno y coseno",
+     "bloque": "Funciones trigonométricas",
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Funciones trigonométricas: f(x) = senx, f(x) = cos x, Gráfica, dominio, rango, ceros, amplitud, periodo.",
+     "aprendizajesLiteral": "Generaliza el concepto de razón trigonométrica al de función trigonométrica. Construye la gráfica de f(x) = senx a partir de su registro tabular.\nConstruye la gráfica de f(x) = cos x, a partir de su registro tabular.\nDetermina dominio y rango, amplitud y periodo de las funciones f(x) = senx, f(x) = cos x",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U4-A07",
+       "numero": 7,
+       "numeroMateria": 44,
+       "numeroGlobal": 183,
+       "texto": "Generaliza el concepto de razón trigonométrica al de función trigonométrica. Construye la gráfica de f(x) = senx a partir de su registro tabular.",
+       "tema": "MAT4-U4-T05"
+      },
+      {
+       "codigo": "MAT4-U4-A08",
+       "numero": 8,
+       "numeroMateria": 45,
+       "numeroGlobal": 184,
+       "texto": "Construye la gráfica de f(x) = cos x, a partir de su registro tabular.",
+       "tema": "MAT4-U4-T05"
+      },
+      {
+       "codigo": "MAT4-U4-A09",
+       "numero": 9,
+       "numeroMateria": 46,
+       "numeroGlobal": 185,
+       "texto": "Determina dominio y rango, amplitud y periodo de las funciones f(x) = senx, f(x) = cos x",
+       "tema": "MAT4-U4-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, junto con el profesorado, analizan el comportamiento del seno y coseno en el círculo unitario, cuando el ángulo varía de\nempleando algún software de geometría dinámica, para obtener conclusiones sobre el signo, repetición de valores, los ceros, los máximos y mínimos, etcétera.\nEl alumnado, en equipos, grafica las funciones seno y coseno con el uso de tablas e identifica sus ceros, y sus valores máximos y mínimos, periodo, amplitud, dominio, rango.",
+     "tituloDerivado": true,
+     "tematicaLatex": [
+      "f(x)=\\operatorname{sen}x",
+      "f(x)=\\cos x"
+     ],
+     "slug": "funciones-seno-y-coseno",
+     "archivo": "materias/mat4/u4-05-funciones-seno-y-coseno.html"
+    },
+    {
+     "codigo": "MAT4-U4-T06",
+     "numeracion": "4.6",
+     "titulo": "Funciones A sen(Bx + C) + D y A cos(Bx + C) + D",
+     "bloque": "Funciones trigonométricas",
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "Funciones trigonométricas: f(x) = A sen (Bx + C) + D f(x) = A cos (Bx + C) + D\nComportamiento de las gráficas respecto de los parámetros: A, B, C y D (amplitud, periodo, frecuencia, desfasamiento y desplazamiento vertical).\nGráfica de las funciones a partir de sus valores máximos, mínimos, ceros, periodo y frecuencia.",
+     "aprendizajesLiteral": "Analiza los efectos de los parámetros A, B, C y D en las gráficas de las funciones:\nf(x) =A sen (Bx + C) + D f(x) =A cos (Bx + C) + D\nIdentifica en las funciones:\nf(x) =A sen (Bx + C) + D f(x) = A cos (Bx +C) + D\nla amplitud, frecuencia, desfasamiento y desplazamiento vertical.\nGrafica las funciones: f(x) =A sen (Bx + C) + D f(x)= A cos (Bx+C) + D\na partir de sus parámetros:\namplitud, frecuencia, desfasamiento y desplazamiento vertical.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U4-A10",
+       "numero": 10,
+       "numeroMateria": 47,
+       "numeroGlobal": 186,
+       "texto": "Analiza los efectos de los parámetros A, B, C y D en las gráficas de las funciones: f(x) =A sen (Bx + C) + D f(x) =A cos (Bx + C) + D",
+       "tema": "MAT4-U4-T06"
+      },
+      {
+       "codigo": "MAT4-U4-A11",
+       "numero": 11,
+       "numeroMateria": 48,
+       "numeroGlobal": 187,
+       "texto": "Identifica en las funciones: f(x) =A sen (Bx + C) + D f(x) = A cos (Bx +C) + D la amplitud, frecuencia, desfasamiento y desplazamiento vertical.",
+       "tema": "MAT4-U4-T06"
+      },
+      {
+       "codigo": "MAT4-U4-A12",
+       "numero": 12,
+       "numeroMateria": 49,
+       "numeroGlobal": 188,
+       "texto": "Grafica las funciones: f(x) =A sen (Bx + C) + D f(x)= A cos (Bx+C) + D a partir de sus parámetros: amplitud, frecuencia, desfasamiento y desplazamiento vertical.",
+       "tema": "MAT4-U4-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado bosqueja la gráfica de funciones seno y coseno, obteniendo algebraicamente periodo, desplazamiento de fase, desplazamiento vertical, amplitud y por medio de un software de geometría dinámica valida su trabajo.\nEl alumnado, con ayuda de software, analiza diferentes gráficas haciendo variar los parámetros A, B, C y D. El profesorado puede dejar como actividad extra clase que el alumnado realice un reporte escrito de sus observaciones del papel que juega cada uno de los parámetros en la gráfica.\nEl alumnado, en equipo, realiza gráficas de las funciones seno y coseno que contengan cada uno de los parámetros. Es importante que el profesorado plantee también ejercicios en donde se presente la gráfica y que el alumnado obtenga la representación algebraica de la función trigonométrica asociada.",
+     "tituloDerivado": true,
+     "tematicaLatex": [
+      "f(x)=A\\operatorname{sen}(Bx+C)+D",
+      "f(x)=A\\cos(Bx+C)+D"
+     ],
+     "slug": "funciones-a-sen-bx-c-d-y-a-cos-bx-c-d",
+     "archivo": "materias/mat4/u4-06-funciones-a-sen-bx-c-d-y-a-cos-bx-c-d.html"
+    },
+    {
+     "codigo": "MAT4-U4-T07",
+     "numeracion": "4.7",
+     "titulo": "Problemas de aplicación",
+     "bloque": "Funciones trigonométricas",
+     "filas": [
+      8
+     ],
+     "tematicaLiteral": "Problemas de aplicación.",
+     "aprendizajesLiteral": "Resuelve problemas de situaciones que involucren variación periódica.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT4-U4-A13",
+       "numero": 13,
+       "numeroMateria": 50,
+       "numeroGlobal": 189,
+       "texto": "Resuelve problemas de situaciones que involucren variación periódica.",
+       "tema": "MAT4-U4-T07"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado trabaja en equipo en la solución de problemas de variación periódica (propagación de ondas sísmicas, mareas, oscilación de la temperatura ambiente, variación de la temperatura ambiente y la humedad atmosférica, variación de la altura de la cabeza al andar, entre otros) planteados por el profesorado. Para comprender o modelar las situaciones, el alumnado puede apoyarse con un software dinámico o un simulador.",
+     "tituloDerivado": false,
+     "slug": "problemas-de-aplicacion",
+     "archivo": "materias/mat4/u4-07-problemas-de-aplicacion.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 4,
+   "numeroGlobal": 17,
+   "numeroTemas": 7,
+   "numeroAprendizajes": 13
+  }
+ ],
+ "orden": 4,
+ "numeroUnidades": 4,
+ "numeroAprendizajes": 50,
+ "carpeta": "mat4"
+}

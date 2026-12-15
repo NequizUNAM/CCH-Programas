@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1.1 Significado de los números · Matemáticas I · NEQUIZ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+</head>
+<body data-base="../../" data-codigo="MAT1-U1-T01">
+  <div id="site-header"></div>
+  <main id="contenido">
+    <!-- 1. Título de la unidad (literal, desde JSON) -->
+    <header class="tema-hero">
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad 1</h1>
+        <p class="tema-hero__tema" data-tema-titulo>1.1 Significado de los números</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+
+    <div class="contenedor pagina">
+      <!-- 2. Aprendizaje (literal, desde JSON) -->
+      <section aria-labelledby="apr-1" data-aprendizaje-seccion="MAT1-U1-A01">
+        <h2 class="aprendizaje" id="apr-1" data-aprendizaje="1">Aprendizaje 1</h2>
+
+        <!-- 3. Conceptos y descripciones formales (con fuente) -->
+        <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+        <div class="tarjetas tarjetas--2">
+          <article class="tarjeta tarjeta--def">
+            <h3>¿Qué es un número?</h3>
+            <blockquote class="def">«Expresión de una cantidad con relación a su unidad.»</blockquote>
+            <p class="cita">Real Academia Española, <a href="https://dle.rae.es/n%C3%BAmero" target="_blank" rel="noopener">Diccionario de la lengua española</a>, «número», acepción 1.</p>
+          </article>
+          <article class="tarjeta tarjeta--ctx">
+            <h3>El número natural como medida</h3>
+            <blockquote class="def">«La unidad cabe un número exacto de veces en la magnitud por medir (número natural).»</blockquote>
+            <p class="cita">Programa de Estudio de Matemáticas I (2024), Unidad 1, estrategias sugeridas. Lo verás en el ejemplo interactivo de abajo.</p>
+          </article>
+        </div>
+
+        <div class="tarjetas" style="margin-top:1rem">
+          <article class="tarjeta tarjeta--def">
+            <h3>Número natural y el conjunto ℕ</h3>
+            <blockquote class="def">«Cada uno de los elementos de la sucesión (0), 1, 2, 3…»</blockquote>
+            <p class="cita">Real Academia Española, <a href="https://dle.rae.es/n%C3%BAmero" target="_blank" rel="noopener">«número natural»</a>.</p>
+            <p>El 0 va entre paréntesis porque <b>depende de la convención</b>. En la presentación formal de Peano de la nota de la UNAM, el primer natural es el 0; en el conteo escolar se cuenta «1, 2, 3, 4, 5…».</p>
+            <div class="convenciones"><div data-tex="\mathbb{N} = \{0, 1, 2, 3, \dots\}" data-display></div><span>o bien</span><div data-tex="\mathbb{N} = \{1, 2, 3, \dots\}" data-display></div></div>
+            <p class="cita">Fuentes: Nota 3, Álgebra Superior II, Instituto de Matemáticas, UNAM; Red Escolar ILCE, «Orden en los naturales».</p>
+          </article>
+        </div>
+
+        <div class="tarjetas tarjetas--2" style="margin-top:1rem">
+          <article class="tarjeta tarjeta--lab" id="lab-contar">
+            <h3>Explora: contar y ordenar</h3>
+            <p>Un número natural se usa para decir <b>cuántos</b> elementos hay (uso cardinal) o <b>qué lugar</b> ocupa uno de ellos (uso ordinal: «que expresa ideas de orden o sucesión; p. ej., primero, segundo, tercero»).</p>
+            <div class="lab-form">
+              <label for="contar-n">Número de fichas (1 a 12)<input id="contar-n" type="number" min="1" max="12" step="1" value="5" inputmode="numeric"></label>
+              <button type="button" class="btn-lab" data-accion="contar">Contar (¿cuántos?)</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="ordenar">Ordenar (¿qué lugar?)</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer</button>
+            </div>
+            <div class="fichas" aria-live="polite"></div>
+            <p class="lab-msg" aria-live="polite"></p>
+            <p class="cita">RAE, «número ordinal»; LibreTexts, <i>Transición a las matemáticas superiores</i>, 8.1 «Los números naturales» (un número n corresponde a un conjunto que «tiene exactamente n elementos»).</p>
+          </article>
+
+          <article class="tarjeta tarjeta--lab" id="lab-sucesor">
+            <h3>Explora: orden, sucesor y antecesor</h3>
+            <p>Los naturales tienen un orden: un número es mayor que otro si está a su derecha en la recta numérica. «Todos los números naturales tienen un sucesor que es el siguiente número en la recta numérica», y el antecesor «es el siguiente número a la izquierda».</p>
+            <div class="lab-form">
+              <label for="suc-n">n<input id="suc-n" type="number" min="0" step="1" value="5" inputmode="numeric"></label>
+              <button type="button" class="btn-lab" data-accion="suc">Sucesor S(n)</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="ant">Antecesor</button>
+              <label class="d-flex flex-row align-items-center gap-2" style="min-height:44px"><input id="suc-cero" type="checkbox" checked style="width:auto;min-height:auto"> ℕ incluye el 0</label>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer</button>
+            </div>
+            <svg class="lab-svg" viewBox="0 0 640 112" role="img" aria-label="Recta numérica con el número n y su sucesor">
+              <g data-g="eje"></g><g data-g="arco"></g><g data-g="punto"></g>
+            </svg>
+            <p class="suc-salida" aria-live="polite"></p>
+            <p class="lab-msg" aria-live="polite"></p>
+            <p class="cita">Red Escolar ILCE, <a href="https://redescolar.ilce.edu.mx/sitios/proyectos/numeros_naturales_pri20/doc/orden_en_los_naturales.pdf" target="_blank" rel="noopener">«Orden en los naturales»</a>.</p>
+          </article>
+        </div>
+
+        <div class="tarjetas" style="margin-top:1rem">
+          <article class="tarjeta tarjeta--def">
+            <h3>Descripción formal: axiomas de Peano</h3>
+            <p>Los naturales se describen formalmente con tres ideas básicas: el conjunto ℕ, el primer elemento 0 y la función sucesor S.</p>
+            <ol class="axiomas">
+              <li><b>P1</b><span data-tex="0 \in \mathbb{N}"></span></li>
+              <li><b>P2</b><span data-tex="\text{Si } n \in \mathbb{N} \text{ entonces } S(n) \in \mathbb{N}"></span></li>
+              <li><b>P3</b><span data-tex="\text{Si } n \in \mathbb{N} \text{ entonces } S(n) \neq 0"></span></li>
+              <li><b>P4</b><span data-tex="\text{Si } 0 \in E \subseteq \mathbb{N} \text{ y } [\,n \in E \Rightarrow S(n) \in E\,] \text{ entonces } \mathbb{N} \subseteq E"></span></li>
+              <li><b>P5</b><span data-tex="\text{Si } m, n \in \mathbb{N} \text{ entonces } [\,S(m) = S(n) \Rightarrow m = n\,]"></span></li>
+            </ol>
+            <p style="margin-top:.75rem"><button type="button" class="btn-lab btn-lab--sec" data-accion="axiomas">Ver de nuevo uno por uno</button></p>
+            <p class="cita">Enunciados de <a href="https://www.matem.unam.mx/~christof/cursos/05_AS2/Nota3.pdf" target="_blank" rel="noopener">Nota 3, Álgebra Superior II</a>, Instituto de Matemáticas, UNAM (P4 es el principio de inducción).</p>
+          </article>
+        </div>
+
+        <!-- 4. Ejemplo interactivo con el paso a paso -->
+        <h3 class="seccion-titulo">Ejemplo interactivo: medir con una unidad</h3>
+        <article class="tarjeta tarjeta--lab" id="lab-medir">
+          <p><b>Propuesta inicial:</b> medir un listón de <span class="c-par">12 cm</span> usando como unidad una tira de <span class="c-par">3 cm</span>. Cambia los datos (por ejemplo 10 y 3, o 7.5 y 2.5) y vuelve a medir.</p>
+          <form class="lab-form" novalidate>
+            <label for="medir-M">Magnitud M (cm)<input id="medir-M" type="number" min="0" step="any" value="12" inputmode="decimal"></label>
+            <label for="medir-u">Unidad u (cm)<input id="medir-u" type="number" min="0" step="any" value="3" inputmode="decimal"></label>
+            <button type="submit" class="btn-lab">Medir</button>
+            <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button>
+          </form>
+          <p class="lab-msg" role="alert"></p>
+          <svg class="lab-svg" viewBox="0 0 640 160" role="img" aria-label="La magnitud M y la unidad u colocada una vez tras otra">
+            <g data-g="magnitud"></g><g data-g="unidades"></g>
+          </svg>
+          <div class="pasos">
+            <div class="pasos__barra">
+              <button type="button" class="btn-lab btn-lab--sec" data-paso="prev">◀ Anterior</button>
+              <button type="button" class="btn-lab" data-paso="next">Siguiente ▶</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-paso="play">⏵ Reproducir</button>
+              <span class="pasos__contador" aria-live="polite"></span>
+            </div>
+            <ol></ol>
+          </div>
+        </article>
+      </section>
+
+      <!-- ===== Aprendizaje 2: números enteros ===== -->
+      <section aria-labelledby="apr-2" data-aprendizaje-seccion="MAT1-U1-A02">
+        <h2 class="aprendizaje" id="apr-2" data-aprendizaje="2">Aprendizaje 2</h2>
+
+        <!-- 3. Conceptos y descripciones formales (con fuente) -->
+        <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+        <div class="tarjetas tarjetas--2">
+          <article class="tarjeta tarjeta--ctx">
+            <h3>Cantidades no absolutas: un cero relativo</h3>
+            <blockquote class="def">«Para el significado de los números negativos, enfrentar al alumnado con problemas que impliquen cantidades no absolutas, por ejemplo: temperaturas, pesos relativos, alturas, pérdidas, ganancias que impliquen el establecimiento de un cero relativo.»</blockquote>
+            <p class="cita">Programa de Estudio de Matemáticas I (2024), Unidad 1, estrategias sugeridas.</p>
+            <p>El cero no siempre significa «nada»: es un <b>punto de referencia</b> que se elige (el nivel del mar, la temperatura a la que se congela el agua, no tener ni deber dinero). Lo que está de un lado del cero se cuenta con números positivos y lo que está del otro lado, con negativos.</p>
+          </article>
+          <article class="tarjeta tarjeta--def">
+            <h3>Números negativos y positivos</h3>
+            <blockquote class="def">«Un número negativo es un número que es menor que 0.»</blockquote>
+            <blockquote class="def">«El cero no es ni positivo ni negativo.»</blockquote>
+            <p>Ejemplos de la misma fuente: «Las elevaciones sobre el nivel del mar son positivas y las elevaciones por debajo del nivel del mar son negativas.»</p>
+            <p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/03%3A_Enteros/3.01%3A_Introducci%C3%B3n_a_los_n%C3%BAmeros_enteros_(Parte_1)" target="_blank" rel="noopener"><i>Prealgebra</i>, 3.1 «Introducción a los números enteros»</a> (LibreTexts Español).</p>
+          </article>
+        </div>
+
+        <div class="tarjetas" style="margin-top:1rem">
+          <article class="tarjeta tarjeta--def">
+            <h3>Los enteros y el conjunto ℤ</h3>
+            <blockquote class="def">«Los enteros son números de conteo, sus opuestos y cero.»</blockquote>
+            <div data-tex="\mathbb{Z} = \{\dots,\,-3,\,-2,\,-1,\,0,\,1,\,2,\,3,\,\dots\}" data-display></div>
+            <div class="tarjetas tarjetas--2">
+              <div>
+                <p><b>Opuesto.</b> «Lo contrario de un número es el número que está a la misma distancia de cero en la recta numérica, pero en el lado opuesto de cero.» Se escribe <span data-tex="-a"></span>: «La notación −a se lee lo contrario de a.»</p>
+                <div data-tex="-(5) = -5 \qquad -(-5) = 5" data-display></div>
+              </div>
+              <div>
+                <p><b>Valor absoluto.</b> «El valor absoluto de un número es su distancia de 0 en la recta numérica.» Se escribe <span data-tex="|n|"></span>. Como es una distancia, nunca es negativo.</p>
+                <div data-tex="|5| = 5 \qquad |-5| = 5 \qquad |0| = 0" data-display></div>
+              </div>
+            </div>
+            <p>Todo número natural es también un número entero: los enteros agregan a los naturales sus opuestos (y el cero, si la convención de ℕ no lo incluye).</p>
+            <p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/03%3A_Enteros/3.01%3A_Introducci%C3%B3n_a_los_n%C3%BAmeros_enteros_(Parte_1)" target="_blank" rel="noopener"><i>Prealgebra</i>, 3.1</a> y <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Algebra_Intermedia_(OpenStax)/01%3A_Fundaciones/1.03%3A_Enteros" target="_blank" rel="noopener"><i>Álgebra intermedia</i>, 1.3 «Enteros»</a> (LibreTexts Español).</p>
+          </article>
+        </div>
+
+        <div class="tarjetas tarjetas--2" style="margin-top:1rem">
+          <article class="tarjeta tarjeta--lab" id="lab-cero">
+            <h3>Explora: el cero relativo</h3>
+            <p>Elige una situación y mueve el control. El cero es la referencia; arriba de él los valores son <span class="c-y">positivos</span> y abajo, <span class="c-x">negativos</span>.</p>
+            <div class="lab-form">
+              <label for="cero-ctx">Situación
+                <select id="cero-ctx">
+                  <option value="temp">Temperatura (°C)</option>
+                  <option value="alt">Altura respecto al nivel del mar (m)</option>
+                  <option value="din">Dinero: ganancias y deudas ($)</option>
+                </select>
+              </label>
+              <label for="cero-v">Valor<input id="cero-v" type="number" step="1" value="-5" inputmode="numeric"></label>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer</button>
+            </div>
+            <input id="cero-rango" class="rango" type="range" step="1" aria-label="Mover el valor">
+            <svg class="lab-svg" viewBox="0 0 640 300" role="img" aria-label="Escala vertical con el cero relativo y el valor elegido">
+              <g data-g="fondo"></g><g data-g="escala"></g><g data-g="valor"></g>
+            </svg>
+            <p class="suc-salida cero-salida" aria-live="polite"></p>
+            <p class="lab-msg" role="alert"></p>
+          </article>
+
+          <article class="tarjeta tarjeta--lab" id="lab-falta">
+            <h3>Explora: ausencia o falta de elementos</h3>
+            <blockquote class="def">«También se puede conceptualizar a los números negativos como la ausencia o falta de elementos, y al cero como la ausencia total de los mismos.»</blockquote>
+            <p class="cita">Programa de Estudio de Matemáticas I (2024), Unidad 1, estrategias sugeridas.</p>
+            <p>Recibe o entrega canicas. Si entregas una que no tienes, queda un <span class="c-res">hueco</span>: una canica que te <b>falta</b> (que debes).</p>
+            <div class="lab-form">
+              <button type="button" class="btn-lab" data-accion="recibir">Recibo una</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="entregar">Entrego una</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer</button>
+            </div>
+            <div class="canicas" aria-hidden="true"></div>
+            <p class="suc-salida falta-salida" aria-live="polite"></p>
+            <p class="lab-msg" role="alert"></p>
+          </article>
+        </div>
+
+        <!-- 4. Ejemplo interactivo con el paso a paso -->
+        <h3 class="seccion-titulo">Ejemplo interactivo: arriba y abajo del nivel del mar</h3>
+        <article class="tarjeta tarjeta--lab" id="lab-nivel">
+          <p><b>Propuesta inicial:</b> un buzo nada a <span class="c-par">12 m bajo el nivel del mar</span> y una gaviota vuela a <span class="c-par">8 m sobre el nivel del mar</span>, justo encima de él. Exprésalo con números enteros y calcula cuánto los separa. Cambia los datos y vuelve a resolver.</p>
+          <form class="lab-form" novalidate>
+            <label for="nivel-b">Buzo: metros bajo el mar<input id="nivel-b" type="number" min="0" max="60" step="1" value="12" inputmode="numeric"></label>
+            <label for="nivel-a">Gaviota: metros sobre el mar<input id="nivel-a" type="number" min="0" max="60" step="1" value="8" inputmode="numeric"></label>
+            <button type="submit" class="btn-lab">Resolver</button>
+            <button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button>
+          </form>
+          <p class="lab-msg" role="alert"></p>
+          <svg class="lab-svg" viewBox="0 0 640 320" role="img" aria-label="Recta numérica vertical con el nivel del mar como cero, el buzo y la gaviota">
+            <g data-g="fondo"></g><g data-g="eje"></g><g data-g="extra"></g><g data-g="puntos"></g>
+          </svg>
+          <div class="pasos">
+            <div class="pasos__barra">
+              <button type="button" class="btn-lab btn-lab--sec" data-paso="prev">◀ Anterior</button>
+              <button type="button" class="btn-lab" data-paso="next">Siguiente ▶</button>
+              <button type="button" class="btn-lab btn-lab--sec" data-paso="play">⏵ Reproducir</button>
+              <span class="pasos__contador" aria-live="polite"></span>
+            </div>
+            <ol></ol>
+          </div>
+        </article>
+      </section>
+
+      <h3 class="seccion-titulo">Fuentes</h3>
+      <ol class="fuentes">
+        <li>ENCCH-UNAM. <i>Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a IV</i>. Primera edición, julio de 2024. Unidad 1, carta descriptiva.</li>
+        <li>Real Academia Española. <a href="https://dle.rae.es/n%C3%BAmero" target="_blank" rel="noopener"><i>Diccionario de la lengua española</i>, «número»</a> (número, número natural, número ordinal).</li>
+        <li>Instituto de Matemáticas, UNAM. <a href="https://www.matem.unam.mx/~christof/cursos/05_AS2/Nota3.pdf" target="_blank" rel="noopener">Nota 3, Álgebra Superior II: axiomas de Peano</a>.</li>
+        <li>Red Escolar ILCE. <a href="https://redescolar.ilce.edu.mx/sitios/proyectos/numeros_naturales_pri20/doc/orden_en_los_naturales.pdf" target="_blank" rel="noopener">«Orden en los naturales»</a>.</li>
+        <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Logica_Matematica_y_Pruebas/Transici%C3%B3n_a_las_Matem%C3%A1ticas_Superiores_(Dumas_y_McCarthy)/08%3A_Los_n%C3%BAmeros_reales/8.01%3A_Los_n%C3%BAmeros_naturales" target="_blank" rel="noopener">Dumas y McCarthy, <i>Transición a las matemáticas superiores</i>, 8.1 «Los números naturales»</a>.</li>
+        <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/03%3A_Enteros/3.01%3A_Introducci%C3%B3n_a_los_n%C3%BAmeros_enteros_(Parte_1)" target="_blank" rel="noopener">OpenStax, <i>Prealgebra</i>, 3.1 «Introducción a los números enteros»</a> (números negativos, opuesto, enteros, valor absoluto).</li>
+        <li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Algebra_Intermedia_(OpenStax)/01%3A_Fundaciones/1.03%3A_Enteros" target="_blank" rel="noopener">OpenStax, <i>Álgebra intermedia</i>, 1.3 «Enteros»</a>.</li>
+      </ol>
+
+      <!-- 7. Navegación -->
+      <nav class="nav-tema" id="nav-tema" aria-label="Lecciones"></nav>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/model/data.js"></script>
+  <script src="../../js/views/header.js"></script>
+  <script src="../../js/views/footer.js"></script>
+  <script src="../../js/views/util.js"></script>
+  <script src="../../js/views/asignatura-view.js"></script>
+  <script src="../../js/views/tema-view.js"></script>
+  <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/mat1-u1-t01.js"></script>
+</body>
+</html>

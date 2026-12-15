@@ -1,0 +1,1124 @@
+{
+ "proyecto": "0056 Pagina Web CCH",
+ "programa": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+ "escuela": "ENCCH-UNAM, Plantel Oriente",
+ "autor": "Pedro Ernesto Nequiz Medina (NEQUIZ)",
+ "nomenclatura": "Código interno ASIG-U{unidad}-T{tema:02d} (uso interno: JSON, data-*; nunca visible al alumnado). Numeración visible {unidad}.{consecutivo}. Tema = renglón de la carta con temática; filas sin temática se anexan a la temática previa; encabezados de bloque (Mat IV) agrupan temas. Cada aprendizaje individual (una frase o viñeta de la columna «Aprendizajes») lleva código ASIG-U{n}-A{nn} y los campos numero (en la unidad), numeroMateria (en la asignatura) y numeroGlobal (en el programa, orden MAT1-4, EST1-2, CIB1-2). Cada unidad lleva numeroEnMateria y numeroGlobal; cada asignatura lleva orden. «El alumnado:» no es aprendizaje.",
+ "codigo": "CIB1",
+ "slug": "cibernetica-1",
+ "nombre": "Cibernética y Computación I",
+ "unidades": [
+  {
+   "codigo": "CIB1-U1",
+   "numero": 1,
+   "titulo": "La cibernética",
+   "horas": "14 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nModelará un sistema relacionado con un tema de alguna disciplina de su interés, analizando el concepto de cibernética para interrelacionarlo con otras ciencias y los elementos que conforman un sistema, aplicando los principios de sustentabilidad.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\nIdentifica a la cibernética como una ciencia transdisciplinaria.",
+     "tematica": "Definición del concepto de cibernética.\nAntecedentes de la cibernética.\nAplicaciones de la cibernética en la actualidad y la transdisciplina.",
+     "estrategiasSugeridas": "Apertura Alumnado: en equipo, investigan los temas relativos a la cibernética, concepto, antecedentes históricos, la relación y aplicación interdisciplinaria.\nDesarrollo Profesorado: presenta al alumnado materiales didácticos donde se muestren aplicaciones de la cibernética; por ejemplo, la creación y diseño de prótesis, robótica, procesos productivos y administrativos, entre otros. Propicia un intercambio de ideas de forma grupal. El grupo expone sus puntos de vista relativo al material didáctico observado y los conceptos investigados.\nCierre Alumnado: contesta un cuestionario de los conceptos relativos a la cibernética y sus aplicaciones.\nExtra clase Alumnado: busca un video sobre la cibernética y sus aplicaciones y escribe una reseña."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "El alumnado:\nDescribe el trabajo científico sobre la cibernética desde distintos autores y autoras.",
+     "tematica": "Obra de distintos autores en trabajos científicos sobre la cibernética:\n• Norbert Wiener.\n• Arturo Rosenblueth.\n• Claude Shannon.\n• Ada Lovelace.\n• Jean Jennings Bartik.\n• Alan Turing.\n• Kathleen Booth.\n• Otros.",
+     "estrategiasSugeridas": "Apertura Alumnado: en equipo, investigan las aportaciones para el desarrollo de la Cibernética de Norbert Wiener, Arturo Rosenblueth y Claude Shannon, Ada Lovelace y Jean Jennings Bartik, entre otros.\nDesarrollo Profesorado: propicia un intercambio de ideas, guiando a que el alumnado exponga sus puntos de vista relativo a las aportaciones a la cibernética de los autores investigados.\nCierre Alumnado: elabora una línea de tiempo con fechas, autores y aportaciones.\nExtra clase Alumnado: investiga el concepto, clasificación y ejemplos de sistema."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Describe los componentes de un sistema.",
+     "tematica": "Sistemas:\n• Concepto.\n• Elementos.\n• Ambiente.\nClasificación:\n• Naturales.\n• Artificiales.\n• Abiertos.\n• Cerrados .",
+     "estrategiasSugeridas": "Apertura Alumnado: organizado en equipo, expone el tema relativo a los sistemas: concepto, elementos, ambiente y clasificación.\nDesarrollo Alumnado: elabora un mapa conceptual sobre la clasificación de los sistemas.\nCierre Profesorado: a manera de lluvia de ideas, de forma grupal unifica conceptos y obtiene conclusiones en conjunto con el alumnado.\nExtra clase Alumnado: investiga y hace un reporte sobre las características de un sistema de control, con lazo abierto, lazo cerrado y retroalimentación.."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "El alumnado:\nExplica el funcionamiento de los sistemas y el control de estos.",
+     "tematica": "Funcionamiento del control un sistema:\n• Lazo abierto.\n• Lazo cerrado.\n• Retroalimentación.",
+     "estrategiasSugeridas": "Apertura Profesorado: guía al grupo para que expongan los reportes elaborados con los conceptos de lazo abierto, lazo cerrado, retroalimentación.\nDesarrollo Profesorado: cita algunos ejemplos para que el alumnado identifique si son de lazo abierto, cerrado y de este cuál es su retroalimentación, por ejemplo:\n• Un foco eléctrico que ilumina, pero no mide los lúmenes.\n• Una lavadora automática que funciona por ciclos.\n• Secador de manos eléctrico el cual no mide la temperatura.\n• Tostadora de pan temporizada.\n• Un foco de la calle que mide los lúmenes para ser encendido o apagado.\n• El volumen de un equipo de sonido.\n• Un flotador que indica el llenado de un tinaco y apaga la bomba.\n• El grifo de agua de la cocina.\n• El mando a distancia de la TV.\n• Aire acondicionado ajustando automáticamente\n• temperatura según la temperatura ambiente.\nCierre Alumnado: en plenaria obtiene conclusiones y unifican criterios sobre los conceptos.\nExtra clase Alumnado: en equipo, investigan sobre el concepto de sistemas socio ecológicos, así como de riesgos o crisis socio-ambientales que estén ocurriendo en México y en el mundo. Además, el concepto de desarrollo sustentable."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "El alumnado:\nAsocia el concepto de sustentabilidad dentro de los sistemas.",
+     "tematica": "Sustentabilidad:\n• Concepto.\n• Ejemplos de sistemas socio ambientales.\n• Medio ambiente.\n• Sistemas de producción.\n• Bienestar social.\n• Consumo responsable.\n• Crisis socio ambiental y prácticas encaminadas a mitigarlas.",
+     "estrategiasSugeridas": "Inicio Profesorado: expone un caso relativo a la sustentabilidad: La Unión Europea sufrió la peor ola de calor desde el renacimiento, en el verano del 2022, con un incremento sustancial en la cantidad de muertes por dicha razón. Solo Alemania registró 3000 muertes adicionales durante la semana del 18 de julio, en comparación de los últimos 5 años; en promedio, de 6 a 8 millones de personas han muerto a nivel global debido a la contaminación.\nLo anterior muestra claramente que necesitamos sustentabilidad ambiental, no solo para mejorar nuestra salud, sino para eliminar una amenaza en nuestras vidas.\nDesarrollo Profesorado: propicia un intercambio de ideas en donde el alumnado expone su punto de vista relativo al caso, ahora se les pide que realicen una investigación documental en binas y la información encontrada la guarden en un archivo de texto. Entre los puntos fundamentales a buscar son el origen de estas crisis socio ambientales, consecuencias a largo plazo y la forma de mitigarlas.\nCierre Alumnado: compara las ideas expuestas sin información, con respecto a las encontradas después de la investigación, para analizar las posibles soluciones sustentables a largo plazo para disminuir el calentamiento global y disminuir sus efectos, lo que aportará a la toma de conciencia sobre los problemas socio ecológicos. Debe hacerse énfasis en el uso racional de los recursos naturales y en las formas de lograr una sociedad equitativa.\nExtra clase Alumnado: investiga que es un modelo y sus tipos."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "El alumnado:\nIdentifica el concepto y la importancia del modelo.",
+     "tematica": "Modelos:\n• Concepto.\n• Tipos.\n• Naturales y artificiales.\n• Analógicos y digitales.\n• Matemáticos.\n• Conceptuales.\n• Relación.\nElementos para modelar un sistema:\n• Entrada y salida.\n• Proceso.",
+     "estrategiasSugeridas": "Apertura Alumnado: en equipo discuten la información encontrada sobre el tema relativo a modelos concepto, tipos y relaciones.\nDesarrollo Profesorado: pide que entren a la página del portal académico y de forma individual contesten los ejercicios y la práctica final de la siguiente liga: https:// e1.portalacademico.cch.unam.mx/alumno/cibernetica1/unidad1/laCibernetica/ modelos Cierre El alumnado: expresa sus comentarios o dudas correspondientes al tema.\nExtra clase Profesorado: les pide que, en equipo, realicen el modelo de un sistema, por medio de una representación gráfica, (presentación en diapositivas, infografía, etcétera), propuesto por el profesorado o por iniciativa propia. El ejemplo guía puede ser: el funcionamiento del horno de microondas http://www. unamiradaalaciencia.unam.mx/download/pdf_prensa/unamirada_258.pdf"
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Desarrolla un modelo de un sistema.",
+     "tematica": "Explica las características de un modelo de un sistema, las partes que lo conforman y su funcionamiento.",
+     "estrategiasSugeridas": "Apertura Profesorado: recapitula los conceptos vistos en la sesión anterior para dar apertura a las exposiciones del alumnado.\nDesarrollo Alumnado: expone modelos elegidos, enfatizando los elementos del sistema y los tipos en los que se clasificarían.\nCierre Alumnado: describe la importancia de saber sobre la Cibernética, los sistemas y los modelos."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "CIB1-U1-T01",
+     "numeracion": "1.1",
+     "titulo": "Cibernética: concepto, antecedentes y transdisciplina",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Definición del concepto de cibernética.\nAntecedentes de la cibernética.\nAplicaciones de la cibernética en la actualidad y la transdisciplina.",
+     "aprendizajesLiteral": "Identifica a la cibernética como una ciencia transdisciplinaria.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 264,
+       "texto": "Identifica a la cibernética como una ciencia transdisciplinaria.",
+       "tema": "CIB1-U1-T01"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: en equipo, investigan los temas relativos a la cibernética, concepto, antecedentes históricos, la relación y aplicación interdisciplinaria.\nDesarrollo Profesorado: presenta al alumnado materiales didácticos donde se muestren aplicaciones de la cibernética; por ejemplo, la creación y diseño de prótesis, robótica, procesos productivos y administrativos, entre otros. Propicia un intercambio de ideas de forma grupal. El grupo expone sus puntos de vista relativo al material didáctico observado y los conceptos investigados.\nCierre Alumnado: contesta un cuestionario de los conceptos relativos a la cibernética y sus aplicaciones.\nExtra clase Alumnado: busca un video sobre la cibernética y sus aplicaciones y escribe una reseña.",
+     "tituloDerivado": true,
+     "slug": "cibernetica-concepto-antecedentes-y-transdisciplina",
+     "archivo": "materias/cib1/u1-01-cibernetica-concepto-antecedentes-y-transdisciplina.html"
+    },
+    {
+     "codigo": "CIB1-U1-T02",
+     "numeracion": "1.2",
+     "titulo": "Obra de autores y autoras de la cibernética",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Obra de distintos autores en trabajos científicos sobre la cibernética:\n• Norbert Wiener.\n• Arturo Rosenblueth.\n• Claude Shannon.\n• Ada Lovelace.\n• Jean Jennings Bartik.\n• Alan Turing.\n• Kathleen Booth.\n• Otros.",
+     "aprendizajesLiteral": "Describe el trabajo científico sobre la cibernética desde distintos autores y autoras.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 265,
+       "texto": "Describe el trabajo científico sobre la cibernética desde distintos autores y autoras.",
+       "tema": "CIB1-U1-T02"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: en equipo, investigan las aportaciones para el desarrollo de la Cibernética de Norbert Wiener, Arturo Rosenblueth y Claude Shannon, Ada Lovelace y Jean Jennings Bartik, entre otros.\nDesarrollo Profesorado: propicia un intercambio de ideas, guiando a que el alumnado exponga sus puntos de vista relativo a las aportaciones a la cibernética de los autores investigados.\nCierre Alumnado: elabora una línea de tiempo con fechas, autores y aportaciones.\nExtra clase Alumnado: investiga el concepto, clasificación y ejemplos de sistema.",
+     "tituloDerivado": true,
+     "slug": "obra-de-autores-y-autoras-de-la-cibernetica",
+     "archivo": "materias/cib1/u1-02-obra-de-autores-y-autoras-de-la-cibernetica.html"
+    },
+    {
+     "codigo": "CIB1-U1-T03",
+     "numeracion": "1.3",
+     "titulo": "Sistemas: concepto, elementos, ambiente y clasificación",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Sistemas:\n• Concepto.\n• Elementos.\n• Ambiente.\nClasificación:\n• Naturales.\n• Artificiales.\n• Abiertos.\n• Cerrados .",
+     "aprendizajesLiteral": "Describe los componentes de un sistema.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U1-A03",
+       "numero": 3,
+       "numeroMateria": 3,
+       "numeroGlobal": 266,
+       "texto": "Describe los componentes de un sistema.",
+       "tema": "CIB1-U1-T03"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: organizado en equipo, expone el tema relativo a los sistemas: concepto, elementos, ambiente y clasificación.\nDesarrollo Alumnado: elabora un mapa conceptual sobre la clasificación de los sistemas.\nCierre Profesorado: a manera de lluvia de ideas, de forma grupal unifica conceptos y obtiene conclusiones en conjunto con el alumnado.\nExtra clase Alumnado: investiga y hace un reporte sobre las características de un sistema de control, con lazo abierto, lazo cerrado y retroalimentación..",
+     "tituloDerivado": true,
+     "slug": "sistemas-concepto-elementos-ambiente-y-clasificacion",
+     "archivo": "materias/cib1/u1-03-sistemas-concepto-elementos-ambiente-y-clasificacion.html"
+    },
+    {
+     "codigo": "CIB1-U1-T04",
+     "numeracion": "1.4",
+     "titulo": "Funcionamiento y control de un sistema",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Funcionamiento del control un sistema:\n• Lazo abierto.\n• Lazo cerrado.\n• Retroalimentación.",
+     "aprendizajesLiteral": "Explica el funcionamiento de los sistemas y el control de estos.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U1-A04",
+       "numero": 4,
+       "numeroMateria": 4,
+       "numeroGlobal": 267,
+       "texto": "Explica el funcionamiento de los sistemas y el control de estos.",
+       "tema": "CIB1-U1-T04"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: guía al grupo para que expongan los reportes elaborados con los conceptos de lazo abierto, lazo cerrado, retroalimentación.\nDesarrollo Profesorado: cita algunos ejemplos para que el alumnado identifique si son de lazo abierto, cerrado y de este cuál es su retroalimentación, por ejemplo:\n• Un foco eléctrico que ilumina, pero no mide los lúmenes.\n• Una lavadora automática que funciona por ciclos.\n• Secador de manos eléctrico el cual no mide la temperatura.\n• Tostadora de pan temporizada.\n• Un foco de la calle que mide los lúmenes para ser encendido o apagado.\n• El volumen de un equipo de sonido.\n• Un flotador que indica el llenado de un tinaco y apaga la bomba.\n• El grifo de agua de la cocina.\n• El mando a distancia de la TV.\n• Aire acondicionado ajustando automáticamente\n• temperatura según la temperatura ambiente.\nCierre Alumnado: en plenaria obtiene conclusiones y unifican criterios sobre los conceptos.\nExtra clase Alumnado: en equipo, investigan sobre el concepto de sistemas socio ecológicos, así como de riesgos o crisis socio-ambientales que estén ocurriendo en México y en el mundo. Además, el concepto de desarrollo sustentable.",
+     "tituloDerivado": true,
+     "slug": "funcionamiento-y-control-de-un-sistema",
+     "archivo": "materias/cib1/u1-04-funcionamiento-y-control-de-un-sistema.html"
+    },
+    {
+     "codigo": "CIB1-U1-T05",
+     "numeracion": "1.5",
+     "titulo": "Sustentabilidad",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Sustentabilidad:\n• Concepto.\n• Ejemplos de sistemas socio ambientales.\n• Medio ambiente.\n• Sistemas de producción.\n• Bienestar social.\n• Consumo responsable.\n• Crisis socio ambiental y prácticas encaminadas a mitigarlas.",
+     "aprendizajesLiteral": "Asocia el concepto de sustentabilidad dentro de los sistemas.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U1-A05",
+       "numero": 5,
+       "numeroMateria": 5,
+       "numeroGlobal": 268,
+       "texto": "Asocia el concepto de sustentabilidad dentro de los sistemas.",
+       "tema": "CIB1-U1-T05"
+      }
+     ],
+     "estrategiasSugeridas": "Inicio Profesorado: expone un caso relativo a la sustentabilidad: La Unión Europea sufrió la peor ola de calor desde el renacimiento, en el verano del 2022, con un incremento sustancial en la cantidad de muertes por dicha razón. Solo Alemania registró 3000 muertes adicionales durante la semana del 18 de julio, en comparación de los últimos 5 años; en promedio, de 6 a 8 millones de personas han muerto a nivel global debido a la contaminación.\nLo anterior muestra claramente que necesitamos sustentabilidad ambiental, no solo para mejorar nuestra salud, sino para eliminar una amenaza en nuestras vidas.\nDesarrollo Profesorado: propicia un intercambio de ideas en donde el alumnado expone su punto de vista relativo al caso, ahora se les pide que realicen una investigación documental en binas y la información encontrada la guarden en un archivo de texto. Entre los puntos fundamentales a buscar son el origen de estas crisis socio ambientales, consecuencias a largo plazo y la forma de mitigarlas.\nCierre Alumnado: compara las ideas expuestas sin información, con respecto a las encontradas después de la investigación, para analizar las posibles soluciones sustentables a largo plazo para disminuir el calentamiento global y disminuir sus efectos, lo que aportará a la toma de conciencia sobre los problemas socio ecológicos. Debe hacerse énfasis en el uso racional de los recursos naturales y en las formas de lograr una sociedad equitativa.\nExtra clase Alumnado: investiga que es un modelo y sus tipos.",
+     "tituloDerivado": true,
+     "slug": "sustentabilidad",
+     "archivo": "materias/cib1/u1-05-sustentabilidad.html"
+    },
+    {
+     "codigo": "CIB1-U1-T06",
+     "numeracion": "1.6",
+     "titulo": "Modelos de sistemas",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Modelos:\n• Concepto.\n• Tipos.\n• Naturales y artificiales.\n• Analógicos y digitales.\n• Matemáticos.\n• Conceptuales.\n• Relación.\nElementos para modelar un sistema:\n• Entrada y salida.\n• Proceso.",
+     "aprendizajesLiteral": "Identifica el concepto y la importancia del modelo.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U1-A06",
+       "numero": 6,
+       "numeroMateria": 6,
+       "numeroGlobal": 269,
+       "texto": "Identifica el concepto y la importancia del modelo.",
+       "tema": "CIB1-U1-T06"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: en equipo discuten la información encontrada sobre el tema relativo a modelos concepto, tipos y relaciones.\nDesarrollo Profesorado: pide que entren a la página del portal académico y de forma individual contesten los ejercicios y la práctica final de la siguiente liga: https:// e1.portalacademico.cch.unam.mx/alumno/cibernetica1/unidad1/laCibernetica/ modelos Cierre El alumnado: expresa sus comentarios o dudas correspondientes al tema.\nExtra clase Profesorado: les pide que, en equipo, realicen el modelo de un sistema, por medio de una representación gráfica, (presentación en diapositivas, infografía, etcétera), propuesto por el profesorado o por iniciativa propia. El ejemplo guía puede ser: el funcionamiento del horno de microondas http://www. unamiradaalaciencia.unam.mx/download/pdf_prensa/unamirada_258.pdf",
+     "tituloDerivado": true,
+     "slug": "modelos-de-sistemas",
+     "archivo": "materias/cib1/u1-06-modelos-de-sistemas.html"
+    },
+    {
+     "codigo": "CIB1-U1-T07",
+     "numeracion": "1.7",
+     "titulo": "Desarrollo de un modelo de un sistema",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Explica las características de un modelo de un sistema, las partes que lo conforman y su funcionamiento.",
+     "aprendizajesLiteral": "Desarrolla un modelo de un sistema.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U1-A07",
+       "numero": 7,
+       "numeroMateria": 7,
+       "numeroGlobal": 270,
+       "texto": "Desarrolla un modelo de un sistema.",
+       "tema": "CIB1-U1-T07"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: recapitula los conceptos vistos en la sesión anterior para dar apertura a las exposiciones del alumnado.\nDesarrollo Alumnado: expone modelos elegidos, enfatizando los elementos del sistema y los tipos en los que se clasificarían.\nCierre Alumnado: describe la importancia de saber sobre la Cibernética, los sistemas y los modelos.",
+     "tituloDerivado": true,
+     "slug": "desarrollo-de-un-modelo-de-un-sistema",
+     "archivo": "materias/cib1/u1-07-desarrollo-de-un-modelo-de-un-sistema.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 1,
+   "numeroAprendizajes": 7,
+   "numeroTemas": 7,
+   "numeroGlobal": 24
+  },
+  {
+   "codigo": "CIB1-U2",
+   "numero": 2,
+   "titulo": "Representación de información en sistema binario y álgebra de Boole",
+   "horas": "18 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nRealizará operaciones aritméticas básicas y conversiones de base entre los sistemas de numeración: binario, octal y hexadecimal para comprender la representación de la información en la memoria de una computadora y en conjunto con el álgebra de Boole para entender la lógica combinacional y diseñar circuitos lógicos.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\nComprende las características de los sistemas de numeración decimal y binario, así como sus equivalencias en octal y hexadecimal, para poder representar información en la computadora como tipos de datos primitivos en un lenguaje de programación.",
+     "tematica": "Sistemas de numeración:\n• Binario, octal, decimal y hexadecimal.\n• Conversiones numéricas entre los sistemas: binario, octal, decimal y hexadecimal.\n• Representaciones octal y hexadecimal como simplificaciones del sistema binar io.",
+     "estrategiasSugeridas": "Apertura Profesorado: inicia el tema con preguntas reflexivas o la descripción de hechos interesantes asociados con los sistemas de numeración.\nExplica la importancia de los sistemas de numeración en la vida cotidiana y en la historia de las matemáticas, así como su aplicación en el campo de la computación.\nMuestra algunos videos para comparar los sistemas de numeración acerca de cuáles son posicionales y la importancia del uso del cero y símbolos únicos para los dígitos del sistema, con apoyo de la liga: https://portalacademico.cch.unam.mx/cibernetica1/sistemas-de-numeracion/sistema-de-numeracion-posicional.\nDesarrollo Alumnado: en equipos o plenaria, realiza una tabla indicando cuáles sistemas de numeración se consideran posicionales y cuáles son sus características.\nRealiza conversiones de enteros sin signo desde decimal a binario, octal y hexadecimal, y viceversa.\nCierre Alumnado y profesorado: ubican los sistema decimal y binario como sistemas de numeración posicionales.\nExtra clase Profesorado: deja una serie de conversiones para reafirmar el aprendizaje."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": "• Tipos de datos primitivos: enteros con y sin signo, números de punto flotante, caracteres y booleanos.\n• Tipos de datos con representaciones en memoria, rango y precisión.",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: realizan la comprobación de las conversiones de la actividad extra clase previa.\nDesarrollo Profesorado: pregunta qué es un número entero, un número racional, un número irracional.\nEl alumnado debe investigar en internet si no saben las respuestas.\nAlumnado: reflexionan si el número Pi se puede representar con todos sus decimales en las estructuras de almacenamiento de la computadora.\nMenciona ejemplos de relaciones como 3<4 y determinar qué valor lógico resulta, para que entienda la necesidad de asignarle un valor de verdadero o falso en distintas comparaciones numéricas.\nInvestiga la representación de un dato tipo entero, punto flotante, carácter y booleano, en la memoria.\nRealiza una revisión de las conversiones entre decimal y binario: sin signo, ubica que las operaciones se limitan a un espacio en memoria (8, 16, 32 o 64 bits). https://portalacademico.cch.unam.mx/cibernetica1/sistemas-de-numeracion/sistema-de-numeracion-posicional Cierre Profesorado: propicia un intercambio de ideas, guiando a que el alumnado argumente: ¿cómo una cantidad fija de bits se almacena en la memoria?, ¿cuál es rango de números enteros que se puede representar? y ¿qué precisión se puede tener para números con punto flotante? Alumnado: de manera grupal realizan un cuadro con la clasificación de los tipos de datos primitivos y su almacenamiento en memoria.\nExtra clase Alumnado: investiga el método para realizar las operaciones de suma, resta, multiplicación y división en sistema de numeración binario."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Realiza operaciones aritméticas con el sistema de numeración binario.",
+     "tematica": "Aritmética del sistema de numeración binario.\nOperaciones de adición, sustracción, multiplicación y división.",
+     "estrategiasSugeridas": "Apertura Profesorado: explica el método para realizar cada operación aritmética con el sistema de numeración binario y el alumnado compara el método encontrado.\nDesarrollo Alumnado: a manera de competencia pasan al pizarrón para probar su aprendizaje, verificando que todos hayan asimilado el procedimiento.\nCierre Alumnado y profesorado: reflexionan sobre las similitudes que tiene respecto a su aritmética en el sistema de numeración binario y el sistema de numeración decimal.\nExtra clase Alumnado: realizar ejercicios de repaso."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Asocia operaciones aritméticas con los sistemas de numeración binario, octal y hexadecimal.",
+     "tematica": "Operaciones aritméticas en octal y hexadecimal como simplificaciones del sistema binario.",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: revisan los ejemplos de la sesión anterior.\nDesarrollo Alumnado y profesorado: para los ejemplos vistos en la temática de operaciones con binario, aplicar la sustitución rápida de dígitos binarios de tres en tres para generar el octal y de grupos de cuatro para hexadecimal y ubique cuales son los acarreos que se llevan; utilizan los “relojes” para realizar sumas y obtener acarreos directamente en octal y hexadecimal. x E F G x 4 D C 1 x 1 C 2 6 x 7 2 B 3 x J A 4 6 3 9 5 4 1 5 4 80 7 6"
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "",
+     "tematica": "",
+     "estrategiasSugeridas": "Alumnado y profesorado: aplican los conocimientos a otros ejemplos.\nCierre Alumnado y profesorado: identifican en qué momento se generan los acarreos al agrupar bits (3 o 4) para establecer la equivalencia de representaciones binaria, octal y hexadecimal.\nExtra clase Alumnado: realizan ejercicios de refuerzo y redactan conclusiones."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Reconoce los elementos del álgebra de Boole para alternar entre las distintas representaciones y disciplinas que utilizan variables booleanas.",
+     "tematica": "• Características de una variable booleana.",
+     "estrategiasSugeridas": "Apertura Profesorado: presenta video de Megaprocesador: Computerphile (2017, 2 de mayo). MegaProcessor [video]. https://youtu.be/lNa9bQRPMB8.\nDesarrollo Alumnado: en equipos rescatan elementos de teoría de sistemas, sistema binario y anota los términos que resulten desconocidos o novedosos.\nAlumnado y profesorado: revisan nuevamente el video resaltando lo que se conoce y lo que se revisara en los aprendizajes del álgebra de Boole.\nCierre Alumnado y profesorado: identifican en el video los dígitos del sistema binario como variables booleanas, asocia otras disciplinas y situaciones que ocupen variables booleanas: volados, proposiciones lógicas, estados de encendido y apagado, pertenencia en teoría de conjuntos, etcétera.\nExtra clase Alumnado: revisa el video del sistema binario y las compuertas lógicas: Gentile, N. (2020, 22 de mayo). Sistema binario y puertas lógicas: La base de cómo funciona tu PC [video]. https://youtu.be/RVGIXfC4Xeg"
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "",
+     "tematica": "• Operaciones básicas del álgebra de Boole.",
+     "estrategiasSugeridas": "Apertura Alumnado: en equipos, discute el comportamiento de las compuertas lógicas vistas en el video.\nDesarrollo Alumnado y profesorado: revisan el comportamiento de las compuertas lógicas básicas:\nAND y OR en distintas disciplinas (lógica, conjuntos, funciones lógicas, funciones booleanas, circuitos y tablas de verdad). Analizan los conceptos de buffer y negación, aplicándolo para formar las compuertas NAND y NOR. Construyen las compuertas XOR y XNOR a partir de las compuertas anteriores.\nCierre Profesorado: con el uso de un simulador o en protoboard de forma física realiza la comprobación de las tablas de verdad."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "",
+     "tematica": "• Concepto de función booleana.\n• Representación de funciones booleanas como expresiones algebraicas.\n• Representa funciones booleanas mediante tablas de verdad.",
+     "estrategiasSugeridas": "Apertura Profesorado: recapitula el tema con una breve revisión acerca de lo que el alumnado investigó sobre las operaciones booleanas (AND, OR, NOT).\nDesarrollo Profesorado: realiza la explicación teórica acerca de las tablas de verdad y cómo estas representan las salidas de funciones booleanas para las combinaciones posibles en dos entradas, además, muestra cómo la tabla de verdad y la forma algebraica están relacionadas, identifica los comportamientos de las compuertas AND (sólo enciende una combinación) y OR (encienden varias combinaciones). Explica los símbolos lógicos utilizados para representar las diferentes compuertas y su relación con las funciones booleanas.\nDesarrolla ejemplos prácticos de funciones booleanas mediante la creación de tablas de verdad y analiza cómo estas tablas pueden ser utilizadas para derivar funciones; examinan ejemplos concretos de cómo construir funciones booleanas a partir de las tablas de verdad y su representación del diagrama del circuito lógico ."
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "",
+     "tematica": "",
+     "estrategiasSugeridas": "Cierre Alumnado: resuelve problemas que involucren la solución de una función booleana a través de su tabla de verdad y su representación del diagrama del circuito lógico.\nFomenta el trabajo colaborativo para la solución de problemas utilizando plataformas tecnológicas o herramientas convencionales no tecnológicas.\nExtra clase Alumnado: resuelven otros ejercicios para reforzar como tarea. Realizan una investigación sobre la metodología de solución de problemas aplicado a circuitos a partir del modelo de caja negra."
+    },
+    {
+     "fila": 9,
+     "aprendizaje": "Obtiene funciones booleanas a partir de sistemas digitales y las reducciones a funciones equivalentes.",
+     "tematica": "Metodología de solución de problemas a partir del modelo de caja negra.",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: revisan los resultados de la investigación, recuerdan las equivalencias de las funciones booleanas (tablas de verdad, expresión algebraica y circuito) y concluyen que los circuitos equivalentes más reducidos tienen ventajas (simplicidad, menor uso de materiales, menor consumo de energía, etcétera).\nDesarrollo Alumnado y profesorado: desarrollan un ejemplo que no requiera simplificación, pero que realice el proceso completo. Por ejemplo, una compuerta OR que “pueda verse a simple vista” (planteamiento, análisis de la caja negra, tabla de verdad, obtención de una expresión algebraica equivalente, obtención de un circuito e implementación en un circuito digital, pruebas, correcciones y documentación).\nCierre Alumnado y profesorado: concluyen que la aplicación metodológica es aplicable a diversos sistemas y a la construcción de circuitos digitales (se puede simular o implementar en protoboard el resultado).\nExtra clase Alumnado: investigan los teoremas y postulados del álgebra de Boole."
+    },
+    {
+     "fila": 10,
+     "aprendizaje": "",
+     "tematica": "Funciones booleanas a partir de la tabla de verdad empleando suma de productos (mintérminos).",
+     "estrategiasSugeridas": "Apertura Profesorado: introduce el concepto de “mintérminos” como productos que involucran los resultados de la tabla de valor que representan un problema a resolver, por ejemplo, el encendido de una lámpara por medio de un sensor de presencia, variables de entrada a=batería, b=presencia ¿Cuándo enciende la lámpara? a b encendido Interpretación 0 0 0 No enciende porque no tiene batería ni hay presencia 0 1 0 No enciende porque no tiene batería, aunque haya presencia. 1 0 0 No enciende porque tiene batería, pero no hay presencia. 1 1 1 Si enciente porque hay batería y presencia.\nPor lo tanto, el resultado de la función que enciende la lampara: f (a,b)=ab"
+    },
+    {
+     "fila": 11,
+     "aprendizaje": "",
+     "tematica": "",
+     "estrategiasSugeridas": "Desarrollo Profesorado y alumnado: plantean un problema para ser resuelto con más variables.\nCierre Profesorado: plantea un problema de “mediana dificultad” como un display de siete segmentos para el despliegue de información (sistema de numeración octal o hexadecimal) desarrollarlo con el grupo.\nExtra clase Alumnado: identifican patrones a partir de la distributividad para poder simplificar suma de mintérminos."
+    },
+    {
+     "fila": 12,
+     "aprendizaje": "",
+     "tematica": "Simplificación de funciones booleanas equivalentes con base en postulados y teoremas básicos a partir de la suma de productos de una tabla de verdad.",
+     "estrategiasSugeridas": "Apertura Profesorado: plantea que existen diversas formas de aplicar la distributividad (factorización).\nDesarrollo Profesorado: identifica patrones de reducción de circuitos, identifica términos que puede “clonarse” para agruparlos de diversas formas mediante la aplicación de postulados y teoremas básicos y poder reducir funciones booleanas que redundan en menor cantidad de compuertas lógicas, economiza la construcción del circuito lógico.\nCierre Profesorado y alumnado: aplican los postulados y teorema del álgebra de Boole en funciones de circuitos lógicos para obtener un equivalente simplificado.\nExtra-clase Alumnado: realiza un ejercicio de manera individual aplicando la simplificación de funciones booleanas a partir de los teoremas y postulados del álgebra de Boole."
+    },
+    {
+     "fila": 13,
+     "aprendizaje": "",
+     "tematica": "Aplicación de mapas de Karnaugh para obtener circuitos lógicos equivalentes.",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: recapitulan y revisan las soluciones obtenidas.\nDesarrollo Profesorado: plantea el uso de mapas de Karnaugh como una forma de identificar patrones de simplificación de circuitos digitales y resuelve los problemas planteados en la sesión anterior.\nCierre Alumnado: completa la simplificación de los ejercicios realizados por él con el nuevo método.\nExtra clase Revisa los materiales del portal académico para la construcción de circuitos digitales."
+    },
+    {
+     "fila": 14,
+     "aprendizaje": "Aplica una metodología para la implementación de circuitos lógicos.",
+     "tematica": "Elementos de implementación de circuitos digitales:\n• Etapa de potencia.\n• Interruptor.\n• Circuito eléctrico.\n• Compuerta lógica.\n• Cables, resistencias y LEDs.\n• Circuito lógico.",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: identifican en la protoboard cómo se implementan los distintos elementos del diagrama lógico.\nDesarrollo Alumnado y profesorado: mediante un simulador o físicamente, de forma gradual implementa:\n• Interruptores y verifica su correcta polarización, con el uso de un LED.\n• Comprueba el funcionamiento de compuertas TTL básicas (AND, OR, XOR de dos entradas) enfatizando al alumnado que en cada circuito integrado hay varias compuertas, comprueba cada compuerta con el circuito integrado correspondiente para observar su funcionamiento y compararlo con la tabla del álgebra de Boole correspondiente.\nCierre Alumnado: implementa un circuito lógico que involucre el uso de dos circuitos integrados interconectados incluyendo interruptores y LEDs. Comparan en un simulador del circuito digital (iCircuit, Tinkercad u otro) verifican la salida con la tabla de verdad.\nExtra-clase Alumnado: implementan otros ejemplos, pueden basarse en los provistos en el Portal Académico."
+    },
+    {
+     "fila": 15,
+     "aprendizaje": "",
+     "tematica": "Construcción o simulación del circuito lógico.\nImplementación de circuitos lógicos en tabletas protoboard como semisumadores, sumadores completos, restadores, otros problemas cotidianos.",
+     "estrategiasSugeridas": "Apertura Profesorado: guía a el alumnado a través de un ejemplo y utilizando un simulador (Tinkercad) o de forma física como se arma el diagrama del circuito lógico para retomarse el ejemplo de la lampara, comparando su comportamiento con el de la tabla de verdad para evaluar su funcionamiento.\nDesarrollo Profesorado: plantea un problema, para que el alumnado obtenga la función booleana, tabla de verdad y diagrama del circuito lógico implementado en la protoboard o simulador.\nAlumnado: desarrolla todo el proceso aprendido, y pide ayuda donde tenga dudas al profesorado.\nCierre Alumnado: explican ante el grupo como fueron resolviendo el problema planteado.\nExtra-clase Alumnado: revisan los materiales del portal académico del tema Tableta protoboard."
+    },
+    {
+     "fila": 16,
+     "aprendizaje": "",
+     "tematica": "Circuitos complejos a partir de circuitos simples (semisumador a sumador completo o restador; sumador y restador de un bit a sumador o restador de dos o más bits, etcétera).",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: plantean el problema de sumar dos dígitos binarios (semisumador) enfatizando el concepto de suma y acarreo y obtienen la tabla de verdad, la función booleana y el diagrama del diseño lógico.\nDesarrollo Alumnado: implementan en la protoboard o el simulador el diagrama del diseño lógico obtenido y comprueban el sumador completo.\nCierre Alumnado: argumentan de forma grupal que aprendieron y en que lo pueden emplear.\nExtra clase Alumnado: realiza la investigación de los requisitos para tramitar la credencial del INE o de la cartilla, etcétera, cada restricción la ubica como una variable y trata de relacionarlos con operadores lógicos (AND, OR y NOT)."
+    },
+    {
+     "fila": 17,
+     "aprendizaje": "Relaciona expresiones booleanas con proposiciones lógicas.",
+     "tematica": "Proposiciones lógicas para la toma de decisiones en un lenguaje de computación mediante variables booleanas.",
+     "estrategiasSugeridas": "Apertura Profesorado: establece la analogía entre operadores lógicos con algoritmos con tomas de decisión se puede auxiliar del PSeInt (simulador de algoritmos).\nDesarrollo Alumnado y profesorado: plantean situaciones en las que pueden presentar decisiones (verdadero y falso) y las pueda conectar con las funciones booleanas (AND, OR y NOT), observando el resultado desde el algoritmo.\nCierre Alumnado y profesorado: revisan el video “El Megaprocesador” para identificar elementos que aprendieron en la unidad y obtienen conclusiones.\nProfesorado: puede poner a prueba el conocimiento evaluando con un conjunto de reactivos, o pidiéndole al alumnado que desarrolle un proyecto (guiado de una lista de cotejo y con tiempo para su desarrollo)."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "CIB1-U2-T01",
+     "numeracion": "2.1",
+     "titulo": "Sistemas de numeración y conversiones",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Sistemas de numeración:\n• Binario, octal, decimal y hexadecimal.\n• Conversiones numéricas entre los sistemas: binario, octal, decimal y hexadecimal.\n• Representaciones octal y hexadecimal como simplificaciones del sistema binar io.",
+     "aprendizajesLiteral": "Comprende las características de los sistemas de numeración decimal y binario, así como sus equivalencias en octal y hexadecimal, para poder representar información en la computadora como tipos de datos primitivos en un lenguaje de programación.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U2-A01",
+       "numero": 1,
+       "numeroMateria": 8,
+       "numeroGlobal": 271,
+       "texto": "Comprende las características de los sistemas de numeración decimal y binario, así como sus equivalencias en octal y hexadecimal, para poder representar información en la computadora como tipos de datos primitivos en un lenguaje de programación.",
+       "tema": "CIB1-U2-T01"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: inicia el tema con preguntas reflexivas o la descripción de hechos interesantes asociados con los sistemas de numeración.\nExplica la importancia de los sistemas de numeración en la vida cotidiana y en la historia de las matemáticas, así como su aplicación en el campo de la computación.\nMuestra algunos videos para comparar los sistemas de numeración acerca de cuáles son posicionales y la importancia del uso del cero y símbolos únicos para los dígitos del sistema, con apoyo de la liga: https://portalacademico.cch.unam.mx/cibernetica1/sistemas-de-numeracion/sistema-de-numeracion-posicional.\nDesarrollo Alumnado: en equipos o plenaria, realiza una tabla indicando cuáles sistemas de numeración se consideran posicionales y cuáles son sus características.\nRealiza conversiones de enteros sin signo desde decimal a binario, octal y hexadecimal, y viceversa.\nCierre Alumnado y profesorado: ubican los sistema decimal y binario como sistemas de numeración posicionales.\nExtra clase Profesorado: deja una serie de conversiones para reafirmar el aprendizaje.",
+     "tituloDerivado": true,
+     "slug": "sistemas-de-numeracion-y-conversiones",
+     "archivo": "materias/cib1/u2-01-sistemas-de-numeracion-y-conversiones.html"
+    },
+    {
+     "codigo": "CIB1-U2-T02",
+     "numeracion": "2.2",
+     "titulo": "Tipos de datos primitivos",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "• Tipos de datos primitivos: enteros con y sin signo, números de punto flotante, caracteres y booleanos.\n• Tipos de datos con representaciones en memoria, rango y precisión.",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: realizan la comprobación de las conversiones de la actividad extra clase previa.\nDesarrollo Profesorado: pregunta qué es un número entero, un número racional, un número irracional.\nEl alumnado debe investigar en internet si no saben las respuestas.\nAlumnado: reflexionan si el número Pi se puede representar con todos sus decimales en las estructuras de almacenamiento de la computadora.\nMenciona ejemplos de relaciones como 3<4 y determinar qué valor lógico resulta, para que entienda la necesidad de asignarle un valor de verdadero o falso en distintas comparaciones numéricas.\nInvestiga la representación de un dato tipo entero, punto flotante, carácter y booleano, en la memoria.\nRealiza una revisión de las conversiones entre decimal y binario: sin signo, ubica que las operaciones se limitan a un espacio en memoria (8, 16, 32 o 64 bits). https://portalacademico.cch.unam.mx/cibernetica1/sistemas-de-numeracion/sistema-de-numeracion-posicional Cierre Profesorado: propicia un intercambio de ideas, guiando a que el alumnado argumente: ¿cómo una cantidad fija de bits se almacena en la memoria?, ¿cuál es rango de números enteros que se puede representar? y ¿qué precisión se puede tener para números con punto flotante? Alumnado: de manera grupal realizan un cuadro con la clasificación de los tipos de datos primitivos y su almacenamiento en memoria.\nExtra clase Alumnado: investiga el método para realizar las operaciones de suma, resta, multiplicación y división en sistema de numeración binario.",
+     "tituloDerivado": true,
+     "aprendizajeCompartidoConTema": "CIB1-U2-T01",
+     "slug": "tipos-de-datos-primitivos",
+     "archivo": "materias/cib1/u2-02-tipos-de-datos-primitivos.html"
+    },
+    {
+     "codigo": "CIB1-U2-T03",
+     "numeracion": "2.3",
+     "titulo": "Aritmética del sistema binario",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Aritmética del sistema de numeración binario.\nOperaciones de adición, sustracción, multiplicación y división.",
+     "aprendizajesLiteral": "Realiza operaciones aritméticas con el sistema de numeración binario.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U2-A02",
+       "numero": 2,
+       "numeroMateria": 9,
+       "numeroGlobal": 272,
+       "texto": "Realiza operaciones aritméticas con el sistema de numeración binario.",
+       "tema": "CIB1-U2-T03"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: explica el método para realizar cada operación aritmética con el sistema de numeración binario y el alumnado compara el método encontrado.\nDesarrollo Alumnado: a manera de competencia pasan al pizarrón para probar su aprendizaje, verificando que todos hayan asimilado el procedimiento.\nCierre Alumnado y profesorado: reflexionan sobre las similitudes que tiene respecto a su aritmética en el sistema de numeración binario y el sistema de numeración decimal.\nExtra clase Alumnado: realizar ejercicios de repaso.",
+     "tituloDerivado": true,
+     "slug": "aritmetica-del-sistema-binario",
+     "archivo": "materias/cib1/u2-03-aritmetica-del-sistema-binario.html"
+    },
+    {
+     "codigo": "CIB1-U2-T04",
+     "numeracion": "2.4",
+     "titulo": "Operaciones en octal y hexadecimal",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Operaciones aritméticas en octal y hexadecimal como simplificaciones del sistema binario.",
+     "aprendizajesLiteral": "Asocia operaciones aritméticas con los sistemas de numeración binario, octal y hexadecimal.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U2-A03",
+       "numero": 3,
+       "numeroMateria": 10,
+       "numeroGlobal": 273,
+       "texto": "Asocia operaciones aritméticas con los sistemas de numeración binario, octal y hexadecimal.",
+       "tema": "CIB1-U2-T04"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: revisan los ejemplos de la sesión anterior.\nDesarrollo Alumnado y profesorado: para los ejemplos vistos en la temática de operaciones con binario, aplicar la sustitución rápida de dígitos binarios de tres en tres para generar el octal y de grupos de cuatro para hexadecimal y ubique cuales son los acarreos que se llevan; utilizan los “relojes” para realizar sumas y obtener acarreos directamente en octal y hexadecimal. x E F G x 4 D C 1 x 1 C 2 6 x 7 2 B 3 x J A 4 6 3 9 5 4 1 5 4 80 7 6\nAlumnado y profesorado: aplican los conocimientos a otros ejemplos.\nCierre Alumnado y profesorado: identifican en qué momento se generan los acarreos al agrupar bits (3 o 4) para establecer la equivalencia de representaciones binaria, octal y hexadecimal.\nExtra clase Alumnado: realizan ejercicios de refuerzo y redactan conclusiones.",
+     "tituloDerivado": true,
+     "slug": "operaciones-en-octal-y-hexadecimal",
+     "archivo": "materias/cib1/u2-04-operaciones-en-octal-y-hexadecimal.html"
+    },
+    {
+     "codigo": "CIB1-U2-T05",
+     "numeracion": "2.5",
+     "titulo": "Variable booleana",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "• Características de una variable booleana.",
+     "aprendizajesLiteral": "Reconoce los elementos del álgebra de Boole para alternar entre las distintas representaciones y disciplinas que utilizan variables booleanas.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U2-A04",
+       "numero": 4,
+       "numeroMateria": 11,
+       "numeroGlobal": 274,
+       "texto": "Reconoce los elementos del álgebra de Boole para alternar entre las distintas representaciones y disciplinas que utilizan variables booleanas.",
+       "tema": "CIB1-U2-T05"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: presenta video de Megaprocesador: Computerphile (2017, 2 de mayo). MegaProcessor [video]. https://youtu.be/lNa9bQRPMB8.\nDesarrollo Alumnado: en equipos rescatan elementos de teoría de sistemas, sistema binario y anota los términos que resulten desconocidos o novedosos.\nAlumnado y profesorado: revisan nuevamente el video resaltando lo que se conoce y lo que se revisara en los aprendizajes del álgebra de Boole.\nCierre Alumnado y profesorado: identifican en el video los dígitos del sistema binario como variables booleanas, asocia otras disciplinas y situaciones que ocupen variables booleanas: volados, proposiciones lógicas, estados de encendido y apagado, pertenencia en teoría de conjuntos, etcétera.\nExtra clase Alumnado: revisa el video del sistema binario y las compuertas lógicas: Gentile, N. (2020, 22 de mayo). Sistema binario y puertas lógicas: La base de cómo funciona tu PC [video]. https://youtu.be/RVGIXfC4Xeg",
+     "tituloDerivado": true,
+     "slug": "variable-booleana",
+     "archivo": "materias/cib1/u2-05-variable-booleana.html"
+    },
+    {
+     "codigo": "CIB1-U2-T06",
+     "numeracion": "2.6",
+     "titulo": "Operaciones básicas del álgebra de Boole",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "• Operaciones básicas del álgebra de Boole.",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "Apertura Alumnado: en equipos, discute el comportamiento de las compuertas lógicas vistas en el video.\nDesarrollo Alumnado y profesorado: revisan el comportamiento de las compuertas lógicas básicas:\nAND y OR en distintas disciplinas (lógica, conjuntos, funciones lógicas, funciones booleanas, circuitos y tablas de verdad). Analizan los conceptos de buffer y negación, aplicándolo para formar las compuertas NAND y NOR. Construyen las compuertas XOR y XNOR a partir de las compuertas anteriores.\nCierre Profesorado: con el uso de un simulador o en protoboard de forma física realiza la comprobación de las tablas de verdad.",
+     "tituloDerivado": true,
+     "aprendizajeCompartidoConTema": "CIB1-U2-T05",
+     "slug": "operaciones-basicas-del-algebra-de-boole",
+     "archivo": "materias/cib1/u2-06-operaciones-basicas-del-algebra-de-boole.html"
+    },
+    {
+     "codigo": "CIB1-U2-T07",
+     "numeracion": "2.7",
+     "titulo": "Función booleana y tablas de verdad",
+     "bloque": null,
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "• Concepto de función booleana.\n• Representación de funciones booleanas como expresiones algebraicas.\n• Representa funciones booleanas mediante tablas de verdad.",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "Apertura Profesorado: recapitula el tema con una breve revisión acerca de lo que el alumnado investigó sobre las operaciones booleanas (AND, OR, NOT).\nDesarrollo Profesorado: realiza la explicación teórica acerca de las tablas de verdad y cómo estas representan las salidas de funciones booleanas para las combinaciones posibles en dos entradas, además, muestra cómo la tabla de verdad y la forma algebraica están relacionadas, identifica los comportamientos de las compuertas AND (sólo enciende una combinación) y OR (encienden varias combinaciones). Explica los símbolos lógicos utilizados para representar las diferentes compuertas y su relación con las funciones booleanas.\nDesarrolla ejemplos prácticos de funciones booleanas mediante la creación de tablas de verdad y analiza cómo estas tablas pueden ser utilizadas para derivar funciones; examinan ejemplos concretos de cómo construir funciones booleanas a partir de las tablas de verdad y su representación del diagrama del circuito lógico .\nCierre Alumnado: resuelve problemas que involucren la solución de una función booleana a través de su tabla de verdad y su representación del diagrama del circuito lógico.\nFomenta el trabajo colaborativo para la solución de problemas utilizando plataformas tecnológicas o herramientas convencionales no tecnológicas.\nExtra clase Alumnado: resuelven otros ejercicios para reforzar como tarea. Realizan una investigación sobre la metodología de solución de problemas aplicado a circuitos a partir del modelo de caja negra.",
+     "tituloDerivado": true,
+     "aprendizajeCompartidoConTema": "CIB1-U2-T06",
+     "slug": "funcion-booleana-y-tablas-de-verdad",
+     "archivo": "materias/cib1/u2-07-funcion-booleana-y-tablas-de-verdad.html"
+    },
+    {
+     "codigo": "CIB1-U2-T08",
+     "numeracion": "2.8",
+     "titulo": "Modelo de caja negra",
+     "bloque": null,
+     "filas": [
+      9
+     ],
+     "tematicaLiteral": "Metodología de solución de problemas a partir del modelo de caja negra.",
+     "aprendizajesLiteral": "Obtiene funciones booleanas a partir de sistemas digitales y las reducciones a funciones equivalentes.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U2-A05",
+       "numero": 5,
+       "numeroMateria": 12,
+       "numeroGlobal": 275,
+       "texto": "Obtiene funciones booleanas a partir de sistemas digitales y las reducciones a funciones equivalentes.",
+       "tema": "CIB1-U2-T08"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: revisan los resultados de la investigación, recuerdan las equivalencias de las funciones booleanas (tablas de verdad, expresión algebraica y circuito) y concluyen que los circuitos equivalentes más reducidos tienen ventajas (simplicidad, menor uso de materiales, menor consumo de energía, etcétera).\nDesarrollo Alumnado y profesorado: desarrollan un ejemplo que no requiera simplificación, pero que realice el proceso completo. Por ejemplo, una compuerta OR que “pueda verse a simple vista” (planteamiento, análisis de la caja negra, tabla de verdad, obtención de una expresión algebraica equivalente, obtención de un circuito e implementación en un circuito digital, pruebas, correcciones y documentación).\nCierre Alumnado y profesorado: concluyen que la aplicación metodológica es aplicable a diversos sistemas y a la construcción de circuitos digitales (se puede simular o implementar en protoboard el resultado).\nExtra clase Alumnado: investigan los teoremas y postulados del álgebra de Boole.",
+     "tituloDerivado": true,
+     "slug": "modelo-de-caja-negra",
+     "archivo": "materias/cib1/u2-08-modelo-de-caja-negra.html"
+    },
+    {
+     "codigo": "CIB1-U2-T09",
+     "numeracion": "2.9",
+     "titulo": "Suma de productos (mintérminos)",
+     "bloque": null,
+     "filas": [
+      10
+     ],
+     "tematicaLiteral": "Funciones booleanas a partir de la tabla de verdad empleando suma de productos (mintérminos).",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "Apertura Profesorado: introduce el concepto de “mintérminos” como productos que involucran los resultados de la tabla de valor que representan un problema a resolver, por ejemplo, el encendido de una lámpara por medio de un sensor de presencia, variables de entrada a=batería, b=presencia ¿Cuándo enciende la lámpara? a b encendido Interpretación 0 0 0 No enciende porque no tiene batería ni hay presencia 0 1 0 No enciende porque no tiene batería, aunque haya presencia. 1 0 0 No enciende porque tiene batería, pero no hay presencia. 1 1 1 Si enciente porque hay batería y presencia.\nPor lo tanto, el resultado de la función que enciende la lampara: f (a,b)=ab\nDesarrollo Profesorado y alumnado: plantean un problema para ser resuelto con más variables.\nCierre Profesorado: plantea un problema de “mediana dificultad” como un display de siete segmentos para el despliegue de información (sistema de numeración octal o hexadecimal) desarrollarlo con el grupo.\nExtra clase Alumnado: identifican patrones a partir de la distributividad para poder simplificar suma de mintérminos.",
+     "tituloDerivado": true,
+     "aprendizajeCompartidoConTema": "CIB1-U2-T08",
+     "slug": "suma-de-productos-minterminos",
+     "archivo": "materias/cib1/u2-09-suma-de-productos-minterminos.html"
+    },
+    {
+     "codigo": "CIB1-U2-T10",
+     "numeracion": "2.10",
+     "titulo": "Simplificación de funciones booleanas",
+     "bloque": null,
+     "filas": [
+      12
+     ],
+     "tematicaLiteral": "Simplificación de funciones booleanas equivalentes con base en postulados y teoremas básicos a partir de la suma de productos de una tabla de verdad.",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "Apertura Profesorado: plantea que existen diversas formas de aplicar la distributividad (factorización).\nDesarrollo Profesorado: identifica patrones de reducción de circuitos, identifica términos que puede “clonarse” para agruparlos de diversas formas mediante la aplicación de postulados y teoremas básicos y poder reducir funciones booleanas que redundan en menor cantidad de compuertas lógicas, economiza la construcción del circuito lógico.\nCierre Profesorado y alumnado: aplican los postulados y teorema del álgebra de Boole en funciones de circuitos lógicos para obtener un equivalente simplificado.\nExtra-clase Alumnado: realiza un ejercicio de manera individual aplicando la simplificación de funciones booleanas a partir de los teoremas y postulados del álgebra de Boole.",
+     "tituloDerivado": true,
+     "aprendizajeCompartidoConTema": "CIB1-U2-T09",
+     "slug": "simplificacion-de-funciones-booleanas",
+     "archivo": "materias/cib1/u2-10-simplificacion-de-funciones-booleanas.html"
+    },
+    {
+     "codigo": "CIB1-U2-T11",
+     "numeracion": "2.11",
+     "titulo": "Mapas de Karnaugh",
+     "bloque": null,
+     "filas": [
+      13
+     ],
+     "tematicaLiteral": "Aplicación de mapas de Karnaugh para obtener circuitos lógicos equivalentes.",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: recapitulan y revisan las soluciones obtenidas.\nDesarrollo Profesorado: plantea el uso de mapas de Karnaugh como una forma de identificar patrones de simplificación de circuitos digitales y resuelve los problemas planteados en la sesión anterior.\nCierre Alumnado: completa la simplificación de los ejercicios realizados por él con el nuevo método.\nExtra clase Revisa los materiales del portal académico para la construcción de circuitos digitales.",
+     "tituloDerivado": true,
+     "aprendizajeCompartidoConTema": "CIB1-U2-T10",
+     "slug": "mapas-de-karnaugh",
+     "archivo": "materias/cib1/u2-11-mapas-de-karnaugh.html"
+    },
+    {
+     "codigo": "CIB1-U2-T12",
+     "numeracion": "2.12",
+     "titulo": "Implementación de circuitos digitales",
+     "bloque": null,
+     "filas": [
+      14
+     ],
+     "tematicaLiteral": "Elementos de implementación de circuitos digitales:\n• Etapa de potencia.\n• Interruptor.\n• Circuito eléctrico.\n• Compuerta lógica.\n• Cables, resistencias y LEDs.\n• Circuito lógico.",
+     "aprendizajesLiteral": "Aplica una metodología para la implementación de circuitos lógicos.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U2-A06",
+       "numero": 6,
+       "numeroMateria": 13,
+       "numeroGlobal": 276,
+       "texto": "Aplica una metodología para la implementación de circuitos lógicos.",
+       "tema": "CIB1-U2-T12"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: identifican en la protoboard cómo se implementan los distintos elementos del diagrama lógico.\nDesarrollo Alumnado y profesorado: mediante un simulador o físicamente, de forma gradual implementa:\n• Interruptores y verifica su correcta polarización, con el uso de un LED.\n• Comprueba el funcionamiento de compuertas TTL básicas (AND, OR, XOR de dos entradas) enfatizando al alumnado que en cada circuito integrado hay varias compuertas, comprueba cada compuerta con el circuito integrado correspondiente para observar su funcionamiento y compararlo con la tabla del álgebra de Boole correspondiente.\nCierre Alumnado: implementa un circuito lógico que involucre el uso de dos circuitos integrados interconectados incluyendo interruptores y LEDs. Comparan en un simulador del circuito digital (iCircuit, Tinkercad u otro) verifican la salida con la tabla de verdad.\nExtra-clase Alumnado: implementan otros ejemplos, pueden basarse en los provistos en el Portal Académico.",
+     "tituloDerivado": true,
+     "slug": "implementacion-de-circuitos-digitales",
+     "archivo": "materias/cib1/u2-12-implementacion-de-circuitos-digitales.html"
+    },
+    {
+     "codigo": "CIB1-U2-T13",
+     "numeracion": "2.13",
+     "titulo": "Construcción o simulación del circuito lógico",
+     "bloque": null,
+     "filas": [
+      15
+     ],
+     "tematicaLiteral": "Construcción o simulación del circuito lógico.\nImplementación de circuitos lógicos en tabletas protoboard como semisumadores, sumadores completos, restadores, otros problemas cotidianos.",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "Apertura Profesorado: guía a el alumnado a través de un ejemplo y utilizando un simulador (Tinkercad) o de forma física como se arma el diagrama del circuito lógico para retomarse el ejemplo de la lampara, comparando su comportamiento con el de la tabla de verdad para evaluar su funcionamiento.\nDesarrollo Profesorado: plantea un problema, para que el alumnado obtenga la función booleana, tabla de verdad y diagrama del circuito lógico implementado en la protoboard o simulador.\nAlumnado: desarrolla todo el proceso aprendido, y pide ayuda donde tenga dudas al profesorado.\nCierre Alumnado: explican ante el grupo como fueron resolviendo el problema planteado.\nExtra-clase Alumnado: revisan los materiales del portal académico del tema Tableta protoboard.",
+     "tituloDerivado": true,
+     "aprendizajeCompartidoConTema": "CIB1-U2-T12",
+     "slug": "construccion-o-simulacion-del-circuito-logico",
+     "archivo": "materias/cib1/u2-13-construccion-o-simulacion-del-circuito-logico.html"
+    },
+    {
+     "codigo": "CIB1-U2-T14",
+     "numeracion": "2.14",
+     "titulo": "Circuitos complejos a partir de circuitos simples",
+     "bloque": null,
+     "filas": [
+      16
+     ],
+     "tematicaLiteral": "Circuitos complejos a partir de circuitos simples (semisumador a sumador completo o restador; sumador y restador de un bit a sumador o restador de dos o más bits, etcétera).",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: plantean el problema de sumar dos dígitos binarios (semisumador) enfatizando el concepto de suma y acarreo y obtienen la tabla de verdad, la función booleana y el diagrama del diseño lógico.\nDesarrollo Alumnado: implementan en la protoboard o el simulador el diagrama del diseño lógico obtenido y comprueban el sumador completo.\nCierre Alumnado: argumentan de forma grupal que aprendieron y en que lo pueden emplear.\nExtra clase Alumnado: realiza la investigación de los requisitos para tramitar la credencial del INE o de la cartilla, etcétera, cada restricción la ubica como una variable y trata de relacionarlos con operadores lógicos (AND, OR y NOT).",
+     "tituloDerivado": true,
+     "aprendizajeCompartidoConTema": "CIB1-U2-T13",
+     "slug": "circuitos-complejos-a-partir-de-circuitos-simples",
+     "archivo": "materias/cib1/u2-14-circuitos-complejos-a-partir-de-circuitos-simples.html"
+    },
+    {
+     "codigo": "CIB1-U2-T15",
+     "numeracion": "2.15",
+     "titulo": "Expresiones booleanas y proposiciones lógicas",
+     "bloque": null,
+     "filas": [
+      17
+     ],
+     "tematicaLiteral": "Proposiciones lógicas para la toma de decisiones en un lenguaje de computación mediante variables booleanas.",
+     "aprendizajesLiteral": "Relaciona expresiones booleanas con proposiciones lógicas.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U2-A07",
+       "numero": 7,
+       "numeroMateria": 14,
+       "numeroGlobal": 277,
+       "texto": "Relaciona expresiones booleanas con proposiciones lógicas.",
+       "tema": "CIB1-U2-T15"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: establece la analogía entre operadores lógicos con algoritmos con tomas de decisión se puede auxiliar del PSeInt (simulador de algoritmos).\nDesarrollo Alumnado y profesorado: plantean situaciones en las que pueden presentar decisiones (verdadero y falso) y las pueda conectar con las funciones booleanas (AND, OR y NOT), observando el resultado desde el algoritmo.\nCierre Alumnado y profesorado: revisan el video “El Megaprocesador” para identificar elementos que aprendieron en la unidad y obtienen conclusiones.\nProfesorado: puede poner a prueba el conocimiento evaluando con un conjunto de reactivos, o pidiéndole al alumnado que desarrolle un proyecto (guiado de una lista de cotejo y con tiempo para su desarrollo).",
+     "tituloDerivado": true,
+     "slug": "expresiones-booleanas-y-proposiciones-logicas",
+     "archivo": "materias/cib1/u2-15-expresiones-booleanas-y-proposiciones-logicas.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 2,
+   "numeroAprendizajes": 7,
+   "numeroTemas": 15,
+   "numeroGlobal": 25
+  },
+  {
+   "codigo": "CIB1-U3",
+   "numero": 3,
+   "titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
+   "horas": "32 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nAplicará la metodología de solución de problemas mediante la construcción de algoritmos y la codificación en el lenguaje de programación Java para tener una visión integral del proceso de solución de un problema utilizando la computadora.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\nDefine el concepto de problema.\nIdentifica los elementos de un problema.\nIdentifica los diferentes tipos de problemas: determinísticos, probabilísticos, secuenciales, condicionales y cíclicos.",
+     "tematica": "Definiciones y conceptos generales de un problema.\nElementos y relaciones del problema:\n• Entrada.\n• Proceso.\n• Salida.\nTipos de problema:\n• Determinísticos.\n• Probabilísticos.\n• Secuenciales.\n• Condicionales.\n• Ciclos.",
+     "estrategiasSugeridas": "Apertura Alumnado: conforma equipos de tres a cuatro personas, el alumnado revisa los objetos de aprendizaje relacionados a la temática que se encuentra en el portal Académico del CCH y realizan las actividades propuestas.\nProfesorado: presenta ejemplos de problemas abordados, el alumnado determina el tipo de problema e identifican su entrada y salida mediante Diagramas Entrada Proceso Salida (EPS).\nDesarrollo Alumnado: en binas proponen un tipo de problema de su interés, identifican las causas, insumos o entradas; operaciones o tratamiento efectuados; así como los efectos, productos o salidas para cada problema, el profesorado resuelve dudas y realiza sugerencias"
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": "",
+     "estrategiasSugeridas": "Cierre Alumnado: expone su actividad elaborada en binas y en plenaria se debate, para unificar criterios sobre los conceptos abordados y se obtienen conclusiones.\nExtra clase Profesorado: propone una serie de problemas y el alumnado selecciona solo uno, determinando el tipo de problema, así como menciona su entrada y salida mediante Diagramas EPS."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Conoce las etapas de la metodología de solución de problemas.",
+     "tematica": "Etapas de la metodología de solución de problemas:\n• Planteamiento del problema.\n• Análisis del problema.\n• Diseño de la solución del problema.\n• Elaboración de algoritmos.\n• Representación del algoritmo a través de pseudocódigo y diagrama de flujo.\n• Prueba de escritorio.",
+     "estrategiasSugeridas": "Apertura Profesorado: comienza la clase planteando la importancia de comprender los conceptos fundamentales en programación, el alumnado, con ayuda de una computadora y utilizando fuentes confiables, y define los siguientes conceptos: algoritmo, diagrama de flujo, pseudocódigo y prueba de escritorio.\nDesarrollo Profesorado: propone un ejercicio y en conjunto con el grupo se elabora el algoritmo, el diagrama de flujo, el pseudocódigo y la prueba de escritorio, posteriormente el profesorado organiza al alumnado por equipos y les asigna diferentes problemas, cada equipo debe desarrollar el algoritmo, diagrama de flujo, pseudocódigo y la prueba de escritorio al problema asignado.\nCierre Alumnado: cada equipo comparte la solución propuesta de su problema y el diagrama de flujo, para finalizar el profesorado destaca la importancia de estos conceptos como base para el desarrollo de habilidades de programación y resolución de problemas en computación."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Conoce el concepto de algoritmo, diagrama de flujo y pseudocódigo.\nElabora el algoritmo, diagrama de flujo y pseudocódigo para problemas secuenciales.",
+     "tematica": "Elementos que conforman un algoritmo.\n• Pasos para resolver un problema mediante un algoritmo.\n• Elementos que conforma un diagrama de flujo.\n• Transformación del algoritmo a diagrama de flujo.\n• Elementos de un pseudocódigo.\n• Transformación de un diagrama de flujo a pseudocódigo.",
+     "estrategiasSugeridas": "Apertura Profesorado: comienza la clase planteando la importancia de comprender los conceptos fundamentales en programación, el alumnado, con ayuda de una computadora y utilizando fuentes confiables, definirá los siguientes conceptos: algoritmo, diagrama de flujo, pseudocódigo, prueba de escritorio.\nDesarrollo Profesorado; propone un ejercicio y en conjunto con el grupo se elabora el algoritmo, el diagrama de flujo, el pseudocódigo y la prueba de escritorio, posteriormente el profesorado organiza a el alumnado por equipos y les asigna diferentes problemas, cada equipo deberá desarrollar el algoritmo, diagrama de flujo, pseudocódigo y la prueba de escritorio al problema asignado.\nCierre Alumnado: cada equipo comparte la solución propuesta de su problema y el diagrama de flujo, para finalizar el profesorado destaca la importancia de estos conceptos como base para el desarrollo de habilidades de programación y resolución de problemas en computación."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Construye expresiones lógicasu tilizando operadores relacionales y lógicos.",
+     "tematica": "Expresiones y operadores relacionales y lógicos:\n• Operadores relacionales.\n• Operadores lógicos.\n• Jerarquía de operadores lógicos.\n• Evaluación de expresiones lógicas.",
+     "estrategiasSugeridas": "Apertura Profesorado: plantea problemas que responden a preguntas cuyas respuestas son falso o verdadero. Por ejemplo: ¿una persona en las próximas elecciones puede votar si es menor de edad? Desarrollo Profesorado: pregunta al grupo por qué serán importantes las operaciones relaciones o las lógicas.\nAlumnado: en plenaria discute las respuestas y concluye donde se usan los operadores lógicos y relacionales de forma cotidiana.\nProfesorado: plantea distintas oraciones para que el alumnado identifique en qué momento se utiliza cada operador.\nProfesorado: plantea algunas expresiones relacionales para que el alumnado las compare con las tablas booleanas revisadas en la Unidad 2.\nCierre Plantear ejemplos que combinen ambos operadores."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Elabora algoritmo, diagrama de flujo y pseudocódigo para problemas condicionales.",
+     "tematica": "Características que conforman a un algoritmo, diagrama de flujo y pseudocódigo para resolver:\nProblemas tipo de condicional simple.\n• Problemas tipo de condicional doble.\n• Problemas de tipo de condicionales anidadas.\n• Problemas de tipo de condicionales múltiples.",
+     "estrategiasSugeridas": "Apertura Profesorado: propone problemas que requieren la evaluación de sentencias condicionales, que involucren estructuras de control de condicionales: para verificar si el dato es válido, ¿hacer ciertas acciones si se cumple algo? ¿qué hacer si se decide entre dos opciones? Comparar valores en tablas, manejo de menús.\nDesarrollo Profesorado: plantea problemas que requieren el uso de la estructura condicional: por ejemplo, raíces de una ecuación de segundo, el describir el IMC de una personal, identificar qué día no circula, un auto con placas de distinta terminación, registro de documentos para trámite de la credencial del INE.\nAlumnado en equipo: discuten los problemas y proponen condiciones.\nProfesorado: formaliza el trazado de las rutas de instrucciones en pseudocódigo correspondientes a cada valor de falso y verdadero. Introducir el uso del símbolo de toma de decisiones (rombo en diagrama de flujo o el uso de las palabras Si-Entonces-FinSi) y resalte la importancia de la identación.\nCierre Alumnado: Identifican las combinaciones de los lazos involucrados en las expresiones booleanas de las sentencias condicionales que se requieren para plantear un plan de pruebas. Optimiza los algoritmos entre el uso de simple, doble (ecuación de segundo grado), anidada (interpretación de tablas).\nPara situaciones donde los valores son atómicos presente la estructura condicional múltiple (días que circula un auto, presionar teclas en un juego, seleccionar opciones de menú)."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Elabora el algoritmo, diagrama de flujo y pseudocódigo para resolver problemas cíclicos.",
+     "tematica": "Estructuras de control de secuencia repetitivas:\n• Componentes básicos de una estructura repetitiva: Sentencia de asignación del valor o condición inicial, evaluación de la expresión booleana, sentencia de modificación de estado, sentencias (que se repiten).\n• Concepto de bandera.\n• Concepto de contador.\n• Concepto de acumulador.",
+     "estrategiasSugeridas": "Apertura Profesorado: presenta un problema que requiera el uso de un ciclo de repetición y en plenaria con el alumnado, se buscan diversas formas de solucionarlo.\nDesarrollo Profesorado: presenta los diferentes conceptos importantes sobre los ciclos de repetición y la forma de representarlos en un algoritmo, diagrama de flujo y pseudocódigo. El profesorado asigna a el alumnado en equipos y les facilitará un problema que requiera el uso de ciclos. Cada equipo elabora el algoritmo, diagrama de flujo y pseudocódigo.\nCierre Profesorado resalta las diferencias entre los diferentes tipos de ciclo que existen y la manera de controlarlos.\nExtra clase Alumnado: identifica un problema que requiera el uso de un ciclo de repetición y elaborará su algoritmo, diagrama de flujo y pseudocódigo."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "",
+     "tematica": "• Elaboración de algoritmos de ciclo.\n• Representación de algoritmos de ciclo a través de diagramas de flujo.",
+     "estrategiasSugeridas": ""
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "Conoce las generalidades de los lenguajes de programación más utilizados.\nConoce la historia del lenguaje d e programación Java.\nConoce las características básicas del lenguaje de programación Java.",
+     "tematica": "Lenguaje de programación.\nLenguajes de programación más utilizados:\n• Paradigmas de programación.\n• Requerimientos funcionales y no funcionales.\n• Conjunto de reglas de léxico y de sintaxis.\n• Código fuente.\n• Código máquina y objeto.\n• Compiladores e interpretes.\nLenguaje de programación Java:\n• Historia del lenguaje.\n• Características:\n• Tipos de aplicaciones.\n• Arquitectura neutral.\n• Lenguaje orientado a objetos.\n• Disponibilidad de un amplio conjunto de bibliotecas.\n• Interpretado.\n• Robusto.\n• Distribuido.",
+     "estrategiasSugeridas": "Apertura Profesorado: organiza al alumnado en equipos y en forma aleatoria les asigna alguno de los siguientes temas a investigar: historia, características y entorno de d esarrollo del lenguaje de programación Java.\nDesarrollo Alumnado: en plenaria los equipos exponen la investigación realizada y obtienen conclusiones.\nCierre Profesorado: proporciona al alumnado, una guía donde se muestran los pasos que deberán de seguir para realizar la instalación de las herramientas del entorno de desarrollo del lenguaje de programación Java (Eclipse, Netbeans, JCreator, BlueJ, Replit, Visual Studio Code, etc.).\nExtra clase Alumnado: instala el JDK e IDE en su computadora personal o aplicaciones para el desarrollo de aplicaciones Java en su smartphone o tableta (Jvdroid, Dcoder, etcétera."
+    },
+    {
+     "fila": 9,
+     "aprendizaje": "Conoce el entorno de desarrollo para el lenguaje de programación Java.",
+     "tematica": "Entorno de desarrollo del lenguaje de programación:\n• JDK (kit de desarrollo de Java).\n• JVM (Máquina Virtual de Java).\n• IDE (interfaz de entorno de desarrollo).\n• Pasos para implementar un programa con el lenguaje de programación Java y el entorno de desarrollo.\n• Creación de un proyecto.\n• Declaración de la clase.\n• Método main.\n• Empleo de los métodos System.out. print y System.out.println.\n• Errores sintácticos y lógicos.",
+     "estrategiasSugeridas": "Apertura Profesorado: realiza una explicación del entorno de desarrollo que se va a utilizar dentro del aula (BlueJ, NetBeans, Eclipse, Replit, Visual Studio Code).\nDesarrollo Profesorado: Desarrolla en el IDE un programa que permita salida de datos con System. out.println(\"Mensaje\").\nCierre Alumnado: realiza salida de los datos que lleva una carátula de algún trabajo escolar, pidiendo al profesorado que lo oriente.\nExtra clase Contestan un cuestionario sobre la temática vista."
+    },
+    {
+     "fila": 10,
+     "aprendizaje": "Construye expresiones aritméticas utilizando la jerarquía de las operaciones y los operadores apropiados en el lenguaje de programación Java.",
+     "tematica": "Expresiones y operadores aritméticos:\n• Asignación.\n• Operadores aritméticos.\n• Jerarquía de operadores aritméticos.\n• Evaluación de expresiones aritméticas.\n• Funciones aritméticas básicas de la clase Math.",
+     "estrategiasSugeridas": "Apertura Profesorado: presenta los diferentes operadores aritméticos, así como la jerarquía de operadores, el uso correcto de paréntesis y los métodos básicas de la biblioteca Math.\nDesarrollo Profesorado: organiza equipos, a cada equipo se les proporciona una lista de problemas, donde tendrán que evaluar un conjunto de expresiones aritméticas. Al finalizar los equipos seleccionan un problema para codificarlo en el lenguaje de programación Java y comparten sus respuestas con los otros equipos.\nCierre Profesorado: con su guía y la orientación, participan en la construcción de fórmulas matemáticas para obtener expresiones utilizando solo los operadores aritméticos correspondientes en el lenguaje de programación Java."
+    },
+    {
+     "fila": 11,
+     "aprendizaje": "Realiza programas empleando la clase Scanner para la entrad a de datos.",
+     "tematica": "Introducción de datos desde el teclado.\nLa clase Scanner y sus principales métodos.\nInstanciación del objeto de la clase Scanner.\nEntrada estándar de datos por consola (System.in) Tipos de datos primitivos.\n• Enteros: byte, short, int, long.\n• Reales: float, double.\n• Booleanos: boolean.\n• Caracteres: char.",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado realizan un primer programa de prueba en Java. El profesorado elimina elementos del programa inicial para provocar errores de sintaxis que el alumnado deberán de corregir en plenaria.\nDesarrollo Profesorado: mediante una aplicación de Java, presenta en la clase Scanner con el uso de los diferentes tipos de datos primitivos del lenguaje. Por ejemplo, un programa para calcular el área de un triángulo en dónde los valores para la base y la altura sean ingresados e inicializados. El alumnado codificará en Java sus primeros algoritmos secuenciales haciendo uso de los tipos de datos primitivos y de la clase Scanner en Java.\nCierre Alumnado: con ayuda del profesorado optimiza el uso de la memoria que hace la aplicación, dependiendo de los valores que tomen las variables de sus programas. Por ejemplo, si las variables toman valores positivos menores a 127 recomienda usar el tipo byte. Recordar que Java siempre utiliza enteros con signo."
+    },
+    {
+     "fila": 12,
+     "aprendizaje": "Codifica algoritmos condicionales en el lenguaje de programación Java.",
+     "tematica": "Sentencias condicionales:\n• Simples: if.\n• Doble: if-else.\n• Anidadas: if-else-if.\n• Múltiples: switch.",
+     "estrategiasSugeridas": "Apertura Profesorado presenta las sentencias condicionales de Java y las relaciona con sus respectivos diagramas de flujo y pseudocódigos. Revisar los operadores lógicos y relacionales. Completando la tabla de operadores relacionales en Java.\nDesarrollo Profesorado muestra un ejemplo de codificación de algoritmos secuenciales en Java.\nEl profesorado y el alumnado codifican los algoritmos condicionales elaborados previamente. Identificar sentencias nulas, simples y múltiples (bloques) y cómo opera en estos casos el terminador de sentencia “;”.\nCierre Alumno traduce las sentencias lógicas condicionales de sus diagramas de flujo en sentencias de Java identificando la más conveniente para cada tipo de problema: if, if-else, if-else-if o switch.\nExtra-clase Profesorado: proponer nuevos problemas para codificar directamente en Java y, de forma inversa, obtener sus diagramas de flujo y pseudocódigos."
+    },
+    {
+     "fila": 13,
+     "aprendizaje": "Codifica algoritmos cíclicos en el lenguaje de programación Java.",
+     "tematica": "Estructuras de control de ciclo.\n• Sentencia for.\n• Sentencia while.\n• Sentencia do-while.",
+     "estrategiasSugeridas": "Apertura Profesorado: presenta las sentencias cíclicas de Java y las relaciona con sus respectivos diagramas de flujo y pseudocódigos.\nDesarrollo Profesorado: muestra un ejemplo de codificación de algoritmos cíclicos en Java.\nAlumnado: codifican los algoritmos cíclicos previamente elaborados. Identifica variables de control, sus tres ubicaciones dentro de las estructuras (valor inicial, evaluación de la expresión booleana para continuar y la modificación del estado) así como la sentencia del cuerpo de la repetición.\nCierre Alumnado: traduce los diagramas de flujo previamente elaborados en sentencias de Java identificando la más conveniente para cada tipo de problema: for, while, do-while. El alumnado propone nuevos problemas para codificar directamente en Java y, de forma inversa, obtener sus diagramas de flujo y pseudocódigos.\nExtra-clase:\nRevise el video del Megaprocesador 1 visto en la unidad 2 e identifique las estructuras de control que se plantean entre el minuto 3:20 y 5:35."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "CIB1-U3-T01",
+     "numeracion": "3.1",
+     "titulo": "El problema: elementos y tipos",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Definiciones y conceptos generales de un problema.\nElementos y relaciones del problema:\n• Entrada.\n• Proceso.\n• Salida.\nTipos de problema:\n• Determinísticos.\n• Probabilísticos.\n• Secuenciales.\n• Condicionales.\n• Ciclos.",
+     "aprendizajesLiteral": "Define el concepto de problema.\nIdentifica los elementos de un problema.\nIdentifica los diferentes tipos de problemas: determinísticos, probabilísticos, secuenciales, condicionales y cíclicos.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A01",
+       "numero": 1,
+       "numeroMateria": 15,
+       "numeroGlobal": 278,
+       "texto": "Define el concepto de problema.",
+       "tema": "CIB1-U3-T01"
+      },
+      {
+       "codigo": "CIB1-U3-A02",
+       "numero": 2,
+       "numeroMateria": 16,
+       "numeroGlobal": 279,
+       "texto": "Identifica los elementos de un problema.",
+       "tema": "CIB1-U3-T01"
+      },
+      {
+       "codigo": "CIB1-U3-A03",
+       "numero": 3,
+       "numeroMateria": 17,
+       "numeroGlobal": 280,
+       "texto": "Identifica los diferentes tipos de problemas: determinísticos, probabilísticos, secuenciales, condicionales y cíclicos.",
+       "tema": "CIB1-U3-T01"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: conforma equipos de tres a cuatro personas, el alumnado revisa los objetos de aprendizaje relacionados a la temática que se encuentra en el portal Académico del CCH y realizan las actividades propuestas.\nProfesorado: presenta ejemplos de problemas abordados, el alumnado determina el tipo de problema e identifican su entrada y salida mediante Diagramas Entrada Proceso Salida (EPS).\nDesarrollo Alumnado: en binas proponen un tipo de problema de su interés, identifican las causas, insumos o entradas; operaciones o tratamiento efectuados; así como los efectos, productos o salidas para cada problema, el profesorado resuelve dudas y realiza sugerencias\nCierre Alumnado: expone su actividad elaborada en binas y en plenaria se debate, para unificar criterios sobre los conceptos abordados y se obtienen conclusiones.\nExtra clase Profesorado: propone una serie de problemas y el alumnado selecciona solo uno, determinando el tipo de problema, así como menciona su entrada y salida mediante Diagramas EPS.",
+     "tituloDerivado": true,
+     "slug": "el-problema-elementos-y-tipos",
+     "archivo": "materias/cib1/u3-01-el-problema-elementos-y-tipos.html"
+    },
+    {
+     "codigo": "CIB1-U3-T02",
+     "numeracion": "3.2",
+     "titulo": "Etapas de la metodología de solución de problemas",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Etapas de la metodología de solución de problemas:\n• Planteamiento del problema.\n• Análisis del problema.\n• Diseño de la solución del problema.\n• Elaboración de algoritmos.\n• Representación del algoritmo a través de pseudocódigo y diagrama de flujo.\n• Prueba de escritorio.",
+     "aprendizajesLiteral": "Conoce las etapas de la metodología de solución de problemas.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A04",
+       "numero": 4,
+       "numeroMateria": 18,
+       "numeroGlobal": 281,
+       "texto": "Conoce las etapas de la metodología de solución de problemas.",
+       "tema": "CIB1-U3-T02"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: comienza la clase planteando la importancia de comprender los conceptos fundamentales en programación, el alumnado, con ayuda de una computadora y utilizando fuentes confiables, y define los siguientes conceptos: algoritmo, diagrama de flujo, pseudocódigo y prueba de escritorio.\nDesarrollo Profesorado: propone un ejercicio y en conjunto con el grupo se elabora el algoritmo, el diagrama de flujo, el pseudocódigo y la prueba de escritorio, posteriormente el profesorado organiza al alumnado por equipos y les asigna diferentes problemas, cada equipo debe desarrollar el algoritmo, diagrama de flujo, pseudocódigo y la prueba de escritorio al problema asignado.\nCierre Alumnado: cada equipo comparte la solución propuesta de su problema y el diagrama de flujo, para finalizar el profesorado destaca la importancia de estos conceptos como base para el desarrollo de habilidades de programación y resolución de problemas en computación.",
+     "tituloDerivado": true,
+     "slug": "etapas-de-la-metodologia-de-solucion-de-problemas",
+     "archivo": "materias/cib1/u3-02-etapas-de-la-metodologia-de-solucion-de-problemas.html"
+    },
+    {
+     "codigo": "CIB1-U3-T03",
+     "numeracion": "3.3",
+     "titulo": "Algoritmo, diagrama de flujo y pseudocódigo (secuenciales)",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Elementos que conforman un algoritmo.\n• Pasos para resolver un problema mediante un algoritmo.\n• Elementos que conforma un diagrama de flujo.\n• Transformación del algoritmo a diagrama de flujo.\n• Elementos de un pseudocódigo.\n• Transformación de un diagrama de flujo a pseudocódigo.",
+     "aprendizajesLiteral": "Conoce el concepto de algoritmo, diagrama de flujo y pseudocódigo.\nElabora el algoritmo, diagrama de flujo y pseudocódigo para problemas secuenciales.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A05",
+       "numero": 5,
+       "numeroMateria": 19,
+       "numeroGlobal": 282,
+       "texto": "Conoce el concepto de algoritmo, diagrama de flujo y pseudocódigo.",
+       "tema": "CIB1-U3-T03"
+      },
+      {
+       "codigo": "CIB1-U3-A06",
+       "numero": 6,
+       "numeroMateria": 20,
+       "numeroGlobal": 283,
+       "texto": "Elabora el algoritmo, diagrama de flujo y pseudocódigo para problemas secuenciales.",
+       "tema": "CIB1-U3-T03"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: comienza la clase planteando la importancia de comprender los conceptos fundamentales en programación, el alumnado, con ayuda de una computadora y utilizando fuentes confiables, definirá los siguientes conceptos: algoritmo, diagrama de flujo, pseudocódigo, prueba de escritorio.\nDesarrollo Profesorado; propone un ejercicio y en conjunto con el grupo se elabora el algoritmo, el diagrama de flujo, el pseudocódigo y la prueba de escritorio, posteriormente el profesorado organiza a el alumnado por equipos y les asigna diferentes problemas, cada equipo deberá desarrollar el algoritmo, diagrama de flujo, pseudocódigo y la prueba de escritorio al problema asignado.\nCierre Alumnado: cada equipo comparte la solución propuesta de su problema y el diagrama de flujo, para finalizar el profesorado destaca la importancia de estos conceptos como base para el desarrollo de habilidades de programación y resolución de problemas en computación.",
+     "tituloDerivado": true,
+     "slug": "algoritmo-diagrama-de-flujo-y-pseudocodigo-secuenciales",
+     "archivo": "materias/cib1/u3-03-algoritmo-diagrama-de-flujo-y-pseudocodigo-secuenciales.html"
+    },
+    {
+     "codigo": "CIB1-U3-T04",
+     "numeracion": "3.4",
+     "titulo": "Expresiones y operadores relacionales y lógicos",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Expresiones y operadores relacionales y lógicos:\n• Operadores relacionales.\n• Operadores lógicos.\n• Jerarquía de operadores lógicos.\n• Evaluación de expresiones lógicas.",
+     "aprendizajesLiteral": "Construye expresiones lógicasu tilizando operadores relacionales y lógicos.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A07",
+       "numero": 7,
+       "numeroMateria": 21,
+       "numeroGlobal": 284,
+       "texto": "Construye expresiones lógicasu tilizando operadores relacionales y lógicos.",
+       "tema": "CIB1-U3-T04"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: plantea problemas que responden a preguntas cuyas respuestas son falso o verdadero. Por ejemplo: ¿una persona en las próximas elecciones puede votar si es menor de edad? Desarrollo Profesorado: pregunta al grupo por qué serán importantes las operaciones relaciones o las lógicas.\nAlumnado: en plenaria discute las respuestas y concluye donde se usan los operadores lógicos y relacionales de forma cotidiana.\nProfesorado: plantea distintas oraciones para que el alumnado identifique en qué momento se utiliza cada operador.\nProfesorado: plantea algunas expresiones relacionales para que el alumnado las compare con las tablas booleanas revisadas en la Unidad 2.\nCierre Plantear ejemplos que combinen ambos operadores.",
+     "tituloDerivado": true,
+     "slug": "expresiones-y-operadores-relacionales-y-logicos",
+     "archivo": "materias/cib1/u3-04-expresiones-y-operadores-relacionales-y-logicos.html"
+    },
+    {
+     "codigo": "CIB1-U3-T05",
+     "numeracion": "3.5",
+     "titulo": "Algoritmos para problemas condicionales",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Características que conforman a un algoritmo, diagrama de flujo y pseudocódigo para resolver:\nProblemas tipo de condicional simple.\n• Problemas tipo de condicional doble.\n• Problemas de tipo de condicionales anidadas.\n• Problemas de tipo de condicionales múltiples.",
+     "aprendizajesLiteral": "Elabora algoritmo, diagrama de flujo y pseudocódigo para problemas condicionales.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A08",
+       "numero": 8,
+       "numeroMateria": 22,
+       "numeroGlobal": 285,
+       "texto": "Elabora algoritmo, diagrama de flujo y pseudocódigo para problemas condicionales.",
+       "tema": "CIB1-U3-T05"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: propone problemas que requieren la evaluación de sentencias condicionales, que involucren estructuras de control de condicionales: para verificar si el dato es válido, ¿hacer ciertas acciones si se cumple algo? ¿qué hacer si se decide entre dos opciones? Comparar valores en tablas, manejo de menús.\nDesarrollo Profesorado: plantea problemas que requieren el uso de la estructura condicional: por ejemplo, raíces de una ecuación de segundo, el describir el IMC de una personal, identificar qué día no circula, un auto con placas de distinta terminación, registro de documentos para trámite de la credencial del INE.\nAlumnado en equipo: discuten los problemas y proponen condiciones.\nProfesorado: formaliza el trazado de las rutas de instrucciones en pseudocódigo correspondientes a cada valor de falso y verdadero. Introducir el uso del símbolo de toma de decisiones (rombo en diagrama de flujo o el uso de las palabras Si-Entonces-FinSi) y resalte la importancia de la identación.\nCierre Alumnado: Identifican las combinaciones de los lazos involucrados en las expresiones booleanas de las sentencias condicionales que se requieren para plantear un plan de pruebas. Optimiza los algoritmos entre el uso de simple, doble (ecuación de segundo grado), anidada (interpretación de tablas).\nPara situaciones donde los valores son atómicos presente la estructura condicional múltiple (días que circula un auto, presionar teclas en un juego, seleccionar opciones de menú).",
+     "tituloDerivado": true,
+     "slug": "algoritmos-para-problemas-condicionales",
+     "archivo": "materias/cib1/u3-05-algoritmos-para-problemas-condicionales.html"
+    },
+    {
+     "codigo": "CIB1-U3-T06",
+     "numeracion": "3.6",
+     "titulo": "Estructuras de control repetitivas (algoritmos cíclicos)",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Estructuras de control de secuencia repetitivas:\n• Componentes básicos de una estructura repetitiva: Sentencia de asignación del valor o condición inicial, evaluación de la expresión booleana, sentencia de modificación de estado, sentencias (que se repiten).\n• Concepto de bandera.\n• Concepto de contador.\n• Concepto de acumulador.\n• Elaboración de algoritmos de ciclo.\n• Representación de algoritmos de ciclo a través de diagramas de flujo.",
+     "aprendizajesLiteral": "Elabora el algoritmo, diagrama de flujo y pseudocódigo para resolver problemas cíclicos.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A09",
+       "numero": 9,
+       "numeroMateria": 23,
+       "numeroGlobal": 286,
+       "texto": "Elabora el algoritmo, diagrama de flujo y pseudocódigo para resolver problemas cíclicos.",
+       "tema": "CIB1-U3-T06"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: presenta un problema que requiera el uso de un ciclo de repetición y en plenaria con el alumnado, se buscan diversas formas de solucionarlo.\nDesarrollo Profesorado: presenta los diferentes conceptos importantes sobre los ciclos de repetición y la forma de representarlos en un algoritmo, diagrama de flujo y pseudocódigo. El profesorado asigna a el alumnado en equipos y les facilitará un problema que requiera el uso de ciclos. Cada equipo elabora el algoritmo, diagrama de flujo y pseudocódigo.\nCierre Profesorado resalta las diferencias entre los diferentes tipos de ciclo que existen y la manera de controlarlos.\nExtra clase Alumnado: identifica un problema que requiera el uso de un ciclo de repetición y elaborará su algoritmo, diagrama de flujo y pseudocódigo.",
+     "tituloDerivado": true,
+     "slug": "estructuras-de-control-repetitivas-algoritmos-ciclicos",
+     "archivo": "materias/cib1/u3-06-estructuras-de-control-repetitivas-algoritmos-ciclicos.html"
+    },
+    {
+     "codigo": "CIB1-U3-T07",
+     "numeracion": "3.7",
+     "titulo": "Lenguajes de programación y lenguaje Java",
+     "bloque": null,
+     "filas": [
+      8
+     ],
+     "tematicaLiteral": "Lenguaje de programación.\nLenguajes de programación más utilizados:\n• Paradigmas de programación.\n• Requerimientos funcionales y no funcionales.\n• Conjunto de reglas de léxico y de sintaxis.\n• Código fuente.\n• Código máquina y objeto.\n• Compiladores e interpretes.\nLenguaje de programación Java:\n• Historia del lenguaje.\n• Características:\n• Tipos de aplicaciones.\n• Arquitectura neutral.\n• Lenguaje orientado a objetos.\n• Disponibilidad de un amplio conjunto de bibliotecas.\n• Interpretado.\n• Robusto.\n• Distribuido.",
+     "aprendizajesLiteral": "Conoce las generalidades de los lenguajes de programación más utilizados.\nConoce la historia del lenguaje d e programación Java.\nConoce las características básicas del lenguaje de programación Java.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A10",
+       "numero": 10,
+       "numeroMateria": 24,
+       "numeroGlobal": 287,
+       "texto": "Conoce las generalidades de los lenguajes de programación más utilizados.",
+       "tema": "CIB1-U3-T07"
+      },
+      {
+       "codigo": "CIB1-U3-A11",
+       "numero": 11,
+       "numeroMateria": 25,
+       "numeroGlobal": 288,
+       "texto": "Conoce la historia del lenguaje d e programación Java.",
+       "tema": "CIB1-U3-T07"
+      },
+      {
+       "codigo": "CIB1-U3-A12",
+       "numero": 12,
+       "numeroMateria": 26,
+       "numeroGlobal": 289,
+       "texto": "Conoce las características básicas del lenguaje de programación Java.",
+       "tema": "CIB1-U3-T07"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: organiza al alumnado en equipos y en forma aleatoria les asigna alguno de los siguientes temas a investigar: historia, características y entorno de d esarrollo del lenguaje de programación Java.\nDesarrollo Alumnado: en plenaria los equipos exponen la investigación realizada y obtienen conclusiones.\nCierre Profesorado: proporciona al alumnado, una guía donde se muestran los pasos que deberán de seguir para realizar la instalación de las herramientas del entorno de desarrollo del lenguaje de programación Java (Eclipse, Netbeans, JCreator, BlueJ, Replit, Visual Studio Code, etc.).\nExtra clase Alumnado: instala el JDK e IDE en su computadora personal o aplicaciones para el desarrollo de aplicaciones Java en su smartphone o tableta (Jvdroid, Dcoder, etcétera.",
+     "tituloDerivado": true,
+     "slug": "lenguajes-de-programacion-y-lenguaje-java",
+     "archivo": "materias/cib1/u3-07-lenguajes-de-programacion-y-lenguaje-java.html"
+    },
+    {
+     "codigo": "CIB1-U3-T08",
+     "numeracion": "3.8",
+     "titulo": "Entorno de desarrollo de Java",
+     "bloque": null,
+     "filas": [
+      9
+     ],
+     "tematicaLiteral": "Entorno de desarrollo del lenguaje de programación:\n• JDK (kit de desarrollo de Java).\n• JVM (Máquina Virtual de Java).\n• IDE (interfaz de entorno de desarrollo).\n• Pasos para implementar un programa con el lenguaje de programación Java y el entorno de desarrollo.\n• Creación de un proyecto.\n• Declaración de la clase.\n• Método main.\n• Empleo de los métodos System.out. print y System.out.println.\n• Errores sintácticos y lógicos.",
+     "aprendizajesLiteral": "Conoce el entorno de desarrollo para el lenguaje de programación Java.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A13",
+       "numero": 13,
+       "numeroMateria": 27,
+       "numeroGlobal": 290,
+       "texto": "Conoce el entorno de desarrollo para el lenguaje de programación Java.",
+       "tema": "CIB1-U3-T08"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: realiza una explicación del entorno de desarrollo que se va a utilizar dentro del aula (BlueJ, NetBeans, Eclipse, Replit, Visual Studio Code).\nDesarrollo Profesorado: Desarrolla en el IDE un programa que permita salida de datos con System. out.println(\"Mensaje\").\nCierre Alumnado: realiza salida de los datos que lleva una carátula de algún trabajo escolar, pidiendo al profesorado que lo oriente.\nExtra clase Contestan un cuestionario sobre la temática vista.",
+     "tituloDerivado": true,
+     "slug": "entorno-de-desarrollo-de-java",
+     "archivo": "materias/cib1/u3-08-entorno-de-desarrollo-de-java.html"
+    },
+    {
+     "codigo": "CIB1-U3-T09",
+     "numeracion": "3.9",
+     "titulo": "Expresiones y operadores aritméticos",
+     "bloque": null,
+     "filas": [
+      10
+     ],
+     "tematicaLiteral": "Expresiones y operadores aritméticos:\n• Asignación.\n• Operadores aritméticos.\n• Jerarquía de operadores aritméticos.\n• Evaluación de expresiones aritméticas.\n• Funciones aritméticas básicas de la clase Math.",
+     "aprendizajesLiteral": "Construye expresiones aritméticas utilizando la jerarquía de las operaciones y los operadores apropiados en el lenguaje de programación Java.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A14",
+       "numero": 14,
+       "numeroMateria": 28,
+       "numeroGlobal": 291,
+       "texto": "Construye expresiones aritméticas utilizando la jerarquía de las operaciones y los operadores apropiados en el lenguaje de programación Java.",
+       "tema": "CIB1-U3-T09"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: presenta los diferentes operadores aritméticos, así como la jerarquía de operadores, el uso correcto de paréntesis y los métodos básicas de la biblioteca Math.\nDesarrollo Profesorado: organiza equipos, a cada equipo se les proporciona una lista de problemas, donde tendrán que evaluar un conjunto de expresiones aritméticas. Al finalizar los equipos seleccionan un problema para codificarlo en el lenguaje de programación Java y comparten sus respuestas con los otros equipos.\nCierre Profesorado: con su guía y la orientación, participan en la construcción de fórmulas matemáticas para obtener expresiones utilizando solo los operadores aritméticos correspondientes en el lenguaje de programación Java.",
+     "tituloDerivado": true,
+     "slug": "expresiones-y-operadores-aritmeticos",
+     "archivo": "materias/cib1/u3-09-expresiones-y-operadores-aritmeticos.html"
+    },
+    {
+     "codigo": "CIB1-U3-T10",
+     "numeracion": "3.10",
+     "titulo": "Entrada de datos con Scanner",
+     "bloque": null,
+     "filas": [
+      11
+     ],
+     "tematicaLiteral": "Introducción de datos desde el teclado.\nLa clase Scanner y sus principales métodos.\nInstanciación del objeto de la clase Scanner.\nEntrada estándar de datos por consola (System.in) Tipos de datos primitivos.\n• Enteros: byte, short, int, long.\n• Reales: float, double.\n• Booleanos: boolean.\n• Caracteres: char.",
+     "aprendizajesLiteral": "Realiza programas empleando la clase Scanner para la entrad a de datos.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A15",
+       "numero": 15,
+       "numeroMateria": 29,
+       "numeroGlobal": 292,
+       "texto": "Realiza programas empleando la clase Scanner para la entrad a de datos.",
+       "tema": "CIB1-U3-T10"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado realizan un primer programa de prueba en Java. El profesorado elimina elementos del programa inicial para provocar errores de sintaxis que el alumnado deberán de corregir en plenaria.\nDesarrollo Profesorado: mediante una aplicación de Java, presenta en la clase Scanner con el uso de los diferentes tipos de datos primitivos del lenguaje. Por ejemplo, un programa para calcular el área de un triángulo en dónde los valores para la base y la altura sean ingresados e inicializados. El alumnado codificará en Java sus primeros algoritmos secuenciales haciendo uso de los tipos de datos primitivos y de la clase Scanner en Java.\nCierre Alumnado: con ayuda del profesorado optimiza el uso de la memoria que hace la aplicación, dependiendo de los valores que tomen las variables de sus programas. Por ejemplo, si las variables toman valores positivos menores a 127 recomienda usar el tipo byte. Recordar que Java siempre utiliza enteros con signo.",
+     "tituloDerivado": true,
+     "slug": "entrada-de-datos-con-scanner",
+     "archivo": "materias/cib1/u3-10-entrada-de-datos-con-scanner.html"
+    },
+    {
+     "codigo": "CIB1-U3-T11",
+     "numeracion": "3.11",
+     "titulo": "Sentencias condicionales en Java",
+     "bloque": null,
+     "filas": [
+      12
+     ],
+     "tematicaLiteral": "Sentencias condicionales:\n• Simples: if.\n• Doble: if-else.\n• Anidadas: if-else-if.\n• Múltiples: switch.",
+     "aprendizajesLiteral": "Codifica algoritmos condicionales en el lenguaje de programación Java.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A16",
+       "numero": 16,
+       "numeroMateria": 30,
+       "numeroGlobal": 293,
+       "texto": "Codifica algoritmos condicionales en el lenguaje de programación Java.",
+       "tema": "CIB1-U3-T11"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado presenta las sentencias condicionales de Java y las relaciona con sus respectivos diagramas de flujo y pseudocódigos. Revisar los operadores lógicos y relacionales. Completando la tabla de operadores relacionales en Java.\nDesarrollo Profesorado muestra un ejemplo de codificación de algoritmos secuenciales en Java.\nEl profesorado y el alumnado codifican los algoritmos condicionales elaborados previamente. Identificar sentencias nulas, simples y múltiples (bloques) y cómo opera en estos casos el terminador de sentencia “;”.\nCierre Alumno traduce las sentencias lógicas condicionales de sus diagramas de flujo en sentencias de Java identificando la más conveniente para cada tipo de problema: if, if-else, if-else-if o switch.\nExtra-clase Profesorado: proponer nuevos problemas para codificar directamente en Java y, de forma inversa, obtener sus diagramas de flujo y pseudocódigos.",
+     "tituloDerivado": true,
+     "slug": "sentencias-condicionales-en-java",
+     "archivo": "materias/cib1/u3-11-sentencias-condicionales-en-java.html"
+    },
+    {
+     "codigo": "CIB1-U3-T12",
+     "numeracion": "3.12",
+     "titulo": "Estructuras de control de ciclo en Java",
+     "bloque": null,
+     "filas": [
+      13
+     ],
+     "tematicaLiteral": "Estructuras de control de ciclo.\n• Sentencia for.\n• Sentencia while.\n• Sentencia do-while.",
+     "aprendizajesLiteral": "Codifica algoritmos cíclicos en el lenguaje de programación Java.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB1-U3-A17",
+       "numero": 17,
+       "numeroMateria": 31,
+       "numeroGlobal": 294,
+       "texto": "Codifica algoritmos cíclicos en el lenguaje de programación Java.",
+       "tema": "CIB1-U3-T12"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: presenta las sentencias cíclicas de Java y las relaciona con sus respectivos diagramas de flujo y pseudocódigos.\nDesarrollo Profesorado: muestra un ejemplo de codificación de algoritmos cíclicos en Java.\nAlumnado: codifican los algoritmos cíclicos previamente elaborados. Identifica variables de control, sus tres ubicaciones dentro de las estructuras (valor inicial, evaluación de la expresión booleana para continuar y la modificación del estado) así como la sentencia del cuerpo de la repetición.\nCierre Alumnado: traduce los diagramas de flujo previamente elaborados en sentencias de Java identificando la más conveniente para cada tipo de problema: for, while, do-while. El alumnado propone nuevos problemas para codificar directamente en Java y, de forma inversa, obtener sus diagramas de flujo y pseudocódigos.\nExtra-clase:\nRevise el video del Megaprocesador 1 visto en la unidad 2 e identifique las estructuras de control que se plantean entre el minuto 3:20 y 5:35.",
+     "tituloDerivado": true,
+     "slug": "estructuras-de-control-de-ciclo-en-java",
+     "archivo": "materias/cib1/u3-12-estructuras-de-control-de-ciclo-en-java.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 3,
+   "numeroAprendizajes": 17,
+   "numeroTemas": 12,
+   "numeroGlobal": 26
+  }
+ ],
+ "orden": 7,
+ "numeroUnidades": 3,
+ "numeroAprendizajes": 31,
+ "carpeta": "cib1"
+}

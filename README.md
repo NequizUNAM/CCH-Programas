@@ -1,6 +1,182 @@
-# CCH-Programas
+# README — Pagina Web CCH (0056 · plataforma-git-programa-2024)
 
-## Documentacion operativa
+Plataforma estática (GitHub Pages) de los **Programas de Estudio 2024 (1.ª ed., julio 2024)** del Área de Matemáticas, ENCCH-UNAM **Plantel Oriente**. Autor: **Prof. Pedro Ernesto Nequiz Medina** (marca **NEQUIZ**).
 
-- [Checklist de paginas y modificaciones](CHECKLIST.md): control de cambios por pagina, reglas generales y criterios de disenio.
+Este documento es la regla de trabajo del proyecto. **Toda página, plantilla o script debe cumplirlo; ante una duda, gana lo que dice este README y, sobre todo, el texto oficial.**
 
+---
+
+## 1. Regla de oro: fidelidad literal al programa oficial
+
+1. El texto de **propósito, horas, aprendizajes, temáticas y estrategias sugeridas** se copia **tal cual** de los PDF oficiales. No se parafrasea, resume, reordena ni «mejora».
+2. **No se corrigen erratas del original** (p. ej. «lógicasu tilizando», «d e programación»). Se conservan en el modal literal; si se quiere señalar, se avisa al autor, no se edita.
+3. Los campos **literales** del JSON son de solo lectura: `proposito`, `horas`, `cartaDescriptiva`, `tematicaLiteral`, `aprendizajesLiteral`, `aprendizajes[].texto`, `estrategiasSugeridas`. Solo se pueden cambiar con una versión nueva del PDF oficial o con indicación expresa del autor.
+4. Los campos **editoriales** (`titulo` y `tituloDerivado` de cada temática, `slug`, `tematicaLatex`) sí los diseñamos nosotros. Un título editorial nunca sustituye al texto oficial en el modal de la carta.
+5. Si un dato no está en los PDF, **se pide al autor**; no se inventa ni se completa de memoria.
+6. Las fórmulas se transcriben como en el PDF (`tematicaLiteral` en texto lineal) y se muestran con KaTeX desde `tematicaLatex` (fracciones apiladas `\frac{a}{b}`, nunca `a/b`).
+7. Cada página incluye un **botón que abre un modal** con la carta descriptiva literal de la unidad (propósito, aprendizajes, temática, estrategias).
+
+## 2. Fuentes oficiales
+
+| Asignatura | PDF fuente |
+|---|---|
+| Matemáticas I–IV | Matematicas_I_a_IV.pdf (184 págs., ago. 2024) |
+| Estadística y Probabilidad I–II | ESTADISTICA_PROBABILIDAD_I_II.PDF (80 págs.) |
+| Cibernética y Computación I–II | CIBERNETICA_COMPUTACION_I_y_II.PDF (98 págs.) |
+
+Estado: 8 asignaturas, 30 unidades, 199 temáticas, 324 aprendizajes (Mat I 32, Mat II 48, Mat III 59 [5 unidades], Mat IV 50, Est I 45, Est II 29, Cib I 31, Cib II 30).
+Pendiente: estrategias sugeridas de **Estadística** (el PDF mezcla figuras en esa columna; transcribir aparte).
+
+## 3. Nomenclatura (claves internas)
+
+Todas las claves son **internas**: viven en JSON, atributos `data-*` y documentación. **Nunca se muestran al alumnado.**
+
+| Elemento | Clave | Ejemplo |
+|---|---|---|
+| Asignatura | `MAT1`…`MAT4`, `EST1`, `EST2`, `CIB1`, `CIB2` | `MAT3` |
+| Unidad | `ASIG-U{n}` | `MAT3-U5` |
+| Temática (= una página HTML) | `ASIG-U{n}-T{nn}` | `MAT3-U5-T02` |
+| Aprendizaje | `ASIG-U{n}-A{nn}` | `MAT3-U5-A06` |
+| Recurso de una temática | `ASIG-U{n}-T{nn}-{TIPO}{nn}` | `MAT4-U3-T07-EJ01` |
+
+Tipos de recurso: `EJ` ejemplo, `PR` práctica/reactivo, `TB` tabla, `SVG` diagrama, `MOD` modal, `COD` código (en Cibernética: `COD-U{u}-{nn}`).
+
+**Numeración consecutiva (en el JSON)**
+
+- Asignatura: `orden` (1–8, en el orden MAT1-4, EST1-2, CIB1-2).
+- Unidad: `numero` (en la asignatura), `numeroGlobal` (en todo el programa).
+- Temática: `numeracion` visible `{unidad}.{consecutivo}` (p. ej. `5.2`).
+- Aprendizaje: `numero` (dentro de la unidad), `numeroMateria` (dentro de la asignatura), `numeroGlobal` (en todo el programa). En Estadística, `numeroOficial` conserva el número impreso en el PDF (coincide con `numero`).
+- «El alumnado:» no es un aprendizaje y no se numera. Cada celda de aprendizajes se divide en aprendizajes individuales (una frase o viñeta).
+- Si cambia el orden o el número de asignaturas, **se recalcula** `numeroGlobal`; los códigos `ASIG-U#-A##` no cambian.
+
+**Lo que sí ve el alumnado:** `{unidad}.{consecutivo}` de la temática y el título editorial. Los aprendizajes se pueden listar con su `numero` simple dentro de la unidad (p. ej. «Aprendizaje 3»), nunca con el código interno.
+
+**Archivos HTML:** `materias/{asig}/u{unidad}-{consecutivo}-{slug}.html` con `{asig}` en minúsculas (`mat1`…`cib2`), p. ej. `materias/mat3/u5-02-ecuacion-general-de-la-circunferencia.html`, más `materias/{asig}/index.html`. El `slug` sale del título editorial (sin acentos, sin preposición final) y se guarda en el JSON (`slug`, `archivo`). Una temática = una página. Los archivos no se renombran a mano: se cambia el JSON y se corre `tools/generar.py`.
+
+## 4. Estructura del proyecto (MVC sencillo)
+
+```
+proyecto-web/
+├─ index.html                  página principal
+├─ checklist.json              avance de construcción (ver §12)
+├─ README.md                   estas reglas
+├─ css/main.css                estilos base con variables :root
+├─ js/
+│  ├─ config.js                datos generales (APP)
+│  ├─ model/data.js            MODELO: lee JSON (fetch + caché)
+│  ├─ views/                   VISTAS: header, footer, index, asignatura, tema (jsrender) y util (KaTeX, pasos, almacenamiento)
+│  ├─ labs/                    un archivo por temática con sus ejemplos interactivos (p. ej. mat1-u1-t01.js)
+│  └─ controllers/app.js       CONTROLADOR: arranque; lee data-codigo y arma la página
+├─ data/                       JSON (catalogo, unificado, asignaturas/)
+├─ materias/{mat1…cib2}/       index.html + una página por temática
+├─ assets/img/                 escudos y recursos
+└─ tools/                      generar.py, checklist.py (solo desarrollo)
+```
+
+Reglas: el HTML solo contiene estructura; los datos viven en JSON; el acceso a datos está en `model/`; todo lo que pinta HTML está en `views/`; `controllers/` decide qué vista usar. Las páginas de temática llevan en `<body>` `data-base` (ruta a la raíz) y `data-codigo` (clave interna; permitida porque no se ve).
+
+## 5. Diseño responsivo (regla obligatoria)
+
+- **Mobile-first:** se escribe primero para celular y se amplía con `@media (min-width: …)`. Breakpoints: 576, 768, 992, 1200 px.
+- Siempre `<meta name="viewport" content="width=device-width, initial-scale=1">`; sin scroll horizontal; márgenes laterales de 16 px; áreas táctiles ≥ 44 px.
+- **Index:** cada asignatura es una card de **ancho completo**; sus unidades van **en una sola fila** (una columna por unidad) desde 768 px. En **celular (< 768 px) las unidades pasan a cards en cuadrícula de 2 columnas (2×2)**.
+- Tipografía y títulos fluidos (`clamp()`); imágenes y SVG con `max-width: 100%` y `viewBox` fluido; tablas anchas con contenedor `overflow-x: auto`.
+- Toda página nueva se revisa en **390 px y 1280 px** antes de marcarla como `hecho`.
+- Respetar `prefers-reduced-motion` y el foco visible (oro).
+
+## 6. Header, footer, index y páginas vacías
+
+- **Header compartido** (`js/views/header.js`): navbar fija azul UNAM con filete oro, selector de las 8 asignaturas y migas (Inicio › Asignatura › Unidad › Temática). Se inyecta en `#site-header` de todas las páginas.
+- **Footer compartido** (`js/views/footer.js`): una sola línea pequeña, azul UNAM, en `#site-footer`.
+- **Index:** `Programas de Estudio 2024` y una card por asignatura (color por área: Matemáticas azul cielo, Estadística menta, Cibernética lavanda), con sus unidades (número, título, horas, nº de temáticas) enlazadas a `materias/{asig}/index.html#u{n}`.
+- **Páginas de temática e índices de asignatura:** el `<main id="contenido">` empieza **vacío**; solo traen header y footer compartidos. Se construyen una por una, en el orden del `checklist.json`.
+
+## 7. Datos desacoplados
+
+Ubicación: `proyecto-web/data/`.
+
+- `programa-2024-unificado.json`: las 8 asignaturas (fuente única de verdad; solo para consulta y para `tools/generar.py`).
+- `catalogo.json`: versión ligera (asignaturas → unidades → temáticas con `archivo`); la usan el index, el header y las migas.
+- `asignaturas/mat1.json … cib2.json`: una asignatura completa con sus cartas literales; cada página carga solo la suya.
+
+Estructura: `asignaturas[] → unidades[] → temas[] → aprendizajes[]`.
+
+- Unidad: `codigo, numero, numeroEnMateria, numeroGlobal, titulo, horas, proposito, cartaDescriptiva[], temas[], introAprendizajes`.
+- Tema: `codigo, numeracion, titulo, bloque, filas, tematicaLiteral, tematicaLatex?, aprendizajesLiteral, aprendizajes[], estrategiasSugeridas?, aprendizajeCompartidoConTema?, tituloDerivado`.
+- Aprendizaje: `codigo, numero, numeroMateria, numeroGlobal, texto, tema, numeroOficial?`.
+- `bloque`: agrupa temas bajo un encabezado de la carta (Mat III U5, Mat IV U2–U4).
+- `aprendizajeCompartidoConTema`: el aprendizaje de la fila anterior abarca también esta temática (celda combinada); su lista `aprendizajes` va vacía para no numerarlo dos veces.
+
+Las páginas leen estos JSON con **jsrender**; no se copian textos a mano dentro del HTML.
+
+## 8. Stack y reglas de desarrollo
+
+- HTML5 semántico, CSS3 con variables `:root`, Vanilla JS (ES6+), CDN de **Bootstrap 5**, **jsrender** y **KaTeX**. **Sin** React, Vue, Angular, Tailwind ni bundlers.
+- `localStorage` solo para: **ejemplos** (ver §11.1), sesión docente y tema del visor de código. Los **ejercicios no se guardan**.
+- Backend opcional (Google Apps Script): `fetch()` desde `env.js`/`config.js`, sin credenciales en el código público.
+- Accesibilidad WCAG 2.1 AA/AAA, teclado (`Tab`, `Escape`) y `@media (prefers-reduced-motion: reduce)`.
+
+## 9. Identidad visual
+
+- Azul UNAM `#002663` (navbar, H1/H2, botones, footer) · Oro `#C9A227` (filetes, activos, foco) · Blanco `#FFFFFF` · Fondo `#F8FAFC` · Bordes `#E2E8F0`.
+- Contenedores pastel: Azul cielo `#E8F1FA`/`#90CAF9` (definiciones, teoremas) · Crema `#FDF6E3`/`#F5D77F` (analogías, contexto) · Menta `#E8F6EF`/`#82E0AA` (ejemplos resueltos, salidas) · Lavanda `#F3E8FF`/`#C39BD3` (laboratorios, modales) · Coral `#FDECEC`/`#F5B7B1` (alertas, errores típicos).
+
+## 10. Reglas de contenido por asignatura
+
+**Matemáticas y Estadística (`reglas-matematicas.md` v1.5):** procedimiento paso a paso con la propiedad aplicada a la izquierda; sustituciones entre paréntesis; fracciones apiladas; color por variable (`x`/dominio `#1565C0`, `y`/rango `#2E7D32`, parámetros `#EF6C00`, solución `#880E4F`, restricciones `#C62828`).
+
+**Tablas de frecuencias (Estadística I y II):** 4 colores en negrita sobre blanco: negro `#000000` (clases, límites, marcas), azul `#1565C0` (`f_i`, `f_r`), verde `#1B7A3E` (`F_i`, `F_r`), rojo `#C62828` (sumatorias y totales).
+
+**Cibernética:** consola (`Scanner`/`System.out`) con bloque de salida esperada en Cib I (U3) y Cib II (U1–U3); `javax.swing` solo en Cib II (U4). Índice superior con claves `COD-U{u}-{nn}` (`#cod-uX-YY`). Tema oscuro `#1E1E1E` / blanco `#FFFFFF` alternando solo clases CSS en `.code-card`, sin tocar `white-space: pre;` ni `tab-size: 4;`.
+
+## 11. Plantilla de 7 bloques por página
+
+1. Encabezado institucional (`header.js` + `auth-modal.js`): escudos, selector de las 8 asignaturas, breadcrumbs, modal docente.
+2. Hero y carta descriptiva dinámica (`jsrender`): numeración `{unidad}.{consecutivo}`, título, horas y aprendizajes desde JSON, y botón del **modal literal**.
+3. Desarrollo teórico-didáctico paso a paso (tarjetas pastel, demostraciones, tablas, código).
+4. Elemento visual en SVG nativo interactivo (`viewBox` fluido, hover/focus, tooltips).
+5. Laboratorio / mini-simulador en Vanilla JS + enlaces oficiales (GeoGebra, PhET, Seeing Theory, RossmanChance, Stapplet, OnlineStatBook, BlueJ).
+6. Banco de actividades y autoevaluación con pistas y resolución (ver §11.1).
+7. Navegación `← Lección Anterior` / `Siguiente Lección →`, retorno al índice y pie institucional (`footer.js`).
+
+### 11.0 Regla general: animado, dinámico e interactivo (todas las materias y unidades)
+
+- **Toda página es animada, dinámica e interactiva, siempre**, en cualquier asignatura y unidad: nada de páginas de solo texto. Cada concepto clave tiene al menos una interacción (manipular, mover, calcular, revelar) y cada ejemplo se anima paso a paso.
+- Animaciones con CSS y SVG nativo (transiciones, `stroke-dashoffset`, `requestAnimationFrame`); con `prefers-reduced-motion` se muestran los estados finales sin movimiento, pero la interacción se conserva.
+
+**Orden obligatorio del contenido, por cada aprendizaje:**
+
+1. **Título de la unidad** (literal, del JSON) y la temática `{unidad}.{consecutivo}`.
+2. **El aprendizaje** (literal, del JSON) con su número en la unidad.
+3. **Conceptos y descripciones formales.** **No se inventa nada:** cada definición o enunciado formal se cita de una fuente verificable (programa oficial, RAE, textos universitarios, libros de texto) y la fuente se enlaza al final de la página. Si las fuentes difieren (p. ej. si ℕ incluye o no al 0), se presentan las convenciones, no se elige una sin decirlo.
+4. **Ejemplo interactivo con el paso a paso:** propone **datos iniciales**, acepta **otros datos** del alumnado (validados, con mensajes coral si no aplican), y muestra cada paso con la propiedad o regla aplicada a la izquierda. Controles: «Anterior», «Siguiente», «Reproducir» y «Restablecer propuesta».
+5. (Después) ejercicios según §11.1.
+
+Una temática con varios aprendizajes repite 2 → 4 para cada uno, en orden.
+
+- **No se agrega una lista de «Siguientes aprendizajes de esta temática»** (ni avances de aprendizajes aún no construidos) en ninguna página, materia ni unidad: cada aprendizaje aparece solo cuando su sección está construida.
+
+### 11.1 Ejemplos y ejercicios (todas las materias)
+
+- **Ejemplos** (`EJ`): lo que el alumnado captura o modifica en un ejemplo **se guarda en `localStorage`** y se recupera al volver a la página. Clave: `nequiz:ej:{codigo-del-recurso}` (p. ej. `nequiz:ej:MAT4-U3-T07-EJ01`). Lecturas y escrituras siempre dentro de `try/catch`; si falla, la página funciona igual.
+- **Ejercicios** (`PR`): **no se guardan**. Las respuestas se borran al recargar o salir de la página (sin `localStorage` ni `sessionStorage`), y cada ejercicio tiene un botón «Reiniciar».
+- **Cada ejercicio muestra su respuesta con un ícono**: un botón de ícono junto al enunciado despliega y oculta el resultado (resolución paso a paso). Va cerrado por defecto, con `aria-expanded`, `aria-controls` y etiqueta accesible («Mostrar respuesta» / «Ocultar respuesta»), y se activa con teclado (`Enter`/`Espacio`).
+- La regla es igual en Matemáticas, Estadística y Cibernética (en Cibernética la respuesta puede ser código con su salida esperada).
+
+## 12. Flujo de trabajo y checklist
+
+1. Leer la temática en el JSON (`programa-2024-unificado.json`); el texto oficial manda.
+2. Generar la página con la plantilla de 7 bloques y los datos por `jsrender`.
+3. Verificar: texto literal intacto, claves internas no visibles, fórmulas en KaTeX, teclado y contraste.
+4. Cambios en datos: solo contra PDF oficial; actualizar el JSON y recalcular numeraciones si cambia la estructura.
+
+### Checklist (`checklist.json`)
+
+- Archivo vivo con `generales[]` (tareas del proyecto), `paginas[]` (208 entradas, **en orden de construcción**: index, 8 índices de asignatura y 199 temáticas) y `bitacora[]` (cambios generales).
+- Cada página tiene `estado` (`esqueleto`, `en-progreso`, `hecho`, `aplicado`), el estado de sus 7 `bloques` y una lista `cambios[]` con `fecha`, `descripcion` y `aplicado`.
+- **Cada cambio que se haga se anota ahí en el mismo momento**: `hecho` = construido en local; `aplicado` = revisado por el autor y publicado.
+
+## 13. Ejecutar en local
+
+Los JSON se cargan con `fetch`, así que no abre con doble clic: desde `proyecto-web/` ejecutar `python3 -m http.server 8000` y abrir `http://localhost:8000`. En GitHub Pages funciona tal cual.

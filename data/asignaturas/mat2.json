@@ -1,0 +1,1270 @@
+{
+ "proyecto": "0056 Pagina Web CCH",
+ "programa": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+ "escuela": "ENCCH-UNAM, Plantel Oriente",
+ "autor": "Pedro Ernesto Nequiz Medina (NEQUIZ)",
+ "nomenclatura": "Código interno ASIG-U{unidad}-T{tema:02d} (uso interno: JSON, data-*; nunca visible al alumnado). Numeración visible {unidad}.{consecutivo}. Tema = renglón de la carta con temática; filas sin temática se anexan a la temática previa; encabezados de bloque (Mat IV) agrupan temas. Cada aprendizaje individual (una frase o viñeta de la columna «Aprendizajes») lleva código ASIG-U{n}-A{nn} y los campos numero (en la unidad), numeroMateria (en la asignatura) y numeroGlobal (en el programa, orden MAT1-4, EST1-2, CIB1-2). Cada unidad lleva numeroEnMateria y numeroGlobal; cada asignatura lleva orden. «El alumnado:» no es aprendizaje.",
+ "codigo": "MAT2",
+ "slug": "matematicas-2",
+ "nombre": "Matemáticas II",
+ "unidades": [
+  {
+   "codigo": "MAT2-U1",
+   "numero": 1,
+   "titulo": "Ecuaciones cuadráticas",
+   "horas": "15 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nResolverá problemas contextualizados mediante el planteamiento y solución de ecuaciones cuadráticas, utilizando diversos métodos.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Comprende la relación entre las constantes e incógnitas del problema dado.",
+     "tematica": "Problemas que dan lugar a ecuaciones cuadráticas con una incógnita.",
+     "estrategiasSugeridas": "El alumnado analiza la información que se proporciona en el enunciado de un problema, para establecer relaciones con la guía del profesorado; plantea en equipo o grupo ecuaciones cuadráticas de problemas de distinto tipo como geométrico, numérico, físico u otros. El alumnado, con la guía del profesorado, identifica las constantes y la incógnita de interés, establece cómo se relacionan mediante una ecuación y comenta las características de ésta.\nEl alumnado trabaja en equipo para plantear la ecuación cuadrática asociada a cada problema, con la guía del profesorado."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Resuelve ecuaciones cuadráticas mediante el uso de transposición de términos.\nInterpreta el significado de las soluciones de una ecuación cuadrática en el contexto del problema dado.",
+     "tematica": "Resolución de ecuaciones cuadráticas de la forma:\n• x2=b\n• ax2=b\n• ax2+b=c\n• a(x+b)2+c=d\n• (x+a)(x+b)=0",
+     "estrategiasSugeridas": "El profesorado propone al alumnado problemas que se puedan resolver con el planteamiento de una ecuación cuadrática, de los tipos indicados en la temática. Que el alumnado plantee la ecuación y el profesorado proporcione ayuda necesaria. Una vez planteada la ecuación de cada problema, el alumnado las resuelve utilizando transposición de términos, describiendo los pasos realizados. El alumnado responde a los cuestionamientos del profesorado, para que identifique si sólo una o ambas soluciones son válidas en el contexto de cada problema. El alumnado resuelva en equipos otros problemas, mediante el planteamiento de una ecuación cuadrática, obtención de sus soluciones y la identificación de aquellas que son válidas.\nEl alumnado realiza una búsqueda de problemas que se resuelvan con ecuaciones cuadráticas. Se sugiere buscar en diferentes fuentes. El alumnado resuelve ecuaciones cuadráticas de la forma factorizada (x− a )(x−b) = 0, que observe que las soluciones son x = a o x = b, y que estas soluciones se pueden obtener con transposiciones al resolver cada uno de los binomios igualado a cero. Se recomienda al profesorado hacer hincapié en que el producto da cero."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Resuelve ecuaciones cuadráticas utilizando el método de factorización.\nResuelve ecuaciones cuadráticas utilizando el método de completar el TCP.\nComprende que al aplicar el método de completar el TCP para resolver la ecuación cuadrática ax2 + bx + c = 0, se obtiene la expresión general de las soluciones.\nResuelve ecuaciones cuadráticas utilizando la fórmula general.",
+     "tematica": "Métodos algebraicos para obtener las soluciones de ecuaciones cuadráticas ax2 + bx + c = 0, con a ≠ 0:\n• Factorización.\n• Completando el TCP.\n• Fórmula general.",
+     "estrategiasSugeridas": "El alumnado, organizado en equipos, resuelve ecuaciones cuadráticas de la forma (ax − b)(cx − d) = 0, además de recordar cómo se realiza el producto de dos binomios para obtener la ecuación en su forma general, indicando al alumnado que realice la comprobación de las soluciones en la ecuación en su forma general. Se recomienda al profesorado comenzar con a = 1 y c = 1 con b y d enteros y continuar con el resto de los reales.\nA través de la discusión en equipo o grupal, que el alumnado comprenda que, si se tiene una ecuación cuadrática en su forma general y quiere obtener sus soluciones por el método de factorización, es necesario escribir la ecuación en su forma factorizada. Las estrategias anteriores son secuenciadas.\nEl alumnado explora con la guía del profesorado diferentes formas de factorizar ecuaciones cuadráticas. Después, que obtenga sus soluciones y realice la comprobación.\nEl alumnado, con la guía del profesorado, multiplica un binomio por sí mismo para obtener el TCP y discute la relación entre los coeficientes de los términos lineal e independiente. Se recomienda hacer uso de una representación geométrica mediante un cuadrado de lado x + a.\nEl alumnado identifica cuando una ecuación cuadrática incluye a un TCP y en caso de no incluirlo comenta en equipo o en grupo la forma de completarlo y expresarlo en forma de binomio al cuadrado, para resolverlo por transposición. El alumnado, con la guía del profesorado, aplica el método de completar el TCP a la ecuación cuadrática ax2 + bx + c = 0, para obtener la fórmula general."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Determina la naturaleza de las soluciones de una ecuación cuadrática, a partir del valor del discriminante.",
+     "tematica": "Discriminante D de la ecuación cuadrática: D = b2 – 4ac Naturaleza de las soluciones de una ecuación cuadrática:\n• Soluciones reales y diferentes.\n• Soluciones reales e iguales.\n• No hay soluciones reales.",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, resuelve diversas ecuaciones utilizando la fórmula general. Las ecuaciones que se proponga deben de conducir a los diferentes casos descritos en la temática, guiándolo para que comprenda la relación entre el valor del discriminante y la naturaleza de las soluciones.\nEl alumnado retoma las ecuaciones de problemas anteriores para calcular el discriminante.\nEl alumnado determina la naturaleza de las soluciones de ecuaciones cuadráticas mediante el uso del discriminante."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT2-U1-T01",
+     "numeracion": "1.1",
+     "titulo": "Problemas que dan lugar a ecuaciones cuadráticas con una incógnita",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Problemas que dan lugar a ecuaciones cuadráticas con una incógnita.",
+     "aprendizajesLiteral": "Comprende la relación entre las constantes e incógnitas del problema dado.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 33,
+       "texto": "Comprende la relación entre las constantes e incógnitas del problema dado.",
+       "tema": "MAT2-U1-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado analiza la información que se proporciona en el enunciado de un problema, para establecer relaciones con la guía del profesorado; plantea en equipo o grupo ecuaciones cuadráticas de problemas de distinto tipo como geométrico, numérico, físico u otros. El alumnado, con la guía del profesorado, identifica las constantes y la incógnita de interés, establece cómo se relacionan mediante una ecuación y comenta las características de ésta.\nEl alumnado trabaja en equipo para plantear la ecuación cuadrática asociada a cada problema, con la guía del profesorado.",
+     "tituloDerivado": false,
+     "slug": "problemas-que-dan-lugar-a-ecuaciones-cuadraticas",
+     "archivo": "materias/mat2/u1-01-problemas-que-dan-lugar-a-ecuaciones-cuadraticas.html"
+    },
+    {
+     "codigo": "MAT2-U1-T02",
+     "numeracion": "1.2",
+     "titulo": "Resolución de ecuaciones cuadráticas por transposición de términos",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Resolución de ecuaciones cuadráticas de la forma:\n• x2=b\n• ax2=b\n• ax2+b=c\n• a(x+b)2+c=d\n• (x+a)(x+b)=0",
+     "aprendizajesLiteral": "Resuelve ecuaciones cuadráticas mediante el uso de transposición de términos.\nInterpreta el significado de las soluciones de una ecuación cuadrática en el contexto del problema dado.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 34,
+       "texto": "Resuelve ecuaciones cuadráticas mediante el uso de transposición de términos.",
+       "tema": "MAT2-U1-T02"
+      },
+      {
+       "codigo": "MAT2-U1-A03",
+       "numero": 3,
+       "numeroMateria": 3,
+       "numeroGlobal": 35,
+       "texto": "Interpreta el significado de las soluciones de una ecuación cuadrática en el contexto del problema dado.",
+       "tema": "MAT2-U1-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado propone al alumnado problemas que se puedan resolver con el planteamiento de una ecuación cuadrática, de los tipos indicados en la temática. Que el alumnado plantee la ecuación y el profesorado proporcione ayuda necesaria. Una vez planteada la ecuación de cada problema, el alumnado las resuelve utilizando transposición de términos, describiendo los pasos realizados. El alumnado responde a los cuestionamientos del profesorado, para que identifique si sólo una o ambas soluciones son válidas en el contexto de cada problema. El alumnado resuelva en equipos otros problemas, mediante el planteamiento de una ecuación cuadrática, obtención de sus soluciones y la identificación de aquellas que son válidas.\nEl alumnado realiza una búsqueda de problemas que se resuelvan con ecuaciones cuadráticas. Se sugiere buscar en diferentes fuentes. El alumnado resuelve ecuaciones cuadráticas de la forma factorizada (x− a )(x−b) = 0, que observe que las soluciones son x = a o x = b, y que estas soluciones se pueden obtener con transposiciones al resolver cada uno de los binomios igualado a cero. Se recomienda al profesorado hacer hincapié en que el producto da cero.",
+     "tituloDerivado": true,
+     "slug": "resolucion-de-ecuaciones-cuadraticas-por-transposicion",
+     "archivo": "materias/mat2/u1-02-resolucion-de-ecuaciones-cuadraticas-por-transposicion.html"
+    },
+    {
+     "codigo": "MAT2-U1-T03",
+     "numeracion": "1.3",
+     "titulo": "Métodos algebraicos para resolver ecuaciones cuadráticas",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Métodos algebraicos para obtener las soluciones de ecuaciones cuadráticas ax2 + bx + c = 0, con a ≠ 0:\n• Factorización.\n• Completando el TCP.\n• Fórmula general.",
+     "aprendizajesLiteral": "Resuelve ecuaciones cuadráticas utilizando el método de factorización.\nResuelve ecuaciones cuadráticas utilizando el método de completar el TCP.\nComprende que al aplicar el método de completar el TCP para resolver la ecuación cuadrática ax2 + bx + c = 0, se obtiene la expresión general de las soluciones.\nResuelve ecuaciones cuadráticas utilizando la fórmula general.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U1-A04",
+       "numero": 4,
+       "numeroMateria": 4,
+       "numeroGlobal": 36,
+       "texto": "Resuelve ecuaciones cuadráticas utilizando el método de factorización.",
+       "tema": "MAT2-U1-T03"
+      },
+      {
+       "codigo": "MAT2-U1-A05",
+       "numero": 5,
+       "numeroMateria": 5,
+       "numeroGlobal": 37,
+       "texto": "Resuelve ecuaciones cuadráticas utilizando el método de completar el TCP.",
+       "tema": "MAT2-U1-T03"
+      },
+      {
+       "codigo": "MAT2-U1-A06",
+       "numero": 6,
+       "numeroMateria": 6,
+       "numeroGlobal": 38,
+       "texto": "Comprende que al aplicar el método de completar el TCP para resolver la ecuación cuadrática ax2 + bx + c = 0, se obtiene la expresión general de las soluciones.",
+       "tema": "MAT2-U1-T03"
+      },
+      {
+       "codigo": "MAT2-U1-A07",
+       "numero": 7,
+       "numeroMateria": 7,
+       "numeroGlobal": 39,
+       "texto": "Resuelve ecuaciones cuadráticas utilizando la fórmula general.",
+       "tema": "MAT2-U1-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, organizado en equipos, resuelve ecuaciones cuadráticas de la forma (ax − b)(cx − d) = 0, además de recordar cómo se realiza el producto de dos binomios para obtener la ecuación en su forma general, indicando al alumnado que realice la comprobación de las soluciones en la ecuación en su forma general. Se recomienda al profesorado comenzar con a = 1 y c = 1 con b y d enteros y continuar con el resto de los reales.\nA través de la discusión en equipo o grupal, que el alumnado comprenda que, si se tiene una ecuación cuadrática en su forma general y quiere obtener sus soluciones por el método de factorización, es necesario escribir la ecuación en su forma factorizada. Las estrategias anteriores son secuenciadas.\nEl alumnado explora con la guía del profesorado diferentes formas de factorizar ecuaciones cuadráticas. Después, que obtenga sus soluciones y realice la comprobación.\nEl alumnado, con la guía del profesorado, multiplica un binomio por sí mismo para obtener el TCP y discute la relación entre los coeficientes de los términos lineal e independiente. Se recomienda hacer uso de una representación geométrica mediante un cuadrado de lado x + a.\nEl alumnado identifica cuando una ecuación cuadrática incluye a un TCP y en caso de no incluirlo comenta en equipo o en grupo la forma de completarlo y expresarlo en forma de binomio al cuadrado, para resolverlo por transposición. El alumnado, con la guía del profesorado, aplica el método de completar el TCP a la ecuación cuadrática ax2 + bx + c = 0, para obtener la fórmula general.",
+     "tituloDerivado": true,
+     "slug": "metodos-algebraicos-para-resolver-ecuaciones-cuadraticas",
+     "archivo": "materias/mat2/u1-03-metodos-algebraicos-para-resolver-ecuaciones-cuadraticas.html"
+    },
+    {
+     "codigo": "MAT2-U1-T04",
+     "numeracion": "1.4",
+     "titulo": "Discriminante y naturaleza de las soluciones",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Discriminante D de la ecuación cuadrática: D = b2 – 4ac Naturaleza de las soluciones de una ecuación cuadrática:\n• Soluciones reales y diferentes.\n• Soluciones reales e iguales.\n• No hay soluciones reales.",
+     "aprendizajesLiteral": "Determina la naturaleza de las soluciones de una ecuación cuadrática, a partir del valor del discriminante.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U1-A08",
+       "numero": 8,
+       "numeroMateria": 8,
+       "numeroGlobal": 40,
+       "texto": "Determina la naturaleza de las soluciones de una ecuación cuadrática, a partir del valor del discriminante.",
+       "tema": "MAT2-U1-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, resuelve diversas ecuaciones utilizando la fórmula general. Las ecuaciones que se proponga deben de conducir a los diferentes casos descritos en la temática, guiándolo para que comprenda la relación entre el valor del discriminante y la naturaleza de las soluciones.\nEl alumnado retoma las ecuaciones de problemas anteriores para calcular el discriminante.\nEl alumnado determina la naturaleza de las soluciones de ecuaciones cuadráticas mediante el uso del discriminante.",
+     "tituloDerivado": true,
+     "slug": "discriminante-y-naturaleza-de-las-soluciones",
+     "archivo": "materias/mat2/u1-04-discriminante-y-naturaleza-de-las-soluciones.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 1,
+   "numeroGlobal": 5,
+   "numeroTemas": 4,
+   "numeroAprendizajes": 8
+  },
+  {
+   "codigo": "MAT2-U2",
+   "numero": 2,
+   "titulo": "Funciones cuadráticas",
+   "horas": "15 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nAnalizará el comportamiento de las funciones cuadráticas e identificará las diferencias con la función lineal. Este análisis considerará el comportamiento de los parámetros, las características y los elementos de la función cuadrática, con la finalidad de utilizar este modelo en la comprensión de su entorno y la solución de problemas.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Obtiene el modelo de la función cuadrática de una situación dada.",
+     "tematica": "Modelo de función cuadrática.",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, modela problemas geométricos de física y otros empleando funciones cuadráticas. Los discute en equipo."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Identifica en una tabla si existe variación cuadrática por medio de diferencias finitas.",
+     "tematica": "Variación lineal y cuadrática.",
+     "estrategiasSugeridas": "A partir de un conjunto de tablas, discute y analiza diversas situaciones, aplicando diferencias finitas determina el tipo de variación."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Reconoce las representaciones de la función cuadrática.\nReconoce los elementos de la gráfica de la función cuadrática.",
+     "tematica": "Definición de función cuadrática y elementos de su gráfica.\nRepresentaciones de la función cuadrática.",
+     "estrategiasSugeridas": "El alumnado aborda problemas que se representan a través de una función cuadrática con la guía del profesorado y los discute en equipo. Investiga las características y elementos de la gráfica de la función cuadrática: eje de simetría, máximo, mínimo, vértice, ceros de la función cuadrática, para discutirlos con sus pares.\nGrafica a partir de las situaciones dadas y la confronta empleando software dinámico.\nUtiliza las distintas representaciones para reconocer el concepto de función cuadrática.\nRetoma los registros verbal, tabular y algebraico de problemas anteriores, para relacionarlos con su representación gráfica. El alumnado encuentra a partir de tres puntos la función que pasa por ellos, o bien a partir de los ceros encuentra la familia de funciones."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Identifica cómo afectan a la gráfica los cambios de los parámetros en la función cuadrática.",
+     "tematica": "Representación analítica y gráfica. Forma general: y = ax2 + bx + c y forma estándar: y = a(x-h)2 + k de la función cuadrática.\nParámetros.",
+     "estrategiasSugeridas": "El alumnado aborda problemas que se modelan con funciones cuadráticas con la guía del profesor y los discute en equipo. El alumnado, con la guía del profesorado, analiza los parámetros con el uso de software de geometría dinámica, visualiza los cambios en los parámetros y su efecto en la gráfica."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Analiza las intersecciones de la gráfica de la función y el eje de las abscisas con la naturaleza de las raíces de la ecuación cuadrática que resulta cuando f(x) = 0.",
+     "tematica": "Ceros de la función. Soluciones reales o complejas.",
+     "estrategiasSugeridas": "El alumnado aborda problemas con la guía del profesorado y los discute en equipo.\nInvestiga y discute los conceptos de soluciones reales y complejas de la ecuación cuadrática.\nExplora con ayuda de software de geometría dinámica la relación entre los ceros de la función y las posibles intersecciones con el eje de las abscisas."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Expresa la función: y = ax2 + bx + c en la forma estándar: y = a(x−h)2+k, usando el método de completar el trinomio cuadrado perfecto.",
+     "tematica": "Forma estándar de la función cuadrática:\ny = a(x−h)2 + k",
+     "estrategiasSugeridas": "El profesorado plantea al alumnado la actividad de transformar una función cuadrática en forma general y = ax2 + bx + c a la forma estándar y = a(x−h)2 + k y analiza su utilidad para determinar las características analíticas y gráficas de la función."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Resuelve problemas de máximos y mínimos aprovechando las propiedades de la función cuadrática.",
+     "tematica": "Aplicación de funciones cuadráticas.",
+     "estrategiasSugeridas": "El alumnado aborda problemas y los discute en equipo. Para resolver problemas de optimización utiliza el tránsito de la forma general a la forma estándar.\nResuelve problemas de optimización aprovechando las características de la gráfica.\nEl profesorado resalta la importancia de los métodos algebraicos en la resolución de problemas de optimización en diversos contextos, por ejemplo, numéricos, de áreas, costos y ganancias."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT2-U2-T01",
+     "numeracion": "2.1",
+     "titulo": "Modelo de función cuadrática",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Modelo de función cuadrática.",
+     "aprendizajesLiteral": "Obtiene el modelo de la función cuadrática de una situación dada.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U2-A01",
+       "numero": 1,
+       "numeroMateria": 9,
+       "numeroGlobal": 41,
+       "texto": "Obtiene el modelo de la función cuadrática de una situación dada.",
+       "tema": "MAT2-U2-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, modela problemas geométricos de física y otros empleando funciones cuadráticas. Los discute en equipo.",
+     "tituloDerivado": false,
+     "slug": "modelo-de-funcion-cuadratica",
+     "archivo": "materias/mat2/u2-01-modelo-de-funcion-cuadratica.html"
+    },
+    {
+     "codigo": "MAT2-U2-T02",
+     "numeracion": "2.2",
+     "titulo": "Variación lineal y cuadrática",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Variación lineal y cuadrática.",
+     "aprendizajesLiteral": "Identifica en una tabla si existe variación cuadrática por medio de diferencias finitas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U2-A02",
+       "numero": 2,
+       "numeroMateria": 10,
+       "numeroGlobal": 42,
+       "texto": "Identifica en una tabla si existe variación cuadrática por medio de diferencias finitas.",
+       "tema": "MAT2-U2-T02"
+      }
+     ],
+     "estrategiasSugeridas": "A partir de un conjunto de tablas, discute y analiza diversas situaciones, aplicando diferencias finitas determina el tipo de variación.",
+     "tituloDerivado": false,
+     "slug": "variacion-lineal-y-cuadratica",
+     "archivo": "materias/mat2/u2-02-variacion-lineal-y-cuadratica.html"
+    },
+    {
+     "codigo": "MAT2-U2-T03",
+     "numeracion": "2.3",
+     "titulo": "Definición de función cuadrática y elementos de su gráfica",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Definición de función cuadrática y elementos de su gráfica.\nRepresentaciones de la función cuadrática.",
+     "aprendizajesLiteral": "Reconoce las representaciones de la función cuadrática.\nReconoce los elementos de la gráfica de la función cuadrática.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U2-A03",
+       "numero": 3,
+       "numeroMateria": 11,
+       "numeroGlobal": 43,
+       "texto": "Reconoce las representaciones de la función cuadrática.",
+       "tema": "MAT2-U2-T03"
+      },
+      {
+       "codigo": "MAT2-U2-A04",
+       "numero": 4,
+       "numeroMateria": 12,
+       "numeroGlobal": 44,
+       "texto": "Reconoce los elementos de la gráfica de la función cuadrática.",
+       "tema": "MAT2-U2-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas que se representan a través de una función cuadrática con la guía del profesorado y los discute en equipo. Investiga las características y elementos de la gráfica de la función cuadrática: eje de simetría, máximo, mínimo, vértice, ceros de la función cuadrática, para discutirlos con sus pares.\nGrafica a partir de las situaciones dadas y la confronta empleando software dinámico.\nUtiliza las distintas representaciones para reconocer el concepto de función cuadrática.\nRetoma los registros verbal, tabular y algebraico de problemas anteriores, para relacionarlos con su representación gráfica. El alumnado encuentra a partir de tres puntos la función que pasa por ellos, o bien a partir de los ceros encuentra la familia de funciones.",
+     "tituloDerivado": false,
+     "slug": "definicion-de-funcion-cuadratica-y-elementos-de-su-grafica",
+     "archivo": "materias/mat2/u2-03-definicion-de-funcion-cuadratica-y-elementos-de-su-grafica.html"
+    },
+    {
+     "codigo": "MAT2-U2-T04",
+     "numeracion": "2.4",
+     "titulo": "Representación analítica y gráfica de la función cuadrática",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Representación analítica y gráfica. Forma general: y = ax2 + bx + c y forma estándar: y = a(x-h)2 + k de la función cuadrática.\nParámetros.",
+     "aprendizajesLiteral": "Identifica cómo afectan a la gráfica los cambios de los parámetros en la función cuadrática.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U2-A05",
+       "numero": 5,
+       "numeroMateria": 13,
+       "numeroGlobal": 45,
+       "texto": "Identifica cómo afectan a la gráfica los cambios de los parámetros en la función cuadrática.",
+       "tema": "MAT2-U2-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas que se modelan con funciones cuadráticas con la guía del profesor y los discute en equipo. El alumnado, con la guía del profesorado, analiza los parámetros con el uso de software de geometría dinámica, visualiza los cambios en los parámetros y su efecto en la gráfica.",
+     "tituloDerivado": true,
+     "slug": "representacion-analitica-y-grafica-de-la-funcion-cuadratica",
+     "archivo": "materias/mat2/u2-04-representacion-analitica-y-grafica-de-la-funcion-cuadratica.html"
+    },
+    {
+     "codigo": "MAT2-U2-T05",
+     "numeracion": "2.5",
+     "titulo": "Ceros de la función. Soluciones reales o complejas",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Ceros de la función. Soluciones reales o complejas.",
+     "aprendizajesLiteral": "Analiza las intersecciones de la gráfica de la función y el eje de las abscisas con la naturaleza de las raíces de la ecuación cuadrática que resulta cuando f(x) = 0.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U2-A06",
+       "numero": 6,
+       "numeroMateria": 14,
+       "numeroGlobal": 46,
+       "texto": "Analiza las intersecciones de la gráfica de la función y el eje de las abscisas con la naturaleza de las raíces de la ecuación cuadrática que resulta cuando f(x) = 0.",
+       "tema": "MAT2-U2-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas con la guía del profesorado y los discute en equipo.\nInvestiga y discute los conceptos de soluciones reales y complejas de la ecuación cuadrática.\nExplora con ayuda de software de geometría dinámica la relación entre los ceros de la función y las posibles intersecciones con el eje de las abscisas.",
+     "tituloDerivado": true,
+     "slug": "ceros-de-la-funcion-soluciones-reales-o-complejas",
+     "archivo": "materias/mat2/u2-05-ceros-de-la-funcion-soluciones-reales-o-complejas.html"
+    },
+    {
+     "codigo": "MAT2-U2-T06",
+     "numeracion": "2.6",
+     "titulo": "Forma estándar de la función cuadrática",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Forma estándar de la función cuadrática:\ny = a(x−h)2 + k",
+     "aprendizajesLiteral": "Expresa la función: y = ax2 + bx + c en la forma estándar: y = a(x−h)2+k, usando el método de completar el trinomio cuadrado perfecto.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U2-A07",
+       "numero": 7,
+       "numeroMateria": 15,
+       "numeroGlobal": 47,
+       "texto": "Expresa la función: y = ax2 + bx + c en la forma estándar: y = a(x−h)2+k, usando el método de completar el trinomio cuadrado perfecto.",
+       "tema": "MAT2-U2-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado plantea al alumnado la actividad de transformar una función cuadrática en forma general y = ax2 + bx + c a la forma estándar y = a(x−h)2 + k y analiza su utilidad para determinar las características analíticas y gráficas de la función.",
+     "tituloDerivado": false,
+     "slug": "forma-estandar-de-la-funcion-cuadratica",
+     "archivo": "materias/mat2/u2-06-forma-estandar-de-la-funcion-cuadratica.html"
+    },
+    {
+     "codigo": "MAT2-U2-T07",
+     "numeracion": "2.7",
+     "titulo": "Aplicación de funciones cuadráticas",
+     "bloque": null,
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "Aplicación de funciones cuadráticas.",
+     "aprendizajesLiteral": "Resuelve problemas de máximos y mínimos aprovechando las propiedades de la función cuadrática.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U2-A08",
+       "numero": 8,
+       "numeroMateria": 16,
+       "numeroGlobal": 48,
+       "texto": "Resuelve problemas de máximos y mínimos aprovechando las propiedades de la función cuadrática.",
+       "tema": "MAT2-U2-T07"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas y los discute en equipo. Para resolver problemas de optimización utiliza el tránsito de la forma general a la forma estándar.\nResuelve problemas de optimización aprovechando las características de la gráfica.\nEl profesorado resalta la importancia de los métodos algebraicos en la resolución de problemas de optimización en diversos contextos, por ejemplo, numéricos, de áreas, costos y ganancias.",
+     "tituloDerivado": false,
+     "slug": "aplicacion-de-funciones-cuadraticas",
+     "archivo": "materias/mat2/u2-07-aplicacion-de-funciones-cuadraticas.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 2,
+   "numeroGlobal": 6,
+   "numeroTemas": 7,
+   "numeroAprendizajes": 8
+  },
+  {
+   "codigo": "MAT2-U3",
+   "numero": 3,
+   "titulo": "Elementos básicos de geometría plana",
+   "horas": "25 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nComprenderá algunos conceptos y relaciones geométricas obtenidos empíricamente a través de construcciones con regla y compás. Aplicará los conocimientos adquiridos en la resolución de problemas geométricos.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de la tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Conoce el origen de la geometría euclidiana y su sistematización.",
+     "tematica": "Historia de la geometría.",
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre el origen de la geometría euclidiana, se sugiere la elaboración de una línea de tiempo, resumen, esquema o mapa conceptual. El profesorado puede complementar con una revisión del origen de la geometría euclidiana y la forma en cómo se sistematiza este conocimiento.\nResalta el papel de las mujeres en el desarrollo de la geometría euclidiana y el contexto en el que vivieron."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Reconoce los elementos básicos de Geometría Plana y describe sus características",
+     "tematica": "Elementos básicos de geometría plana:\n• Punto.\n• Línea recta.\n• Segmento.\n• Semirrecta.\n• Ángulo.\nPunto de intersección.",
+     "estrategiasSugeridas": "El alumnado investiga y revisa, con la guía del profesorado, las nociones de los elementos básicos de la geometría plana.\nEl alumnado reconoce y describe en diferentes cuerpos geométricos los elementos básicos de geometría euclidiana, empleando arquitectura, prismas y rompecabezas, entre otros.\nEl alumnado describe en forma oral y escrita los elementos básicos de la geometría plana."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Realiza las construcciones geométricas propuestas en la temática y define los conceptos asociados a las construcciones.",
+     "tematica": "Construcciones con regla y compás:\n• Segmentos congruentes.\n• Ángulos congruentes.\n• Mediatriz de un segmento.\n• Bisectriz de un ángulo.\n• Perpendicular a una recta dada que pasa por un punto que pertenece a ella o fuera de ella.\n• Recta paralela a otra que pasa por un punto externo dado.",
+     "estrategiasSugeridas": "El alumnado realiza, con la guía del profesorado, las construcciones indicadas en la temática, con regla y compás, o con otros instrumentos como doblado de papel o software.\nEl alumnado investiga y discute con la guía del profesorado sobre los conceptos asociados a las construcciones.\nEl alumnado dibuja algunas figuras geométricas, para que a partir de ésta se construya con regla y compás algunos de los elementos geométricos que la conforman.\nEl alumnado describe paso a paso cómo realizó las construcciones. El alumnado, con la guía del profesorado, construye geométricamente la distancia de un punto a una recta."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Clasifica los ángulos por su medida y su relación con otros.",
+     "tematica": "Ángulos\n• Clasificación de ángulos en comparación con el ángulo recto\n• Clasificación por su relación con otros:\n- Adyacentes.\n- Suplementarios.\n- Complementarios\n- Opuestos por el vértice.",
+     "estrategiasSugeridas": "El alumnado, retomando la construcción de la perpendicular, define el ángulo recto y como consecuencia comprende qué es el ángulo agudo, obtuso y llano. El alumnado construye el ángulo recto utilizando las definiciones vistas anteriormente, y como consecuencia comprende el ángulo agudo y obtuso. El alumnado investiga sobre la clasificación de los ángulos y la discute en equipo o en grupo con la guía del profesorado.\nEl alumnado discute contextos relacionados a arquitectura, astronomía y pintura, entre otros, donde se presentan los distintos tipos de ángulos."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Conoce e identifica los ángulos que se forman entre dos rectas paralelas cortadas por una transversal.\nComprende el teorema de las rectas paralelas y su inverso.",
+     "tematica": "Ángulos:\n• Internos.\n• Externos.\n• Alternos internos.\n• Alternos externos.\n• Correspondientes.\n• Colaterales.\nTeorema de las rectas paralelas y su inverso.",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, traza dos rectas no paralelas y la transversal e identifica los ángulos formados. Posteriormente traza y discute el caso de las paralelas. Concluye que en el caso que dos rectas paralelas sean cortadas por una transversal, los ángulos alternos internos, alternos externos y correspondientes son congruentes.\nEl alumnado analiza algunas construcciones propuestas por el profesorado, donde se muestren las medidas de los ángulos y determina si las rectas son paralelas.\nEl alumnado, apoyándose de un software dinámico, explora distintas situaciones para concluir que se satisface el inverso. El alumnado resuelve una serie de ejercicios algebraicos donde determina y completa la medida de los ángulos faltantes utilizando el teorema de las rectas paralelas.\nEl alumnado, con la guía del profesorado, resuelve problemas de contexto, donde requiere reconocer paralelas cortadas por una transversal."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Clasifica triángulos con base en sus lados y ángulos.",
+     "tematica": "Clasificación de los triángulos:\nPor sus lados\n• Equilátero.\n• Isósceles.\n• Escaleno.\nPor sus ángulos\n• Oblicuángulo.\n- Acutángulo.\n- Obtusángulo.\nRectángulo.",
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre la clasificación y definiciones de triángulos según sus lados y ángulos. Posteriormente, de forma grupal, realiza un cuadro sinóptico.\nEl alumnado realiza la construcción de diferentes triángulos con regla y compás a partir de la longitud de los tres lados, comenta las características de los triángulos construidos y los clasifica.\nEl alumnado construye triángulos con regla y compás, que cumplan con determinadas características."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Explica en qué casos es posible construir un triángulo, a partir de tres segmentos dados.",
+     "tematica": "Desigualdad del triángulo.",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, intenta construir triángulos dados tres segmentos de recta, con el fin de determinar las condiciones que hacen posible su construcción e infiere la desigualdad del triángulo."
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "Demuestra las propiedades entre los ángulos de un triángulo.",
+     "tematica": "Propiedades del triángulo:\n• Suma de los ángulos interiores.\n• Suma de los ángulos exteriores.\n• Suma de dos ángulos interiores.",
+     "estrategiasSugeridas": "El profesorado puede utilizar material concreto (recorte y doblado de papel), para que el alumnado muestre algunas propiedades del triángulo y las justifique a partir de aprendizajes previos. Mostrar que la suma de los ángulos interiores del triángulo es 180º, la suma de los ángulos exteriores adyacentes tomados uno por cada vértice es de 360º.\nEl alumnado utiliza material concreto (recorte y doblado de papel) o software de geometría dinámica, propuesto por el profesorado, donde puede observar y conjeturar las propiedades del triángulo.\nEl alumnado realiza con la guía del profesorado la demostración de la propiedad de la suma de los ángulos interiores, y comprende este proceso como la generalización de todos los casos particulares. El alumnado realiza la demostración de la propiedad de la suma de los ángulos externos, con la guía del profesorado cuando sea necesario. El alumnado realiza la demostración de la última propiedad. El alumnado resuelve problemas que impliquen el conocimiento y la aplicación de las propiedades del triángulo."
+    },
+    {
+     "fila": 9,
+     "aprendizaje": "Determina las características de las rectas y puntos notables del triángulo.",
+     "tematica": "Rectas notables del triángulo:\n• Mediatriz.\n• Mediana.\n• Bisectriz.\n• Altura.\nPuntos notables de un triángulo:\n• Circuncentro.\n• Baricentro.\n• Incentro.\n• Ortocentro.",
+     "estrategiasSugeridas": "El alumnado realiza una investigación, sobre las rectas y puntos notables del triángulo. Posteriormente, en equipos realiza un organizador gráfico. El alumnado, con la guía del profesorado, realiza la construcción de las rectas y puntos notables del triángulo y comentan sus características, tomando como base las construcciones básicas con regla y compás. El alumnado resuelve problemas que incluyan las construcciones de rectas y puntos notables de un triángulo.\nEl alumnado observa que algunos puntos notables de un triángulo están alineados (Recta de Euler). Se recomienda el uso de software de geometría dinámica."
+    },
+    {
+     "fila": 10,
+     "aprendizaje": "Determina las propiedades de los polígonos.",
+     "tematica": "Polígonos:\n• Regulares.\n• Irregulares.\n• Convexos.\n• Cóncavos.\nPropiedades de los polígonos:\n• Suma de los ángulos interiores.\n• Número de triángulos al interior del polígono.\nPerímetro y área.\nFórmula de Herón.",
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre las propiedades de los polígonos. Posteriormente, elabora un organizador gráfico.\nEl alumnado construye diferentes polígonos regulares e irregulares, y con la guía del profesorado, infiere sus propiedades.\nEl alumnado resuelve problemas que incluyan las propiedades de los polígonos. El alumnado determina el área y perímetro de polígonos irregulares, mediante la descomposición en triángulos y rectángulos, aplicando la fórmula de Herón. Se recomienda que los polígonos estén sobre una cuadricula que permita identificar longitudes."
+    },
+    {
+     "fila": 11,
+     "aprendizaje": "Construye las rectas y segmentos notables de la circunferencia y describe sus características.\nComprende las fórmulas del área y perímetro de un círculo.",
+     "tematica": "Círculo y circunferencia:\n• Rectas y segmentos notables de la circunferencia.\n• Localización del centro de una circunferencia.\n• Perímetro y área del círculo.",
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre las rectas y segmentos notables de la circunferencia, posteriormente en grupo o equipo lo presenta en un organizador gráfico.\nEl alumnado realiza actividades concretas que le permita observar que el perímetro de una circunferencia es aproximadamente π d; por ejemplo, con estambre rodea un círculo, y la longitud del estambre utilizado lo compara con la longitud del diámetro.\nEl alumnado realiza actividades concretas que le permitan observar que el área de un círculo es aproximadamente π r2, a partir de la división de un círculo en la mayor cantidad de sectores posibles, y acomodándolos para aproximar un rectángulo de base π r y altura r.\nEl alumnado. con la guía del profesorado, si es factible, utiliza software de geometría dinámica, para aproximar el área y el perímetro de un círculo mediante polígonos inscritos o circunscritos.\nEl alumnado resuelve problemas relacionados con la circunferencia."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT2-U3-T01",
+     "numeracion": "3.1",
+     "titulo": "Historia de la geometría",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Historia de la geometría.",
+     "aprendizajesLiteral": "Conoce el origen de la geometría euclidiana y su sistematización.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A01",
+       "numero": 1,
+       "numeroMateria": 17,
+       "numeroGlobal": 49,
+       "texto": "Conoce el origen de la geometría euclidiana y su sistematización.",
+       "tema": "MAT2-U3-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre el origen de la geometría euclidiana, se sugiere la elaboración de una línea de tiempo, resumen, esquema o mapa conceptual. El profesorado puede complementar con una revisión del origen de la geometría euclidiana y la forma en cómo se sistematiza este conocimiento.\nResalta el papel de las mujeres en el desarrollo de la geometría euclidiana y el contexto en el que vivieron.",
+     "tituloDerivado": false,
+     "slug": "historia-de-la-geometria",
+     "archivo": "materias/mat2/u3-01-historia-de-la-geometria.html"
+    },
+    {
+     "codigo": "MAT2-U3-T02",
+     "numeracion": "3.2",
+     "titulo": "Elementos básicos de geometría plana",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Elementos básicos de geometría plana:\n• Punto.\n• Línea recta.\n• Segmento.\n• Semirrecta.\n• Ángulo.\nPunto de intersección.",
+     "aprendizajesLiteral": "Reconoce los elementos básicos de Geometría Plana y describe sus características",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A02",
+       "numero": 2,
+       "numeroMateria": 18,
+       "numeroGlobal": 50,
+       "texto": "Reconoce los elementos básicos de Geometría Plana y describe sus características",
+       "tema": "MAT2-U3-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado investiga y revisa, con la guía del profesorado, las nociones de los elementos básicos de la geometría plana.\nEl alumnado reconoce y describe en diferentes cuerpos geométricos los elementos básicos de geometría euclidiana, empleando arquitectura, prismas y rompecabezas, entre otros.\nEl alumnado describe en forma oral y escrita los elementos básicos de la geometría plana.",
+     "tituloDerivado": true,
+     "slug": "elementos-basicos-de-geometria-plana",
+     "archivo": "materias/mat2/u3-02-elementos-basicos-de-geometria-plana.html"
+    },
+    {
+     "codigo": "MAT2-U3-T03",
+     "numeracion": "3.3",
+     "titulo": "Construcciones con regla y compás",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Construcciones con regla y compás:\n• Segmentos congruentes.\n• Ángulos congruentes.\n• Mediatriz de un segmento.\n• Bisectriz de un ángulo.\n• Perpendicular a una recta dada que pasa por un punto que pertenece a ella o fuera de ella.\n• Recta paralela a otra que pasa por un punto externo dado.",
+     "aprendizajesLiteral": "Realiza las construcciones geométricas propuestas en la temática y define los conceptos asociados a las construcciones.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A03",
+       "numero": 3,
+       "numeroMateria": 19,
+       "numeroGlobal": 51,
+       "texto": "Realiza las construcciones geométricas propuestas en la temática y define los conceptos asociados a las construcciones.",
+       "tema": "MAT2-U3-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza, con la guía del profesorado, las construcciones indicadas en la temática, con regla y compás, o con otros instrumentos como doblado de papel o software.\nEl alumnado investiga y discute con la guía del profesorado sobre los conceptos asociados a las construcciones.\nEl alumnado dibuja algunas figuras geométricas, para que a partir de ésta se construya con regla y compás algunos de los elementos geométricos que la conforman.\nEl alumnado describe paso a paso cómo realizó las construcciones. El alumnado, con la guía del profesorado, construye geométricamente la distancia de un punto a una recta.",
+     "tituloDerivado": false,
+     "slug": "construcciones-con-regla-y-compas",
+     "archivo": "materias/mat2/u3-03-construcciones-con-regla-y-compas.html"
+    },
+    {
+     "codigo": "MAT2-U3-T04",
+     "numeracion": "3.4",
+     "titulo": "Ángulos: clasificación",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Ángulos\n• Clasificación de ángulos en comparación con el ángulo recto\n• Clasificación por su relación con otros:\n- Adyacentes.\n- Suplementarios.\n- Complementarios\n- Opuestos por el vértice.",
+     "aprendizajesLiteral": "Clasifica los ángulos por su medida y su relación con otros.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A04",
+       "numero": 4,
+       "numeroMateria": 20,
+       "numeroGlobal": 52,
+       "texto": "Clasifica los ángulos por su medida y su relación con otros.",
+       "tema": "MAT2-U3-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, retomando la construcción de la perpendicular, define el ángulo recto y como consecuencia comprende qué es el ángulo agudo, obtuso y llano. El alumnado construye el ángulo recto utilizando las definiciones vistas anteriormente, y como consecuencia comprende el ángulo agudo y obtuso. El alumnado investiga sobre la clasificación de los ángulos y la discute en equipo o en grupo con la guía del profesorado.\nEl alumnado discute contextos relacionados a arquitectura, astronomía y pintura, entre otros, donde se presentan los distintos tipos de ángulos.",
+     "tituloDerivado": true,
+     "slug": "angulos-clasificacion",
+     "archivo": "materias/mat2/u3-04-angulos-clasificacion.html"
+    },
+    {
+     "codigo": "MAT2-U3-T05",
+     "numeracion": "3.5",
+     "titulo": "Ángulos entre rectas paralelas cortadas por una transversal",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Ángulos:\n• Internos.\n• Externos.\n• Alternos internos.\n• Alternos externos.\n• Correspondientes.\n• Colaterales.\nTeorema de las rectas paralelas y su inverso.",
+     "aprendizajesLiteral": "Conoce e identifica los ángulos que se forman entre dos rectas paralelas cortadas por una transversal.\nComprende el teorema de las rectas paralelas y su inverso.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A05",
+       "numero": 5,
+       "numeroMateria": 21,
+       "numeroGlobal": 53,
+       "texto": "Conoce e identifica los ángulos que se forman entre dos rectas paralelas cortadas por una transversal.",
+       "tema": "MAT2-U3-T05"
+      },
+      {
+       "codigo": "MAT2-U3-A06",
+       "numero": 6,
+       "numeroMateria": 22,
+       "numeroGlobal": 54,
+       "texto": "Comprende el teorema de las rectas paralelas y su inverso.",
+       "tema": "MAT2-U3-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, traza dos rectas no paralelas y la transversal e identifica los ángulos formados. Posteriormente traza y discute el caso de las paralelas. Concluye que en el caso que dos rectas paralelas sean cortadas por una transversal, los ángulos alternos internos, alternos externos y correspondientes son congruentes.\nEl alumnado analiza algunas construcciones propuestas por el profesorado, donde se muestren las medidas de los ángulos y determina si las rectas son paralelas.\nEl alumnado, apoyándose de un software dinámico, explora distintas situaciones para concluir que se satisface el inverso. El alumnado resuelve una serie de ejercicios algebraicos donde determina y completa la medida de los ángulos faltantes utilizando el teorema de las rectas paralelas.\nEl alumnado, con la guía del profesorado, resuelve problemas de contexto, donde requiere reconocer paralelas cortadas por una transversal.",
+     "tituloDerivado": true,
+     "slug": "angulos-entre-rectas-paralelas-cortadas-por-una-transversal",
+     "archivo": "materias/mat2/u3-05-angulos-entre-rectas-paralelas-cortadas-por-una-transversal.html"
+    },
+    {
+     "codigo": "MAT2-U3-T06",
+     "numeracion": "3.6",
+     "titulo": "Clasificación de los triángulos",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Clasificación de los triángulos:\nPor sus lados\n• Equilátero.\n• Isósceles.\n• Escaleno.\nPor sus ángulos\n• Oblicuángulo.\n- Acutángulo.\n- Obtusángulo.\nRectángulo.",
+     "aprendizajesLiteral": "Clasifica triángulos con base en sus lados y ángulos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A07",
+       "numero": 7,
+       "numeroMateria": 23,
+       "numeroGlobal": 55,
+       "texto": "Clasifica triángulos con base en sus lados y ángulos.",
+       "tema": "MAT2-U3-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre la clasificación y definiciones de triángulos según sus lados y ángulos. Posteriormente, de forma grupal, realiza un cuadro sinóptico.\nEl alumnado realiza la construcción de diferentes triángulos con regla y compás a partir de la longitud de los tres lados, comenta las características de los triángulos construidos y los clasifica.\nEl alumnado construye triángulos con regla y compás, que cumplan con determinadas características.",
+     "tituloDerivado": false,
+     "slug": "clasificacion-de-los-triangulos",
+     "archivo": "materias/mat2/u3-06-clasificacion-de-los-triangulos.html"
+    },
+    {
+     "codigo": "MAT2-U3-T07",
+     "numeracion": "3.7",
+     "titulo": "Desigualdad del triángulo",
+     "bloque": null,
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "Desigualdad del triángulo.",
+     "aprendizajesLiteral": "Explica en qué casos es posible construir un triángulo, a partir de tres segmentos dados.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A08",
+       "numero": 8,
+       "numeroMateria": 24,
+       "numeroGlobal": 56,
+       "texto": "Explica en qué casos es posible construir un triángulo, a partir de tres segmentos dados.",
+       "tema": "MAT2-U3-T07"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, intenta construir triángulos dados tres segmentos de recta, con el fin de determinar las condiciones que hacen posible su construcción e infiere la desigualdad del triángulo.",
+     "tituloDerivado": false,
+     "slug": "desigualdad-del-triangulo",
+     "archivo": "materias/mat2/u3-07-desigualdad-del-triangulo.html"
+    },
+    {
+     "codigo": "MAT2-U3-T08",
+     "numeracion": "3.8",
+     "titulo": "Propiedades del triángulo",
+     "bloque": null,
+     "filas": [
+      8
+     ],
+     "tematicaLiteral": "Propiedades del triángulo:\n• Suma de los ángulos interiores.\n• Suma de los ángulos exteriores.\n• Suma de dos ángulos interiores.",
+     "aprendizajesLiteral": "Demuestra las propiedades entre los ángulos de un triángulo.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A09",
+       "numero": 9,
+       "numeroMateria": 25,
+       "numeroGlobal": 57,
+       "texto": "Demuestra las propiedades entre los ángulos de un triángulo.",
+       "tema": "MAT2-U3-T08"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado puede utilizar material concreto (recorte y doblado de papel), para que el alumnado muestre algunas propiedades del triángulo y las justifique a partir de aprendizajes previos. Mostrar que la suma de los ángulos interiores del triángulo es 180º, la suma de los ángulos exteriores adyacentes tomados uno por cada vértice es de 360º.\nEl alumnado utiliza material concreto (recorte y doblado de papel) o software de geometría dinámica, propuesto por el profesorado, donde puede observar y conjeturar las propiedades del triángulo.\nEl alumnado realiza con la guía del profesorado la demostración de la propiedad de la suma de los ángulos interiores, y comprende este proceso como la generalización de todos los casos particulares. El alumnado realiza la demostración de la propiedad de la suma de los ángulos externos, con la guía del profesorado cuando sea necesario. El alumnado realiza la demostración de la última propiedad. El alumnado resuelve problemas que impliquen el conocimiento y la aplicación de las propiedades del triángulo.",
+     "tituloDerivado": false,
+     "slug": "propiedades-del-triangulo",
+     "archivo": "materias/mat2/u3-08-propiedades-del-triangulo.html"
+    },
+    {
+     "codigo": "MAT2-U3-T09",
+     "numeracion": "3.9",
+     "titulo": "Rectas notables del triángulo",
+     "bloque": null,
+     "filas": [
+      9
+     ],
+     "tematicaLiteral": "Rectas notables del triángulo:\n• Mediatriz.\n• Mediana.\n• Bisectriz.\n• Altura.\nPuntos notables de un triángulo:\n• Circuncentro.\n• Baricentro.\n• Incentro.\n• Ortocentro.",
+     "aprendizajesLiteral": "Determina las características de las rectas y puntos notables del triángulo.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A10",
+       "numero": 10,
+       "numeroMateria": 26,
+       "numeroGlobal": 58,
+       "texto": "Determina las características de las rectas y puntos notables del triángulo.",
+       "tema": "MAT2-U3-T09"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza una investigación, sobre las rectas y puntos notables del triángulo. Posteriormente, en equipos realiza un organizador gráfico. El alumnado, con la guía del profesorado, realiza la construcción de las rectas y puntos notables del triángulo y comentan sus características, tomando como base las construcciones básicas con regla y compás. El alumnado resuelve problemas que incluyan las construcciones de rectas y puntos notables de un triángulo.\nEl alumnado observa que algunos puntos notables de un triángulo están alineados (Recta de Euler). Se recomienda el uso de software de geometría dinámica.",
+     "tituloDerivado": false,
+     "slug": "rectas-notables-del-triangulo",
+     "archivo": "materias/mat2/u3-09-rectas-notables-del-triangulo.html"
+    },
+    {
+     "codigo": "MAT2-U3-T10",
+     "numeracion": "3.10",
+     "titulo": "Polígonos",
+     "bloque": null,
+     "filas": [
+      10
+     ],
+     "tematicaLiteral": "Polígonos:\n• Regulares.\n• Irregulares.\n• Convexos.\n• Cóncavos.\nPropiedades de los polígonos:\n• Suma de los ángulos interiores.\n• Número de triángulos al interior del polígono.\nPerímetro y área.\nFórmula de Herón.",
+     "aprendizajesLiteral": "Determina las propiedades de los polígonos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A11",
+       "numero": 11,
+       "numeroMateria": 27,
+       "numeroGlobal": 59,
+       "texto": "Determina las propiedades de los polígonos.",
+       "tema": "MAT2-U3-T10"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre las propiedades de los polígonos. Posteriormente, elabora un organizador gráfico.\nEl alumnado construye diferentes polígonos regulares e irregulares, y con la guía del profesorado, infiere sus propiedades.\nEl alumnado resuelve problemas que incluyan las propiedades de los polígonos. El alumnado determina el área y perímetro de polígonos irregulares, mediante la descomposición en triángulos y rectángulos, aplicando la fórmula de Herón. Se recomienda que los polígonos estén sobre una cuadricula que permita identificar longitudes.",
+     "tituloDerivado": false,
+     "slug": "poligonos",
+     "archivo": "materias/mat2/u3-10-poligonos.html"
+    },
+    {
+     "codigo": "MAT2-U3-T11",
+     "numeracion": "3.11",
+     "titulo": "Círculo y circunferencia",
+     "bloque": null,
+     "filas": [
+      11
+     ],
+     "tematicaLiteral": "Círculo y circunferencia:\n• Rectas y segmentos notables de la circunferencia.\n• Localización del centro de una circunferencia.\n• Perímetro y área del círculo.",
+     "aprendizajesLiteral": "Construye las rectas y segmentos notables de la circunferencia y describe sus características.\nComprende las fórmulas del área y perímetro de un círculo.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U3-A12",
+       "numero": 12,
+       "numeroMateria": 28,
+       "numeroGlobal": 60,
+       "texto": "Construye las rectas y segmentos notables de la circunferencia y describe sus características.",
+       "tema": "MAT2-U3-T11"
+      },
+      {
+       "codigo": "MAT2-U3-A13",
+       "numero": 13,
+       "numeroMateria": 29,
+       "numeroGlobal": 61,
+       "texto": "Comprende las fórmulas del área y perímetro de un círculo.",
+       "tema": "MAT2-U3-T11"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre las rectas y segmentos notables de la circunferencia, posteriormente en grupo o equipo lo presenta en un organizador gráfico.\nEl alumnado realiza actividades concretas que le permita observar que el perímetro de una circunferencia es aproximadamente π d; por ejemplo, con estambre rodea un círculo, y la longitud del estambre utilizado lo compara con la longitud del diámetro.\nEl alumnado realiza actividades concretas que le permitan observar que el área de un círculo es aproximadamente π r2, a partir de la división de un círculo en la mayor cantidad de sectores posibles, y acomodándolos para aproximar un rectángulo de base π r y altura r.\nEl alumnado. con la guía del profesorado, si es factible, utiliza software de geometría dinámica, para aproximar el área y el perímetro de un círculo mediante polígonos inscritos o circunscritos.\nEl alumnado resuelve problemas relacionados con la circunferencia.",
+     "tituloDerivado": false,
+     "slug": "circulo-y-circunferencia",
+     "archivo": "materias/mat2/u3-11-circulo-y-circunferencia.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 3,
+   "numeroGlobal": 7,
+   "numeroTemas": 11,
+   "numeroAprendizajes": 13
+  },
+  {
+   "codigo": "MAT2-U4",
+   "numero": 4,
+   "titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+   "horas": "25 hrs.",
+   "proposito": "Al finalizar la unidad el alumnado:\nAplicará los conceptos de congruencia, semejanza, el teorema de Tales y el teorema de Pitágoras en la resolución de problemas. Asimismo, argumentará sobre la validez de algunas afirmaciones geométricas y procesos en la resolución de problemas.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Comprende el concepto de congruencia de figuras geométricas.\nUtiliza correctamente la notación propia de la congruencia.\nReconoce la congruencia entre figuras a partir de la comparación de los elementos correspondientes.",
+     "tematica": "Congruencia de triángulos:\n• Concepto de congruencia\n• Notación.",
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre la congruencia entre figuras. El alumnado busca e identifica figuras en diferentes contextos que se ajusten al concepto de congruencia; por ejemplo, en las artes, construcciones, rompecabezas de figuras, etcétera, y se discute en el salón de clases en forma grupal.\nEl alumnado, con la guía del profesorado, y con base en la investigación, propone la definición de congruencia entre triángulos. El alumnado realiza actividades de identificación de triángulos congruentes con base en la definición."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Reconoce empíricamente la validez de los criterios de la congruencia de triángulos.",
+     "tematica": "Criterios de congruencia de triángulos:\n• LAL\n• LLL\n• ALA.",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, propone los criterios de congruencia entre triángulos a partir de la revisión de distintos ejemplos. El alumnado, con la guía del profesorado, analiza varios triángulos y establece las condiciones mínimas para establecer los criterios de congruencia de triángulos.\nEl profesorado utiliza contraejemplos para refutar enunciados falsos, por ejemplo, LLA."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Argumenta la validez de algunas construcciones geométricas.\nArgumenta la validez de algunas afirmaciones.",
+     "tematica": "Construcciones de:\n• Bisectriz de un ángulo.\n• Mediatriz de un segmento.\n• Perpendicular a una recta.\n• Altura de un triángulo isósceles Teorema del triángulo isósceles y su recíproco.\nPropiedades del triángulo isósceles.",
+     "estrategiasSugeridas": "El profesorado sugiere el uso de congruencia de triángulos para justificar las construcciones señaladas en la temática.\nEl alumnado demuestra con la guía del profesorado las propiedades del triángulo isósceles: los ángulos adyacentes a la base son congruentes, la altura y la mediana de la base coinciden, la bisectriz del ángulo formado por los lados congruentes corta al lado opuesto en su punto medio."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Resuelve problemas aplicando los criterios de congruencia de triángulos.",
+     "tematica": "Problemas que involucran congruencia de triángulos.",
+     "estrategiasSugeridas": "El profesorado sugiere algunas estrategias para la resolución de problemas. El alumnado resuelve una serie de ejercicios de medidas de lados faltantes utilizando congruencia.\nEl alumnado resuelve problemas de contexto utilizando el concepto de congruencia de triángulos."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Comprende el concepto de semejanza.\nUtiliza correctamente la notación propia de la semejanza.\nIdentifica cuándo dos figuras son semejantes.",
+     "tematica": "Semejanza:\n• Concepto de semejanza\n• Notación.",
+     "estrategiasSugeridas": "Dirigido por el profesorado, el alumnado participa en una lluvia de ideas o discusión sobre cómo se relaciona semejanza y congruencia, viendo incluso la congruencia como caso particular de la semejanza, auxiliándose de modelos a escala como mapas, maquetas, planos, fotos y software de geometría dinámica, entre otros. Con la finalidad de definir de manera intuitiva el concepto de semejanza, además de establecer la notación adecuada. El alumnado explica de forma oral y escrita lo que deben cumplir estas figuras para ser semejantes."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Reconoce cuándo dos triángulos son semejantes con base en la definición.",
+     "tematica": "Semejanza de triángulos.",
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre la semejanza entre triángulos. El alumnado, con la guía del profesorado y con base en la investigación, propone la definición de semejanza de triángulos. El alumnado realiza actividades de identificación de triángulos semejantes con base en la definición."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Reconoce empíricamente la validez de los criterios de semejanza.",
+     "tematica": "Criterios de semejanza de triángulos:\n• LLA.\n• LAL.\n• AA.",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, propone los criterios de semejanza entre triángulos, a partir de la revisión de distintos ejemplos. Con la guía del profesorado, el alumnado analiza varios triángulos y establece las condiciones mínimas para la semejanza, los criterios de semejanza. El profesorado utiliza contraejemplos para refutar enunciados falsos, por ejemplo, LLA."
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "Calcula perímetros y áreas en triángulos semejantes y la razón entre ellos.",
+     "tematica": "Razón entre perímetros y entre áreas de triángulos semejantes.",
+     "estrategiasSugeridas": "El alumnado resuelve ejercicios de triángulos semejantes; dadas las razones de semejanza, las compara con las razones de perímetros y de áreas para buscar un patrón en los resultados obtenidos, con la guía del profesorado."
+    },
+    {
+     "fila": 9,
+     "aprendizaje": "Resuelve problemas aplicando los criterios de semejanza de triángulos.",
+     "tematica": "Problemas de aplicación que involucran semejanza de triángulos.",
+     "estrategiasSugeridas": "El alumnado realiza actividades de resolución de problemas propuestas por el profesorado, que involucren identificación de segmentos proporcionales y ángulos congruentes en figuras semejantes.\nEl alumnado resuelve una serie de ejercicios de medidas inaccesibles utilizando semejanza.\nEl alumnado resuelve problemas utilizando el concepto de semejanza."
+    },
+    {
+     "fila": 10,
+     "aprendizaje": "Deduce el teorema de Tales.\nInfiere el recíproco del teorema de Tales.",
+     "tematica": "Teorema de Tales.\nRecíproco del teorema de Tales.",
+     "estrategiasSugeridas": "El alumnado indaga sobre la vida de Tales de Mileto y su contexto. El alumnado, con la guía del profesorado, infiere el teorema de Tales a partir de la construcción de dos rectas paralelas cortadas por dos secantes no paralelas. Esto lo puede llevar a cabo en forma individual, por equipo y/o grupal.\nEl alumnado, a partir de la semejanza de triángulos, deduce el teorema de Tales.\nEl alumnado plantea y resuelve problemas con la guía del profesorado, donde utiliza el teorema de Tales.\nEl profesorado orienta al alumnado para que utilice el teorema de Tales en la división de un segmento en n partes iguales.\nEl alumnado trabaja con actividades propuestas por el profesorado, para verificar la proporción entre segmentos resultantes del corte de una secante a tres o más rectas, para inferir que las rectas son paralelas entre sí."
+    },
+    {
+     "fila": 11,
+     "aprendizaje": "Deduce el teorema de Pitágoras.\nPrueba el teorema de Pitágoras y su recíproco desde el punto de vista geométrico y algebraico.",
+     "tematica": "Teorema de Pitágoras. Recíproco de teorema de Pitágoras.",
+     "estrategiasSugeridas": "El alumnado indaga sobre la vida de Pitágoras y su contexto. El alumnado realiza varias construcciones de cuadrados sobre los lados de un triángulo rectángulo donde se obtienen las áreas, para conjeturar el teorema de Pitágoras y su recíproco.\nEl alumnado construye triángulos rectángulos, con ayuda de regla y compás, posteriormente mide los lados y comprueba que se cumple el teorema de Pitágoras.\nCon la guía del profesorado, el alumnado plantea y resuelve problemas donde utiliza el teorema de Pitágoras.\nEl alumnado, con la guía del profesorado, realiza una demostración del teorema de Pitágoras e investiga otras, para su discusión. El alumnado enuncia el teorema de Pitágoras y es capaz de aplicarlo a diferentes triángulos rectángulos, esto puede ser en forma individual, por equipo o grupal, haciendo énfasis en que se enuncie completo. El alumnado construye triángulos que satisfacen el teorema de Pitágoras y verifica que son triángulos rectángulos.\nEl alumnado trabaja con ternas de valores propuestas por el profesorado, correspondientes a longitudes de los lados de triángulos, donde comprueba si satisfacen el teorema de Pitágoras y de ser así, enunciar su reciproco."
+    },
+    {
+     "fila": 12,
+     "aprendizaje": "Resuelve problemas aplicando los conceptos previos.",
+     "tematica": "Problemas de longitudes y áreas que involucran congruencia, semejanza, teorema de Tales y teorema de Pitágoras. Teorema de la altura de un triángulo rectángulo.",
+     "estrategiasSugeridas": "El alumnado realiza actividades de resolución de problemas, aplicando los conceptos previos propuestos por el profesorado."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT2-U4-T01",
+     "numeracion": "4.1",
+     "titulo": "Congruencia de triángulos",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Congruencia de triángulos:\n• Concepto de congruencia\n• Notación.",
+     "aprendizajesLiteral": "Comprende el concepto de congruencia de figuras geométricas.\nUtiliza correctamente la notación propia de la congruencia.\nReconoce la congruencia entre figuras a partir de la comparación de los elementos correspondientes.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A01",
+       "numero": 1,
+       "numeroMateria": 30,
+       "numeroGlobal": 62,
+       "texto": "Comprende el concepto de congruencia de figuras geométricas.",
+       "tema": "MAT2-U4-T01"
+      },
+      {
+       "codigo": "MAT2-U4-A02",
+       "numero": 2,
+       "numeroMateria": 31,
+       "numeroGlobal": 63,
+       "texto": "Utiliza correctamente la notación propia de la congruencia.",
+       "tema": "MAT2-U4-T01"
+      },
+      {
+       "codigo": "MAT2-U4-A03",
+       "numero": 3,
+       "numeroMateria": 32,
+       "numeroGlobal": 64,
+       "texto": "Reconoce la congruencia entre figuras a partir de la comparación de los elementos correspondientes.",
+       "tema": "MAT2-U4-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre la congruencia entre figuras. El alumnado busca e identifica figuras en diferentes contextos que se ajusten al concepto de congruencia; por ejemplo, en las artes, construcciones, rompecabezas de figuras, etcétera, y se discute en el salón de clases en forma grupal.\nEl alumnado, con la guía del profesorado, y con base en la investigación, propone la definición de congruencia entre triángulos. El alumnado realiza actividades de identificación de triángulos congruentes con base en la definición.",
+     "tituloDerivado": false,
+     "slug": "congruencia-de-triangulos",
+     "archivo": "materias/mat2/u4-01-congruencia-de-triangulos.html"
+    },
+    {
+     "codigo": "MAT2-U4-T02",
+     "numeracion": "4.2",
+     "titulo": "Criterios de congruencia de triángulos",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Criterios de congruencia de triángulos:\n• LAL\n• LLL\n• ALA.",
+     "aprendizajesLiteral": "Reconoce empíricamente la validez de los criterios de la congruencia de triángulos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A04",
+       "numero": 4,
+       "numeroMateria": 33,
+       "numeroGlobal": 65,
+       "texto": "Reconoce empíricamente la validez de los criterios de la congruencia de triángulos.",
+       "tema": "MAT2-U4-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, propone los criterios de congruencia entre triángulos a partir de la revisión de distintos ejemplos. El alumnado, con la guía del profesorado, analiza varios triángulos y establece las condiciones mínimas para establecer los criterios de congruencia de triángulos.\nEl profesorado utiliza contraejemplos para refutar enunciados falsos, por ejemplo, LLA.",
+     "tituloDerivado": false,
+     "slug": "criterios-de-congruencia-de-triangulos",
+     "archivo": "materias/mat2/u4-02-criterios-de-congruencia-de-triangulos.html"
+    },
+    {
+     "codigo": "MAT2-U4-T03",
+     "numeracion": "4.3",
+     "titulo": "Construcciones geométricas y triángulo isósceles",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Construcciones de:\n• Bisectriz de un ángulo.\n• Mediatriz de un segmento.\n• Perpendicular a una recta.\n• Altura de un triángulo isósceles Teorema del triángulo isósceles y su recíproco.\nPropiedades del triángulo isósceles.",
+     "aprendizajesLiteral": "Argumenta la validez de algunas construcciones geométricas.\nArgumenta la validez de algunas afirmaciones.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A05",
+       "numero": 5,
+       "numeroMateria": 34,
+       "numeroGlobal": 66,
+       "texto": "Argumenta la validez de algunas construcciones geométricas.",
+       "tema": "MAT2-U4-T03"
+      },
+      {
+       "codigo": "MAT2-U4-A06",
+       "numero": 6,
+       "numeroMateria": 35,
+       "numeroGlobal": 67,
+       "texto": "Argumenta la validez de algunas afirmaciones.",
+       "tema": "MAT2-U4-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado sugiere el uso de congruencia de triángulos para justificar las construcciones señaladas en la temática.\nEl alumnado demuestra con la guía del profesorado las propiedades del triángulo isósceles: los ángulos adyacentes a la base son congruentes, la altura y la mediana de la base coinciden, la bisectriz del ángulo formado por los lados congruentes corta al lado opuesto en su punto medio.",
+     "tituloDerivado": true,
+     "slug": "construcciones-geometricas-y-triangulo-isosceles",
+     "archivo": "materias/mat2/u4-03-construcciones-geometricas-y-triangulo-isosceles.html"
+    },
+    {
+     "codigo": "MAT2-U4-T04",
+     "numeracion": "4.4",
+     "titulo": "Problemas que involucran congruencia de triángulos",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Problemas que involucran congruencia de triángulos.",
+     "aprendizajesLiteral": "Resuelve problemas aplicando los criterios de congruencia de triángulos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A07",
+       "numero": 7,
+       "numeroMateria": 36,
+       "numeroGlobal": 68,
+       "texto": "Resuelve problemas aplicando los criterios de congruencia de triángulos.",
+       "tema": "MAT2-U4-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El profesorado sugiere algunas estrategias para la resolución de problemas. El alumnado resuelve una serie de ejercicios de medidas de lados faltantes utilizando congruencia.\nEl alumnado resuelve problemas de contexto utilizando el concepto de congruencia de triángulos.",
+     "tituloDerivado": false,
+     "slug": "problemas-que-involucran-congruencia-de-triangulos",
+     "archivo": "materias/mat2/u4-04-problemas-que-involucran-congruencia-de-triangulos.html"
+    },
+    {
+     "codigo": "MAT2-U4-T05",
+     "numeracion": "4.5",
+     "titulo": "Semejanza",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Semejanza:\n• Concepto de semejanza\n• Notación.",
+     "aprendizajesLiteral": "Comprende el concepto de semejanza.\nUtiliza correctamente la notación propia de la semejanza.\nIdentifica cuándo dos figuras son semejantes.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A08",
+       "numero": 8,
+       "numeroMateria": 37,
+       "numeroGlobal": 69,
+       "texto": "Comprende el concepto de semejanza.",
+       "tema": "MAT2-U4-T05"
+      },
+      {
+       "codigo": "MAT2-U4-A09",
+       "numero": 9,
+       "numeroMateria": 38,
+       "numeroGlobal": 70,
+       "texto": "Utiliza correctamente la notación propia de la semejanza.",
+       "tema": "MAT2-U4-T05"
+      },
+      {
+       "codigo": "MAT2-U4-A10",
+       "numero": 10,
+       "numeroMateria": 39,
+       "numeroGlobal": 71,
+       "texto": "Identifica cuándo dos figuras son semejantes.",
+       "tema": "MAT2-U4-T05"
+      }
+     ],
+     "estrategiasSugeridas": "Dirigido por el profesorado, el alumnado participa en una lluvia de ideas o discusión sobre cómo se relaciona semejanza y congruencia, viendo incluso la congruencia como caso particular de la semejanza, auxiliándose de modelos a escala como mapas, maquetas, planos, fotos y software de geometría dinámica, entre otros. Con la finalidad de definir de manera intuitiva el concepto de semejanza, además de establecer la notación adecuada. El alumnado explica de forma oral y escrita lo que deben cumplir estas figuras para ser semejantes.",
+     "tituloDerivado": false,
+     "slug": "semejanza",
+     "archivo": "materias/mat2/u4-05-semejanza.html"
+    },
+    {
+     "codigo": "MAT2-U4-T06",
+     "numeracion": "4.6",
+     "titulo": "Semejanza de triángulos",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Semejanza de triángulos.",
+     "aprendizajesLiteral": "Reconoce cuándo dos triángulos son semejantes con base en la definición.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A11",
+       "numero": 11,
+       "numeroMateria": 40,
+       "numeroGlobal": 72,
+       "texto": "Reconoce cuándo dos triángulos son semejantes con base en la definición.",
+       "tema": "MAT2-U4-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza una investigación sobre la semejanza entre triángulos. El alumnado, con la guía del profesorado y con base en la investigación, propone la definición de semejanza de triángulos. El alumnado realiza actividades de identificación de triángulos semejantes con base en la definición.",
+     "tituloDerivado": false,
+     "slug": "semejanza-de-triangulos",
+     "archivo": "materias/mat2/u4-06-semejanza-de-triangulos.html"
+    },
+    {
+     "codigo": "MAT2-U4-T07",
+     "numeracion": "4.7",
+     "titulo": "Criterios de semejanza de triángulos",
+     "bloque": null,
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "Criterios de semejanza de triángulos:\n• LLA.\n• LAL.\n• AA.",
+     "aprendizajesLiteral": "Reconoce empíricamente la validez de los criterios de semejanza.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A12",
+       "numero": 12,
+       "numeroMateria": 41,
+       "numeroGlobal": 73,
+       "texto": "Reconoce empíricamente la validez de los criterios de semejanza.",
+       "tema": "MAT2-U4-T07"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, propone los criterios de semejanza entre triángulos, a partir de la revisión de distintos ejemplos. Con la guía del profesorado, el alumnado analiza varios triángulos y establece las condiciones mínimas para la semejanza, los criterios de semejanza. El profesorado utiliza contraejemplos para refutar enunciados falsos, por ejemplo, LLA.",
+     "tituloDerivado": false,
+     "slug": "criterios-de-semejanza-de-triangulos",
+     "archivo": "materias/mat2/u4-07-criterios-de-semejanza-de-triangulos.html"
+    },
+    {
+     "codigo": "MAT2-U4-T08",
+     "numeracion": "4.8",
+     "titulo": "Razón entre perímetros y entre áreas de triángulos semejantes",
+     "bloque": null,
+     "filas": [
+      8
+     ],
+     "tematicaLiteral": "Razón entre perímetros y entre áreas de triángulos semejantes.",
+     "aprendizajesLiteral": "Calcula perímetros y áreas en triángulos semejantes y la razón entre ellos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A13",
+       "numero": 13,
+       "numeroMateria": 42,
+       "numeroGlobal": 74,
+       "texto": "Calcula perímetros y áreas en triángulos semejantes y la razón entre ellos.",
+       "tema": "MAT2-U4-T08"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado resuelve ejercicios de triángulos semejantes; dadas las razones de semejanza, las compara con las razones de perímetros y de áreas para buscar un patrón en los resultados obtenidos, con la guía del profesorado.",
+     "tituloDerivado": false,
+     "slug": "razon-entre-perimetros-y-entre-areas-de-triangulos",
+     "archivo": "materias/mat2/u4-08-razon-entre-perimetros-y-entre-areas-de-triangulos.html"
+    },
+    {
+     "codigo": "MAT2-U4-T09",
+     "numeracion": "4.9",
+     "titulo": "Problemas de aplicación que involucran semejanza de triángulos",
+     "bloque": null,
+     "filas": [
+      9
+     ],
+     "tematicaLiteral": "Problemas de aplicación que involucran semejanza de triángulos.",
+     "aprendizajesLiteral": "Resuelve problemas aplicando los criterios de semejanza de triángulos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A14",
+       "numero": 14,
+       "numeroMateria": 43,
+       "numeroGlobal": 75,
+       "texto": "Resuelve problemas aplicando los criterios de semejanza de triángulos.",
+       "tema": "MAT2-U4-T09"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza actividades de resolución de problemas propuestas por el profesorado, que involucren identificación de segmentos proporcionales y ángulos congruentes en figuras semejantes.\nEl alumnado resuelve una serie de ejercicios de medidas inaccesibles utilizando semejanza.\nEl alumnado resuelve problemas utilizando el concepto de semejanza.",
+     "tituloDerivado": true,
+     "slug": "problemas-de-aplicacion-que-involucran-semejanza",
+     "archivo": "materias/mat2/u4-09-problemas-de-aplicacion-que-involucran-semejanza.html"
+    },
+    {
+     "codigo": "MAT2-U4-T10",
+     "numeracion": "4.10",
+     "titulo": "Teorema de Tales",
+     "bloque": null,
+     "filas": [
+      10
+     ],
+     "tematicaLiteral": "Teorema de Tales.\nRecíproco del teorema de Tales.",
+     "aprendizajesLiteral": "Deduce el teorema de Tales.\nInfiere el recíproco del teorema de Tales.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A15",
+       "numero": 15,
+       "numeroMateria": 44,
+       "numeroGlobal": 76,
+       "texto": "Deduce el teorema de Tales.",
+       "tema": "MAT2-U4-T10"
+      },
+      {
+       "codigo": "MAT2-U4-A16",
+       "numero": 16,
+       "numeroMateria": 45,
+       "numeroGlobal": 77,
+       "texto": "Infiere el recíproco del teorema de Tales.",
+       "tema": "MAT2-U4-T10"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado indaga sobre la vida de Tales de Mileto y su contexto. El alumnado, con la guía del profesorado, infiere el teorema de Tales a partir de la construcción de dos rectas paralelas cortadas por dos secantes no paralelas. Esto lo puede llevar a cabo en forma individual, por equipo y/o grupal.\nEl alumnado, a partir de la semejanza de triángulos, deduce el teorema de Tales.\nEl alumnado plantea y resuelve problemas con la guía del profesorado, donde utiliza el teorema de Tales.\nEl profesorado orienta al alumnado para que utilice el teorema de Tales en la división de un segmento en n partes iguales.\nEl alumnado trabaja con actividades propuestas por el profesorado, para verificar la proporción entre segmentos resultantes del corte de una secante a tres o más rectas, para inferir que las rectas son paralelas entre sí.",
+     "tituloDerivado": false,
+     "slug": "teorema-de-tales",
+     "archivo": "materias/mat2/u4-10-teorema-de-tales.html"
+    },
+    {
+     "codigo": "MAT2-U4-T11",
+     "numeracion": "4.11",
+     "titulo": "Teorema de Pitágoras y su recíproco",
+     "bloque": null,
+     "filas": [
+      11
+     ],
+     "tematicaLiteral": "Teorema de Pitágoras. Recíproco de teorema de Pitágoras.",
+     "aprendizajesLiteral": "Deduce el teorema de Pitágoras.\nPrueba el teorema de Pitágoras y su recíproco desde el punto de vista geométrico y algebraico.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A17",
+       "numero": 17,
+       "numeroMateria": 46,
+       "numeroGlobal": 78,
+       "texto": "Deduce el teorema de Pitágoras.",
+       "tema": "MAT2-U4-T11"
+      },
+      {
+       "codigo": "MAT2-U4-A18",
+       "numero": 18,
+       "numeroMateria": 47,
+       "numeroGlobal": 79,
+       "texto": "Prueba el teorema de Pitágoras y su recíproco desde el punto de vista geométrico y algebraico.",
+       "tema": "MAT2-U4-T11"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado indaga sobre la vida de Pitágoras y su contexto. El alumnado realiza varias construcciones de cuadrados sobre los lados de un triángulo rectángulo donde se obtienen las áreas, para conjeturar el teorema de Pitágoras y su recíproco.\nEl alumnado construye triángulos rectángulos, con ayuda de regla y compás, posteriormente mide los lados y comprueba que se cumple el teorema de Pitágoras.\nCon la guía del profesorado, el alumnado plantea y resuelve problemas donde utiliza el teorema de Pitágoras.\nEl alumnado, con la guía del profesorado, realiza una demostración del teorema de Pitágoras e investiga otras, para su discusión. El alumnado enuncia el teorema de Pitágoras y es capaz de aplicarlo a diferentes triángulos rectángulos, esto puede ser en forma individual, por equipo o grupal, haciendo énfasis en que se enuncie completo. El alumnado construye triángulos que satisfacen el teorema de Pitágoras y verifica que son triángulos rectángulos.\nEl alumnado trabaja con ternas de valores propuestas por el profesorado, correspondientes a longitudes de los lados de triángulos, donde comprueba si satisfacen el teorema de Pitágoras y de ser así, enunciar su reciproco.",
+     "tituloDerivado": true,
+     "slug": "teorema-de-pitagoras-y-su-reciproco",
+     "archivo": "materias/mat2/u4-11-teorema-de-pitagoras-y-su-reciproco.html"
+    },
+    {
+     "codigo": "MAT2-U4-T12",
+     "numeracion": "4.12",
+     "titulo": "Problemas de longitudes y áreas (congruencia, semejanza, Tales, Pitágoras)",
+     "bloque": null,
+     "filas": [
+      12
+     ],
+     "tematicaLiteral": "Problemas de longitudes y áreas que involucran congruencia, semejanza, teorema de Tales y teorema de Pitágoras. Teorema de la altura de un triángulo rectángulo.",
+     "aprendizajesLiteral": "Resuelve problemas aplicando los conceptos previos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT2-U4-A19",
+       "numero": 19,
+       "numeroMateria": 48,
+       "numeroGlobal": 80,
+       "texto": "Resuelve problemas aplicando los conceptos previos.",
+       "tema": "MAT2-U4-T12"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza actividades de resolución de problemas, aplicando los conceptos previos propuestos por el profesorado.",
+     "tituloDerivado": true,
+     "slug": "problemas-de-longitudes-y-areas-congruencia-semejanza-tales",
+     "archivo": "materias/mat2/u4-12-problemas-de-longitudes-y-areas-congruencia-semejanza-tales.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 4,
+   "numeroGlobal": 8,
+   "numeroTemas": 12,
+   "numeroAprendizajes": 19
+  }
+ ],
+ "orden": 2,
+ "numeroUnidades": 4,
+ "numeroAprendizajes": 48,
+ "carpeta": "mat2"
+}

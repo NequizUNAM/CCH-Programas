@@ -1,0 +1,936 @@
+{
+ "proyecto": "0056 Pagina Web CCH",
+ "programa": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+ "escuela": "ENCCH-UNAM, Plantel Oriente",
+ "autor": "Pedro Ernesto Nequiz Medina (NEQUIZ)",
+ "nomenclatura": "Código interno ASIG-U{unidad}-T{tema:02d} (uso interno: JSON, data-*; nunca visible al alumnado). Numeración visible {unidad}.{consecutivo}. Tema = renglón de la carta con temática; filas sin temática se anexan a la temática previa; encabezados de bloque (Mat IV) agrupan temas. Cada aprendizaje individual (una frase o viñeta de la columna «Aprendizajes») lleva código ASIG-U{n}-A{nn} y los campos numero (en la unidad), numeroMateria (en la asignatura) y numeroGlobal (en el programa, orden MAT1-4, EST1-2, CIB1-2). Cada unidad lleva numeroEnMateria y numeroGlobal; cada asignatura lleva orden. «El alumnado:» no es aprendizaje.",
+ "codigo": "CIB2",
+ "slug": "cibernetica-2",
+ "nombre": "Cibernética y Computación II",
+ "unidades": [
+  {
+   "codigo": "CIB2-U1",
+   "numero": 1,
+   "titulo": "Fundamentos de programación orientada a objetos con Java",
+   "horas": "10 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nAplicará las características de la programación orientada a objetos en el lenguaje Java, para modelar problemas desde la definición de las clases hasta la instanciación de objetos.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\nConoce los conceptos básicos de la programación orientadaa objetos.\nConoce la organización general de un programa en Java como lenguaje orientado a objetos.",
+     "tematica": "Conceptos básicos de la programación orientada a objetos.\nPaquete.\nClase.\nAtributos o características.\nMétodos o comportamiento.\nObjeto.\n• Identidad.\n• Atributos.\n• Métodos.\nPrincipios de la programación orientada a objetos.\n• Abstracción.\n• Encapsulamiento.\n• Herencia y polimorfismo.",
+     "estrategiasSugeridas": "Apertura Profesorado: le pide al alumnado crear equipos de trabajo y solicita que realicen un organizador gráfico a su gusto sobre los conceptos a abordar.\nEl alumnado presenta sus organizadores gráficos y llegan a conclusiones sobre los conceptos.\nDesarrollo Profesorado: solicita al alumnado de manera individual identifiquen los atributos (características) y métodos (acciones) comunes a una clase de objetos, como pueden ser: celulares, tabletas, computadoras, consolas de videojuegos, televisores, etcétera.\nAlumnado: plenaria presenta su trabajo y con base en dichos ejemplos, el profesorado generaliza la información relevante de las diferentes clases de los objetos expuestos, mediante diagramas de clase y de objetos (abstracción).\nProfesorado: muestra un programa resuelto con paradigma secuencial y estructurado, y señala las diferencias con su versión orientada a objetos.\nCierre Alumnado y profesorado: concluyen y se retroalimentan de lo aprendido en clase.\nSe sugiere realizar una actividad interactiva con algún software o documento impreso (consultar las referencias).\nExtra clase El alumnado: elabora de forma similar a la trabajada en clase los diagramas para los siguientes casos: alumnado, trabajadores y trabajadoras, figuras geométricas, datos de un paciente, etcétera."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Conoce los estándares del Lenguaje Unificado de Modelado (UML) para la elaboración de un diagrama de clase y de objeto.\nElabora los diagramas de clase y de objetos usando el Lenguaje Unificado de Modelado (UML).",
+     "tematica": "Estructura del diagrama de objetos:\n• Identificación.\n• Datos.\n• Métodos.\nEstructura del diagrama de clase:\n• Nombre de la clase.\n• Atributos.\n• Métodos.\nModificadores de acceso (Niveles de visibilidad):\nDe los atributos:\n• Privados.\n• Públicos.\n• Protegidos.\n• Otros modificadores.\nDe los métodos:\n• Privados.\n• Públicos.\n• Protegidos.\n• Estáticos.\n• Abstractos.\n• Otros modificadores.",
+     "estrategiasSugeridas": "Apertura El alumnado, usando de preferencia las fuentes de consulta de este documento, realiza una investigación documental sobre los estándares del Lenguaje de Modelado Unificado (UML por sus siglas en inglés) para la representación gráfica de una clase de objetos.\nDesarrollo Alumnado: con base en los primeros diagramas elaborados por ellos de forma extra clase (trabajadores, figuras geométricas, datos de un paciente, etcétera), de forma conjunta alumnado y profesorado utilizan el UML para la elaboración de las representaciones gráficas de las clases y de los objetos de uno de los casos.\nProfesorado: ejemplifica el uso de los modificadores de acceso para manipular los niveles de visibilidad de los atributos y métodos de una clase.\nAlumnado: integra a sus diagramas de clase los símbolos relacionados a cada modificador de acceso empleado en cada atributo y método (+, –, #, ~).\nCierre Alumnado: de forma individual el alumnado elabora los diagramas de clase y de objetos usando el UML del resto de los ejercicios extra clase.\nExtra clase Alumnado: realiza una investigación documental sobre los métodos constructores, getters y setters de una clase."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Implementa la codificación en Java del modelo de clase, utilizando el diagrama de clase (atributos y los métodos constructores, getters y setters).",
+     "tematica": "Implementa el modelo de clase:\n• Declaración de la clase.\n• Declaración de atributos.\n• Declaración e implementación de los métodos constructores, setters y getters.",
+     "estrategiasSugeridas": "Apertura Alumnado: en plenaria con base en la investigación documental obtienen conclusiones sobre los métodos constructores, getters y setters de una clase.\nDesarrollo Profesorado: Con base en los diagramas de clase desarrollados ejemplifica la codificación de una de esas clases en Java, especificando: declaración de la clase, declaración de atributos e implementación de los métodos getter, setter y constructores.\nCierre Alumnado: elabora de forma individual la codificación en Java de las clases de los ejercicios restantes.\nExtra clase Alumnado: realiza una investigación documental sobre colaboración de clases y el principio de responsabilidad única."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Aplica conceptos de colaboración de clases.",
+     "tematica": "Diagrama Clase-Objeto.\nInstanciación.\nUso de atributos y llamada a los métodos con la notación punto.\nPrincipio de responsabilidad única.\nDiagramas de secuenca.\nEjemplos de patrones de diseño:\n• Modelo-Vista-Controlador (MVC).",
+     "estrategiasSugeridas": "Apertura Profesorado: explica al alumnado un proyecto orientado a objetos en Java, utilizando el IDE que tiene como herramienta didáctica en el centro de cómputo, de su preferencia desde la creación de un proyecto, el paquete, y los archivos para la clase de los objetos y la clase principal o controladora.\nAlumnado: de forma similar a la mostrada en clase crea el proyecto para uno de los casos previamente trabajados (trabajadores, figuras geométricas, pacientes, etcétera).\nDesarrollo Alumnado: con base en el proyecto ejemplo, el profesorado muestra la instanciación de objetos desde la clase controladora usando el operador new y los constructores de la clase. El alumnado de forma individual codifica la instanciación de distintos modelos de clases creadas hasta el momento.\nCierre Profesorado: utilizando el programa ejemplo utiliza los métodos getters y setters de la clase para manipular la información de cada uno de los objetos instanciados (encapsulamiento). El alumnado modifica el código de la clase controladora para que desde ella se pueda actualizar la información de sus objetos.\nExtra clase Alumnado: realizan una investigación documental sobre la declaración en Java de los métodos de clase y de instancia."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Elabora la solución a un problema definiendo la clase e instanciando el objeto.",
+     "tematica": "Métodos de clase y de instancia.\nComponentes de un método de clase y de instancia:\n• Modificador de acceso.\n• Otros modificadores.\n• Tipo de dato de retorno.\n• Identificador.\n• Parámetros.\n• Cuerpo del método.\n• Diferencia entre declaración (encabezado) y firma.\n• Tipos de colaboración: uso, herencia, implementación y agregación.",
+     "estrategiasSugeridas": "Apertura Alumnado: con base en la investigación documental elaborada y los proyectos de las sesiones previas. El profesorado y el alumnado generalizan la declaración de un método en Java (modificador de acceso, tipo de dato de retorno, identificador, parámetros y bloque de sentencias).\nDesarrollo Profesorado: ejemplifica la codificación que dé solución a una problemática en Java, implementado todo lo resuelto hasta este momento, modelo de la clase, atributos, métodos (constructor, getter, setter y de función) para finalizar con el método de instancia, por ejemplo, el problema puede ser el cálculo del salario bruto, el cálculo de la nómina.\nCierre Alumnado: desde otro problema planteado se le pide que de forma individual realice el modelo de la clase y su instancia.\nExtra clase Alumnado: elabora y documenta un proyecto entregable orientado a objetos en Java aplicando todos los aprendizajes de la unidad."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "CIB2-U1-T01",
+     "numeracion": "1.1",
+     "titulo": "Conceptos básicos de la programación orientada a objetos",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Conceptos básicos de la programación orientada a objetos.\nPaquete.\nClase.\nAtributos o características.\nMétodos o comportamiento.\nObjeto.\n• Identidad.\n• Atributos.\n• Métodos.\nPrincipios de la programación orientada a objetos.\n• Abstracción.\n• Encapsulamiento.\n• Herencia y polimorfismo.",
+     "aprendizajesLiteral": "Conoce los conceptos básicos de la programación orientadaa objetos.\nConoce la organización general de un programa en Java como lenguaje orientado a objetos.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 295,
+       "texto": "Conoce los conceptos básicos de la programación orientadaa objetos.",
+       "tema": "CIB2-U1-T01"
+      },
+      {
+       "codigo": "CIB2-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 296,
+       "texto": "Conoce la organización general de un programa en Java como lenguaje orientado a objetos.",
+       "tema": "CIB2-U1-T01"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: le pide al alumnado crear equipos de trabajo y solicita que realicen un organizador gráfico a su gusto sobre los conceptos a abordar.\nEl alumnado presenta sus organizadores gráficos y llegan a conclusiones sobre los conceptos.\nDesarrollo Profesorado: solicita al alumnado de manera individual identifiquen los atributos (características) y métodos (acciones) comunes a una clase de objetos, como pueden ser: celulares, tabletas, computadoras, consolas de videojuegos, televisores, etcétera.\nAlumnado: plenaria presenta su trabajo y con base en dichos ejemplos, el profesorado generaliza la información relevante de las diferentes clases de los objetos expuestos, mediante diagramas de clase y de objetos (abstracción).\nProfesorado: muestra un programa resuelto con paradigma secuencial y estructurado, y señala las diferencias con su versión orientada a objetos.\nCierre Alumnado y profesorado: concluyen y se retroalimentan de lo aprendido en clase.\nSe sugiere realizar una actividad interactiva con algún software o documento impreso (consultar las referencias).\nExtra clase El alumnado: elabora de forma similar a la trabajada en clase los diagramas para los siguientes casos: alumnado, trabajadores y trabajadoras, figuras geométricas, datos de un paciente, etcétera.",
+     "tituloDerivado": true,
+     "slug": "conceptos-basicos-de-la-programacion-orientada-a-objetos",
+     "archivo": "materias/cib2/u1-01-conceptos-basicos-de-la-programacion-orientada-a-objetos.html"
+    },
+    {
+     "codigo": "CIB2-U1-T02",
+     "numeracion": "1.2",
+     "titulo": "Diagramas de clase y de objetos (UML)",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Estructura del diagrama de objetos:\n• Identificación.\n• Datos.\n• Métodos.\nEstructura del diagrama de clase:\n• Nombre de la clase.\n• Atributos.\n• Métodos.\nModificadores de acceso (Niveles de visibilidad):\nDe los atributos:\n• Privados.\n• Públicos.\n• Protegidos.\n• Otros modificadores.\nDe los métodos:\n• Privados.\n• Públicos.\n• Protegidos.\n• Estáticos.\n• Abstractos.\n• Otros modificadores.",
+     "aprendizajesLiteral": "Conoce los estándares del Lenguaje Unificado de Modelado (UML) para la elaboración de un diagrama de clase y de objeto.\nElabora los diagramas de clase y de objetos usando el Lenguaje Unificado de Modelado (UML).",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U1-A03",
+       "numero": 3,
+       "numeroMateria": 3,
+       "numeroGlobal": 297,
+       "texto": "Conoce los estándares del Lenguaje Unificado de Modelado (UML) para la elaboración de un diagrama de clase y de objeto.",
+       "tema": "CIB2-U1-T02"
+      },
+      {
+       "codigo": "CIB2-U1-A04",
+       "numero": 4,
+       "numeroMateria": 4,
+       "numeroGlobal": 298,
+       "texto": "Elabora los diagramas de clase y de objetos usando el Lenguaje Unificado de Modelado (UML).",
+       "tema": "CIB2-U1-T02"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura El alumnado, usando de preferencia las fuentes de consulta de este documento, realiza una investigación documental sobre los estándares del Lenguaje de Modelado Unificado (UML por sus siglas en inglés) para la representación gráfica de una clase de objetos.\nDesarrollo Alumnado: con base en los primeros diagramas elaborados por ellos de forma extra clase (trabajadores, figuras geométricas, datos de un paciente, etcétera), de forma conjunta alumnado y profesorado utilizan el UML para la elaboración de las representaciones gráficas de las clases y de los objetos de uno de los casos.\nProfesorado: ejemplifica el uso de los modificadores de acceso para manipular los niveles de visibilidad de los atributos y métodos de una clase.\nAlumnado: integra a sus diagramas de clase los símbolos relacionados a cada modificador de acceso empleado en cada atributo y método (+, –, #, ~).\nCierre Alumnado: de forma individual el alumnado elabora los diagramas de clase y de objetos usando el UML del resto de los ejercicios extra clase.\nExtra clase Alumnado: realiza una investigación documental sobre los métodos constructores, getters y setters de una clase.",
+     "tituloDerivado": true,
+     "slug": "diagramas-de-clase-y-de-objetos-uml",
+     "archivo": "materias/cib2/u1-02-diagramas-de-clase-y-de-objetos-uml.html"
+    },
+    {
+     "codigo": "CIB2-U1-T03",
+     "numeracion": "1.3",
+     "titulo": "Codificación del modelo de clase",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Implementa el modelo de clase:\n• Declaración de la clase.\n• Declaración de atributos.\n• Declaración e implementación de los métodos constructores, setters y getters.",
+     "aprendizajesLiteral": "Implementa la codificación en Java del modelo de clase, utilizando el diagrama de clase (atributos y los métodos constructores, getters y setters).",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U1-A05",
+       "numero": 5,
+       "numeroMateria": 5,
+       "numeroGlobal": 299,
+       "texto": "Implementa la codificación en Java del modelo de clase, utilizando el diagrama de clase (atributos y los métodos constructores, getters y setters).",
+       "tema": "CIB2-U1-T03"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: en plenaria con base en la investigación documental obtienen conclusiones sobre los métodos constructores, getters y setters de una clase.\nDesarrollo Profesorado: Con base en los diagramas de clase desarrollados ejemplifica la codificación de una de esas clases en Java, especificando: declaración de la clase, declaración de atributos e implementación de los métodos getter, setter y constructores.\nCierre Alumnado: elabora de forma individual la codificación en Java de las clases de los ejercicios restantes.\nExtra clase Alumnado: realiza una investigación documental sobre colaboración de clases y el principio de responsabilidad única.",
+     "tituloDerivado": true,
+     "slug": "codificacion-del-modelo-de-clase",
+     "archivo": "materias/cib2/u1-03-codificacion-del-modelo-de-clase.html"
+    },
+    {
+     "codigo": "CIB2-U1-T04",
+     "numeracion": "1.4",
+     "titulo": "Colaboración de clases e instanciación",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Diagrama Clase-Objeto.\nInstanciación.\nUso de atributos y llamada a los métodos con la notación punto.\nPrincipio de responsabilidad única.\nDiagramas de secuenca.\nEjemplos de patrones de diseño:\n• Modelo-Vista-Controlador (MVC).",
+     "aprendizajesLiteral": "Aplica conceptos de colaboración de clases.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U1-A06",
+       "numero": 6,
+       "numeroMateria": 6,
+       "numeroGlobal": 300,
+       "texto": "Aplica conceptos de colaboración de clases.",
+       "tema": "CIB2-U1-T04"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: explica al alumnado un proyecto orientado a objetos en Java, utilizando el IDE que tiene como herramienta didáctica en el centro de cómputo, de su preferencia desde la creación de un proyecto, el paquete, y los archivos para la clase de los objetos y la clase principal o controladora.\nAlumnado: de forma similar a la mostrada en clase crea el proyecto para uno de los casos previamente trabajados (trabajadores, figuras geométricas, pacientes, etcétera).\nDesarrollo Alumnado: con base en el proyecto ejemplo, el profesorado muestra la instanciación de objetos desde la clase controladora usando el operador new y los constructores de la clase. El alumnado de forma individual codifica la instanciación de distintos modelos de clases creadas hasta el momento.\nCierre Profesorado: utilizando el programa ejemplo utiliza los métodos getters y setters de la clase para manipular la información de cada uno de los objetos instanciados (encapsulamiento). El alumnado modifica el código de la clase controladora para que desde ella se pueda actualizar la información de sus objetos.\nExtra clase Alumnado: realizan una investigación documental sobre la declaración en Java de los métodos de clase y de instancia.",
+     "tituloDerivado": true,
+     "slug": "colaboracion-de-clases-e-instanciacion",
+     "archivo": "materias/cib2/u1-04-colaboracion-de-clases-e-instanciacion.html"
+    },
+    {
+     "codigo": "CIB2-U1-T05",
+     "numeracion": "1.5",
+     "titulo": "Métodos de clase y de instancia",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Métodos de clase y de instancia.\nComponentes de un método de clase y de instancia:\n• Modificador de acceso.\n• Otros modificadores.\n• Tipo de dato de retorno.\n• Identificador.\n• Parámetros.\n• Cuerpo del método.\n• Diferencia entre declaración (encabezado) y firma.\n• Tipos de colaboración: uso, herencia, implementación y agregación.",
+     "aprendizajesLiteral": "Elabora la solución a un problema definiendo la clase e instanciando el objeto.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U1-A07",
+       "numero": 7,
+       "numeroMateria": 7,
+       "numeroGlobal": 301,
+       "texto": "Elabora la solución a un problema definiendo la clase e instanciando el objeto.",
+       "tema": "CIB2-U1-T05"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: con base en la investigación documental elaborada y los proyectos de las sesiones previas. El profesorado y el alumnado generalizan la declaración de un método en Java (modificador de acceso, tipo de dato de retorno, identificador, parámetros y bloque de sentencias).\nDesarrollo Profesorado: ejemplifica la codificación que dé solución a una problemática en Java, implementado todo lo resuelto hasta este momento, modelo de la clase, atributos, métodos (constructor, getter, setter y de función) para finalizar con el método de instancia, por ejemplo, el problema puede ser el cálculo del salario bruto, el cálculo de la nómina.\nCierre Alumnado: desde otro problema planteado se le pide que de forma individual realice el modelo de la clase y su instancia.\nExtra clase Alumnado: elabora y documenta un proyecto entregable orientado a objetos en Java aplicando todos los aprendizajes de la unidad.",
+     "tituloDerivado": true,
+     "slug": "metodos-de-clase-y-de-instancia",
+     "archivo": "materias/cib2/u1-05-metodos-de-clase-y-de-instancia.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 1,
+   "numeroAprendizajes": 7,
+   "numeroTemas": 5,
+   "numeroGlobal": 27
+  },
+  {
+   "codigo": "CIB2-U2",
+   "numero": 2,
+   "titulo": "Estructuras de control de secuencia en Java",
+   "horas": "24 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nUtilizará las estructuras de control de secuencia para la resolución de problemas a través del lenguaje de programación orientado a objetos con Java.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\nDesarrolla programas que involucren las estructuras condicionales simples, compuestas, anidadas y múltiples en los métodos de una clase.",
+     "tematica": "Estructuras condicionales:\n• Simples: if.\n• Compuestas: if–else\n• Anidadas\n• Operador ternario.\n• Implementación.\n• Estructura condicional múltiple:\nSwitch.\n• Implementación.",
+     "estrategiasSugeridas": "Apertura Alumnado: conformados en equipo, investigan los conceptos relativos a las estructuras condicionales.\nDesarrollo Profesorado: plantea problemas que empleen estructuras condicionales simples, compuestas, anidadas y múltiples en métodos de una clase, haciendo énfasis en la importancia de los distintos tipos de operadores relacionales y en la identificación de cuándo debe utilizarse qué tipo de condición.\nCierre Alumnado: propone un problema similar a los vistos anteriormente y elabora el programa de solución.\nExtra clase El profesorado plantea nuevos problemas en cuya solución se empleen estructuras condicionales simples, compuestas, anidadas y múltiples, e invita al alumnado a subirlas a la plataforma."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Identifica y codifica excepciones a través de las sentencias.",
+     "tematica": "Concepto de excepción try y catch.\nTipos de excepciones.\nCuando lanzar una excepción formal.\nComo atrapar una excepción.",
+     "estrategiasSugeridas": "Apertura Alumnado: conforman equipos, para investigar los conceptos relativos al manejo de excepción try y catch.\nDesarrollo Profesorado: tomando en cuenta la investigación previa realizada por el alumnado, explica el concepto de excepción relativa a los casos.\nConversión a número entero una cadena (String) que no contiene valores numéricos.\nOperación de la división, si el divisor toma el valor de cero. Intentar acceder o modificar atributos con valores fuera de rango. Explica el uso de la sentencia try y catch en los métodos de una clase, además de plantear problemas para su aplicación, el alumnado bajo la estricta supervisión del profesorado los desarrolla.\nCierre Alumnado y profesorado: en plenaria exponen la solución de los problemas planteados, en forma ordenada y respetuosa, sus compañeros opinan y comparan su solución."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Codifica programas para resolver problemas que involucren estructuras repetitivas for, while y do-while en los métodos de una clase.",
+     "tematica": "Estructura repetitiva\n• for.\n• while.\n• do-while.",
+     "estrategiasSugeridas": "Apertura Alumnado: conforma equipos, para realizar una investigación sobre los conceptos relativos a las estructuras repetitivas for, while y do-while.\nDesarrollo Profesorado: explica los conceptos relativos a las estructuras repetitivas for, while y do-while. Plantea problemas que empleen las estructuras for, while y do-while en métodos de una clase. En cada momento el profesorado supervisa y hace comentarios al alumnado para que comprenda los temas.\nCierre Alumnado: en plenaria exponen la solución de los problemas planteados, en forma ordenada y respetuosa, sus compañeros opinan y comparan su solución.\nExtra clase Profesorado: plantea problemas adicionales en cuya solución se empleen las estructuras repetitivas, e invita al alumnado a resolverlas empleando algunas de las estructuras vistas en clase for, while y do–while, solicita al alumnado a que justifique por qué selecciono la estructura de ciclo, el trabajo desarrollado se debe subir a la plataforma.\nNota. Se recomienda plantear problemas relativos a:"
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "",
+     "tematica": "",
+     "estrategiasSugeridas": "• Asignación del monto de beca con base al promedio obtenido durante el semestre.\n• Determinar el importe por la compra de diversos productos, considerando que se otorga un porcentaje de descuento con base en la compra realizada.\n• Convertir la calificación de número a letra.\nSolución de:\n• Ecuación de primer grado.\n• Sistema de ecuaciones simultáneas.\n• Ecuación de segundo grado.\n• En un verificentro hay que determinar el promedio de puntos contaminantes de los vehículos atendidos durante un día, así como el vehículo que menos y más contamino.\n• Operación de un cajero automático.\n• Con base al sueldo diario, días y horas extras trabajadas, determinar el sueldo bruto de un empleado.\n• Índice de masa corporal.\n• Promedios de índice de masa corporal para un grupo de personas."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Conoce el concepto de estructuras de datos en Java.\nConoce el concepto de estructura de datos estática.\nDescribe el concepto de los arreglos unidimensionales en los métodos de una clase.",
+     "tematica": "Arreglos unidimensionales:\n• C oncepto.\n• Declaración.\n• Clase Arrays.\n• Uso.\n• Recorrido.",
+     "estrategiasSugeridas": "Apertura Profesorado: tomando en cuenta la investigación previa realizada por el alumnado, explica el uso de arreglos unidimensionales en los métodos de una clase.\nDesarrollo Profesorado: plantea problemas en los que se utilicen arreglos unidimensionales en los métodos de una clase, explica las estructuras de datos estática, el uso de arreglos unidimensionales en los métodos de una clase y el uso de la estructura repetitiva for-each, el alumnado elabora los programas bajo la guía del profesorado.\nCierre Alumnado: exponen la solución a los problemas resueltos, opinan yc omparan su solución en forma ordenada y respetuosa.\nExtra clase Alumnado: resuelven problemas, planteados por el profesorado, que empleen arreglos unidimensionales en los métodos de una clase."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Codifica programas que involucren el uso de los arreglos unidimensionales en los métodos de una clase que involucren la estructura repetitiva for- each.",
+     "tematica": "Estructura repetitiva:\n• for-each\n• Implementación.",
+     "estrategiasSugeridas": "Apertura Profesorado: propone, al menos, 3 problemas que se resuelvan empleando arreglos unidimensionales.\nDesarrollo Alumnado: en equipos de trabajo, elige alguno de los problemas planteados relativos a arreglos unidimensionales en los métodos de una clase. Bajo la guía del profesorado, el alumnado los desarrolla.\nCierre Alumnado: en plenaria los equipos de trabajo exponen la solución de los problemas planteados. En forma ordenada y respetuosa, sus compañeros opinan y comparan su solución.\nNota. Se recomienda plantear problemas relativos a:\n• Calcular el promedio de un grupo de 10 estudiantes.\nCon base a las calificaciones obtenidas de los 10 estudiantes:\n• Acomodarlas.\n• Menor a mayor.\n• Mayor a menor Con base al primer apellido de los 10 estudiantes, acomodarlos en orden alfabético."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Describe los conceptos de los arreglos bidimensionales en los métodos de una clase.",
+     "tematica": "Arreglos bidimensionales:\n• Concepto.\n• Declaración.\n• Uso.\n• Acceso.\n• Recorrido.",
+     "estrategiasSugeridas": "Apertura Alumnado: en equipo, investiga los conceptos relativos a los arreglos bidimensionales.\nDesarrollo Profesorado: tomando en cuenta la investigación previa del alumnado, explica el uso de arreglos bidimensionales en los métodos de una clase y plantea problemas relativos a arreglos bidimensionales en los métodos de una clase; se desarrolla lo supervisado por el profesorado.\nCierre Alumnado: en reunión plenaria expone la solución de los problemas planteados. En forma ordenada y respetuosa, sus compañeros opinan y comparan su solución."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Codifica programas que involucren el uso de los arreglos bidimensionales en los métodos de una clase.",
+     "tematica": "Arreglos bidimensionales:\n• Concepto.\n• Declaración.\n• Uso.\n• Acceso.\n• Recorrido.\n• Implementación.",
+     "estrategiasSugeridas": "Apertura Profesorado: propone al menos tres problemas que se resuelvan empleando arreglos bidimensionales.\nDesarrollo Alumnado: en equipos de trabajo, eligen alguno de los problemas planteados relativos a arreglos bidimensionales en los métodos de una clase, y los desarrolla con la guía del profesorado.\nCierre Alumnado: en reunión plenaria, los equipos de trabajo exponen la solución de los problemas planteados. En forma ordenada y respetuosa, sus compañeros opinan y comparan su solución.\nNota. Se recomienda plantear problemas como:\n• Suma y resta de matrices.\n• Sumatoria de la diagonal principal de una matriz.\nCon base en la producción trimestral de maíz, frijol, o cualquier otro producto de diez diferentes estados de la República Mexicana, determinar:\n• Producción anual de la República Mexicana.\n• Estado de la República Mexicana con menor y mayor producción anual.\n• Trimestre con menor y mayor producción.\n• Con base en el sueldo bruto de un empleado, calcular el impuesto sobre la renta a retener."
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "Identifica las características de las estructuras de datos dinámicas.\nIdentifica el uso de ArrayList y realiza codificaciones que involucren el uso de ArrayList en los métodos de una clase.",
+     "tematica": "ArrayList:\n• Concepto.\n• Declaración.\n• Añadir elementos.\n• Eliminar elementos.\n• Acceso a los elementos.\n• Recorrido.\n• Implementación.",
+     "estrategiasSugeridas": "Apertura Alumnado: en equipo investigan los conceptos relativos a las estructuras de datos dinámicas en Java: ArrayList.\nDesarrollo Profesorado: toma en cuenta la investigación previa realizada por el alumnado, explica el uso de los ArrayList en los métodos de una clase y plantea problemas relativos a ArrayList. Bajo la supervisión del profesorado, el alumnado los desarrolla.\nCierre Alumnado: en reunión plenaria exponen la solución de los problemas planteados. En forma ordenada y respetuosa, sus compañeros opinan y comparan su solución.\nNota. Se recomienda plantear problemas relativos a:\nListado de personas con sus respectivos índices de masa corporal. Para ello, es necesario crear dos clases (“Persona” y “ListadoIMC”); en esta última clase se implementará un ArrayList de objetos persona.\nPrograma de registro biológico: para ello se debe plantear la clase “Especie” con sus atributos nombre, tipo y población, además de crear la clase “RegistroBiológico” que haga uso de la clase ArrayList, con las funcionalidades de agregar y visualiza.\nTienda virtual de libros: modelar las clases “Libro”, “Inventario” con sus respectivos atributos y métodos, así como la clase “TiendaVirtual”."
+    },
+    {
+     "fila": 9,
+     "aprendizaje": "Elabora un proyecto que utilice estructuras de control y estructuras de datos.",
+     "tematica": "Integración de los aprendizajes previos.",
+     "estrategiasSugeridas": "El profesor plantea un proyecto a desarrollar, ya sea al inicio de la Unidad y lo construye poco a poco, o bien lo plantea en este punto."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "CIB2-U2-T01",
+     "numeracion": "2.1",
+     "titulo": "Estructuras condicionales",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Estructuras condicionales:\n• Simples: if.\n• Compuestas: if–else\n• Anidadas\n• Operador ternario.\n• Implementación.\n• Estructura condicional múltiple:\nSwitch.\n• Implementación.",
+     "aprendizajesLiteral": "Desarrolla programas que involucren las estructuras condicionales simples, compuestas, anidadas y múltiples en los métodos de una clase.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U2-A01",
+       "numero": 1,
+       "numeroMateria": 8,
+       "numeroGlobal": 302,
+       "texto": "Desarrolla programas que involucren las estructuras condicionales simples, compuestas, anidadas y múltiples en los métodos de una clase.",
+       "tema": "CIB2-U2-T01"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: conformados en equipo, investigan los conceptos relativos a las estructuras condicionales.\nDesarrollo Profesorado: plantea problemas que empleen estructuras condicionales simples, compuestas, anidadas y múltiples en métodos de una clase, haciendo énfasis en la importancia de los distintos tipos de operadores relacionales y en la identificación de cuándo debe utilizarse qué tipo de condición.\nCierre Alumnado: propone un problema similar a los vistos anteriormente y elabora el programa de solución.\nExtra clase El profesorado plantea nuevos problemas en cuya solución se empleen estructuras condicionales simples, compuestas, anidadas y múltiples, e invita al alumnado a subirlas a la plataforma.",
+     "tituloDerivado": true,
+     "slug": "estructuras-condicionales",
+     "archivo": "materias/cib2/u2-01-estructuras-condicionales.html"
+    },
+    {
+     "codigo": "CIB2-U2-T02",
+     "numeracion": "2.2",
+     "titulo": "Excepciones: try y catch",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Concepto de excepción try y catch.\nTipos de excepciones.\nCuando lanzar una excepción formal.\nComo atrapar una excepción.",
+     "aprendizajesLiteral": "Identifica y codifica excepciones a través de las sentencias.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U2-A02",
+       "numero": 2,
+       "numeroMateria": 9,
+       "numeroGlobal": 303,
+       "texto": "Identifica y codifica excepciones a través de las sentencias.",
+       "tema": "CIB2-U2-T02"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: conforman equipos, para investigar los conceptos relativos al manejo de excepción try y catch.\nDesarrollo Profesorado: tomando en cuenta la investigación previa realizada por el alumnado, explica el concepto de excepción relativa a los casos.\nConversión a número entero una cadena (String) que no contiene valores numéricos.\nOperación de la división, si el divisor toma el valor de cero. Intentar acceder o modificar atributos con valores fuera de rango. Explica el uso de la sentencia try y catch en los métodos de una clase, además de plantear problemas para su aplicación, el alumnado bajo la estricta supervisión del profesorado los desarrolla.\nCierre Alumnado y profesorado: en plenaria exponen la solución de los problemas planteados, en forma ordenada y respetuosa, sus compañeros opinan y comparan su solución.",
+     "tituloDerivado": true,
+     "slug": "excepciones-try-y-catch",
+     "archivo": "materias/cib2/u2-02-excepciones-try-y-catch.html"
+    },
+    {
+     "codigo": "CIB2-U2-T03",
+     "numeracion": "2.3",
+     "titulo": "Estructuras repetitivas for, while y do-while",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Estructura repetitiva\n• for.\n• while.\n• do-while.",
+     "aprendizajesLiteral": "Codifica programas para resolver problemas que involucren estructuras repetitivas for, while y do-while en los métodos de una clase.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U2-A03",
+       "numero": 3,
+       "numeroMateria": 10,
+       "numeroGlobal": 304,
+       "texto": "Codifica programas para resolver problemas que involucren estructuras repetitivas for, while y do-while en los métodos de una clase.",
+       "tema": "CIB2-U2-T03"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: conforma equipos, para realizar una investigación sobre los conceptos relativos a las estructuras repetitivas for, while y do-while.\nDesarrollo Profesorado: explica los conceptos relativos a las estructuras repetitivas for, while y do-while. Plantea problemas que empleen las estructuras for, while y do-while en métodos de una clase. En cada momento el profesorado supervisa y hace comentarios al alumnado para que comprenda los temas.\nCierre Alumnado: en plenaria exponen la solución de los problemas planteados, en forma ordenada y respetuosa, sus compañeros opinan y comparan su solución.\nExtra clase Profesorado: plantea problemas adicionales en cuya solución se empleen las estructuras repetitivas, e invita al alumnado a resolverlas empleando algunas de las estructuras vistas en clase for, while y do–while, solicita al alumnado a que justifique por qué selecciono la estructura de ciclo, el trabajo desarrollado se debe subir a la plataforma.\nNota. Se recomienda plantear problemas relativos a:\n• Asignación del monto de beca con base al promedio obtenido durante el semestre.\n• Determinar el importe por la compra de diversos productos, considerando que se otorga un porcentaje de descuento con base en la compra realizada.\n• Convertir la calificación de número a letra.\nSolución de:\n• Ecuación de primer grado.\n• Sistema de ecuaciones simultáneas.\n• Ecuación de segundo grado.\n• En un verificentro hay que determinar el promedio de puntos contaminantes de los vehículos atendidos durante un día, así como el vehículo que menos y más contamino.\n• Operación de un cajero automático.\n• Con base al sueldo diario, días y horas extras trabajadas, determinar el sueldo bruto de un empleado.\n• Índice de masa corporal.\n• Promedios de índice de masa corporal para un grupo de personas.",
+     "tituloDerivado": true,
+     "slug": "estructuras-repetitivas-for-while-y-do-while",
+     "archivo": "materias/cib2/u2-03-estructuras-repetitivas-for-while-y-do-while.html"
+    },
+    {
+     "codigo": "CIB2-U2-T04",
+     "numeracion": "2.4",
+     "titulo": "Arreglos unidimensionales",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Arreglos unidimensionales:\n• C oncepto.\n• Declaración.\n• Clase Arrays.\n• Uso.\n• Recorrido.",
+     "aprendizajesLiteral": "Conoce el concepto de estructuras de datos en Java.\nConoce el concepto de estructura de datos estática.\nDescribe el concepto de los arreglos unidimensionales en los métodos de una clase.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U2-A04",
+       "numero": 4,
+       "numeroMateria": 11,
+       "numeroGlobal": 305,
+       "texto": "Conoce el concepto de estructuras de datos en Java.",
+       "tema": "CIB2-U2-T04"
+      },
+      {
+       "codigo": "CIB2-U2-A05",
+       "numero": 5,
+       "numeroMateria": 12,
+       "numeroGlobal": 306,
+       "texto": "Conoce el concepto de estructura de datos estática.",
+       "tema": "CIB2-U2-T04"
+      },
+      {
+       "codigo": "CIB2-U2-A06",
+       "numero": 6,
+       "numeroMateria": 13,
+       "numeroGlobal": 307,
+       "texto": "Describe el concepto de los arreglos unidimensionales en los métodos de una clase.",
+       "tema": "CIB2-U2-T04"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: tomando en cuenta la investigación previa realizada por el alumnado, explica el uso de arreglos unidimensionales en los métodos de una clase.\nDesarrollo Profesorado: plantea problemas en los que se utilicen arreglos unidimensionales en los métodos de una clase, explica las estructuras de datos estática, el uso de arreglos unidimensionales en los métodos de una clase y el uso de la estructura repetitiva for-each, el alumnado elabora los programas bajo la guía del profesorado.\nCierre Alumnado: exponen la solución a los problemas resueltos, opinan yc omparan su solución en forma ordenada y respetuosa.\nExtra clase Alumnado: resuelven problemas, planteados por el profesorado, que empleen arreglos unidimensionales en los métodos de una clase.",
+     "tituloDerivado": true,
+     "slug": "arreglos-unidimensionales",
+     "archivo": "materias/cib2/u2-04-arreglos-unidimensionales.html"
+    },
+    {
+     "codigo": "CIB2-U2-T05",
+     "numeracion": "2.5",
+     "titulo": "Estructura repetitiva for-each",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Estructura repetitiva:\n• for-each\n• Implementación.",
+     "aprendizajesLiteral": "Codifica programas que involucren el uso de los arreglos unidimensionales en los métodos de una clase que involucren la estructura repetitiva for- each.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U2-A07",
+       "numero": 7,
+       "numeroMateria": 14,
+       "numeroGlobal": 308,
+       "texto": "Codifica programas que involucren el uso de los arreglos unidimensionales en los métodos de una clase que involucren la estructura repetitiva for- each.",
+       "tema": "CIB2-U2-T05"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: propone, al menos, 3 problemas que se resuelvan empleando arreglos unidimensionales.\nDesarrollo Alumnado: en equipos de trabajo, elige alguno de los problemas planteados relativos a arreglos unidimensionales en los métodos de una clase. Bajo la guía del profesorado, el alumnado los desarrolla.\nCierre Alumnado: en plenaria los equipos de trabajo exponen la solución de los problemas planteados. En forma ordenada y respetuosa, sus compañeros opinan y comparan su solución.\nNota. Se recomienda plantear problemas relativos a:\n• Calcular el promedio de un grupo de 10 estudiantes.\nCon base a las calificaciones obtenidas de los 10 estudiantes:\n• Acomodarlas.\n• Menor a mayor.\n• Mayor a menor Con base al primer apellido de los 10 estudiantes, acomodarlos en orden alfabético.",
+     "tituloDerivado": true,
+     "slug": "estructura-repetitiva-for-each",
+     "archivo": "materias/cib2/u2-05-estructura-repetitiva-for-each.html"
+    },
+    {
+     "codigo": "CIB2-U2-T06",
+     "numeracion": "2.6",
+     "titulo": "Arreglos bidimensionales: concepto y recorrido",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Arreglos bidimensionales:\n• Concepto.\n• Declaración.\n• Uso.\n• Acceso.\n• Recorrido.",
+     "aprendizajesLiteral": "Describe los conceptos de los arreglos bidimensionales en los métodos de una clase.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U2-A08",
+       "numero": 8,
+       "numeroMateria": 15,
+       "numeroGlobal": 309,
+       "texto": "Describe los conceptos de los arreglos bidimensionales en los métodos de una clase.",
+       "tema": "CIB2-U2-T06"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: en equipo, investiga los conceptos relativos a los arreglos bidimensionales.\nDesarrollo Profesorado: tomando en cuenta la investigación previa del alumnado, explica el uso de arreglos bidimensionales en los métodos de una clase y plantea problemas relativos a arreglos bidimensionales en los métodos de una clase; se desarrolla lo supervisado por el profesorado.\nCierre Alumnado: en reunión plenaria expone la solución de los problemas planteados. En forma ordenada y respetuosa, sus compañeros opinan y comparan su solución.",
+     "tituloDerivado": true,
+     "slug": "arreglos-bidimensionales-concepto-y-recorrido",
+     "archivo": "materias/cib2/u2-06-arreglos-bidimensionales-concepto-y-recorrido.html"
+    },
+    {
+     "codigo": "CIB2-U2-T07",
+     "numeracion": "2.7",
+     "titulo": "Arreglos bidimensionales: implementación",
+     "bloque": null,
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "Arreglos bidimensionales:\n• Concepto.\n• Declaración.\n• Uso.\n• Acceso.\n• Recorrido.\n• Implementación.",
+     "aprendizajesLiteral": "Codifica programas que involucren el uso de los arreglos bidimensionales en los métodos de una clase.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U2-A09",
+       "numero": 9,
+       "numeroMateria": 16,
+       "numeroGlobal": 310,
+       "texto": "Codifica programas que involucren el uso de los arreglos bidimensionales en los métodos de una clase.",
+       "tema": "CIB2-U2-T07"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: propone al menos tres problemas que se resuelvan empleando arreglos bidimensionales.\nDesarrollo Alumnado: en equipos de trabajo, eligen alguno de los problemas planteados relativos a arreglos bidimensionales en los métodos de una clase, y los desarrolla con la guía del profesorado.\nCierre Alumnado: en reunión plenaria, los equipos de trabajo exponen la solución de los problemas planteados. En forma ordenada y respetuosa, sus compañeros opinan y comparan su solución.\nNota. Se recomienda plantear problemas como:\n• Suma y resta de matrices.\n• Sumatoria de la diagonal principal de una matriz.\nCon base en la producción trimestral de maíz, frijol, o cualquier otro producto de diez diferentes estados de la República Mexicana, determinar:\n• Producción anual de la República Mexicana.\n• Estado de la República Mexicana con menor y mayor producción anual.\n• Trimestre con menor y mayor producción.\n• Con base en el sueldo bruto de un empleado, calcular el impuesto sobre la renta a retener.",
+     "tituloDerivado": true,
+     "slug": "arreglos-bidimensionales-implementacion",
+     "archivo": "materias/cib2/u2-07-arreglos-bidimensionales-implementacion.html"
+    },
+    {
+     "codigo": "CIB2-U2-T08",
+     "numeracion": "2.8",
+     "titulo": "ArrayList",
+     "bloque": null,
+     "filas": [
+      8
+     ],
+     "tematicaLiteral": "ArrayList:\n• Concepto.\n• Declaración.\n• Añadir elementos.\n• Eliminar elementos.\n• Acceso a los elementos.\n• Recorrido.\n• Implementación.",
+     "aprendizajesLiteral": "Identifica las características de las estructuras de datos dinámicas.\nIdentifica el uso de ArrayList y realiza codificaciones que involucren el uso de ArrayList en los métodos de una clase.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U2-A10",
+       "numero": 10,
+       "numeroMateria": 17,
+       "numeroGlobal": 311,
+       "texto": "Identifica las características de las estructuras de datos dinámicas.",
+       "tema": "CIB2-U2-T08"
+      },
+      {
+       "codigo": "CIB2-U2-A11",
+       "numero": 11,
+       "numeroMateria": 18,
+       "numeroGlobal": 312,
+       "texto": "Identifica el uso de ArrayList y realiza codificaciones que involucren el uso de ArrayList en los métodos de una clase.",
+       "tema": "CIB2-U2-T08"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: en equipo investigan los conceptos relativos a las estructuras de datos dinámicas en Java: ArrayList.\nDesarrollo Profesorado: toma en cuenta la investigación previa realizada por el alumnado, explica el uso de los ArrayList en los métodos de una clase y plantea problemas relativos a ArrayList. Bajo la supervisión del profesorado, el alumnado los desarrolla.\nCierre Alumnado: en reunión plenaria exponen la solución de los problemas planteados. En forma ordenada y respetuosa, sus compañeros opinan y comparan su solución.\nNota. Se recomienda plantear problemas relativos a:\nListado de personas con sus respectivos índices de masa corporal. Para ello, es necesario crear dos clases (“Persona” y “ListadoIMC”); en esta última clase se implementará un ArrayList de objetos persona.\nPrograma de registro biológico: para ello se debe plantear la clase “Especie” con sus atributos nombre, tipo y población, además de crear la clase “RegistroBiológico” que haga uso de la clase ArrayList, con las funcionalidades de agregar y visualiza.\nTienda virtual de libros: modelar las clases “Libro”, “Inventario” con sus respectivos atributos y métodos, así como la clase “TiendaVirtual”.",
+     "tituloDerivado": true,
+     "slug": "arraylist",
+     "archivo": "materias/cib2/u2-08-arraylist.html"
+    },
+    {
+     "codigo": "CIB2-U2-T09",
+     "numeracion": "2.9",
+     "titulo": "Integración de los aprendizajes previos",
+     "bloque": null,
+     "filas": [
+      9
+     ],
+     "tematicaLiteral": "Integración de los aprendizajes previos.",
+     "aprendizajesLiteral": "Elabora un proyecto que utilice estructuras de control y estructuras de datos.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U2-A12",
+       "numero": 12,
+       "numeroMateria": 19,
+       "numeroGlobal": 313,
+       "texto": "Elabora un proyecto que utilice estructuras de control y estructuras de datos.",
+       "tema": "CIB2-U2-T09"
+      }
+     ],
+     "estrategiasSugeridas": "El profesor plantea un proyecto a desarrollar, ya sea al inicio de la Unidad y lo construye poco a poco, o bien lo plantea en este punto.",
+     "tituloDerivado": true,
+     "slug": "integracion-de-los-aprendizajes-previos",
+     "archivo": "materias/cib2/u2-09-integracion-de-los-aprendizajes-previos.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 2,
+   "numeroAprendizajes": 12,
+   "numeroTemas": 9,
+   "numeroGlobal": 28
+  },
+  {
+   "codigo": "CIB2-U3",
+   "numero": 3,
+   "titulo": "Herencia y polimorfismo",
+   "horas": "14 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nImplementará programas en Java utilizando herencia, polimorfismo, y colaboración de clases para aprovechar las bondades de la programación orientada a objetos como mecanismos de reutilización de código y especialización de clases.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\nConoce el concepto de herencia como mecanismo de especialización y reutilización de código.",
+     "tematica": "Herencia y jerarquía de objetos:\n• Clase.\n• Subclase.\n• this y super.\n• agregación de atributos y metodos a las subclases.",
+     "estrategiasSugeridas": "Apertura Profesorado: explica el concepto de herencia y su implementación.\nDesarrollo Alumnado: en equipo resuelven un problema planteado por el profesorado, para agregar características a una clase sin perder su funcionalidad.\nCierre Profesorado y alumnado: en plenaria, los equipos presentan y explican la forma de cómo resolvieron el problema.\nExtra clase Alumnado: plantean y resuelven un problema que requiera la inicialización de atributos (constructor) en cada subclase.\nApertura Profesorado y alumnado: Revisar la clase Object y los wrapper de Java: Boolean, Float, Double e Integer en la documentación en línea de Java y señala las diferencias con los tipos primitivos."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": "",
+     "estrategiasSugeridas": "Desarrollo Profesorado y alumnado: en plenaria se revisan conceptos básicos para identificar elementos de clases y de instancia, atributos y métodos; se revisa la congruencia en la nomenclatura (mayúsculas, minúsculas, capitalización); armar un árbol de clases de acuerdo con la jerarquía considerando los elementos nuevos y comunes. Introducir los símbolos UML para herencia.\nProfesorado y alumnado (en equipo o individual): realizan la escritura de varios objetos realizados en clase y de tipos de datos primitivos, por ejemplo, System.out.println( new Integer( 5 ) ); aplican algo parecido para las clases realizadas a lo largo del semestre.\nProfesorado: (opcionalmente) agregar un arreglo polimórfico de Object, realizar el recorrido de los objetos escribiéndolos a la pantalla. for( Object o : miArreglo ) System.out.println( o.getClass().getName( )+’ ‘+o ); Cierre Profesorado: introducir los términos: clase, objeto (instancia), superclase, subclase, clase base, super y this.\nProfesorado y alumnado: concluir la ubicación de las clases creadas previamente a lo largo del curso. ¿Por qué es posible utilizar el método getClass() en todos los objetos que nos son Object?, ¿Por qué los objetos aparecen en un mismo formato que parece no proporcionar información del contenido del objeto? Profesorado: Proponer una jerarquía utilizando las clases previas en el curso.\nExtra clase Alumnado: agregar métodos o atributos a subclases a partir de las clases planteadas en el curso, por ejemplo, agregar desviación estándar y otra información estadística a clase Estadística para aprovechar los datos almacenados previamente y el valor del promedio; círculo y triángulo, agregar área o perímetro, lo que no tengan; a partir de figuras 2D, crear figuras 3D agregando nuevos atributos y cálculos como el del volumen."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Comprende el concepto de polimorfismo como mecanismo de especialización y automatización.",
+     "tematica": "Concepto de polimorfismo\n• Mecanismo especialización.\n• Automatización.",
+     "estrategiasSugeridas": "Apertura Alumnado: en plenaria revisa la actividad extra clase.\nDesarrollo Profesorado: revisa el ejemplo de escritura de objetos: for( Object o : miArreglo ) System.out.println( o.getClass().getName()+’ ‘+o ); Revisa que en la práctica escribir un objeto puede hacerse también con o.toString( ) Revisa qué clases implementan toString() (Float, Double, Integer, …) Implementa en un par de clases desarrolladas en el semestre el método toString( ) y vea el comportamiento de la escritura, ¿se sobrescribe? A este mecanismo se conoce como polimorfismo (dinámico).\nCierre Alumnado y profesorado: codifican en el resto de las clases su método Implementación del método toString().\nSegunda sesión Alumnado: Con la dirección del profesorado implementa otros métodos como redefinición de otros métodos: getArea() en Óvalo, getInterpretaciónIMC( ) en Persona y subclases."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Aplica los principios de herencia y polimorfismo en la construcción de jerarquías de clases para especializar y automatizar código.",
+     "tematica": "Polimorfismo o sobreescritura, métodos con firmas iguales en distintas clases de una jerarquía y uso de super y this en el contexto de la sobre carga dinámica.\nClases abstractas, declaración de interfaces y clases de implementación.",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: revisan los ejercicios realizados en extra clase.\nDesarrollo Profesorado y alumnado: crean o recuperan, de los ejercicios previos, una Función f(x) para tabular o para calcular una integral de Riemann o la derivada por aproximaciones. Establecer qué debe modificarse (f(x)) para poder realizarse las mismas acciones con otra función.\nDeterminan que si se redefine f(x) el algoritmo empleado es el mismo, implementa f(x) como un método abstracto para forzar a las subclases a implementarla. Codifica la implementación como una clase aparte, como una clase contenida dentro de la clase principal y como una clase anónima embebida dentro del código.\nCierre Profesorado y alumnado: agregan otro método a la clase base y que haga uso de f(x). Observar cómo las clases derivadas utilizan las relaciones de polimorfismo.\nExtra clase Alumnado: implementa subclases para redefinir la descripción del índice de masa corporal de adultos a estudiantes de 15 años, hombres y mujeres para implementarlo en otras poblaciones."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "",
+     "tematica": "Interpretación y modelado de una jerarquía de objetos.",
+     "estrategiasSugeridas": "Apertura Profesorado y alumnado: Revisar los ejercicios realizados en extra clase, aclarar dudas y generar conclusiones.\nDesarrollo Profesorado y alumnado en equipos: realizar la jerarquía de clases (desde Object) de todas las clases desarrolladas en el curso.\nCierre Profesorado y alumnado: realizar conclusiones de qué principios de la programación orientada a objetos se implementan. Indicar en qué casos hay sobrecarga y sobreescritura (polimorfismo), qué diferencias hay entre usar this o super y a qué método se llama en cada clase dependiendo de la jerarquía."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Integrar los conceptos de POO en el desarrollo de una aplicación con una GUI",
+     "tematica": "Desarrollo de un proyecto separando lógica de presentacion en un formulario Swing.",
+     "estrategiasSugeridas": "Alumnado con la guía del profesorado integrará una interfaz de usuario gráfica con Java Swing que aproveche algunas de las clases de Java desarorradas durante el semestre. Puede utilizar una herramienta de IA generativa siempre y cuando documente y explique adecuadamente el producto desarrollado."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "CIB2-U3-T01",
+     "numeracion": "3.1",
+     "titulo": "Herencia y jerarquía de objetos",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Herencia y jerarquía de objetos:\n• Clase.\n• Subclase.\n• this y super.\n• agregación de atributos y metodos a las subclases.",
+     "aprendizajesLiteral": "Conoce el concepto de herencia como mecanismo de especialización y reutilización de código.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U3-A01",
+       "numero": 1,
+       "numeroMateria": 20,
+       "numeroGlobal": 314,
+       "texto": "Conoce el concepto de herencia como mecanismo de especialización y reutilización de código.",
+       "tema": "CIB2-U3-T01"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: explica el concepto de herencia y su implementación.\nDesarrollo Alumnado: en equipo resuelven un problema planteado por el profesorado, para agregar características a una clase sin perder su funcionalidad.\nCierre Profesorado y alumnado: en plenaria, los equipos presentan y explican la forma de cómo resolvieron el problema.\nExtra clase Alumnado: plantean y resuelven un problema que requiera la inicialización de atributos (constructor) en cada subclase.\nApertura Profesorado y alumnado: Revisar la clase Object y los wrapper de Java: Boolean, Float, Double e Integer en la documentación en línea de Java y señala las diferencias con los tipos primitivos.\nDesarrollo Profesorado y alumnado: en plenaria se revisan conceptos básicos para identificar elementos de clases y de instancia, atributos y métodos; se revisa la congruencia en la nomenclatura (mayúsculas, minúsculas, capitalización); armar un árbol de clases de acuerdo con la jerarquía considerando los elementos nuevos y comunes. Introducir los símbolos UML para herencia.\nProfesorado y alumnado (en equipo o individual): realizan la escritura de varios objetos realizados en clase y de tipos de datos primitivos, por ejemplo, System.out.println( new Integer( 5 ) ); aplican algo parecido para las clases realizadas a lo largo del semestre.\nProfesorado: (opcionalmente) agregar un arreglo polimórfico de Object, realizar el recorrido de los objetos escribiéndolos a la pantalla. for( Object o : miArreglo ) System.out.println( o.getClass().getName( )+’ ‘+o ); Cierre Profesorado: introducir los términos: clase, objeto (instancia), superclase, subclase, clase base, super y this.\nProfesorado y alumnado: concluir la ubicación de las clases creadas previamente a lo largo del curso. ¿Por qué es posible utilizar el método getClass() en todos los objetos que nos son Object?, ¿Por qué los objetos aparecen en un mismo formato que parece no proporcionar información del contenido del objeto? Profesorado: Proponer una jerarquía utilizando las clases previas en el curso.\nExtra clase Alumnado: agregar métodos o atributos a subclases a partir de las clases planteadas en el curso, por ejemplo, agregar desviación estándar y otra información estadística a clase Estadística para aprovechar los datos almacenados previamente y el valor del promedio; círculo y triángulo, agregar área o perímetro, lo que no tengan; a partir de figuras 2D, crear figuras 3D agregando nuevos atributos y cálculos como el del volumen.",
+     "tituloDerivado": true,
+     "slug": "herencia-y-jerarquia-de-objetos",
+     "archivo": "materias/cib2/u3-01-herencia-y-jerarquia-de-objetos.html"
+    },
+    {
+     "codigo": "CIB2-U3-T02",
+     "numeracion": "3.2",
+     "titulo": "Concepto de polimorfismo",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Concepto de polimorfismo\n• Mecanismo especialización.\n• Automatización.",
+     "aprendizajesLiteral": "Comprende el concepto de polimorfismo como mecanismo de especialización y automatización.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U3-A02",
+       "numero": 2,
+       "numeroMateria": 21,
+       "numeroGlobal": 315,
+       "texto": "Comprende el concepto de polimorfismo como mecanismo de especialización y automatización.",
+       "tema": "CIB2-U3-T02"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: en plenaria revisa la actividad extra clase.\nDesarrollo Profesorado: revisa el ejemplo de escritura de objetos: for( Object o : miArreglo ) System.out.println( o.getClass().getName()+’ ‘+o ); Revisa que en la práctica escribir un objeto puede hacerse también con o.toString( ) Revisa qué clases implementan toString() (Float, Double, Integer, …) Implementa en un par de clases desarrolladas en el semestre el método toString( ) y vea el comportamiento de la escritura, ¿se sobrescribe? A este mecanismo se conoce como polimorfismo (dinámico).\nCierre Alumnado y profesorado: codifican en el resto de las clases su método Implementación del método toString().\nSegunda sesión Alumnado: Con la dirección del profesorado implementa otros métodos como redefinición de otros métodos: getArea() en Óvalo, getInterpretaciónIMC( ) en Persona y subclases.",
+     "tituloDerivado": true,
+     "slug": "concepto-de-polimorfismo",
+     "archivo": "materias/cib2/u3-02-concepto-de-polimorfismo.html"
+    },
+    {
+     "codigo": "CIB2-U3-T03",
+     "numeracion": "3.3",
+     "titulo": "Polimorfismo, sobreescritura y clases abstractas",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Polimorfismo o sobreescritura, métodos con firmas iguales en distintas clases de una jerarquía y uso de super y this en el contexto de la sobre carga dinámica.\nClases abstractas, declaración de interfaces y clases de implementación.",
+     "aprendizajesLiteral": "Aplica los principios de herencia y polimorfismo en la construcción de jerarquías de clases para especializar y automatizar código.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U3-A03",
+       "numero": 3,
+       "numeroMateria": 22,
+       "numeroGlobal": 316,
+       "texto": "Aplica los principios de herencia y polimorfismo en la construcción de jerarquías de clases para especializar y automatizar código.",
+       "tema": "CIB2-U3-T03"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: revisan los ejercicios realizados en extra clase.\nDesarrollo Profesorado y alumnado: crean o recuperan, de los ejercicios previos, una Función f(x) para tabular o para calcular una integral de Riemann o la derivada por aproximaciones. Establecer qué debe modificarse (f(x)) para poder realizarse las mismas acciones con otra función.\nDeterminan que si se redefine f(x) el algoritmo empleado es el mismo, implementa f(x) como un método abstracto para forzar a las subclases a implementarla. Codifica la implementación como una clase aparte, como una clase contenida dentro de la clase principal y como una clase anónima embebida dentro del código.\nCierre Profesorado y alumnado: agregan otro método a la clase base y que haga uso de f(x). Observar cómo las clases derivadas utilizan las relaciones de polimorfismo.\nExtra clase Alumnado: implementa subclases para redefinir la descripción del índice de masa corporal de adultos a estudiantes de 15 años, hombres y mujeres para implementarlo en otras poblaciones.",
+     "tituloDerivado": true,
+     "slug": "polimorfismo-sobreescritura-y-clases-abstractas",
+     "archivo": "materias/cib2/u3-03-polimorfismo-sobreescritura-y-clases-abstractas.html"
+    },
+    {
+     "codigo": "CIB2-U3-T04",
+     "numeracion": "3.4",
+     "titulo": "Interpretación y modelado de una jerarquía de objetos",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Interpretación y modelado de una jerarquía de objetos.",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "Apertura Profesorado y alumnado: Revisar los ejercicios realizados en extra clase, aclarar dudas y generar conclusiones.\nDesarrollo Profesorado y alumnado en equipos: realizar la jerarquía de clases (desde Object) de todas las clases desarrolladas en el curso.\nCierre Profesorado y alumnado: realizar conclusiones de qué principios de la programación orientada a objetos se implementan. Indicar en qué casos hay sobrecarga y sobreescritura (polimorfismo), qué diferencias hay entre usar this o super y a qué método se llama en cada clase dependiendo de la jerarquía.",
+     "tituloDerivado": true,
+     "aprendizajeCompartidoConTema": "CIB2-U3-T03",
+     "slug": "interpretacion-y-modelado-de-una-jerarquia-de-objetos",
+     "archivo": "materias/cib2/u3-04-interpretacion-y-modelado-de-una-jerarquia-de-objetos.html"
+    },
+    {
+     "codigo": "CIB2-U3-T05",
+     "numeracion": "3.5",
+     "titulo": "Proyecto: lógica y presentación en un formulario Swing",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Desarrollo de un proyecto separando lógica de presentacion en un formulario Swing.",
+     "aprendizajesLiteral": "Integrar los conceptos de POO en el desarrollo de una aplicación con una GUI",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U3-A04",
+       "numero": 4,
+       "numeroMateria": 23,
+       "numeroGlobal": 317,
+       "texto": "Integrar los conceptos de POO en el desarrollo de una aplicación con una GUI",
+       "tema": "CIB2-U3-T05"
+      }
+     ],
+     "estrategiasSugeridas": "Alumnado con la guía del profesorado integrará una interfaz de usuario gráfica con Java Swing que aproveche algunas de las clases de Java desarorradas durante el semestre. Puede utilizar una herramienta de IA generativa siempre y cuando documente y explique adecuadamente el producto desarrollado.",
+     "tituloDerivado": true,
+     "slug": "proyecto-logica-y-presentacion-en-un-formulario-swing",
+     "archivo": "materias/cib2/u3-05-proyecto-logica-y-presentacion-en-un-formulario-swing.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 3,
+   "numeroAprendizajes": 4,
+   "numeroTemas": 5,
+   "numeroGlobal": 29
+  },
+  {
+   "codigo": "CIB2-U4",
+   "numero": 4,
+   "titulo": "Interfaz Gráfica de Usuario",
+   "horas": "16 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nImplementará programas con colaboración de clases en Java para aplicar sus conocimientos de programación orientada a objetos, utilizando interfaces gráficas de usuario con formularios y su comparación con las interfaces de consola.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\nAplicará los mecanismos de colaboración entre clases para implementar interfaces de usuario (presentación) con las clases de la lógica (modelado).",
+     "tematica": "Interfaces de usuario: consola e interfaces formularios.\nDiagramas de secuencia (usuario, programa principal y clases de lógica).",
+     "estrategiasSugeridas": "Apertura Profesorado: explica el concepto de interfaz de usuario y los tipos de interfaces (consola y formulario).\nDesarrollo Profesorado: plantea el diagrama de flujo de un problema sencillo donde el usuario interactúe con el programa principal y este con sus clases.\nAlumnado: planteará el esquema del diagrama de secuencia para la interfaz tipo consola, después planteará el esquema del diagrama de secuencia para la interfaz tipo formulario para observar las diferencias y las necesidades para crear un formulario."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": "",
+     "estrategiasSugeridas": "Cierre Profesorado: explicará los elementos fundamentales de los diagramas de secuencia para ambas interfaces.\nExtra clase Alumnado: revisan (en modo consola) qué instrucciones involucran interacción en el diagrama de secuencia y/o de flujo una interacción entre el programa principal y el usuario, y entre el programa principal y las clases de la lógica. Preparan conclusiones para la siguiente sesión."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "",
+     "tematica": "Diferencias entre mecanismos de interacción en las interfaces de consola y formularios.\n• Sistema de coordenadas en pantalla.",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: concluyen que las sentencias de lectura y escritura son interacciones del programa principal con el usuario, y los cálculos se quedan entre la lógica y el programa principal. Asociar que por cada instrucción de lectura (en modo consola) se requiere escribir algo en pantalla y leer un dato.\nDetallar el mecanismo de declaraciones, instanciación y uso de métodos de un objeto de la clase Scanner para tener acceso a los datos proporcionados por el usuario mediante System.in y System.out Desarrollo Profesorado: muestra algunos formularios de ejemplo.\nProfesorado y alumnados: identifican los tipos de componentes de los formularios e indican qué tipo de información pueden recuperar (cadenas y booleanos).\nAnalizan qué elementos comunes y distintivos hay entre cada componente en una interfaz gráfica de usuario.\nAlumnado: realizan una investigación para ver los mecanismos de conversión entre cadenas y otros tipos de datos.\nProfesorado: realiza un resumen de acciones que pueden realizarse para convertir entre valores primitivos y cadenas de caracteres utilizando las clases wrapper.\nCierre Alumnado y profesorado: realizan ejemplos de conversiones de datos y revisan qué tipo de excepciones pueden generarse. Identifican que un get entre el usuario y el programa principal se traduce en una sentencia de asignación setter con la clase de la lógica y viceversa.\nExtra clase Alumnado: realiza ejercicios de conversión entre datos primitivos y cadenas; hacen un listado de tipos de componentes que pueden encontrarse en una interfaz de usuario gráfica, características comunes y distintivas de cada componente."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Aplicará los conceptos de herencia para modelar e interpretar la jerarquía de clases de AWT/Swing para la construcción de interfaces gráficas de usuario (GUI).",
+     "tematica": "Jerarquía de clases de Swing.",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: realizan una revisión de la actividad extra clase para identificar los tipos de componentes y proponer una jerarquía de clases que los describa.\nDesarrollo Profesorado: introduce el siguiente diagrama y en plenaria ubican los elementos comunes y distintivos que identificará el alumnado.\nProfesorado y alumnado: realizan una revisión rápida de la documentación para ver otros métodos disponibles en cada clase."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Elabora programas con interfaz gráfica que capture y presente texto con JLabel, JTextField y JTextArea.",
+     "tematica": "Sistema de coordenadas.\nContenedores: JFrame y JPanel.\nCaptura y presentación de texto:\n• JLabel.\n• JTextField.\n• JTextArea.",
+     "estrategiasSugeridas": "Apertura Alumnado: guiados por el profesorado hacen una revisión conceptual de las interacciones GUI usando clases AWT/Swing de contenedores (JFRame y JPanel) y manejo de texto (JLabel, JTextField y JTextArea) utilizando la documentación oficial de Java que se encuentra en línea.\nDesarrollo Profesorado: explica en plenaria los conceptos clave: layout y sistema de Coordenadas, JFrame como contenedor principal, JPanel como subcontenedor, JLabel como herramienta para mostrar texto o imágenes de forma estática, JTextField como forma de entrada de texto y JTextArea como una entrada de texto multi renglón editable.\nProfesorado: desarrolla un ejemplo sencillo donde se crea una ventana principal mediante un JFrame y además crea un contenedor mediante el uso de JPanel, posteriormente agrega elementos JLabel, JTexfFeld y JTextArea.\nAlumnado: en equipo el alumnado desarrolla otros formularios para hacer variaciones del ejemplo desarrollado por el profesorado.\nCierre Alumnado: exponen por equipo el ejemplo que desarrollaron.\nExtra clase Alumnado: de forma individual realicen otro programa con la finalidad de afianzar los conocimientos vistos en esta sesión, en caso de dudas el profesorado brinda una retroalimentación con ellos mediante la plataforma de comunicación que haya establecido (Teams, Classroom, Telegram, WhatsApp, etcétera)."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Elabora programas con interfaz gráfica que realice acciones a través de JButton.",
+     "tematica": "Ejecución de acciones por medio de botones:\n• JButton.\nManejo de eventos\n• ActionListener",
+     "estrategiasSugeridas": "Apertura Profesorado y alumnado: en plenaria discuten los eventos y los escuchadores (listener), los tipos y su utilidad en las interfaces de usuario en Java.\nDesarrollo Profesorado: propone un ejemplo donde se tenga que accionar un evento que involucre hacer clic en un botón, mediante un ActionListener. Se debe permitir captar el evento y realizar una acción, por ejemplo, al presionar un botón de la interfaz, se tiene que cambiar el color del fondo del JPanel.\nAlumnado: se organizan en equipos y resuelven otros ejercicios que involucren el uso de eventos y escuchadores.\nCierre Alumnado: exponen sus resultados al resto del grupo.\nEn plenaria se comenta la importancia de las acciones y escuchadores dentro de las interfaces de usuario en Java y genera sus conclusiones.\nExtra clase:\nProfesorado: propone un conjunto de ejercicios para reforzar los conocimientos que involucren acciones y escuchadores dentro de una Interfaz gráfica de usuario."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Elabora programas con interfaz gráfica aplicando las clases: JCheckBox.\nJRadioButton.",
+     "tematica": "Ejecución de selección de datos a través de:\n• JCheckBox,\n• JRadioButton.\n• ChangeListener.",
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: en plenaria se discuten los conceptos básicos, funcionalidad y características de elementos interactivos en Java, JCheckBox, JButton y JRadioButton.\nDesarrollo Profesorado: de manera guiada, apoya al alumnado a codificar un ejemplo de interfaz que contenga tres secciones. Selección de alternativas con JCheckBox, selección de una alternativa entre varias con JRadioButton y una última sección de procesamiento o confirmación con JButton. Se utiliza el método addActionListener()y isSelected() de JRadioButton para detectar las acciones del usuario.\nCierre Alumnado: discute en plenaria los usos, ventajas y desventajas de los tres elementos.\nExtraclase Alumnado: plantea y elabora un proyecto con interfaz gráfica que integre las clases vistas en esta sesión más las estudiadas anteriormente."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Elabora programas con interfaz gráfica aplicando las clases:\nJMenuBar, JMenu, JMenuItem.",
+     "tematica": "Clase Swing:\n• JMenuBar.\n• JMenu.\n• JMenuItem.",
+     "estrategiasSugeridas": "Apertura Profesorado: expone el uso de las clases JMenuBar, JMenu, JMenuItem, para crear programas con interfaz gráfica de usuario.\nDesarrollo Alumnado: organizados en equipo resuelven problemas, sugeridos por el profesorado, empleando las clases expuestas.\nCierre Alumnado: ejecutan los programas para verificar los resultados."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "CIB2-U4-T01",
+     "numeracion": "4.1",
+     "titulo": "Interfaces de usuario: consola y formularios",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Interfaces de usuario: consola e interfaces formularios.\nDiagramas de secuencia (usuario, programa principal y clases de lógica).",
+     "aprendizajesLiteral": "Aplicará los mecanismos de colaboración entre clases para implementar interfaces de usuario (presentación) con las clases de la lógica (modelado).",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U4-A01",
+       "numero": 1,
+       "numeroMateria": 24,
+       "numeroGlobal": 318,
+       "texto": "Aplicará los mecanismos de colaboración entre clases para implementar interfaces de usuario (presentación) con las clases de la lógica (modelado).",
+       "tema": "CIB2-U4-T01"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: explica el concepto de interfaz de usuario y los tipos de interfaces (consola y formulario).\nDesarrollo Profesorado: plantea el diagrama de flujo de un problema sencillo donde el usuario interactúe con el programa principal y este con sus clases.\nAlumnado: planteará el esquema del diagrama de secuencia para la interfaz tipo consola, después planteará el esquema del diagrama de secuencia para la interfaz tipo formulario para observar las diferencias y las necesidades para crear un formulario.\nCierre Profesorado: explicará los elementos fundamentales de los diagramas de secuencia para ambas interfaces.\nExtra clase Alumnado: revisan (en modo consola) qué instrucciones involucran interacción en el diagrama de secuencia y/o de flujo una interacción entre el programa principal y el usuario, y entre el programa principal y las clases de la lógica. Preparan conclusiones para la siguiente sesión.",
+     "tituloDerivado": true,
+     "slug": "interfaces-de-usuario-consola-y-formularios",
+     "archivo": "materias/cib2/u4-01-interfaces-de-usuario-consola-y-formularios.html"
+    },
+    {
+     "codigo": "CIB2-U4-T02",
+     "numeracion": "4.2",
+     "titulo": "Mecanismos de interacción: consola y formularios",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Diferencias entre mecanismos de interacción en las interfaces de consola y formularios.\n• Sistema de coordenadas en pantalla.",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: concluyen que las sentencias de lectura y escritura son interacciones del programa principal con el usuario, y los cálculos se quedan entre la lógica y el programa principal. Asociar que por cada instrucción de lectura (en modo consola) se requiere escribir algo en pantalla y leer un dato.\nDetallar el mecanismo de declaraciones, instanciación y uso de métodos de un objeto de la clase Scanner para tener acceso a los datos proporcionados por el usuario mediante System.in y System.out Desarrollo Profesorado: muestra algunos formularios de ejemplo.\nProfesorado y alumnados: identifican los tipos de componentes de los formularios e indican qué tipo de información pueden recuperar (cadenas y booleanos).\nAnalizan qué elementos comunes y distintivos hay entre cada componente en una interfaz gráfica de usuario.\nAlumnado: realizan una investigación para ver los mecanismos de conversión entre cadenas y otros tipos de datos.\nProfesorado: realiza un resumen de acciones que pueden realizarse para convertir entre valores primitivos y cadenas de caracteres utilizando las clases wrapper.\nCierre Alumnado y profesorado: realizan ejemplos de conversiones de datos y revisan qué tipo de excepciones pueden generarse. Identifican que un get entre el usuario y el programa principal se traduce en una sentencia de asignación setter con la clase de la lógica y viceversa.\nExtra clase Alumnado: realiza ejercicios de conversión entre datos primitivos y cadenas; hacen un listado de tipos de componentes que pueden encontrarse en una interfaz de usuario gráfica, características comunes y distintivas de cada componente.",
+     "tituloDerivado": true,
+     "aprendizajeCompartidoConTema": "CIB2-U4-T01",
+     "slug": "mecanismos-de-interaccion-consola-y-formularios",
+     "archivo": "materias/cib2/u4-02-mecanismos-de-interaccion-consola-y-formularios.html"
+    },
+    {
+     "codigo": "CIB2-U4-T03",
+     "numeracion": "4.3",
+     "titulo": "Jerarquía de clases de Swing",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Jerarquía de clases de Swing.",
+     "aprendizajesLiteral": "Aplicará los conceptos de herencia para modelar e interpretar la jerarquía de clases de AWT/Swing para la construcción de interfaces gráficas de usuario (GUI).",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U4-A02",
+       "numero": 2,
+       "numeroMateria": 25,
+       "numeroGlobal": 319,
+       "texto": "Aplicará los conceptos de herencia para modelar e interpretar la jerarquía de clases de AWT/Swing para la construcción de interfaces gráficas de usuario (GUI).",
+       "tema": "CIB2-U4-T03"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: realizan una revisión de la actividad extra clase para identificar los tipos de componentes y proponer una jerarquía de clases que los describa.\nDesarrollo Profesorado: introduce el siguiente diagrama y en plenaria ubican los elementos comunes y distintivos que identificará el alumnado.\nProfesorado y alumnado: realizan una revisión rápida de la documentación para ver otros métodos disponibles en cada clase.",
+     "tituloDerivado": true,
+     "slug": "jerarquia-de-clases-de-swing",
+     "archivo": "materias/cib2/u4-03-jerarquia-de-clases-de-swing.html"
+    },
+    {
+     "codigo": "CIB2-U4-T04",
+     "numeracion": "4.4",
+     "titulo": "Contenedores y captura de texto (JLabel, JTextField, JTextArea)",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Sistema de coordenadas.\nContenedores: JFrame y JPanel.\nCaptura y presentación de texto:\n• JLabel.\n• JTextField.\n• JTextArea.",
+     "aprendizajesLiteral": "Elabora programas con interfaz gráfica que capture y presente texto con JLabel, JTextField y JTextArea.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U4-A03",
+       "numero": 3,
+       "numeroMateria": 26,
+       "numeroGlobal": 320,
+       "texto": "Elabora programas con interfaz gráfica que capture y presente texto con JLabel, JTextField y JTextArea.",
+       "tema": "CIB2-U4-T04"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado: guiados por el profesorado hacen una revisión conceptual de las interacciones GUI usando clases AWT/Swing de contenedores (JFRame y JPanel) y manejo de texto (JLabel, JTextField y JTextArea) utilizando la documentación oficial de Java que se encuentra en línea.\nDesarrollo Profesorado: explica en plenaria los conceptos clave: layout y sistema de Coordenadas, JFrame como contenedor principal, JPanel como subcontenedor, JLabel como herramienta para mostrar texto o imágenes de forma estática, JTextField como forma de entrada de texto y JTextArea como una entrada de texto multi renglón editable.\nProfesorado: desarrolla un ejemplo sencillo donde se crea una ventana principal mediante un JFrame y además crea un contenedor mediante el uso de JPanel, posteriormente agrega elementos JLabel, JTexfFeld y JTextArea.\nAlumnado: en equipo el alumnado desarrolla otros formularios para hacer variaciones del ejemplo desarrollado por el profesorado.\nCierre Alumnado: exponen por equipo el ejemplo que desarrollaron.\nExtra clase Alumnado: de forma individual realicen otro programa con la finalidad de afianzar los conocimientos vistos en esta sesión, en caso de dudas el profesorado brinda una retroalimentación con ellos mediante la plataforma de comunicación que haya establecido (Teams, Classroom, Telegram, WhatsApp, etcétera).",
+     "tituloDerivado": true,
+     "slug": "contenedores-y-captura-de-texto-jlabel-jtextfield-jtextarea",
+     "archivo": "materias/cib2/u4-04-contenedores-y-captura-de-texto-jlabel-jtextfield-jtextarea.html"
+    },
+    {
+     "codigo": "CIB2-U4-T05",
+     "numeracion": "4.5",
+     "titulo": "Acciones con JButton y eventos",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Ejecución de acciones por medio de botones:\n• JButton.\nManejo de eventos\n• ActionListener",
+     "aprendizajesLiteral": "Elabora programas con interfaz gráfica que realice acciones a través de JButton.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U4-A04",
+       "numero": 4,
+       "numeroMateria": 27,
+       "numeroGlobal": 321,
+       "texto": "Elabora programas con interfaz gráfica que realice acciones a través de JButton.",
+       "tema": "CIB2-U4-T05"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado y alumnado: en plenaria discuten los eventos y los escuchadores (listener), los tipos y su utilidad en las interfaces de usuario en Java.\nDesarrollo Profesorado: propone un ejemplo donde se tenga que accionar un evento que involucre hacer clic en un botón, mediante un ActionListener. Se debe permitir captar el evento y realizar una acción, por ejemplo, al presionar un botón de la interfaz, se tiene que cambiar el color del fondo del JPanel.\nAlumnado: se organizan en equipos y resuelven otros ejercicios que involucren el uso de eventos y escuchadores.\nCierre Alumnado: exponen sus resultados al resto del grupo.\nEn plenaria se comenta la importancia de las acciones y escuchadores dentro de las interfaces de usuario en Java y genera sus conclusiones.\nExtra clase:\nProfesorado: propone un conjunto de ejercicios para reforzar los conocimientos que involucren acciones y escuchadores dentro de una Interfaz gráfica de usuario.",
+     "tituloDerivado": true,
+     "slug": "acciones-con-jbutton-y-eventos",
+     "archivo": "materias/cib2/u4-05-acciones-con-jbutton-y-eventos.html"
+    },
+    {
+     "codigo": "CIB2-U4-T06",
+     "numeracion": "4.6",
+     "titulo": "Selección de datos: JCheckBox y JRadioButton",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Ejecución de selección de datos a través de:\n• JCheckBox,\n• JRadioButton.\n• ChangeListener.",
+     "aprendizajesLiteral": "Elabora programas con interfaz gráfica aplicando las clases: JCheckBox.\nJRadioButton.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U4-A05",
+       "numero": 5,
+       "numeroMateria": 28,
+       "numeroGlobal": 322,
+       "texto": "Elabora programas con interfaz gráfica aplicando las clases: JCheckBox.",
+       "tema": "CIB2-U4-T06"
+      },
+      {
+       "codigo": "CIB2-U4-A06",
+       "numero": 6,
+       "numeroMateria": 29,
+       "numeroGlobal": 323,
+       "texto": "JRadioButton.",
+       "tema": "CIB2-U4-T06"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Alumnado y profesorado: en plenaria se discuten los conceptos básicos, funcionalidad y características de elementos interactivos en Java, JCheckBox, JButton y JRadioButton.\nDesarrollo Profesorado: de manera guiada, apoya al alumnado a codificar un ejemplo de interfaz que contenga tres secciones. Selección de alternativas con JCheckBox, selección de una alternativa entre varias con JRadioButton y una última sección de procesamiento o confirmación con JButton. Se utiliza el método addActionListener()y isSelected() de JRadioButton para detectar las acciones del usuario.\nCierre Alumnado: discute en plenaria los usos, ventajas y desventajas de los tres elementos.\nExtraclase Alumnado: plantea y elabora un proyecto con interfaz gráfica que integre las clases vistas en esta sesión más las estudiadas anteriormente.",
+     "tituloDerivado": true,
+     "slug": "seleccion-de-datos-jcheckbox-y-jradiobutton",
+     "archivo": "materias/cib2/u4-06-seleccion-de-datos-jcheckbox-y-jradiobutton.html"
+    },
+    {
+     "codigo": "CIB2-U4-T07",
+     "numeracion": "4.7",
+     "titulo": "Menús: JMenuBar, JMenu y JMenuItem",
+     "bloque": null,
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "Clase Swing:\n• JMenuBar.\n• JMenu.\n• JMenuItem.",
+     "aprendizajesLiteral": "Elabora programas con interfaz gráfica aplicando las clases: JMenuBar, JMenu, JMenuItem.",
+     "aprendizajes": [
+      {
+       "codigo": "CIB2-U4-A07",
+       "numero": 7,
+       "numeroMateria": 30,
+       "numeroGlobal": 324,
+       "texto": "Elabora programas con interfaz gráfica aplicando las clases: JMenuBar, JMenu, JMenuItem.",
+       "tema": "CIB2-U4-T07"
+      }
+     ],
+     "estrategiasSugeridas": "Apertura Profesorado: expone el uso de las clases JMenuBar, JMenu, JMenuItem, para crear programas con interfaz gráfica de usuario.\nDesarrollo Alumnado: organizados en equipo resuelven problemas, sugeridos por el profesorado, empleando las clases expuestas.\nCierre Alumnado: ejecutan los programas para verificar los resultados.",
+     "tituloDerivado": true,
+     "slug": "menus-jmenubar-jmenu-y-jmenuitem",
+     "archivo": "materias/cib2/u4-07-menus-jmenubar-jmenu-y-jmenuitem.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 4,
+   "numeroAprendizajes": 7,
+   "numeroTemas": 7,
+   "numeroGlobal": 30
+  }
+ ],
+ "orden": 8,
+ "numeroUnidades": 4,
+ "numeroAprendizajes": 30,
+ "carpeta": "cib2"
+}

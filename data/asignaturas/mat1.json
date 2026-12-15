@@ -1,0 +1,909 @@
+{
+ "proyecto": "0056 Pagina Web CCH",
+ "programa": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+ "escuela": "ENCCH-UNAM, Plantel Oriente",
+ "autor": "Pedro Ernesto Nequiz Medina (NEQUIZ)",
+ "nomenclatura": "Código interno ASIG-U{unidad}-T{tema:02d} (uso interno: JSON, data-*; nunca visible al alumnado). Numeración visible {unidad}.{consecutivo}. Tema = renglón de la carta con temática; filas sin temática se anexan a la temática previa; encabezados de bloque (Mat IV) agrupan temas. Cada aprendizaje individual (una frase o viñeta de la columna «Aprendizajes») lleva código ASIG-U{n}-A{nn} y los campos numero (en la unidad), numeroMateria (en la asignatura) y numeroGlobal (en el programa, orden MAT1-4, EST1-2, CIB1-2). Cada unidad lleva numeroEnMateria y numeroGlobal; cada asignatura lleva orden. «El alumnado:» no es aprendizaje.",
+ "codigo": "MAT1",
+ "slug": "matematicas-1",
+ "nombre": "Matemáticas I",
+ "unidades": [
+  {
+   "codigo": "MAT1-U1",
+   "numero": 1,
+   "titulo": "El significado de los números y sus operaciones básicas",
+   "horas": "30 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nOperará con los números reales y resolverá problemas aritméticos, aplicando algunas heurísticas para facilitar la comprensión, la búsqueda de un plan de resolución y su ejecución, con la finalidad de que se apropie de los conocimientos y habilidades básicas para iniciarse en el uso del lenguaje algebraico para expresar la generalidad (transición de la aritmética al álgebra).",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Comprende el significado de los números naturales.\nComprende el significado de los números enteros.\nComprende el significado de los números racionales.\nComprende el significado de los números irracionales.\nComprende el significado de los números reales.\nComprende y utiliza el mínimo común múltiplo y el máximo común divisor en la resolución de problemas.",
+     "tematica": "Significado de los números:\n• Naturales N\n• Enteros Z\n• Racionales Q\n• Irracionales l\n• Reales. R\nMínimo común múltiplo (m.c.m.), Máximo Común Divisor (M.C.D.).",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, discute y argumenta acerca del significado de los números, y su surgimiento como una necesidad de expresar la medida de una magnitud a través de haber especificado una unidad de medida (no se trata de exponer el significado puramente matemático de lo que es un número, sino a través de algunos de sus significados concretos).\nRetomar esta necesidad y aprovecharla para subrayar la transversalidad con historia y filosofía en actividades de geometría y operaciones básicas. El alumnado realiza actividades en forma individual, por equipo o grupal, propuestas por el profesorado, por ejemplo, plantear actividades de construcción y estimación:\n• La unidad cabe un número exacto de veces en la magnitud por medir (número natural).\n• La unidad no cabe un número exacto de veces, pero sí una subunidad (número racional en sus diferentes representaciones).\n• La unidad no cabe un número exacto de veces ni tampoco cualquier subunidad (número irracional), apoyado con construcciones y utilizando software de geometría dinámica.\nPara el significado de los números negativos, enfrentar al alumnado con problemas que impliquen cantidades no absolutas, por ejemplo: temperaturas, pesos relativos, alturas, pérdidas, ganancias que impliquen el establecimiento de un cero relativo.\nTambién se puede conceptualizar a los números negativos como la ausencia o falta de elementos, y al cero como la ausencia total de los mismos. El alumnado, con la guía del profesorado, discute y argumenta para que comprenda que, para describir algunas características medibles de los objetos y fenómenos de su entorno, basta con el uso de los números naturales, enteros, racionales e irracionales, y que en su conjunto constituyen los números reales.\nEl alumnado se enfrenta a problemas que impliquen mínimo común múltiplo y máximo común divisor."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Utiliza las diversas representaciones de un número racional, en problemas aritméticos y en situaciones en contexto.\nTransita entre las diversas representaciones de un número racional, en problemas aritméticos y en situaciones en contexto.",
+     "tematica": "Representaciones de un número racional y conversión entre sus equivalencias:\n• Fracción (parte de un todo).\n• Decimal, con y sin periodo.\n• Porcentaje\n• Representación gráfica.",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, analiza y resuelve problemas que involucren el uso de números en sus diferentes representaciones; por ejemplo: decimal, porcentaje, fracción y su representación gráfica utilizando el tránsito entre unas y otras.\nEl alumnado utiliza la recta numérica para ubicar números en distintas representaciones y observar su equivalencia."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Compara dos cantidades haciendo uso de las representaciones de un número racional.",
+     "tematica": "Relación de orden en:\n• Misma representación.\n• Distinta representación.\n• Fracciones equivalentes.",
+     "estrategiasSugeridas": "El alumnado realiza actividades donde observe que multiplicar por 1 a cierta cantidad, no modifica a esta cantidad, y que el 1 se puede escribir de varias formas como, 2 3 4 , , 2 3 4\netcétera, lo que facilitará la compresión y obtención de fracciones equivalentes.\np El alumnado discute problemas que impliquen con q ≠ 0 como la q comparación entre dos cantidades.\nEl alumnado utiliza las fracciones equivalentes para comparar números racionales con distinto denominador.\nEl alumnado representa números racionales, empleando diferentes formas: recta numérica, número decimal, en fracción, porcentaje y compara magnitudes."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Opera con los números racionales en los casos de una sola operación.\nOpera con los números racionales en los casos de una secuencia de operaciones.",
+     "tematica": "Operaciones de suma, resta, multiplicación y división.",
+     "estrategiasSugeridas": "El alumnado resuelve problemas que involucren la suma o resta de dos números racionales con diferente denominador, utilizando fracciones equivalentes. Posteriormente, se agregan más sumandos.\nEl alumnado deduce el algoritmo para la suma o resta de números racionales.\nEl alumnado realiza ejercicios lúdicos para la discusión de jerarquía de operaciones.\nUtilizar el mínimo común múltiplo y el máximo común divisor para simplificar operaciones.\nEl alumnado resuelve problemas que involucren números racionales que no se simplifican a un entero, como cálculo de áreas, uso de un diagrama para descubrir la regla de la multiplicación; posteriormente, resuelve problemas de distinto contexto bajo la dirección del profesorado, reflexionando sobre si tal forma de operar depende de dicho contexto.\nPara el caso de la división, se propone que el alumnado a partir de la comparación de dos números racionales determine cuantas veces cabe uno en el otro."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Opera con potencias y radicales.",
+     "tematica": "Operaciones con potencias: exponentes positivos, negativos y fraccionarios.",
+     "estrategiasSugeridas": "A partir de la observación de ejemplos con multiplicaciones repetidas, el alumnado obtiene las leyes de los exponentes con potencias enteras de la misma base. A partir de lo anterior generaliza para los exponentes racionales. Para corroborar la generalización, el profesorado propone al alumnado que realice algunos cálculos mediante la calculadora o un software."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Traduce relaciones contextuales en operaciones entre números racionales (enteros y no enteros) y las resuelve.",
+     "tematica": "Significado contextual de las operaciones:\n• Planteamiento de problemas que implican una sola operación.\nSuma, resta, multiplicación, división, potenciación y radicación.\n• Planteamiento de problemas que implican más de una operación.\nSuma, resta, multiplicación, división, potenciación y radicación.",
+     "estrategiasSugeridas": "El alumnado, de forma individual, en equipo y/o grupal, resuelve problemas que impliquen una sola operación con números en sus distintas representaciones y posteriormente una secuencia de operaciones."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Resuelve problemas aritméticos en varios contextos.",
+     "tematica": "Problemas de aplicación.",
+     "estrategiasSugeridas": "El alumnado resuelve problemas de aplicación que involucren: Relaciones entre áreas, porcentajes, así como entre dos magnitudes de distinta clase que varían conjuntamente.\nPor ejemplo: tiempo que emplea un móvil en recorrer una distancia dada, desplazándose a una rapidez constante, porcentaje de una cantidad; el porcentaje de un porcentaje y su relación con el total; relación porcentual entre una parte y el total; dada la cantidad que representa un porcentaje encontrar el total.\nRelaciones entre distancia, velocidad y tiempo; distancia, eficiencia en kilometraje por litro de combustible y volumen de combustible; masa, densidad y volumen; fuerza, área y presión.\nEs importante en la etapa de retrospección plantear actividades que impliquen la inversión de procesos, de generalización de los métodos, así como buscar métodos alternativos de solución.\nSe sugiere que el profesorado plantee al alumnado una serie de problemas que consistan en expresar simbólicamente generalizaciones."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT1-U1-T01",
+     "numeracion": "1.1",
+     "titulo": "Significado de los números",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Significado de los números:\n• Naturales N\n• Enteros Z\n• Racionales Q\n• Irracionales l\n• Reales. R\nMínimo común múltiplo (m.c.m.), Máximo Común Divisor (M.C.D.).",
+     "aprendizajesLiteral": "Comprende el significado de los números naturales.\nComprende el significado de los números enteros.\nComprende el significado de los números racionales.\nComprende el significado de los números irracionales.\nComprende el significado de los números reales.\nComprende y utiliza el mínimo común múltiplo y el máximo común divisor en la resolución de problemas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 1,
+       "texto": "Comprende el significado de los números naturales.",
+       "tema": "MAT1-U1-T01"
+      },
+      {
+       "codigo": "MAT1-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 2,
+       "texto": "Comprende el significado de los números enteros.",
+       "tema": "MAT1-U1-T01"
+      },
+      {
+       "codigo": "MAT1-U1-A03",
+       "numero": 3,
+       "numeroMateria": 3,
+       "numeroGlobal": 3,
+       "texto": "Comprende el significado de los números racionales.",
+       "tema": "MAT1-U1-T01"
+      },
+      {
+       "codigo": "MAT1-U1-A04",
+       "numero": 4,
+       "numeroMateria": 4,
+       "numeroGlobal": 4,
+       "texto": "Comprende el significado de los números irracionales.",
+       "tema": "MAT1-U1-T01"
+      },
+      {
+       "codigo": "MAT1-U1-A05",
+       "numero": 5,
+       "numeroMateria": 5,
+       "numeroGlobal": 5,
+       "texto": "Comprende el significado de los números reales.",
+       "tema": "MAT1-U1-T01"
+      },
+      {
+       "codigo": "MAT1-U1-A06",
+       "numero": 6,
+       "numeroMateria": 6,
+       "numeroGlobal": 6,
+       "texto": "Comprende y utiliza el mínimo común múltiplo y el máximo común divisor en la resolución de problemas.",
+       "tema": "MAT1-U1-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, discute y argumenta acerca del significado de los números, y su surgimiento como una necesidad de expresar la medida de una magnitud a través de haber especificado una unidad de medida (no se trata de exponer el significado puramente matemático de lo que es un número, sino a través de algunos de sus significados concretos).\nRetomar esta necesidad y aprovecharla para subrayar la transversalidad con historia y filosofía en actividades de geometría y operaciones básicas. El alumnado realiza actividades en forma individual, por equipo o grupal, propuestas por el profesorado, por ejemplo, plantear actividades de construcción y estimación:\n• La unidad cabe un número exacto de veces en la magnitud por medir (número natural).\n• La unidad no cabe un número exacto de veces, pero sí una subunidad (número racional en sus diferentes representaciones).\n• La unidad no cabe un número exacto de veces ni tampoco cualquier subunidad (número irracional), apoyado con construcciones y utilizando software de geometría dinámica.\nPara el significado de los números negativos, enfrentar al alumnado con problemas que impliquen cantidades no absolutas, por ejemplo: temperaturas, pesos relativos, alturas, pérdidas, ganancias que impliquen el establecimiento de un cero relativo.\nTambién se puede conceptualizar a los números negativos como la ausencia o falta de elementos, y al cero como la ausencia total de los mismos. El alumnado, con la guía del profesorado, discute y argumenta para que comprenda que, para describir algunas características medibles de los objetos y fenómenos de su entorno, basta con el uso de los números naturales, enteros, racionales e irracionales, y que en su conjunto constituyen los números reales.\nEl alumnado se enfrenta a problemas que impliquen mínimo común múltiplo y máximo común divisor.",
+     "tituloDerivado": false,
+     "slug": "significado-de-los-numeros",
+     "archivo": "materias/mat1/u1-01-significado-de-los-numeros.html"
+    },
+    {
+     "codigo": "MAT1-U1-T02",
+     "numeracion": "1.2",
+     "titulo": "Representaciones de un número racional y conversión entre sus equivalencias",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Representaciones de un número racional y conversión entre sus equivalencias:\n• Fracción (parte de un todo).\n• Decimal, con y sin periodo.\n• Porcentaje\n• Representación gráfica.",
+     "aprendizajesLiteral": "Utiliza las diversas representaciones de un número racional, en problemas aritméticos y en situaciones en contexto.\nTransita entre las diversas representaciones de un número racional, en problemas aritméticos y en situaciones en contexto.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U1-A07",
+       "numero": 7,
+       "numeroMateria": 7,
+       "numeroGlobal": 7,
+       "texto": "Utiliza las diversas representaciones de un número racional, en problemas aritméticos y en situaciones en contexto.",
+       "tema": "MAT1-U1-T02"
+      },
+      {
+       "codigo": "MAT1-U1-A08",
+       "numero": 8,
+       "numeroMateria": 8,
+       "numeroGlobal": 8,
+       "texto": "Transita entre las diversas representaciones de un número racional, en problemas aritméticos y en situaciones en contexto.",
+       "tema": "MAT1-U1-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, analiza y resuelve problemas que involucren el uso de números en sus diferentes representaciones; por ejemplo: decimal, porcentaje, fracción y su representación gráfica utilizando el tránsito entre unas y otras.\nEl alumnado utiliza la recta numérica para ubicar números en distintas representaciones y observar su equivalencia.",
+     "tituloDerivado": false,
+     "slug": "representaciones-de-un-numero-racional-y-conversion",
+     "archivo": "materias/mat1/u1-02-representaciones-de-un-numero-racional-y-conversion.html"
+    },
+    {
+     "codigo": "MAT1-U1-T03",
+     "numeracion": "1.3",
+     "titulo": "Relación de orden",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Relación de orden en:\n• Misma representación.\n• Distinta representación.\n• Fracciones equivalentes.",
+     "aprendizajesLiteral": "Compara dos cantidades haciendo uso de las representaciones de un número racional.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U1-A09",
+       "numero": 9,
+       "numeroMateria": 9,
+       "numeroGlobal": 9,
+       "texto": "Compara dos cantidades haciendo uso de las representaciones de un número racional.",
+       "tema": "MAT1-U1-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado realiza actividades donde observe que multiplicar por 1 a cierta cantidad, no modifica a esta cantidad, y que el 1 se puede escribir de varias formas como, 2 3 4 , , 2 3 4\netcétera, lo que facilitará la compresión y obtención de fracciones equivalentes.\np El alumnado discute problemas que impliquen con q ≠ 0 como la q comparación entre dos cantidades.\nEl alumnado utiliza las fracciones equivalentes para comparar números racionales con distinto denominador.\nEl alumnado representa números racionales, empleando diferentes formas: recta numérica, número decimal, en fracción, porcentaje y compara magnitudes.",
+     "tituloDerivado": true,
+     "slug": "relacion-de-orden",
+     "archivo": "materias/mat1/u1-03-relacion-de-orden.html"
+    },
+    {
+     "codigo": "MAT1-U1-T04",
+     "numeracion": "1.4",
+     "titulo": "Operaciones de suma, resta, multiplicación y división",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Operaciones de suma, resta, multiplicación y división.",
+     "aprendizajesLiteral": "Opera con los números racionales en los casos de una sola operación.\nOpera con los números racionales en los casos de una secuencia de operaciones.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U1-A10",
+       "numero": 10,
+       "numeroMateria": 10,
+       "numeroGlobal": 10,
+       "texto": "Opera con los números racionales en los casos de una sola operación.",
+       "tema": "MAT1-U1-T04"
+      },
+      {
+       "codigo": "MAT1-U1-A11",
+       "numero": 11,
+       "numeroMateria": 11,
+       "numeroGlobal": 11,
+       "texto": "Opera con los números racionales en los casos de una secuencia de operaciones.",
+       "tema": "MAT1-U1-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado resuelve problemas que involucren la suma o resta de dos números racionales con diferente denominador, utilizando fracciones equivalentes. Posteriormente, se agregan más sumandos.\nEl alumnado deduce el algoritmo para la suma o resta de números racionales.\nEl alumnado realiza ejercicios lúdicos para la discusión de jerarquía de operaciones.\nUtilizar el mínimo común múltiplo y el máximo común divisor para simplificar operaciones.\nEl alumnado resuelve problemas que involucren números racionales que no se simplifican a un entero, como cálculo de áreas, uso de un diagrama para descubrir la regla de la multiplicación; posteriormente, resuelve problemas de distinto contexto bajo la dirección del profesorado, reflexionando sobre si tal forma de operar depende de dicho contexto.\nPara el caso de la división, se propone que el alumnado a partir de la comparación de dos números racionales determine cuantas veces cabe uno en el otro.",
+     "tituloDerivado": false,
+     "slug": "operaciones-de-suma-resta-multiplicacion-y-division",
+     "archivo": "materias/mat1/u1-04-operaciones-de-suma-resta-multiplicacion-y-division.html"
+    },
+    {
+     "codigo": "MAT1-U1-T05",
+     "numeracion": "1.5",
+     "titulo": "Operaciones con potencias: exponentes positivos, negativos y fraccionarios",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Operaciones con potencias: exponentes positivos, negativos y fraccionarios.",
+     "aprendizajesLiteral": "Opera con potencias y radicales.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U1-A12",
+       "numero": 12,
+       "numeroMateria": 12,
+       "numeroGlobal": 12,
+       "texto": "Opera con potencias y radicales.",
+       "tema": "MAT1-U1-T05"
+      }
+     ],
+     "estrategiasSugeridas": "A partir de la observación de ejemplos con multiplicaciones repetidas, el alumnado obtiene las leyes de los exponentes con potencias enteras de la misma base. A partir de lo anterior generaliza para los exponentes racionales. Para corroborar la generalización, el profesorado propone al alumnado que realice algunos cálculos mediante la calculadora o un software.",
+     "tituloDerivado": false,
+     "slug": "operaciones-con-potencias-exponentes-positivos-negativos",
+     "archivo": "materias/mat1/u1-05-operaciones-con-potencias-exponentes-positivos-negativos.html"
+    },
+    {
+     "codigo": "MAT1-U1-T06",
+     "numeracion": "1.6",
+     "titulo": "Significado contextual de las operaciones",
+     "bloque": null,
+     "filas": [
+      6
+     ],
+     "tematicaLiteral": "Significado contextual de las operaciones:\n• Planteamiento de problemas que implican una sola operación.\nSuma, resta, multiplicación, división, potenciación y radicación.\n• Planteamiento de problemas que implican más de una operación.\nSuma, resta, multiplicación, división, potenciación y radicación.",
+     "aprendizajesLiteral": "Traduce relaciones contextuales en operaciones entre números racionales (enteros y no enteros) y las resuelve.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U1-A13",
+       "numero": 13,
+       "numeroMateria": 13,
+       "numeroGlobal": 13,
+       "texto": "Traduce relaciones contextuales en operaciones entre números racionales (enteros y no enteros) y las resuelve.",
+       "tema": "MAT1-U1-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, de forma individual, en equipo y/o grupal, resuelve problemas que impliquen una sola operación con números en sus distintas representaciones y posteriormente una secuencia de operaciones.",
+     "tituloDerivado": false,
+     "slug": "significado-contextual-de-las-operaciones",
+     "archivo": "materias/mat1/u1-06-significado-contextual-de-las-operaciones.html"
+    },
+    {
+     "codigo": "MAT1-U1-T07",
+     "numeracion": "1.7",
+     "titulo": "Problemas de aplicación",
+     "bloque": null,
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "Problemas de aplicación.",
+     "aprendizajesLiteral": "Resuelve problemas aritméticos en varios contextos.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U1-A14",
+       "numero": 14,
+       "numeroMateria": 14,
+       "numeroGlobal": 14,
+       "texto": "Resuelve problemas aritméticos en varios contextos.",
+       "tema": "MAT1-U1-T07"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado resuelve problemas de aplicación que involucren: Relaciones entre áreas, porcentajes, así como entre dos magnitudes de distinta clase que varían conjuntamente.\nPor ejemplo: tiempo que emplea un móvil en recorrer una distancia dada, desplazándose a una rapidez constante, porcentaje de una cantidad; el porcentaje de un porcentaje y su relación con el total; relación porcentual entre una parte y el total; dada la cantidad que representa un porcentaje encontrar el total.\nRelaciones entre distancia, velocidad y tiempo; distancia, eficiencia en kilometraje por litro de combustible y volumen de combustible; masa, densidad y volumen; fuerza, área y presión.\nEs importante en la etapa de retrospección plantear actividades que impliquen la inversión de procesos, de generalización de los métodos, así como buscar métodos alternativos de solución.\nSe sugiere que el profesorado plantee al alumnado una serie de problemas que consistan en expresar simbólicamente generalizaciones.",
+     "tituloDerivado": false,
+     "slug": "problemas-de-aplicacion",
+     "archivo": "materias/mat1/u1-07-problemas-de-aplicacion.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 1,
+   "numeroGlobal": 1,
+   "numeroTemas": 7,
+   "numeroAprendizajes": 14
+  },
+  {
+   "codigo": "MAT1-U2",
+   "numero": 2,
+   "titulo": "Variación directamente proporcional y funciones lineales",
+   "horas": "15 hrs.",
+   "proposito": "Al finalizar la unidad el alumnado:\nAnalizará y modelará situaciones que involucren la variación entre dos cantidades, los casos en que estas sean proporcionales y cuando la razón de sus incrementos lo sean, utilizando los registros verbal, tabular, gráfico y algebraico, con la finalidad de que se inicie en el estudio de la variación, la idea de relación funcional, sus conceptos asociados y continúe con la comprensión del lenguaje algebraico como la representación de la generalidad.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado ; que contemple la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Identifica las variables y su relación en una situación dada.",
+     "tematica": "Variación entre dos magnitudes.",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, aborda problemas que involucren variación y los discute en equipos.\nInvestiga situaciones que impliquen variación entre dos magnitudes y la dependencia entre ellas en una situación dada.\nAnaliza y discute en equipo con sus pares diversas situaciones para identificar variables y su relación."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "",
+     "tematica": "Variables independiente y dependiente.",
+     "estrategiasSugeridas": ""
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Calcula e interpreta la razón de cambio.",
+     "tematica": "Razón de cambio.",
+     "estrategiasSugeridas": "El alumnado aborda problemas que involucren variación y los discute en equipo, para distinguir sus diferentes tipos.\nAnaliza y discute de forma individual, en equipo o grupal con sus pares la razón de cambio en distintas situaciones.\nEstudia y explica la razón de cambio en distintas situaciones."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Transita entre las distintas representaciones (verbal, algebraica, tabular, y gráfica) de diferentes tipos de variación.",
+     "tematica": "Variación lineal y=ax+b Variación directamente proporcional.\ny=ax+b, con b=0 Representaciones tabulares, gráfica, verbal y algebraica de la variación.",
+     "estrategiasSugeridas": "El alumnado aborda problemas que involucran variación y los discute en equipo. Discute con sus pares acerca de distintas representaciones de situaciones dadas.\nTransita entre registros de representación, comprendiendo y explicando las características de cada uno de ellos y su relación.\nEl alumnado discute la continuidad o discreción de las variables, en particular en el uso de la gráfica y la tabla en diferentes situaciones. Considera en los casos continuos los datos no registrados en la tabla."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Reconoce cuando la relación entre dos variables corresponde a variación directamente proporcional.",
+     "tematica": "Variación directamente proporcional.",
+     "estrategiasSugeridas": "El alumnado aborda problemas y los discute en equipo. Investiga y compara situaciones donde la variación es directamente proporcional y cuando no lo es.\nExplica las características de una variación directamente proporcional. Ejemplifica situaciones con variación directamente proporcional. El alumnado aborda problemas y los discute en equipo. Discute la variación que se da entre las magnitudes de una situación dada."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Modela situaciones cotidianas con funciones lineales.",
+     "tematica": "Función lineal.",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, aborda problemas y los discute en equipo.\nInvestiga y discute las características de una función. Estudia y explica las características que distinguen una función lineal (noción intuitiva), incluida la razón de cambio y la condición inicial. El alumnado transita de la representación gráfica a la expresión algebraica de la función lineal y viceversa.\nEl alumnado propone y analiza situaciones que se pueden modelar con una función lineal."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Reconoce la razón de cambio constante como característica de la función lineal.",
+     "tematica": "",
+     "estrategiasSugeridas": ""
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "Reconoce e interpreta la condición inicial.",
+     "tematica": "",
+     "estrategiasSugeridas": ""
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT1-U2-T01",
+     "numeracion": "2.1",
+     "titulo": "Variación entre dos magnitudes",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Variación entre dos magnitudes.",
+     "aprendizajesLiteral": "Identifica las variables y su relación en una situación dada.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U2-A01",
+       "numero": 1,
+       "numeroMateria": 15,
+       "numeroGlobal": 15,
+       "texto": "Identifica las variables y su relación en una situación dada.",
+       "tema": "MAT1-U2-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, aborda problemas que involucren variación y los discute en equipos.\nInvestiga situaciones que impliquen variación entre dos magnitudes y la dependencia entre ellas en una situación dada.\nAnaliza y discute en equipo con sus pares diversas situaciones para identificar variables y su relación.",
+     "tituloDerivado": false,
+     "slug": "variacion-entre-dos-magnitudes",
+     "archivo": "materias/mat1/u2-01-variacion-entre-dos-magnitudes.html"
+    },
+    {
+     "codigo": "MAT1-U2-T02",
+     "numeracion": "2.2",
+     "titulo": "Variables independiente y dependiente",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Variables independiente y dependiente.",
+     "aprendizajesLiteral": "",
+     "aprendizajes": [],
+     "estrategiasSugeridas": "",
+     "tituloDerivado": false,
+     "slug": "variables-independiente-y-dependiente",
+     "archivo": "materias/mat1/u2-02-variables-independiente-y-dependiente.html"
+    },
+    {
+     "codigo": "MAT1-U2-T03",
+     "numeracion": "2.3",
+     "titulo": "Razón de cambio",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Razón de cambio.",
+     "aprendizajesLiteral": "Calcula e interpreta la razón de cambio.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U2-A02",
+       "numero": 2,
+       "numeroMateria": 16,
+       "numeroGlobal": 16,
+       "texto": "Calcula e interpreta la razón de cambio.",
+       "tema": "MAT1-U2-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas que involucren variación y los discute en equipo, para distinguir sus diferentes tipos.\nAnaliza y discute de forma individual, en equipo o grupal con sus pares la razón de cambio en distintas situaciones.\nEstudia y explica la razón de cambio en distintas situaciones.",
+     "tituloDerivado": false,
+     "slug": "razon-de-cambio",
+     "archivo": "materias/mat1/u2-03-razon-de-cambio.html"
+    },
+    {
+     "codigo": "MAT1-U2-T04",
+     "numeracion": "2.4",
+     "titulo": "Variación lineal y=ax+b / variación directamente proporcional",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Variación lineal y=ax+b Variación directamente proporcional.\ny=ax+b, con b=0 Representaciones tabulares, gráfica, verbal y algebraica de la variación.",
+     "aprendizajesLiteral": "Transita entre las distintas representaciones (verbal, algebraica, tabular, y gráfica) de diferentes tipos de variación.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U2-A03",
+       "numero": 3,
+       "numeroMateria": 17,
+       "numeroGlobal": 17,
+       "texto": "Transita entre las distintas representaciones (verbal, algebraica, tabular, y gráfica) de diferentes tipos de variación.",
+       "tema": "MAT1-U2-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas que involucran variación y los discute en equipo. Discute con sus pares acerca de distintas representaciones de situaciones dadas.\nTransita entre registros de representación, comprendiendo y explicando las características de cada uno de ellos y su relación.\nEl alumnado discute la continuidad o discreción de las variables, en particular en el uso de la gráfica y la tabla en diferentes situaciones. Considera en los casos continuos los datos no registrados en la tabla.",
+     "tituloDerivado": true,
+     "slug": "variacion-lineal-y-ax-b-variacion-directamente-proporcional",
+     "archivo": "materias/mat1/u2-04-variacion-lineal-y-ax-b-variacion-directamente-proporcional.html"
+    },
+    {
+     "codigo": "MAT1-U2-T05",
+     "numeracion": "2.5",
+     "titulo": "Variación directamente proporcional",
+     "bloque": null,
+     "filas": [
+      5
+     ],
+     "tematicaLiteral": "Variación directamente proporcional.",
+     "aprendizajesLiteral": "Reconoce cuando la relación entre dos variables corresponde a variación directamente proporcional.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U2-A04",
+       "numero": 4,
+       "numeroMateria": 18,
+       "numeroGlobal": 18,
+       "texto": "Reconoce cuando la relación entre dos variables corresponde a variación directamente proporcional.",
+       "tema": "MAT1-U2-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas y los discute en equipo. Investiga y compara situaciones donde la variación es directamente proporcional y cuando no lo es.\nExplica las características de una variación directamente proporcional. Ejemplifica situaciones con variación directamente proporcional. El alumnado aborda problemas y los discute en equipo. Discute la variación que se da entre las magnitudes de una situación dada.",
+     "tituloDerivado": false,
+     "slug": "variacion-directamente-proporcional",
+     "archivo": "materias/mat1/u2-05-variacion-directamente-proporcional.html"
+    },
+    {
+     "codigo": "MAT1-U2-T06",
+     "numeracion": "2.6",
+     "titulo": "Función lineal",
+     "bloque": null,
+     "filas": [
+      6,
+      7,
+      8
+     ],
+     "tematicaLiteral": "Función lineal.",
+     "aprendizajesLiteral": "Modela situaciones cotidianas con funciones lineales.\nReconoce la razón de cambio constante como característica de la función lineal.\nReconoce e interpreta la condición inicial.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U2-A05",
+       "numero": 5,
+       "numeroMateria": 19,
+       "numeroGlobal": 19,
+       "texto": "Modela situaciones cotidianas con funciones lineales.",
+       "tema": "MAT1-U2-T06"
+      },
+      {
+       "codigo": "MAT1-U2-A06",
+       "numero": 6,
+       "numeroMateria": 20,
+       "numeroGlobal": 20,
+       "texto": "Reconoce la razón de cambio constante como característica de la función lineal.",
+       "tema": "MAT1-U2-T06"
+      },
+      {
+       "codigo": "MAT1-U2-A07",
+       "numero": 7,
+       "numeroMateria": 21,
+       "numeroGlobal": 21,
+       "texto": "Reconoce e interpreta la condición inicial.",
+       "tema": "MAT1-U2-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, aborda problemas y los discute en equipo.\nInvestiga y discute las características de una función. Estudia y explica las características que distinguen una función lineal (noción intuitiva), incluida la razón de cambio y la condición inicial. El alumnado transita de la representación gráfica a la expresión algebraica de la función lineal y viceversa.\nEl alumnado propone y analiza situaciones que se pueden modelar con una función lineal.",
+     "tituloDerivado": false,
+     "slug": "funcion-lineal",
+     "archivo": "materias/mat1/u2-06-funcion-lineal.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 2,
+   "numeroGlobal": 2,
+   "numeroTemas": 6,
+   "numeroAprendizajes": 7
+  },
+  {
+   "codigo": "MAT1-U3",
+   "numero": 3,
+   "titulo": "Ecuaciones de primer grado con una incógnita",
+   "horas": "15 hrs.",
+   "proposito": "Al finalizar la unidad el alumnado:\nModelará y resolverá problemas contextualizados que conduzcan a una ecuación de primer grado con una incógnita, esto lo hará manipulando algebraicamente el modelo, con la finalidad de que la representación algebraica sea una herramienta en la resolución de tales situaciones.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Comprende el concepto de ecuación en el contexto de resolución de problemas.",
+     "tematica": "Lenguaje algebraico.\nLa ecuación como la condición simbólica que debe satisfacer la incógnita en un problema.",
+     "estrategiasSugeridas": "El alumnado aborda problemas que se pueden modelar con ecuaciones lineales con una incógnita y los discute en equipos.\nEl alumnado verbaliza su propuesta para resolver un problema, por ejemplo, móviles de física, mezclas de química, entre otros. Posteriormente, simboliza algebraicamente este proceso.\nA partir de una situación (problema en lenguaje común) el alumnado lo traduce al lenguaje algebraico.\nAnaliza casos concretos y los relaciona con patrones generales."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Traduce un problema que involucre una función lineal e interpreta situaciones específicas.",
+     "tematica": "La ecuación como la expresión simbólica de un estado específico de una función lineal.",
+     "estrategiasSugeridas": "El alumnado aborda problemas que se pueden modelar con funciones lineales y los discute en equipos.\nDada una situación que se modele con una función lineal, el alumnado plantea el problema de encontrar el valor de una de las variables dado el valor de la otra."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Resuelve ecuaciones de primer grado con una incógnita, empleando las reglas de transposición o las propiedades de la igualdad.",
+     "tematica": "Resolución de una ecuación de primer grado con una incógnita.\nEcuaciones equivalentes.\nPropiedades de la igualdad.\nPropiedades de los números reales.",
+     "estrategiasSugeridas": "El alumnado, con ayuda del profesorado, a través de la analogía del equilibrio de una balanza, encuentra la solución de la ecuación de primer grado. El alumnado ejercita la aplicación de las propiedades estudiadas. El alumnado compara las soluciones de ecuaciones equivalentes. El alumnado comprueba la resolución algebraica y evalúa su proceso, discutiendo posibles errores.\nEl profesorado propone fórmulas de otras áreas que den lugar a ecuaciones lineales (velocidad, perímetro, temperatura) para que el alumnado despeje diferentes incógnitas."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Resuelve problemas que se modelen con una ecuación lineal con una incógnita.",
+     "tematica": "Aplicación de ecuaciones de primer grado en la resolución de problemas.",
+     "estrategiasSugeridas": "Una vez que el alumnado comprenda el procedimiento para determinar la solución de la ecuación de primer grado, se propone que en equipo enfrente la resolución de problemas que se modelan con este tipo de ecuaciones."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT1-U3-T01",
+     "numeracion": "3.1",
+     "titulo": "Lenguaje algebraico",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Lenguaje algebraico.\nLa ecuación como la condición simbólica que debe satisfacer la incógnita en un problema.",
+     "aprendizajesLiteral": "Comprende el concepto de ecuación en el contexto de resolución de problemas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U3-A01",
+       "numero": 1,
+       "numeroMateria": 22,
+       "numeroGlobal": 22,
+       "texto": "Comprende el concepto de ecuación en el contexto de resolución de problemas.",
+       "tema": "MAT1-U3-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas que se pueden modelar con ecuaciones lineales con una incógnita y los discute en equipos.\nEl alumnado verbaliza su propuesta para resolver un problema, por ejemplo, móviles de física, mezclas de química, entre otros. Posteriormente, simboliza algebraicamente este proceso.\nA partir de una situación (problema en lenguaje común) el alumnado lo traduce al lenguaje algebraico.\nAnaliza casos concretos y los relaciona con patrones generales.",
+     "tituloDerivado": false,
+     "slug": "lenguaje-algebraico",
+     "archivo": "materias/mat1/u3-01-lenguaje-algebraico.html"
+    },
+    {
+     "codigo": "MAT1-U3-T02",
+     "numeracion": "3.2",
+     "titulo": "La ecuación como expresión simbólica de un estado específico de una función lineal",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "La ecuación como la expresión simbólica de un estado específico de una función lineal.",
+     "aprendizajesLiteral": "Traduce un problema que involucre una función lineal e interpreta situaciones específicas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U3-A02",
+       "numero": 2,
+       "numeroMateria": 23,
+       "numeroGlobal": 23,
+       "texto": "Traduce un problema que involucre una función lineal e interpreta situaciones específicas.",
+       "tema": "MAT1-U3-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas que se pueden modelar con funciones lineales y los discute en equipos.\nDada una situación que se modele con una función lineal, el alumnado plantea el problema de encontrar el valor de una de las variables dado el valor de la otra.",
+     "tituloDerivado": true,
+     "slug": "la-ecuacion-como-expresion-simbolica-de-un-estado",
+     "archivo": "materias/mat1/u3-02-la-ecuacion-como-expresion-simbolica-de-un-estado.html"
+    },
+    {
+     "codigo": "MAT1-U3-T03",
+     "numeracion": "3.3",
+     "titulo": "Resolución de una ecuación de primer grado con una incógnita",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Resolución de una ecuación de primer grado con una incógnita.\nEcuaciones equivalentes.\nPropiedades de la igualdad.\nPropiedades de los números reales.",
+     "aprendizajesLiteral": "Resuelve ecuaciones de primer grado con una incógnita, empleando las reglas de transposición o las propiedades de la igualdad.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U3-A03",
+       "numero": 3,
+       "numeroMateria": 24,
+       "numeroGlobal": 24,
+       "texto": "Resuelve ecuaciones de primer grado con una incógnita, empleando las reglas de transposición o las propiedades de la igualdad.",
+       "tema": "MAT1-U3-T03"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con ayuda del profesorado, a través de la analogía del equilibrio de una balanza, encuentra la solución de la ecuación de primer grado. El alumnado ejercita la aplicación de las propiedades estudiadas. El alumnado compara las soluciones de ecuaciones equivalentes. El alumnado comprueba la resolución algebraica y evalúa su proceso, discutiendo posibles errores.\nEl profesorado propone fórmulas de otras áreas que den lugar a ecuaciones lineales (velocidad, perímetro, temperatura) para que el alumnado despeje diferentes incógnitas.",
+     "tituloDerivado": false,
+     "slug": "resolucion-de-una-ecuacion-de-primer-grado-con-una-incognita",
+     "archivo": "materias/mat1/u3-03-resolucion-de-una-ecuacion-de-primer-grado-con-una-incognita.html"
+    },
+    {
+     "codigo": "MAT1-U3-T04",
+     "numeracion": "3.4",
+     "titulo": "Aplicación de ecuaciones de primer grado en la resolución de problemas",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Aplicación de ecuaciones de primer grado en la resolución de problemas.",
+     "aprendizajesLiteral": "Resuelve problemas que se modelen con una ecuación lineal con una incógnita.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U3-A04",
+       "numero": 4,
+       "numeroMateria": 25,
+       "numeroGlobal": 25,
+       "texto": "Resuelve problemas que se modelen con una ecuación lineal con una incógnita.",
+       "tema": "MAT1-U3-T04"
+      }
+     ],
+     "estrategiasSugeridas": "Una vez que el alumnado comprenda el procedimiento para determinar la solución de la ecuación de primer grado, se propone que en equipo enfrente la resolución de problemas que se modelan con este tipo de ecuaciones.",
+     "tituloDerivado": false,
+     "slug": "aplicacion-de-ecuaciones-de-primer-grado-en-la-resolucion",
+     "archivo": "materias/mat1/u3-04-aplicacion-de-ecuaciones-de-primer-grado-en-la-resolucion.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 3,
+   "numeroGlobal": 3,
+   "numeroTemas": 4,
+   "numeroAprendizajes": 4
+  },
+  {
+   "codigo": "MAT1-U4",
+   "numero": 4,
+   "titulo": "Sistemas de ecuaciones lineales",
+   "horas": "20 hrs.",
+   "proposito": "Al finalizar la unidad el alumnado:\nModelará y resolverá problemas contextualizados que conduzcan a sistemas de ecuaciones lineales de orden 2×2 y 3×3, a fin de que se avance en la utilización de la representación algebraica, a través de los diferentes métodos de resolución.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:",
+     "tematica": "",
+     "estrategiasSugeridas": "Privilegiando la metodología de resolución de problemas, se sugiere que el alumnado realice actividades de aprendizaje individuales, en equipo o en plenarias propuestas por el profesorado, que contemplen la transversalidad de la matemática con otras disciplinas, la perspectiva de género, la formación para la ciudadanía, la sustentabilidad y el uso de tecnología. Toda discusión realizada en el aula o fuera de ella debe promover respeto y equidad entre los participantes."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "Comprende que existe una infinidad de soluciones que satisfacen la condición ante un problema que lleve a una ecuación lineal con dos incógnitas.",
+     "tematica": "Soluciones de una ecuación lineal con dos incógnitas, como una condición especifica de una función lineal.",
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, aborda problemas que se pueden modelar con ecuaciones lineales con dos incógnitas y los discute en equipos. El alumnado, a partir de problemas que conduzcan a una ecuación lineal con dos incógnitas, plantea su modelo algebraico para que encuentre las soluciones. El alumnado realiza el registro de las soluciones en una tabla, centrando la atención sobre la manera de obtener el valor de una de las incógnitas a partir de los valores de la otra.\nEl alumnado transita del registro tabular al gráfico y, guiado por el profesorado, participa en la discusión sobre la identificación de un patrón gráfico y si éste es útil para encontrar otras soluciones no registradas en las tablas."
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "Resuelve gráficamente problemas que se modelen mediante un sistema de ecuaciones lineales con dos incógnitas.",
+     "tematica": "Método gráfico.",
+     "estrategiasSugeridas": "El alumnado aborda problemas que se pueden modelar con dos ecuaciones lineales con dos incógnitas y los discute en equipos.\nEl alumnado, con la guía del profesorado, analiza y resuelve a través de la estrategia de tratar cada una de las ecuaciones por separado, llevando a discusión la interpretación del punto de intersección de las dos gráficas obtenidas."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "Comprende el tipo de solución de un problema a partir del comportamiento gráfico de las rectas.",
+     "tematica": "Sistemas consistentes e inconsistentes.",
+     "estrategiasSugeridas": "Analiza problemas que llevan a rectas paralelas, equivalentes o que se intersectan."
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "Comprende el concepto de sistemas equivalentes de ecuaciones lineales.",
+     "tematica": "Sistemas equivalentes de ecuaciones lineales.",
+     "estrategiasSugeridas": "El alumnado explica el concepto de sistemas equivalentes y su utilidad para simplificar sistemas."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "Resuelve sistemas de ecuaciones lineales 2×2, seleccionando el método más adecuado.",
+     "tematica": "Métodos algebraicos:\nIgualación.\nSustitución.\nReducción (suma o resta).",
+     "estrategiasSugeridas": "El alumnado aborda problemas que se pueden modelar con sistemas de ecuaciones lineales con dos incógnitas y los discute en equipos.\nEl alumnado investiga y explica (incluyendo ejemplos) los diferentes métodos de solución.\nEl alumnado elige el método más adecuado para resolver sistemas de ecuaciones, y los utiliza para encontrar la solución.\nEl alumnado analíticamente reconoce si un sistema de ecuaciones tiene una solución, no tiene ninguna o cuenta con una infinidad de ellas."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "Resuelve problemas que dan lugar a un sistema de ecuaciones lineales de orden 2×2.",
+     "tematica": "",
+     "estrategiasSugeridas": "El alumnado resuelve problemas de diferentes disciplinas y contextos, por ejemplo, del hogar, comercio, ciencia, ingenierías, política, etcétera, que sean modelables con sistemas de ecuaciones lineales de orden 2×2."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "Resuelve problemas que se modelan con un sistema de ecuaciones lineales 3×3.",
+     "tematica": "Sistemas de ecuaciones lineales 3×3.",
+     "estrategiasSugeridas": "El alumnado modela situaciones que conducen a un sistema de ecuaciones 3×3.\nEl alumnado, con la guía del profesorado, resuelve sistemas de ecuaciones lineales utilizando algún método algebraico que lo lleve a obtener un sistema de ecuaciones lineales equivalentes."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "MAT1-U4-T01",
+     "numeracion": "4.1",
+     "titulo": "Soluciones de una ecuación lineal con dos incógnitas",
+     "bloque": null,
+     "filas": [
+      1
+     ],
+     "tematicaLiteral": "Soluciones de una ecuación lineal con dos incógnitas, como una condición especifica de una función lineal.",
+     "aprendizajesLiteral": "Comprende que existe una infinidad de soluciones que satisfacen la condición ante un problema que lleve a una ecuación lineal con dos incógnitas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U4-A01",
+       "numero": 1,
+       "numeroMateria": 26,
+       "numeroGlobal": 26,
+       "texto": "Comprende que existe una infinidad de soluciones que satisfacen la condición ante un problema que lleve a una ecuación lineal con dos incógnitas.",
+       "tema": "MAT1-U4-T01"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado, con la guía del profesorado, aborda problemas que se pueden modelar con ecuaciones lineales con dos incógnitas y los discute en equipos. El alumnado, a partir de problemas que conduzcan a una ecuación lineal con dos incógnitas, plantea su modelo algebraico para que encuentre las soluciones. El alumnado realiza el registro de las soluciones en una tabla, centrando la atención sobre la manera de obtener el valor de una de las incógnitas a partir de los valores de la otra.\nEl alumnado transita del registro tabular al gráfico y, guiado por el profesorado, participa en la discusión sobre la identificación de un patrón gráfico y si éste es útil para encontrar otras soluciones no registradas en las tablas.",
+     "tituloDerivado": true,
+     "slug": "soluciones-de-una-ecuacion-lineal-con-dos-incognitas",
+     "archivo": "materias/mat1/u4-01-soluciones-de-una-ecuacion-lineal-con-dos-incognitas.html"
+    },
+    {
+     "codigo": "MAT1-U4-T02",
+     "numeracion": "4.2",
+     "titulo": "Método gráfico",
+     "bloque": null,
+     "filas": [
+      2
+     ],
+     "tematicaLiteral": "Método gráfico.",
+     "aprendizajesLiteral": "Resuelve gráficamente problemas que se modelen mediante un sistema de ecuaciones lineales con dos incógnitas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U4-A02",
+       "numero": 2,
+       "numeroMateria": 27,
+       "numeroGlobal": 27,
+       "texto": "Resuelve gráficamente problemas que se modelen mediante un sistema de ecuaciones lineales con dos incógnitas.",
+       "tema": "MAT1-U4-T02"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas que se pueden modelar con dos ecuaciones lineales con dos incógnitas y los discute en equipos.\nEl alumnado, con la guía del profesorado, analiza y resuelve a través de la estrategia de tratar cada una de las ecuaciones por separado, llevando a discusión la interpretación del punto de intersección de las dos gráficas obtenidas.",
+     "tituloDerivado": false,
+     "slug": "metodo-grafico",
+     "archivo": "materias/mat1/u4-02-metodo-grafico.html"
+    },
+    {
+     "codigo": "MAT1-U4-T03",
+     "numeracion": "4.3",
+     "titulo": "Sistemas consistentes e inconsistentes",
+     "bloque": null,
+     "filas": [
+      3
+     ],
+     "tematicaLiteral": "Sistemas consistentes e inconsistentes.",
+     "aprendizajesLiteral": "Comprende el tipo de solución de un problema a partir del comportamiento gráfico de las rectas.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U4-A03",
+       "numero": 3,
+       "numeroMateria": 28,
+       "numeroGlobal": 28,
+       "texto": "Comprende el tipo de solución de un problema a partir del comportamiento gráfico de las rectas.",
+       "tema": "MAT1-U4-T03"
+      }
+     ],
+     "estrategiasSugeridas": "Analiza problemas que llevan a rectas paralelas, equivalentes o que se intersectan.",
+     "tituloDerivado": false,
+     "slug": "sistemas-consistentes-e-inconsistentes",
+     "archivo": "materias/mat1/u4-03-sistemas-consistentes-e-inconsistentes.html"
+    },
+    {
+     "codigo": "MAT1-U4-T04",
+     "numeracion": "4.4",
+     "titulo": "Sistemas equivalentes de ecuaciones lineales",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Sistemas equivalentes de ecuaciones lineales.",
+     "aprendizajesLiteral": "Comprende el concepto de sistemas equivalentes de ecuaciones lineales.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U4-A04",
+       "numero": 4,
+       "numeroMateria": 29,
+       "numeroGlobal": 29,
+       "texto": "Comprende el concepto de sistemas equivalentes de ecuaciones lineales.",
+       "tema": "MAT1-U4-T04"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado explica el concepto de sistemas equivalentes y su utilidad para simplificar sistemas.",
+     "tituloDerivado": false,
+     "slug": "sistemas-equivalentes-de-ecuaciones-lineales",
+     "archivo": "materias/mat1/u4-04-sistemas-equivalentes-de-ecuaciones-lineales.html"
+    },
+    {
+     "codigo": "MAT1-U4-T05",
+     "numeracion": "4.5",
+     "titulo": "Métodos algebraicos de resolución",
+     "bloque": null,
+     "filas": [
+      5,
+      6
+     ],
+     "tematicaLiteral": "Métodos algebraicos:\nIgualación.\nSustitución.\nReducción (suma o resta).",
+     "aprendizajesLiteral": "Resuelve sistemas de ecuaciones lineales 2×2, seleccionando el método más adecuado.\nResuelve problemas que dan lugar a un sistema de ecuaciones lineales de orden 2×2.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U4-A05",
+       "numero": 5,
+       "numeroMateria": 30,
+       "numeroGlobal": 30,
+       "texto": "Resuelve sistemas de ecuaciones lineales 2×2, seleccionando el método más adecuado.",
+       "tema": "MAT1-U4-T05"
+      },
+      {
+       "codigo": "MAT1-U4-A06",
+       "numero": 6,
+       "numeroMateria": 31,
+       "numeroGlobal": 31,
+       "texto": "Resuelve problemas que dan lugar a un sistema de ecuaciones lineales de orden 2×2.",
+       "tema": "MAT1-U4-T05"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado aborda problemas que se pueden modelar con sistemas de ecuaciones lineales con dos incógnitas y los discute en equipos.\nEl alumnado investiga y explica (incluyendo ejemplos) los diferentes métodos de solución.\nEl alumnado elige el método más adecuado para resolver sistemas de ecuaciones, y los utiliza para encontrar la solución.\nEl alumnado analíticamente reconoce si un sistema de ecuaciones tiene una solución, no tiene ninguna o cuenta con una infinidad de ellas.",
+     "tituloDerivado": true,
+     "slug": "metodos-algebraicos-de-resolucion",
+     "archivo": "materias/mat1/u4-05-metodos-algebraicos-de-resolucion.html"
+    },
+    {
+     "codigo": "MAT1-U4-T06",
+     "numeracion": "4.6",
+     "titulo": "Sistemas de ecuaciones lineales 3×3",
+     "bloque": null,
+     "filas": [
+      7
+     ],
+     "tematicaLiteral": "Sistemas de ecuaciones lineales 3×3.",
+     "aprendizajesLiteral": "Resuelve problemas que se modelan con un sistema de ecuaciones lineales 3×3.",
+     "aprendizajes": [
+      {
+       "codigo": "MAT1-U4-A07",
+       "numero": 7,
+       "numeroMateria": 32,
+       "numeroGlobal": 32,
+       "texto": "Resuelve problemas que se modelan con un sistema de ecuaciones lineales 3×3.",
+       "tema": "MAT1-U4-T06"
+      }
+     ],
+     "estrategiasSugeridas": "El alumnado modela situaciones que conducen a un sistema de ecuaciones 3×3.\nEl alumnado, con la guía del profesorado, resuelve sistemas de ecuaciones lineales utilizando algún método algebraico que lo lleve a obtener un sistema de ecuaciones lineales equivalentes.",
+     "tituloDerivado": false,
+     "slug": "sistemas-de-ecuaciones-lineales-3-3",
+     "archivo": "materias/mat1/u4-06-sistemas-de-ecuaciones-lineales-3-3.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 4,
+   "numeroGlobal": 4,
+   "numeroTemas": 6,
+   "numeroAprendizajes": 7
+  }
+ ],
+ "orden": 1,
+ "numeroUnidades": 4,
+ "numeroAprendizajes": 32,
+ "carpeta": "mat1"
+}

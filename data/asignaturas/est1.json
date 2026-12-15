@@ -1,0 +1,790 @@
+{
+ "proyecto": "0056 Pagina Web CCH",
+ "programa": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+ "escuela": "ENCCH-UNAM, Plantel Oriente",
+ "autor": "Pedro Ernesto Nequiz Medina (NEQUIZ)",
+ "nomenclatura": "Código interno ASIG-U{unidad}-T{tema:02d} (uso interno: JSON, data-*; nunca visible al alumnado). Numeración visible {unidad}.{consecutivo}. Tema = renglón de la carta con temática; filas sin temática se anexan a la temática previa; encabezados de bloque (Mat IV) agrupan temas. Cada aprendizaje individual (una frase o viñeta de la columna «Aprendizajes») lleva código ASIG-U{n}-A{nn} y los campos numero (en la unidad), numeroMateria (en la asignatura) y numeroGlobal (en el programa, orden MAT1-4, EST1-2, CIB1-2). Cada unidad lleva numeroEnMateria y numeroGlobal; cada asignatura lleva orden. «El alumnado:» no es aprendizaje.",
+ "codigo": "EST1",
+ "slug": "estadistica-1",
+ "nombre": "Estadística y Probabilidad I",
+ "unidades": [
+  {
+   "codigo": "EST1-U1",
+   "numero": 1,
+   "titulo": "Análisis de información estadística para una variable",
+   "horas": "28 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nAnalizará la información que brinda una colección de datos acerca de una característica de interés, a partir de su distribución, tendencia y variabilidad, y usando diversas representaciones, en el contexto de una toma de decisión o la resolución de un problema, para desarrollar su cultura y razonamiento estadístico",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\n1. Discute que la estadística estudia la variabilidad de las características de la población, considerando la homogeneidad y la heterogeneidad en los valores observados.\n2. Explica las nociones de variable estadística, población y muestra.\n3. Reconoce que los datos se obtienen por levantamiento o por experimentación.\n4. 4. Examina la importancia de la recopilación y representación de datos en la investigación estadística.\n5. Reconoce la importancia del muestreo.\n6. Aplica algún procedimiento de selección aleatoria que le permita comparar una característica de una población conocida con la misma característica en muestras aleatorias.\n7. Concluye que el azar es una de las causas de la variabilidad en los datos estadísticos.",
+     "tematica": "Nociones básicas\n• Variable, población y muestra.\n• Variabilidad.\n• Investigación estadística.\n• Recolección de datos.\n• Muestreo, azar y probabilidad."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "8. Distingue los diferentes tipos de variables estadísticas.\n9. Construye tablas de distribución de frecuencias, incorporando el uso de la computadora, para describir el comportamiento de una variable.\n10. Formula conclusiones e inferencias informales con base en datos reales o realistas organizados en tablas de frecuencias, argumentando su validez y señalando posibles sesgos o limitaciones.",
+     "tematica": "Representación tabular\n• Tipos de variables.\n• Tablas de distribución de frecuencias."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "11. Construye gráficas, incorporando el uso de herramientas tecnológicas, para interpretar la información que brindan los datos en el contexto de una investigación o problema.",
+     "tematica": "Representación gráfica\n• Gráfica de barras.\n• Gráfica circular.\n• Gráfica de puntos.\n• Histograma de frecuencias.\n• Polígono de frecuencias.\n• Ojivas."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "12. Calcula medidas de tendencia central, de dispersión y de posición con apoyo de herramientas tecnológicas para describir el comportamiento de una variable.\n13. Interpreta los valores de las medidas de tendencia central y escoge la más adecuada para representar los datos en el contexto de una investigación o problema.\n14. Interpreta los valores del rango, la desviación estándar y los cuartiles en el contexto de una investigación o problema.\n15. Compara la variabilidad entre colecciones de datos con medias muy distintas por medio de sus coeficientes de variación.",
+     "tematica": "Medidas estadísticas\n• Tendencia Central: Media, mediana y moda.\n• Dispersión: Rango, varianza y desviación estándar, coeficiente de variación.\n• Posición: Cuartiles y diagrama de caja, deciles y percentiles.\n• Regla empírica."
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "16. Formula inferencias informales con base en medidas estadísticas de datos reales o realistas, argumentando su validez y señalando posibles sesgos o limitaciones.\n17. Discute la Regla empírica en distribuciones aproximadamente simétricas y unimodales en términos de relación entre tendencia y dispersión.\n18. Analiza el comportamiento de diversas colecciones de datos a partir de su distribución, tendencia y dispersión para compararlas y tomar decisiones en el contexto de una investigación o problema.",
+     "tematica": ""
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "",
+     "tematica": ""
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "EST1-U1-T01",
+     "numeracion": "1.1",
+     "titulo": "Nociones básicas",
+     "bloque": null,
+     "filas": [
+      0,
+      1
+     ],
+     "tematicaLiteral": "Nociones básicas\n• Variable, población y muestra.\n• Variabilidad.\n• Investigación estadística.\n• Recolección de datos.\n• Muestreo, azar y probabilidad.",
+     "aprendizajesLiteral": "1. Discute que la estadística estudia la variabilidad de las características de la población, considerando la homogeneidad y la heterogeneidad en los valores observados.\n2. Explica las nociones de variable estadística, población y muestra.\n3. Reconoce que los datos se obtienen por levantamiento o por experimentación.\n4. 4. Examina la importancia de la recopilación y representación de datos en la investigación estadística.\n5. Reconoce la importancia del muestreo.\n6. Aplica algún procedimiento de selección aleatoria que le permita comparar una característica de una población conocida con la misma característica en muestras aleatorias.\n7. Concluye que el azar es una de las causas de la variabilidad en los datos estadísticos.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 190,
+       "texto": "Discute que la estadística estudia la variabilidad de las características de la población, considerando la homogeneidad y la heterogeneidad en los valores observados.",
+       "tema": "EST1-U1-T01",
+       "numeroOficial": 1
+      },
+      {
+       "codigo": "EST1-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 191,
+       "texto": "Explica las nociones de variable estadística, población y muestra.",
+       "tema": "EST1-U1-T01",
+       "numeroOficial": 2
+      },
+      {
+       "codigo": "EST1-U1-A03",
+       "numero": 3,
+       "numeroMateria": 3,
+       "numeroGlobal": 192,
+       "texto": "Reconoce que los datos se obtienen por levantamiento o por experimentación.",
+       "tema": "EST1-U1-T01",
+       "numeroOficial": 3
+      },
+      {
+       "codigo": "EST1-U1-A04",
+       "numero": 4,
+       "numeroMateria": 4,
+       "numeroGlobal": 193,
+       "texto": "4. Examina la importancia de la recopilación y representación de datos en la investigación estadística.",
+       "tema": "EST1-U1-T01",
+       "numeroOficial": 4
+      },
+      {
+       "codigo": "EST1-U1-A05",
+       "numero": 5,
+       "numeroMateria": 5,
+       "numeroGlobal": 194,
+       "texto": "Reconoce la importancia del muestreo.",
+       "tema": "EST1-U1-T01",
+       "numeroOficial": 5
+      },
+      {
+       "codigo": "EST1-U1-A06",
+       "numero": 6,
+       "numeroMateria": 6,
+       "numeroGlobal": 195,
+       "texto": "Aplica algún procedimiento de selección aleatoria que le permita comparar una característica de una población conocida con la misma característica en muestras aleatorias.",
+       "tema": "EST1-U1-T01",
+       "numeroOficial": 6
+      },
+      {
+       "codigo": "EST1-U1-A07",
+       "numero": 7,
+       "numeroMateria": 7,
+       "numeroGlobal": 196,
+       "texto": "Concluye que el azar es una de las causas de la variabilidad en los datos estadísticos.",
+       "tema": "EST1-U1-T01",
+       "numeroOficial": 7
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "nociones-basicas",
+     "archivo": "materias/est1/u1-01-nociones-basicas.html"
+    },
+    {
+     "codigo": "EST1-U1-T02",
+     "numeracion": "1.2",
+     "titulo": "Representación tabular",
+     "bloque": null,
+     "filas": [
+      2,
+      3
+     ],
+     "tematicaLiteral": "Representación tabular\n• Tipos de variables.\n• Tablas de distribución de frecuencias.",
+     "aprendizajesLiteral": "8. Distingue los diferentes tipos de variables estadísticas.\n9. Construye tablas de distribución de frecuencias, incorporando el uso de la computadora, para describir el comportamiento de una variable.\n10. Formula conclusiones e inferencias informales con base en datos reales o realistas organizados en tablas de frecuencias, argumentando su validez y señalando posibles sesgos o limitaciones.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U1-A08",
+       "numero": 8,
+       "numeroMateria": 8,
+       "numeroGlobal": 197,
+       "texto": "Distingue los diferentes tipos de variables estadísticas.",
+       "tema": "EST1-U1-T02",
+       "numeroOficial": 8
+      },
+      {
+       "codigo": "EST1-U1-A09",
+       "numero": 9,
+       "numeroMateria": 9,
+       "numeroGlobal": 198,
+       "texto": "Construye tablas de distribución de frecuencias, incorporando el uso de la computadora, para describir el comportamiento de una variable.",
+       "tema": "EST1-U1-T02",
+       "numeroOficial": 9
+      },
+      {
+       "codigo": "EST1-U1-A10",
+       "numero": 10,
+       "numeroMateria": 10,
+       "numeroGlobal": 199,
+       "texto": "Formula conclusiones e inferencias informales con base en datos reales o realistas organizados en tablas de frecuencias, argumentando su validez y señalando posibles sesgos o limitaciones.",
+       "tema": "EST1-U1-T02",
+       "numeroOficial": 10
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "representacion-tabular",
+     "archivo": "materias/est1/u1-02-representacion-tabular.html"
+    },
+    {
+     "codigo": "EST1-U1-T03",
+     "numeracion": "1.3",
+     "titulo": "Representación gráfica",
+     "bloque": null,
+     "filas": [
+      4
+     ],
+     "tematicaLiteral": "Representación gráfica\n• Gráfica de barras.\n• Gráfica circular.\n• Gráfica de puntos.\n• Histograma de frecuencias.\n• Polígono de frecuencias.\n• Ojivas.",
+     "aprendizajesLiteral": "11. Construye gráficas, incorporando el uso de herramientas tecnológicas, para interpretar la información que brindan los datos en el contexto de una investigación o problema.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U1-A11",
+       "numero": 11,
+       "numeroMateria": 11,
+       "numeroGlobal": 200,
+       "texto": "Construye gráficas, incorporando el uso de herramientas tecnológicas, para interpretar la información que brindan los datos en el contexto de una investigación o problema.",
+       "tema": "EST1-U1-T03",
+       "numeroOficial": 11
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "representacion-grafica",
+     "archivo": "materias/est1/u1-03-representacion-grafica.html"
+    },
+    {
+     "codigo": "EST1-U1-T04",
+     "numeracion": "1.4",
+     "titulo": "Medidas estadísticas",
+     "bloque": null,
+     "filas": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "tematicaLiteral": "Medidas estadísticas\n• Tendencia Central: Media, mediana y moda.\n• Dispersión: Rango, varianza y desviación estándar, coeficiente de variación.\n• Posición: Cuartiles y diagrama de caja, deciles y percentiles.\n• Regla empírica.",
+     "aprendizajesLiteral": "12. Calcula medidas de tendencia central, de dispersión y de posición con apoyo de herramientas tecnológicas para describir el comportamiento de una variable.\n13. Interpreta los valores de las medidas de tendencia central y escoge la más adecuada para representar los datos en el contexto de una investigación o problema.\n14. Interpreta los valores del rango, la desviación estándar y los cuartiles en el contexto de una investigación o problema.\n15. Compara la variabilidad entre colecciones de datos con medias muy distintas por medio de sus coeficientes de variación.\n16. Formula inferencias informales con base en medidas estadísticas de datos reales o realistas, argumentando su validez y señalando posibles sesgos o limitaciones.\n17. Discute la Regla empírica en distribuciones aproximadamente simétricas y unimodales en términos de relación entre tendencia y dispersión.\n18. Analiza el comportamiento de diversas colecciones de datos a partir de su distribución, tendencia y dispersión para compararlas y tomar decisiones en el contexto de una investigación o problema.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U1-A12",
+       "numero": 12,
+       "numeroMateria": 12,
+       "numeroGlobal": 201,
+       "texto": "Calcula medidas de tendencia central, de dispersión y de posición con apoyo de herramientas tecnológicas para describir el comportamiento de una variable.",
+       "tema": "EST1-U1-T04",
+       "numeroOficial": 12
+      },
+      {
+       "codigo": "EST1-U1-A13",
+       "numero": 13,
+       "numeroMateria": 13,
+       "numeroGlobal": 202,
+       "texto": "Interpreta los valores de las medidas de tendencia central y escoge la más adecuada para representar los datos en el contexto de una investigación o problema.",
+       "tema": "EST1-U1-T04",
+       "numeroOficial": 13
+      },
+      {
+       "codigo": "EST1-U1-A14",
+       "numero": 14,
+       "numeroMateria": 14,
+       "numeroGlobal": 203,
+       "texto": "Interpreta los valores del rango, la desviación estándar y los cuartiles en el contexto de una investigación o problema.",
+       "tema": "EST1-U1-T04",
+       "numeroOficial": 14
+      },
+      {
+       "codigo": "EST1-U1-A15",
+       "numero": 15,
+       "numeroMateria": 15,
+       "numeroGlobal": 204,
+       "texto": "Compara la variabilidad entre colecciones de datos con medias muy distintas por medio de sus coeficientes de variación.",
+       "tema": "EST1-U1-T04",
+       "numeroOficial": 15
+      },
+      {
+       "codigo": "EST1-U1-A16",
+       "numero": 16,
+       "numeroMateria": 16,
+       "numeroGlobal": 205,
+       "texto": "Formula inferencias informales con base en medidas estadísticas de datos reales o realistas, argumentando su validez y señalando posibles sesgos o limitaciones.",
+       "tema": "EST1-U1-T04",
+       "numeroOficial": 16
+      },
+      {
+       "codigo": "EST1-U1-A17",
+       "numero": 17,
+       "numeroMateria": 17,
+       "numeroGlobal": 206,
+       "texto": "Discute la Regla empírica en distribuciones aproximadamente simétricas y unimodales en términos de relación entre tendencia y dispersión.",
+       "tema": "EST1-U1-T04",
+       "numeroOficial": 17
+      },
+      {
+       "codigo": "EST1-U1-A18",
+       "numero": 18,
+       "numeroMateria": 18,
+       "numeroGlobal": 207,
+       "texto": "Analiza el comportamiento de diversas colecciones de datos a partir de su distribución, tendencia y dispersión para compararlas y tomar decisiones en el contexto de una investigación o problema.",
+       "tema": "EST1-U1-T04",
+       "numeroOficial": 18
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "medidas-estadisticas",
+     "archivo": "materias/est1/u1-04-medidas-estadisticas.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 1,
+   "numeroGlobal": 18,
+   "numeroTemas": 4,
+   "numeroAprendizajes": 18
+  },
+  {
+   "codigo": "EST1-U2",
+   "numero": 2,
+   "titulo": "Datos Bivariados",
+   "horas": "10 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nAnalizará la relación entre dos variables estadísticas tanto cualitativas como cuantitativas y realizará predicciones válidas, a partir de la modelación de la tendencia de esa relación y midiendo su grado de intensidad, con la finalidad de interpretar y evaluar críticamente la información estadística en dos variables aparejadas.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\n1. Reconoce que los datos bivariados se obtienen al observar dos características en cada elemento de la población.\n2. Distingue que, entre dos variables estadísticas representadas en datos bivariados, puede existir alguna relación.",
+     "tematica": "Correlación entre dos variables estadísticas\n• Ejemplos de covariación de variables de diversos tipos."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "3. Construye tablas de contingencia, barras múltiples o barras con subdivisiones para presentar e interpretar la información correspondiente a dos variables estadísticas cualitativas aparejadas.\n4. Examina la información vertida en una tabla de contingencia, en términos de la relación entre dos variables estadísticas cualitativas, dentro del contexto de una investigación o problema.\n5. Formula inferencias informales acerca del comportamiento de dos variables estadísticas cualitativas en el contexto de una investigación o problema.",
+     "tematica": "Relación entre dos variables estadísticas cualitativas.\n• Tablas de contingencia y su interpretación.\n• Gráficos y su interpretación."
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "6. Construye diagramas de dispersión para describir el comportamiento de dos variables estadísticas cuantitativas aparejadas.\n7. Examina la información vertida en un diagrama de dispersión en el contexto de una investigación o problema.\n8. Formula inferencias informales acerca del comportamiento de dos variables estadísticas cuantitativas aparejadas en el contexto de una investigación o problema.\n9. Interpreta el valor del coeficiente de correlación lineal al ajustar los puntos del diagrama de dispersión desde una relación aproximadamente lineal hasta datos no relacionados, utilizando una aplicación interactiva o software especializado.\n10. Descubre que la recta de mínimos cuadrados es la que mejor modela la correlación entre dos variables estadísticas cuantitativas, cuando ésta se presenta de manera aproximadamente lineal.\n11. Analiza los parámetros de la recta de mejor ajuste interpretándolos dentro del contexto de una investigación o problema.",
+     "tematica": "Relación entre dos variables estadísticas cuantitativas.\n• Diagrama de dispersión.\n• Coeficiente de correlación (Pearson).\n• Regresión lineal."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "12. Aproxima, considerando las limitaciones del dominio y el valor del coeficiente de correlación, el valor de una variable regresora de un valor de la variable de respuesta, por medio de la recta de mejor ajuste.",
+     "tematica": ""
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "",
+     "tematica": ""
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "EST1-U2-T01",
+     "numeracion": "2.1",
+     "titulo": "Correlación entre dos variables estadísticas",
+     "bloque": null,
+     "filas": [
+      0,
+      1
+     ],
+     "tematicaLiteral": "Correlación entre dos variables estadísticas\n• Ejemplos de covariación de variables de diversos tipos.",
+     "aprendizajesLiteral": "1. Reconoce que los datos bivariados se obtienen al observar dos características en cada elemento de la población.\n2. Distingue que, entre dos variables estadísticas representadas en datos bivariados, puede existir alguna relación.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U2-A01",
+       "numero": 1,
+       "numeroMateria": 19,
+       "numeroGlobal": 208,
+       "texto": "Reconoce que los datos bivariados se obtienen al observar dos características en cada elemento de la población.",
+       "tema": "EST1-U2-T01",
+       "numeroOficial": 1
+      },
+      {
+       "codigo": "EST1-U2-A02",
+       "numero": 2,
+       "numeroMateria": 20,
+       "numeroGlobal": 209,
+       "texto": "Distingue que, entre dos variables estadísticas representadas en datos bivariados, puede existir alguna relación.",
+       "tema": "EST1-U2-T01",
+       "numeroOficial": 2
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "correlacion-entre-dos-variables-estadisticas",
+     "archivo": "materias/est1/u2-01-correlacion-entre-dos-variables-estadisticas.html"
+    },
+    {
+     "codigo": "EST1-U2-T02",
+     "numeracion": "2.2",
+     "titulo": "Relación entre dos variables cualitativas",
+     "bloque": null,
+     "filas": [
+      2,
+      3
+     ],
+     "tematicaLiteral": "Relación entre dos variables estadísticas cualitativas.\n• Tablas de contingencia y su interpretación.\n• Gráficos y su interpretación.",
+     "aprendizajesLiteral": "3. Construye tablas de contingencia, barras múltiples o barras con subdivisiones para presentar e interpretar la información correspondiente a dos variables estadísticas cualitativas aparejadas.\n4. Examina la información vertida en una tabla de contingencia, en términos de la relación entre dos variables estadísticas cualitativas, dentro del contexto de una investigación o problema.\n5. Formula inferencias informales acerca del comportamiento de dos variables estadísticas cualitativas en el contexto de una investigación o problema.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U2-A03",
+       "numero": 3,
+       "numeroMateria": 21,
+       "numeroGlobal": 210,
+       "texto": "Construye tablas de contingencia, barras múltiples o barras con subdivisiones para presentar e interpretar la información correspondiente a dos variables estadísticas cualitativas aparejadas.",
+       "tema": "EST1-U2-T02",
+       "numeroOficial": 3
+      },
+      {
+       "codigo": "EST1-U2-A04",
+       "numero": 4,
+       "numeroMateria": 22,
+       "numeroGlobal": 211,
+       "texto": "Examina la información vertida en una tabla de contingencia, en términos de la relación entre dos variables estadísticas cualitativas, dentro del contexto de una investigación o problema.",
+       "tema": "EST1-U2-T02",
+       "numeroOficial": 4
+      },
+      {
+       "codigo": "EST1-U2-A05",
+       "numero": 5,
+       "numeroMateria": 23,
+       "numeroGlobal": 212,
+       "texto": "Formula inferencias informales acerca del comportamiento de dos variables estadísticas cualitativas en el contexto de una investigación o problema.",
+       "tema": "EST1-U2-T02",
+       "numeroOficial": 5
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "relacion-entre-dos-variables-cualitativas",
+     "archivo": "materias/est1/u2-02-relacion-entre-dos-variables-cualitativas.html"
+    },
+    {
+     "codigo": "EST1-U2-T03",
+     "numeracion": "2.3",
+     "titulo": "Relación entre dos variables cuantitativas",
+     "bloque": null,
+     "filas": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "tematicaLiteral": "Relación entre dos variables estadísticas cuantitativas.\n• Diagrama de dispersión.\n• Coeficiente de correlación (Pearson).\n• Regresión lineal.",
+     "aprendizajesLiteral": "6. Construye diagramas de dispersión para describir el comportamiento de dos variables estadísticas cuantitativas aparejadas.\n7. Examina la información vertida en un diagrama de dispersión en el contexto de una investigación o problema.\n8. Formula inferencias informales acerca del comportamiento de dos variables estadísticas cuantitativas aparejadas en el contexto de una investigación o problema.\n9. Interpreta el valor del coeficiente de correlación lineal al ajustar los puntos del diagrama de dispersión desde una relación aproximadamente lineal hasta datos no relacionados, utilizando una aplicación interactiva o software especializado.\n10. Descubre que la recta de mínimos cuadrados es la que mejor modela la correlación entre dos variables estadísticas cuantitativas, cuando ésta se presenta de manera aproximadamente lineal.\n11. Analiza los parámetros de la recta de mejor ajuste interpretándolos dentro del contexto de una investigación o problema.\n12. Aproxima, considerando las limitaciones del dominio y el valor del coeficiente de correlación, el valor de una variable regresora de un valor de la variable de respuesta, por medio de la recta de mejor ajuste.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U2-A06",
+       "numero": 6,
+       "numeroMateria": 24,
+       "numeroGlobal": 213,
+       "texto": "Construye diagramas de dispersión para describir el comportamiento de dos variables estadísticas cuantitativas aparejadas.",
+       "tema": "EST1-U2-T03",
+       "numeroOficial": 6
+      },
+      {
+       "codigo": "EST1-U2-A07",
+       "numero": 7,
+       "numeroMateria": 25,
+       "numeroGlobal": 214,
+       "texto": "Examina la información vertida en un diagrama de dispersión en el contexto de una investigación o problema.",
+       "tema": "EST1-U2-T03",
+       "numeroOficial": 7
+      },
+      {
+       "codigo": "EST1-U2-A08",
+       "numero": 8,
+       "numeroMateria": 26,
+       "numeroGlobal": 215,
+       "texto": "Formula inferencias informales acerca del comportamiento de dos variables estadísticas cuantitativas aparejadas en el contexto de una investigación o problema.",
+       "tema": "EST1-U2-T03",
+       "numeroOficial": 8
+      },
+      {
+       "codigo": "EST1-U2-A09",
+       "numero": 9,
+       "numeroMateria": 27,
+       "numeroGlobal": 216,
+       "texto": "Interpreta el valor del coeficiente de correlación lineal al ajustar los puntos del diagrama de dispersión desde una relación aproximadamente lineal hasta datos no relacionados, utilizando una aplicación interactiva o software especializado.",
+       "tema": "EST1-U2-T03",
+       "numeroOficial": 9
+      },
+      {
+       "codigo": "EST1-U2-A10",
+       "numero": 10,
+       "numeroMateria": 28,
+       "numeroGlobal": 217,
+       "texto": "Descubre que la recta de mínimos cuadrados es la que mejor modela la correlación entre dos variables estadísticas cuantitativas, cuando ésta se presenta de manera aproximadamente lineal.",
+       "tema": "EST1-U2-T03",
+       "numeroOficial": 10
+      },
+      {
+       "codigo": "EST1-U2-A11",
+       "numero": 11,
+       "numeroMateria": 29,
+       "numeroGlobal": 218,
+       "texto": "Analiza los parámetros de la recta de mejor ajuste interpretándolos dentro del contexto de una investigación o problema.",
+       "tema": "EST1-U2-T03",
+       "numeroOficial": 11
+      },
+      {
+       "codigo": "EST1-U2-A12",
+       "numero": 12,
+       "numeroMateria": 30,
+       "numeroGlobal": 219,
+       "texto": "Aproxima, considerando las limitaciones del dominio y el valor del coeficiente de correlación, el valor de una variable regresora de un valor de la variable de respuesta, por medio de la recta de mejor ajuste.",
+       "tema": "EST1-U2-T03",
+       "numeroOficial": 12
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "relacion-entre-dos-variables-cuantitativas",
+     "archivo": "materias/est1/u2-03-relacion-entre-dos-variables-cuantitativas.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 2,
+   "numeroGlobal": 19,
+   "numeroTemas": 3,
+   "numeroAprendizajes": 12
+  },
+  {
+   "codigo": "EST1-U3",
+   "numero": 3,
+   "titulo": "Azar y probabilidad",
+   "horas": "26 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nIniciará el estudio formal de la probabilidad mediante el tratamiento de experiencias aleatorias, aplicando los tres enfoques para la asignación de probabilidades a eventos y deduciendo las reglas básicas para el cálculo de probabilidades con la finalidad de desarrollar su razonamiento probabilístico.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\n1. Reconoce la relación entre la probabilidad y la cantidad de ocurrencias de un resultado en un gran número de repeticiones.\n2. Comprende las características de experimentos aleatorios y experimentos deterministas.\n3. Identifica a la probabilidad como la medida de la posibilidad de ocurrencia de un resultado en un experimento aleatorio.\n4. Define los conceptos de espacio muestral y evento.",
+     "tematica": "La probabilidad y su objeto de estudio\n1. Probabilidad y cantidad de ocurrencias de un resultado en un gran número de repeticiones.\n• Experimentos aleatorios y deterministas.\n• Probabilidad como medida de la ocurrencia.\n• Espacio muestral y eventos."
+    },
+    {
+     "fila": 1,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 2,
+     "aprendizaje": "5. Comprende el enfoque clásico para el cálculo de probabilidades cuando los resultados son igualmente probables y lo aplica en experimentos sencillos.\n6. Observa la tendencia a estabilizarse de las frecuencias relativas de un evento al realizar un gran número de repeticiones mediante simulaciones físicas y por computadora.\n7. Aproxima la probabilidad de ocurrencia de algún resultado de un experimento aleatorio a partir de observaciones experimentales o de simulaciones físicas y por computadora.\n8. Identifica condiciones en las que puede ser necesario acudir a una aproximación subjetiva de la probabilidad.",
+     "tematica": "Enfoques de la probabilidad\n• Enfoque clásico de la probabilidad.\n• Enfoque frecuencial de la probabilidad.\n• Enfoque subjetivo de la probabilidad"
+    },
+    {
+     "fila": 3,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 4,
+     "aprendizaje": "9. Construye espacios muestrales, eventos simples, y eventos compuestos aplicando operaciones entre conjuntos: unión, intersección y complemento.\n10. Calcula probabilidades de eventos simples y compuestos mediante conteo directo y construyendo tablas de contingencia para representar las relaciones entre dos eventos.\n11. Explica el concepto de mutua exclusividad entre eventos y aplica la regla de la suma.",
+     "tematica": "Cálculo de la probabilidad de eventos simples y compuestos\n• Cálculo de probabilidades mediante conteo directo.\n• Deducción de las reglas para la probabilidad del complemento y de la unión de eventos arbitrarios.\n• Eventos mutuamente excluyentes y regla de la suma."
+    },
+    {
+     "fila": 5,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 6,
+     "aprendizaje": "12. Construye la expresión para el cálculo de la probabilidad condicional entre dos eventos, a partir de una tabla de contingencia o usando diagramas de Venn.\n13. Calcula probabilidades condicionales utilizando la expresión correspondiente.\n14. Calcula probabilidades conjuntas.\n15. Reconoce el concepto de independencia y deduce la regla del producto.",
+     "tematica": "Probabilidad condicional y de eventos independientes.\n• Reducción del espacio muestral cuando se conoce información parcial acerca de los resultados.\n• Regla para el cálculo de probabilidades condicionales y conjuntas.\n• Eventos independientes."
+    },
+    {
+     "fila": 7,
+     "aprendizaje": "",
+     "tematica": ""
+    },
+    {
+     "fila": 8,
+     "aprendizaje": "",
+     "tematica": ""
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "EST1-U3-T01",
+     "numeracion": "3.1",
+     "titulo": "La probabilidad y su objeto de estudio",
+     "bloque": null,
+     "filas": [
+      0,
+      1
+     ],
+     "tematicaLiteral": "La probabilidad y su objeto de estudio\n1. Probabilidad y cantidad de ocurrencias de un resultado en un gran número de repeticiones.\n• Experimentos aleatorios y deterministas.\n• Probabilidad como medida de la ocurrencia.\n• Espacio muestral y eventos.",
+     "aprendizajesLiteral": "1. Reconoce la relación entre la probabilidad y la cantidad de ocurrencias de un resultado en un gran número de repeticiones.\n2. Comprende las características de experimentos aleatorios y experimentos deterministas.\n3. Identifica a la probabilidad como la medida de la posibilidad de ocurrencia de un resultado en un experimento aleatorio.\n4. Define los conceptos de espacio muestral y evento.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U3-A01",
+       "numero": 1,
+       "numeroMateria": 31,
+       "numeroGlobal": 220,
+       "texto": "Reconoce la relación entre la probabilidad y la cantidad de ocurrencias de un resultado en un gran número de repeticiones.",
+       "tema": "EST1-U3-T01",
+       "numeroOficial": 1
+      },
+      {
+       "codigo": "EST1-U3-A02",
+       "numero": 2,
+       "numeroMateria": 32,
+       "numeroGlobal": 221,
+       "texto": "Comprende las características de experimentos aleatorios y experimentos deterministas.",
+       "tema": "EST1-U3-T01",
+       "numeroOficial": 2
+      },
+      {
+       "codigo": "EST1-U3-A03",
+       "numero": 3,
+       "numeroMateria": 33,
+       "numeroGlobal": 222,
+       "texto": "Identifica a la probabilidad como la medida de la posibilidad de ocurrencia de un resultado en un experimento aleatorio.",
+       "tema": "EST1-U3-T01",
+       "numeroOficial": 3
+      },
+      {
+       "codigo": "EST1-U3-A04",
+       "numero": 4,
+       "numeroMateria": 34,
+       "numeroGlobal": 223,
+       "texto": "Define los conceptos de espacio muestral y evento.",
+       "tema": "EST1-U3-T01",
+       "numeroOficial": 4
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "la-probabilidad-y-su-objeto-de-estudio",
+     "archivo": "materias/est1/u3-01-la-probabilidad-y-su-objeto-de-estudio.html"
+    },
+    {
+     "codigo": "EST1-U3-T02",
+     "numeracion": "3.2",
+     "titulo": "Enfoques de la probabilidad",
+     "bloque": null,
+     "filas": [
+      2,
+      3
+     ],
+     "tematicaLiteral": "Enfoques de la probabilidad\n• Enfoque clásico de la probabilidad.\n• Enfoque frecuencial de la probabilidad.\n• Enfoque subjetivo de la probabilidad",
+     "aprendizajesLiteral": "5. Comprende el enfoque clásico para el cálculo de probabilidades cuando los resultados son igualmente probables y lo aplica en experimentos sencillos.\n6. Observa la tendencia a estabilizarse de las frecuencias relativas de un evento al realizar un gran número de repeticiones mediante simulaciones físicas y por computadora.\n7. Aproxima la probabilidad de ocurrencia de algún resultado de un experimento aleatorio a partir de observaciones experimentales o de simulaciones físicas y por computadora.\n8. Identifica condiciones en las que puede ser necesario acudir a una aproximación subjetiva de la probabilidad.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U3-A05",
+       "numero": 5,
+       "numeroMateria": 35,
+       "numeroGlobal": 224,
+       "texto": "Comprende el enfoque clásico para el cálculo de probabilidades cuando los resultados son igualmente probables y lo aplica en experimentos sencillos.",
+       "tema": "EST1-U3-T02",
+       "numeroOficial": 5
+      },
+      {
+       "codigo": "EST1-U3-A06",
+       "numero": 6,
+       "numeroMateria": 36,
+       "numeroGlobal": 225,
+       "texto": "Observa la tendencia a estabilizarse de las frecuencias relativas de un evento al realizar un gran número de repeticiones mediante simulaciones físicas y por computadora.",
+       "tema": "EST1-U3-T02",
+       "numeroOficial": 6
+      },
+      {
+       "codigo": "EST1-U3-A07",
+       "numero": 7,
+       "numeroMateria": 37,
+       "numeroGlobal": 226,
+       "texto": "Aproxima la probabilidad de ocurrencia de algún resultado de un experimento aleatorio a partir de observaciones experimentales o de simulaciones físicas y por computadora.",
+       "tema": "EST1-U3-T02",
+       "numeroOficial": 7
+      },
+      {
+       "codigo": "EST1-U3-A08",
+       "numero": 8,
+       "numeroMateria": 38,
+       "numeroGlobal": 227,
+       "texto": "Identifica condiciones en las que puede ser necesario acudir a una aproximación subjetiva de la probabilidad.",
+       "tema": "EST1-U3-T02",
+       "numeroOficial": 8
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "enfoques-de-la-probabilidad",
+     "archivo": "materias/est1/u3-02-enfoques-de-la-probabilidad.html"
+    },
+    {
+     "codigo": "EST1-U3-T03",
+     "numeracion": "3.3",
+     "titulo": "Cálculo de la probabilidad de eventos simples y compuestos",
+     "bloque": null,
+     "filas": [
+      4,
+      5
+     ],
+     "tematicaLiteral": "Cálculo de la probabilidad de eventos simples y compuestos\n• Cálculo de probabilidades mediante conteo directo.\n• Deducción de las reglas para la probabilidad del complemento y de la unión de eventos arbitrarios.\n• Eventos mutuamente excluyentes y regla de la suma.",
+     "aprendizajesLiteral": "9. Construye espacios muestrales, eventos simples, y eventos compuestos aplicando operaciones entre conjuntos: unión, intersección y complemento.\n10. Calcula probabilidades de eventos simples y compuestos mediante conteo directo y construyendo tablas de contingencia para representar las relaciones entre dos eventos.\n11. Explica el concepto de mutua exclusividad entre eventos y aplica la regla de la suma.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U3-A09",
+       "numero": 9,
+       "numeroMateria": 39,
+       "numeroGlobal": 228,
+       "texto": "Construye espacios muestrales, eventos simples, y eventos compuestos aplicando operaciones entre conjuntos: unión, intersección y complemento.",
+       "tema": "EST1-U3-T03",
+       "numeroOficial": 9
+      },
+      {
+       "codigo": "EST1-U3-A10",
+       "numero": 10,
+       "numeroMateria": 40,
+       "numeroGlobal": 229,
+       "texto": "Calcula probabilidades de eventos simples y compuestos mediante conteo directo y construyendo tablas de contingencia para representar las relaciones entre dos eventos.",
+       "tema": "EST1-U3-T03",
+       "numeroOficial": 10
+      },
+      {
+       "codigo": "EST1-U3-A11",
+       "numero": 11,
+       "numeroMateria": 41,
+       "numeroGlobal": 230,
+       "texto": "Explica el concepto de mutua exclusividad entre eventos y aplica la regla de la suma.",
+       "tema": "EST1-U3-T03",
+       "numeroOficial": 11
+      }
+     ],
+     "tituloDerivado": false,
+     "slug": "calculo-de-la-probabilidad-de-eventos-simples-y-compuestos",
+     "archivo": "materias/est1/u3-03-calculo-de-la-probabilidad-de-eventos-simples-y-compuestos.html"
+    },
+    {
+     "codigo": "EST1-U3-T04",
+     "numeracion": "3.4",
+     "titulo": "Probabilidad condicional y de eventos independientes",
+     "bloque": null,
+     "filas": [
+      6,
+      7,
+      8
+     ],
+     "tematicaLiteral": "Probabilidad condicional y de eventos independientes.\n• Reducción del espacio muestral cuando se conoce información parcial acerca de los resultados.\n• Regla para el cálculo de probabilidades condicionales y conjuntas.\n• Eventos independientes.",
+     "aprendizajesLiteral": "12. Construye la expresión para el cálculo de la probabilidad condicional entre dos eventos, a partir de una tabla de contingencia o usando diagramas de Venn.\n13. Calcula probabilidades condicionales utilizando la expresión correspondiente.\n14. Calcula probabilidades conjuntas.\n15. Reconoce el concepto de independencia y deduce la regla del producto.",
+     "aprendizajes": [
+      {
+       "codigo": "EST1-U3-A12",
+       "numero": 12,
+       "numeroMateria": 42,
+       "numeroGlobal": 231,
+       "texto": "Construye la expresión para el cálculo de la probabilidad condicional entre dos eventos, a partir de una tabla de contingencia o usando diagramas de Venn.",
+       "tema": "EST1-U3-T04",
+       "numeroOficial": 12
+      },
+      {
+       "codigo": "EST1-U3-A13",
+       "numero": 13,
+       "numeroMateria": 43,
+       "numeroGlobal": 232,
+       "texto": "Calcula probabilidades condicionales utilizando la expresión correspondiente.",
+       "tema": "EST1-U3-T04",
+       "numeroOficial": 13
+      },
+      {
+       "codigo": "EST1-U3-A14",
+       "numero": 14,
+       "numeroMateria": 44,
+       "numeroGlobal": 233,
+       "texto": "Calcula probabilidades conjuntas.",
+       "tema": "EST1-U3-T04",
+       "numeroOficial": 14
+      },
+      {
+       "codigo": "EST1-U3-A15",
+       "numero": 15,
+       "numeroMateria": 45,
+       "numeroGlobal": 234,
+       "texto": "Reconoce el concepto de independencia y deduce la regla del producto.",
+       "tema": "EST1-U3-T04",
+       "numeroOficial": 15
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "probabilidad-condicional-y-de-eventos-independientes",
+     "archivo": "materias/est1/u3-04-probabilidad-condicional-y-de-eventos-independientes.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 3,
+   "numeroGlobal": 20,
+   "numeroTemas": 4,
+   "numeroAprendizajes": 15
+  }
+ ],
+ "orden": 5,
+ "numeroUnidades": 3,
+ "numeroAprendizajes": 45,
+ "carpeta": "est1"
+}

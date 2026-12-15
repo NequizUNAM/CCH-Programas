@@ -1,0 +1,1504 @@
+{
+ "version": 1,
+ "actualizado": "2026-12-15",
+ "asignaturas": [
+  {
+   "codigo": "MAT1",
+   "carpeta": "mat1",
+   "nombre": "Matemáticas I",
+   "orden": 1,
+   "unidades": [
+    {
+     "codigo": "MAT1-U1",
+     "numero": 1,
+     "titulo": "El significado de los números y sus operaciones básicas",
+     "horas": "30 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT1-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Significado de los números",
+       "archivo": "materias/mat1/u1-01-significado-de-los-numeros.html"
+      },
+      {
+       "codigo": "MAT1-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Representaciones de un número racional y conversión entre sus equivalencias",
+       "archivo": "materias/mat1/u1-02-representaciones-de-un-numero-racional-y-conversion.html"
+      },
+      {
+       "codigo": "MAT1-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Relación de orden",
+       "archivo": "materias/mat1/u1-03-relacion-de-orden.html"
+      },
+      {
+       "codigo": "MAT1-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Operaciones de suma, resta, multiplicación y división",
+       "archivo": "materias/mat1/u1-04-operaciones-de-suma-resta-multiplicacion-y-division.html"
+      },
+      {
+       "codigo": "MAT1-U1-T05",
+       "numeracion": "1.5",
+       "titulo": "Operaciones con potencias: exponentes positivos, negativos y fraccionarios",
+       "archivo": "materias/mat1/u1-05-operaciones-con-potencias-exponentes-positivos-negativos.html"
+      },
+      {
+       "codigo": "MAT1-U1-T06",
+       "numeracion": "1.6",
+       "titulo": "Significado contextual de las operaciones",
+       "archivo": "materias/mat1/u1-06-significado-contextual-de-las-operaciones.html"
+      },
+      {
+       "codigo": "MAT1-U1-T07",
+       "numeracion": "1.7",
+       "titulo": "Problemas de aplicación",
+       "archivo": "materias/mat1/u1-07-problemas-de-aplicacion.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT1-U2",
+     "numero": 2,
+     "titulo": "Variación directamente proporcional y funciones lineales",
+     "horas": "15 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT1-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Variación entre dos magnitudes",
+       "archivo": "materias/mat1/u2-01-variacion-entre-dos-magnitudes.html"
+      },
+      {
+       "codigo": "MAT1-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Variables independiente y dependiente",
+       "archivo": "materias/mat1/u2-02-variables-independiente-y-dependiente.html"
+      },
+      {
+       "codigo": "MAT1-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Razón de cambio",
+       "archivo": "materias/mat1/u2-03-razon-de-cambio.html"
+      },
+      {
+       "codigo": "MAT1-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Variación lineal y=ax+b / variación directamente proporcional",
+       "archivo": "materias/mat1/u2-04-variacion-lineal-y-ax-b-variacion-directamente-proporcional.html"
+      },
+      {
+       "codigo": "MAT1-U2-T05",
+       "numeracion": "2.5",
+       "titulo": "Variación directamente proporcional",
+       "archivo": "materias/mat1/u2-05-variacion-directamente-proporcional.html"
+      },
+      {
+       "codigo": "MAT1-U2-T06",
+       "numeracion": "2.6",
+       "titulo": "Función lineal",
+       "archivo": "materias/mat1/u2-06-funcion-lineal.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT1-U3",
+     "numero": 3,
+     "titulo": "Ecuaciones de primer grado con una incógnita",
+     "horas": "15 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT1-U3-T01",
+       "numeracion": "3.1",
+       "titulo": "Lenguaje algebraico",
+       "archivo": "materias/mat1/u3-01-lenguaje-algebraico.html"
+      },
+      {
+       "codigo": "MAT1-U3-T02",
+       "numeracion": "3.2",
+       "titulo": "La ecuación como expresión simbólica de un estado específico de una función lineal",
+       "archivo": "materias/mat1/u3-02-la-ecuacion-como-expresion-simbolica-de-un-estado.html"
+      },
+      {
+       "codigo": "MAT1-U3-T03",
+       "numeracion": "3.3",
+       "titulo": "Resolución de una ecuación de primer grado con una incógnita",
+       "archivo": "materias/mat1/u3-03-resolucion-de-una-ecuacion-de-primer-grado-con-una-incognita.html"
+      },
+      {
+       "codigo": "MAT1-U3-T04",
+       "numeracion": "3.4",
+       "titulo": "Aplicación de ecuaciones de primer grado en la resolución de problemas",
+       "archivo": "materias/mat1/u3-04-aplicacion-de-ecuaciones-de-primer-grado-en-la-resolucion.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT1-U4",
+     "numero": 4,
+     "titulo": "Sistemas de ecuaciones lineales",
+     "horas": "20 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT1-U4-T01",
+       "numeracion": "4.1",
+       "titulo": "Soluciones de una ecuación lineal con dos incógnitas",
+       "archivo": "materias/mat1/u4-01-soluciones-de-una-ecuacion-lineal-con-dos-incognitas.html"
+      },
+      {
+       "codigo": "MAT1-U4-T02",
+       "numeracion": "4.2",
+       "titulo": "Método gráfico",
+       "archivo": "materias/mat1/u4-02-metodo-grafico.html"
+      },
+      {
+       "codigo": "MAT1-U4-T03",
+       "numeracion": "4.3",
+       "titulo": "Sistemas consistentes e inconsistentes",
+       "archivo": "materias/mat1/u4-03-sistemas-consistentes-e-inconsistentes.html"
+      },
+      {
+       "codigo": "MAT1-U4-T04",
+       "numeracion": "4.4",
+       "titulo": "Sistemas equivalentes de ecuaciones lineales",
+       "archivo": "materias/mat1/u4-04-sistemas-equivalentes-de-ecuaciones-lineales.html"
+      },
+      {
+       "codigo": "MAT1-U4-T05",
+       "numeracion": "4.5",
+       "titulo": "Métodos algebraicos de resolución",
+       "archivo": "materias/mat1/u4-05-metodos-algebraicos-de-resolucion.html"
+      },
+      {
+       "codigo": "MAT1-U4-T06",
+       "numeracion": "4.6",
+       "titulo": "Sistemas de ecuaciones lineales 3×3",
+       "archivo": "materias/mat1/u4-06-sistemas-de-ecuaciones-lineales-3-3.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "MAT2",
+   "carpeta": "mat2",
+   "nombre": "Matemáticas II",
+   "orden": 2,
+   "unidades": [
+    {
+     "codigo": "MAT2-U1",
+     "numero": 1,
+     "titulo": "Ecuaciones cuadráticas",
+     "horas": "15 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT2-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Problemas que dan lugar a ecuaciones cuadráticas con una incógnita",
+       "archivo": "materias/mat2/u1-01-problemas-que-dan-lugar-a-ecuaciones-cuadraticas.html"
+      },
+      {
+       "codigo": "MAT2-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Resolución de ecuaciones cuadráticas por transposición de términos",
+       "archivo": "materias/mat2/u1-02-resolucion-de-ecuaciones-cuadraticas-por-transposicion.html"
+      },
+      {
+       "codigo": "MAT2-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Métodos algebraicos para resolver ecuaciones cuadráticas",
+       "archivo": "materias/mat2/u1-03-metodos-algebraicos-para-resolver-ecuaciones-cuadraticas.html"
+      },
+      {
+       "codigo": "MAT2-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Discriminante y naturaleza de las soluciones",
+       "archivo": "materias/mat2/u1-04-discriminante-y-naturaleza-de-las-soluciones.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT2-U2",
+     "numero": 2,
+     "titulo": "Funciones cuadráticas",
+     "horas": "15 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT2-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Modelo de función cuadrática",
+       "archivo": "materias/mat2/u2-01-modelo-de-funcion-cuadratica.html"
+      },
+      {
+       "codigo": "MAT2-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Variación lineal y cuadrática",
+       "archivo": "materias/mat2/u2-02-variacion-lineal-y-cuadratica.html"
+      },
+      {
+       "codigo": "MAT2-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Definición de función cuadrática y elementos de su gráfica",
+       "archivo": "materias/mat2/u2-03-definicion-de-funcion-cuadratica-y-elementos-de-su-grafica.html"
+      },
+      {
+       "codigo": "MAT2-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Representación analítica y gráfica de la función cuadrática",
+       "archivo": "materias/mat2/u2-04-representacion-analitica-y-grafica-de-la-funcion-cuadratica.html"
+      },
+      {
+       "codigo": "MAT2-U2-T05",
+       "numeracion": "2.5",
+       "titulo": "Ceros de la función. Soluciones reales o complejas",
+       "archivo": "materias/mat2/u2-05-ceros-de-la-funcion-soluciones-reales-o-complejas.html"
+      },
+      {
+       "codigo": "MAT2-U2-T06",
+       "numeracion": "2.6",
+       "titulo": "Forma estándar de la función cuadrática",
+       "archivo": "materias/mat2/u2-06-forma-estandar-de-la-funcion-cuadratica.html"
+      },
+      {
+       "codigo": "MAT2-U2-T07",
+       "numeracion": "2.7",
+       "titulo": "Aplicación de funciones cuadráticas",
+       "archivo": "materias/mat2/u2-07-aplicacion-de-funciones-cuadraticas.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT2-U3",
+     "numero": 3,
+     "titulo": "Elementos básicos de geometría plana",
+     "horas": "25 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT2-U3-T01",
+       "numeracion": "3.1",
+       "titulo": "Historia de la geometría",
+       "archivo": "materias/mat2/u3-01-historia-de-la-geometria.html"
+      },
+      {
+       "codigo": "MAT2-U3-T02",
+       "numeracion": "3.2",
+       "titulo": "Elementos básicos de geometría plana",
+       "archivo": "materias/mat2/u3-02-elementos-basicos-de-geometria-plana.html"
+      },
+      {
+       "codigo": "MAT2-U3-T03",
+       "numeracion": "3.3",
+       "titulo": "Construcciones con regla y compás",
+       "archivo": "materias/mat2/u3-03-construcciones-con-regla-y-compas.html"
+      },
+      {
+       "codigo": "MAT2-U3-T04",
+       "numeracion": "3.4",
+       "titulo": "Ángulos: clasificación",
+       "archivo": "materias/mat2/u3-04-angulos-clasificacion.html"
+      },
+      {
+       "codigo": "MAT2-U3-T05",
+       "numeracion": "3.5",
+       "titulo": "Ángulos entre rectas paralelas cortadas por una transversal",
+       "archivo": "materias/mat2/u3-05-angulos-entre-rectas-paralelas-cortadas-por-una-transversal.html"
+      },
+      {
+       "codigo": "MAT2-U3-T06",
+       "numeracion": "3.6",
+       "titulo": "Clasificación de los triángulos",
+       "archivo": "materias/mat2/u3-06-clasificacion-de-los-triangulos.html"
+      },
+      {
+       "codigo": "MAT2-U3-T07",
+       "numeracion": "3.7",
+       "titulo": "Desigualdad del triángulo",
+       "archivo": "materias/mat2/u3-07-desigualdad-del-triangulo.html"
+      },
+      {
+       "codigo": "MAT2-U3-T08",
+       "numeracion": "3.8",
+       "titulo": "Propiedades del triángulo",
+       "archivo": "materias/mat2/u3-08-propiedades-del-triangulo.html"
+      },
+      {
+       "codigo": "MAT2-U3-T09",
+       "numeracion": "3.9",
+       "titulo": "Rectas notables del triángulo",
+       "archivo": "materias/mat2/u3-09-rectas-notables-del-triangulo.html"
+      },
+      {
+       "codigo": "MAT2-U3-T10",
+       "numeracion": "3.10",
+       "titulo": "Polígonos",
+       "archivo": "materias/mat2/u3-10-poligonos.html"
+      },
+      {
+       "codigo": "MAT2-U3-T11",
+       "numeracion": "3.11",
+       "titulo": "Círculo y circunferencia",
+       "archivo": "materias/mat2/u3-11-circulo-y-circunferencia.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT2-U4",
+     "numero": 4,
+     "titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+     "horas": "25 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT2-U4-T01",
+       "numeracion": "4.1",
+       "titulo": "Congruencia de triángulos",
+       "archivo": "materias/mat2/u4-01-congruencia-de-triangulos.html"
+      },
+      {
+       "codigo": "MAT2-U4-T02",
+       "numeracion": "4.2",
+       "titulo": "Criterios de congruencia de triángulos",
+       "archivo": "materias/mat2/u4-02-criterios-de-congruencia-de-triangulos.html"
+      },
+      {
+       "codigo": "MAT2-U4-T03",
+       "numeracion": "4.3",
+       "titulo": "Construcciones geométricas y triángulo isósceles",
+       "archivo": "materias/mat2/u4-03-construcciones-geometricas-y-triangulo-isosceles.html"
+      },
+      {
+       "codigo": "MAT2-U4-T04",
+       "numeracion": "4.4",
+       "titulo": "Problemas que involucran congruencia de triángulos",
+       "archivo": "materias/mat2/u4-04-problemas-que-involucran-congruencia-de-triangulos.html"
+      },
+      {
+       "codigo": "MAT2-U4-T05",
+       "numeracion": "4.5",
+       "titulo": "Semejanza",
+       "archivo": "materias/mat2/u4-05-semejanza.html"
+      },
+      {
+       "codigo": "MAT2-U4-T06",
+       "numeracion": "4.6",
+       "titulo": "Semejanza de triángulos",
+       "archivo": "materias/mat2/u4-06-semejanza-de-triangulos.html"
+      },
+      {
+       "codigo": "MAT2-U4-T07",
+       "numeracion": "4.7",
+       "titulo": "Criterios de semejanza de triángulos",
+       "archivo": "materias/mat2/u4-07-criterios-de-semejanza-de-triangulos.html"
+      },
+      {
+       "codigo": "MAT2-U4-T08",
+       "numeracion": "4.8",
+       "titulo": "Razón entre perímetros y entre áreas de triángulos semejantes",
+       "archivo": "materias/mat2/u4-08-razon-entre-perimetros-y-entre-areas-de-triangulos.html"
+      },
+      {
+       "codigo": "MAT2-U4-T09",
+       "numeracion": "4.9",
+       "titulo": "Problemas de aplicación que involucran semejanza de triángulos",
+       "archivo": "materias/mat2/u4-09-problemas-de-aplicacion-que-involucran-semejanza.html"
+      },
+      {
+       "codigo": "MAT2-U4-T10",
+       "numeracion": "4.10",
+       "titulo": "Teorema de Tales",
+       "archivo": "materias/mat2/u4-10-teorema-de-tales.html"
+      },
+      {
+       "codigo": "MAT2-U4-T11",
+       "numeracion": "4.11",
+       "titulo": "Teorema de Pitágoras y su recíproco",
+       "archivo": "materias/mat2/u4-11-teorema-de-pitagoras-y-su-reciproco.html"
+      },
+      {
+       "codigo": "MAT2-U4-T12",
+       "numeracion": "4.12",
+       "titulo": "Problemas de longitudes y áreas (congruencia, semejanza, Tales, Pitágoras)",
+       "archivo": "materias/mat2/u4-12-problemas-de-longitudes-y-areas-congruencia-semejanza-tales.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "MAT3",
+   "carpeta": "mat3",
+   "nombre": "Matemáticas III",
+   "orden": 3,
+   "unidades": [
+    {
+     "codigo": "MAT3-U1",
+     "numero": 1,
+     "titulo": "Elementos de trigonometría",
+     "horas": "15 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT3-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Bosquejo histórico de la trigonometría",
+       "archivo": "materias/mat3/u1-01-bosquejo-historico-de-la-trigonometria.html"
+      },
+      {
+       "codigo": "MAT3-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Solución de triángulos rectángulos especiales",
+       "archivo": "materias/mat3/u1-02-solucion-de-triangulos-rectangulos-especiales.html"
+      },
+      {
+       "codigo": "MAT3-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Solución de problemas de aplicación",
+       "archivo": "materias/mat3/u1-03-solucion-de-problemas-de-aplicacion.html"
+      },
+      {
+       "codigo": "MAT3-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Identidades trigonométricas fundamentales",
+       "archivo": "materias/mat3/u1-04-identidades-trigonometricas-fundamentales.html"
+      },
+      {
+       "codigo": "MAT3-U1-T05",
+       "numeracion": "1.5",
+       "titulo": "Resolución de triángulos oblicuángulos",
+       "archivo": "materias/mat3/u1-05-resolucion-de-triangulos-oblicuangulos.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT3-U2",
+     "numero": 2,
+     "titulo": "Elementos básicos de geometría analítica",
+     "horas": "10 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT3-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Representación de puntos en el plano cartesiano",
+       "archivo": "materias/mat3/u2-01-representacion-de-puntos-en-el-plano-cartesiano.html"
+      },
+      {
+       "codigo": "MAT3-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Condiciones necesarias y suficientes para determinar un segmento",
+       "archivo": "materias/mat3/u2-02-condiciones-necesarias-y-suficientes-para-determinar.html"
+      },
+      {
+       "codigo": "MAT3-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Distancia entre dos puntos (longitud de un segmento)",
+       "archivo": "materias/mat3/u2-03-distancia-entre-dos-puntos-longitud-de-un-segmento.html"
+      },
+      {
+       "codigo": "MAT3-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Ángulo de inclinación y pendiente",
+       "archivo": "materias/mat3/u2-04-angulo-de-inclinacion-y-pendiente.html"
+      },
+      {
+       "codigo": "MAT3-U2-T05",
+       "numeracion": "2.5",
+       "titulo": "Condiciones analíticas necesarias y suficientes para localizar un segmento",
+       "archivo": "materias/mat3/u2-05-condiciones-analiticas-necesarias-y-suficientes.html"
+      },
+      {
+       "codigo": "MAT3-U2-T06",
+       "numeracion": "2.6",
+       "titulo": "Punto que divide al segmento en una razón dada",
+       "archivo": "materias/mat3/u2-06-punto-que-divide-al-segmento-en-una-razon-dada.html"
+      },
+      {
+       "codigo": "MAT3-U2-T07",
+       "numeracion": "2.7",
+       "titulo": "Lugares geométricos en el plano cartesiano",
+       "archivo": "materias/mat3/u2-07-lugares-geometricos-en-el-plano-cartesiano.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT3-U3",
+     "numero": 3,
+     "titulo": "La recta y su ecuación cartesiana",
+     "horas": "20 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT3-U3-T01",
+       "numeracion": "3.1",
+       "titulo": "Bosquejo histórico del estudio de las secciones cónicas y elementos que determinan una recta",
+       "archivo": "materias/mat3/u3-01-bosquejo-historico-del-estudio-de-las-secciones-conicas.html"
+      },
+      {
+       "codigo": "MAT3-U3-T02",
+       "numeracion": "3.2",
+       "titulo": "Ángulo entre dos rectas en términos de sus pendientes",
+       "archivo": "materias/mat3/u3-02-angulo-entre-dos-rectas-en-terminos-de-sus-pendientes.html"
+      },
+      {
+       "codigo": "MAT3-U3-T03",
+       "numeracion": "3.3",
+       "titulo": "Condiciones y relaciones de paralelismo y perpendicularidad",
+       "archivo": "materias/mat3/u3-03-condiciones-y-relaciones-de-paralelismo-y-perpendicularidad.html"
+      },
+      {
+       "codigo": "MAT3-U3-T04",
+       "numeracion": "3.4",
+       "titulo": "Ecuación de la recta",
+       "archivo": "materias/mat3/u3-04-ecuacion-de-la-recta.html"
+      },
+      {
+       "codigo": "MAT3-U3-T05",
+       "numeracion": "3.5",
+       "titulo": "Distancia de una recta a un punto",
+       "archivo": "materias/mat3/u3-05-distancia-de-una-recta-a-un-punto.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT3-U4",
+     "numero": 4,
+     "titulo": "La parábola y su ecuación cartesiana",
+     "horas": "15 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT3-U4-T01",
+       "numeracion": "4.1",
+       "titulo": "La parábola como lugar geométrico",
+       "archivo": "materias/mat3/u4-01-la-parabola-como-lugar-geometrico.html"
+      },
+      {
+       "codigo": "MAT3-U4-T02",
+       "numeracion": "4.2",
+       "titulo": "Ecuación ordinaria de la parábola",
+       "archivo": "materias/mat3/u4-02-ecuacion-ordinaria-de-la-parabola.html"
+      },
+      {
+       "codigo": "MAT3-U4-T03",
+       "numeracion": "4.3",
+       "titulo": "Vértice, eje de simetría, foco, directriz y lado recto",
+       "archivo": "materias/mat3/u4-03-vertice-eje-de-simetria-foco-directriz-y-lado-recto.html"
+      },
+      {
+       "codigo": "MAT3-U4-T04",
+       "numeracion": "4.4",
+       "titulo": "Representación algebraica y gráfica de la parábola",
+       "archivo": "materias/mat3/u4-04-representacion-algebraica-y-grafica-de-la-parabola.html"
+      },
+      {
+       "codigo": "MAT3-U4-T05",
+       "numeracion": "4.5",
+       "titulo": "Transformación de la ecuación general a la ordinaria",
+       "archivo": "materias/mat3/u4-05-transformacion-de-la-ecuacion-general-a-la-ordinaria.html"
+      },
+      {
+       "codigo": "MAT3-U4-T06",
+       "numeracion": "4.6",
+       "titulo": "Sistemas 2×2: recta-parábola y parábola-parábola",
+       "archivo": "materias/mat3/u4-06-sistemas-2-2-recta-parabola-y-parabola-parabola.html"
+      },
+      {
+       "codigo": "MAT3-U4-T07",
+       "numeracion": "4.7",
+       "titulo": "Resolución de problemas en diversos contextos",
+       "archivo": "materias/mat3/u4-07-resolucion-de-problemas-en-diversos-contextos.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT3-U5",
+     "numero": 5,
+     "titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+     "horas": "20 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT3-U5-T01",
+       "numeracion": "5.1",
+       "titulo": "La circunferencia como lugar geométrico y su ecuación ordinaria",
+       "archivo": "materias/mat3/u5-01-la-circunferencia-como-lugar-geometrico-y-su-ecuacion.html"
+      },
+      {
+       "codigo": "MAT3-U5-T02",
+       "numeracion": "5.2",
+       "titulo": "Ecuación general de la circunferencia",
+       "archivo": "materias/mat3/u5-02-ecuacion-general-de-la-circunferencia.html"
+      },
+      {
+       "codigo": "MAT3-U5-T03",
+       "numeracion": "5.3",
+       "titulo": "Relación entre ecuación ordinaria y ecuación general",
+       "archivo": "materias/mat3/u5-03-relacion-entre-ecuacion-ordinaria-y-ecuacion-general.html"
+      },
+      {
+       "codigo": "MAT3-U5-T04",
+       "numeracion": "5.4",
+       "titulo": "Problemas de aplicación de la circunferencia",
+       "archivo": "materias/mat3/u5-04-problemas-de-aplicacion-de-la-circunferencia.html"
+      },
+      {
+       "codigo": "MAT3-U5-T05",
+       "numeracion": "5.5",
+       "titulo": "Elementos y definición de la elipse",
+       "archivo": "materias/mat3/u5-05-elementos-y-definicion-de-la-elipse.html"
+      },
+      {
+       "codigo": "MAT3-U5-T06",
+       "numeracion": "5.6",
+       "titulo": "Ecuación ordinaria de la elipse",
+       "archivo": "materias/mat3/u5-06-ecuacion-ordinaria-de-la-elipse.html"
+      },
+      {
+       "codigo": "MAT3-U5-T07",
+       "numeracion": "5.7",
+       "titulo": "La elipse y los parámetros de su representación algebraica",
+       "archivo": "materias/mat3/u5-07-la-elipse-y-los-parametros-de-su-representacion-algebraica.html"
+      },
+      {
+       "codigo": "MAT3-U5-T08",
+       "numeracion": "5.8",
+       "titulo": "Ecuación general de la elipse",
+       "archivo": "materias/mat3/u5-08-ecuacion-general-de-la-elipse.html"
+      },
+      {
+       "codigo": "MAT3-U5-T09",
+       "numeracion": "5.9",
+       "titulo": "Problemas de aplicación de la elipse",
+       "archivo": "materias/mat3/u5-09-problemas-de-aplicacion-de-la-elipse.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "MAT4",
+   "carpeta": "mat4",
+   "nombre": "Matemáticas IV",
+   "orden": 4,
+   "unidades": [
+    {
+     "codigo": "MAT4-U1",
+     "numero": 1,
+     "titulo": "Noción del concepto de función y funciones polinomiales",
+     "horas": "25 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT4-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Relación, función, dominio, codominio y rango",
+       "archivo": "materias/mat4/u1-01-relacion-funcion-dominio-codominio-y-rango.html"
+      },
+      {
+       "codigo": "MAT4-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Función polinomial: notación funcional e intervalos",
+       "archivo": "materias/mat4/u1-02-funcion-polinomial-notacion-funcional-e-intervalos.html"
+      },
+      {
+       "codigo": "MAT4-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "División sintética, teorema del residuo, teorema del factor y su recíproco",
+       "archivo": "materias/mat4/u1-03-division-sintetica-teorema-del-residuo-teorema-del-factor.html"
+      },
+      {
+       "codigo": "MAT4-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Representación algebraica y gráfica de una función polinomial",
+       "archivo": "materias/mat4/u1-04-representacion-algebraica-y-grafica-de-una-funcion.html"
+      },
+      {
+       "codigo": "MAT4-U1-T05",
+       "numeracion": "1.5",
+       "titulo": "Problemas de aplicación",
+       "archivo": "materias/mat4/u1-05-problemas-de-aplicacion.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT4-U2",
+     "numero": 2,
+     "titulo": "Funciones racionales y con radicales",
+     "horas": "15 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT4-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Funciones racionales: forma general",
+       "archivo": "materias/mat4/u2-01-funciones-racionales-forma-general.html"
+      },
+      {
+       "codigo": "MAT4-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Elementos de las funciones racionales",
+       "archivo": "materias/mat4/u2-02-elementos-de-las-funciones-racionales.html"
+      },
+      {
+       "codigo": "MAT4-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Gráfica de funciones racionales",
+       "archivo": "materias/mat4/u2-03-grafica-de-funciones-racionales.html"
+      },
+      {
+       "codigo": "MAT4-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Problemas de aplicación",
+       "archivo": "materias/mat4/u2-04-problemas-de-aplicacion.html"
+      },
+      {
+       "codigo": "MAT4-U2-T05",
+       "numeracion": "2.5",
+       "titulo": "Funciones con radicales: forma general",
+       "archivo": "materias/mat4/u2-05-funciones-con-radicales-forma-general.html"
+      },
+      {
+       "codigo": "MAT4-U2-T06",
+       "numeracion": "2.6",
+       "titulo": "Elementos de las funciones con radicales",
+       "archivo": "materias/mat4/u2-06-elementos-de-las-funciones-con-radicales.html"
+      },
+      {
+       "codigo": "MAT4-U2-T07",
+       "numeracion": "2.7",
+       "titulo": "Problemas de aplicación",
+       "archivo": "materias/mat4/u2-07-problemas-de-aplicacion.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT4-U3",
+     "numero": 3,
+     "titulo": "Funciones exponenciales y logarítmicas",
+     "horas": "20 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT4-U3-T01",
+       "numeracion": "3.1",
+       "titulo": "Situaciones de crecimiento o decaimiento exponencial",
+       "archivo": "materias/mat4/u3-01-situaciones-de-crecimiento-o-decaimiento-exponencial.html"
+      },
+      {
+       "codigo": "MAT4-U3-T02",
+       "numeracion": "3.2",
+       "titulo": "Funciones exponenciales: estudio analítico y gráfico",
+       "archivo": "materias/mat4/u3-02-funciones-exponenciales-estudio-analitico-y-grafico.html"
+      },
+      {
+       "codigo": "MAT4-U3-T03",
+       "numeracion": "3.3",
+       "titulo": "Dominio, rango y gráfica de funciones exponenciales",
+       "archivo": "materias/mat4/u3-03-dominio-rango-y-grafica-de-funciones-exponenciales.html"
+      },
+      {
+       "codigo": "MAT4-U3-T04",
+       "numeracion": "3.4",
+       "titulo": "Función exponencial de base e",
+       "archivo": "materias/mat4/u3-04-funcion-exponencial-de-base.html"
+      },
+      {
+       "codigo": "MAT4-U3-T05",
+       "numeracion": "3.5",
+       "titulo": "Uso de funciones exponenciales para modelar y resolver problemas",
+       "archivo": "materias/mat4/u3-05-uso-de-funciones-exponenciales-para-modelar-y-resolver.html"
+      },
+      {
+       "codigo": "MAT4-U3-T06",
+       "numeracion": "3.6",
+       "titulo": "Logaritmo base b de un número",
+       "archivo": "materias/mat4/u3-06-logaritmo-base-b-de-un-numero.html"
+      },
+      {
+       "codigo": "MAT4-U3-T07",
+       "numeracion": "3.7",
+       "titulo": "Propiedades básicas de los logaritmos",
+       "archivo": "materias/mat4/u3-07-propiedades-basicas-de-los-logaritmos.html"
+      },
+      {
+       "codigo": "MAT4-U3-T08",
+       "numeracion": "3.8",
+       "titulo": "La función f(x) = k logb (x)",
+       "archivo": "materias/mat4/u3-08-la-funcion-f-x-k-logb-x.html"
+      },
+      {
+       "codigo": "MAT4-U3-T09",
+       "numeracion": "3.9",
+       "titulo": "El logaritmo como función inversa de la exponencial",
+       "archivo": "materias/mat4/u3-09-el-logaritmo-como-funcion-inversa-de-la-exponencial.html"
+      },
+      {
+       "codigo": "MAT4-U3-T10",
+       "numeracion": "3.10",
+       "titulo": "Situaciones de variación de tipo logarítmico",
+       "archivo": "materias/mat4/u3-10-situaciones-de-variacion-de-tipo-logaritmico.html"
+      }
+     ]
+    },
+    {
+     "codigo": "MAT4-U4",
+     "numero": 4,
+     "titulo": "Funciones trigonométricas",
+     "horas": "20 hrs.",
+     "temas": [
+      {
+       "codigo": "MAT4-U4-T01",
+       "numeracion": "4.1",
+       "titulo": "Situaciones o fenómenos de variación periódica",
+       "archivo": "materias/mat4/u4-01-situaciones-o-fenomenos-de-variacion-periodica.html"
+      },
+      {
+       "codigo": "MAT4-U4-T02",
+       "numeracion": "4.2",
+       "titulo": "Círculo unitario",
+       "archivo": "materias/mat4/u4-02-circulo-unitario.html"
+      },
+      {
+       "codigo": "MAT4-U4-T03",
+       "numeracion": "4.3",
+       "titulo": "Medidas angulares en grados y radianes. Conversiones",
+       "archivo": "materias/mat4/u4-03-medidas-angulares-en-grados-y-radianes-conversiones.html"
+      },
+      {
+       "codigo": "MAT4-U4-T04",
+       "numeracion": "4.4",
+       "titulo": "Razones trigonométricas para cualquier ángulo",
+       "archivo": "materias/mat4/u4-04-razones-trigonometricas-para-cualquier-angulo.html"
+      },
+      {
+       "codigo": "MAT4-U4-T05",
+       "numeracion": "4.5",
+       "titulo": "Funciones seno y coseno",
+       "archivo": "materias/mat4/u4-05-funciones-seno-y-coseno.html"
+      },
+      {
+       "codigo": "MAT4-U4-T06",
+       "numeracion": "4.6",
+       "titulo": "Funciones A sen(Bx + C) + D y A cos(Bx + C) + D",
+       "archivo": "materias/mat4/u4-06-funciones-a-sen-bx-c-d-y-a-cos-bx-c-d.html"
+      },
+      {
+       "codigo": "MAT4-U4-T07",
+       "numeracion": "4.7",
+       "titulo": "Problemas de aplicación",
+       "archivo": "materias/mat4/u4-07-problemas-de-aplicacion.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "EST1",
+   "carpeta": "est1",
+   "nombre": "Estadística y Probabilidad I",
+   "orden": 5,
+   "unidades": [
+    {
+     "codigo": "EST1-U1",
+     "numero": 1,
+     "titulo": "Análisis de información estadística para una variable",
+     "horas": "28 hrs.",
+     "temas": [
+      {
+       "codigo": "EST1-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Nociones básicas",
+       "archivo": "materias/est1/u1-01-nociones-basicas.html"
+      },
+      {
+       "codigo": "EST1-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Representación tabular",
+       "archivo": "materias/est1/u1-02-representacion-tabular.html"
+      },
+      {
+       "codigo": "EST1-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Representación gráfica",
+       "archivo": "materias/est1/u1-03-representacion-grafica.html"
+      },
+      {
+       "codigo": "EST1-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Medidas estadísticas",
+       "archivo": "materias/est1/u1-04-medidas-estadisticas.html"
+      }
+     ]
+    },
+    {
+     "codigo": "EST1-U2",
+     "numero": 2,
+     "titulo": "Datos Bivariados",
+     "horas": "10 hrs.",
+     "temas": [
+      {
+       "codigo": "EST1-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Correlación entre dos variables estadísticas",
+       "archivo": "materias/est1/u2-01-correlacion-entre-dos-variables-estadisticas.html"
+      },
+      {
+       "codigo": "EST1-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Relación entre dos variables cualitativas",
+       "archivo": "materias/est1/u2-02-relacion-entre-dos-variables-cualitativas.html"
+      },
+      {
+       "codigo": "EST1-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Relación entre dos variables cuantitativas",
+       "archivo": "materias/est1/u2-03-relacion-entre-dos-variables-cuantitativas.html"
+      }
+     ]
+    },
+    {
+     "codigo": "EST1-U3",
+     "numero": 3,
+     "titulo": "Azar y probabilidad",
+     "horas": "26 hrs.",
+     "temas": [
+      {
+       "codigo": "EST1-U3-T01",
+       "numeracion": "3.1",
+       "titulo": "La probabilidad y su objeto de estudio",
+       "archivo": "materias/est1/u3-01-la-probabilidad-y-su-objeto-de-estudio.html"
+      },
+      {
+       "codigo": "EST1-U3-T02",
+       "numeracion": "3.2",
+       "titulo": "Enfoques de la probabilidad",
+       "archivo": "materias/est1/u3-02-enfoques-de-la-probabilidad.html"
+      },
+      {
+       "codigo": "EST1-U3-T03",
+       "numeracion": "3.3",
+       "titulo": "Cálculo de la probabilidad de eventos simples y compuestos",
+       "archivo": "materias/est1/u3-03-calculo-de-la-probabilidad-de-eventos-simples-y-compuestos.html"
+      },
+      {
+       "codigo": "EST1-U3-T04",
+       "numeracion": "3.4",
+       "titulo": "Probabilidad condicional y de eventos independientes",
+       "archivo": "materias/est1/u3-04-probabilidad-condicional-y-de-eventos-independientes.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "EST2",
+   "carpeta": "est2",
+   "nombre": "Estadística y Probabilidad II",
+   "orden": 6,
+   "unidades": [
+    {
+     "codigo": "EST2-U1",
+     "numero": 1,
+     "titulo": "Modelos de probabilidad y sus aplicaciones",
+     "horas": "24 hrs.",
+     "temas": [
+      {
+       "codigo": "EST2-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Variables aleatorias discretas y sus distribuciones de probabilidad",
+       "archivo": "materias/est2/u1-01-variables-aleatorias-discretas-y-sus-distribuciones.html"
+      },
+      {
+       "codigo": "EST2-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Distribución binomial",
+       "archivo": "materias/est2/u1-02-distribucion-binomial.html"
+      },
+      {
+       "codigo": "EST2-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Variables aleatorias continuas y sus funciones de densidad",
+       "archivo": "materias/est2/u1-03-variables-aleatorias-continuas-y-sus-funciones-de-densidad.html"
+      },
+      {
+       "codigo": "EST2-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Distribución normal",
+       "archivo": "materias/est2/u1-04-distribucion-normal.html"
+      }
+     ]
+    },
+    {
+     "codigo": "EST2-U2",
+     "numero": 2,
+     "titulo": "Distribuciones Muestrales",
+     "horas": "18 hrs.",
+     "temas": [
+      {
+       "codigo": "EST2-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Población y muestra",
+       "archivo": "materias/est2/u2-01-poblacion-y-muestra.html"
+      },
+      {
+       "codigo": "EST2-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Las variables aleatorias media y proporción muestrales",
+       "archivo": "materias/est2/u2-02-las-variables-aleatorias-media-y-proporcion-muestrales.html"
+      }
+     ]
+    },
+    {
+     "codigo": "EST2-U3",
+     "numero": 3,
+     "titulo": "Inferencia Estadística",
+     "horas": "22 hrs.",
+     "temas": [
+      {
+       "codigo": "EST2-U3-T01",
+       "numeracion": "3.1",
+       "titulo": "Tipos de inferencias estadísticas",
+       "archivo": "materias/est2/u3-01-tipos-de-inferencias-estadisticas.html"
+      },
+      {
+       "codigo": "EST2-U3-T02",
+       "numeracion": "3.2",
+       "titulo": "Intervalos de confianza para la media y la proporción de la población",
+       "archivo": "materias/est2/u3-02-intervalos-de-confianza-para-la-media-y-la-proporcion.html"
+      },
+      {
+       "codigo": "EST2-U3-T03",
+       "numeracion": "3.3",
+       "titulo": "Contraste de hipótesis para la media y la proporción de la población",
+       "archivo": "materias/est2/u3-03-contraste-de-hipotesis-para-la-media-y-la-proporcion.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "CIB1",
+   "carpeta": "cib1",
+   "nombre": "Cibernética y Computación I",
+   "orden": 7,
+   "unidades": [
+    {
+     "codigo": "CIB1-U1",
+     "numero": 1,
+     "titulo": "La cibernética",
+     "horas": "14 hrs.",
+     "temas": [
+      {
+       "codigo": "CIB1-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Cibernética: concepto, antecedentes y transdisciplina",
+       "archivo": "materias/cib1/u1-01-cibernetica-concepto-antecedentes-y-transdisciplina.html"
+      },
+      {
+       "codigo": "CIB1-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Obra de autores y autoras de la cibernética",
+       "archivo": "materias/cib1/u1-02-obra-de-autores-y-autoras-de-la-cibernetica.html"
+      },
+      {
+       "codigo": "CIB1-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Sistemas: concepto, elementos, ambiente y clasificación",
+       "archivo": "materias/cib1/u1-03-sistemas-concepto-elementos-ambiente-y-clasificacion.html"
+      },
+      {
+       "codigo": "CIB1-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Funcionamiento y control de un sistema",
+       "archivo": "materias/cib1/u1-04-funcionamiento-y-control-de-un-sistema.html"
+      },
+      {
+       "codigo": "CIB1-U1-T05",
+       "numeracion": "1.5",
+       "titulo": "Sustentabilidad",
+       "archivo": "materias/cib1/u1-05-sustentabilidad.html"
+      },
+      {
+       "codigo": "CIB1-U1-T06",
+       "numeracion": "1.6",
+       "titulo": "Modelos de sistemas",
+       "archivo": "materias/cib1/u1-06-modelos-de-sistemas.html"
+      },
+      {
+       "codigo": "CIB1-U1-T07",
+       "numeracion": "1.7",
+       "titulo": "Desarrollo de un modelo de un sistema",
+       "archivo": "materias/cib1/u1-07-desarrollo-de-un-modelo-de-un-sistema.html"
+      }
+     ]
+    },
+    {
+     "codigo": "CIB1-U2",
+     "numero": 2,
+     "titulo": "Representación de información en sistema binario y álgebra de Boole",
+     "horas": "18 hrs.",
+     "temas": [
+      {
+       "codigo": "CIB1-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Sistemas de numeración y conversiones",
+       "archivo": "materias/cib1/u2-01-sistemas-de-numeracion-y-conversiones.html"
+      },
+      {
+       "codigo": "CIB1-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Tipos de datos primitivos",
+       "archivo": "materias/cib1/u2-02-tipos-de-datos-primitivos.html"
+      },
+      {
+       "codigo": "CIB1-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Aritmética del sistema binario",
+       "archivo": "materias/cib1/u2-03-aritmetica-del-sistema-binario.html"
+      },
+      {
+       "codigo": "CIB1-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Operaciones en octal y hexadecimal",
+       "archivo": "materias/cib1/u2-04-operaciones-en-octal-y-hexadecimal.html"
+      },
+      {
+       "codigo": "CIB1-U2-T05",
+       "numeracion": "2.5",
+       "titulo": "Variable booleana",
+       "archivo": "materias/cib1/u2-05-variable-booleana.html"
+      },
+      {
+       "codigo": "CIB1-U2-T06",
+       "numeracion": "2.6",
+       "titulo": "Operaciones básicas del álgebra de Boole",
+       "archivo": "materias/cib1/u2-06-operaciones-basicas-del-algebra-de-boole.html"
+      },
+      {
+       "codigo": "CIB1-U2-T07",
+       "numeracion": "2.7",
+       "titulo": "Función booleana y tablas de verdad",
+       "archivo": "materias/cib1/u2-07-funcion-booleana-y-tablas-de-verdad.html"
+      },
+      {
+       "codigo": "CIB1-U2-T08",
+       "numeracion": "2.8",
+       "titulo": "Modelo de caja negra",
+       "archivo": "materias/cib1/u2-08-modelo-de-caja-negra.html"
+      },
+      {
+       "codigo": "CIB1-U2-T09",
+       "numeracion": "2.9",
+       "titulo": "Suma de productos (mintérminos)",
+       "archivo": "materias/cib1/u2-09-suma-de-productos-minterminos.html"
+      },
+      {
+       "codigo": "CIB1-U2-T10",
+       "numeracion": "2.10",
+       "titulo": "Simplificación de funciones booleanas",
+       "archivo": "materias/cib1/u2-10-simplificacion-de-funciones-booleanas.html"
+      },
+      {
+       "codigo": "CIB1-U2-T11",
+       "numeracion": "2.11",
+       "titulo": "Mapas de Karnaugh",
+       "archivo": "materias/cib1/u2-11-mapas-de-karnaugh.html"
+      },
+      {
+       "codigo": "CIB1-U2-T12",
+       "numeracion": "2.12",
+       "titulo": "Implementación de circuitos digitales",
+       "archivo": "materias/cib1/u2-12-implementacion-de-circuitos-digitales.html"
+      },
+      {
+       "codigo": "CIB1-U2-T13",
+       "numeracion": "2.13",
+       "titulo": "Construcción o simulación del circuito lógico",
+       "archivo": "materias/cib1/u2-13-construccion-o-simulacion-del-circuito-logico.html"
+      },
+      {
+       "codigo": "CIB1-U2-T14",
+       "numeracion": "2.14",
+       "titulo": "Circuitos complejos a partir de circuitos simples",
+       "archivo": "materias/cib1/u2-14-circuitos-complejos-a-partir-de-circuitos-simples.html"
+      },
+      {
+       "codigo": "CIB1-U2-T15",
+       "numeracion": "2.15",
+       "titulo": "Expresiones booleanas y proposiciones lógicas",
+       "archivo": "materias/cib1/u2-15-expresiones-booleanas-y-proposiciones-logicas.html"
+      }
+     ]
+    },
+    {
+     "codigo": "CIB1-U3",
+     "numero": 3,
+     "titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
+     "horas": "32 hrs.",
+     "temas": [
+      {
+       "codigo": "CIB1-U3-T01",
+       "numeracion": "3.1",
+       "titulo": "El problema: elementos y tipos",
+       "archivo": "materias/cib1/u3-01-el-problema-elementos-y-tipos.html"
+      },
+      {
+       "codigo": "CIB1-U3-T02",
+       "numeracion": "3.2",
+       "titulo": "Etapas de la metodología de solución de problemas",
+       "archivo": "materias/cib1/u3-02-etapas-de-la-metodologia-de-solucion-de-problemas.html"
+      },
+      {
+       "codigo": "CIB1-U3-T03",
+       "numeracion": "3.3",
+       "titulo": "Algoritmo, diagrama de flujo y pseudocódigo (secuenciales)",
+       "archivo": "materias/cib1/u3-03-algoritmo-diagrama-de-flujo-y-pseudocodigo-secuenciales.html"
+      },
+      {
+       "codigo": "CIB1-U3-T04",
+       "numeracion": "3.4",
+       "titulo": "Expresiones y operadores relacionales y lógicos",
+       "archivo": "materias/cib1/u3-04-expresiones-y-operadores-relacionales-y-logicos.html"
+      },
+      {
+       "codigo": "CIB1-U3-T05",
+       "numeracion": "3.5",
+       "titulo": "Algoritmos para problemas condicionales",
+       "archivo": "materias/cib1/u3-05-algoritmos-para-problemas-condicionales.html"
+      },
+      {
+       "codigo": "CIB1-U3-T06",
+       "numeracion": "3.6",
+       "titulo": "Estructuras de control repetitivas (algoritmos cíclicos)",
+       "archivo": "materias/cib1/u3-06-estructuras-de-control-repetitivas-algoritmos-ciclicos.html"
+      },
+      {
+       "codigo": "CIB1-U3-T07",
+       "numeracion": "3.7",
+       "titulo": "Lenguajes de programación y lenguaje Java",
+       "archivo": "materias/cib1/u3-07-lenguajes-de-programacion-y-lenguaje-java.html"
+      },
+      {
+       "codigo": "CIB1-U3-T08",
+       "numeracion": "3.8",
+       "titulo": "Entorno de desarrollo de Java",
+       "archivo": "materias/cib1/u3-08-entorno-de-desarrollo-de-java.html"
+      },
+      {
+       "codigo": "CIB1-U3-T09",
+       "numeracion": "3.9",
+       "titulo": "Expresiones y operadores aritméticos",
+       "archivo": "materias/cib1/u3-09-expresiones-y-operadores-aritmeticos.html"
+      },
+      {
+       "codigo": "CIB1-U3-T10",
+       "numeracion": "3.10",
+       "titulo": "Entrada de datos con Scanner",
+       "archivo": "materias/cib1/u3-10-entrada-de-datos-con-scanner.html"
+      },
+      {
+       "codigo": "CIB1-U3-T11",
+       "numeracion": "3.11",
+       "titulo": "Sentencias condicionales en Java",
+       "archivo": "materias/cib1/u3-11-sentencias-condicionales-en-java.html"
+      },
+      {
+       "codigo": "CIB1-U3-T12",
+       "numeracion": "3.12",
+       "titulo": "Estructuras de control de ciclo en Java",
+       "archivo": "materias/cib1/u3-12-estructuras-de-control-de-ciclo-en-java.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "CIB2",
+   "carpeta": "cib2",
+   "nombre": "Cibernética y Computación II",
+   "orden": 8,
+   "unidades": [
+    {
+     "codigo": "CIB2-U1",
+     "numero": 1,
+     "titulo": "Fundamentos de programación orientada a objetos con Java",
+     "horas": "10 hrs.",
+     "temas": [
+      {
+       "codigo": "CIB2-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Conceptos básicos de la programación orientada a objetos",
+       "archivo": "materias/cib2/u1-01-conceptos-basicos-de-la-programacion-orientada-a-objetos.html"
+      },
+      {
+       "codigo": "CIB2-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Diagramas de clase y de objetos (UML)",
+       "archivo": "materias/cib2/u1-02-diagramas-de-clase-y-de-objetos-uml.html"
+      },
+      {
+       "codigo": "CIB2-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Codificación del modelo de clase",
+       "archivo": "materias/cib2/u1-03-codificacion-del-modelo-de-clase.html"
+      },
+      {
+       "codigo": "CIB2-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Colaboración de clases e instanciación",
+       "archivo": "materias/cib2/u1-04-colaboracion-de-clases-e-instanciacion.html"
+      },
+      {
+       "codigo": "CIB2-U1-T05",
+       "numeracion": "1.5",
+       "titulo": "Métodos de clase y de instancia",
+       "archivo": "materias/cib2/u1-05-metodos-de-clase-y-de-instancia.html"
+      }
+     ]
+    },
+    {
+     "codigo": "CIB2-U2",
+     "numero": 2,
+     "titulo": "Estructuras de control de secuencia en Java",
+     "horas": "24 hrs.",
+     "temas": [
+      {
+       "codigo": "CIB2-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Estructuras condicionales",
+       "archivo": "materias/cib2/u2-01-estructuras-condicionales.html"
+      },
+      {
+       "codigo": "CIB2-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Excepciones: try y catch",
+       "archivo": "materias/cib2/u2-02-excepciones-try-y-catch.html"
+      },
+      {
+       "codigo": "CIB2-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Estructuras repetitivas for, while y do-while",
+       "archivo": "materias/cib2/u2-03-estructuras-repetitivas-for-while-y-do-while.html"
+      },
+      {
+       "codigo": "CIB2-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Arreglos unidimensionales",
+       "archivo": "materias/cib2/u2-04-arreglos-unidimensionales.html"
+      },
+      {
+       "codigo": "CIB2-U2-T05",
+       "numeracion": "2.5",
+       "titulo": "Estructura repetitiva for-each",
+       "archivo": "materias/cib2/u2-05-estructura-repetitiva-for-each.html"
+      },
+      {
+       "codigo": "CIB2-U2-T06",
+       "numeracion": "2.6",
+       "titulo": "Arreglos bidimensionales: concepto y recorrido",
+       "archivo": "materias/cib2/u2-06-arreglos-bidimensionales-concepto-y-recorrido.html"
+      },
+      {
+       "codigo": "CIB2-U2-T07",
+       "numeracion": "2.7",
+       "titulo": "Arreglos bidimensionales: implementación",
+       "archivo": "materias/cib2/u2-07-arreglos-bidimensionales-implementacion.html"
+      },
+      {
+       "codigo": "CIB2-U2-T08",
+       "numeracion": "2.8",
+       "titulo": "ArrayList",
+       "archivo": "materias/cib2/u2-08-arraylist.html"
+      },
+      {
+       "codigo": "CIB2-U2-T09",
+       "numeracion": "2.9",
+       "titulo": "Integración de los aprendizajes previos",
+       "archivo": "materias/cib2/u2-09-integracion-de-los-aprendizajes-previos.html"
+      }
+     ]
+    },
+    {
+     "codigo": "CIB2-U3",
+     "numero": 3,
+     "titulo": "Herencia y polimorfismo",
+     "horas": "14 hrs.",
+     "temas": [
+      {
+       "codigo": "CIB2-U3-T01",
+       "numeracion": "3.1",
+       "titulo": "Herencia y jerarquía de objetos",
+       "archivo": "materias/cib2/u3-01-herencia-y-jerarquia-de-objetos.html"
+      },
+      {
+       "codigo": "CIB2-U3-T02",
+       "numeracion": "3.2",
+       "titulo": "Concepto de polimorfismo",
+       "archivo": "materias/cib2/u3-02-concepto-de-polimorfismo.html"
+      },
+      {
+       "codigo": "CIB2-U3-T03",
+       "numeracion": "3.3",
+       "titulo": "Polimorfismo, sobreescritura y clases abstractas",
+       "archivo": "materias/cib2/u3-03-polimorfismo-sobreescritura-y-clases-abstractas.html"
+      },
+      {
+       "codigo": "CIB2-U3-T04",
+       "numeracion": "3.4",
+       "titulo": "Interpretación y modelado de una jerarquía de objetos",
+       "archivo": "materias/cib2/u3-04-interpretacion-y-modelado-de-una-jerarquia-de-objetos.html"
+      },
+      {
+       "codigo": "CIB2-U3-T05",
+       "numeracion": "3.5",
+       "titulo": "Proyecto: lógica y presentación en un formulario Swing",
+       "archivo": "materias/cib2/u3-05-proyecto-logica-y-presentacion-en-un-formulario-swing.html"
+      }
+     ]
+    },
+    {
+     "codigo": "CIB2-U4",
+     "numero": 4,
+     "titulo": "Interfaz Gráfica de Usuario",
+     "horas": "16 hrs.",
+     "temas": [
+      {
+       "codigo": "CIB2-U4-T01",
+       "numeracion": "4.1",
+       "titulo": "Interfaces de usuario: consola y formularios",
+       "archivo": "materias/cib2/u4-01-interfaces-de-usuario-consola-y-formularios.html"
+      },
+      {
+       "codigo": "CIB2-U4-T02",
+       "numeracion": "4.2",
+       "titulo": "Mecanismos de interacción: consola y formularios",
+       "archivo": "materias/cib2/u4-02-mecanismos-de-interaccion-consola-y-formularios.html"
+      },
+      {
+       "codigo": "CIB2-U4-T03",
+       "numeracion": "4.3",
+       "titulo": "Jerarquía de clases de Swing",
+       "archivo": "materias/cib2/u4-03-jerarquia-de-clases-de-swing.html"
+      },
+      {
+       "codigo": "CIB2-U4-T04",
+       "numeracion": "4.4",
+       "titulo": "Contenedores y captura de texto (JLabel, JTextField, JTextArea)",
+       "archivo": "materias/cib2/u4-04-contenedores-y-captura-de-texto-jlabel-jtextfield-jtextarea.html"
+      },
+      {
+       "codigo": "CIB2-U4-T05",
+       "numeracion": "4.5",
+       "titulo": "Acciones con JButton y eventos",
+       "archivo": "materias/cib2/u4-05-acciones-con-jbutton-y-eventos.html"
+      },
+      {
+       "codigo": "CIB2-U4-T06",
+       "numeracion": "4.6",
+       "titulo": "Selección de datos: JCheckBox y JRadioButton",
+       "archivo": "materias/cib2/u4-06-seleccion-de-datos-jcheckbox-y-jradiobutton.html"
+      },
+      {
+       "codigo": "CIB2-U4-T07",
+       "numeracion": "4.7",
+       "titulo": "Menús: JMenuBar, JMenu y JMenuItem",
+       "archivo": "materias/cib2/u4-07-menus-jmenubar-jmenu-y-jmenuitem.html"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
