@@ -100,28 +100,30 @@
                       '<span class="file-consecutivo-badge">{{:archivo}}</span>',
                     '</div>',
                     '<h3 class="h6 fw-bold mb-2" style="color: var(--unam-navy);">{{:titulo}}</h3>',
-                    '<div class="mb-2">',
-                      '<div class="tematica-priority-label mb-1">Temática prioritaria</div>',
-                      '<ul class="tematica-chip-list">',
-                        '{{for tematica}}',
-                        '<li class="tematica-chip">{{:#data}}</li>',
-                        '{{/for}}',
-                      '</ul>',
-                    '</div>',
                   '</div>',
                   '<div class="pt-2 border-top mt-2">',
-                    '{{if aprendizajes && aprendizajes.length}}',
-                    '<details class="aprendizajes-collapse mb-2">',
-                      '<summary>Aprendizajes 2024 ({{:aprendizajes.length}})</summary>',
-                      '<ul>',
-                        '{{for aprendizajes}}',
-                        '<li>{{:#data}}</li>',
-                        '{{/for}}',
-                      '</ul>',
-                    '</details>',
-                    '{{/if}}',
-                    '<div class="d-flex justify-content-between align-items-center gap-2">',
-                      '<a href="{{:archivo}}" class="btn btn-unam-primary btn-sm w-100">Abrir lección {{:orden}} &rarr;</a>',
+                    '<div class="d-flex flex-wrap gap-2">',
+                      '<button type="button" class="btn btn-unam-outline btn-sm" data-bs-toggle="modal" data-bs-target="#{{:modalId}}">Temática y aprendizajes</button>',
+                      '<a href="{{:archivo}}" class="btn btn-unam-primary btn-sm flex-grow-1">Abrir lección {{:orden}} &rarr;</a>',
+                    '</div>',
+                  '</div>',
+                '</div>',
+                '<div class="modal fade" id="{{:modalId}}" tabindex="-1" aria-labelledby="{{:modalId}}-title" aria-hidden="true">',
+                  '<div class="modal-dialog modal-dialog-scrollable modal-lg modal-dialog-centered">',
+                    '<div class="modal-content">',
+                      '<div class="modal-header">',
+                        '<div><span class="badge-unam-navy mb-2">Tema {{:orden}}</span><h2 class="modal-title h5 mb-0" id="{{:modalId}}-title">{{:titulo}}</h2></div>',
+                        '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>',
+                      '</div>',
+                      '<div class="modal-body">',
+                        '<div class="tematica-priority-label">Temática prioritaria</div>',
+                        '<ul class="tematica-chip-list mb-4">{{for tematica}}<li class="tematica-chip">{{:#data}}</li>{{/for}}</ul>',
+                        '{{if aprendizajes && aprendizajes.length}}',
+                        '<h3 class="h6 fw-bold">Aprendizajes oficiales 2024</h3>',
+                        '<ul class="small">{{for aprendizajes}}<li class="mb-2">{{:#data}}</li>{{/for}}</ul>',
+                        '{{/if}}',
+                      '</div>',
+                      '<div class="modal-footer"><button type="button" class="btn btn-unam-primary" data-bs-dismiss="modal">Cerrar</button></div>',
                     '</div>',
                   '</div>',
                 '</div>',
@@ -173,21 +175,7 @@
             '<div class="col-lg-5">',
               '<div class="tematica-priority-panel">',
                 '<div class="tematica-priority-label">Temática Prioritaria del Tema {{:orden}}</div>',
-                '<ul class="tematica-chip-list mb-2">',
-                  '{{for tematica}}',
-                  '<li class="tematica-chip">{{:#data}}</li>',
-                  '{{/for}}',
-                '</ul>',
-                '{{if aprendizajes && aprendizajes.length}}',
-                '<details class="aprendizajes-collapse pt-2 border-top">',
-                  '<summary>Ver aprendizajes oficiales 2024 ({{:aprendizajes.length}})</summary>',
-                  '<ul>',
-                    '{{for aprendizajes}}',
-                    '<li>{{:#data}}</li>',
-                    '{{/for}}',
-                  '</ul>',
-                '</details>',
-                '{{/if}}',
+                '<button type="button" class="btn btn-unam-outline btn-sm" data-bs-toggle="modal" data-bs-target="#lessonTematicaModal">Ver temáticas y aprendizajes</button>',
               '</div>',
             '</div>',
           '</div>',
@@ -196,6 +184,19 @@
             '{{for unidadPaginas}}',
             '<a href="{{:archivo}}" class="btn btn-sm {{if esActual}}btn-unam-primary{{else}}btn-unam-outline{{/if}}">{{:orden}}</a>',
             '{{/for}}',
+          '</div>',
+        '</div>',
+        '<div class="modal fade" id="lessonTematicaModal" tabindex="-1" aria-labelledby="lessonTematicaModalTitle" aria-hidden="true">',
+          '<div class="modal-dialog modal-dialog-scrollable modal-lg modal-dialog-centered">',
+            '<div class="modal-content">',
+              '<div class="modal-header"><div><span class="badge-unam-navy mb-2">Tema {{:orden}}</span><h2 class="modal-title h5 mb-0" id="lessonTematicaModalTitle">Temáticas y aprendizajes</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>',
+              '<div class="modal-body">',
+                '<div class="tematica-priority-label">Temática prioritaria</div>',
+                '<ul class="tematica-chip-list mb-4">{{for tematica}}<li class="tematica-chip">{{:#data}}</li>{{/for}}</ul>',
+                '{{if aprendizajes && aprendizajes.length}}<h3 class="h6 fw-bold">Aprendizajes oficiales 2024</h3><ul class="small">{{for aprendizajes}}<li class="mb-2">{{:#data}}</li>{{/for}}</ul>{{/if}}',
+              '</div>',
+              '<div class="modal-footer"><button type="button" class="btn btn-unam-primary" data-bs-dismiss="modal">Cerrar</button></div>',
+            '</div>',
           '</div>',
         '</div>',
       '</section>'
@@ -338,11 +339,12 @@
           const temChips = (p.tematica || []).map(function (t) {
             return '<li class="tematica-chip">' + escapeHTML(t) + '</li>';
           }).join('');
-          const aprHTML = (p.aprendizajes && p.aprendizajes.length)
-            ? '<details class="aprendizajes-collapse mb-2"><summary>Aprendizajes 2024 (' + p.aprendizajes.length + ')</summary><ul>' +
-                p.aprendizajes.map(function (a) { return '<li>' + escapeHTML(a) + '</li>'; }).join('') +
-              '</ul></details>'
+          const aprendizajesHTML = (p.aprendizajes && p.aprendizajes.length)
+            ? '<h3 class="h6 fw-bold">Aprendizajes oficiales 2024</h3><ul class="small">' +
+                p.aprendizajes.map(function (a) { return '<li class="mb-2">' + escapeHTML(a) + '</li>'; }).join('') +
+              '</ul>'
             : '';
+          const modalId = escapeHTML(p.modalId);
           return (
             '<div class="col-md-6 col-lg-4 js-topic-item" data-search-text="' + escapeHTML(p.searchBlob) + '">' +
               '<div class="topic-row-card">' +
@@ -352,14 +354,24 @@
                     '<span class="file-consecutivo-badge">' + escapeHTML(p.archivo) + '</span>' +
                   '</div>' +
                   '<h3 class="h6 fw-bold mb-2" style="color: var(--unam-navy);">' + escapeHTML(p.titulo) + '</h3>' +
-                  '<div class="mb-2">' +
-                    '<div class="tematica-priority-label mb-1">Temática prioritaria</div>' +
-                    '<ul class="tematica-chip-list">' + temChips + '</ul>' +
-                  '</div>' +
                 '</div>' +
                 '<div class="pt-2 border-top mt-2">' +
-                  aprHTML +
-                  '<a href="' + escapeHTML(p.archivo) + '" class="btn btn-unam-primary btn-sm w-100">Abrir lección ' + escapeHTML(p.orden) + ' &rarr;</a>' +
+                  '<div class="d-flex flex-wrap gap-2">' +
+                    '<button type="button" class="btn btn-unam-outline btn-sm" data-bs-toggle="modal" data-bs-target="#' + modalId + '">Temática y aprendizajes</button>' +
+                    '<a href="' + escapeHTML(p.archivo) + '" class="btn btn-unam-primary btn-sm flex-grow-1">Abrir lección ' + escapeHTML(p.orden) + ' &rarr;</a>' +
+                  '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="modal fade" id="' + modalId + '" tabindex="-1" aria-labelledby="' + modalId + '-title" aria-hidden="true">' +
+                '<div class="modal-dialog modal-dialog-scrollable modal-lg modal-dialog-centered">' +
+                  '<div class="modal-content">' +
+                    '<div class="modal-header">' +
+                      '<div><span class="badge-unam-navy mb-2">Tema ' + escapeHTML(p.orden) + '</span><h2 class="modal-title h5 mb-0" id="' + modalId + '-title">' + escapeHTML(p.titulo) + '</h2></div>' +
+                      '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>' +
+                    '</div>' +
+                    '<div class="modal-body"><div class="tematica-priority-label">Temática prioritaria</div><ul class="tematica-chip-list mb-4">' + temChips + '</ul>' + aprendizajesHTML + '</div>' +
+                    '<div class="modal-footer"><button type="button" class="btn btn-unam-primary" data-bs-dismiss="modal">Cerrar</button></div>' +
+                  '</div>' +
                 '</div>' +
               '</div>' +
             '</div>'
@@ -420,10 +432,10 @@
       const temChips = (ctx.tematica || []).map(function (t) {
         return '<li class="tematica-chip">' + escapeHTML(t) + '</li>';
       }).join('');
-      const aprHTML = (ctx.aprendizajes && ctx.aprendizajes.length)
-        ? '<details class="aprendizajes-collapse pt-2 border-top"><summary>Ver aprendizajes oficiales 2024 (' + ctx.aprendizajes.length + ')</summary><ul>' +
-            ctx.aprendizajes.map(function (a) { return '<li>' + escapeHTML(a) + '</li>'; }).join('') +
-          '</ul></details>'
+      const aprendizajesHTML = (ctx.aprendizajes && ctx.aprendizajes.length)
+        ? '<h3 class="h6 fw-bold">Aprendizajes oficiales 2024</h3><ul class="small">' +
+            ctx.aprendizajes.map(function (a) { return '<li class="mb-2">' + escapeHTML(a) + '</li>'; }).join('') +
+          '</ul>'
         : '';
       const sibHTML = (ctx.unidadPaginas || []).map(function (sib) {
         return '<a href="' + escapeHTML(sib.archivo) + '" class="btn btn-sm ' + (sib.esActual ? 'btn-unam-primary' : 'btn-unam-outline') + '">' + escapeHTML(sib.orden) + '</a>';
@@ -443,13 +455,21 @@
             '<div class="col-lg-5">' +
               '<div class="tematica-priority-panel">' +
                 '<div class="tematica-priority-label">Temática Prioritaria del Tema ' + escapeHTML(ctx.orden) + '</div>' +
-                '<ul class="tematica-chip-list mb-2">' + temChips + '</ul>' +
-                aprHTML +
+                '<button type="button" class="btn btn-unam-outline btn-sm" data-bs-toggle="modal" data-bs-target="#lessonTematicaModal">Ver temáticas y aprendizajes</button>' +
               '</div>' +
             '</div>' +
           '</div>' +
           '<div class="d-flex flex-wrap align-items-center gap-2 mt-3 pt-3 border-top">' +
             '<span class="small fw-bold text-muted me-1">Temas de Unidad ' + ctx.unidadNumero + ':</span>' + sibHTML +
+          '</div>' +
+        '</div>' +
+        '<div class="modal fade" id="lessonTematicaModal" tabindex="-1" aria-labelledby="lessonTematicaModalTitle" aria-hidden="true">' +
+          '<div class="modal-dialog modal-dialog-scrollable modal-lg modal-dialog-centered">' +
+            '<div class="modal-content">' +
+              '<div class="modal-header"><div><span class="badge-unam-navy mb-2">Tema ' + escapeHTML(ctx.orden) + '</span><h2 class="modal-title h5 mb-0" id="lessonTematicaModalTitle">Temáticas y aprendizajes</h2></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>' +
+              '<div class="modal-body"><div class="tematica-priority-label">Temática prioritaria</div><ul class="tematica-chip-list mb-4">' + temChips + '</ul>' + aprendizajesHTML + '</div>' +
+              '<div class="modal-footer"><button type="button" class="btn btn-unam-primary" data-bs-dismiss="modal">Cerrar</button></div>' +
+            '</div>' +
           '</div>' +
         '</div></section>'
       );
@@ -658,7 +678,10 @@
           .concat(p.tematica || [])
           .concat(p.aprendizajes || [])
           .join(' ');
-        const enriched = Object.assign({}, p, { searchBlob: blob });
+        const enriched = Object.assign({}, p, {
+          searchBlob: blob,
+          modalId: 'tematica-' + p.archivo.replace(/[^a-zA-Z0-9_-]/g, '-')
+        });
         flatPages.push(enriched);
         return enriched;
       });

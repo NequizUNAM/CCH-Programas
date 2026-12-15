@@ -1,0 +1,257 @@
+# Checklist de paginas y modificaciones
+
+Este documento registra cambios realizados, pendientes de revision y reglas generales de diseno para todas las paginas de `proyecto-web`.
+
+## Convenciones
+
+- `[x]` = modificada/revisada y aprobada.
+- `[ ]` = pendiente de modificar o verificar.
+- `[~]` = requiere seguimiento o prueba adicional.
+- Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.
+- No modificar mas de un comportamiento central sin documentarlo aqui.
+- Mantener Bootstrap 5, `main.css`, encabezado global y pie global.
+- Las cards de asignaturas e indices tematicos deben ocupar `100%` del ancho disponible.
+- Los cambios visuales generales se implementan primero en `proyecto-web/css/main.css`.
+- Las paginas individuales deben conservar etiquetas, enlaces, KaTeX, simuladores y contenido curricular.
+
+## Diseno general
+
+| Elemento | Regla vigente | Estado |
+|---|---|---|
+| Selector de asignaturas | Una card por fila, ancho completo | `[x]` |
+| Cards de temas en los indices | Una card por fila, ancho completo | `[x]` |
+| Coincidencias tematicas | Usar ancho completo disponible | `[x]` |
+| Tematicas y aprendizajes | Agrupar en modal accesible con boton de apertura en lecciones e indices | `[x]` implementado mediante plantilla global |
+| Contenedor general | Conservar `.container` y espaciado responsivo | `[x]` |
+| Encabezado y pie | Reutilizar `header.js` y `footer.js` | `[ ]` |
+| Responsividad | Verificar escritorio, tablet y movil | `[ ]` |
+| Accesibilidad | Revisar foco, contraste y estructura semantica | `[ ]` |
+| Navegacion | Revisar enlaces internos y consecutivos | `[ ]` |
+
+## Registro de cambios
+
+| Fecha | Archivo o alcance | Modificacion | Validacion |
+|---|---|---|---|
+| 2026-12-15 | `proyecto-web/index.html` | Las 8 cards principales cambian de `col-md-6` a `col-12` | Requiere revision visual |
+| 2026-12-15 | `proyecto-web/css/main.css` | `.js-topic-item` y coincidencias tematicas ocupan `100%` | Requiere revision visual |
+| 2026-12-15 | `proyecto-web/pages/matematicas-1/u1-01-significado-numeros-mcm-mcd.html` | Diagrama SVG interactivo y animado de conjuntos numéricos; laboratorio reemplaza el gráfico lineal genérico | Requiere revisión visual |
+| 2026-12-15 | `proyecto-web/js/app.js` | Cambio global: botones con modal agrupan temáticas y aprendizajes en las 127 lecciones y las tarjetas de temas de los 8 índices de asignatura | Verificado en navegador en una lección de Matemáticas I, una de Estadística II y el índice de Matemáticas I; revisión visual de otras asignaturas pendiente |
+
+## Checklist por pagina
+
+La agrupacion de tematicas y aprendizajes se genera con las plantillas compartidas de `proyecto-web/js/app.js`; por ello aplica a las 127 lecciones y a los indices de las 8 asignaturas. Las casillas por pagina siguen disponibles para registrar revisiones particulares de contenido, enlaces y apariencia.
+
+### Portal
+
+| Pagina | Diseno de card | Contenido | Enlaces | Revision visual |
+|---|---|---|---|---|
+| [index.html](proyecto-web/index.html) | `[x]` | `[x]` | `[ ]` | `[ ]` |
+
+### Matematicas I
+
+Ruta: [proyecto-web/pages/matematicas-1](proyecto-web/pages/matematicas-1)
+
+| Pagina | Estado general |
+|---|---|
+| [index.html](proyecto-web/pages/matematicas-1/index.html) | `[x]` cards completas |
+| [u1-01-significado-numeros-mcm-mcd.html](proyecto-web/pages/matematicas-1/u1-01-significado-numeros-mcm-mcd.html) | `[x]` diagrama interactivo; modal global de tematicas |
+| [u1-02-representaciones-numero-racional-equivalencias.html](proyecto-web/pages/matematicas-1/u1-02-representaciones-numero-racional-equivalencias.html) | `[ ]` |
+| [u1-03-relacion-orden-fracciones-equivalentes.html](proyecto-web/pages/matematicas-1/u1-03-relacion-orden-fracciones-equivalentes.html) | `[ ]` |
+| [u1-04-operaciones-racionales-jerarquia.html](proyecto-web/pages/matematicas-1/u1-04-operaciones-racionales-jerarquia.html) | `[ ]` |
+| [u1-05-potencias-radicales-leyes-exponentes.html](proyecto-web/pages/matematicas-1/u1-05-potencias-radicales-leyes-exponentes.html) | `[ ]` |
+| [u1-06-problemas-aritmeticos-generalizacion-algebraica.html](proyecto-web/pages/matematicas-1/u1-06-problemas-aritmeticos-generalizacion-algebraica.html) | `[ ]` |
+| [u2-01-variacion-magnitudes-variables-dependencia.html](proyecto-web/pages/matematicas-1/u2-01-variacion-magnitudes-variables-dependencia.html) | `[ ]` |
+| [u2-02-razon-de-cambio-interpretacion.html](proyecto-web/pages/matematicas-1/u2-02-razon-de-cambio-interpretacion.html) | `[ ]` |
+| [u2-03-representaciones-variacion-lineal-proporcional.html](proyecto-web/pages/matematicas-1/u2-03-representaciones-variacion-lineal-proporcional.html) | `[ ]` |
+| [u2-04-variacion-directamente-proporcional.html](proyecto-web/pages/matematicas-1/u2-04-variacion-directamente-proporcional.html) | `[ ]` |
+| [u2-05-funcion-lineal-parametros-modelacion.html](proyecto-web/pages/matematicas-1/u2-05-funcion-lineal-parametros-modelacion.html) | `[ ]` |
+| [u3-01-lenguaje-algebraico-concepto-ecuacion.html](proyecto-web/pages/matematicas-1/u3-01-lenguaje-algebraico-concepto-ecuacion.html) | `[ ]` |
+| [u3-02-ecuacion-estado-especifico-funcion-lineal.html](proyecto-web/pages/matematicas-1/u3-02-ecuacion-estado-especifico-funcion-lineal.html) | `[ ]` |
+| [u3-03-resolucion-ecuaciones-primer-grado-equivalencia.html](proyecto-web/pages/matematicas-1/u3-03-resolucion-ecuaciones-primer-grado-equivalencia.html) | `[ ]` |
+| [u3-04-aplicacion-ecuaciones-primer-grado-problemas.html](proyecto-web/pages/matematicas-1/u3-04-aplicacion-ecuaciones-primer-grado-problemas.html) | `[ ]` |
+| [u4-01-ecuacion-lineal-dos-incognitas-soluciones.html](proyecto-web/pages/matematicas-1/u4-01-ecuacion-lineal-dos-incognitas-soluciones.html) | `[ ]` |
+| [u4-02-metodo-grafico-sistemas-consistentes-inconsistentes.html](proyecto-web/pages/matematicas-1/u4-02-metodo-grafico-sistemas-consistentes-inconsistentes.html) | `[ ]` |
+| [u4-03-sistemas-equivalentes-metodos-algebraicos-2x2.html](proyecto-web/pages/matematicas-1/u4-03-sistemas-equivalentes-metodos-algebraicos-2x2.html) | `[ ]` |
+| [u4-04-sistemas-ecuaciones-lineales-3x3.html](proyecto-web/pages/matematicas-1/u4-04-sistemas-ecuaciones-lineales-3x3.html) | `[ ]` |
+
+### Matematicas II
+
+Ruta: [proyecto-web/pages/matematicas-2](proyecto-web/pages/matematicas-2)
+
+| Pagina | Estado general |
+|---|---|
+| [index.html](proyecto-web/pages/matematicas-2/index.html) | `[x]` cards completas |
+| [u1-01-problemas-ecuaciones-cuadraticas-planteamiento.html](proyecto-web/pages/matematicas-2/u1-01-problemas-ecuaciones-cuadraticas-planteamiento.html) | `[ ]` |
+| [u1-02-resolucion-transposicion-interpretacion-soluciones.html](proyecto-web/pages/matematicas-2/u1-02-resolucion-transposicion-interpretacion-soluciones.html) | `[ ]` |
+| [u1-03-factorizacion-completar-tcp-formula-general.html](proyecto-web/pages/matematicas-2/u1-03-factorizacion-completar-tcp-formula-general.html) | `[ ]` |
+| [u1-04-discriminante-naturaleza-soluciones-cuadratica.html](proyecto-web/pages/matematicas-2/u1-04-discriminante-naturaleza-soluciones-cuadratica.html) | `[ ]` |
+| [u2-01-modelo-funcion-cuadratica-diferencias-finitas.html](proyecto-web/pages/matematicas-2/u2-01-modelo-funcion-cuadratica-diferencias-finitas.html) | `[ ]` |
+| [u2-02-representaciones-elementos-grafica-cuadratica.html](proyecto-web/pages/matematicas-2/u2-02-representaciones-elementos-grafica-cuadratica.html) | `[ ]` |
+| [u2-03-forma-general-estandar-parametros-ceros.html](proyecto-web/pages/matematicas-2/u2-03-forma-general-estandar-parametros-ceros.html) | `[ ]` |
+| [u2-04-transito-general-estandar-completando-tcp.html](proyecto-web/pages/matematicas-2/u2-04-transito-general-estandar-completando-tcp.html) | `[ ]` |
+| [u2-05-aplicaciones-maximos-minimos-optimizacion.html](proyecto-web/pages/matematicas-2/u2-05-aplicaciones-maximos-minimos-optimizacion.html) | `[ ]` |
+| [u3-01-historia-geometria-elementos-construcciones.html](proyecto-web/pages/matematicas-2/u3-01-historia-geometria-elementos-construcciones.html) | `[ ]` |
+| [u3-02-angulos-clasificacion-rectas-paralelas.html](proyecto-web/pages/matematicas-2/u3-02-angulos-clasificacion-rectas-paralelas.html) | `[ ]` |
+| [u3-03-triangulos-propiedades-rectas-puntos-notables.html](proyecto-web/pages/matematicas-2/u3-03-triangulos-propiedades-rectas-puntos-notables.html) | `[ ]` |
+| [u3-04-poligonos-circunferencia-propiedades-angulos.html](proyecto-web/pages/matematicas-2/u3-04-poligonos-circunferencia-propiedades-angulos.html) | `[ ]` |
+| [u3-05-perimetros-areas-volumenes-aplicaciones.html](proyecto-web/pages/matematicas-2/u3-05-perimetros-areas-volumenes-aplicaciones.html) | `[ ]` |
+| [u4-01-congruencia-triangulos-criterios.html](proyecto-web/pages/matematicas-2/u4-01-congruencia-triangulos-criterios.html) | `[ ]` |
+| [u4-02-semejanza-triangulos-criterios.html](proyecto-web/pages/matematicas-2/u4-02-semejanza-triangulos-criterios.html) | `[ ]` |
+| [u4-03-teorema-de-tales-aplicaciones.html](proyecto-web/pages/matematicas-2/u4-03-teorema-de-tales-aplicaciones.html) | `[ ]` |
+| [u4-04-teorema-de-pitagoras-aplicaciones.html](proyecto-web/pages/matematicas-2/u4-04-teorema-de-pitagoras-aplicaciones.html) | `[ ]` |
+
+### Matematicas III
+
+Ruta: [proyecto-web/pages/matematicas-3](proyecto-web/pages/matematicas-3)
+
+| Pagina | Estado general |
+|---|---|
+| [index.html](proyecto-web/pages/matematicas-3/index.html) | `[x]` cards completas |
+| [u1-01-razones-trigonometricas-triangulo-rectangulo.html](proyecto-web/pages/matematicas-3/u1-01-razones-trigonometricas-triangulo-rectangulo.html) | `[ ]` |
+| [u1-02-identidades-trigonometricas-fundamentales.html](proyecto-web/pages/matematicas-3/u1-02-identidades-trigonometricas-fundamentales.html) | `[ ]` |
+| [u1-03-ley-senos-ley-cosenos-triangulos-oblicuangulos.html](proyecto-web/pages/matematicas-3/u1-03-ley-senos-ley-cosenos-triangulos-oblicuangulos.html) | `[ ]` |
+| [u2-01-sistema-coordenadas-cartesianas-distancia.html](proyecto-web/pages/matematicas-3/u2-01-sistema-coordenadas-cartesianas-distancia.html) | `[ ]` |
+| [u2-02-division-segmento-razon-dada-punto-medio.html](proyecto-web/pages/matematicas-3/u2-02-division-segmento-razon-dada-punto-medio.html) | `[ ]` |
+| [u2-03-lugares-geometricos-plano-cartesiano.html](proyecto-web/pages/matematicas-3/u2-03-lugares-geometricos-plano-cartesiano.html) | `[ ]` |
+| [u3-01-pendiente-angulo-inclinacion-recta.html](proyecto-web/pages/matematicas-3/u3-01-pendiente-angulo-inclinacion-recta.html) | `[ ]` |
+| [u3-02-ecuaciones-recta-punto-pendiente-dos-puntos-ordenada.html](proyecto-web/pages/matematicas-3/u3-02-ecuaciones-recta-punto-pendiente-dos-puntos-ordenada.html) | `[ ]` |
+| [u3-03-ecuacion-general-simetrica-recta.html](proyecto-web/pages/matematicas-3/u3-03-ecuacion-general-simetrica-recta.html) | `[ ]` |
+| [u3-04-distancia-punto-recta-interseccion-aplicaciones.html](proyecto-web/pages/matematicas-3/u3-04-distancia-punto-recta-interseccion-aplicaciones.html) | `[ ]` |
+| [u4-01-parabola-lugar-geometrico-ecuacion-ordinaria.html](proyecto-web/pages/matematicas-3/u4-01-parabola-lugar-geometrico-ecuacion-ordinaria.html) | `[ ]` |
+| [u4-02-elementos-parabola-parametros-ecuacion-general.html](proyecto-web/pages/matematicas-3/u4-02-elementos-parabola-parametros-ecuacion-general.html) | `[ ]` |
+| [u4-03-transicion-general-ordinaria-grafica-parabola.html](proyecto-web/pages/matematicas-3/u4-03-transicion-general-ordinaria-grafica-parabola.html) | `[ ]` |
+| [u4-04-interseccion-recta-parabola-aplicaciones.html](proyecto-web/pages/matematicas-3/u4-04-interseccion-recta-parabola-aplicaciones.html) | `[ ]` |
+| [u5-01-circunferencia-lugar-geometrico-ecuacion-ordinaria.html](proyecto-web/pages/matematicas-3/u5-01-circunferencia-lugar-geometrico-ecuacion-ordinaria.html) | `[ ]` |
+| [u5-02-circunferencia-ecuacion-general-aplicaciones.html](proyecto-web/pages/matematicas-3/u5-02-circunferencia-ecuacion-general-aplicaciones.html) | `[ ]` |
+| [u5-03-elipse-lugar-geometrico-elementos-ecuacion-ordinaria.html](proyecto-web/pages/matematicas-3/u5-03-elipse-lugar-geometrico-elementos-ecuacion-ordinaria.html) | `[ ]` |
+| [u5-04-elipse-parametros-ecuacion-general-aplicaciones.html](proyecto-web/pages/matematicas-3/u5-04-elipse-parametros-ecuacion-general-aplicaciones.html) | `[ ]` |
+
+### Matematicas IV
+
+Ruta: [proyecto-web/pages/matematicas-4](proyecto-web/pages/matematicas-4)
+
+| Pagina | Estado general |
+|---|---|
+| [index.html](proyecto-web/pages/matematicas-4/index.html) | `[x]` cards completas |
+| [u1-01-relacion-funcion-dominio-codominio-rango.html](proyecto-web/pages/matematicas-4/u1-01-relacion-funcion-dominio-codominio-rango.html) | `[ ]` |
+| [u1-02-funciones-polinomiales-notacion-intervalos.html](proyecto-web/pages/matematicas-4/u1-02-funciones-polinomiales-notacion-intervalos.html) | `[ ]` |
+| [u1-03-division-sintetica-teoremas-ceros-polinomio.html](proyecto-web/pages/matematicas-4/u1-03-division-sintetica-teoremas-ceros-polinomio.html) | `[ ]` |
+| [u1-04-grafica-funciones-polinomiales-aplicaciones.html](proyecto-web/pages/matematicas-4/u1-04-grafica-funciones-polinomiales-aplicaciones.html) | `[ ]` |
+| [u2-01-funciones-racionales-variacion-inversa.html](proyecto-web/pages/matematicas-4/u2-01-funciones-racionales-variacion-inversa.html) | `[ ]` |
+| [u2-02-elementos-grafica-funciones-racionales.html](proyecto-web/pages/matematicas-4/u2-02-elementos-grafica-funciones-racionales.html) | `[ ]` |
+| [u2-03-funciones-racionales-aplicaciones.html](proyecto-web/pages/matematicas-4/u2-03-funciones-racionales-aplicaciones.html) | `[ ]` |
+| [u2-04-funciones-con-radicales-elementos-aplicaciones.html](proyecto-web/pages/matematicas-4/u2-04-funciones-con-radicales-elementos-aplicaciones.html) | `[ ]` |
+| [u3-01-funciones-exponenciales-crecimiento-decaimiento.html](proyecto-web/pages/matematicas-4/u3-01-funciones-exponenciales-crecimiento-decaimiento.html) | `[ ]` |
+| [u3-02-funcion-exponencial-base-e-aplicaciones.html](proyecto-web/pages/matematicas-4/u3-02-funcion-exponencial-base-e-aplicaciones.html) | `[ ]` |
+| [u3-03-funcion-logaritmica-propiedades-cambio-base.html](proyecto-web/pages/matematicas-4/u3-03-funcion-logaritmica-propiedades-cambio-base.html) | `[ ]` |
+| [u3-04-funcion-logaritmica-inversa-aplicaciones.html](proyecto-web/pages/matematicas-4/u3-04-funcion-logaritmica-inversa-aplicaciones.html) | `[ ]` |
+| [u4-01-variacion-periodica-circulo-unitario-radianes.html](proyecto-web/pages/matematicas-4/u4-01-variacion-periodica-circulo-unitario-radianes.html) | `[ ]` |
+| [u4-02-razones-trigonometricas-cualquier-angulo.html](proyecto-web/pages/matematicas-4/u4-02-razones-trigonometricas-cualquier-angulo.html) | `[ ]` |
+| [u4-03-funciones-seno-coseno-graficas-parametros.html](proyecto-web/pages/matematicas-4/u4-03-funciones-seno-coseno-graficas-parametros.html) | `[ ]` |
+| [u4-04-aplicaciones-funciones-trigonometricas.html](proyecto-web/pages/matematicas-4/u4-04-aplicaciones-funciones-trigonometricas.html) | `[ ]` |
+
+### Estadistica y Probabilidad I
+
+Ruta: [proyecto-web/pages/estadistica-1](proyecto-web/pages/estadistica-1)
+
+| Pagina | Estado general |
+|---|---|
+| [index.html](proyecto-web/pages/estadistica-1/index.html) | `[x]` cards completas |
+| [u1-01-nociones-basicas.html](proyecto-web/pages/estadistica-1/u1-01-nociones-basicas.html) | `[ ]` |
+| [u1-02-representacion-tabular.html](proyecto-web/pages/estadistica-1/u1-02-representacion-tabular.html) | `[ ]` |
+| [u1-03-representacion-grafica.html](proyecto-web/pages/estadistica-1/u1-03-representacion-grafica.html) | `[ ]` |
+| [u1-04-medidas-estadisticas.html](proyecto-web/pages/estadistica-1/u1-04-medidas-estadisticas.html) | `[ ]` |
+| [u2-01-correlacion-dos-variables.html](proyecto-web/pages/estadistica-1/u2-01-correlacion-dos-variables.html) | `[ ]` |
+| [u2-02-relacion-variables-cualitativas.html](proyecto-web/pages/estadistica-1/u2-02-relacion-variables-cualitativas.html) | `[ ]` |
+| [u2-03-relacion-variables-cuantitativas.html](proyecto-web/pages/estadistica-1/u2-03-relacion-variables-cuantitativas.html) | `[ ]` |
+| [u3-01-probabilidad-objeto-estudio.html](proyecto-web/pages/estadistica-1/u3-01-probabilidad-objeto-estudio.html) | `[ ]` |
+| [u3-02-enfoques-probabilidad.html](proyecto-web/pages/estadistica-1/u3-02-enfoques-probabilidad.html) | `[ ]` |
+| [u3-03-calculo-eventos-simples-compuestos.html](proyecto-web/pages/estadistica-1/u3-03-calculo-eventos-simples-compuestos.html) | `[ ]` |
+| [u3-04-probabilidad-condicional-independencia.html](proyecto-web/pages/estadistica-1/u3-04-probabilidad-condicional-independencia.html) | `[ ]` |
+
+### Estadistica y Probabilidad II
+
+Ruta: [proyecto-web/pages/estadistica-2](proyecto-web/pages/estadistica-2)
+
+| Pagina | Estado general |
+|---|---|
+| [index.html](proyecto-web/pages/estadistica-2/index.html) | `[x]` cards completas |
+| [u1-01-variables-aleatorias-discretas.html](proyecto-web/pages/estadistica-2/u1-01-variables-aleatorias-discretas.html) | `[ ]` |
+| [u1-02-distribucion-binomial.html](proyecto-web/pages/estadistica-2/u1-02-distribucion-binomial.html) | `[ ]` |
+| [u1-03-variables-aleatorias-continuas.html](proyecto-web/pages/estadistica-2/u1-03-variables-aleatorias-continuas.html) | `[ ]` |
+| [u1-04-distribucion-normal.html](proyecto-web/pages/estadistica-2/u1-04-distribucion-normal.html) | `[ ]` |
+| [u2-01-poblacion-y-muestra.html](proyecto-web/pages/estadistica-2/u2-01-poblacion-y-muestra.html) | `[ ]` |
+| [u2-02-media-proporcion-muestrales-tlc.html](proyecto-web/pages/estadistica-2/u2-02-media-proporcion-muestrales-tlc.html) | `[ ]` |
+| [u3-01-tipos-inferencias-estadisticas.html](proyecto-web/pages/estadistica-2/u3-01-tipos-inferencias-estadisticas.html) | `[ ]` |
+| [u3-02-intervalos-confianza.html](proyecto-web/pages/estadistica-2/u3-02-intervalos-confianza.html) | `[ ]` |
+| [u3-03-contraste-hipotesis.html](proyecto-web/pages/estadistica-2/u3-03-contraste-hipotesis.html) | `[ ]` |
+
+### Cibernetica y Computacion I
+
+Ruta: [proyecto-web/pages/cibernetica-1](proyecto-web/pages/cibernetica-1)
+
+| Pagina | Estado general |
+|---|---|
+| [index.html](proyecto-web/pages/cibernetica-1/index.html) | `[x]` cards completas |
+| [u1-01-concepto-antecedentes-cibernetica.html](proyecto-web/pages/cibernetica-1/u1-01-concepto-antecedentes-cibernetica.html) | `[ ]` |
+| [u1-02-autores-fundamentales-cibernetica.html](proyecto-web/pages/cibernetica-1/u1-02-autores-fundamentales-cibernetica.html) | `[ ]` |
+| [u1-03-sistemas-componentes-clasificacion.html](proyecto-web/pages/cibernetica-1/u1-03-sistemas-componentes-clasificacion.html) | `[ ]` |
+| [u1-04-control-sistemas-retroalimentacion.html](proyecto-web/pages/cibernetica-1/u1-04-control-sistemas-retroalimentacion.html) | `[ ]` |
+| [u1-05-sustentabilidad-sistemas-socioambientales.html](proyecto-web/pages/cibernetica-1/u1-05-sustentabilidad-sistemas-socioambientales.html) | `[ ]` |
+| [u1-06-modelos-y-modelado-sistemas.html](proyecto-web/pages/cibernetica-1/u1-06-modelos-y-modelado-sistemas.html) | `[ ]` |
+| [u2-01-sistemas-numeracion-tipos-datos.html](proyecto-web/pages/cibernetica-1/u2-01-sistemas-numeracion-tipos-datos.html) | `[ ]` |
+| [u2-02-aritmetica-binaria-octal-hexadecimal.html](proyecto-web/pages/cibernetica-1/u2-02-aritmetica-binaria-octal-hexadecimal.html) | `[ ]` |
+| [u2-03-algebra-boole-simplificacion.html](proyecto-web/pages/cibernetica-1/u2-03-algebra-boole-simplificacion.html) | `[ ]` |
+| [u2-04-implementacion-circuitos-logicos.html](proyecto-web/pages/cibernetica-1/u2-04-implementacion-circuitos-logicos.html) | `[ ]` |
+| [u2-05-proposiciones-logicas-toma-decisiones.html](proyecto-web/pages/cibernetica-1/u2-05-proposiciones-logicas-toma-decisiones.html) | `[ ]` |
+| [u3-01-concepto-elementos-tipos-problemas.html](proyecto-web/pages/cibernetica-1/u3-01-concepto-elementos-tipos-problemas.html) | `[ ]` |
+| [u3-02-metodologia-algoritmos-secuenciales.html](proyecto-web/pages/cibernetica-1/u3-02-metodologia-algoritmos-secuenciales.html) | `[ ]` |
+| [u3-03-algoritmos-condicionales.html](proyecto-web/pages/cibernetica-1/u3-03-algoritmos-condicionales.html) | `[ ]` |
+| [u3-04-expresiones-operadores-logicos-aritmeticos.html](proyecto-web/pages/cibernetica-1/u3-04-expresiones-operadores-logicos-aritmeticos.html) | `[ ]` |
+| [u3-05-algoritmos-ciclicos.html](proyecto-web/pages/cibernetica-1/u3-05-algoritmos-ciclicos.html) | `[ ]` |
+| [u3-06-lenguaje-java-entorno-entrada-datos.html](proyecto-web/pages/cibernetica-1/u3-06-lenguaje-java-entorno-entrada-datos.html) | `[ ]` |
+| [u3-07-codificacion-condicionales-ciclos-java.html](proyecto-web/pages/cibernetica-1/u3-07-codificacion-condicionales-ciclos-java.html) | `[ ]` |
+
+### Cibernetica y Computacion II
+
+Ruta: [proyecto-web/pages/cibernetica-2](proyecto-web/pages/cibernetica-2)
+
+| Pagina | Estado general |
+|---|---|
+| [index.html](proyecto-web/pages/cibernetica-2/index.html) | `[x]` cards completas |
+| [u1-01-conceptos-principios-poo.html](proyecto-web/pages/cibernetica-2/u1-01-conceptos-principios-poo.html) | `[ ]` |
+| [u1-02-modelado-uml-clases-objetos.html](proyecto-web/pages/cibernetica-2/u1-02-modelado-uml-clases-objetos.html) | `[ ]` |
+| [u1-03-implementacion-modelo-clase-java.html](proyecto-web/pages/cibernetica-2/u1-03-implementacion-modelo-clase-java.html) | `[ ]` |
+| [u1-04-arquitectura-mvc-instanciacion.html](proyecto-web/pages/cibernetica-2/u1-04-arquitectura-mvc-instanciacion.html) | `[ ]` |
+| [u1-05-metodos-clase-instancia-solucion.html](proyecto-web/pages/cibernetica-2/u1-05-metodos-clase-instancia-solucion.html) | `[ ]` |
+| [u2-01-estructuras-condicionales-java.html](proyecto-web/pages/cibernetica-2/u2-01-estructuras-condicionales-java.html) | `[ ]` |
+| [u2-02-manejo-excepciones-try-catch.html](proyecto-web/pages/cibernetica-2/u2-02-manejo-excepciones-try-catch.html) | `[ ]` |
+| [u2-03-estructuras-repetitivas-java.html](proyecto-web/pages/cibernetica-2/u2-03-estructuras-repetitivas-java.html) | `[ ]` |
+| [u2-04-arreglos-unidimensionales-bidimensionales.html](proyecto-web/pages/cibernetica-2/u2-04-arreglos-unidimensionales-bidimensionales.html) | `[ ]` |
+| [u2-05-estructuras-dinamicas-arraylist.html](proyecto-web/pages/cibernetica-2/u2-05-estructuras-dinamicas-arraylist.html) | `[ ]` |
+| [u3-01-herencia-jerarquia-objetos.html](proyecto-web/pages/cibernetica-2/u3-01-herencia-jerarquia-objetos.html) | `[ ]` |
+| [u3-02-colaboracion-de-clases.html](proyecto-web/pages/cibernetica-2/u3-02-colaboracion-de-clases.html) | `[ ]` |
+| [u3-03-polimorfismo-sobrecarga-sobreescritura.html](proyecto-web/pages/cibernetica-2/u3-03-polimorfismo-sobrecarga-sobreescritura.html) | `[ ]` |
+| [u3-04-clases-abstractas-jerarquia-uml.html](proyecto-web/pages/cibernetica-2/u3-04-clases-abstractas-jerarquia-uml.html) | `[ ]` |
+| [u4-01-interfaces-consola-formularios-mvc.html](proyecto-web/pages/cibernetica-2/u4-01-interfaces-consola-formularios-mvc.html) | `[ ]` |
+| [u4-02-jerarquia-swing-contenedores-texto.html](proyecto-web/pages/cibernetica-2/u4-02-jerarquia-swing-contenedores-texto.html) | `[ ]` |
+| [u4-03-botones-seleccion-manejo-eventos.html](proyecto-web/pages/cibernetica-2/u4-03-botones-seleccion-manejo-eventos.html) | `[ ]` |
+| [u4-04-menus-proyecto-integrador-gui.html](proyecto-web/pages/cibernetica-2/u4-04-menus-proyecto-integrador-gui.html) | `[ ]` |
+
+## Procedimiento para cambios nuevos
+
+1. Seleccionar la pagina o alcance.
+2. Registrar el cambio previsto en este archivo.
+3. Modificar el codigo con cambios minimos y consistentes.
+4. Actualizar el estado de la pagina.
+5. Verificar desktop y movil.
+6. Ejecutar una revision de enlaces y consola del navegador.
+7. Registrar la validacion en la tabla de cambios.
+
+## Plantilla para modificaciones futuras
+
+```markdown
+| Fecha | Archivo | Modificacion | Validacion |
+|---|---|---|---|
+| YYYY-MM-DD | `ruta/archivo.html` | Descripcion breve | Aprobado / Pendiente |
+```

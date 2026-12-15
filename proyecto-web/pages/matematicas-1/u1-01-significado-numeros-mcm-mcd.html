@@ -94,22 +94,70 @@
             <h2 id="titulo-svg" class="h5 mb-0">Representación Visual Vectorial (SVG Nativo)</h2>
             <span class="badge-unam-gold">Interactivo</span>
           </div>
-          <p class="small text-secondary mb-2">Diagrama de Euler-Venn jer&#225;rquico de conjuntos num&#233;ricos con cajas el&#237;pticas anidadas (Naturales dentro de Enteros, estos dentro de Racionales, adyacente a Irracionales, y todos contenidos en el marco de los Reales). Al hacer clic en un conjunto, se iluminan sus elementos can&#243;nicos sobre un segmento din&#225;mico de la recta real.</p>
-          <div class="svg-responsive-wrapper"><svg id="svg_matematicas_1_1_1" viewBox="0 0 800 300" role="img" aria-label="Plano cartesiano y modelo geométrico interactivo para Significado de los n&#250;meros reales, m.c.m. y M.C.D.">
-  <rect x="0" y="0" width="800" height="300" rx="8" fill="#FFFFFF"/>
-  <g stroke="#E2E8F0" stroke-width="1">
-    <line x1="100" y1="30" x2="100" y2="270"/><line x1="200" y1="30" x2="200" y2="270"/><line x1="300" y1="30" x2="300" y2="270"/>
-    <line x1="500" y1="30" x2="500" y2="270"/><line x1="600" y1="30" x2="600" y2="270"/><line x1="700" y1="30" x2="700" y2="270"/>
-    <line x1="60" y1="50" x2="740" y2="50"/><line x1="60" y1="100" x2="740" y2="100"/><line x1="60" y1="200" x2="740" y2="200"/><line x1="60" y1="250" x2="740" y2="250"/>
-  </g>
-  <line x1="60" y1="150" x2="740" y2="150" stroke="#334155" stroke-width="2"/>
-  <line x1="400" y1="25" x2="400" y2="275" stroke="#334155" stroke-width="2"/>
-  <text x="730" y="142" fill="#334155" font-family="Inter, sans-serif" font-size="12" font-weight="700">x</text>
-  <text x="410" y="38" fill="#334155" font-family="Inter, sans-serif" font-size="12" font-weight="700">y</text>
-  <path id="svgMathPath_matematicas_1_1_1" d="" fill="none" stroke="#002663" stroke-width="3.2"/>
-  <circle id="svgMathPt_matematicas_1_1_1" cx="400" cy="150" r="6" fill="#C9A227" stroke="#002663" stroke-width="2"/>
-  <text id="svgMathLabel_matematicas_1_1_1" x="400" y="290" text-anchor="middle" fill="#002663" font-family="Inter, sans-serif" font-size="12" font-weight="700">Gráfica Dinámica: Significado de los n&#250;meros reales, m.c.m. y M.C.D.</text>
-</svg></div>
+          <p class="small text-secondary mb-3">Selecciona un conjunto o un número de ejemplo. Los círculos muestran la clasificación: los naturales están dentro de los enteros, estos dentro de los racionales y todos forman parte de los reales junto con los irracionales.</p>
+          <div class="svg-responsive-wrapper">
+            <svg id="svg_matematicas_1_1_1" class="number-set-diagram" viewBox="0 0 900 430" role="img" aria-label="Diagrama interactivo de los conjuntos de números reales">
+              <defs>
+                <linearGradient id="realGradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F8FAFC"/>
+                  <stop offset="1" stop-color="#E8F1FA"/>
+                </linearGradient>
+                <filter id="setShadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#002663" flood-opacity=".12"/>
+                </filter>
+              </defs>
+
+              <rect x="18" y="18" width="864" height="394" rx="28" fill="url(#realGradient)" stroke="#002663" stroke-width="3" filter="url(#setShadow)"/>
+              <g class="set-region" data-set="R" tabindex="0" role="button" aria-label="Conjunto de números reales">
+                <rect x="34" y="34" width="832" height="362" rx="22" fill="#FFFFFF" fill-opacity=".30" stroke="#002663" stroke-width="3"/>
+                <text x="58" y="68" class="set-label" fill="#002663" font-size="22">ℝ Reales</text>
+              </g>
+
+              <g class="set-region" data-set="Q" tabindex="0" role="button" aria-label="Conjunto de números racionales">
+                <ellipse cx="330" cy="238" rx="240" ry="168" fill="#E8F6EF" fill-opacity=".92" stroke="#145A32" stroke-width="3"/>
+                <text x="128" y="116" class="set-label" fill="#145A32" font-size="20">ℚ Racionales</text>
+              </g>
+              <g class="set-region" data-set="Z" tabindex="0" role="button" aria-label="Conjunto de números enteros">
+                <ellipse cx="286" cy="244" rx="150" ry="118" fill="#FBF6E6" fill-opacity=".95" stroke="#735100" stroke-width="3"/>
+                <text x="174" y="158" class="set-label" fill="#735100" font-size="19">ℤ Enteros</text>
+              </g>
+              <g class="set-region" data-set="N" tabindex="0" role="button" aria-label="Conjunto de números naturales">
+                <ellipse cx="258" cy="246" rx="82" ry="66" fill="#FDECEC" fill-opacity=".97" stroke="#922B21" stroke-width="3"/>
+                <text x="215" y="211" class="set-label" fill="#922B21" font-size="18">ℕ Naturales</text>
+              </g>
+
+              <g class="set-region" data-set="I" tabindex="0" role="button" aria-label="Conjunto de números irracionales">
+                <ellipse cx="654" cy="238" rx="186" ry="168" fill="#F3E8FF" fill-opacity=".92" stroke="#4A235A" stroke-width="3"/>
+                <text x="570" y="116" class="set-label" fill="#4A235A" font-size="20">𝕀 Irracionales</text>
+              </g>
+
+              <g id="numberExplorer" aria-live="polite">
+                <g class="number-node" data-set="N" data-value="4" transform="translate(258 246)">
+                  <circle class="number-dot" r="7" fill="#922B21" stroke="#FFFFFF" stroke-width="2"/>
+                  <text x="12" y="6" fill="#922B21" font-size="17" font-weight="800">4</text>
+                </g>
+                <g class="number-node" data-set="Z" data-value="-3" transform="translate(320 278)">
+                  <circle class="number-dot" r="7" fill="#735100" stroke="#FFFFFF" stroke-width="2"/>
+                  <text x="12" y="6" fill="#735100" font-size="17" font-weight="800">−3</text>
+                </g>
+                <g class="number-node" data-set="Q" data-value="0.5" transform="translate(430 252)">
+                  <circle class="number-dot" r="7" fill="#145A32" stroke="#FFFFFF" stroke-width="2"/>
+                  <text x="12" y="6" fill="#145A32" font-size="17" font-weight="800">½</text>
+                </g>
+                <g class="number-node" data-set="I" data-value="pi" transform="translate(654 252)">
+                  <circle class="number-dot" r="7" fill="#4A235A" stroke="#FFFFFF" stroke-width="2"/>
+                  <text x="12" y="6" fill="#4A235A" font-size="17" font-weight="800">π</text>
+                </g>
+                <g class="number-node" data-set="I" data-value="sqrt2" transform="translate(738 282)">
+                  <circle class="number-dot" r="7" fill="#4A235A" stroke="#FFFFFF" stroke-width="2"/>
+                  <text x="12" y="6" fill="#4A235A" font-size="17" font-weight="800">√2</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div id="numberSetInfo" class="alert alert-light border mt-3 mb-0 small" role="status">
+            <strong>Explora:</strong> selecciona un conjunto o pulsa sobre 4, −3, ½, π o √2.
+          </div>
         </div>
       </div>
     </section>
@@ -119,26 +167,22 @@
       <div class="container">
         <div class="callout-box callout-laboratorio mb-0">
           <div class="callout-header" id="titulo-laboratorio">Laboratorio Interactivo (Vanilla JS)</div>
-          <p class="small mb-3">Calculadora pedag&#243;gica de divisibilidad en Vanilla JS. Recibe dos o tres n&#250;meros enteros, ejecuta la factorizaci&#243;n simult&#225;nea paso a paso imprimiendo en pantalla la matriz vertical de descomposici&#243;n prima y calcula de forma diferenciada el m.c.m. y el M.C.D. resaltando los divisores comunes.</p><div class="sim-panel">
-  <div class="row g-3 align-items-center mb-3">
-    <div class="col-md-4">
-      <label for="simMathA_matematicas_1_1_1" class="form-label small fw-bold mb-1">Parámetro principal (a / m / A): <span id="simMathValA_matematicas_1_1_1" class="text-primary">1.0</span></label>
-      <input type="range" class="form-range" id="simMathA_matematicas_1_1_1" min="-3" max="3" step="0.5" value="1">
-    </div>
-    <div class="col-md-4">
-      <label for="simMathB_matematicas_1_1_1" class="form-label small fw-bold mb-1">Desplazamiento / parámetro (b / k): <span id="simMathValB_matematicas_1_1_1" class="text-primary">0.0</span></label>
-      <input type="range" class="form-range" id="simMathB_matematicas_1_1_1" min="-4" max="4" step="0.5" value="0">
-    </div>
-    <div class="col-md-4">
-      <label for="simMathX_matematicas_1_1_1" class="form-label small fw-bold mb-1">Evaluar en \(x =\): <span id="simMathValX_matematicas_1_1_1" class="text-primary">2.0</span></label>
-      <input type="range" class="form-range" id="simMathX_matematicas_1_1_1" min="-5" max="5" step="0.5" value="2">
-    </div>
-  </div>
-  <div class="row g-2">
-    <div class="col-md-6"><div class="sim-metric-box"><div class="small text-muted">Expresión activa</div><div id="simMathExpr_matematicas_1_1_1" class="sim-metric-val">f(x) = 1.0x + 0.0</div></div></div>
-    <div class="col-md-6"><div class="sim-metric-box"><div class="small text-muted">Valor evaluado f(x)</div><div id="simMathOut_matematicas_1_1_1" class="sim-metric-val">2.00</div></div></div>
-  </div>
-  <div class="mt-3 pt-2 border-top d-flex flex-wrap gap-3 small">
+          <p class="small mb-3">Explora el origen de un número y observa qué conjuntos lo contienen. Después puedes ampliar o recorrer los conjuntos para reconocer su jerarquía.</p>
+          <div class="sim-panel">
+            <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Ejemplos de números">
+              <button type="button" class="btn btn-sm btn-unam-primary number-example" data-set="N" data-label="El 4 es natural">4</button>
+              <button type="button" class="btn btn-sm btn-unam-outline number-example" data-set="Z" data-label="El −3 es entero">−3</button>
+              <button type="button" class="btn btn-sm btn-unam-outline number-example" data-set="Q" data-label="Un medio es racional">½</button>
+              <button type="button" class="btn btn-sm btn-unam-outline number-example" data-set="I" data-label="Pi es irracional">π</button>
+              <button type="button" class="btn btn-sm btn-unam-outline number-example" data-set="I" data-label="Raíz de dos es irracional">√2</button>
+              <button type="button" class="btn btn-sm btn-unam-outline" id="animateNumberSets">Animar todos</button>
+            </div>
+            <div class="row g-2" aria-live="polite">
+              <div class="col-md-7"><div class="sim-metric-box"><div class="small text-muted">Número seleccionado</div><div id="numberSelected_matematicas_1_1_1" class="sim-metric-val">Selecciona un ejemplo</div></div></div>
+              <div class="col-md-5"><div class="sim-metric-box"><div class="small text-muted">Conjuntos que lo contienen</div><div id="numberContainers_matematicas_1_1_1" class="sim-metric-val">—</div></div></div>
+            </div>
+          </div>
+          <div class="mt-3 pt-2 border-top d-flex flex-wrap gap-3 small">
     <span class="fw-semibold text-muted">Recursos digitales del Plan 2024:</span>
     <a href="https://www.geogebra.org/graphing" target="_blank" rel="noopener noreferrer">GeoGebra Graficadora</a>
     <a href="https://phet.colorado.edu/es/simulations/filter?subjects=math" target="_blank" rel="noopener noreferrer">Simulaciones PhET</a>
@@ -148,78 +192,105 @@
 </div>
 <script>
 (function(){
-  const mode = 'linear';
-  const sA = document.getElementById('simMathA_matematicas_1_1_1');
-  const sB = document.getElementById('simMathB_matematicas_1_1_1');
-  const sX = document.getElementById('simMathX_matematicas_1_1_1');
-  const vA = document.getElementById('simMathValA_matematicas_1_1_1');
-  const vB = document.getElementById('simMathValB_matematicas_1_1_1');
-  const vX = document.getElementById('simMathValX_matematicas_1_1_1');
-  const exprEl = document.getElementById('simMathExpr_matematicas_1_1_1');
-  const outEl = document.getElementById('simMathOut_matematicas_1_1_1');
-  const pathEl = document.getElementById('svgMathPath_matematicas_1_1_1');
-  const ptEl = document.getElementById('svgMathPt_matematicas_1_1_1');
-  if(!sA || !pathEl) return;
+  const svg = document.getElementById('svg_matematicas_1_1_1');
+  if(!svg) return;
 
-  function evalY(x, a, b){
-    if(mode === 'quadratic') return 0.25 * a * x * x + b;
-    if(mode === 'trig') return a * Math.sin(x) + b * 0.5;
-    if(mode === 'exp') return (a === 0 ? 1 : Math.abs(a)) * Math.exp(0.35 * x) + b - 1;
-    if(mode === 'rational') return Math.abs(x) < 0.2 ? NaN : (a * 2) / x + b;
-    return a * x + b;
+  const setDescriptions = {
+    N: 'Naturales ℕ: se usan para contar: 1, 2, 3, 4… En este diagrama el conjunto empieza en 0 según el convenio escolar empleado.',
+    Z: 'Enteros ℤ: incluyen naturales, cero y negativos: … −3, −2, −1, 0, 1, 2, 3 …',
+    Q: 'Racionales ℚ: pueden escribirse como fracción a/b, con b ≠ 0. Incluyen enteros y decimales periódicos.',
+    I: 'Irracionales: tienen expansión decimal infinita y no periódica, como π y √2.',
+    R: 'Reales ℝ: reúnen a los racionales y a los irracionales.'
+  };
+
+  const setContainers = {
+    N: 'ℕ → ℤ → ℚ → ℝ',
+    Z: 'ℤ → ℚ → ℝ',
+    Q: 'ℚ → ℝ',
+    I: '𝕀 → ℝ',
+    R: 'ℝ'
+  };
+
+  const info = document.getElementById('numberSetInfo');
+  const selected = document.getElementById('numberSelected_matematicas_1_1_1');
+  const containers = document.getElementById('numberContainers_matematicas_1_1_1');
+  const regions = Array.from(svg.querySelectorAll('.set-region'));
+  const numberNodes = Array.from(svg.querySelectorAll('.number-node'));
+
+  function clearSetHighlights(){
+    regions.forEach(function(region){ region.classList.remove('is-active'); });
   }
 
-  function updateMathSim(){
-    const a = parseFloat(sA.value);
-    const b = parseFloat(sB.value);
-    const x0 = parseFloat(sX.value);
-    vA.textContent = a.toFixed(1);
-    vB.textContent = b.toFixed(1);
-    vX.textContent = x0.toFixed(1);
-
-    const scaleX = 50, scaleY = 20, ox = 400, oy = 150;
-    if(mode === 'circle'){
-      const r = Math.max(1, Math.abs(a) + 1.5);
-      const cx = ox + b * 25;
-      const cy = oy;
-      const rx = r * 28;
-      pathEl.setAttribute('d', 'M ' + (cx - rx) + ' ' + cy + ' a ' + rx + ' ' + rx + ' 0 1 0 ' + (2*rx) + ' 0 a ' + rx + ' ' + rx + ' 0 1 0 ' + (-2*rx) + ' 0');
-      exprEl.textContent = '(x - ' + b.toFixed(1) + ')² + y² = ' + (r*r).toFixed(2);
-      outEl.textContent = 'Radio r = ' + r.toFixed(2);
-      if(ptEl){ ptEl.setAttribute('cx', cx); ptEl.setAttribute('cy', cy); }
-      return;
-    }
-
-    let d = '';
-    let started = false;
-    for(let px = -6.5; px <= 6.5; px += 0.15){
-      const py = evalY(px, a, b);
-      if(Number.isNaN(py) || Math.abs(py) > 6.2){ started = false; continue; }
-      const sx = ox + px * scaleX;
-      const sy = oy - py * scaleY;
-      d += (started ? ' L ' : ' M ') + sx.toFixed(1) + ' ' + sy.toFixed(1);
-      started = true;
-    }
-    pathEl.setAttribute('d', d);
-
-    const y0 = evalY(x0, a, b);
-    if(mode === 'quadratic') exprEl.textContent = 'f(x) = ' + (0.25*a).toFixed(2) + 'x² + (' + b.toFixed(1) + ')';
-    else if(mode === 'trig') exprEl.textContent = 'f(x) = ' + a.toFixed(1) + '·sen(x) + (' + (b*0.5).toFixed(1) + ')';
-    else if(mode === 'exp') exprEl.textContent = 'f(x) = ' + (a===0?1:Math.abs(a)).toFixed(1) + '·e^(0.35x) + (' + (b-1).toFixed(1) + ')';
-    else if(mode === 'rational') exprEl.textContent = 'f(x) = ' + (a*2).toFixed(1) + '/x + (' + b.toFixed(1) + ')';
-    else exprEl.textContent = 'f(x) = ' + a.toFixed(1) + 'x + (' + b.toFixed(1) + ')';
-
-    outEl.textContent = Number.isNaN(y0) ? 'Indefinido (x = 0)' : y0.toFixed(2);
-    if(ptEl && !Number.isNaN(y0)){
-      const clampedY = Math.max(-5.8, Math.min(5.8, y0));
-      ptEl.setAttribute('cx', (ox + x0 * scaleX).toFixed(1));
-      ptEl.setAttribute('cy', (oy - clampedY * scaleY).toFixed(1));
-    }
+  function clearNumberHighlights(){
+    svg.querySelectorAll('.number-dot').forEach(function(dot){ dot.classList.remove('is-highlighted'); });
   }
-  sA.addEventListener('input', updateMathSim);
-  sB.addEventListener('input', updateMathSim);
-  sX.addEventListener('input', updateMathSim);
-  updateMathSim();
+
+  function highlightSet(setName, description){
+    clearSetHighlights();
+    clearNumberHighlights();
+    const region = svg.querySelector('.set-region[data-set="' + setName + '"]');
+    if(region) region.classList.add('is-active');
+    info.innerHTML = '<strong>' + setName + ':</strong> ' + (description || setDescriptions[setName]);
+  }
+
+  function selectNumber(setName, label, nodeValue){
+    highlightSet(setName);
+    const node = nodeValue
+      ? svg.querySelector('.number-node[data-value="' + nodeValue + '"]')
+      : null;
+    if(node){
+      const dot = node.querySelector('.number-dot');
+      if(dot) dot.classList.add('is-highlighted');
+    }
+    if(selected) selected.textContent = label;
+    if(containers) containers.textContent = setContainers[setName];
+    info.innerHTML = '<strong>' + label + ':</strong> ' + setDescriptions[setName];
+  }
+
+  regions.forEach(function(region){
+    function activateRegion(){
+      highlightSet(region.dataset.set);
+    }
+    region.addEventListener('click', activateRegion);
+    region.addEventListener('keydown', function(event){
+      if(event.key === 'Enter' || event.key === ' '){
+        event.preventDefault();
+        activateRegion();
+      }
+    });
+  });
+
+  numberNodes.forEach(function(node){
+    node.style.cursor = 'pointer';
+    node.addEventListener('click', function(){
+      const labelMap = { '4':'4', '-3':'−3', '0.5':'½', 'pi':'π', 'sqrt2':'√2' };
+      selectNumber(node.dataset.set, labelMap[node.dataset.value] || node.dataset.value, node.dataset.value);
+    });
+  });
+
+  document.querySelectorAll('.number-example').forEach(function(button){
+    button.addEventListener('click', function(){
+      const labelMap = { '4':'4', '-3':'−3', '½':'½', 'π':'π', '√2':'√2' };
+      const label = button.textContent.trim();
+      const nodeMap = { '4':'4', '−3':'-3', '½':'0.5', 'π':'pi', '√2':'sqrt2' };
+      selectNumber(button.dataset.set, labelMap[label] || label, nodeMap[label]);
+    });
+  });
+
+  const animateButton = document.getElementById('animateNumberSets');
+  if(animateButton){
+    animateButton.addEventListener('click', function(){
+      const sequence = ['N', 'Z', 'Q', 'I', 'R'];
+      let index = 0;
+      clearSetHighlights();
+      clearNumberHighlights();
+      const timer = window.setInterval(function(){
+        highlightSet(sequence[index]);
+        index += 1;
+        if(index >= sequence.length) window.clearInterval(timer);
+      }, 700);
+    });
+  }
 })();
 </script>
         </div>

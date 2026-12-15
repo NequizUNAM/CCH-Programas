@@ -674,6 +674,50 @@ a:hover {
   display: block;
 }
 
+.number-set-diagram .set-region {
+  cursor: pointer;
+  transition: opacity 0.25s ease, stroke-width 0.25s ease, filter 0.25s ease;
+}
+
+.number-set-diagram .set-region:hover,
+.number-set-diagram .set-region.is-active {
+  stroke-width: 5;
+  filter: drop-shadow(0 4px 8px rgba(0, 38, 99, 0.18));
+}
+
+.number-set-diagram .set-label {
+  pointer-events: none;
+  font-family: var(--font-sans);
+  font-weight: 800;
+}
+
+.number-set-diagram .number-dot {
+  transition: cx 0.45s ease, cy 0.45s ease, r 0.25s ease, opacity 0.25s ease;
+}
+
+.number-set-diagram .number-dot.is-highlighted {
+  r: 9;
+  stroke: #C9A227;
+  stroke-width: 4;
+  animation: number-dot-pulse 1s ease-in-out infinite;
+}
+
+@keyframes number-dot-pulse {
+  0%, 100% { transform: scale(1); transform-origin: center; }
+  50% { transform: scale(1.22); transform-origin: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .number-set-diagram .number-dot,
+  .number-set-diagram .set-region {
+    transition: none;
+  }
+
+  .number-set-diagram .number-dot.is-highlighted {
+    animation: none;
+  }
+}
+
 /* ==========================================================================
    BLOQUE 6: Banco de Actividades Prácticas (<details> + localStorage)
    ========================================================================== */
