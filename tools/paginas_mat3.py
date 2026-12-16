@@ -902,6 +902,282 @@ def p47():
 
 PAGINAS += [p41, p42, p43, p44, p45, p46, p47]
 
+# =============================================================== UNIDAD 5 · La circunferencia, la elipse y sus ecuaciones cartesianas
+OS101 = os_('os101', '10.1 «La elipse»')
+LT112 = lt('lt112', 'OpenStax, <i>Álgebra intermedia</i>, 11.2 «Fórmulas de distancia y punto medio» (círculos)')
+NASA = 'NASA Goddard Space Flight Center. ' + enlace(U['nasa'], '«Planetary Fact Sheet»') + ' (excentricidad orbital; perihelio y afelio de la Tierra). Consultado en diciembre de 2026.'
+LLANTA = 'Mazda USA. ' + enlace('https://www.mazdausa.com/static/manuals/2025/mx-5/contents/70180200.html', '«Information on Passenger Vehicle Tires»') + ', manual del propietario (texto de información de llantas de NHTSA: ancho en mm, relación de aspecto en %, diámetro del rin en pulgadas).'
+F_CIRC = ('Circunferencia', [
+    fx(r'd(P,C)=r', 'Definición: puntos a distancia r del centro'),
+    fx(r'x^2+y^2=r^2', 'Centro en el origen'),
+    fx(r'(x-h)^2+(y-k)^2=r^2', 'Ecuación ordinaria, centro C(h, k)'),
+])
+F_CGEN = ('Forma general de la circunferencia', [
+    fx(r'x^2+y^2+Dx+Ey+F=0', 'Ecuación general'),
+    fx(r'D=-2h,\quad E=-2k,\quad F=h^2+k^2-r^2', 'De la ordinaria a la general'),
+    fx(r'C\left(-\dfrac{D}{2},\ -\dfrac{E}{2}\right),\qquad r=\dfrac{\sqrt{D^2+E^2-4F}}{2}', 'De la general a la ordinaria'),
+    fx(r'D^2+E^2-4F\ \begin{cases}>0 & \text{circunferencia}\\ =0 & \text{un punto}\\ <0 & \text{ningún punto real}\end{cases}', 'Criterio'),
+])
+F_ELIP = ('Elipse', [
+    fx(r'PF_1+PF_2=2a', 'Definición como lugar geométrico'),
+    fx(r'\dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1', 'Eje mayor horizontal (a > b)'),
+    fx(r'\dfrac{(x-h)^2}{b^2}+\dfrac{(y-k)^2}{a^2}=1', 'Eje mayor vertical (a > b)'),
+    fx(r'a^2=b^2+c^2', 'Relación pitagórica (c: distancia del centro a cada foco)'),
+    fx(r'e=\dfrac{c}{a},\quad 0\le e<1;\qquad LR=\dfrac{2b^2}{a}', 'Excentricidad y lado recto'),
+])
+F_EGEN = ('Forma general de la elipse', [
+    fx(r'Ax^2+Cy^2+Dx+Ey+F=0,\quad A\neq C,\ AC>0', 'Ecuación general (ejes paralelos a los coordenados)'),
+    fx(r'A(x-h)^2+C(y-k)^2=-F+Ah^2+Ck^2', 'Al completar cuadrados'),
+])
+
+
+def p51():
+    b1 = (setdef(r'C(h,k),\ r>0')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Elementos', '<ul class="mb-0"><li><b>Centro</b> ' + tex('C(h,k)') + ' y <b>radio</b> ' + tex('r>0') + '.</li><li><b>Cuerda:</b> segmento que une dos puntos de la circunferencia; el <b>diámetro</b> es la cuerda que pasa por el centro (mide ' + tex('2r') + ').</li><li><b>Tangente:</b> recta que la toca en un solo punto; es perpendicular al radio en ese punto.</li></ul>', LT112),
+              tarjeta('ctx', 'El compás', '<p class="mb-0">Al abrir un compás con abertura ' + tex('r') + ' y girarlo con la punta fija, el lápiz marca solo puntos a distancia ' + tex('r') + ' del centro: esa es la idea de lugar geométrico.</p>'),
+          )
+          + lab_sl('lab-compas', 'Explora: el compás traza la circunferencia (animación)', 'Compás que gira alrededor del centro arrastrable y deja el trazo de la circunferencia', vb='0 0 640 360', botones=[('play', '⏵ Girar el compás')]))
+    b2 = (setdef(r'P\in\mathcal{C}\iff d(P,C)=r')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Definición', '<p class="mb-0">La circunferencia es el lugar geométrico de los puntos del plano que están a la misma distancia ' + tex('r') + ' (radio) de un punto fijo ' + tex('C') + ' (centro). Si ' + tex('d(P,C)<r') + ' el punto es interior; si ' + tex('d(P,C)>r') + ', exterior.</p>', LT112),
+          )
+          + ejemplo('ej-pertc', 'Ejemplo interactivo: ¿el punto está en la circunferencia, dentro o fuera?',
+                    '<b>Propuesta inicial:</b> centro ' + tex('C(1,\\,-2)') + ', radio 5 y ' + tex('P(4,\\,2)') + '.',
+                    [campo('h', 'h', '1', ancho='5rem'), campo('k', 'k', '-2', ancho='5rem'), campo('r', 'r', '5', ancho='5rem'), campo('px', 'Pₓ', '4', ancho='5rem'), campo('py', 'P_y', '2', ancho='5rem')],
+                    svg('Circunferencia, centro y el punto P', '0 0 640 340'), ch=[('P(0, 0)', {'px': '0', 'py': '0'}), ('P(7, 1)', {'px': '7', 'py': '1'})], boton='Verificar'))
+    b3 = (setdef(r'\sqrt{x^2+y^2}=r\ \Longrightarrow\ x^2+y^2=r^2')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Centro en el origen', '<p class="mb-0">Si ' + tex('P(x,y)') + ' está a distancia ' + tex('r') + ' de ' + tex('O(0,0)') + ': ' + tex(r'\sqrt{(x-0)^2+(y-0)^2}=r') + '. Como ambos lados son positivos, se elevan al cuadrado: ' + tex('x^2+y^2=r^2') + '. Es el teorema de Pitágoras con catetos ' + tex('|x|') + ', ' + tex('|y|') + ' e hipotenusa ' + tex('r') + '.</p>', LT112),
+          )
+          + lab_sl('lab-pit', 'Explora: Pitágoras en cada punto (animación)', 'Punto que recorre la circunferencia con su triángulo rectángulo de catetos x, y e hipotenusa r', vb='0 0 640 360', botones=[('play', '⏵ Recorrer la circunferencia')]))
+    b4 = (setdef(r'\sqrt{(x-h)^2+(y-k)^2}=r\ \Longrightarrow\ (x-h)^2+(y-k)^2=r^2')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Centro fuera del origen', '<p class="mb-0">Con centro ' + tex('C(h,k)') + ', los catetos del triángulo son ' + tex('|x-h|') + ' y ' + tex('|y-k|') + ': ' + tex('(x-h)^2+(y-k)^2=r^2') + '. Es la misma circunferencia trasladada ' + tex('h') + ' unidades en ' + tex('x') + ' y ' + tex('k') + ' en ' + tex('y') + '.</p>', LT112),
+          )
+          + ejemplo('ej-dedc', 'Ejemplo interactivo: deduce la ecuación ordinaria',
+                    '<b>Propuesta inicial:</b> centro ' + tex('C(3,\\,-1)') + ' y radio 4. Con ' + tex('h=k=0') + ' obtienes el caso con centro en el origen.',
+                    [campo('h', 'h', '3', ancho='5rem'), campo('k', 'k', '-1', ancho='5rem'), campo('r', 'r', '4', ancho='5rem')],
+                    svg('Circunferencia deducida', '0 0 640 340'), ch=[('Centro en el origen, r = 5', {'h': '0', 'k': '0', 'r': '5'}), ('C(−2, 3), r = 5/2', {'h': '-2', 'k': '3', 'r': '5/2'})], boton='Deducir'))
+    b5 = (setdef(r'(x-h)^2+(y-k)^2=r^2\ \longrightarrow\ \text{gráfica}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Graficar', '<ol class="mb-0"><li>Lee el centro con signo contrario: ' + tex('(x+2)^2') + ' significa ' + tex('h=-2') + '.</li><li>El radio es la raíz del segundo miembro: ' + tex(r'r=\sqrt{r^2}') + '.</li><li>Marca cuatro puntos: ' + tex(r'(h\pm r,\ k)') + ' y ' + tex(r'(h,\ k\pm r)') + ', y traza.</li></ol>'),
+          )
+          + ejemplo('ej-grafc', 'Ejemplo interactivo: de la ecuación ordinaria a la gráfica',
+                    '<b>Propuesta inicial:</b> ' + tex('(x+2)^2+(y-1)^2=9') + '.',
+                    [campo('h', 'h', '-2', ancho='5rem'), campo('k', 'k', '1', ancho='5rem'), campo('r2', 'r²', '9', ancho='5rem')],
+                    svg('Construcción de la circunferencia', '0 0 640 340'), ch=[('x² + (y + 3)² = 12', {'h': '0', 'k': '-3', 'r2': '12'})], boton='Graficar'))
+    cuerpo = (leccion('a1', '1. Elementos', C1, '1', b1, apr=1, small='Centro, radio, cuerda, diámetro, tangente', codigo='MAT3-U5-A01')
+              + leccion('a2', '2. Lugar geométrico', C2, '2', b2, apr=2, small='Puntos a distancia r del centro', codigo='MAT3-U5-A02')
+              + leccion('a3', '3. Centro en el origen', C3, '3', b3, apr=3, small='x² + y² = r²', codigo='MAT3-U5-A03')
+              + leccion('a4', '4. Centro fuera del origen', C4, '4', b4, apr=4, small='(x − h)² + (y − k)² = r²', codigo='MAT3-U5-A04')
+              + leccion('a5', '5. Graficar', C1, '5', b5, apr=5, small='De la ecuación ordinaria a la gráfica', codigo='MAT3-U5-A05')
+              + ejercicios() + fuentes([PROG, LT112, PLANTILLA]))
+    return pag(5, 1, 'la-circunferencia-como-lugar-geometrico-y-su-ecuacion', '5.1 La circunferencia como lugar geométrico y su ecuación ordinaria', '(x − h)² + (y − k)² = r²', 'x menos h al cuadrado más y menos k al cuadrado igual a r cuadrada', cuerpo, [F_CIRC])
+
+
+def p52():
+    b = (setdef(r'(x-h)^2+(y-k)^2=r^2\ \Longrightarrow\ x^2+y^2+Dx+Ey+F=0')
+         + st('Conceptos y descripciones formales')
+         + tarjetas(
+             tarjeta('def', 'Tipo de términos', '<p class="mb-0">Al desarrollar los binomios aparecen ' + tex('x^2') + ' y ' + tex('y^2') + ' con el <b>mismo coeficiente</b> (1), términos lineales ' + tex('Dx') + ' y ' + tex('Ey') + ', un término independiente ' + tex('F') + ' y <b>ningún término</b> ' + tex('xy') + '. Así se reconoce una circunferencia en forma general.</p>'),
+             tarjeta('def', 'Tres caminos', '<ul class="mb-0"><li>Desde la <b>forma ordinaria</b>: desarrolla e iguala a cero.</li><li>Desde el <b>centro y el radio</b>: escribe primero la ordinaria.</li><li>Desde la <b>gráfica</b>: lee el centro y un punto de la curva; el radio es su distancia.</li></ul>'),
+         )
+         + ejemplo('ej-o2gc', 'Ejemplo interactivo: de la forma ordinaria a la general',
+                   '<b>Propuesta inicial:</b> centro ' + tex('C(2,\\,-3)') + ' y radio 4, es decir ' + tex('(x-2)^2+(y+3)^2=16') + '.',
+                   [campo('h', 'h', '2', ancho='5rem'), campo('k', 'k', '-3', ancho='5rem'), campo('r', 'r', '4', ancho='5rem')],
+                   svg('Circunferencia con sus dos ecuaciones', '0 0 640 340'), ch=[('C(−1/2, 0), r = 3/2', {'h': '-1/2', 'k': '0', 'r': '3/2'}), ('C(0, 0), r = 6', {'h': '0', 'k': '0', 'r': '6'})], boton='Desarrollar')
+         + explora('lab-graf2', 'Explora: de la gráfica a la ecuación general', '<p>Arrastra el centro C y un punto P de la circunferencia; se leen el centro y el radio y se obtiene la ecuación.</p>' + svg('Circunferencia definida por su centro y un punto arrastrables', '0 0 640 380') + '<div class="mx-resumen" aria-live="polite"></div>'))
+    cuerpo = (leccion('a6', '6. Ecuación general', C1, '6', b, apr=6, small='Desde la ordinaria, desde centro y radio, desde la gráfica', codigo='MAT3-U5-A06')
+              + ejercicios() + fuentes([PROG, LT112, PLANTILLA]))
+    return pag(5, 2, 'ecuacion-general-de-la-circunferencia', '5.2 Ecuación general de la circunferencia', 'x² + y² + Dx + Ey + F = 0', 'x cuadrada más y cuadrada más D x más E y más F igual a cero', cuerpo, [F_CGEN, F_CIRC])
+
+
+def p53():
+    b7 = (setdef(r'\left(x+\dfrac{D}{2}\right)^2+\left(y+\dfrac{E}{2}\right)^2=\dfrac{D^2+E^2-4F}{4}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Completar dos cuadrados', '<p class="mb-0">Agrupa ' + tex('x^2+Dx') + ' y ' + tex('y^2+Ey') + ', pasa ' + tex('F') + ' al otro miembro y suma ' + tex(r'\left(\tfrac{D}{2}\right)^2') + ' y ' + tex(r'\left(\tfrac{E}{2}\right)^2') + ' en ambos lados. Si ' + tex('x^2') + ' y ' + tex('y^2') + ' tienen el mismo coeficiente ' + tex(r'A\neq1') + ', primero divide entre ' + tex('A') + '.</p>'),
+              tarjeta('alerta', '¿Siempre es una circunferencia?', '<p class="mb-0">El segundo miembro ' + tex(r'\tfrac{D^2+E^2-4F}{4}') + ' debe ser positivo para que sea ' + tex('r^2') + '. Si es 0, la ecuación representa un solo punto (el centro); si es negativo, ningún punto real.</p>'),
+          )
+          + lab_sl('lab-crit', 'Explora: mueve D, E y F', 'Circunferencia de la forma general; según el criterio aparece una circunferencia, un punto o nada', vb='0 0 640 360')
+          + ejemplo('ej-g2oc', 'Ejemplo interactivo: de la forma general a la ordinaria',
+                    '<b>Propuesta inicial:</b> ' + tex('x^2+y^2-6x+4y-12=0') + '. Escribe el coeficiente común ' + tex('A') + ' de ' + tex('x^2') + ' y ' + tex('y^2') + ', y D, E, F. Acepta fracciones.',
+                    [campo('A', 'A', '1', ancho='5rem'), campo('D', 'D', '-6', ancho='5rem'), campo('E', 'E', '4', ancho='5rem'), campo('F', 'F', '-12', ancho='5rem')],
+                    svg('Circunferencia obtenida', '0 0 640 340'), ch=[('2x² + 2y² + 8x − 4y − 8 = 0', {'A': '2', 'D': '8', 'E': '-4', 'F': '-8'}), ('Un punto: x² + y² − 2x + 4y + 5 = 0', {'A': '1', 'D': '-2', 'E': '4', 'F': '5'}), ('Sin gráfica', {'A': '1', 'D': '0', 'E': '0', 'F': '4'})], boton='Transformar'))
+    b8 = (setdef(r'C\left(-\dfrac{D}{2},-\dfrac{E}{2}\right),\quad r=\dfrac{\sqrt{D^2+E^2-4F}}{2}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Graficar desde la general', '<p class="mb-0">Una vez en forma ordinaria (o con las fórmulas del centro y el radio), se grafica como en 5.1: centro, cuatro puntos a distancia ' + tex('r') + ' y la curva. Comprueba sustituyendo uno de esos puntos en la ecuación general.</p>'),
+          ))
+    cuerpo = (leccion('a7', '7. General → ordinaria', C1, '7', b7, apr=7, small='Completar cuadrados', codigo='MAT3-U5-A07')
+              + leccion('a8', '8. Graficar desde la general', C2, '8', b8, apr=8, small='Centro y radio con fórmulas', codigo='MAT3-U5-A08')
+              + ejercicios() + fuentes([PROG, LT112, PLANTILLA]))
+    return pag(5, 3, 'relacion-entre-ecuacion-ordinaria-y-ecuacion-general', '5.3 Relación entre ecuación ordinaria y ecuación general', 'D² + E² − 4F > 0', 'D cuadrada más E cuadrada menos 4 F mayor que cero', cuerpo, [F_CGEN, F_CIRC])
+
+
+def p54():
+    b = (setdef(r'(x-h)^2+(y-k)^2=r^2')
+         + st('Conceptos y descripciones formales')
+         + tarjetas(
+             tarjeta('def', 'Problemas de corte geométrico', '<ul class="mb-0"><li><b>Tangente en un punto</b> ' + tex('P') + ': perpendicular al radio ' + tex(r'\overline{CP}') + '.</li><li><b>Centro dado y tangente a una recta:</b> el radio es la distancia del centro a la recta.</li><li><b>Por tres puntos:</b> sustituye los tres en ' + tex('x^2+y^2+Dx+Ey+F=0') + ' y resuelve el sistema 3×3 (o corta dos mediatrices).</li><li><b>Recta y circunferencia:</b> sustitución; 2, 1 o 0 puntos.</li></ul>', os_('os93', '9.3 «Sistemas de ecuaciones e inecuaciones no lineales: dos variables»')),
+             tarjeta('ctx', 'Contextos', '<p class="mb-0">Ruedas de la fortuna, ruedas de bicicleta, relojes analógicos, llantas de automóvil y la propagación de ondas sísmicas desde su epicentro: en todos, puntos a distancia fija de un centro.</p>', LLANTA),
+         )
+         + lab_sl('lab-rueda', 'Explora: la rueda de la fortuna (animación)', 'Rueda de la fortuna con una canastilla que gira y sus coordenadas', vb='0 0 640 380', botones=[('play', '⏵ Dar una vuelta')],
+                  intro='Rueda hipotética de radio ' + tex('r') + ' con el centro a ' + tex('H') + ' metros del suelo. La canastilla está en ' + tex(r'(r\cos\theta,\ H+r\operatorname{sen}\theta)') + ' y siempre cumple ' + tex('x^2+(y-H)^2=r^2') + '.')
+         + ejemplo('ej-tang', 'Ejemplo interactivo: recta tangente en un punto de la circunferencia',
+                   '<b>Propuesta inicial:</b> ' + tex('(x-1)^2+(y+2)^2=25') + ' y el punto ' + tex('P(4,\\,2)') + '.',
+                   [campo('h', 'h', '1', ancho='5rem'), campo('k', 'k', '-2', ancho='5rem'), campo('r2', 'r²', '25', ancho='5rem'), campo('px', 'Pₓ', '4', ancho='5rem'), campo('py', 'P_y', '2', ancho='5rem')],
+                   svg('Circunferencia, radio y tangente', '0 0 640 340'), boton='Obtener')
+         + ejemplo('ej-ctan', 'Ejemplo interactivo: circunferencia con centro dado y tangente a una recta',
+                   '<b>Propuesta inicial:</b> centro ' + tex('C(2,\\,3)') + ' y la recta ' + tex('3x+4y+2=0') + '.',
+                   [campo('h', 'h', '2', ancho='5rem'), campo('k', 'k', '3', ancho='5rem'), campo('A', 'A', '3', ancho='5rem'), campo('B', 'B', '4', ancho='5rem'), campo('C', 'C', '2', ancho='5rem')],
+                   svg('Circunferencia tangente a la recta', '0 0 640 340'), boton='Obtener')
+         + ejemplo('ej-3p', 'Ejemplo interactivo: circunferencia que pasa por tres puntos',
+                   '<b>Propuesta inicial:</b> ' + tex('A(1,\\,1),\\ B(5,\\,1),\\ C(3,\\,5)') + '.',
+                   [campo('ax', 'Aₓ', '1', ancho='4.5rem'), campo('ay', 'A_y', '1', ancho='4.5rem'), campo('bx', 'Bₓ', '5', ancho='4.5rem'), campo('by', 'B_y', '1', ancho='4.5rem'), campo('cx', 'Cₓ', '3', ancho='4.5rem'), campo('cy', 'C_y', '5', ancho='4.5rem')],
+                   svg('Circunferencia por tres puntos', '0 0 640 340'), ch=[('(0, 0), (6, 0), (0, 8)', {'ax': '0', 'ay': '0', 'bx': '6', 'by': '0', 'cx': '0', 'cy': '8'})], boton='Obtener')
+         + ejemplo('ej-rc', 'Ejemplo interactivo: intersección de una recta y una circunferencia',
+                   '<b>Propuesta inicial:</b> ' + tex('x^2+y^2=25') + ' y ' + tex('x-y+1=0') + '.',
+                   [campo('h', 'h', '0', ancho='4.5rem'), campo('k', 'k', '0', ancho='4.5rem'), campo('r2', 'r²', '25', ancho='4.5rem'), campo('A', 'A', '1', ancho='4.5rem'), campo('B', 'B', '-1', ancho='4.5rem'), campo('C', 'C', '1', ancho='4.5rem')],
+                   svg('Recta, circunferencia y puntos de corte', '0 0 640 340'), ch=[('Tangente: x = 5', {'A': '1', 'B': '0', 'C': '-5'}), ('Sin corte: x + y − 10 = 0', {'A': '1', 'B': '1', 'C': '-10'})], boton='Resolver')
+         + ejemplo('ej-llanta', 'Ejemplo interactivo: diámetro de una llanta a partir de su código',
+                   '<b>Propuesta inicial:</b> la llanta <b>205/55 R16</b>: 205 mm de ancho, flanco del 55 % del ancho y rin de 16 pulgadas (1 in = 25.4 mm). Con el centro de la rueda en el origen, ¿cuál es la ecuación del borde exterior?',
+                   [campo('w', 'Ancho (mm)', '205', ancho='6rem'), campo('ar', 'Relación de aspecto (%)', '55', ancho='8rem'), campo('rin', 'Rin (in)', '16', ancho='6rem')],
+                   svg('Corte de la llanta: rin y borde exterior como circunferencias concéntricas', '0 0 640 340'), ch=[('195/65 R15', {'w': '195', 'ar': '65', 'rin': '15'}), ('225/45 R17', {'w': '225', 'ar': '45', 'rin': '17'})], boton='Calcular'))
+    cuerpo = (leccion('a9', '9. Problemas de corte geométrico', C1, '9', b, apr=9, small='Tangentes, tres puntos, intersecciones y contextos', codigo='MAT3-U5-A09')
+              + ejercicios() + fuentes([PROG, LT112, os_('os93', '9.3 «Sistemas de ecuaciones e inecuaciones no lineales: dos variables»'), LLANTA, POLYA, PLANTILLA]))
+    return pag(5, 4, 'problemas-de-aplicacion-de-la-circunferencia', '5.4 Problemas de aplicación de la circunferencia', 'tangente ⊥ radio', 'la tangente es perpendicular al radio', cuerpo, [F_CIRC, F_CGEN, F_DPR])
+
+
+def p55():
+    b10 = (setdef(r'2a=V_1V_2,\quad 2b=B_1B_2,\quad 2c=F_1F_2,\quad a^2=b^2+c^2')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'Elementos', '<ul class="mb-0"><li><b>Centro</b> ' + tex('C') + ': punto medio de los focos.</li><li><b>Vértices</b> ' + tex('V_1, V_2') + ' (extremos del <b>eje mayor</b>, longitud ' + tex('2a') + ') y <b>extremos del eje menor</b> ' + tex('B_1, B_2') + ' (longitud ' + tex('2b') + ').</li><li><b>Focos</b> ' + tex('F_1, F_2') + ' sobre el eje mayor; <b>distancia focal</b> ' + tex('2c') + '.</li><li><b>Excentricidad</b> ' + tex('e=c/a') + ' y <b>lado recto</b> ' + tex(r'LR=\tfrac{2b^2}{a}') + '.</li></ul>', OS101),
+               tarjeta('def', 'Simetría', '<p class="mb-0">La elipse es simétrica respecto a sus dos ejes y respecto a su centro: si ' + tex('(h+u,\\ k+v)') + ' está en la curva, también ' + tex('(h-u,\\ k+v)') + ', ' + tex('(h+u,\\ k-v)') + ' y ' + tex('(h-u,\\ k-v)') + '.</p>'),
+           )
+           + lab_sl('lab-elems', 'Explora: cambia a y b', 'Elipse con centro, vértices, extremos del eje menor, focos, lado recto y cuatro puntos simétricos', vb='0 0 640 360'))
+    b11 = (setdef(r'PF_1+PF_2=2a')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'Lugar geométrico', '<p class="mb-0">La elipse es el conjunto de puntos del plano cuya <b>suma de distancias</b> a dos puntos fijos (los focos) es constante e igual a ' + tex('2a') + ', con ' + tex('2a>F_1F_2') + '.</p>', OS101),
+               tarjeta('ctx', 'Método del jardinero', '<p class="mb-0">Se clavan dos estacas (los focos), se ata a ellas una cuerda más larga que su separación y se tensa con un palo que marca el suelo al recorrer todo el contorno. La cuerda mide siempre ' + tex('PF_1+PF_2=2a') + '.</p>'),
+           )
+           + lab_sl('lab-jardin', 'Explora: el método del jardinero (animación)', 'Dos focos, una cuerda tensa y el lápiz que traza la elipse; la suma de distancias es constante', vb='0 0 640 360', botones=[('play', '⏵ Trazar con la cuerda')])
+           + ejemplo('ej-elem', 'Ejemplo interactivo: todos los elementos a partir de dos datos',
+                     '<b>Propuesta inicial:</b> centro en el origen, eje mayor horizontal, ' + tex('a=5') + ' y ' + tex('b=3') + '. También puedes dar ' + tex('a') + ' y ' + tex('c') + '.',
+                     [campo('dato', 'Datos', [('ab', 'a y b'), ('ac', 'a y c')], 'select', ancho='8rem'), campo('eje', 'Eje mayor', [('h', 'Horizontal'), ('v', 'Vertical')], 'select', ancho='9rem'),
+                      campo('a', 'a', '5', ancho='5rem'), campo('d2', 'b o c', '3', ancho='5rem')],
+                     svg('Elipse con todos sus elementos', '0 0 640 340'), ch=[('a = 13, c = 12, vertical', {'dato': 'ac', 'eje': 'v', 'a': '13', 'd2': '12'})], boton='Obtener'))
+    cuerpo = (leccion('a10', '10. Elementos y simetría', C1, '10', b10, apr=10, small='Centro, vértices, focos, ejes, excentricidad, lado recto', codigo='MAT3-U5-A10')
+              + leccion('a11', '11. Lugar geométrico', C2, '11', b11, apr=11, small='Suma de distancias constante', codigo='MAT3-U5-A11')
+              + ejercicios() + fuentes([PROG, OS101, mt('Kepler', 'Johannes Kepler'), PLANTILLA]))
+    return pag(5, 5, 'elementos-y-definicion-de-la-elipse', '5.5 Elementos y definición de la elipse', 'PF₁ + PF₂ = 2a', 'suma de distancias a los focos igual a 2 a', cuerpo, [F_ELIP])
+
+
+def p56():
+    b12 = (setdef(r'\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1\qquad\dfrac{x^2}{b^2}+\dfrac{y^2}{a^2}=1')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'Deducción (centro en el origen, focos en el eje x)', '<p class="mb-0">Con ' + tex('F_1(-c,0)') + ', ' + tex('F_2(c,0)') + ': ' + tex(r'\sqrt{(x+c)^2+y^2}+\sqrt{(x-c)^2+y^2}=2a') + '. Se aísla un radical, se eleva al cuadrado dos veces y, con ' + tex('b^2=a^2-c^2') + ', queda ' + tex(r'\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1') + '.</p>', OS101),
+               tarjeta('ctx', 'Una circunferencia estirada', '<p class="mb-0">Si ' + tex('u^2+v^2=1') + ' es la circunferencia unitaria y se estira con ' + tex('x=au') + ', ' + tex('y=bv') + ', resulta ' + tex(r'\tfrac{x^2}{a^2}+\tfrac{y^2}{b^2}=1') + '. Por eso ' + tex('a') + ' y ' + tex('b') + ' son los semiejes.</p>'),
+           )
+           + lab_sl('lab-estira', 'Explora: estira la circunferencia unitaria (animación)', 'Circunferencia unitaria que se estira horizontal y verticalmente hasta volverse una elipse', vb='0 0 640 360', botones=[('play', '⏵ Estirar')])
+           + ejemplo('ej-dede', 'Ejemplo interactivo: deduce la ecuación con PF₁ + PF₂ = 2a',
+                     '<b>Propuesta inicial:</b> focos ' + tex(r'(\pm4,\,0)') + ' y ' + tex('2a=10') + '.',
+                     [campo('eje', 'Focos sobre', [('h', 'el eje x: (±c, 0)'), ('v', 'el eje y: (0, ±c)')], 'select', ancho='12rem'), campo('c', 'c', '4', ancho='5rem'), campo('a', 'a', '5', ancho='5rem')],
+                     svg('Elipse deducida', '0 0 640 340'), ch=[('Focos (0, ±12), a = 13', {'eje': 'v', 'c': '12', 'a': '13'})], boton='Deducir'))
+    b13 = (setdef(r'\dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'Centro fuera del origen', '<p class="mb-0">Si el centro es ' + tex('C(h,k)') + ', se traslada: ' + tex('x\\to x-h') + ', ' + tex('y\\to y-k') + '. El denominador mayor (' + tex('a^2') + ') está bajo la variable del eje mayor. Un punto pertenece a la elipse si y solo si sus coordenadas satisfacen la ecuación.</p>', OS101),
+           )
+           + ejemplo('ej-ordE', 'Ejemplo interactivo: ecuación ordinaria y pertenencia de un punto',
+                     '<b>Propuesta inicial:</b> centro ' + tex('C(2,\\,-1)') + ', eje mayor horizontal, ' + tex('a=5,\\ b=3') + ' y el punto ' + tex('P(5,\\,1.4)') + '.',
+                     [campo('eje', 'Eje mayor', [('h', 'Horizontal'), ('v', 'Vertical')], 'select', ancho='9rem'), campo('h', 'h', '2', ancho='4.5rem'), campo('k', 'k', '-1', ancho='4.5rem'), campo('a', 'a', '5', ancho='4.5rem'), campo('b', 'b', '3', ancho='4.5rem'), campo('px', 'Pₓ', '5', ancho='4.5rem'), campo('py', 'P_y', '1.4', ancho='4.5rem')],
+                     svg('Elipse y el punto P', '0 0 640 340'), ch=[('P(7, −1)', {'px': '7', 'py': '-1'}), ('P(2, 3)', {'px': '2', 'py': '3'})], boton='Obtener'))
+    cuerpo = (leccion('a12', '12. Centro en el origen', C1, '12', b12, apr=12, small='Deducción desde la definición', codigo='MAT3-U5-A12')
+              + leccion('a13', '13. Centro fuera del origen', C2, '13', b13, apr=13, small='Traslación y pertenencia', codigo='MAT3-U5-A13')
+              + ejercicios() + fuentes([PROG, OS101, PLANTILLA]))
+    return pag(5, 6, 'ecuacion-ordinaria-de-la-elipse', '5.6 Ecuación ordinaria de la elipse', tex(r'\dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1'), 'x menos h al cuadrado entre a cuadrada más y menos k al cuadrado entre b cuadrada igual a 1', cuerpo, [F_ELIP])
+
+
+def p57():
+    b14 = (setdef(r'a,\ b,\ c=\sqrt{a^2-b^2},\ LR=\dfrac{2b^2}{a}')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'Bosquejo con los parámetros', '<ol class="mb-0"><li>Ubica el centro ' + tex('(h,k)') + ' y decide el eje mayor (el denominador mayor).</li><li>Marca los vértices a ' + tex('a') + ' y los extremos del eje menor a ' + tex('b') + ' del centro.</li><li>Calcula ' + tex(r'c=\sqrt{a^2-b^2}') + ' y marca los focos.</li><li>En cada foco, los extremos del lado recto están a ' + tex(r'\tfrac{b^2}{a}') + ' del eje mayor.</li></ol>', OS101),
+           )
+           + ejemplo('ej-bosq', 'Ejemplo interactivo: bosqueja la elipse paso a paso',
+                     '<b>Propuesta inicial:</b> ' + tex(r'\dfrac{(x+1)^2}{9}+\dfrac{(y-2)^2}{25}=1') + ': escribe h, k y los dos denominadores.',
+                     [campo('h', 'h', '-1', ancho='5rem'), campo('k', 'k', '2', ancho='5rem'), campo('dx', 'Denominador de x', '9', ancho='7rem'), campo('dy', 'Denominador de y', '25', ancho='7rem')],
+                     svg('Bosquejo de la elipse', '0 0 640 340'), ch=[('x²/16 + y²/4 = 1', {'h': '0', 'k': '0', 'dx': '16', 'dy': '4'})], boton='Bosquejar'))
+    b15 = (setdef(r'e=\dfrac{c}{a}=\sqrt{1-\dfrac{b^2}{a^2}},\qquad 0\le e<1')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'Excentricidad y forma', '<p class="mb-0">Si ' + tex('e') + ' es cercana a 0, los focos están cerca del centro, ' + tex(r'b\approx a') + ' y la elipse se parece a una circunferencia (' + tex('e=0') + '). Si ' + tex('e') + ' se acerca a 1, los focos se alejan y la elipse se alarga.</p>', OS101),
+               tarjeta('ctx', 'Órbitas de los planetas', '<p class="mb-0">Excentricidades orbitales según la NASA: Tierra ' + tex('0.017') + ', Marte ' + tex('0.094') + ', Mercurio ' + tex('0.206') + '. Las tres órbitas son elipses casi circulares.</p>', NASA),
+           )
+           + lab_sl('lab-exc', 'Explora: mueve la excentricidad', 'Elipse con semieje mayor fijo cuya excentricidad cambia; botones con órbitas reales', vb='0 0 640 340',
+                    extra='<div class="d-flex flex-wrap gap-2 mt-2 sel-orb" role="group" aria-label="Órbitas planetarias (NASA)"><button type="button" class="btn-lab btn-lab--sec" data-e="0.017">Tierra e = 0.017</button><button type="button" class="btn-lab btn-lab--sec" data-e="0.094">Marte e = 0.094</button><button type="button" class="btn-lab btn-lab--sec" data-e="0.206">Mercurio e = 0.206</button></div>'))
+    cuerpo = (leccion('a14', '14. Bosquejo con parámetros', C1, '14', b14, apr=14, small='a, b, c y lado recto', codigo='MAT3-U5-A14')
+              + leccion('a15', '15. Excentricidad', C2, '15', b15, apr=15, small='De circunferencia a elipse alargada', codigo='MAT3-U5-A15')
+              + ejercicios() + fuentes([PROG, OS101, NASA, mt('Kepler', 'Johannes Kepler'), PLANTILLA]))
+    return pag(5, 7, 'la-elipse-y-los-parametros-de-su-representacion-algebraica', '5.7 La elipse y los parámetros de su representación algebraica', 'e = c / a', 'excentricidad igual a c entre a', cuerpo, [F_ELIP])
+
+
+def p58():
+    b16 = (setdef(r'Ax^2+Cy^2+Dx+Ey+F=0\ \Longrightarrow\ \dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'Completar cuadrados con coeficientes', '<p class="mb-0">Agrupa y factoriza: ' + tex(r'A\left(x^2+\tfrac{D}{A}x\right)+C\left(y^2+\tfrac{E}{C}y\right)=-F') + '. Completa cada cuadrado sumando ' + tex(r'A\left(\tfrac{D}{2A}\right)^2') + ' y ' + tex(r'C\left(\tfrac{E}{2C}\right)^2') + ' en ambos miembros y divide entre el segundo miembro para que quede 1.</p>', OS101),
+               tarjeta('alerta', 'Casos', '<p class="mb-0">Con ' + tex('A') + ' y ' + tex('C') + ' del mismo signo y distintos, si el segundo miembro es positivo es una elipse; si es 0, un punto; si es de signo contrario, ningún punto real.</p>'),
+           )
+           + ejemplo('ej-g2oe', 'Ejemplo interactivo: de la forma general a la ordinaria',
+                     '<b>Propuesta inicial:</b> ' + tex('9x^2+4y^2-36x+8y+4=0') + '.',
+                     [campo('A', 'A', '9', ancho='5rem'), campo('C', 'C', '4', ancho='5rem'), campo('D', 'D', '-36', ancho='5rem'), campo('E', 'E', '8', ancho='5rem'), campo('F', 'F', '4', ancho='5rem')],
+                     svg('Elipse obtenida', '0 0 640 340'), ch=[('x² + 4y² + 6x − 8y + 9 = 0', {'A': '1', 'C': '4', 'D': '6', 'E': '-8', 'F': '9'})], boton='Transformar'))
+    b17 = (setdef(r'\text{general}\ \to\ \text{ordinaria}\ \to\ \text{bosquejo}')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'Las dos formas a la vez', '<p class="mb-0">La ordinaria muestra el centro y los semiejes; la general esconde esos datos en sus coeficientes. Mueve los parámetros y observa cómo cambian ambas.</p>'),
+           )
+           + lab_sl('lab-ambas', 'Explora: forma ordinaria y forma general a la vez', 'Elipse con su ecuación ordinaria y su ecuación general', vb='0 0 640 340'))
+    cuerpo = (leccion('a16', '16. General → ordinaria', C1, '16', b16, apr=16, small='Completar cuadrados con coeficientes', codigo='MAT3-U5-A16')
+              + leccion('a17', '17. Bosquejo desde la general', C2, '17', b17, apr=17, small='Ambas formas a la vez', codigo='MAT3-U5-A17')
+              + ejercicios() + fuentes([PROG, OS101, PLANTILLA]))
+    return pag(5, 8, 'ecuacion-general-de-la-elipse', '5.8 Ecuación general de la elipse', 'Ax² + Cy² + Dx + Ey + F = 0', 'A x cuadrada más C y cuadrada más D x más E y más F igual a cero', cuerpo, [F_EGEN, F_ELIP])
+
+
+def p59():
+    b = (setdef(r'PF_1+PF_2=2a,\qquad e=\dfrac{c}{a}')
+         + st('Conceptos y descripciones formales')
+         + tarjetas(
+             tarjeta('def', 'Propiedad de reflexión', '<p class="mb-0">Un rayo (o una onda sonora) que sale de un foco y se refleja en la elipse pasa por el otro foco. En las <b>cámaras susurrantes</b>, alguien que habla en un foco se oye con claridad en el otro.</p>', OS101 + ' (cámaras susurrantes).'),
+             tarjeta('ctx', 'Órbitas', '<p class="mb-0">El Sol ocupa un foco de la órbita terrestre (primera ley de Kepler). Distancias Tierra-Sol según la NASA: perihelio ' + tex(r'147.1\times10^6') + ' km y afelio ' + tex(r'152.1\times10^6') + ' km. Con ellas: ' + tex(r'a=\tfrac{\text{peri}+\text{afe}}{2}') + ' y ' + tex(r'c=\tfrac{\text{afe}-\text{peri}}{2}') + '.</p>', NASA),
+         )
+         + lab_sl('lab-susurro', 'Explora: la cámara susurrante (animación)', 'Rayos que salen de un foco, se reflejan en la elipse y llegan al otro foco', vb='0 0 640 340', botones=[('play', '⏵ Emitir sonido desde F₁')])
+         + ejemplo('ej-orbita', 'Ejemplo interactivo: la órbita a partir del perihelio y el afelio',
+                   '<b>Propuesta inicial:</b> la Tierra, con perihelio 147.1 y afelio 152.1 (millones de km, NASA).',
+                   [campo('pe', 'Perihelio', '147.1', ancho='7rem'), campo('af', 'Afelio', '152.1', ancho='7rem')],
+                   svg('Órbita elíptica con el Sol en un foco', '0 0 640 340'), ch=[('Hipotética: 2 y 8', {'pe': '2', 'af': '8'})], boton='Calcular')
+         + ejemplo('ej-tunel', 'Ejemplo interactivo: arco semielíptico de un túnel',
+                   '<b>Propuesta inicial:</b> un túnel con arco semielíptico de 12 m de ancho y 5 m de altura máxima. ¿Qué altura tiene a 4 m del centro?',
+                   [campo('W', 'Ancho (m)', '12', ancho='6rem'), campo('H', 'Altura (m)', '5', ancho='6rem'), campo('x', 'Distancia al centro (m)', '4', ancho='8rem')],
+                   svg('Arco semielíptico con la altura en un punto', '0 0 640 300'), boton='Calcular'))
+    cuerpo = (leccion('a18', '18. Problemas', C1, '18', b, apr=18, small='Reflexión, órbitas y arcos', codigo='MAT3-U5-A18')
+              + ejercicios() + fuentes([PROG, OS101, NASA, mt('Kepler', 'Johannes Kepler'), POLYA, PLANTILLA]))
+    return pag(5, 9, 'problemas-de-aplicacion-de-la-elipse', '5.9 Problemas de aplicación de la elipse', 'F₁ → P → F₂', 'del foco 1 al punto y al foco 2', cuerpo, [F_ELIP, F_EGEN])
+
+
+PAGINAS += [p51, p52, p53, p54, p55, p56, p57, p58, p59]
+
 # @@UNIDADES@@
 
 if __name__ == '__main__':

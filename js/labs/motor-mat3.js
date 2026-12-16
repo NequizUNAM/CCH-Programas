@@ -144,6 +144,13 @@
   function simplGen(G) { var ks = ['A', 'C', 'D', 'E', 'F'], ent = ks.every(function (k) { return Number.isInteger(G[k] || 0); }); if (!ent) return G;
     var g = ks.reduce(function (s, k) { return X.gcd(s, G[k] || 0); }, 0) || 1, o = {}; ks.forEach(function (k) { o[k] = (G[k] || 0) / g; }); return o; }
 
+  /* raíz cuadrada exacta de un racional no negativo: 3, 2\sqrt{3}, \dfrac{\sqrt{6}}{2}; con «≈ decimal» si es irracional */
+  function raizQ(x, sinAprox) { if (x < 0) return null; var q = X.toFrac(x, 1000); if (!q) return X.fmt(Math.sqrt(x), 4);
+    var exacta = Number.isInteger(Math.sqrt(q[0])) && Number.isInteger(Math.sqrt(q[1])); if (exacta) return X.vtex(Math.sqrt(x));
+    var s = X.sqrtS(q[0] * q[1]), g = X.gcd(s[0], q[1]), nu = s[0] / g, de = q[1] / g, nt = (nu === 1 ? '' : nu) + '\\sqrt{' + s[1] + '}'; /* √(n/d) = k√r / d, reducida */
+    var t = de === 1 ? nt : '\\dfrac{' + nt + '}{' + de + '}';
+    return t + (sinAprox ? '' : ' \\approx ' + X.fmt(Math.sqrt(x), 4)); }
+
   /* coeficientes de una ecuación general con fracciones → enteros sin factor común (multiplica por el mcm de los denominadores) */
   function entera(G) { var ks = ['A', 'C', 'D', 'E', 'F'], L = 1, ok = true; ks.forEach(function (k) { var q = X.toFrac(G[k] || 0, 1000); if (!q) ok = false; else L = X.lcm(L, q[1]); });
     if (!ok) return { G: G, L: 1 }; var o = {}; ks.forEach(function (k) { o[k] = Math.round((G[k] || 0) * L); }); return { G: simplGen(o), L: L }; }
@@ -237,7 +244,7 @@
     curva: curva, recorta: recorta, ventana: ventana, plano: plano,
     parEl: parEl, parDibuja: parDibuja, parPts: parPts, parOrdTex: parOrdTex, parGen: parGen, genTex: genTex, sq: sq, lin: lin,
     circDibuja: circDibuja, circOrdTex: circOrdTex, elEl: elEl, elDibuja: elDibuja, elPts: elPts, elOrdTex: elOrdTex, elGen: elGen, simplGen: simplGen,
-    completa: completa, entera: entera, rectaGen: rectaGen, normGen: normGen, genRectaTex: genRectaTex, ordRectaTex: ordRectaTex, pend: pend, incl: incl,
+    completa: completa, entera: entera, raizQ: raizQ, rectaGen: rectaGen, normGen: normGen, genRectaTex: genRectaTex, ordRectaTex: ordRectaTex, pend: pend, incl: incl,
     lineaTiempo: lineaTiempo, fracSvg: fracSvg, añoTxt: añoTxt, num: num, nums: nums, ptx: ptx, pv: pv, pvp: pvp
   });
 })();

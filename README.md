@@ -119,24 +119,26 @@ Las páginas leen estos JSON con **jsrender**; no se copian textos a mano dentro
 
 ## 9. Identidad visual
 
+**Carácter obligatorio:** Las convenciones de diseño de este README, incluidas las reglas 9.1, 9.2 y 10.1, son requisitos para todas las páginas nuevas y para toda página existente que se modifique. Deben aplicarse siempre que el contenido de la página corresponda; no son sugerencias ni deben omitirse por conveniencia. Al revisar o ampliar una página, comprobar su cumplimiento y corregir las desviaciones dentro del alcance del trabajo.
+
 - Azul UNAM `#002663` (navbar, H1/H2, botones, footer) · Oro `#C9A227` (filetes, activos, foco) · Blanco `#FFFFFF` · Fondo `#F8FAFC` · Bordes `#E2E8F0`.
 - Contenedores pastel: Azul cielo `#E8F1FA`/`#90CAF9` (definiciones, teoremas) · Crema `#FDF6E3`/`#F5D77F` (analogías, contexto) · Menta `#E8F6EF`/`#82E0AA` (ejemplos resueltos, salidas) · Lavanda `#F3E8FF`/`#C39BD3` (laboratorios, modales) · Coral `#FDECEC`/`#F5B7B1` (alertas, errores típicos).
 
 ### 9.1 Insignias reutilizables para coeficientes
 
-Estilos globales en `css/main.css`: `a` azul `#1565C0` con `.mx-abc-badge--a`, `b` verde `#2E7D32` con `.mx-abc-badge--b` y `c` ocre `#B45309` con `.mx-abc-badge--c`. Estructura: `<span class="badge mx-abc-badge mx-abc-badge--a" aria-label="Coeficiente a: 2">2</span>`. El contenido visible de la insignia es **solo el número**; la letra va en `aria-label` y se reconoce por su color y por el término junto al que se coloca.
-- Insertar cada insignia **dentro de la misma ecuación**, junto al término que representa; no agruparlas en una fila aparte. Usar `.mx-abc-equation` y `.mx-abc-term` para conservar la alineación.
+Estilos globales en `css/main.css`: `a` azul `#1565C0` con `.mx-abc-badge--a`, `b` verde `#2E7D32` con `.mx-abc-badge--b` y `c` ocre `#B45309` con `.mx-abc-badge--c`. Estructura: `<span class="badge mx-abc-badge mx-abc-badge--a" aria-label="Coeficiente a: 2">2</span>`. El contenido visible de la insignia debe ser **solo el número**; la letra va en `aria-label` y se reconoce por su color y por el término junto al que se coloca.
+- Cada insignia debe ir **dentro de la misma ecuación**, junto al término que representa; no agruparlas en una fila aparte. Usar `.mx-abc-equation` y `.mx-abc-term` para conservar la alineación.
 - Al actualizar coeficientes dinámicamente, actualizar tanto el número visible como `aria-label`. Mantener la misma codificación en la ecuación, los controles, el diagrama y las sustituciones; no omitir el valor de la insignia cuando el coeficiente sea `1` aunque se omita el `1` en la notación algebraica.
 
 ### 9.2 Insignias para ángulos y magnitudes destacadas
 
-Para resaltar un valor dinámico dentro de texto o junto a una expresión KaTeX, usar un `<span class="badge mx-value-badge mx-value-badge--angle" aria-label="Ángulo A: 36.87 grados">36.87°</span>`. La apariencia reutiliza la insignia de Bootstrap y el azul de `A`; el contenido visible incluye el valor y su unidad, mientras `aria-label` explica qué representa. Actualizar ambos al cambiar el dato. No aplicar estilos a clases internas de KaTeX como `.mord`: envolver el valor con la clase semántica correspondiente. Para magnitudes similares, usar `.mx-value-badge` con modificadores por tipo y colores coherentes con su significado.
+Para resaltar un valor dinámico dentro de texto o junto a una expresión KaTeX, se debe usar un `<span class="badge mx-value-badge mx-value-badge--angle" aria-label="Ángulo A: 36.87 grados">36.87°</span>`. La apariencia reutiliza la insignia de Bootstrap y el azul de `A`; el contenido visible incluye el valor y su unidad, mientras `aria-label` explica qué representa. Actualizar ambos al cambiar el dato. No aplicar estilos a clases internas de KaTeX como `.mord`: envolver el valor con la clase semántica correspondiente. Para magnitudes similares, usar `.mx-value-badge` con modificadores por tipo y colores coherentes con su significado.
 
 ## 10. Reglas de contenido por asignatura
 
 ### 10.1 Fracciones siempre apiladas
 
-Cuando una fracción represente una operación matemática, debe mostrarse con numerador arriba y denominador abajo, separados por una barra horizontal; no usar formato lineal con `/`. En expresiones HTML, usar KaTeX con `\dfrac{numerador}{denominador}`. En SVG, dibujar numerador, barra y denominador en renglones separados, también en etiquetas como `.mx-lbl`. Si los valores son dinámicos, actualizar numerador y denominador conservando ese formato.
+Cuando una fracción represente una operación matemática, debe mostrarse con numerador arriba y denominador abajo, separados por una barra horizontal; está prohibido usar formato lineal con `/`. En expresiones HTML, se debe usar KaTeX con `\dfrac{numerador}{denominador}`. En SVG, dibujar numerador, barra y denominador en renglones separados, también en etiquetas como `.mx-lbl`. Si los valores son dinámicos, actualizar numerador y denominador conservando ese formato.
 
 **Matemáticas y Estadística (`reglas-matematicas.md` v1.5):** procedimiento paso a paso con la propiedad aplicada a la izquierda; sustituciones entre paréntesis; fracciones apiladas; color por variable (`x`/dominio `#1565C0`, `y`/rango `#2E7D32`, parámetros `#EF6C00`, solución `#880E4F`, restricciones `#C62828`).
 
