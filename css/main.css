@@ -525,3 +525,8 @@ button.chipx:hover{transform:translateY(-2px)}
 @media (prefers-reduced-motion:reduce){.mx-in-ani,.mx-pieza,.mx-drag circle{animation:none!important;transition:none!important}}
 .lab-form label.mx-ancho{flex:1 1 var(--w,12rem);max-width:min(100%,var(--w,12rem))}
 .lab-form label.mx-ancho input{width:100%}
+
+/* Matemáticas II: figuras en enunciados y controles */
+.mx-fig--ej{display:block;max-width:420px;width:100%;margin:.5rem auto;background:#fff;border:1px solid var(--gris-borde,#E2E8F0);border-radius:.5rem}
+.mx-ctl{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
+.mx-ctl .mx-sl{flex:1 1 220px}

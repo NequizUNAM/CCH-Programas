@@ -106,6 +106,8 @@ def enlace(url, texto):
 
 
 def pagina(archivo, codigo, titulo_doc, tema_tit, asig_nombre, sub, sub_aria, cuerpo, js, base='../../'):
+    lista = [js] if isinstance(js, str) else list(js)
+    scripts = '\n'.join(f'  <script src="{base}js/labs/{j}"></script>' for j in lista)
     h = f'''<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -149,7 +151,7 @@ def pagina(archivo, codigo, titulo_doc, tema_tit, asig_nombre, sub, sub_aria, cu
   <script src="{base}js/views/tema-view.js"></script>
   <script src="{base}js/controllers/app.js"></script>
   <script src="{base}js/labs/motor-mat.js"></script>
-  <script src="{base}js/labs/{js}"></script>
+{scripts}
 </body>
 </html>
 '''
