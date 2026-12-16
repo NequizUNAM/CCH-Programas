@@ -134,6 +134,8 @@
   function linABC(a, b, pre, v) { v = v || 'x'; return abcEq([['a', a, v, 'a'], ['b', b, '', 'b']], { pre: pre || 'y =', rhs: '', aria: 'Función lineal con sus coeficientes a y b' }); }
   /* ax + by = c (sufijo para sistemas: '₁' → a₁, b₁, c₁) */
   function ecABC(a, b, c, suf) { suf = suf || ''; return abcEq([['a', a, 'x', 'a' + suf], ['b', b, 'y', 'b' + suf]], { der: ['c', c, 'c' + suf], aria: 'Ecuación con sus coeficientes a' + suf + ', b' + suf + ' y c' + suf }); }
+  /* sistema 2×2 {a1, b1, c1, a2, b2, c2} (números o fracciones [n, d]) con insignias en cada ecuación */
+  function sisABC(s) { return '<div class="d-flex flex-column gap-1">' + ecABC(s.a1, s.b1, s.c1, '₁') + ecABC(s.a2, s.b2, s.c2, '₂') + '</div>'; }
   function discABC(a, b, c, D, sim) { return (sim || '\\Delta') + ' = b^2 - 4ac = ' + cabc('b', b, true) + '^2 - 4' + cabc('a', a, true) + cabc('c', c, true) + ' = ' + fmt(D, 4); }
   /* misma codificación en los controles: mapa {nombreDelControl: 'a'|'b'|'c'} para deslizadores (.s-k) y campos [name=k] */
   function abcCtl(raiz, mapa) {
@@ -177,7 +179,7 @@
         var lx = o.lstep || sxp, ly = o.lystep || syp;
         for (x = Math.ceil(o.x0 / lx) * lx; x <= o.x1 - lx / 2; x += lx) if (Math.abs(x) > 1e-9) el('text', { x: sx(x), y: sy(ay) + 15, 'text-anchor': 'middle', class: 'mx-tick', text: o.xf ? o.xf(x) : fmt(x, 3) }, gAx);
         if (o.yaxis !== false) for (y = Math.ceil(o.y0 / ly) * ly; y <= o.y1 - ly / 2; y += ly) if (Math.abs(y) > 1e-9) el('text', { x: sx(ax) - 6, y: sy(y) + 4, 'text-anchor': 'end', class: 'mx-tick', text: o.yf ? o.yf(y) : fmt(y, 3) }, gAx);
-        el('text', { x: sx(ax) - 6, y: sy(ay) + 15, 'text-anchor': 'end', class: 'mx-tick', text: '0' }, gAx);
+        if (o.x0 <= 0 && o.x1 >= 0 && o.y0 <= 0 && o.y1 >= 0) el('text', { x: sx(ax) - 6, y: sy(ay) + 15, 'text-anchor': 'end', class: 'mx-tick', text: '0' }, gAx);
       }
     }
     var Cc = { svg: svg, W: W, H: H, sx: sx, sy: sy, ix: ix, iy: iy, g: g, gTop: gTop, o: o };
@@ -270,7 +272,8 @@
       sinAviso(msg); v = op.preparar ? op.preparar(d) : d;
       if (guardar) Util.ejemplo.guardar(op.id, d);
       if (res && op.resumen) { res.innerHTML = op.resumen(v); Util.tex(res); }
-      if (ol) { ol.innerHTML = op.pasos(v).map(function (p) { return paso(p[0], p[1]); }).join(''); Util.tex(ol); pasos.reiniciar(); }
+      if (ol) { var lp = op.pasos(v); if (op.abc && lp.length) lp[0] = [lp[0][0], '<div class="mb-1">' + op.abc(v) + '</div>' + lp[0][1]]; /* regla 9.1: insignias de coeficientes en el primer paso */
+        ol.innerHTML = lp.map(function (p) { return paso(p[0], p[1]); }).join(''); Util.tex(ol); pasos.reiniciar(); }
       if (op.dibujar) op.dibujar(v, -1, raiz);
       return true;
     }
@@ -418,7 +421,7 @@
     COL: COL, R: R, Q: Q, gcd: gcd, lcm: lcm, parseNum: parseNum, decimalParts: decimalParts, decTex: decTex, primeFactors: primeFactors, pfTex: pfTex,
     fmt: fmt, toFrac: toFrac, vtex: vtex, par: par, term: term, terms: terms, cx: cx, C: C, esc: esc, $: $, $$: $$,
     M: M, MD: MD, paso: paso, aviso: aviso, okMsg: okMsg, sinAviso: sinAviso, htable: htable,
-    ABC: ABC, insignia: insignia, abcEq: abcEq, cabc: cabc, abcCtl: abcCtl, rectaABC: rectaABC, cuadABC: cuadABC, funABC: funABC, linABC: linABC, ecABC: ecABC, discABC: discABC,
+    ABC: ABC, insignia: insignia, abcEq: abcEq, cabc: cabc, abcCtl: abcCtl, rectaABC: rectaABC, cuadABC: cuadABC, funABC: funABC, linABC: linABC, ecABC: ecABC, sisABC: sisABC, discABC: discABC,
     el: el, clear: clear, niceStep: niceStep, animatePath: animatePath, cart: cart, cartAuto: cartAuto, recta: recta, sliders: sliders,
     ejemplo: ejemplo, banco: banco, opcion: opcion, sistema2Pasos: sistema2Pasos
   };

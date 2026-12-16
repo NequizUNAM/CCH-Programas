@@ -11,7 +11,7 @@
   }
   function ejMet() {
     X.ejemplo({
-      raiz: '#ej-met', id: 'MAT1-U4-T05-EJ01', propuesta: { m: 'red', a1: '3', b1: '2', c1: '16', a2: '2', b2: '-1', c2: '6' },
+      raiz: '#ej-met', abc: function (v) { return X.sisABC(v.s); }, id: 'MAT1-U4-T05-EJ01', propuesta: { m: 'red', a1: '3', b1: '2', c1: '16', a2: '2', b2: '-1', c2: '6' },
       validar: function (v) {
         var e = X.validaSis(v); if (e) return e; var s = X.leeSis(v);
         if ([s.a1, s.b1, s.c1, s.a2, s.b2, s.c2].some(function (q) { return q[1] !== 1; })) return 'Para mostrar los métodos paso a paso usa coeficientes enteros (multiplica la ecuación por su denominador).';
@@ -72,5 +72,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [ejMet, ejProb2, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    X.abcCtl('#ej-met', { a1: 'a', b1: 'b', c1: 'c', a2: 'a', b2: 'b', c2: 'c' }); /* regla 9.1 */
   });
 })();

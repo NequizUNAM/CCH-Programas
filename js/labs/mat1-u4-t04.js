@@ -31,7 +31,7 @@
 
   function ejEquiv() {
     X.ejemplo({
-      raiz: '#ej-equiv', id: 'MAT1-U4-T04-EJ01', propuesta: { a1: '1', b1: '2', c1: '8', a2: '3', b2: '-1', c2: '3' },
+      raiz: '#ej-equiv', abc: function (v) { return X.sisABC(v.s); }, id: 'MAT1-U4-T04-EJ01', propuesta: { a1: '1', b1: '2', c1: '8', a2: '3', b2: '-1', c2: '3' },
       validar: function (v) { var e = X.validaSis(v); if (e) return e; var s = X.leeSis(v); if (s.a1[0] === 0) return 'Para este ejemplo, el coeficiente de x en E₁ debe ser distinto de cero.'; if (X.resuelveSis(s).tipo !== 'unica') return 'Este sistema no tiene solución única; prueba otro (o revisa 4.3).'; return null; },
       preparar: function (v) {
         var s = X.leeSis(v), r = X.resuelveSis(s), k = Q.neg(Q.div(s.a2, s.a1)), n = { a1: s.a1, b1: s.b1, c1: s.c1, a2: Q.add(s.a2, Q.mul(k, s.a1)), b2: Q.add(s.b2, Q.mul(k, s.b1)), c2: Q.add(s.c2, Q.mul(k, s.c1)) };
@@ -63,5 +63,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [labEquiv, ejEquiv, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    X.abcCtl('#ej-equiv', { a1: 'a', b1: 'b', c1: 'c', a2: 'a', b2: 'b', c2: 'c' }); /* regla 9.1 */
   });
 })();

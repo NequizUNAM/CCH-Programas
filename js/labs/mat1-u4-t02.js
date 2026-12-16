@@ -22,7 +22,7 @@
 
   function ejGraf() {
     X.ejemplo({
-      raiz: '#ej-graf', id: 'MAT1-U4-T02-EJ01', propuesta: { a1: '1', b1: '1', c1: '7', a2: '2', b2: '-1', c2: '2' },
+      raiz: '#ej-graf', abc: function (v) { return X.sisABC(v.s); }, id: 'MAT1-U4-T02-EJ01', propuesta: { a1: '1', b1: '1', c1: '7', a2: '2', b2: '-1', c2: '2' },
       validar: X.validaSis, preparar: function (v) { var s = X.leeSis(v); return { s: s, r: X.resuelveSis(s) }; },
       resumen: function (v) { return MD(X.sisTex(v.s)); },
       pasos: function (v) {
@@ -54,5 +54,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [labPlanes, ejGraf, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    X.abcCtl('#ej-graf', { a1: 'a', b1: 'b', c1: 'c', a2: 'a', b2: 'b', c2: 'c' }); /* regla 9.1 */
   });
 })();

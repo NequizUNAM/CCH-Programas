@@ -59,5 +59,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [labSol, ejSol2, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    X.abcCtl('#lab-sol', { a: 'a', b: 'b', c: 'c' }); X.abcCtl('#ej-sol2', { a: 'a', b: 'b', c: 'c' }); /* regla 9.1 */
   });
 })();

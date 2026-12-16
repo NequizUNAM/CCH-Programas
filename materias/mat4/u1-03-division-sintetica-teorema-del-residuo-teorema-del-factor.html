@@ -1,29 +1,707 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>1.3 División sintética, teorema del residuo, teorema del factor y su recíproco · Matemáticas IV · NEQUIZ</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
-  <link href="../../css/main.css" rel="stylesheet">
-</head>
-<body data-base="../../" data-codigo="MAT4-U1-T03">
-  <div id="site-header"></div>
-  <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
-  </main>
-  <div id="site-footer"></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="../../js/config.js"></script>
-  <script src="../../js/model/data.js"></script>
-  <script src="../../js/views/header.js"></script>
-  <script src="../../js/views/footer.js"></script>
-  <script src="../../js/views/util.js"></script>
-  <script src="../../js/views/asignatura-view.js"></script>
-  <script src="../../js/views/tema-view.js"></script>
-  <script src="../../js/controllers/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      1.3 División sintética, teorema del residuo, teorema del factor y su
+      recíproco · Matemáticas IV · NEQUIZ
+    </title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      rel="stylesheet"
+    />
+    <link href="../../css/main.css" rel="stylesheet" />
+  </head>
+  <body data-base="../../" data-codigo="MAT4-U1-T03">
+    <div id="site-header"></div>
+    <main id="contenido">
+      <header class="tema-hero" data-barras>
+        <div class="contenedor">
+          <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+          <p class="tema-hero__tema" data-tema-titulo>
+            1.3 División sintética, teorema del residuo, teorema del factor y su
+            recíproco
+          </p>
+          <p
+            class="tema-hero__sub"
+            aria-label="f de x igual a x menos k por q de x más f de k"
+          >
+            <span data-tex="f(x)=(x-k)\,q(x)+f(k)"></span>
+          </p>
+          <div class="tema-hero__acciones">
+            <button
+              type="button"
+              class="btn-carta"
+              data-bs-toggle="modal"
+              data-bs-target="#modal-carta"
+            >
+              Carta descriptiva
+            </button>
+            <button
+              type="button"
+              class="btn-carta btn-form"
+              data-bs-toggle="modal"
+              data-bs-target="#modal-form"
+            >
+              <i class="bi bi-calculator" aria-hidden="true"></i> Formulario
+            </button>
+            <span class="tema-hero__horas" data-unidad-horas></span>
+          </div>
+        </div>
+      </header>
+      <nav
+        class="sec-nav"
+        id="sec-nav"
+        aria-label="Secciones de esta página"
+      ></nav>
+      <div class="contenedor pagina">
+        <section
+          class="leccion revela"
+          id="a9"
+          data-nav="9. División sintética"
+          style="--c: #1565c0"
+          aria-labelledby="apr-a9"
+          data-aprendizaje-seccion="MAT4-U1-A09"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">9</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a9" data-aprendizaje="9">
+                Aprendizaje 9
+              </h2>
+              <small>Residuo y factor</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="f(x)=(x-k)\,q(x)+r,\qquad r=f(k)"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>División sintética</h3>
+                <p class="mb-0">
+                  Atajo para dividir un polinomio entre
+                  <span data-tex="x-k"></span> usando solo sus coeficientes
+                  (¡incluye los ceros de los términos que faltan!):
+                  <b>baja</b> el primero, <b>multiplica</b> por
+                  <span data-tex="k"></span>, <b>suma</b> con el siguiente y
+                  repite. La última suma es el residuo; las demás, los
+                  coeficientes del cociente (un grado menos).
+                </p>
+                <p class="cita">
+                  OpenStax.
+                  <a
+                    href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/3-5-dividir-polinomios"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Precálculo 2ed</i>, 3.5 «Dividir polinomios»</a
+                  >
+                  (CC BY 4.0).
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--def">
+                <h3>Teorema del residuo</h3>
+                <p class="mb-0">
+                  Al dividir <span data-tex="f(x)"></span> entre
+                  <span data-tex="x-k"></span>, el residuo es
+                  <span data-tex="f(k)"></span>. Así, la división sintética es
+                  otra forma de evaluar.
+                </p>
+                <p class="cita">
+                  OpenStax.
+                  <a
+                    href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/3-6-ceros-de-funciones-polinomicas"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Precálculo 2ed</i>, 3.6 «Ceros de funciones
+                    polinómicas»</a
+                  >
+                  (CC BY 4.0).
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--def">
+                <h3>Teorema del factor y su recíproco</h3>
+                <p class="mb-0">
+                  <span data-tex="k"></span> es un cero de
+                  <span data-tex="f"></span> (<span data-tex="f(k)=0"></span>)
+                  <b>si y solo si</b> <span data-tex="x-k"></span> es factor de
+                  <span data-tex="f(x)"></span>. Entonces
+                  <span data-tex="f(x)=(x-k)q(x)"></span> y los demás ceros se
+                  buscan en <span data-tex="q(x)"></span>.
+                </p>
+                <p class="cita">
+                  OpenStax.
+                  <a
+                    href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/3-6-ceros-de-funciones-polinomicas"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Precálculo 2ed</i>, 3.6</a
+                  >
+                  (CC BY 4.0).
+                </p>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: división sintética paso a paso
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-sint">
+              <p>
+                <b>Propuesta inicial:</b> divide
+                <span data-tex="f(x)=2x^3-3x^2-11x+6"></span> entre
+                <span data-tex="x-3"></span>. Escribe los coeficientes (de mayor
+                a menor grado, con 0 en los que falten) y
+                <span data-tex="k"></span>.
+              </p>
+              <div class="mx-chips" role="group" aria-label="Datos de ejemplo">
+                <button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"c": "1, 0, 0, -8", "k": "2"}'
+                >
+                  x³ − 8 entre x − 2</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"c": "1, 0, -3, 0, 2", "k": "-1"}'
+                >
+                  x⁴ − 3x² + 2 entre x + 1</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"c": "2, -3, -11, 6", "k": "1/2"}'
+                >
+                  k fraccionario: 1/2
+                </button>
+              </div>
+              <form class="lab-form" novalidate>
+                <label for="c" class="mx-ancho" style="--w: 14rem"
+                  >Coeficientes de f<input
+                    id="c"
+                    name="c"
+                    type="text"
+                    value="2, -3, -11, 6"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="k" class="mx-ancho" style="--w: 8rem"
+                  >k (divisor x − k)<input
+                    id="k"
+                    name="k"
+                    type="text"
+                    value="3"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Dividir</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <div class="sint-caja"></div>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+            <h3 class="seccion-titulo">
+              Explora: el residuo es el valor de la función
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="lab-res">
+              <div class="ctl mx-ctl"></div>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 320"
+                role="img"
+                aria-label="Gráfica de f con el punto (k, f(k)) y el residuo de dividir entre x − k"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="a9b"
+          data-nav="Raíces racionales"
+          style="--c: #2e7d32"
+          aria-labelledby="tit-a9b"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">9</span>
+            <div>
+              <h2 class="leccion__tit" id="tit-a9b">
+                Ceros, raíces y teorema fundamental del álgebra
+              </h2>
+              <small>Candidatos ±p/q y factorización completa</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="f(x)=a_n(x-c_1)(x-c_2)\cdots(x-c_n)"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>Teorema fundamental del álgebra</h3>
+                <p class="mb-0">
+                  Todo polinomio de grado <span data-tex="n\ge1"></span> tiene
+                  exactamente <span data-tex="n"></span> raíces complejas si se
+                  cuentan con su multiplicidad. Las raíces reales son los
+                  <b>ceros</b> de la función (cortes con el eje
+                  <span data-tex="x"></span>); las no reales aparecen en pares
+                  conjugados <span data-tex="a\pm bi"></span> cuando los
+                  coeficientes son reales.
+                </p>
+                <p class="cita">
+                  OpenStax.
+                  <a
+                    href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/3-6-ceros-de-funciones-polinomicas"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Precálculo 2ed</i>, 3.6</a
+                  >
+                  (CC BY 4.0).
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--def">
+                <h3>Teorema de las raíces racionales</h3>
+                <p class="mb-0">
+                  Si <span data-tex="f"></span> tiene coeficientes enteros y
+                  <span data-tex="\tfrac{p}{q}"></span> (simplificada) es raíz,
+                  entonces <span data-tex="p"></span> divide al término
+                  independiente <span data-tex="a_0"></span> y
+                  <span data-tex="q"></span> divide al coeficiente principal
+                  <span data-tex="a_n"></span>. Da una lista <b>finita</b> de
+                  candidatos para probar con división sintética.
+                </p>
+                <p class="cita">
+                  OpenStax.
+                  <a
+                    href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/3-6-ceros-de-funciones-polinomicas"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Precálculo 2ed</i>, 3.6</a
+                  >
+                  (CC BY 4.0).
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--alerta">
+                <h3>Ceros y raíces</h3>
+                <p class="mb-0">
+                  Los <b>ceros</b> son valores de
+                  <span data-tex="x"></span> donde
+                  <span data-tex="f(x)=0"></span>; las <b>raíces</b> son las
+                  soluciones de la ecuación <span data-tex="f(x)=0"></span>. Un
+                  polinomio puede tener raíces complejas que no se ven en la
+                  gráfica.
+                </p>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: candidatos, raíces y factorización completa
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-rac">
+              <p>
+                <b>Propuesta inicial:</b>
+                <span data-tex="f(x)=2x^3-3x^2-11x+6"></span>. Escribe
+                coeficientes <b>enteros</b> de un polinomio de grado 2 a 5.
+              </p>
+              <div class="mx-chips" role="group" aria-label="Datos de ejemplo">
+                <button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"c": "1, -2, 1, -2"}'
+                >
+                  x³ − 2x² + x − 2 (complejas)</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"c": "1, 0, -5, 0, 4"}'
+                >
+                  x⁴ − 5x² + 4</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"c": "1, 0, -3, -2"}'
+                >
+                  x³ − 3x − 2 (raíz doble)</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"c": "1, 0, 0, -2"}'
+                >
+                  x³ − 2 (irracional)
+                </button>
+              </div>
+              <form class="lab-form" novalidate>
+                <label for="c" class="mx-ancho" style="--w: 16rem"
+                  >Coeficientes enteros de f<input
+                    id="c"
+                    name="c"
+                    type="text"
+                    value="2, -3, -11, 6"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Factorizar</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 320"
+                role="img"
+                aria-label="Gráfica de f con sus ceros reales"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="a9c"
+          data-nav="Multiplicidad"
+          style="--c: #ef6c00"
+          aria-labelledby="tit-a9c"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">9</span>
+            <div>
+              <h2 class="leccion__tit" id="tit-a9c">
+                Multiplicidad y aproximación de raíces irracionales
+              </h2>
+              <small>Cruza o rebota; bisección</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="(x-r)^m:\quad m\ \text{impar}\Rightarrow\text{cruza},\qquad m\ \text{par}\Rightarrow\text{rebota}"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>Multiplicidad y forma de la gráfica</h3>
+                <p class="mb-0">
+                  Si <span data-tex="(x-r)^m"></span> es factor y
+                  <span data-tex="m"></span> es la mayor potencia posible,
+                  <span data-tex="r"></span> tiene multiplicidad
+                  <span data-tex="m"></span>. Con
+                  <span data-tex="m=1"></span> la curva cruza el eje; con
+                  <span data-tex="m"></span> par lo toca y regresa; con
+                  <span data-tex="m\ge3"></span> impar cruza aplanándose.
+                </p>
+                <p class="cita">
+                  OpenStax.
+                  <a
+                    href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/3-4-grafico-de-funciones-polinomicas"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Precálculo 2ed</i>, 3.4</a
+                  >
+                  (CC BY 4.0).
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--def">
+                <h3>Raíces irracionales: bisección</h3>
+                <p class="mb-0">
+                  Si <span data-tex="f(a)"></span> y
+                  <span data-tex="f(b)"></span> tienen signos contrarios, hay un
+                  cero entre <span data-tex="a"></span> y
+                  <span data-tex="b"></span> (teorema del valor intermedio).
+                  Evalúa en el punto medio y quédate con la mitad donde cambia
+                  el signo: cada paso reduce el intervalo a la mitad.
+                </p>
+                <p class="cita">
+                  OpenStax.
+                  <a
+                    href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/3-4-grafico-de-funciones-polinomicas"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Precálculo 2ed</i>, 3.4 (teorema del valor
+                    intermedio)</a
+                  >
+                  (CC BY 4.0).
+                </p>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">Explora: multiplicidad par e impar</h3>
+            <article class="tarjeta tarjeta--lab" id="lab-mult">
+              <div class="ctl mx-ctl"></div>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 320"
+                role="img"
+                aria-label="Gráfica de f(x) = (x + 2) elevado a m1 por (x − 1) elevado a m2"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+            </article>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: aproxima una raíz irracional por bisección
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-bis">
+              <p>
+                <b>Propuesta inicial:</b> <span data-tex="f(x)=x^3-2"></span> en
+                <span data-tex="[1,\ 2]"></span> (busca
+                <span data-tex="\sqrt[3]{2}"></span>), con 6 iteraciones.
+              </p>
+              <div class="mx-chips" role="group" aria-label="Datos de ejemplo">
+                <button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"c": "1, 0, -2", "a": "1", "b": "2", "n": "8"}'
+                >
+                  x² − 2 en [1, 2]</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"c": "1, 0, -1, -1", "a": "1", "b": "2", "n": "7"}'
+                >
+                  x³ − x − 1 en [1, 2]
+                </button>
+              </div>
+              <form class="lab-form" novalidate>
+                <label for="c" class="mx-ancho" style="--w: 13rem"
+                  >Coeficientes de f<input
+                    id="c"
+                    name="c"
+                    type="text"
+                    value="1, 0, 0, -2"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="a" class="mx-ancho" style="--w: 5rem"
+                  >a<input
+                    id="a"
+                    name="a"
+                    type="text"
+                    value="1"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="b" class="mx-ancho" style="--w: 5rem"
+                  >b<input
+                    id="b"
+                    name="b"
+                    type="text"
+                    value="2"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="n" class="mx-ancho" style="--w: 6rem"
+                  >Iteraciones<input
+                    id="n"
+                    name="n"
+                    type="text"
+                    value="6"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Aproximar</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 300"
+                role="img"
+                aria-label="Gráfica de f con el intervalo que se reduce"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="ejercicios"
+          data-nav="Ejercicios"
+          style="--c: #880e4f"
+          aria-labelledby="tit-ejercicios"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">✎</span>
+            <div>
+              <h2 class="leccion__tit" id="tit-ejercicios">
+                Actividades y autoevaluación
+              </h2>
+              <small
+                >Tus respuestas no se guardan al recargar; usa el ícono del ojo
+                para ver u ocultar la resolución paso a paso y «Otro ejercicio»
+                para practicar con datos nuevos.</small
+              >
+            </div>
+          </div>
+          <div class="leccion__body"><div id="banco-ejercicios"></div></div>
+        </section>
+        <section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t">
+          <h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3>
+          <ol class="fuentes">
+            <li>
+              ENCCH-UNAM.
+              <i
+                >Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a
+                IV</i
+              >. Primera edición, julio de 2024. Carta descriptiva de
+              Matemáticas IV.
+            </li>
+            <li>
+              OpenStax.
+              <a
+                href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/3-5-dividir-polinomios"
+                target="_blank"
+                rel="noopener"
+                ><i>Precálculo 2ed</i>, 3.5 «Dividir polinomios»</a
+              >
+              (CC BY 4.0).
+            </li>
+            <li>
+              OpenStax.
+              <a
+                href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/3-6-ceros-de-funciones-polinomicas"
+                target="_blank"
+                rel="noopener"
+                ><i>Precálculo 2ed</i>, 3.6 «Ceros de funciones polinómicas»</a
+              >
+              (CC BY 4.0).
+            </li>
+            <li>
+              OpenStax.
+              <a
+                href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/3-4-grafico-de-funciones-polinomicas"
+                target="_blank"
+                rel="noopener"
+                ><i>Precálculo 2ed</i>, 3.4 «Gráfico de funciones
+                polinómicas»</a
+              >
+              (CC BY 4.0).
+            </li>
+            <li>
+              Nequiz Medina, P. E.
+              <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i>
+              (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron
+              de base.
+            </li>
+          </ol>
+        </section>
+      </div>
+    </main>
+    <div
+      class="modal fade"
+      id="modal-form"
+      tabindex="-1"
+      aria-labelledby="modal-form-t"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="modal-form-t">
+              Formulario · 1.3 División sintética, teorema del residuo, teorema
+              del factor y su recíproco
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Cerrar"
+            ></button>
+          </div>
+          <div class="modal-body formulario">
+            <h3 class="formulario__sub">División entre x − k</h3>
+            <dl class="formulario__lista">
+              <div class="formulario__fila">
+                <dt><div data-tex="f(x)=(x-k)\,q(x)+r" data-display></div></dt>
+                <dd>Algoritmo de la división</dd>
+              </div>
+              <div class="formulario__fila">
+                <dt><div data-tex="r=f(k)" data-display></div></dt>
+                <dd>Teorema del residuo</dd>
+              </div>
+              <div class="formulario__fila">
+                <dt>
+                  <div
+                    data-tex="f(k)=0\iff (x-k)\ \text{es factor de}\ f(x)"
+                    data-display
+                  ></div>
+                </dt>
+                <dd>Teorema del factor y su recíproco</dd>
+              </div>
+              <div class="formulario__fila">
+                <dt>
+                  <div
+                    data-tex="x=\pm\dfrac{p}{q},\quad p\mid a_0,\ \ q\mid a_n"
+                    data-display
+                  ></div>
+                </dt>
+                <dd>Teorema de las raíces racionales (coeficientes enteros)</dd>
+              </div>
+              <div class="formulario__fila">
+                <dt>
+                  <div
+                    data-tex="f(x)=a_n(x-c_1)(x-c_2)\cdots(x-c_n),\ \ c_i\in\mathbb{C}"
+                    data-display
+                  ></div>
+                </dt>
+                <dd>
+                  Teorema fundamental del álgebra: n raíces contando
+                  multiplicidad
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="site-footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/model/data.js"></script>
+    <script src="../../js/views/header.js"></script>
+    <script src="../../js/views/footer.js"></script>
+    <script src="../../js/views/util.js"></script>
+    <script src="../../js/views/asignatura-view.js"></script>
+    <script src="../../js/views/tema-view.js"></script>
+    <script src="../../js/controllers/app.js"></script>
+    <script src="../../js/labs/motor-mat.js"></script>
+    <script src="../../js/labs/motor-mat2.js"></script>
+    <script src="../../js/labs/motor-mat3.js"></script>
+    <script src="../../js/labs/motor-mat4.js"></script>
+    <script src="../../js/labs/mat4-u1-t03.js"></script>
+  </body>
 </html>

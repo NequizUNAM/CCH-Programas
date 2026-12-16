@@ -39,6 +39,8 @@ Este documento registra cambios realizados, pendientes de revision y reglas gene
 | 2026-12-15 | `materias/mat1/*` | Matemáticas I completa: 1.1 ampliada (A4–A6 y ejercicios) y 1.3 a 4.6 con ejemplos interactivos guardados, exploraciones SVG y banco de ejercicios; motor `js/labs/motor-mat.js` y generador `tools/paginas_mat1.py` | Probado en navegador a 1280 y 390 px sin errores |
 | 2026-12-15 | `materias/mat2/*` | Matemáticas II completa (34 temáticas): animaciones SVG, ejemplos interactivos paso a paso y banco de ejercicios; extensión `js/labs/motor-mat2.js` y generador `tools/paginas_mat2.py` | Probado en navegador a 1280 y 390 px sin errores |
 | 2026-12-16 | `materias/mat3/*` | Matemáticas III completa (33 temáticas): animaciones SVG, ejemplos interactivos paso a paso, formularios modales y banco de ejercicios; extensión `js/labs/motor-mat3.js` y generador `tools/paginas_mat3.py` | Probado en navegador (Edge headless) sin errores de consola ni de KaTeX; capturas revisadas |
+| 2026-12-16 | `js/labs/motor-mat.js`, `css/main.css`, 18 páginas de Mat I–III | Regla 9.1 aplicada: insignias de coeficientes a, b, c (y A, B, C de la recta) junto a su término, mismos colores en sustituciones, deslizadores y campos. Mat I 2.4, 2.6, 4.1–4.5; Mat II 1.3, 1.4, 2.3–2.6; Mat III 3.3–3.5, 4.6, 5.4 | Probado en navegador: 0 errores de consola y de KaTeX; insignias presentes en las 18 páginas |
+| 2026-12-16 | `materias/mat4/*` | Matemáticas IV completa (29 temáticas): animaciones SVG, ejemplos interactivos paso a paso, formularios modales, insignias de coeficientes y parámetros (regla 9.1) y banco de ejercicios; extensión `js/labs/motor-mat4.js` y generador `tools/paginas_mat4.py` | Probado en navegador (Edge headless) sin errores de consola ni de KaTeX; prueba de estrés (deslizadores, ejemplos, animaciones y 25 ejercicios nuevos por tarjeta) en las 29 páginas; capturas revisadas |
 
 ## Checklist por pagina
 
@@ -170,27 +172,42 @@ Laboratorios: `js/labs/motor-mat.js` + `js/labs/motor-mat2.js` + `js/labs/motor-
 
 ### Matematicas IV
 
-Ruta: [proyecto-web/pages/matematicas-4](proyecto-web/pages/matematicas-4)
+Ruta: [materias/mat4](materias/mat4)
 
 | Pagina | Estado general |
 |---|---|
-| [index.html](proyecto-web/pages/matematicas-4/index.html) | `[x]` cards completas |
-| [u1-01-relacion-funcion-dominio-codominio-rango.html](proyecto-web/pages/matematicas-4/u1-01-relacion-funcion-dominio-codominio-rango.html) | `[ ]` |
-| [u1-02-funciones-polinomiales-notacion-intervalos.html](proyecto-web/pages/matematicas-4/u1-02-funciones-polinomiales-notacion-intervalos.html) | `[ ]` |
-| [u1-03-division-sintetica-teoremas-ceros-polinomio.html](proyecto-web/pages/matematicas-4/u1-03-division-sintetica-teoremas-ceros-polinomio.html) | `[ ]` |
-| [u1-04-grafica-funciones-polinomiales-aplicaciones.html](proyecto-web/pages/matematicas-4/u1-04-grafica-funciones-polinomiales-aplicaciones.html) | `[ ]` |
-| [u2-01-funciones-racionales-variacion-inversa.html](proyecto-web/pages/matematicas-4/u2-01-funciones-racionales-variacion-inversa.html) | `[ ]` |
-| [u2-02-elementos-grafica-funciones-racionales.html](proyecto-web/pages/matematicas-4/u2-02-elementos-grafica-funciones-racionales.html) | `[ ]` |
-| [u2-03-funciones-racionales-aplicaciones.html](proyecto-web/pages/matematicas-4/u2-03-funciones-racionales-aplicaciones.html) | `[ ]` |
-| [u2-04-funciones-con-radicales-elementos-aplicaciones.html](proyecto-web/pages/matematicas-4/u2-04-funciones-con-radicales-elementos-aplicaciones.html) | `[ ]` |
-| [u3-01-funciones-exponenciales-crecimiento-decaimiento.html](proyecto-web/pages/matematicas-4/u3-01-funciones-exponenciales-crecimiento-decaimiento.html) | `[ ]` |
-| [u3-02-funcion-exponencial-base-e-aplicaciones.html](proyecto-web/pages/matematicas-4/u3-02-funcion-exponencial-base-e-aplicaciones.html) | `[ ]` |
-| [u3-03-funcion-logaritmica-propiedades-cambio-base.html](proyecto-web/pages/matematicas-4/u3-03-funcion-logaritmica-propiedades-cambio-base.html) | `[ ]` |
-| [u3-04-funcion-logaritmica-inversa-aplicaciones.html](proyecto-web/pages/matematicas-4/u3-04-funcion-logaritmica-inversa-aplicaciones.html) | `[ ]` |
-| [u4-01-variacion-periodica-circulo-unitario-radianes.html](proyecto-web/pages/matematicas-4/u4-01-variacion-periodica-circulo-unitario-radianes.html) | `[ ]` |
-| [u4-02-razones-trigonometricas-cualquier-angulo.html](proyecto-web/pages/matematicas-4/u4-02-razones-trigonometricas-cualquier-angulo.html) | `[ ]` |
-| [u4-03-funciones-seno-coseno-graficas-parametros.html](proyecto-web/pages/matematicas-4/u4-03-funciones-seno-coseno-graficas-parametros.html) | `[ ]` |
-| [u4-04-aplicaciones-funciones-trigonometricas.html](proyecto-web/pages/matematicas-4/u4-04-aplicaciones-funciones-trigonometricas.html) | `[ ]` |
+| [index.html](materias/mat4/index.html) | `[x]` cards completas |
+| [1.1 u1-01-relacion-funcion-dominio-codominio-y-rango.html](materias/mat4/u1-01-relacion-funcion-dominio-codominio-y-rango.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.2 u1-02-funcion-polinomial-notacion-funcional-e-intervalos.html](materias/mat4/u1-02-funcion-polinomial-notacion-funcional-e-intervalos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.3 u1-03-division-sintetica-teorema-del-residuo-teorema-del-factor.html](materias/mat4/u1-03-division-sintetica-teorema-del-residuo-teorema-del-factor.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.4 u1-04-representacion-algebraica-y-grafica-de-una-funcion.html](materias/mat4/u1-04-representacion-algebraica-y-grafica-de-una-funcion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.5 u1-05-problemas-de-aplicacion.html](materias/mat4/u1-05-problemas-de-aplicacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.1 u2-01-funciones-racionales-forma-general.html](materias/mat4/u2-01-funciones-racionales-forma-general.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.2 u2-02-elementos-de-las-funciones-racionales.html](materias/mat4/u2-02-elementos-de-las-funciones-racionales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.3 u2-03-grafica-de-funciones-racionales.html](materias/mat4/u2-03-grafica-de-funciones-racionales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.4 u2-04-problemas-de-aplicacion.html](materias/mat4/u2-04-problemas-de-aplicacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.5 u2-05-funciones-con-radicales-forma-general.html](materias/mat4/u2-05-funciones-con-radicales-forma-general.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.6 u2-06-elementos-de-las-funciones-con-radicales.html](materias/mat4/u2-06-elementos-de-las-funciones-con-radicales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.7 u2-07-problemas-de-aplicacion.html](materias/mat4/u2-07-problemas-de-aplicacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.1 u3-01-situaciones-de-crecimiento-o-decaimiento-exponencial.html](materias/mat4/u3-01-situaciones-de-crecimiento-o-decaimiento-exponencial.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.2 u3-02-funciones-exponenciales-estudio-analitico-y-grafico.html](materias/mat4/u3-02-funciones-exponenciales-estudio-analitico-y-grafico.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.3 u3-03-dominio-rango-y-grafica-de-funciones-exponenciales.html](materias/mat4/u3-03-dominio-rango-y-grafica-de-funciones-exponenciales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.4 u3-04-funcion-exponencial-de-base.html](materias/mat4/u3-04-funcion-exponencial-de-base.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.5 u3-05-uso-de-funciones-exponenciales-para-modelar-y-resolver.html](materias/mat4/u3-05-uso-de-funciones-exponenciales-para-modelar-y-resolver.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.6 u3-06-logaritmo-base-b-de-un-numero.html](materias/mat4/u3-06-logaritmo-base-b-de-un-numero.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.7 u3-07-propiedades-basicas-de-los-logaritmos.html](materias/mat4/u3-07-propiedades-basicas-de-los-logaritmos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.8 u3-08-la-funcion-f-x-k-logb-x.html](materias/mat4/u3-08-la-funcion-f-x-k-logb-x.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.9 u3-09-el-logaritmo-como-funcion-inversa-de-la-exponencial.html](materias/mat4/u3-09-el-logaritmo-como-funcion-inversa-de-la-exponencial.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.10 u3-10-situaciones-de-variacion-de-tipo-logaritmico.html](materias/mat4/u3-10-situaciones-de-variacion-de-tipo-logaritmico.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.1 u4-01-situaciones-o-fenomenos-de-variacion-periodica.html](materias/mat4/u4-01-situaciones-o-fenomenos-de-variacion-periodica.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.2 u4-02-circulo-unitario.html](materias/mat4/u4-02-circulo-unitario.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.3 u4-03-medidas-angulares-en-grados-y-radianes-conversiones.html](materias/mat4/u4-03-medidas-angulares-en-grados-y-radianes-conversiones.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.4 u4-04-razones-trigonometricas-para-cualquier-angulo.html](materias/mat4/u4-04-razones-trigonometricas-para-cualquier-angulo.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.5 u4-05-funciones-seno-y-coseno.html](materias/mat4/u4-05-funciones-seno-y-coseno.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.6 u4-06-funciones-a-sen-bx-c-d-y-a-cos-bx-c-d.html](materias/mat4/u4-06-funciones-a-sen-bx-c-d-y-a-cos-bx-c-d.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.7 u4-07-problemas-de-aplicacion.html](materias/mat4/u4-07-problemas-de-aplicacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+
+Laboratorios: `js/labs/motor-mat.js` + `js/labs/motor-mat2.js` + `js/labs/motor-mat3.js` + `js/labs/motor-mat4.js` (polinomios, racionales, radicales, exponenciales, logaritmos y trigonometría) + `js/labs/mat4-u{n}-t{nn}.js`. Generador: `tools/paginas_mat4.py`. Propuestas de diseño: `docs/diseno-interactivo-mat4.md`.
 
 ### Estadistica y Probabilidad I
 

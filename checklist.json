@@ -1,7 +1,7 @@
 {
   "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
   "version": 1,
-  "actualizado": "2026-12-15",
+  "actualizado": "2026-12-16",
   "instrucciones": [
     "Archivo vivo: se actualiza en cada cambio. Orden de construcción = campo \"orden\".",
     "Estados: pendiente → en-progreso → hecho (construido en local) → aplicado (revisado por el autor y publicado).",
@@ -267,6 +267,11 @@
     {
       "fecha": "2026-12-16",
       "descripcion": "Matemáticas III completa: 33 temáticas (U1 trigonometría, U2 geometría analítica básica, U3 la recta, U4 la parábola, U5 circunferencia y elipse) con animaciones SVG, ejemplos interactivos paso a paso, formularios modales y bancos de ejercicios; motor js/labs/motor-mat3.js (cónicas, completar cuadrados con fracciones exactas, entera(), raizQ()). Datos reales verificados: MacTutor, OpenStax, NOAA (CO₂), NASA (excentricidades y distancias Tierra-Sol).",
+      "aplicado": false
+    },
+    {
+      "fecha": "2026-12-16",
+      "descripcion": "Matemáticas IV completa: 29 temáticas (U1 función y funciones polinomiales, U2 funciones racionales y con radicales, U3 funciones exponenciales y logarítmicas, U4 funciones trigonométricas) con animaciones SVG, ejemplos interactivos paso a paso, formularios modales, insignias de coeficientes (regla 9.1) y bancos de ejercicios; motor js/labs/motor-mat4.js (polinomios, división sintética, racionales, radicales, exponenciales, logaritmos y trigonometría). Datos verificados: MacTutor, MathWorld, OpenStax, INEGI, USGS, NOAA (¹⁴C y ecuaciones solares), NIST, NASA y PEMBU-UNAM. Propuestas de diseño en docs/diseno-interactivo-mat4.md.",
       "aplicado": false
     }
   ],
@@ -3135,7 +3140,7 @@
       "archivo": "materias/mat4/index.html",
       "numeracion": null,
       "titulo": "Matemáticas IV",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
         "2": "pendiente",
@@ -3150,6 +3155,11 @@
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
           "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Índice de Matemáticas IV enlazado a sus 29 temáticas completas.",
+          "aplicado": false
         }
       ]
     },
@@ -3160,20 +3170,25 @@
       "archivo": "materias/mat4/u1-01-relacion-funcion-dominio-codominio-y-rango.html",
       "numeracion": "1.1",
       "titulo": "Relación, función, dominio, codominio y rango",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u1-t01.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3185,20 +3200,25 @@
       "archivo": "materias/mat4/u1-02-funcion-polinomial-notacion-funcional-e-intervalos.html",
       "numeracion": "1.2",
       "titulo": "Función polinomial: notación funcional e intervalos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u1-t02.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3210,20 +3230,25 @@
       "archivo": "materias/mat4/u1-03-division-sintetica-teorema-del-residuo-teorema-del-factor.html",
       "numeracion": "1.3",
       "titulo": "División sintética, teorema del residuo, teorema del factor y su recíproco",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u1-t03.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3235,20 +3260,25 @@
       "archivo": "materias/mat4/u1-04-representacion-algebraica-y-grafica-de-una-funcion.html",
       "numeracion": "1.4",
       "titulo": "Representación algebraica y gráfica de una función polinomial",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u1-t04.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3260,20 +3290,25 @@
       "archivo": "materias/mat4/u1-05-problemas-de-aplicacion.html",
       "numeracion": "1.5",
       "titulo": "Problemas de aplicación",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u1-t05.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3285,20 +3320,25 @@
       "archivo": "materias/mat4/u2-01-funciones-racionales-forma-general.html",
       "numeracion": "2.1",
       "titulo": "Funciones racionales: forma general",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u2-t01.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3310,20 +3350,25 @@
       "archivo": "materias/mat4/u2-02-elementos-de-las-funciones-racionales.html",
       "numeracion": "2.2",
       "titulo": "Elementos de las funciones racionales",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u2-t02.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3335,20 +3380,25 @@
       "archivo": "materias/mat4/u2-03-grafica-de-funciones-racionales.html",
       "numeracion": "2.3",
       "titulo": "Gráfica de funciones racionales",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u2-t03.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3360,20 +3410,25 @@
       "archivo": "materias/mat4/u2-04-problemas-de-aplicacion.html",
       "numeracion": "2.4",
       "titulo": "Problemas de aplicación",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u2-t04.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3385,20 +3440,25 @@
       "archivo": "materias/mat4/u2-05-funciones-con-radicales-forma-general.html",
       "numeracion": "2.5",
       "titulo": "Funciones con radicales: forma general",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u2-t05.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3410,20 +3470,25 @@
       "archivo": "materias/mat4/u2-06-elementos-de-las-funciones-con-radicales.html",
       "numeracion": "2.6",
       "titulo": "Elementos de las funciones con radicales",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u2-t06.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3435,20 +3500,25 @@
       "archivo": "materias/mat4/u2-07-problemas-de-aplicacion.html",
       "numeracion": "2.7",
       "titulo": "Problemas de aplicación",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u2-t07.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3460,20 +3530,25 @@
       "archivo": "materias/mat4/u3-01-situaciones-de-crecimiento-o-decaimiento-exponencial.html",
       "numeracion": "3.1",
       "titulo": "Situaciones de crecimiento o decaimiento exponencial",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u3-t01.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3485,20 +3560,25 @@
       "archivo": "materias/mat4/u3-02-funciones-exponenciales-estudio-analitico-y-grafico.html",
       "numeracion": "3.2",
       "titulo": "Funciones exponenciales: estudio analítico y gráfico",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u3-t02.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3510,20 +3590,25 @@
       "archivo": "materias/mat4/u3-03-dominio-rango-y-grafica-de-funciones-exponenciales.html",
       "numeracion": "3.3",
       "titulo": "Dominio, rango y gráfica de funciones exponenciales",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u3-t03.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3535,20 +3620,25 @@
       "archivo": "materias/mat4/u3-04-funcion-exponencial-de-base.html",
       "numeracion": "3.4",
       "titulo": "Función exponencial de base e",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u3-t04.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3560,20 +3650,25 @@
       "archivo": "materias/mat4/u3-05-uso-de-funciones-exponenciales-para-modelar-y-resolver.html",
       "numeracion": "3.5",
       "titulo": "Uso de funciones exponenciales para modelar y resolver problemas",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u3-t05.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3585,20 +3680,25 @@
       "archivo": "materias/mat4/u3-06-logaritmo-base-b-de-un-numero.html",
       "numeracion": "3.6",
       "titulo": "Logaritmo base b de un número",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u3-t06.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3610,20 +3710,25 @@
       "archivo": "materias/mat4/u3-07-propiedades-basicas-de-los-logaritmos.html",
       "numeracion": "3.7",
       "titulo": "Propiedades básicas de los logaritmos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u3-t07.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3635,20 +3740,25 @@
       "archivo": "materias/mat4/u3-08-la-funcion-f-x-k-logb-x.html",
       "numeracion": "3.8",
       "titulo": "La función f(x) = k logb (x)",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u3-t08.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3660,20 +3770,25 @@
       "archivo": "materias/mat4/u3-09-el-logaritmo-como-funcion-inversa-de-la-exponencial.html",
       "numeracion": "3.9",
       "titulo": "El logaritmo como función inversa de la exponencial",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u3-t09.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3685,20 +3800,25 @@
       "archivo": "materias/mat4/u3-10-situaciones-de-variacion-de-tipo-logaritmico.html",
       "numeracion": "3.10",
       "titulo": "Situaciones de variación de tipo logarítmico",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u3-t10.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3710,20 +3830,25 @@
       "archivo": "materias/mat4/u4-01-situaciones-o-fenomenos-de-variacion-periodica.html",
       "numeracion": "4.1",
       "titulo": "Situaciones o fenómenos de variación periódica",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u4-t01.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3735,20 +3860,25 @@
       "archivo": "materias/mat4/u4-02-circulo-unitario.html",
       "numeracion": "4.2",
       "titulo": "Círculo unitario",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u4-t02.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3760,20 +3890,25 @@
       "archivo": "materias/mat4/u4-03-medidas-angulares-en-grados-y-radianes-conversiones.html",
       "numeracion": "4.3",
       "titulo": "Medidas angulares en grados y radianes. Conversiones",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u4-t03.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3785,20 +3920,25 @@
       "archivo": "materias/mat4/u4-04-razones-trigonometricas-para-cualquier-angulo.html",
       "numeracion": "4.4",
       "titulo": "Razones trigonométricas para cualquier ángulo",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u4-t04.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3810,20 +3950,25 @@
       "archivo": "materias/mat4/u4-05-funciones-seno-y-coseno.html",
       "numeracion": "4.5",
       "titulo": "Funciones seno y coseno",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u4-t05.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3835,20 +3980,25 @@
       "archivo": "materias/mat4/u4-06-funciones-a-sen-bx-c-d-y-a-cos-bx-c-d.html",
       "numeracion": "4.6",
       "titulo": "Funciones A sen(Bx + C) + D y A cos(Bx + C) + D",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u4-t06.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
@@ -3860,20 +4010,25 @@
       "archivo": "materias/mat4/u4-07-problemas-de-aplicacion.html",
       "numeracion": "4.7",
       "titulo": "Problemas de aplicación",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u4-t07.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
           "aplicado": false
         }
       ]
