@@ -149,7 +149,81 @@
         resp: [['Rango', 'Segundas componentes sin repetir: ' + M(X.conjTex(ran)) + ', con ' + ran.length + ' elementos.']] }; }
   ];
 
+  /* ---------- Lab: dominio, codominio y contradominio (dos ejemplos de fuentes verificables) ----------
+     Ejemplo 1: Doerr y Levasseur, Estructuras discretas aplicadas 7.1, ejemplo 1: s(x) = x² de {−2,…,2} en {0,…,4}.
+     Ejemplo 2: Aquino-Alfaro (UAEH, 2024): y = (x + 2)/(x − 3), dominio ℝ − {3}, «contradominio o imagen» ℝ − {1}. */
+  function labDcc() {
+    var raiz = $('#lab-dcc'); if (!raiz) return; var svg = $('svg.mx-fig', raiz), res = $('.mx-resumen', raiz), et = $('.dcc-etapa', raiz), el = X.el, COL = X.COL;
+    var cual = 'dis', k = 0, an = null, timer = null, N = 5, MOR = '#6A1B9A', GRIS = '#94a3b8';
+    var ETAPAS = ['La regla', 'Dominio', 'Codominio', 'Rango (imagen)', 'Contradominio'];
+    var A = [-2, -1, 0, 1, 2], B = [0, 1, 2, 3, 4], FL = A.map(function (x, i) { return [i, B.indexOf(x * x)]; });
+    var fr = function (x) { return (x + 2) / (x - 3); };
+    function etiqueta(x, y, t, col, anchor) { el('text', { x: x, y: y, 'text-anchor': anchor || 'middle', class: 'mx-lbl', fill: col, text: t }, svg); }
+    function dis(n, t) {
+      var nf = n === 0 ? Math.round(t * FL.length) : FL.length, H = 320, top = 48, bot = H - 22, cy = (top + bot) / 2, ry = (bot - top) / 2 + 6, xa = 640 * 0.26, xb = 640 * 0.74;
+      var yy = function (j) { return top + (bot - top) * (j + 0.5) / B.length; }, ran = {}; FL.forEach(function (p) { ran[p[1]] = true; });
+      X.sagital(svg, A.map(String), B.map(String), FL.slice(0, nf), { W: 640, H: H, nA: 'A', nB: 'B', marcaB: n >= 3 ? ran : null });
+      if (n >= 1) el('ellipse', { cx: xa, cy: cy, rx: 86, ry: ry + 8, fill: 'none', stroke: COL.x, 'stroke-width': 4, 'stroke-dasharray': n === 1 ? '' : '8 5', opacity: n === 1 ? 1 : 0.6 }, svg);
+      if (n >= 2) el('ellipse', { cx: xb, cy: cy, rx: 86, ry: ry + 8, fill: 'none', stroke: COL.y, 'stroke-width': 4, 'stroke-dasharray': n === 2 ? '' : '8 5', opacity: n === 2 ? 1 : 0.6 }, svg);
+      if (n >= 1) etiqueta(xa - 96, cy, 'Dominio', COL.x, 'end');
+      if (n >= 2) etiqueta(xb + 96, 40, 'Codominio', COL.y, 'start');
+      if (n >= 3) { var ys = [0, 1, 4].map(function (v) { return yy(B.indexOf(v)); }), y0 = Math.min.apply(null, ys) - 22, y1 = Math.max.apply(null, ys) + 22;
+        el('rect', { x: xb + 26, y: y0, width: 10, height: y1 - y0, rx: 5, fill: MOR, opacity: 0.25 + 0.5 * (n === 3 ? t : 1) }, svg);
+        etiqueta(xb + 44, (y0 + y1) / 2, 'Rango', MOR, 'start');
+        [2, 3].forEach(function (v) { var y = yy(B.indexOf(v)); el('text', { x: xb + 24, y: y + 5, class: 'mx-tick', fill: GRIS, text: 'no se alcanza' }, svg); }); }
+      if (n >= 4) { etiqueta(320, 312, 'Contradominio: B (como codominio) o {0, 1, 4} (como imagen)', '#B45309'); }
+    }
+    function rac(n, t) {
+      var Cc = X.cart(svg, { W: 640, H: 320, x0: -8, x1: 12, y0: -7, y1: 9, step: 1, ystep: 1, lstep: 2, lystep: 2 }); X.recorta(Cc);
+      Cc.vline(3, { col: COL.res, w: 1.8 }); if (n >= 3) Cc.hline(1, { col: MOR, w: 1.8 });
+      var e = 1e-3; if (n === 0) { Cc.plot(fr, { from: -8, to: -8 + (3 - e + 8) * t, col: COL.x, n: 400 }); if (t > 0.5) Cc.plot(fr, { from: 3 + e, to: 3 + e + (12 - 3) * (t - 0.5) * 2, col: COL.x, n: 400 }); }
+      else { Cc.plot(fr, { from: -8, to: 3 - e, col: COL.x, n: 400 }); Cc.plot(fr, { from: 3 + e, to: 12, col: COL.x, n: 400 }); }
+      var g = n === 1 ? t : 1;
+      if (n >= 1) { Cc.seg(-8, 0, -8 + (3 - (-8)) * g, 0, { col: COL.x, w: 8, top: true }); if (g > 0.5) Cc.seg(3, 0, 3 + (12 - 3) * (g - 0.5) * 2, 0, { col: COL.x, w: 8, top: true }); X.hueco(Cc, 3, 0, COL.res); Cc.txt(7.5, 0, 'dominio: ℝ − {3}', { dy: 22, col: COL.x, cls: 'mx-tick' }); }
+      if (n >= 2) { var g2 = n === 2 ? t : 1; Cc.seg(-0.35, -7, -0.35, -7 + 16 * g2, { col: COL.y, w: 6, top: true }); Cc.txt(-0.6, 8.2, 'codominio: ℝ', { anchor: 'end', col: COL.y, cls: 'mx-tick' }); }
+      if (n >= 3) { var g3 = n === 3 ? t : 1; Cc.seg(0.35, -7, 0.35, Math.min(1, -7 + 16 * g3), { col: MOR, w: 6, top: true }); if (-7 + 16 * g3 > 1) Cc.seg(0.35, 1, 0.35, -7 + 16 * g3, { col: MOR, w: 6, top: true }); X.hueco(Cc, 0.35, 1, MOR); Cc.txt(0.7, -6, 'rango: ℝ − {1}', { anchor: 'start', col: MOR, cls: 'mx-tick' }); }
+      if (n >= 4) Cc.txt(2, 9, 'Contradominio: ℝ (como codominio) o ℝ − {1} (como imagen)', { dy: 14, col: '#B45309', cls: 'mx-tick' });
+    }
+    var TXT = {
+      dis: [
+        'Regla: ' + M('s(x) = x^2') + ', de ' + M('A = \\{-2,-1,0,1,2\\}') + ' en ' + M('B = \\{0,1,2,3,4\\}') + '. Cada elemento de ' + M('A') + ' tiene exactamente una flecha: es función (ejemplo de Doerr y Levasseur).',
+        '<b>Dominio</b>: el conjunto de <b>partida</b>, los valores que se pueden usar como entrada: ' + M('\\text{Dom}(s) = A = \\{-2,-1,0,1,2\\}') + '. De cada uno sale una flecha.',
+        '<b>Codominio</b>: el conjunto de <b>llegada</b> que se declara al escribir ' + M('s: A \\to B') + ': ' + M('B = \\{0,1,2,3,4\\}') + '. Es donde «pueden caer» las imágenes; se elige al definir la función.',
+        '<b>Rango</b> (o imagen): los elementos de ' + M('B') + ' a los que <b>sí</b> llega alguna flecha: ' + M('s(A) = \\{0,1,4\\}') + '. El 2 y el 3 están en el codominio, pero ningún número de ' + M('A') + ' al cuadrado da 2 o 3. Siempre ' + M('\\text{Ran} \\subseteq B') + '.',
+        '<b>Contradominio</b>: si tu libro lo usa como <b>codominio</b>, es ' + M('B = \\{0,1,2,3,4\\}') + '; si lo usa como <b>imagen</b>, es ' + M('\\{0,1,4\\}') + '. Por eso conviene decir siempre de cuál se trata.'
+      ],
+      rac: [
+        'Regla: ' + M('y = \\dfrac{x+2}{x-3}') + ' (ejemplo de Aquino-Alfaro, UAEH 2024). Es una función de los reales en los reales; su gráfica tiene dos ramas.',
+        '<b>Dominio</b>: el denominador no puede ser 0: ' + M('x - 3 = 0 \\Rightarrow x = 3') + '. ' + M('\\text{Dom} = \\mathbb{R} - \\{3\\} = (-\\infty,\\ 3) \\cup (3,\\ \\infty)') + '. En ' + M('x = 3') + ' hay una asíntota vertical (roja).',
+        '<b>Codominio</b>: al trabajar con funciones reales se declara como conjunto de llegada ' + M('\\mathbb{R}') + ' (todo el eje ' + M('y') + ', verde), aunque la función no alcance todos sus valores.',
+        '<b>Rango</b> (imagen): se despeja ' + M('x') + ': ' + M('y(x-3) = x+2 \\Rightarrow x = \\dfrac{3y+2}{y-1}') + ', que existe si ' + M('y \\neq 1') + '. ' + M('\\text{Ran} = \\mathbb{R} - \\{1\\}') + ': la recta ' + M('y = 1') + ' (asíntota horizontal, morada) nunca toca la gráfica.',
+        '<b>Contradominio</b>: Aquino-Alfaro lo usa como <b>imagen</b> y escribe «contradominio ' + M('f(x) = \\mathbb{R} - \\{1\\}') + '». Si se usa como <b>codominio</b>, sería ' + M('\\mathbb{R}') + '. La diferencia es justamente el valor ' + M('y = 1') + ', que está en el codominio pero no en el rango.'
+      ]
+    };
+    function tabla() {
+      return X.htable(['Término', 'Qué es', 'Ejemplo 1', 'Ejemplo 2'], [
+        ['Dominio', 'Conjunto de partida (entradas)', M('\\{-2,-1,0,1,2\\}'), M('\\mathbb{R} - \\{3\\}')],
+        ['Codominio', 'Conjunto de llegada declarado', M('\\{0,1,2,3,4\\}'), M('\\mathbb{R}')],
+        ['Rango o imagen', 'Valores que sí se obtienen', M('\\{0,1,4\\}'), M('\\mathbb{R} - \\{1\\}')],
+        ['Contradominio', 'Según el libro: codominio o imagen', M('\\{0,1,2,3,4\\}') + ' o ' + M('\\{0,1,4\\}'), M('\\mathbb{R}') + ' o ' + M('\\mathbb{R} - \\{1\\}')]]);
+    }
+    function dibuja(t) { if (cual === 'dis') dis(k, t); else rac(k, t); }
+    function muestra(animar) {
+      if (an) { an.stop(); an = null; }
+      et.textContent = 'Etapa ' + (k + 1) + ' de ' + N + ': ' + ETAPAS[k];
+      res.innerHTML = '<p class="mb-0">' + TXT[cual][k] + '</p>' + (k === N - 1 ? tabla() : ''); Util.tex(res);
+      if (animar) an = X.anima(k === 0 ? 1400 : 700, dibuja, function () { an = null; }); else dibuja(1);
+      $('[data-accion="prev"]', raiz).disabled = k === 0; $('[data-accion="next"]', raiz).disabled = k === N - 1;
+    }
+    function parar() { if (timer) { clearInterval(timer); timer = null; } }
+    $$('.sel-dcc [data-e]', raiz).forEach(function (b) { b.addEventListener('click', function () { parar(); cual = b.getAttribute('data-e'); k = 0; $$('.sel-dcc [data-e]', raiz).forEach(function (o) { o.classList.toggle('btn-lab--sec', o !== b); o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); muestra(true); }); });
+    $('[data-accion="prev"]', raiz).addEventListener('click', function () { parar(); if (k > 0) { k--; muestra(true); } });
+    $('[data-accion="next"]', raiz).addEventListener('click', function () { parar(); if (k < N - 1) { k++; muestra(true); } });
+    $('[data-accion="play"]', raiz).addEventListener('click', function () { parar(); k = 0; muestra(true); timer = setInterval(function () { if (k >= N - 1) return parar(); k++; muestra(true); }, Util.reduceMotion ? 600 : 3200); });
+    muestra(false);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    [labTL, labSag, labVert, ejPares, labReg, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (g) { try { g(); } catch (e) { console.error(e); } });
+    [labTL, labSag, labVert, labDcc, ejPares, labReg, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (g) { try { g(); } catch (e) { console.error(e); } });
   });
 })();

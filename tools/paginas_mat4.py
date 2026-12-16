@@ -35,6 +35,11 @@ def mth(ruta, nombre):
 
 
 FUNC = mth('HistTopics/Functions/', '«The function concept»')
+DOERR = ('Doerr, A. y Levasseur, K. ' + enlace('https://espanol.libretexts.org/Bookshelves/Matematicas/Combinatoria_y_Matematicas_Discretas/Estructuras_Discretas_Aplicadas_(Doerr_y_Levasseur)/07%3A_Funciones/7.01%3A_Definici%C3%B3n_y_notaci%C3%B3n',
+         '<i>Estructuras discretas aplicadas</i>, 7.1 «Definición y notación», ejemplo 1') + '. LibreTexts Español (CC BY-NC-SA).')
+AQUINO = ('Aquino-Alfaro, J. R. (2024). ' + enlace('https://repository.uaeh.edu.mx/revistas/index.php/prepa2/article/view/11987', '«Dominio y contradominio de una función racional»')
+          + '. <i>Logos, Boletín Científico de la Escuela Preparatoria No. 2</i>, UAEH, 11(21), 7–8.')
+DEFCD = 'Pérez Porto, J. y Gardey, A. ' + enlace('https://definicion.de/contradominio/', '«Contradominio»') + '. <i>Definicion.de</i> (actualizado en 2022).'
 INEGI = ('INEGI, Censos de Población y Vivienda 1950–2020, en SEMARNAT. ' + enlace('https://apps1.semarnat.gob.mx:8443/dgeia/indicadores_verdes19/indicadores/archivos/pdf/01_contexto/indicadores/CSE_1.1.1.pdf',
          'Indicador CSE 1.1.1 «Población total»') + '. Consultado en diciembre de 2026.')
 
@@ -53,6 +58,7 @@ F_FUN = ('Relación y función', [
     fx(r'f:A\to B', 'Función de A (conjunto de partida) en B (codominio)'),
     fx(r'\text{Dom}(f)=A,\qquad \text{Ran}(f)=\{\,f(x)\mid x\in A\,\}\subseteq B', 'Dominio, rango y codominio'),
     fx(r'(x,y_1),\,(x,y_2)\in f\ \Rightarrow\ y_1=y_2', 'Condición de función: cada x tiene una sola imagen'),
+    fx(r'\text{Codominio}=B\ (\text{conjunto de llegada});\qquad \text{Rango}=\text{imagen}\subseteq B', '«Contradominio»: unos libros lo usan por codominio y otros por imagen; revisa la convención'),
 ])
 F_POL = ('Función polinomial', [
     fx(r'f(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0,\quad a_n\neq0', 'Grado n (natural), coeficiente principal aₙ, término independiente a₀'),
@@ -107,7 +113,14 @@ def p11():
           + tarjetas(
               tarjeta('def', 'Dominio, codominio y rango', '<ul class="mb-0"><li><b>Dominio</b>: los valores de entrada (primeras componentes).</li><li><b>Codominio</b>: el conjunto de llegada que se declara, ' + tex('B') + '.</li><li><b>Rango</b> (imagen): los valores que <b>de verdad</b> se obtienen. Siempre ' + tex(r'\text{Ran}\subseteq B') + ', y puede ser más pequeño.</li></ul>', os_('os12', '1.2 «Dominio y rango»')),
               tarjeta('def', 'Regla de correspondencia', '<p class="mb-0">Es la instrucción que dice cómo se obtiene la imagen: con una expresión (' + tex('f(x)=2x+1') + '), una tabla, un diagrama o una frase («a cada estudiante, su número de cuenta»).</p>'),
+              tarjeta('alerta', '«Contradominio»: una palabra con dos usos', '<p class="mb-1">En los libros en español aparece también la palabra <b>contradominio</b>, pero no todos la usan igual:</p><ul class="mb-1"><li>Como sinónimo de <b>codominio</b> (conjunto de llegada): «el contradominio es el conjunto de llegada, e incluye la imagen» (Definicion.de).</li><li>Como sinónimo de <b>imagen</b> o rango: «contradominio o imagen», y para ' + tex(r'y=\tfrac{x+2}{x-3}') + ' se obtiene «contradominio ' + tex(r'=\mathbb{R}-\{1\}') + '» (Aquino-Alfaro, UAEH).</li></ul><p class="mb-0">Cuando leas «contradominio», revisa si se refiere a todo el conjunto de llegada o solo a los valores que se alcanzan. En esta página: <b>codominio</b> = conjunto de llegada y <b>rango</b> = imagen.</p>', DEFCD + ' ' + AQUINO),
           )
+          + explora('lab-dcc', 'Explora: dominio, codominio y contradominio en dos ejemplos (animación)',
+                    '<p>Elige un ejemplo y avanza por las etapas del análisis. Cada etapa ilumina en la figura el conjunto del que se habla.</p>'
+                    + '<div class="d-flex flex-wrap gap-2 mb-2 sel-dcc" role="group" aria-label="Ejemplo"><button type="button" class="btn-lab" data-e="dis" aria-pressed="true">Ejemplo 1: s(x) = x² en conjuntos finitos</button><button type="button" class="btn-lab btn-lab--sec" data-e="rac" aria-pressed="false">Ejemplo 2: y = (x + 2)/(x − 3)</button></div>'
+                    + svg('Figura del ejemplo con el dominio, el codominio y el rango resaltados', '0 0 640 320')
+                    + btns(('prev', '◀ Anterior', 1), ('next', 'Siguiente ▶'), ('play', '⏵ Reproducir el análisis', 1))
+                    + '<p class="small text-muted mb-1 dcc-etapa" aria-live="polite"></p><div class="mx-resumen" aria-live="polite"></div>')
           + ejemplo('ej-pares', 'Ejemplo interactivo: dominio, rango y codominio de una relación',
                     '<b>Propuesta inicial:</b> la relación ' + tex(r'\{(1,2),(2,4),(3,2),(4,8)\}') + ' con codominio ' + tex(r'B=\{1,2,\ldots,8\}') + '. Escribe tus pares (enteros) y tu codominio.',
                     [campo('pares', 'Pares (x, y)', '(1,2), (2,4), (3,2), (4,8)', ancho='20rem'), campo('cod', 'Codominio B (lista)', '1, 2, 3, 4, 5, 6, 7, 8', ancho='16rem')],
@@ -125,7 +138,7 @@ def p11():
               + leccion('a2', '2. Definición', C2, '2', b2, apr=2, small='La prueba de la recta vertical', codigo=ap(1, 2))
               + leccion('a3', '3. Dominio y rango', C3, '3', b3, apr=3, small='Dominio, codominio, rango y regla', codigo=ap(1, 3))
               + leccion('a4', '4. Registros', C4, '4', b4, apr=4, small='Verbal, algebraico, tabular, sagital y gráfico', codigo=ap(1, 4))
-              + ejercicios() + fuentes([PROG, FUNC, os_('os11', '1.1 «Funciones y notación de funciones»'), os_('os12', '1.2 «Dominio y rango»'), PLANTILLA]))
+              + ejercicios() + fuentes([PROG, FUNC, os_('os11', '1.1 «Funciones y notación de funciones»'), os_('os12', '1.2 «Dominio y rango»'), DOERR, AQUINO, DEFCD, PLANTILLA]))
     return pag(1, 1, 'relacion-funcion-dominio-codominio-y-rango', '1.1 Relación, función, dominio, codominio y rango', tex(r'f:A\to B'), 'f de A en B', cuerpo, [F_FUN])
 
 
