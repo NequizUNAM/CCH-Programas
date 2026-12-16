@@ -738,3 +738,157 @@
 
   document.addEventListener('DOMContentLoaded', function () { labMapa(); labClasif(); labContar(); labSucesor(); axiomas(); labMedir(); labCero(); labFalta(); labNivel(); labSub(); labDiv(); });
 })();
+
+/* ===== AMPLIACIÓN · Aprendizajes 4 (𝕀), 5 (ℝ) y 6 (m.c.m. y M.C.D.) + banco de ejercicios =====
+   Usa js/labs/motor-mat.js (window.MX). Ejemplos en localStorage; ejercicios sin guardar. */
+(function () {
+  'use strict';
+  var X = window.MX; if (!X) return;
+  var Q = X.Q, M = X.M, MD = X.MD, $ = X.$, el = X.el, R = X.R;
+
+  /* raíz entera exacta con BigInt: ⌊√N⌋ */
+  function isqrt(N) { if (N < 2n) return N; var x = BigInt(Math.floor(Math.sqrt(Number(N)))); while (x * x > N) x--; while ((x + 1n) * (x + 1n) <= N) x++; return x; }
+  function trunc(n, j) { var s = isqrt(BigInt(n) * 10n ** BigInt(2 * j)).toString(); if (j === 0) return s; s = s.padStart(j + 1, '0'); return s.slice(0, -j) + '.' + s.slice(-j); }
+
+  /* ---------- A4 · intervalos encajados ---------- */
+  function labRaiz2() {
+    var raiz = $('#lab-raiz2'); if (!raiz) return;
+    var svg = $('svg.mx-fig', raiz), res = $('.mx-resumen', raiz);
+    X.sliders($('.ctl', raiz), [['n', 'Radicando n', 2, 30, 1, 2], ['k', 'Cifras decimales', 0, 5, 1, 3]], function (o) {
+      var n = o.n, K = o.k, r = Math.sqrt(n), x0 = 60, W = 560; X.clear(svg);
+      svg.setAttribute('viewBox', '0 0 640 ' + (30 + (K + 1) * 44));
+      for (var j = 0; j <= K; j++) {
+        var lo = +trunc(n, j), st = Math.pow(10, -j), y = 24 + j * 44, a = j === 0 ? Math.floor(r) - 0 : lo, b = a + st;
+        el('text', { x: 6, y: y + 5, class: 'mx-tick', text: j === 0 ? 'enteros' : j + (j === 1 ? ' cifra' : ' cifras') }, svg);
+        el('line', { x1: x0, x2: x0 + W, y1: y, y2: y, class: 'mx-ax' }, svg);
+        for (var t = 0; t <= 10; t++) { var xx = x0 + W * t / 10; el('line', { x1: xx, x2: xx, y1: y - 5, y2: y + 5, stroke: '#334155', 'stroke-width': t % 10 ? 1 : 1.6 }, svg); }
+        if (j < K) { var sub = +trunc(n, j + 1), t0 = Math.round((sub - a) / st * 10); el('rect', { x: x0 + W * t0 / 10, y: y - 7, width: W / 10, height: 14, fill: '#BF360C', 'fill-opacity': 0.25, stroke: '#BF360C', class: 'mx-in-ani' }, svg); }
+        var px = x0 + W * (r - a) / st; el('circle', { cx: px, cy: y, r: 5, fill: '#BF360C', class: 'mx-in-ani' }, svg);
+        el('text', { x: x0, y: y + 20, 'text-anchor': 'middle', class: 'mx-tick', text: X.fmt(a, j) }, svg);
+        el('text', { x: x0 + W, y: y + 20, 'text-anchor': 'middle', class: 'mx-tick', text: X.fmt(b, j) }, svg);
+      }
+      var cuad = Math.round(r) * Math.round(r) === n, aK = trunc(n, K), bK = (+aK + Math.pow(10, -K)).toFixed(K);
+      res.innerHTML = cuad ? M('\\sqrt{' + n + '} = ' + Math.round(r)) + ' es <b>exacta</b>: ' + n + ' es cuadrado perfecto, así que la raíz es racional (de hecho natural).'
+        : MD(aK + '^2 = ' + X.fmt(aK * aK, 2 * K) + ' \\;<\\; ' + n + ' \\;<\\; ' + bK + '^2 = ' + X.fmt(bK * bK, 2 * K)) + 'Por eso ' + M(aK + ' < \\sqrt{' + n + '} < ' + bK) + '. La sombra coral es el décimo donde cae la raíz en el siguiente nivel; el proceso nunca termina ni se vuelve periódico.';
+      Util.tex(res);
+    });
+  }
+  /* ---------- A4 · EJ: ¿√n racional? ---------- */
+  function ejIrr() {
+    X.ejemplo({
+      raiz: '#ej-irr', id: 'MAT1-U1-T01-EJ10', propuesta: { n: '2', d: '4' },
+      validar: function (v) { var n = +v.n, d = +v.d; if (!Number.isInteger(n) || n < 1 || n > 100000) return 'Escribe un número natural de 1 a 100 000.'; if (!Number.isInteger(d) || d < 1 || d > 6) return 'Las cifras decimales van de 1 a 6.'; return null; },
+      preparar: function (v) { var n = +v.n; return { n: n, d: +v.d, k: Math.floor(Math.sqrt(n)), cuad: Math.pow(Math.round(Math.sqrt(n)), 2) === n }; },
+      resumen: function (v) { return MD(v.cuad ? '\\sqrt{' + v.n + '} = ' + X.C('sol', String(Math.round(Math.sqrt(v.n)))) + '\\in\\mathbb{Q}' : '\\sqrt{' + v.n + '} \\approx ' + X.C('sol', trunc(v.n, v.d) + '\\ldots') + '\\in\\mathbb{I}'); },
+      pasos: function (v) {
+        var n = v.n, k = v.k, P = [];
+        P.push(['Cuadrados perfectos', M(k + '^2 = ' + k * k) + (v.cuad ? ' = ' + n : ' < ' + n + ' < ' + M((k + 1) + '^2 = ' + (k + 1) * (k + 1))) + (v.cuad ? '' : ': la raíz está entre ' + k + ' y ' + (k + 1) + '.')]);
+        if (v.cuad) { P.push(['Conclusión', '<div class="tarjeta tarjeta--ej">' + n + ' es cuadrado perfecto: ' + M('\\sqrt{' + n + '} = ' + k) + '. Es <b>racional</b> (y natural).</div>']); return P; }
+        var f = X.primeFactors(n), c = {}; f.forEach(function (p) { c[p] = (c[p] || 0) + 1; }); var impar = Object.keys(c).filter(function (p) { return c[p] % 2; });
+        P.push(['Factorización', M(n + ' = ' + X.pfTex(n)) + '. El primo ' + M(impar[0]) + ' aparece un número <b>impar</b> de veces, así que ' + n + ' no es cuadrado de ningún entero.']);
+        P.push(['Propiedad', 'La raíz cuadrada de un natural que no es cuadrado perfecto es <b>irracional</b>: no existe fracción ' + M('\\tfrac{p}{q}') + ' con ' + M('\\left(\\tfrac{p}{q}\\right)^2 = ' + n) + '.']);
+        var filas = []; for (var j = 1; j <= v.d; j++) { var a = trunc(n, j), b = (+a + Math.pow(10, -j)).toFixed(j); filas.push([j, M(a + '^2 = ' + X.fmt(a * a, 2 * j)), M(b + '^2 = ' + X.fmt(b * b, 2 * j))]); }
+        P.push(['Aproximaciones', 'Cada cifra encierra a la raíz:' + X.htable(['Cifras', 'Por debajo', 'Por encima'], filas)]);
+        P.push(['Conclusión', '<div class="tarjeta tarjeta--ej">' + M('\\sqrt{' + n + '} = ' + trunc(n, v.d) + '\\ldots') + ': su decimal no termina ni se repite; es <b>irracional</b>. ' + M(trunc(n, v.d)) + ' es solo una aproximación racional.</div>']);
+        return P;
+      }
+    });
+  }
+
+  /* ---------- A5 · EJ: clasificar reales ---------- */
+  function cuadradoQ(q) { var a = Math.round(Math.sqrt(q[0])), b = Math.round(Math.sqrt(q[1])); return q[0] >= 0 && a * a === q[0] && b * b === q[1]; }
+  function analiza(s) {
+    var t = s.trim().replace(/sqrt/gi, '√').replace(/pi/gi, 'π'), v = X.parseNum(t);
+    if (v === null) { if (/√\(?-/.test(t)) return { err: '«' + s + '» no es real: no existe raíz cuadrada real de un negativo.' }; return { err: '«' + X.esc(s) + '» no se pudo leer.' }; }
+    var irr = /π/.test(t), re = /√\(?(\d*\.?\d+(?:\/\d+)?)\)?/g, m;
+    while ((m = re.exec(t))) { var q = Q.parse(m[1]); if (q && !cuadradoQ(q)) irr = true; }
+    var q2 = irr ? null : (Q.parse(t) || X.toFrac(v, 10000)), set = irr ? 'I' : q2 && q2[1] === 1 ? (q2[0] >= 1 ? 'N' : 'Z') : 'Q';
+    var tx = t.replace(/√\(?(\d*\.?\d+)\)?/g, '\\sqrt{$1}').replace(/π/g, '\\pi ').replace(/(\\sqrt\{[^}]+\}|\\pi )\/(\d+)/g, '\\tfrac{$1}{$2}').replace(/(\d+)\/(\d+)/g, '\\tfrac{$1}{$2}');
+    return { s: s.trim(), v: v, set: set, tex: tx, q: q2 };
+  }
+  var SET = { N: ['ℕ natural', '#1565C0'], Z: ['ℤ entero', '#00838F'], Q: ['ℚ racional', '#2E7D32'], I: ['𝕀 irracional', '#BF360C'] };
+  function ejReales() {
+    X.ejemplo({
+      raiz: '#ej-reales', id: 'MAT1-U1-T01-EJ11', propuesta: { lista: '√2; 7/5; π/2; -1; 1.5' },
+      validar: function (v) { var it = v.lista.split(';').map(function (s) { return s.trim(); }).filter(Boolean); if (it.length < 2 || it.length > 8) return 'Escribe entre 2 y 8 números separados por punto y coma.'; for (var i = 0; i < it.length; i++) { var a = analiza(it[i]); if (a.err) return a.err; } return null; },
+      preparar: function (v) { var it = v.lista.split(';').map(function (s) { return s.trim(); }).filter(Boolean).map(analiza); return { it: it, ord: it.slice().sort(function (a, b) { return a.v - b.v; }) }; },
+      pasos: function (v) {
+        return [
+          ['Valor decimal', X.htable(['Número', 'Valor', '¿Por qué?'], v.it.map(function (o) { return [M(o.tex), M((o.set === 'I' ? '\\approx ' : '= ') + X.fmt(o.v, 5) + (o.set === 'I' ? '\\ldots' : '')), o.set === 'I' ? 'decimal infinito no periódico' : o.q ? 'es ' + M(Q.tex(o.q)) : 'cociente de enteros']; }))],
+          ['Conjunto más pequeño', v.it.map(function (o) { return '<span class="chipx" style="--c:' + SET[o.set][1] + '">' + M(o.tex) + '&nbsp;∈ ' + SET[o.set][0] + '</span>'; }).join(' ') + '<p class="mb-0 mt-1"><small>Todos son <b>reales</b>. El 0 es entero (y natural solo si se usa la convención ℕ = {0, 1, 2, …}).</small></p>'],
+          ['Orden en la recta', MD(X.C('sol', v.ord.map(function (o) { return o.tex; }).join(' < ').replace(/</g, '<')))]
+        ];
+      },
+      dibujar: function (v, i, raiz) {
+        var svg = $('svg.mx-fig', raiz), vs = v.it.map(function (o) { return o.v; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), span = Math.max(hi - lo, 1), st = X.niceStep(span * 1.3);
+        var rr = X.recta(svg, { W: 640, H: 190, x0: Math.floor((lo - span * 0.15) / st) * st, x1: Math.ceil((hi + span * 0.15) / st) * st, step: st, lstep: st * 2, y: 95 });
+        v.ord.forEach(function (o, k) { var x = rr.sx(o.v), up = k % 2 === 0, far = k % 4 >= 2 ? 24 : 0, c = SET[o.set][1], g = el('g', { class: 'mx-in-ani' }, svg);
+          el('line', { x1: x, x2: x, y1: rr.y + (up ? -8 : 8), y2: rr.y + (up ? -26 - far : 30 + far), stroke: c, 'stroke-width': 1.5 }, g);
+          el('circle', { cx: x, cy: rr.y, r: 7, fill: c, stroke: '#fff', 'stroke-width': 2 }, g);
+          el('text', { x: x, y: rr.y + (up ? -31 - far : 46 + far), 'text-anchor': 'middle', class: 'mx-lbl', fill: c, text: o.s }, g); });
+      }
+    });
+  }
+
+  /* ---------- A6 · EJ: Venn de factores primos + Euclides (de la plantilla) ---------- */
+  function ejMcd() {
+    X.ejemplo({
+      raiz: '#ej-mcd', id: 'MAT1-U1-T01-EJ12', propuesta: { a: '84', b: '120' },
+      validar: function (v) { var a = +v.a, b = +v.b; if (!Number.isInteger(a) || !Number.isInteger(b) || a < 2 || b < 2 || a > 9999 || b > 9999) return 'Escribe dos números naturales de 2 a 9999.'; return null; },
+      preparar: function (v) {
+        var a = +v.a, b = +v.b, fa = X.primeFactors(a), fb = X.primeFactors(b), com = [], ra = fa.slice(), rb = [];
+        fb.forEach(function (p) { var k = ra.indexOf(p); if (k >= 0) { com.push(p); ra.splice(k, 1); } else rb.push(p); });
+        var e = [], p = Math.max(a, b), q = Math.min(a, b); while (q) { e.push([p, q, Math.floor(p / q), p % q]); var t = p % q; p = q; q = t; }
+        return { a: a, b: b, com: com, ra: ra, rb: rb, g: X.gcd(a, b), l: X.lcm(a, b), eu: e };
+      },
+      resumen: function (v) { return MD('\\text{M.C.D.}(' + v.a + ',' + v.b + ') = ' + X.C('sol', String(v.g)) + '\\qquad \\text{m.c.m.}(' + v.a + ',' + v.b + ') = ' + X.C('sol', String(v.l))); },
+      pasos: function (v) {
+        return [
+          ['Factorización prima', MD(X.C('x', v.a + ' = ' + X.pfTex(v.a)) + '\\qquad ' + X.C('par', v.b + ' = ' + X.pfTex(v.b)))],
+          ['M.C.D. (intersección)', 'Factores <b>comunes</b> con su menor exponente: ' + M(X.C('sol', (v.com.join('\\cdot ') || '1') + ' = ' + v.g)) + (v.g === 1 ? ' — los números son <b>primos relativos</b> (coprimos).' : '')],
+          ['m.c.m. (unión)', '<b>Todos</b> los factores de la figura con su mayor exponente: ' + M(X.C('sol', v.ra.concat(v.com, v.rb).sort(function (p, q) { return p - q; }).join('\\cdot ') + ' = ' + v.l))],
+          ['Comprobación', M('\\text{M.C.D.}\\cdot\\text{m.c.m.} = ' + v.g + '\\cdot ' + v.l + ' = ' + v.g * v.l + ' = ' + v.a + '\\cdot ' + v.b)],
+          ['Algoritmo de Euclides', X.htable(['Dividendo', 'Divisor', 'Cociente', 'Residuo'], v.eu.map(function (r, i) { return i === v.eu.length - 1 ? [r[0], { v: r[1], c: 'hl' }, r[2], r[3]] : r; })) + '<small>El último divisor antes del residuo 0 es el M.C.D.: <b>' + v.g + '</b>.</small>'],
+          ['Interpretar', '<div class="tarjeta tarjeta--ej">Listones de ' + v.a + ' y ' + v.b + ' cm: trozos de <b>' + v.g + ' cm</b> (M.C.D.), ' + (v.a / v.g + v.b / v.g) + ' trozos en total. Alarmas cada ' + v.a + ' y ' + v.b + ' s: vuelven a coincidir a los <b>' + v.l + ' s</b> (m.c.m.).</div>']
+        ];
+      },
+      dibujar: function (v, i, raiz) {
+        var svg = $('svg.mx-fig', raiz); X.clear(svg);
+        el('circle', { cx: 250, cy: 128, r: 106, fill: '#1565C0', 'fill-opacity': 0.12, stroke: '#1565C0', 'stroke-width': 3 }, svg);
+        el('circle', { cx: 390, cy: 128, r: 106, fill: '#EF6C00', 'fill-opacity': 0.12, stroke: '#EF6C00', 'stroke-width': 3 }, svg);
+        el('text', { x: 170, y: 18, 'text-anchor': 'middle', class: 'mx-lbl', fill: '#1565C0', text: 'Factores de ' + v.a }, svg);
+        el('text', { x: 470, y: 18, 'text-anchor': 'middle', class: 'mx-lbl', fill: '#EF6C00', text: 'Factores de ' + v.b }, svg);
+        function poner(arr, cx, w, col) { var cols = Math.max(1, Math.ceil(Math.sqrt(arr.length))), filas = Math.ceil(arr.length / cols);
+          arr.forEach(function (p, k) { var r = Math.floor(k / cols), c = k % cols; el('text', { x: cx + (c - (cols - 1) / 2) * w, y: 134 + (r - (filas - 1) / 2) * 30, 'text-anchor': 'middle', class: 'mx-lbl mx-in-ani', fill: col, style: 'font-size:19px;animation-delay:' + k * 0.07 + 's', text: p }, svg); }); }
+        poner(v.ra, 180, 34, '#1565C0'); poner(v.com, 320, 32, '#880E4F'); poner(v.rb, 460, 34, '#EF6C00');
+        el('text', { x: 320, y: 255, 'text-anchor': 'middle', class: 'mx-tick', text: 'Centro (comunes) → M.C.D. = ' + v.g + '   ·   Toda la figura → m.c.m. = ' + v.l }, svg);
+      }
+    });
+  }
+
+  /* ---------- Banco de ejercicios del tema 1.1 ---------- */
+  var NUMS = [['7', 'N', 'Sirve para contar.'], ['0', 'Z', 'El 0 es entero; es natural solo con la convención ℕ = {0, 1, 2, …}.'], ['-4', 'Z', 'Es un entero negativo.'], ['\\frac{3}{5}', 'Q', 'Es cociente de dos enteros y no es entero.'],
+    ['-2.75', 'Q', 'Decimal finito: −2.75 = −11/4.'], ['0.\\overline{3}', 'Q', 'Decimal periódico: 0.333… = 1/3.'], ['\\sqrt{2}', 'I', 'No existe fracción cuyo cuadrado sea 2.'], ['\\pi', 'I', 'Su decimal no termina ni se repite.'],
+    ['\\sqrt{9}', 'N', '√9 = 3, que es natural.'], ['-\\frac{\\sqrt{16}}{2}', 'Z', '−√16/2 = −4/2 = −2, entero.'], ['1.010010001\\ldots', 'I', 'Sigue un patrón, pero ningún bloque se repite: no es periódico.'], ['\\frac{22}{7}', 'Q', 'Es racional; solo aproxima a π.']];
+  var NOM = { N: 'Naturales (ℕ)', Z: 'Enteros (ℤ)', Q: 'Racionales (ℚ)', I: 'Irracionales (𝕀)' };
+  var gens = [
+    function () { var x = R.pick(NUMS); return X.opcion('¿Cuál es el conjunto <b>más pequeño</b> (ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ, o bien 𝕀) al que pertenece ' + M(x[0]) + '?', NOM[x[1]], [NOM.N, NOM.Z, NOM.Q, NOM.I], [['Razonamiento', x[2]], ['Respuesta', NOM[x[1]]]]); },
+    function () { var n = R.pick([2, 3, 5, 6, 7, 8, 10, 12, 16, 25, 36, 49, 50, 64, 72, 81, 100]), c = Math.pow(Math.round(Math.sqrt(n)), 2) === n;
+      return X.opcion('¿' + M('\\sqrt{' + n + '}') + ' es racional o irracional?', c ? 'Racional' : 'Irracional', ['Racional', 'Irracional'], [['Cuadrados perfectos', c ? M(Math.sqrt(n) + '^2 = ' + n) + ': la raíz es exacta.' : M(Math.floor(Math.sqrt(n)) + '^2 < ' + n + ' < ' + (Math.floor(Math.sqrt(n)) + 1) + '^2') + ': no es cuadrado perfecto.'], ['Conclusión', c ? 'Racional (' + M('\\sqrt{' + n + '} = ' + Math.sqrt(n)) + ').' : 'Irracional: ' + M('\\sqrt{' + n + '} \\approx ' + X.fmt(Math.sqrt(n), 5) + '\\ldots')]]); },
+    function () { var g = R.pick([2, 3, 4, 5, 6, 8, 12]), a = g * R.pick([2, 3, 5, 7]), b = g * R.pick([3, 4, 5, 7, 9, 11]); if (a === b) b += g; var G = X.gcd(a, b), L = X.lcm(a, b);
+      return { enun: 'Calcula el máximo común divisor y el mínimo común múltiplo de ' + a + ' y ' + b + '.', campos: [{ et: 'M.C.D.', v: G }, { et: 'm.c.m.', v: L }],
+        resp: [['Factoriza', MD(a + ' = ' + X.pfTex(a) + '\\qquad ' + b + ' = ' + X.pfTex(b))], ['M.C.D.', 'Comunes, menor exponente: ' + M(X.pfTex(G) + ' = ' + G)], ['m.c.m.', 'Todos, mayor exponente: ' + M(X.pfTex(L) + ' = ' + L)], ['Comprobación', M(G + '\\cdot ' + L + ' = ' + a * b + ' = ' + a + '\\cdot ' + b)]] }; },
+    function () { if (Math.random() < 0.5) { var t = R.pick([[12, 18, 30], [8, 12, 20], [6, 10, 15], [15, 20, 25], [9, 12, 18]]), L = X.lcm(X.lcm(t[0], t[1]), t[2]);
+        return { enun: 'Tres semáforos cambian a verde cada ' + t.join(', ').replace(/, (\d+)$/, ' y $1') + ' segundos. Si acaban de coincidir, ¿dentro de cuántos segundos vuelven a coincidir?', campos: [{ et: 'Segundos', v: L }],
+          resp: [['¿m.c.m. o M.C.D.?', 'Se busca el primer tiempo que es <b>múltiplo</b> de los tres: el m.c.m.'], ['Factoriza', MD(t.map(function (x) { return x + ' = ' + X.pfTex(x); }).join(',\\quad '))], ['m.c.m.', M(X.pfTex(L) + ' = ' + L) + ' s']] }; }
+      var p = R.pick([[120, 84], [96, 72], [150, 90], [180, 126], [64, 40]]), G = X.gcd(p[0], p[1]);
+      return { enun: 'Dos listones de ' + p[0] + ' cm y ' + p[1] + ' cm se cortan en trozos iguales, lo más largos posible, sin que sobre material. ¿Cuánto mide cada trozo y cuántos salen?', campos: [{ et: 'Trozo (cm)', v: G }, { et: 'Trozos', v: (p[0] + p[1]) / G }],
+        resp: [['¿m.c.m. o M.C.D.?', 'La longitud debe <b>dividir</b> a ambas medidas y ser la mayor: el M.C.D.'], ['M.C.D.', M(p[0] + ' = ' + X.pfTex(p[0]) + ',\\ ' + p[1] + ' = ' + X.pfTex(p[1]) + '\\Rightarrow ' + G)], ['Trozos', M('\\tfrac{' + p[0] + '}{' + G + '} + \\tfrac{' + p[1] + '}{' + G + '} = ' + (p[0] + p[1]) / G)]] }; },
+    function () { var L = R.shuffle([['\\sqrt{2}', Math.SQRT2], ['\\tfrac{7}{5}', 1.4], ['1.42', 1.42], ['\\tfrac{\\pi}{2}', Math.PI / 2]]).slice(0, 3), o = L.slice().sort(function (a, b) { return a[1] - b[1]; }), txt = function (a) { return M(a.map(function (x) { return x[0]; }).join('<')); };
+      return X.opcion('Ordena de menor a mayor: ' + L.map(function (x) { return M(x[0]); }).join(', ') + '.', txt(o), [txt([o[2], o[1], o[0]]), txt([o[1], o[0], o[2]]), txt([o[0], o[2], o[1]])], [['Decimales', L.map(function (x) { return M(x[0] + '\\approx ' + X.fmt(x[1], 4)); }).join(', ')], ['Orden', txt(o)]]); }
+  ];
+
+  document.addEventListener('DOMContentLoaded', function () {
+    [labRaiz2, ejIrr, ejReales, ejMcd, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+  });
+})();

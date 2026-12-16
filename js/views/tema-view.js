@@ -27,6 +27,8 @@
       set('[data-tema-titulo]', t.numeracion + ' ' + t.titulo);
       document.querySelectorAll('[data-aprendizaje]').forEach(function (el) {
         var n = +el.getAttribute('data-aprendizaje'), a = t.aprendizajes.filter(function (x) { return x.numero === n; })[0];
+        /* aprendizaje compartido (celda combinada del programa): se busca en las demás temáticas de la unidad */
+        if (!a) u.temas.forEach(function (y) { y.aprendizajes.forEach(function (x) { if (x.numero === n && !a) a = x; }); });
         if (a) el.innerHTML = '<span class="aprendizaje__num">Aprendizaje ' + a.numero + '</span> ' + Util.esc(a.texto);
       });
       document.body.insertAdjacentHTML('beforeend', MODAL.render({ asig: asig.nombre, u: u, t: t }));
