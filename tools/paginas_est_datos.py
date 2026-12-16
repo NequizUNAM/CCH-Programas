@@ -1,0 +1,280 @@
+"""Configuración de las temáticas de Estadística y Probabilidad I y II (ver tools/paginas_est.py).
+
+Textos editoriales (hero, secciones nuevas) en español; los aprendizajes NO se copian aquí:
+los pinta js/views/tema-view.js desde data/asignaturas/est*.json (texto literal del programa).
+"""
+
+E1 = 'Estadística y Probabilidad I'
+E2 = 'Estadística y Probabilidad II'
+
+# ---------- fuentes reutilizables (verificadas) ----------
+F_PROG = 'Escuela Nacional Colegio de Ciencias y Humanidades (2024). <i>Programas de Estudio. Estadística y Probabilidad I y II</i>. Primera edición. UNAM.'
+F_OS = ('Illowsky, B. y Dean, S. (2022). <i>Introducción a la estadística</i>. OpenStax. '
+        '<a href="https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-introduccion" target="_blank" rel="noopener">openstax.org</a> (acceso libre, en español).')
+F_ST = 'Kunin, D., Guo, J., Devlin, T. D. y Xiang, D. <i>Seeing Theory: una introducción visual a la probabilidad y la estadística</i>. Brown University. <a href="https://seeing-theory.brown.edu/" target="_blank" rel="noopener">seeing-theory.brown.edu</a>.'
+F_OSB = 'Lane, D. M. (coord.). <i>Online Statistics Education: A Multimedia Course of Study</i>. Rice University. <a href="https://onlinestatbook.com/" target="_blank" rel="noopener">onlinestatbook.com</a>.'
+F_STURGES = 'Sturges, H. A. (1926). The choice of a class interval. <i>Journal of the American Statistical Association</i>, 21(153), 65–66.'
+F_TUKEY = 'Tukey, J. W. (1977). <i>Exploratory Data Analysis</i>. Addison-Wesley (diagrama de caja y cercas 1.5·RIC).'
+F_NIST = 'NIST/SEMATECH. <i>e-Handbook of Statistical Methods</i>. <a href="https://www.itl.nist.gov/div898/handbook/" target="_blank" rel="noopener">itl.nist.gov/div898/handbook</a>.'
+F_AULA = 'Nequiz Medina, P. E. Páginas del Aula Digital de Estadística (material de clase del autor), adaptadas a esta temática.'
+F_DAWSON = 'Dawson, R. J. M. (1995). The «Unusual Episode» Data Revisited. <i>Journal of Statistics Education</i>, 3(3). Datos del Titanic por clase y supervivencia (también en R, <code>datasets::Titanic</code>).'
+
+# ---------- piezas de marcado en el estilo de cada app ----------
+
+def leccion(id, head, titulo, small, cuerpo, manual=''):
+    """Sección con el estilo .lesson-card (apps frecuencias, amplitudes, correlación). head: clase de color h-1…h-7."""
+    m = f'<button class="btn btn-sm btn-light rounded-pill" {manual}><i class="bi bi-book-half me-1"></i>Manual</button>' if manual else ''
+    return (f'<section class="lesson mb-5" id="{id}"><div class="card lesson-card"><div class="lesson-head {head}"><div class="num">·</div>'
+            f'<div class="me-auto"><h2 class="h4 fw-bold mb-0">{titulo}</h2><small>{small}</small></div>{m}</div><div class="card-body">{cuerpo}</div></div></section>')
+
+
+def leccion_c(id, color, num, titulo, small, cuerpo):
+    """Sección con el estilo de cuartiles (.lesson-head.hc con --c)."""
+    return (f'<section class="lesson mb-5" id="{id}"><div class="card lesson-card"><div class="lesson-head hc" style="--c:{color}"><div class="num">{num}</div>'
+            f'<div><h2 class="h4 fw-bold mb-0">{titulo}</h2><small>{small}</small></div></div><div class="card-body">{cuerpo}</div></div></section>')
+
+
+def sec(id, g, titulo, nivel, cuerpo, man=''):
+    """Sección con el estilo de probabilidad, FDP y normal (.sec + .sec-h)."""
+    lv = {'Básico': 'lt1', 'Intermedio': 'lt2', 'Avanzado': 'lt3'}.get(nivel, 'lt4')
+    mb = f'<button class="btn btn-sm btn-warning rounded-pill fw-bold ms-auto manb" data-man="{man}"><i class="bi bi-book-half me-1"></i>Manual</button>' if man else ''
+    return (f'<section class="sec" id="{id}" data-g="{g}" data-s="{titulo}"><div class="sec-h"><span class="num">0</span><h2>{titulo}</h2>'
+            f'<span class="lvtag {lv}">{nivel}</span>{mb}</div>{cuerpo}</section>')
+
+
+def btn(txt, icon, cls='btn-outline-light', attrs=''):
+    return f'<button type="button" class="btn {cls} rounded-pill px-4 fw-semibold mb-1" {attrs}><i class="bi {icon} me-1"></i>{txt}</button>'
+
+
+def lnk(txt, icon, href, cls='btn-outline-light', attrs=''):
+    return f'<a class="btn {cls} rounded-pill px-4 fw-semibold mb-1" href="{href}" {attrs}><i class="bi {icon} me-1"></i>{txt}</a>'
+
+
+SYM_PROB = [('🎲', 'left:6%;top:18%;font-size:4.5rem'), ('🪙', 'left:20%;bottom:6%;font-size:3.5rem;animation-delay:1s'), ('Ω', 'right:8%;top:14%;font-size:4rem;animation-delay:2s'), ('P(A)', 'right:22%;bottom:8%;font-size:3.2rem;animation-delay:3s')]
+SYM_FDP = [('🪙', 'left:6%;top:18%;font-size:4.5rem'), ('Σ p(x)=1', 'left:20%;bottom:6%;font-size:3.2rem;animation-delay:1s'), ('🎲', 'right:8%;top:14%;font-size:4rem;animation-delay:2s'), ('E(X)', 'right:22%;bottom:8%;font-size:3.2rem;animation-delay:3s')]
+SYM_NOR = [('μ', 'left:6%;top:18%;font-size:4.5rem'), ('σ', 'left:20%;bottom:6%;font-size:3.4rem;animation-delay:1s'), ('Φ(z)', 'right:8%;top:14%;font-size:4rem;animation-delay:2s'), ('∫ f(x)dx', 'right:22%;bottom:8%;font-size:3.2rem;animation-delay:3s')]
+
+# ===================================================================================
+#  Secciones nuevas para las apps (contenido que pide el programa y no estaba en el material)
+# ===================================================================================
+
+TIPOS_VAR = leccion('sv', 'h-3', 'Tipos de variables', 'Cualitativas (nominal, ordinal) y cuantitativas (discreta, continua): clasifica y comprueba', '''
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="tip-box s-amp h-100"><b><i class="bi bi-chat-quote-fill me-1"></i>Definiciones.</b>
+    Una <b>variable estadística</b> es una característica de los elementos de la población que puede tomar distintos valores.
+    Es <b>cualitativa</b> (categórica) si sus valores son categorías o etiquetas, y <b>cuantitativa</b> (numérica) si sus valores son números con los que tiene sentido operar.
+    <ul class="mb-0 mt-2 small"><li><b>Nominal:</b> categorías sin orden (color, medio de transporte).</li><li><b>Ordinal:</b> categorías con un orden natural (talla CH, M, G; satisfacción).</li>
+    <li><b>Discreta:</b> resulta de <i>contar</i>; toma valores aislados (número de hermanos).</li><li><b>Continua:</b> resulta de <i>medir</i>; puede tomar cualquier valor de un intervalo (estatura, tiempo).</li></ul></div></div>
+  <div class="col-lg-6"><div class="viz-card"><div id="tv-arbol"></div></div><div class="small text-muted mt-1">Árbol de decisión: elige una variable y se ilumina el camino que lleva a su tipo.</div></div>
+</div>
+<div class="panel"><div class="d-flex flex-wrap align-items-center gap-2 mb-2"><b class="small"><i class="bi bi-hand-index-thumb me-1"></i>1. Elige una variable de la encuesta del grupo:</b><span class="small ms-auto" id="tv-score"></span></div>
+  <div class="d-flex flex-wrap gap-2 mb-3" id="tv-vars"></div>
+  <div class="small fw-bold mb-1">2. ¿De qué tipo es?</div><div class="d-flex flex-wrap gap-2 mb-2" id="tv-tipos"></div>
+  <div id="tv-fb" aria-live="polite"></div></div>
+<div class="row g-2 mt-2" id="tv-tablero"></div>
+<div class="tip-box s-volt small mt-3"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i><b>Cuidado:</b> que un dato se escriba con números no lo vuelve cuantitativo. El código postal o el número de cuenta son <b>etiquetas</b>: no tiene sentido sacar su promedio.</div>''')
+
+TABLA_CUAL = leccion('sq', 'h-1', 'Tabla de frecuencias para datos no agrupados', 'Variables cualitativas y discretas: cada valor (o categoría) es una fila', '''
+<div class="row g-3">
+  <div class="col-lg-5"><div class="panel h-100">
+    <label class="form-label small fw-semibold" for="tq-data"><i class="bi bi-pencil-square me-1"></i>Datos (separados por coma)</label>
+    <textarea id="tq-data" class="form-control" rows="5" spellcheck="false" style="font-family:'Courier New',monospace;font-size:.88rem"></textarea>
+    <div class="d-flex flex-wrap gap-2 mt-2" id="tq-pre"></div>
+    <label class="form-label small fw-semibold mt-3" for="tq-tipo">Tipo de variable</label>
+    <select id="tq-tipo" class="form-select form-select-sm"><option value="nom">Cualitativa nominal</option><option value="ord">Cualitativa ordinal</option><option value="dis">Cuantitativa discreta</option></select>
+    <div class="small text-muted mt-2" id="tq-nota"></div>
+    <button class="btn btn-sm btn-outline-dark rounded-pill mt-2" id="tq-anim"><i class="bi bi-play-fill me-1"></i>Animar tabla</button></div></div>
+  <div class="col-lg-7"><div class="table-responsive rounded-3 border"><table class="table table-bordered freq-table mb-0 est-ft" id="tq-tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <div class="col-legend"><span><i style="background:#1565C0"></i>f y f<sub>r</sub> (frecuencias)</span><span><i style="background:#1B7A3E"></i>F y F<sub>r</sub> (acumuladas)</span><span><i style="background:#C62828"></i>Totales</span></div>
+    <div id="tq-pasos" class="mt-2"></div></div>
+</div>''')
+
+CONCL = leccion('sc', 'h-5', 'Conclusiones e inferencias informales con una tabla', '¿Qué se puede afirmar con los datos y qué no? Argumenta y señala sesgos', '''
+<div class="tip-box s-ok mb-3"><b><i class="bi bi-lightbulb-fill me-1"></i>Plantilla para argumentar:</b> «Con base en la tabla, <i>[dato: frecuencia o porcentaje]</i>, es razonable pensar que <i>[conclusión]</i>; sin embargo, <i>[limitación: tamaño de la muestra, cómo se eligió, la pregunta, el momento]</i>.»</div>
+<div class="panel mb-3"><div class="fw-bold mb-1"><i class="bi bi-table me-1"></i>Situación</div><div id="ci-sit" class="small"></div></div>
+<div id="ci-items"></div>''')
+
+GRAF_CUAL = leccion('sb', 'h-4', 'Gráfica de barras y gráfica circular', 'Para variables cualitativas: la altura de la barra y el ángulo del sector son proporcionales a la frecuencia', '''
+<div class="row g-3">
+  <div class="col-lg-4"><div class="panel">
+    <div class="small fw-bold text-muted mb-2"><i class="bi bi-table me-1"></i>Categorías y frecuencias (edítalas)</div>
+    <div id="gb-ed"></div>
+    <div class="d-flex flex-wrap gap-2 mt-2" id="gb-pre"></div>
+    <div class="btn-group btn-group-sm w-100 mt-3" id="gb-modo"><button class="btn btn-outline-dark active" data-m="ambas">Ambas</button><button class="btn btn-outline-dark" data-m="barras">Barras</button><button class="btn btn-outline-dark" data-m="circ">Circular</button></div>
+    <button class="btn btn-sm btn-outline-primary rounded-pill mt-2" id="gb-play"><i class="bi bi-arrow-repeat me-1"></i>Repetir animación</button></div></div>
+  <div class="col-lg-8"><div class="row g-2"><div class="col-md-7" id="gb-wb"><div class="viz-card"><div id="gb-barras"></div></div></div><div class="col-md-5" id="gb-wc"><div class="viz-card"><div id="gb-circ"></div></div></div></div>
+    <div class="table-responsive rounded-3 border mt-2"><table class="table table-bordered freq-table mb-0 est-ft" id="gb-tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <div id="gb-paso" class="mt-2"></div></div>
+</div>''')
+
+GRAF_PUNTOS = leccion('sp', 'h-2', 'Gráfica de puntos', 'Cada dato es un punto que se apila sobre su valor: muestra la forma, el centro, los huecos y los valores atípicos', '''
+<div class="row g-3"><div class="col-lg-4"><div class="panel">
+  <label class="form-label small fw-semibold" for="gp-data">Datos cuantitativos (separados por coma)</label>
+  <textarea id="gp-data" class="form-control" rows="4" spellcheck="false" style="font-family:'Courier New',monospace;font-size:.88rem"></textarea>
+  <div class="d-flex flex-wrap gap-2 mt-2" id="gp-pre"></div>
+  <button class="btn btn-sm btn-outline-primary rounded-pill mt-2" id="gp-play"><i class="bi bi-play-fill me-1"></i>Apilar los puntos</button>
+  <div class="d-flex flex-wrap gap-2 mt-3" id="gp-kpi"></div></div></div>
+  <div class="col-lg-8"><div class="viz-card"><div id="gp-svg"></div></div><div class="tip-box s-amp small mt-2" id="gp-lect"></div></div></div>
+<div class="tip-box s-volt small mt-3"><i class="bi bi-signpost-2-fill text-warning me-1"></i>Cuando los datos son muchos o continuos se agrupan en clases y se usan el <a href="#s6" class="est-ir" style="--c:#2f9e44">histograma, el polígono y la ojiva</a> (más abajo).</div>''')
+
+CENTRO_DISP = leccion_c('sm', '#1864ab', '★', 'Tendencia central y dispersión con datos sin agrupar',
+                        'Media, mediana, moda, rango, varianza, desviación estándar y coeficiente de variación, paso a paso', '''
+<div class="row g-3">
+  <div class="col-lg-5"><div class="panel">
+    <label class="form-label small fw-semibold" for="cd-data"><i class="bi bi-pencil-square me-1"></i>Datos (separados por coma)</label>
+    <textarea id="cd-data" class="form-control" rows="3" spellcheck="false" style="font-family:'Courier New',monospace;font-size:.88rem"></textarea>
+    <div class="d-flex flex-wrap gap-2 mt-2" id="cd-pre"></div>
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-3"><span class="small fw-bold">Se calcula para…</span>
+      <div class="btn-group btn-group-sm" id="cd-pop"><button class="btn btn-outline-dark active" data-p="0">Muestra (n − 1)</button><button class="btn btn-outline-dark" data-p="1">Población (N)</button></div></div>
+    <div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" id="cd-atip"><label class="form-check-label small fw-semibold" for="cd-atip">Agregar un valor atípico</label></div>
+    <div class="d-flex flex-wrap gap-2 mt-3" id="cd-tiles"></div></div></div>
+  <div class="col-lg-7"><div class="viz-card"><div id="cd-svg"></div></div><div class="tip-box s-amp small mt-2" id="cd-eleg"></div></div>
+</div>
+<div class="row g-3 mt-1"><div class="col-lg-6"><div class="table-responsive rounded-3 border"><table class="table table-bordered freq-table mb-0 est-ft" id="cd-tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div></div>
+  <div class="col-lg-6" id="cd-pasos"></div></div>
+<h5 class="fw-bold mt-4" style="color:#7048e8"><i class="bi bi-arrow-left-right me-1"></i>Comparar la variabilidad cuando las medias son muy distintas</h5>
+<p class="small mb-2">La desviación estándar está en las unidades de los datos, así que no sirve para comparar colecciones de tamaños muy distintos. El <b>coeficiente de variación</b> mide la dispersión <i>relativa a la media</i>: $CV = \\frac{s}{\\bar{x}}\\cdot 100\\,\\%$.</p>
+<div class="d-flex flex-wrap gap-2 mb-2" id="cv-pre"></div>
+<div class="row g-3" id="cv-out"></div>''')
+
+ALEATORIO = sec('sD', 'b', 'Experimentos aleatorios y deterministas', 'Básico', '''
+<div class="intro-box"><b><i class="bi bi-shuffle text-warning me-1"></i>¿Se puede saber el resultado antes de hacerlo?</b> Un experimento es <b>determinista</b> si, en las mismas condiciones, siempre da el mismo resultado. Es <b>aleatorio</b> si se conocen los resultados posibles pero no se puede predecir cuál ocurrirá; al repetirlo muchas veces, sus frecuencias relativas se estabilizan (por eso se puede medir su probabilidad).</div>
+<div class="demo"><div class="demo-t"><i class="bi bi-arrow-repeat"></i>Repite el experimento y observa</div>
+  <div class="tabp" id="ad-tabs"></div><div class="row g-3"><div class="col-lg-6"><div id="ad-run"></div><div class="d-flex gap-2 flex-wrap mt-2"><button class="btn btn-sm btn-dark rounded-pill" id="ad-1"><i class="bi bi-play-fill"></i> Repetir 1 vez</button><button class="btn btn-sm btn-outline-dark rounded-pill" id="ad-10">Repetir 10 veces</button><button class="btn btn-sm btn-outline-secondary rounded-pill" id="ad-0">Borrar</button></div></div>
+  <div class="col-lg-6" id="ad-exp"></div></div></div>
+<div class="demo"><div class="demo-t"><i class="bi bi-ui-checks"></i>¿Aleatorio o determinista?</div><div class="small text-muted mb-2">Toca cada tarjeta y decide. Las respuestas se explican al instante.</div><div class="row g-2" id="ad-quiz"></div><div class="small fw-bold mt-2" id="ad-score"></div></div>''')
+
+AREA = sec('sU', 'b', 'La probabilidad como área bajo la curva', 'Básico', '''
+<div class="intro-box"><b><i class="bi bi-bounding-box text-warning me-1"></i>En una variable continua la probabilidad está en los intervalos.</b> Una <b>función de densidad</b> $f(x)\\ge 0$ encierra con el eje un área total igual a 1. La probabilidad de que $X$ caiga entre $a$ y $b$ es el <b>área bajo $f$ sobre $[a,b]$</b>. Un solo punto no tiene área: $P(X=c)=0$, por eso $P(a\\le X\\le b)=P(a&lt;X&lt;b)$.</div>
+<div class="demo"><div class="tabp" id="au-tabs"></div><div class="row g-3"><div class="col-lg-4">
+  <div class="small text-muted mb-2" id="au-ctx"></div>
+  <div class="rg">a <input type="range" min="0" max="10" step="0.1" value="2" data-au="a"><b id="au-av"></b></div>
+  <div class="rg">b <input type="range" min="0" max="10" step="0.1" value="5" data-au="b"><b id="au-bv"></b></div>
+  <button class="btn btn-sm btn-success rounded-pill w-100 fw-bold mt-2" id="au-cero"><i class="bi bi-arrows-collapse me-1"></i>Encoger el intervalo hasta un punto</button>
+  <div id="au-kpi" class="mt-2 d-flex flex-wrap gap-1"></div></div>
+  <div class="col-lg-8"><div id="au-chart"></div><div id="au-steps"></div></div></div></div>''')
+
+
+PAGINAS = {
+    # =============================== ESTADÍSTICA I ===============================
+    'e12': dict(app='amplitudes', asig=E1, codigo='EST1-U1-T02', archivo='materias/est1/u1-02-representacion-tabular.html', num='1.2',
+                titulo='Representación tabular', titulo_doc='Representación tabular', icono='bi-table', hero_mb='mb-4',
+                lead='Tipos de variables · tablas de distribución de frecuencias · amplitud de clase · intervalos abiertos y cerrados',
+                sub='Clasifica la variable, construye la tabla (con datos sin agrupar o en clases) y saca conclusiones de ella',
+                btns=[lnk('Tipos de variables', 'bi-tags-fill', '#sv', 'btn-warning'), lnk('Tabla de frecuencias', 'bi-table', '#s2', 'btn-info text-white'),
+                      btn('Intervalos', 'bi-record-circle', 'btn-outline-light', 'data-iv-open'), btn('Manual', 'bi-book-half', 'btn-outline-light', 'data-man="amplitud"')],
+                apr=[(8, [('sv', 'Tipos de variables')]), (9, [('sq', 'Datos sin agrupar'), ('s1', 'Límites y clases'), ('s2', 'Tabla en clases'), ('s4', 'Amplitud')]),
+                     (10, [('sc', 'Conclusiones'), ('s7', 'Ejercicios')])],
+                antes=[TIPOS_VAR, TABLA_CUAL], despues=[CONCL],
+                nav={'sv': 'Tipos de variables', 'sq': 'Datos sin agrupar', 'sc': 'Conclusiones'}, js='est1-u1-t02.js',
+                fuentes=[F_PROG, F_OS + ' Cap. 1 (tipos de datos) y cap. 2 (tablas de frecuencias).', F_STURGES, F_AULA + ' Página «Amplitudes de clase».']),
+
+    'e13': dict(app='frecuencias', asig=E1, codigo='EST1-U1-T03', archivo='materias/est1/u1-03-representacion-grafica.html', num='1.3',
+                titulo='Representación gráfica', titulo_doc='Representación gráfica', icono='bi-bar-chart-line-fill', hero_mb='mb-4',
+                lead='Barras · circular · puntos · histograma · polígono de frecuencias · ojiva',
+                sub='Elige la gráfica según el tipo de variable y lee en ella la forma, el centro y la dispersión de los datos',
+                btns=[lnk('Barras y circular', 'bi-pie-chart-fill', '#sb', 'btn-warning'), lnk('Histograma y ojiva', 'bi-bar-chart-steps', '#s6', 'btn-info text-white'),
+                      btn('Manual', 'bi-journal-bookmark-fill', 'btn-outline-light', 'data-manual="histo"')],
+                apr=[(11, [('sb', 'Barras y circular'), ('sp', 'Gráfica de puntos'), ('s1', 'Datos'), ('s3', 'Tabla'), ('s6', 'Histograma, polígono y ojiva')])],
+                antes=[GRAF_CUAL, GRAF_PUNTOS], nav={'sb': 'Barras y circular', 'sp': 'Puntos', 's6': 'Histograma y ojiva'}, js='est1-u1-t03.js',
+                notas=[dict(donde='Nota bajo «Aplicar Sturges»', dice='Sturges sugiere k ≈ 7; el k elegido es 9$.', debe='Sturges sugiere k ≈ 7; el k elegido es 9.',
+                            porque='Había un signo $ sin pareja: el renderizador de fórmulas lo mostraba como texto.')],
+                fuentes=[F_PROG, F_OS + ' Cap. 2 (gráficas de barras, histogramas, polígonos de frecuencias y ojivas).', F_STURGES, F_OSB, F_DAWSON + ' (preset «Titanic» de la gráfica de barras y circular).', F_TUKEY + ' (criterio de 1.5·RIC para marcar posibles atípicos en la gráfica de puntos).', F_AULA + ' Página «Distribución de frecuencias con datos agrupados».']),
+
+    'e14': dict(app='cuartiles', asig=E1, codigo='EST1-U1-T04', archivo='materias/est1/u1-04-medidas-estadisticas.html', num='1.4',
+                titulo='Medidas estadísticas', titulo_doc='Medidas estadísticas', icono='bi-bar-chart-steps', hero_mb='mb-4',
+                lead='Media, mediana y moda · rango, varianza, desviación estándar y CV · cuartiles, caja, deciles y percentiles · regla empírica',
+                sub='Calcula, interpreta y compara colecciones de datos para tomar decisiones',
+                btns=[lnk('Centro y dispersión', 'bi-bullseye', '#sm', 'btn-warning'), lnk('Diagrama de caja', 'bi-box', '#s5', 'btn-info text-white'),
+                      lnk('Regla empírica', 'bi-bell', '#s6'), btn('Formulario', 'bi-journal-richtext', 'btn-outline-light', 'data-form="1"')],
+                apr=[(12, [('sm', 'Centro y dispersión'), ('s2', 'Cuartiles'), ('s3', 'Deciles y percentiles'), ('st', 'Tabla interactiva')]),
+                     (13, [('sm', '¿Qué medida elegir?')]), (14, [('sm', 'Rango y desviación'), ('s5', 'Caja')]), (15, [('sm', 'Coeficiente de variación')]),
+                     (16, [('s7', 'Inferencias')]), (17, [('s6', 'Regla empírica')]), (18, [('s8', 'Comparar y decidir')])],
+                antes=[CENTRO_DISP], renumera=False, nav_nuevas=[('sm', '★ Centro y dispersión', 's1')], js='est1-u1-t04.js',
+                fuentes=[F_PROG, F_OS + ' Cap. 2 (medidas de centro, de dispersión y de posición).', F_TUKEY, F_NIST + ' Sección 1.3.5 (medidas de localización y escala).', F_AULA + ' Página «Cuartiles, percentiles y regla empírica».']),
+
+    'e23': dict(app='correlacion', asig=E1, codigo='EST1-U2-T03', archivo='materias/est1/u2-03-relacion-entre-dos-variables-cuantitativas.html', num='2.3',
+                titulo='Relación entre dos variables cuantitativas', titulo_doc='Relación entre dos variables cuantitativas', icono='bi-graph-up-arrow', hero_mb='mb-4',
+                lead='Diagrama de dispersión · covarianza · coeficiente de Pearson ($r$) · recta de regresión $Y = mx + b$',
+                sub='Escribe tus pares $(x, y)$, elige la fórmula y mira cómo se calcula cada columna',
+                btns=[btn('Teoremas y fundamentos', 'bi-mortarboard-fill', 'btn-warning', 'data-theo="1"'), btn('Formulario', 'bi-journal-richtext', 'btn-outline-light', 'data-form="1"'),
+                      btn('Elementos de correlación', 'bi-diagram-3', 'btn-info', 'data-modal="correlacion"'), btn('Recta Y = mx + b', 'bi-sliders', 'btn-success', 'data-modal="recta"')],
+                apr=[(6, [('s1', 'Datos y dispersión')]), (7, [('s1', 'Diagrama'), ('s6', 'Gráfica')]), (8, [('s6', 'Interpretación')]),
+                     (9, [('s3', 'Pearson r'), ('s1', 'Positiva / negativa / sin relación')]), (10, [('s4', 'Pendiente'), ('s5', 'Ordenada')]),
+                     (11, [('s6', 'Recta y residuos')]), (12, [('s6', 'Predicción')])],
+                notas=[dict(donde='Modal «Elementos de correlación», fila r ≈ 0', dice='Indica respectivamente poca o ninguna relación lineal…', debe='Indica poca o ninguna relación lineal…',
+                            porque='«Respectivamente» solo tiene sentido al emparejar dos listas; aquí sobraba.')],
+                fuentes=[F_PROG, F_OS + ' Cap. 12 (regresión lineal y correlación).', 'Anscombe, F. J. (1973). Graphs in statistical analysis. <i>The American Statistician</i>, 27(1), 17–21.', F_ST + ' Capítulo «Regression analysis».', F_AULA + ' Página «Correlación lineal».']),
+
+    'e31': dict(app='probabilidad', asig=E1, codigo='EST1-U3-T01', archivo='materias/est1/u3-01-la-probabilidad-y-su-objeto-de-estudio.html', num='3.1',
+                titulo='La probabilidad y su objeto de estudio', titulo_doc='La probabilidad y su objeto de estudio', icono='bi-dice-5-fill',
+                lead='Experimentos aleatorios y deterministas · probabilidad como medida · espacio muestral y eventos',
+                sub='Repite experimentos, observa cómo se estabilizan las frecuencias y construye el espacio muestral',
+                syms=SYM_PROB, secs=['sD', 's1', 's2', 'sE1'], grupo='Este tema (3.1)', nuevas=[ALEATORIO], nav_nuevas=[('sD', 'tema', 'Aleatorio o determinista')],
+                btns=[lnk('Empezar', 'bi-rocket-takeoff-fill', '#sD', 'btn-info'), btn('Manual de conceptos', 'bi-book-half', 'btn-warning fw-bold', 'data-man="espacio"')],
+                apr=[(1, [('sE1', 'Frecuencial: muchas repeticiones')]), (2, [('sD', 'Aleatorio vs determinista')]), (3, [('s2', 'Probabilidad de un evento')]), (4, [('s1', 'Espacio muestral'), ('s2', 'Eventos')])],
+                js='est1-u3-t01.js',
+                fuentes=[F_PROG, F_OS + ' Cap. 3 (terminología de probabilidad).', F_ST + ' Capítulo «Basic probability».', F_AULA + ' Página «Probabilidad».']),
+
+    'e32': dict(app='probabilidad', asig=E1, codigo='EST1-U3-T02', archivo='materias/est1/u3-02-enfoques-de-la-probabilidad.html', num='3.2',
+                titulo='Enfoques de la probabilidad', titulo_doc='Enfoques de la probabilidad', icono='bi-signpost-split-fill',
+                lead='Clásico · frecuencial · subjetivo', sub='¿De dónde sale un número de probabilidad? Contar, repetir o creer con información',
+                syms=SYM_PROB, secs=['sE1', 's2'], grupo='Este tema (3.2)',
+                btns=[lnk('Enfoques', 'bi-signpost-split-fill', '#sE1', 'btn-info'), btn('Manual de conceptos', 'bi-book-half', 'btn-warning fw-bold', 'data-man="enfoques"')],
+                apr=[(5, [('sE1', 'Clásico (urnas)'), ('s2', 'Eventos y probabilidad clásica')]), (6, [('sE1', 'Frecuencial: simulador')]), (7, [('sE1', 'Dos monedas: ¿cuál Ω?')]), (8, [('sE1', 'Subjetivo')])],
+                fuentes=[F_PROG, F_OS + ' Cap. 3.', F_ST + ' Capítulo «Basic probability» (ley de los grandes números).', F_AULA + ' Página «Probabilidad».']),
+
+    'e33': dict(app='probabilidad', asig=E1, codigo='EST1-U3-T03', archivo='materias/est1/u3-03-calculo-de-la-probabilidad-de-eventos-simples-y-compuestos.html', num='3.3',
+                titulo='Cálculo de la probabilidad de eventos simples y compuestos', titulo_doc='Eventos simples y compuestos', icono='bi-intersect',
+                lead='Conteo directo · complemento · unión · eventos mutuamente excluyentes y regla de la suma',
+                sub='Construye eventos con unión, intersección y complemento y calcula su probabilidad con tablas, árboles y Venn',
+                syms=SYM_PROB, secs=['s2', 'sE2', 's5', 's3', 's4', 's6'], grupo='Este tema (3.3)',
+                btns=[lnk('Tablas de contingencia', 'bi-table', '#sE2', 'btn-info'), lnk('Venn', 'bi-circle-half', '#s5'), btn('Manual de conceptos', 'bi-book-half', 'btn-warning fw-bold', 'data-man="union"')],
+                apr=[(9, [('s2', 'Eventos'), ('s5', 'Venn: ∪, ∩ y complemento'), ('s6', 'Compuestos')]), (10, [('sE2', 'Tabla de contingencia'), ('s3', 'Árbol'), ('s4', 'Conteo')]), (11, [('sE2', 'Excluyentes y regla de la suma'), ('s5', 'Venn')])],
+                fuentes=[F_PROG, F_OS + ' Cap. 3 (reglas de la suma y del complemento; tablas de contingencia).', F_AULA + ' Página «Probabilidad».']),
+
+    'e34': dict(app='probabilidad', asig=E1, codigo='EST1-U3-T04', archivo='materias/est1/u3-04-probabilidad-condicional-y-de-eventos-independientes.html', num='3.4',
+                titulo='Probabilidad condicional y de eventos independientes', titulo_doc='Probabilidad condicional e independencia', icono='bi-diagram-2-fill',
+                lead='Reducción del espacio muestral · probabilidad condicional y conjunta · regla del producto · independencia',
+                sub='Cuando ya sabes algo, el espacio muestral se reduce: calcula P(A | B) con tablas, Venn y árboles',
+                syms=SYM_PROB, secs=['sE2', 's5', 's3', 'sI', 's7'], grupo='Este tema (3.4)',
+                btns=[lnk('Tabla de contingencia', 'bi-table', '#sE2', 'btn-info'), lnk('Independencia', 'bi-puzzle-fill', '#sI'), btn('Manual de conceptos', 'bi-book-half', 'btn-warning fw-bold', 'data-man="condicional"')],
+                apr=[(12, [('sE2', 'Condicional en la tabla (X | Y)'), ('s5', 'Venn')]), (13, [('sE2', 'X | Y'), ('s7', 'Condicional y Bayes')]), (14, [('s3', 'Árbol: producto por rama'), ('sE2', 'X ∩ Y')]),
+                     (15, [('sI', 'Independencia y paradojas')])],
+                fuentes=[F_PROG, F_OS + ' Cap. 3 (eventos independientes, regla de la multiplicación, probabilidad condicional).', F_ST + ' Capítulo «Compound probability».', F_AULA + ' Página «Probabilidad».']),
+
+    # =============================== ESTADÍSTICA II ===============================
+    'f11': dict(app='fdp', asig=E2, codigo='EST2-U1-T01', archivo='materias/est2/u1-01-variables-aleatorias-discretas-y-sus-distribuciones.html', num='1.1',
+                titulo='Variables aleatorias discretas y sus distribuciones de probabilidad', titulo_doc='Variables aleatorias discretas', icono='bi-bar-chart-line-fill',
+                lead='Árbol · espacio muestral · variable aleatoria · FDP · acumulada · esperanza · varianza y desviación estándar',
+                sub='Del enunciado a la tabla, con fracciones exactas y paso a paso',
+                syms=SYM_FDP, secs=['s1', 's2', 's3', 's4', 's5', 's6', 's9'], grupo='Este tema (1.1)',
+                btns=[lnk('Resolver un problema', 'bi-rocket-takeoff-fill', '#s1', 'btn-info'), lnk('Esperanza', 'bi-bullseye', '#s5'), btn('Manual de teoremas', 'bi-book-half', 'btn-warning fw-bold', 'data-man="fdp"')],
+                apr=[(1, [('s1', 'Problema guiado'), ('s2', '¿Qué es una V.A.?'), ('s3', 'Condiciones de una FDP')]), (2, [('s5', 'Simulador de jugadas')]),
+                     (3, [('s5', 'Esperanza'), ('s6', 'Varianza y σ'), ('s9', 'Práctica')])],
+                fuentes=[F_PROG, F_OS + ' Cap. 4 (variables aleatorias discretas).', F_ST + ' Capítulo «Probability distributions».', F_AULA + ' Página «Función de distribución de probabilidad».']),
+
+    'f13': dict(app='normal', asig=E2, codigo='EST2-U1-T03', archivo='materias/est2/u1-03-variables-aleatorias-continuas-y-sus-funciones-de-densidad.html', num='1.3',
+                titulo='Variables aleatorias continuas y sus funciones de densidad', titulo_doc='Variables aleatorias continuas', icono='bi-bounding-box',
+                lead='Modelos de probabilidad continuos · la probabilidad como área bajo la curva',
+                sub='Del histograma a la curva de densidad: la probabilidad de un intervalo es un área',
+                syms=SYM_NOR, secs=['sU', 's2', 's3'], grupo='Este tema (1.3)', nuevas=[AREA],
+                btns=[lnk('Probabilidad como área', 'bi-bounding-box', '#sU', 'btn-info'), btn('Manual', 'bi-book-half', 'btn-warning fw-bold', 'data-man="densidad"')],
+                apr=[(7, [('sU', 'P(X = c) = 0'), ('s2', 'Histograma → densidad')]), (8, [('sU', 'Área sobre [a, b]'), ('s3', 'Área total 1')])],
+                js='est2-u1-t03.js',
+                fuentes=[F_PROG, F_OS + ' Cap. 5 (variables aleatorias continuas; distribución uniforme).', F_OSB + ' Capítulo «Probability distributions».', F_AULA + ' Página «Distribución normal».']),
+
+    'f14': dict(app='normal', asig=E2, codigo='EST2-U1-T04', archivo='materias/est2/u1-04-distribucion-normal.html', num='1.4',
+                titulo='Distribución normal', titulo_doc='Distribución normal', icono='bi-activity',
+                lead='μ y σ en la campana · regla empírica · normal estándar y tabla Z · estandarización · aplicaciones',
+                sub='Calcula probabilidades con la regla empírica, la tabla Z y la estandarización',
+                syms=SYM_NOR, secs=['s2', 's3', 's4', 's5', 's6', 's7', 's9'], grupo='Este tema (1.4)',
+                btns=[lnk('Calcular probabilidades', 'bi-calculator-fill', '#s5', 'btn-info'), btn('Tabla Z', 'bi-table', 'btn-success fw-bold', 'data-a="tabOpen"'),
+                      btn('Manual de teoremas', 'bi-book-half', 'btn-warning fw-bold', 'data-man="normal"')],
+                apr=[(9, [('s2', 'Del polígono a la curva')]), (10, [('s3', 'Anatomía de la campana')]), (11, [('s4', 'Regla empírica')]), (12, [('s5', 'Normal estándar y tabla Z')]),
+                     (13, [('s6', 'Estandarización'), ('s9', 'Problemas')]), (14, [('s7', 'Misma área, dos gráficas')])],
+                fuentes=[F_PROG, F_OS + ' Cap. 6 (la distribución normal).', F_NIST + ' Sección 1.3.6.6.1 (distribución normal).', F_AULA + ' Página «Distribución normal».']),
+}
+
+from paginas_est_nuevas import NUEVAS  # noqa: E402  (al final: usa los ayudantes de este módulo)
+PAGINAS.update(NUEVAS)

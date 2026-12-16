@@ -108,6 +108,14 @@
   }
 
   window.VistaIndex = {
-    render: function (cat) { var lista = modelo(cat); herramientas(cat, lista); pintar(lista); }
+    render: function (cat) {
+      var lista = modelo(cat), mostrar = function () { herramientas(cat, lista); pintar(lista); };
+      /* candado (js/acceso.js): las cifras del hero se ven; asignaturas, chips y buscador esperan la contraseña */
+      if (window.Acceso && !APP.abierto()) {
+        document.getElementById('inicio-stats').innerHTML = '';
+        return Acceso.candado(mostrar);
+      }
+      mostrar();
+    }
   };
 })();

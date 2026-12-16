@@ -1,0 +1,41 @@
+/* Páginas nuevas de Estadística: elementos propios (el resto viene de normal.css y extras.css). */
+.ctl .ctl-row > .ms-auto { margin-left:auto; }
+.stp[data-k="d"] { background:#e7f1fb; } .stp[data-k="f"] { background:#efeafc; } .stp[data-k="c"] { background:#fff4e0; }
+.stp[data-k="v"] { background:#e6f6ea; } .stp[data-k="r"] { background:#fdeaea; }
+.ch { width:100%; height:auto; display:block; }
+
+/* población en cuadrícula (muestreo) */
+.pob { display:grid; grid-template-columns:repeat(20,1fr); gap:3px; background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:.6rem; box-shadow:var(--shadow-sm); }
+.pob i { aspect-ratio:1; border-radius:4px; background:#dbe4ee; transition:transform .25s, box-shadow .25s, outline-color .25s; outline:2px solid transparent; outline-offset:0; }
+.pob i.m { background:#ffc078; }
+.pob i.sel { outline-color:#0f172a; transform:scale(1.12); box-shadow:0 2px 6px rgba(15,23,42,.35); animation:pobIn .4s both; animation-delay:calc(var(--k,0) * 12ms); }
+.pob i.sel.m { background:#e8590c; } .pob i.sel:not(.m) { background:#64748b; }
+.pob .puerta { grid-column:1 / -1; font-size:.72rem; font-weight:800; color:#c2255c; text-align:left; }
+@keyframes pobIn { from { transform:scale(.3); } to { transform:scale(1.12); } }
+
+/* preguntas de clasificación (selección) */
+.qsel { background:#fff; border:1px solid #e2e8f0; border-radius:14px; padding:.6rem .75rem; height:100%; border-top:5px solid var(--c,#94a3b8); box-shadow:var(--shadow-sm); }
+.qsel .form-select { font-size:.85rem; }
+.qsel.ok { border-color:#b4e1bf; background:#f3fbf5; } .qsel.mal { border-color:#f5b8b8; background:#fff6f6; }
+.qsel .fb { font-size:.8rem; margin-top:.35rem; }
+
+/* tabla de contingencia */
+.ctg { border-collapse:separate; border-spacing:0; width:100%; font-size:.9rem; }
+.ctg th, .ctg td { padding:.45rem .6rem; text-align:center; border-bottom:1px solid #e2e8f0; }
+.ctg thead th { background:#1e293b; color:#fff; } .ctg thead th:first-child { border-top-left-radius:12px; } .ctg thead th:last-child { border-top-right-radius:12px; }
+.ctg tbody th { text-align:left; background:#f8fafc; }
+.ctg td.tot, .ctg tr.tot td, .ctg tr.tot th { color:#c62828; font-weight:800; background:#fdeaea; }
+.ctg td.on { animation:estOla .6s both; animation-delay:calc(var(--ci,0) * 160ms + var(--ri,0) * 60ms); }
+.ctg td .sub { display:block; font-size:.72rem; color:#64748b; font-weight:600; }
+
+/* intervalos de confianza simulados */
+.ics line.ok { stroke:#2f9e44; } .ics line.no { stroke:#e03131; }
+.ics .ici { animation:estIn .3s both; animation-delay:calc(var(--k,0) * 18ms); }
+
+/* tarjetas de decisión (tipos de inferencia, hipótesis) */
+.dec { display:flex; gap:.5rem; flex-wrap:wrap; }
+.dec .pill { border-radius:999px; padding:.25rem .8rem; font-weight:800; font-size:.8rem; background:color-mix(in srgb,var(--c) 14%,#fff); color:var(--c); border:2px solid var(--c); }
+
+body.no-anim .pob i.sel, body.no-anim .ctg td.on, body.no-anim .ics .ici { animation:none !important; }
+@media (prefers-reduced-motion:reduce) { .pob i.sel, .ctg td.on, .ics .ici { animation:none !important; } }
+@media (max-width:576px) { .pob { gap:2px; padding:.4rem; } }

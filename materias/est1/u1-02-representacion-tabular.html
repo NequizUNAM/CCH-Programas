@@ -5,18 +5,261 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1.2 Representación tabular · Estadística y Probabilidad I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/est-aula.css" rel="stylesheet">
+  <link href="../../css/est/amplitudes.css" rel="stylesheet">
+  <link href="../../css/est/extras.css" rel="stylesheet">
 </head>
-<body data-base="../../" data-codigo="EST1-U1-T02">
+<body class="est-aula" data-base="../../" data-codigo="EST1-U1-T02">
   <div id="site-header"></div>
+  <nav class="sec-nav" id="sec-nav"><a href="#sv">1. Tipos de variables</a><a href="#sq">2. Datos sin agrupar</a><a href="#s1">3. Datos</a><a href="#s2">4. Tabla</a><a href="#s4">5. Amplitud</a><a href="#s5">6. Media, mediana y moda</a><a href="#s6">7. Manual</a><a href="#s7">8. Ejercicios</a><a href="#sc">9. Conclusiones</a><a href="#" data-iv-open class="iv-nav"><i class="bi bi-record-circle me-1"></i>Intervalos</a></nav>
+
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
-  </main>
+    <header class="hero-header text-center mb-4"><div class="hero-bars" id="hero-bars"></div><div class="container"><div class="est-unidad" data-unidad-titulo></div><h1 class="display-5 fw-bold"><i class="bi bi-table text-info me-2" aria-hidden="true"></i><span data-tema-titulo>Representación tabular</span></h1><p class="lead mb-1">Tipos de variables · tablas de distribución de frecuencias · amplitud de clase · intervalos abiertos y cerrados</p><p class="mb-3 text-light opacity-75">Clasifica la variable, construye la tabla (con datos sin agrupar o en clases) y saca conclusiones de ella</p><div class="hero-btns d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-warning rounded-pill px-4 fw-semibold mb-1" href="#sv" ><i class="bi bi-tags-fill me-1"></i>Tipos de variables</a><a class="btn btn-info text-white rounded-pill px-4 fw-semibold mb-1" href="#s2" ><i class="bi bi-table me-1"></i>Tabla de frecuencias</a><button type="button" class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" data-iv-open><i class="bi bi-record-circle me-1"></i>Intervalos</button><button type="button" class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" data-man="amplitud"><i class="bi bi-book-half me-1"></i>Manual</button><button type="button" class="btn btn-light rounded-pill px-4 fw-semibold mb-1" data-bs-toggle="modal" data-bs-target="#modal-carta"><i class="bi bi-file-earmark-text me-1"></i>Carta descriptiva</button></div></div></header>
+
+    <div class="container mb-5"><div class="est-prog" aria-label="Programa de estudio de esta temática"><div class="est-prog__head"><span class="est-prog__ico" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span><div><div class="est-prog__k">Programa de Estudio 2024 · temática 1.2</div><div class="est-prog__t">Aprendizajes de esta página</div></div><div class="est-prog__btns"><button type="button" class="btn btn-sm btn-warning rounded-pill" data-bs-toggle="modal" data-bs-target="#modal-carta"><i class="bi bi-file-earmark-text me-1"></i>Carta descriptiva</button></div></div><ol class="est-apr"><li style="--c:#7048e8"><div data-aprendizaje="8">Aprendizaje 8</div><div class="est-apr__ir">Se trabaja en: <a href="#sv"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Tipos de variables</a></div></li><li style="--c:#1c7ed6"><div data-aprendizaje="9">Aprendizaje 9</div><div class="est-apr__ir">Se trabaja en: <a href="#sq"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Datos sin agrupar</a><a href="#s1"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Límites y clases</a><a href="#s2"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Tabla en clases</a><a href="#s4"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Amplitud</a></div></li><li style="--c:#2f9e44"><div data-aprendizaje="10">Aprendizaje 10</div><div class="est-apr__ir">Se trabaja en: <a href="#sc"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Conclusiones</a><a href="#s7"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Ejercicios</a></div></li></ol><p class="est-prog__nota">Los aprendizajes se citan textualmente del programa oficial. Toca un enlace para ir a la sección donde se trabaja.</p></div>
+
+      <!-- 1. DATOS -->
+      <section class="lesson mb-5" id="sv"><div class="card lesson-card"><div class="lesson-head h-3"><div class="num">1</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Tipos de variables</h2><small>Cualitativas (nominal, ordinal) y cuantitativas (discreta, continua): clasifica y comprueba</small></div></div><div class="card-body">
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="tip-box s-amp h-100"><b><i class="bi bi-chat-quote-fill me-1"></i>Definiciones.</b>
+    Una <b>variable estadística</b> es una característica de los elementos de la población que puede tomar distintos valores.
+    Es <b>cualitativa</b> (categórica) si sus valores son categorías o etiquetas, y <b>cuantitativa</b> (numérica) si sus valores son números con los que tiene sentido operar.
+    <ul class="mb-0 mt-2 small"><li><b>Nominal:</b> categorías sin orden (color, medio de transporte).</li><li><b>Ordinal:</b> categorías con un orden natural (talla CH, M, G; satisfacción).</li>
+    <li><b>Discreta:</b> resulta de <i>contar</i>; toma valores aislados (número de hermanos).</li><li><b>Continua:</b> resulta de <i>medir</i>; puede tomar cualquier valor de un intervalo (estatura, tiempo).</li></ul></div></div>
+  <div class="col-lg-6"><div class="viz-card"><div id="tv-arbol"></div></div><div class="small text-muted mt-1">Árbol de decisión: elige una variable y se ilumina el camino que lleva a su tipo.</div></div>
+</div>
+<div class="panel"><div class="d-flex flex-wrap align-items-center gap-2 mb-2"><b class="small"><i class="bi bi-hand-index-thumb me-1"></i>1. Elige una variable de la encuesta del grupo:</b><span class="small ms-auto" id="tv-score"></span></div>
+  <div class="d-flex flex-wrap gap-2 mb-3" id="tv-vars"></div>
+  <div class="small fw-bold mb-1">2. ¿De qué tipo es?</div><div class="d-flex flex-wrap gap-2 mb-2" id="tv-tipos"></div>
+  <div id="tv-fb" aria-live="polite"></div></div>
+<div class="row g-2 mt-2" id="tv-tablero"></div>
+<div class="tip-box s-volt small mt-3"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i><b>Cuidado:</b> que un dato se escriba con números no lo vuelve cuantitativo. El código postal o el número de cuenta son <b>etiquetas</b>: no tiene sentido sacar su promedio.</div></div></div></section><section class="lesson mb-5" id="sq"><div class="card lesson-card"><div class="lesson-head h-1"><div class="num">2</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Tabla de frecuencias para datos no agrupados</h2><small>Variables cualitativas y discretas: cada valor (o categoría) es una fila</small></div></div><div class="card-body">
+<div class="row g-3">
+  <div class="col-lg-5"><div class="panel h-100">
+    <label class="form-label small fw-semibold" for="tq-data"><i class="bi bi-pencil-square me-1"></i>Datos (separados por coma)</label>
+    <textarea id="tq-data" class="form-control" rows="5" spellcheck="false" style="font-family:'Courier New',monospace;font-size:.88rem"></textarea>
+    <div class="d-flex flex-wrap gap-2 mt-2" id="tq-pre"></div>
+    <label class="form-label small fw-semibold mt-3" for="tq-tipo">Tipo de variable</label>
+    <select id="tq-tipo" class="form-select form-select-sm"><option value="nom">Cualitativa nominal</option><option value="ord">Cualitativa ordinal</option><option value="dis">Cuantitativa discreta</option></select>
+    <div class="small text-muted mt-2" id="tq-nota"></div>
+    <button class="btn btn-sm btn-outline-dark rounded-pill mt-2" id="tq-anim"><i class="bi bi-play-fill me-1"></i>Animar tabla</button></div></div>
+  <div class="col-lg-7"><div class="table-responsive rounded-3 border"><table class="table table-bordered freq-table mb-0 est-ft" id="tq-tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+    <div class="col-legend"><span><i style="background:#1565C0"></i>f y f<sub>r</sub> (frecuencias)</span><span><i style="background:#1B7A3E"></i>F y F<sub>r</sub> (acumuladas)</span><span><i style="background:#C62828"></i>Totales</span></div>
+    <div id="tq-pasos" class="mt-2"></div></div>
+</div></div></div></section><section class="lesson mb-5" id="s1">
+        <div class="card lesson-card">
+          <div class="lesson-head h-1"><div class="num">3</div><div><h2 class="h4 fw-bold mb-0">Límites y número de clases</h2><small>Pon el límite inferior, el superior y cuántas clases quieres (o aplica Sturges)</small></div></div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-lg-7"><div class="panel h-100">
+                <h6 class="fw-bold mb-3"><i class="bi bi-arrows-collapse-vertical me-1"></i>Límites de los datos</h6>
+                <div class="row g-3">
+                  <div class="col-sm-6"><label class="form-label small fw-semibold" for="lo"><span class="vchip" style="--c:#1c7ed6">$X_{inf}$</span> Límite inferior (dato menor)</label><input type="number" class="form-control form-control-lg" id="lo" step="any" value="55"></div>
+                  <div class="col-sm-6"><label class="form-label small fw-semibold" for="hi"><span class="vchip" style="--c:#e03131">$X_{sup}$</span> Límite superior (dato mayor)</label><input type="number" class="form-control form-control-lg" id="hi" step="any" value="100"></div>
+                  <div class="col-sm-6"><label class="form-label small fw-semibold" for="nn"><span class="vchip" style="--c:#343a40">$n$</span> Tamaño de la muestra</label><input type="number" class="form-control" id="nn" min="2" max="5000" step="1" value="60"></div>
+                  <div class="col-sm-6"><label class="form-label small fw-semibold" for="dec">Decimales de tus datos (precisión)</label>
+                    <select id="dec" class="form-select"><option value="0" selected>0 (números enteros)</option><option value="1">1 decimal</option><option value="2">2 decimales</option></select></div>
+                </div>
+                <div class="small text-muted mt-2"><i class="bi bi-info-circle me-1"></i>$n$ sirve para Sturges y para generar frecuencias de ejemplo; luego <strong>puedes escribir las tuyas</strong> en la tabla.</div>
+                <div class="d-flex flex-wrap gap-2 mt-3" id="data-stats"></div>
+              </div></div>
+              <div class="col-lg-5"><div class="panel h-100">
+                <h6 class="fw-bold mb-3"><i class="bi bi-sliders me-1"></i>Número de clases</h6>
+                <label class="form-label small fw-semibold" for="k">Clases que quiero ($k$): <span id="k-out" class="mono">9</span></label>
+                <input type="range" class="form-range" id="k" min="2" max="20" step="1" value="9">
+                <div class="usebox mt-3" style="--c:#0c8599">
+                  <button class="btn btn-sm btn-info text-white rounded-pill fw-semibold" id="b-sturges"><i class="bi bi-magic me-1"></i>Aplicar Sturges</button>
+                  <div class="fx mt-2" data-f="sturges"></div><div class="small" id="sturges-live"></div>
+                </div>
+              </div></div>
+            </div>
+            <div class="panel mt-3" id="var-panel">
+              <div class="d-flex flex-wrap align-items-center gap-3">
+                <div class="var-sw"><div class="form-check form-switch m-0 p-0 d-flex align-items-center gap-2"><input class="form-check-input m-0 sw-var" type="checkbox" role="switch" id="sw-var"><label for="sw-var"><i class="bi bi-distribute-horizontal me-1"></i>Diferentes amplitudes</label></div></div>
+                <button class="btn btn-sm btn-outline-success rounded-pill b-wrand d-none"><i class="bi bi-shuffle me-1"></i>Amplitudes aleatorias</button>
+                <span class="small text-muted flex-grow-1" id="var-hint"><i class="bi bi-info-circle me-1"></i>Actívalo para que cada clase tenga su propio ancho: se generan al azar y <strong>puedes editarlos</strong>. Fórmula y procedimiento en la sección 4.</span>
+              </div>
+              <div id="w-edit" class="d-none mt-3">
+                <div class="small fw-bold text-muted mb-1"><i class="bi bi-pencil-square me-1"></i>Amplitud de cada clase $A_j$ (escribe la tuya):</div>
+                <div class="w-grid" id="w-grid"></div>
+                <div class="small mt-2" id="w-status"></div>
+              </div>
+            </div>
+            <div id="err" class="tip-box s-res mt-3 d-none"></div>
+          </div>
+        </div>
+      </section>
+
+      <div id="results">
+
+      <!-- 2. TABLA -->
+      <section class="lesson mb-5" id="s2">
+        <div class="card lesson-card">
+          <div class="lesson-head h-2"><div class="num">4</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Tabla de frecuencias</h2><small>Elige la medida: se colorean las columnas y filas que usa</small></div><button class="btn btn-sm btn-light rounded-pill man-btn" data-man="frec"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+          <div class="card-body">
+            <div class="tbl-bar">
+              <div><div class="small fw-bold text-muted mb-1">&nbsp;</div>
+                <div class="real-switch" id="real-switch"><div class="form-check form-switch m-0 p-0 d-flex align-items-center gap-2"><input class="form-check-input m-0 sw-real" type="checkbox" role="switch" id="sw-real"><label for="sw-real"><i class="bi bi-rulers me-1"></i>Fronteras reales</label></div></div></div>
+              <div><div class="small fw-bold text-muted mb-1">&nbsp;</div>
+                <div class="var-sw"><div class="form-check form-switch m-0 p-0 d-flex align-items-center gap-2"><input class="form-check-input m-0 sw-var" type="checkbox" role="switch" id="sw-var2"><label for="sw-var2"><i class="bi bi-distribute-horizontal me-1"></i>Diferentes amplitudes</label></div></div></div>
+              <div class="flex-grow-1"><div class="small fw-bold text-muted mb-1"><i class="bi bi-palette-fill me-1"></i>Medida (colorea la tabla):</div><div class="d-flex flex-wrap gap-2" id="m-group"></div></div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-2"><strong class="small"><i class="bi bi-table me-1"></i>Frecuencias:</strong>
+              <button class="btn btn-sm btn-outline-primary rounded-pill" id="b-bell"><i class="bi bi-graph-up me-1"></i>Campana</button>
+              <button class="btn btn-sm btn-outline-secondary rounded-pill" id="b-rand"><i class="bi bi-shuffle me-1"></i>Aleatorias</button>
+              <button class="btn btn-sm btn-outline-secondary rounded-pill" id="b-flat"><i class="bi bi-distribute-vertical me-1"></i>Iguales</button>
+              <button class="btn btn-sm btn-outline-success rounded-pill b-wrand d-none"><i class="bi bi-arrows-expand me-1"></i>Amplitudes aleatorias</button>
+              <span class="small text-muted">…o escribe la tuya en cada clase.</span></div>
+            <div id="real-info" class="mb-3 d-none"></div>
+            <div class="table-responsive rounded-3 border" id="tbl-wrap" data-m="mean"><table class="table table-bordered freq-table mb-0" id="tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+            <div class="col-legend" id="col-legend"></div>
+            <div class="tip-box s-volt mt-3 small"><i class="bi bi-hand-index-thumb-fill text-warning me-1"></i><strong>Toca cualquier número o encabezado</strong> (subrayado punteado) para ver la operación. Toca el número de clase para dibujarla en la ventana de <strong>Intervalos</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 3. VISUALIZADOR -->
+
+
+
+      <!-- 4. AMPLITUD -->
+      <section class="lesson mb-5" id="s4">
+        <div class="card lesson-card">
+          <div class="lesson-head h-4"><div class="num">5</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Amplitud: fórmula y cómo calcularla</h2><small>La amplitud (o tamaño de clase) es el ancho de cada intervalo</small></div><button class="btn btn-sm btn-light rounded-pill man-btn" data-man="amplitud"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+          <div class="card-body">
+            <div class="row g-3 align-items-start mb-3">
+              <div class="col-lg-6">
+                <div class="small fw-bold text-muted">Amplitud de una clase</div><div class="fx" data-f="amp"></div>
+                <div class="small fw-bold text-muted">Amplitud para formar las clases</div><div class="fx" data-f="ampR"></div>
+                <div class="small fw-bold text-muted">Amplitud con fronteras reales</div><div class="fx" data-f="ampReal"></div>
+              </div>
+              <div class="col-lg-6"><div class="tip-box s-volt"><i class="bi bi-lightbulb-fill text-warning me-1"></i><strong>Regla de la comprobación:</strong> multiplica la amplitud por el número de clases. Si es igual al rango, la fracción es <span class="verdict pure">pura</span>; si no, es <span class="verdict impure">impura</span> y se <strong>redondea hacia arriba</strong> a la precisión de los datos. <hr class="my-2"><strong>Ojo:</strong> la amplitud es la misma en un intervalo abierto, cerrado o semiabierto; lo que cambia es qué valores contiene.</div></div>
+            </div>
+            <div class="row g-3" id="steps"></div>
+
+            <div class="var-block mt-4" id="var-block">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-2"><h5 class="fw-bold mb-0 me-auto"><i class="bi bi-distribute-horizontal me-1" style="color:#0ca678"></i>Diferentes amplitudes: fórmula y cómo calcularlas</h5>
+                <div class="var-sw"><div class="form-check form-switch m-0 p-0 d-flex align-items-center gap-2"><input class="form-check-input m-0 sw-var" type="checkbox" role="switch" id="sw-var3"><label for="sw-var3">Activar</label></div></div>
+                <button class="btn btn-sm btn-outline-success rounded-pill b-wrand d-none"><i class="bi bi-shuffle me-1"></i>Aleatorias</button></div>
+              <p class="small mb-2">Cuando los datos están muy concentrados en unas zonas y dispersos en otras, se usan clases <strong>angostas donde hay muchos datos</strong> y <strong>anchas donde hay pocos</strong>. Cada clase tiene su propia amplitud $A_j$, pero las clases siguen pegadas: el límite superior de una es el inferior de la siguiente.</p>
+              <div class="row g-3">
+                <div class="col-lg-6">
+                  <div class="small fw-bold text-muted">1. Las amplitudes deben llenar el rango</div><div class="fx" data-f="varSum"></div>
+                  <div class="small fw-bold text-muted">2. Límites encadenados</div><div class="fx" data-f="varLim"></div>
+                  <div class="small fw-bold text-muted">3. La última amplitud es lo que falta</div><div class="fx" data-f="varLast"></div>
+                  <div class="small fw-bold text-muted">4. Densidad de frecuencia (para comparar clases)</div><div class="fx" data-f="dens"></div>
+                  <div class="small fw-bold text-muted">5. Moda con amplitudes diferentes</div><div class="fx" data-f="modeVar"></div>
+                </div>
+                <div class="col-lg-6"><div class="tip-box s-volt"><i class="bi bi-lightbulb-fill text-warning me-1"></i><strong>¿Por qué la densidad?</strong> Una clase ancha acumula más datos solo por ser ancha. Para comparar de forma justa se divide la frecuencia entre la amplitud: $h_j = f_j / A_j$ (datos por unidad). La <strong>clase modal</strong> es la de mayor densidad, no la de mayor frecuencia. <hr class="my-2">La <strong>media</strong> y la <strong>mediana</strong> se calculan con las mismas fórmulas, usando la amplitud de <em>su propia</em> clase. Además, el área de cada barra del histograma es $h_j \cdot A_j = f_j$.</div></div>
+              </div>
+              <div class="row g-3 mt-1" id="var-live"></div>
+            </div>
+            <h6 class="fw-bold mt-4 mb-2"><i class="bi bi-table me-1"></i>Amplitud de cada clase <small class="text-muted fw-normal">(toca una fila para dibujarla arriba)</small></h6>
+            <div class="table-responsive rounded-3 border"><table class="table table-bordered freq-table mb-0" id="amp-tbl"><thead></thead><tbody></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 5. RESULTADOS -->
+      <section class="lesson mb-5" id="s5">
+        <div class="card lesson-card">
+          <div class="lesson-head h-5"><div class="num">6</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Media, mediana y moda con la amplitud</h2><small>La mediana y la moda usan la amplitud $A$ de la clase donde se ubican</small></div><button class="btn btn-sm btn-light rounded-pill man-btn" data-man="media"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+          <div class="card-body">
+            <div class="row g-3 mb-3" id="tiles"></div>
+            <div class="measure" id="m-detail"></div>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- 6. MANUAL -->
+      <section class="lesson mb-5" id="s6">
+        <div class="card lesson-card">
+          <div class="lesson-head h-6"><div class="num">7</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Manual</h2><small>Definición, teorema o regla, fórmula y ejemplo de cada concepto</small></div>
+            <button class="btn btn-sm btn-light rounded-pill" data-man="todo"><i class="bi bi-journal-richtext me-1"></i>Formulario completo</button></div>
+          <div class="card-body">
+            <p class="small text-muted mb-3"><i class="bi bi-hand-index-thumb me-1"></i>Toca un concepto para abrir su ficha. También puedes abrirla desde el botón <strong>Manual</strong> de cada sección.</p>
+            <div class="row g-2" id="man-index"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. EJERCICIOS -->
+      <section class="lesson mb-5" id="s7">
+        <div class="card lesson-card">
+          <div class="lesson-head h-7"><div class="num">8</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Ejercicios resueltos paso a paso</h2><small>Resuelve, comprueba tu respuesta y mira la solución animada</small></div>
+            <button class="btn btn-sm btn-light rounded-pill me-1" id="g-int"><i class="bi bi-plus-circle me-1"></i>Otro de intervalos</button>
+            <button class="btn btn-sm btn-light rounded-pill" id="g-tab"><i class="bi bi-plus-circle me-1"></i>Otro de tabla</button></div>
+          <div class="card-body"><div id="ex-list"></div></div>
+        </div>
+      </section><section class="lesson mb-5" id="sc"><div class="card lesson-card"><div class="lesson-head h-5"><div class="num">9</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Conclusiones e inferencias informales con una tabla</h2><small>¿Qué se puede afirmar con los datos y qué no? Argumenta y señala sesgos</small></div></div><div class="card-body">
+<div class="tip-box s-ok mb-3"><b><i class="bi bi-lightbulb-fill me-1"></i>Plantilla para argumentar:</b> «Con base en la tabla, <i>[dato: frecuencia o porcentaje]</i>, es razonable pensar que <i>[conclusión]</i>; sin embargo, <i>[limitación: tamaño de la muestra, cómo se eligió, la pregunta, el momento]</i>.»</div>
+<div class="panel mb-3"><div class="fw-bold mb-1"><i class="bi bi-table me-1"></i>Situación</div><div id="ci-sit" class="small"></div></div>
+<div id="ci-items"></div></div></div></section>
+    </div>
+  <div class="container"><section class="est-fuentes" id="fuentes" aria-labelledby="fuentes-t"><h2 id="fuentes-t"><i class="bi bi-bookmarks-fill text-warning me-2"></i>Fuentes</h2><ol><li>Escuela Nacional Colegio de Ciencias y Humanidades (2024). <i>Programas de Estudio. Estadística y Probabilidad I y II</i>. Primera edición. UNAM.</li><li>Illowsky, B. y Dean, S. (2022). <i>Introducción a la estadística</i>. OpenStax. <a href="https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-introduccion" target="_blank" rel="noopener">openstax.org</a> (acceso libre, en español). Cap. 1 (tipos de datos) y cap. 2 (tablas de frecuencias).</li><li>Sturges, H. A. (1926). The choice of a class interval. <i>Journal of the American Statistical Association</i>, 21(153), 65–66.</li><li>Nequiz Medina, P. E. Páginas del Aula Digital de Estadística (material de clase del autor), adaptadas a esta temática. Página «Amplitudes de clase».</li></ol></section></div></main>
+
+  <div class="modal fade" id="ivModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white" style="background:#7048e8"><h5 class="modal-title fw-bold text-white"><i class="bi bi-record-circle me-2"></i>Intervalos abiertos y cerrados · círculo vacío ○ y relleno ●</h5><button class="btn btn-sm btn-light rounded-pill ms-auto me-2" data-iv-man><i class="bi bi-book-half me-1"></i>Manual</button><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body bg-light">
+          <div class="d-flex flex-wrap gap-2 mb-3" id="iv-tabs"></div>
+          <div id="iv-pane-t"><div class="d-flex justify-content-between align-items-center mb-2"><small class="text-muted">Elige una clase y un tipo de intervalo: se dibuja sobre la recta numérica</small><button class="btn btn-sm btn-outline-secondary rounded-pill" id="v-play"><i class="bi bi-arrow-repeat me-1"></i>Repetir animación</button></div>
+            <div class="row g-3">
+              <div class="col-lg-4">
+                <div class="panel mb-3">
+                  <div class="small fw-bold text-muted mb-2"><i class="bi bi-hand-index-thumb me-1"></i>1. Elige la clase</div>
+                  <div class="d-flex flex-wrap gap-1" id="cls-chips"></div>
+                </div>
+                <div class="panel mb-3">
+                  <div class="small fw-bold text-muted mb-2"><i class="bi bi-code-square me-1"></i>2. Tipo de intervalo</div>
+                  <div class="type-grid" id="type-sw"></div>
+                </div>
+                <div class="real-switch" id="real-switch-v"><div class="form-check form-switch m-0 p-0 d-flex align-items-center gap-2"><input class="form-check-input m-0 sw-real" type="checkbox" role="switch" id="sw-real-v"><label for="sw-real-v"><i class="bi bi-rulers me-1"></i>Fronteras reales</label></div></div>
+              </div>
+              <div class="col-lg-8">
+                <div class="viz-card"><div id="v-svg"></div></div>
+                <div id="v-expl" class="mt-3"></div>
+              </div>
+            </div>
+            <h6 class="fw-bold mt-4 mb-2"><i class="bi bi-layout-three-columns me-1"></i>Todas las clases en la recta <small class="text-muted fw-normal">(toca una para seleccionarla)</small></h6>
+            <div class="viz-card"><div id="v-strip"></div></div>
+            <div class="row g-3 mt-1">
+              <div class="col-lg-6"><div class="tip-box s-volt h-100"><i class="bi bi-lightbulb-fill text-warning me-1"></i><strong>Convención de la tabla:</strong> cada clase es <strong class="mono">[Li, Ls)</strong>: <em>incluye</em> el límite inferior y <em>no incluye</em> el superior, que pertenece a la clase siguiente. Así ningún dato queda en dos clases. La <strong>última clase</strong> se cierra <strong class="mono">[Li, Ls]</strong> cuando el dato mayor coincide con su límite superior.</div></div>
+              <div class="col-lg-6"><div class="tip-box s-amp h-100" id="open-ended"></div></div>
+            </div>
+          </div>
+          <div id="iv-pane-n" hidden><div id="iv-body"></div></div>
+        </div>
+        <div class="modal-footer bg-light border-0"><button class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cerrar</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="manualModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white" style="background:#087f5b"><h5 class="modal-title fw-bold"><i class="bi bi-book-half me-2"></i>Manual · Amplitudes de clase</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body bg-light p-0">
+          <div class="man-wrap"><nav class="man-list" id="man-list" aria-label="Conceptos"></nav><div class="man-body" id="man-body"></div></div>
+        </div>
+        <div class="modal-footer bg-light border-0"><button class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cerrar</button></div>
+      </div>
+    </div>
+  </div>
+
+  
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
   <script src="../../js/config.js"></script>
   <script src="../../js/model/data.js"></script>
   <script src="../../js/views/header.js"></script>
@@ -25,5 +268,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/est/amplitudes.js"></script>
+  <script src="../../js/labs/est/extras.js"></script>
+  <script src="../../js/labs/est1-u1-t02.js"></script>
 </body>
 </html>

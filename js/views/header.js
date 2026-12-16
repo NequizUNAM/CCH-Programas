@@ -12,11 +12,18 @@
       'aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menú"><span class="navbar-toggler-icon"></span></button>' +
     '<div class="collapse navbar-collapse" id="menu-principal"><ul class="navbar-nav ms-auto">' +
       '<li class="nav-item"><a class="nav-link" href="{{:base}}index.html">Inicio</a></li>' +
-      '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Asignaturas</a>' +
+      '<li class="nav-item dropdown"><a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">' +
+        '{{if bloqueado}}<i class="bi bi-lock-fill me-1" aria-hidden="true"></i>{{/if}}Asignaturas{{if bloqueado}}<span class="visually-hidden"> (protegido)</span>{{/if}}</a>' +
       '<ul class="dropdown-menu dropdown-menu-end">' +
-      '{{for grupos}}<li><h6 class="dropdown-header">{{>nombre}}</h6></li>' +
-        '{{for items}}<li><a class="dropdown-item{{if activo}} activo{{/if}}" href="{{:href}}"{{if activo}} aria-current="page"{{/if}}>{{>nombre}}</a></li>{{/for}}' +
-      '{{/for}}</ul></li></ul></div></div></nav>' +
+      '{{if bloqueado}}' +
+        '<li><span class="dropdown-item-text small text-muted"><i class="bi bi-shield-lock me-1" aria-hidden="true"></i>Menú protegido con contraseña</span></li>' +
+        '<li><a class="dropdown-item" href="{{:base}}index.html#acceso"><i class="bi bi-key me-1" aria-hidden="true"></i>Escribir la contraseña</a></li>' +
+      '{{else}}' +
+        '{{for grupos}}<li><h6 class="dropdown-header">{{>nombre}}</h6></li>' +
+          '{{for items}}<li><a class="dropdown-item{{if activo}} activo{{/if}}" href="{{:href}}"{{if activo}} aria-current="page"{{/if}}>{{>nombre}}</a></li>{{/for}}' +
+        '{{/for}}' +
+        '{{if candado}}<li><hr class="dropdown-divider"></li><li><button type="button" class="dropdown-item small" data-accion="bloquear"><i class="bi bi-lock me-1" aria-hidden="true"></i>Bloquear de nuevo</button></li>{{/if}}' +
+      '{{/if}}</ul></li></ul></div></div></nav>' +
     '{{if migas}}<nav class="migas" aria-label="Ruta de navegación"><div class="contenedor"><ol>' +
       '{{for migas}}<li>{{if href}}<a href="{{:href}}">{{>texto}}</a>{{else}}<span aria-current="page">{{>texto}}</span>{{/if}}</li>{{/for}}' +
     '</ol></div></nav>{{/if}}'
@@ -34,8 +41,13 @@
     return out;
   }
 
+  var ultimo = null;
+  /* al desbloquear desde el índice se vuelve a pintar el menú con las asignaturas */
+  document.addEventListener('acceso:abierto', function () { if (ultimo) VistaHeader.render(ultimo[0], ultimo[1]); });
+
   window.VistaHeader = {
     render: function (cat, ctx) {
+      ultimo = [cat, ctx];
       var base = Modelo.base(), ub = ctx.ubicacion, migas = null, activa = ub.asignatura && ub.asignatura.codigo;
       if (ub.asignatura) {
         var A = ub.asignatura, am = [{ texto: 'Inicio', href: base + 'index.html' }];
@@ -48,7 +60,10 @@
       }
       var host = document.getElementById('site-header');
       host.className = 'site-header';
-      host.innerHTML = T.render({ base: base, marca: APP.marca, grupos: grupos(cat, base, activa), migas: migas });
+      var bloqueado = !APP.abierto();
+      host.innerHTML = T.render({ base: base, marca: APP.marca, grupos: bloqueado ? [] : grupos(cat, base, activa), migas: migas, bloqueado: bloqueado, candado: !!APP.accesoMd5 });
+      var bq = host.querySelector('[data-accion="bloquear"]');
+      if (bq) bq.addEventListener('click', function () { APP.cerrar(); location.href = base + 'index.html'; });
     }
   };
 })();

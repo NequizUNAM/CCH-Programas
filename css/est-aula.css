@@ -1,0 +1,62 @@
+/* ===== Estadística I y II · diseño Aula Digital del autor dentro del sitio =====
+   Se carga después de main.css y antes de los estilos de cada página Aula (css/est/*.css).
+   1) Neutraliza reglas de main.css que chocan con las clases del Aula (especificidad baja con :where,
+      para que el CSS de cada página siga mandando).
+   2) Recuadro del programa (unidad, aprendizajes literales, carta), notas de revisión y fuentes. */
+
+body.est-aula{background:#f1f5f9;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;color:#1e293b}
+:where(body.est-aula main) :is(h1,h2,h3){color:inherit}
+:where(body.est-aula main) .chips{position:static;top:auto;z-index:auto;background:none;backdrop-filter:none;border-bottom:0}
+:where(body.est-aula main) .sec-h{margin:0 0 .9rem}
+:where(body.est-aula main) .rv{animation:none}
+:where(body.est-aula main) .hero-bars span{background:#4dabf7}
+body.est-aula .sec-nav{top:var(--header-h,56px)}
+body.est-aula .ctl{top:var(--header-h,56px)}
+body.est-aula section.lesson, body.est-aula section.sec{scroll-margin-top:calc(var(--header-h,56px) + 110px)}
+body.est-aula .hero-header .lead{color:#fff}
+body.est-aula .hero-header .est-unidad{display:inline-block;font-size:.82rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.2rem .9rem;margin-bottom:.6rem;color:#fde68a}
+body.est-aula .hero-header .est-unidad[data-unidad-titulo]:empty{display:none}
+
+/* ----- Recuadro del programa ----- */
+.est-prog{background:#fff;border-radius:16px;box-shadow:0 4px 10px rgba(15,23,42,.06);border:1px solid #e2e8f0;border-top:5px solid #e8590c;
+  padding:1rem 1.1rem;margin:1.2rem 0 1.6rem;animation:estIn .5s both}
+.est-prog__head{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap;margin-bottom:.6rem}
+.est-prog__ico{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#e8590c,#f08c00);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;flex:0 0 auto}
+.est-prog__k{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#64748b}
+.est-prog__t{font-weight:800;color:#0f172a;font-size:1.02rem;line-height:1.25}
+.est-prog__btns{margin-left:auto;display:flex;gap:.4rem;flex-wrap:wrap}
+.est-prog__btns .btn{font-weight:700}
+.est-apr{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.est-apr li{background:#f8fafc;border:1px solid #e2e8f0;border-left:5px solid var(--c,#7048e8);border-radius:0 12px 12px 0;padding:.5rem .8rem;font-size:.92rem;min-width:0}
+.est-apr .aprendizaje__num{display:inline-block;background:var(--c,#7048e8);color:#fff;font-weight:800;font-size:.74rem;border-radius:999px;padding:.05rem .6rem;margin-right:.35rem}
+.est-apr__ir{font-size:.8rem;color:#475569;margin-top:.3rem;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.est-apr__ir a,.est-ir{display:inline-flex;align-items:center;gap:.25rem;border:1.5px solid var(--c,#7048e8);color:var(--c,#7048e8);background:#fff;border-radius:999px;
+  padding:.05rem .6rem;font-weight:700;text-decoration:none;font-size:.78rem;transition:background .2s,color .2s}
+.est-apr__ir a:hover,.est-ir:hover{background:var(--c,#7048e8);color:#fff}
+.est-prog__nota{font-size:.78rem;color:#64748b;margin:.6rem 0 0}
+
+/* ----- Notas de revisión (dice / debe decir / por qué) ----- */
+.est-notas{width:100%;border-collapse:separate;border-spacing:0 .4rem;font-size:.9rem}
+.est-notas th{font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:#64748b;padding:0 .6rem}
+.est-notas td{background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;padding:.5rem .6rem;vertical-align:top}
+.est-notas td:first-child{border-left:5px solid #e03131;border-radius:10px 0 0 10px}
+.est-notas td:last-child{border-right:1px solid #e2e8f0;border-radius:0 10px 10px 0}
+.est-notas .dice{color:#c92a2a;text-decoration:line-through;text-decoration-thickness:1px}
+.est-notas .debe{color:#2b8a3e;font-weight:700}
+
+/* ----- Fuentes ----- */
+.est-fuentes{background:#fff;border-radius:16px;box-shadow:0 4px 10px rgba(15,23,42,.06);border:1px solid #e2e8f0;padding:1rem 1.2rem;margin:2rem 0 1rem}
+.est-fuentes h2{font-size:1.15rem;font-weight:800;color:#0f172a;margin:0 0 .6rem}
+.est-fuentes ol{margin:0;padding-left:1.2rem;font-size:.88rem;color:#334155}
+.est-fuentes li{margin-bottom:.3rem}
+
+@keyframes estIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.est-prog{animation:none}}
+@media (max-width:576px){.est-prog__btns{margin-left:0;width:100%}.est-apr li{font-size:.88rem}}
+
+/* Barras que solo tomaban su ancho con la animación (probabilidad, FDP, normal): sin animación quedaban vacías. */
+.no-anim .meter>span,.no-anim .pbar .pt i,.no-anim .funnel .fb .bb,.no-anim .prog2>i{width:var(--w)!important}
+@media (prefers-reduced-motion:reduce){.meter>span,.pbar .pt i,.funnel .fb .bb{width:var(--w)!important;animation:none!important}}
+/* Las apps del autor ponen opacity:1 a los símbolos del hero con «reducir movimiento»; deben seguir siendo decorativos (.1) */
+@media (prefers-reduced-motion:reduce){ body.est-aula .hero-header .sym{ opacity:.1 } }

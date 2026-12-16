@@ -1,0 +1,92 @@
+<main>
+    <header class="hero-header text-center mb-0">
+      <span class="sym" style="left:6%;top:18%;font-size:4.5rem">🪙</span><span class="sym" style="left:20%;bottom:6%;font-size:3.2rem;animation-delay:1s">Σ p(x)=1</span>
+      <span class="sym" style="right:8%;top:14%;font-size:4rem;animation-delay:2s">🎲</span><span class="sym" style="right:22%;bottom:8%;font-size:3.2rem;animation-delay:3s">E(X)</span>
+      <div class="container">
+        <h1 class="display-5 fw-bold"><i class="bi bi-bar-chart-line-fill text-info me-2"></i>Función de distribución de probabilidad</h1>
+        <p class="lead mb-1">Árbol · espacio muestral · variable aleatoria (V.A.) · FDP · acumulada · esperanza · varianza y desviación estándar</p>
+        <p class="mb-0 text-light opacity-75">Del enunciado a la tabla: construye el árbol, agrupa los resultados según X y obtén la FDP, E(X) y σ <b>con fracciones exactas</b>, paso a paso</p>
+        <div class="hero-btns mt-3 d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-info rounded-pill px-4" href="#s1" data-go="p"><i class="bi bi-rocket-takeoff-fill me-1"></i>Resolver un problema</a><a class="btn btn-outline-light rounded-pill px-4" href="#si" data-go="c"><i class="bi bi-record-circle me-1"></i>Intervalos</a><a class="btn btn-outline-light rounded-pill px-4" href="#s5" data-go="c"><i class="bi bi-bullseye me-1"></i>Esperanza</a><button class="btn btn-warning rounded-pill px-4 fw-bold" data-man="fdp"><i class="bi bi-book-half me-1"></i>Manual de teoremas</button><a class="btn btn-outline-light rounded-pill px-4" href="#s10" data-go="f"><i class="bi bi-journal-richtext me-1"></i>Formulario</a></div>
+      </div>
+    </header>
+
+    <div class="ctl" id="ctl"><div class="container">
+      <div class="ctl-row"><div class="grp-bar" id="grp-bar"></div>
+        <button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="" title="Definiciones, teoremas y fórmulas"><i class="bi bi-book-half me-1"></i>Manual</button>
+        <label class="pie-sw" title="Activar o desactivar las animaciones" style="margin-left:0"><span class="form-check form-switch m-0 p-0"><input class="form-check-input" type="checkbox" role="switch" id="anim-sw" checked></span><span><i class="bi bi-stars me-1" style="color:#e8590c"></i>Animaciones</span></label></div>
+      <nav class="sec-nav" id="sec-nav"></nav>
+    </div></div>
+
+    <div class="container mt-4 mb-5" id="content">
+      <section class="sec" id="s1" data-g="p" data-s="Problema guiado"><div class="sec-h"><span class="num">0</span><h2>Problema guiado: del enunciado a la FDP</h2><span class="lvtag lt2">Paso a paso</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="fdp"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-signpost-split-fill text-warning me-1"></i>Ruta de trabajo:</b> <b>Enunciado</b> (¿cuál es la V.A. $X$ y qué se pide?) → <b>árbol</b> o cuadrícula → <b>espacio muestral</b> Ω con $P(\omega)$ → <b>agrupar</b> por valor de $X$ → <b>FDP</b> → <b>acumulada</b> $F(x)$ → <b>probabilidades pedidas</b> → <b>esperanza</b> $E(X)$ → <b>varianza</b> y $\sigma$. Elige un problema y avanza con <i>Siguiente</i> (o <i>Reproducir</i>), o pulsa <b>Ver todo el proceso</b> para ver los pasos completos en una sola vista. Toca hojas, celdas y filas: son interactivas.</div>
+        <div class="row g-3 mb-3" id="ex-cards"></div>
+        <div class="demo" id="lab"><div id="lab-par"></div><div class="stbar"><div id="lab-dots" class="d-flex gap-1 flex-wrap align-items-center"></div></div><div id="lab-body"></div>
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3"><div class="d-flex gap-2 flex-wrap" id="lab-nav"><button class="btn btn-outline-dark rounded-pill" id="lab-prev" data-a="prev"><i class="bi bi-chevron-left me-1"></i>Anterior</button><button class="btn btn-outline-primary rounded-pill" id="lab-play" data-a="play"><i class="bi bi-play-fill me-1"></i>Reproducir</button><button class="btn btn-dark rounded-pill px-4" id="lab-next" data-a="next">Siguiente <i class="bi bi-chevron-right"></i></button></div><button class="btn btn-warning rounded-pill fw-bold ms-auto" id="lab-all" data-a="all"><i class="bi bi-layout-text-sidebar-reverse me-1"></i>Ver todo el proceso</button></div></div>
+      </section>
+
+      <section class="sec" id="sf" data-g="c" data-s="Función, dominio y rango"><div class="sec-h"><span class="num">0</span><h2>Recordando: función, dominio, codominio y rango</h2><span class="lvtag lt1">Básico</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="funcion"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-diagram-2-fill text-warning me-1"></i>De Matemáticas IV: una función es una regla de correspondencia</b> que lleva cada elemento del <b style="color:#2f9e44">dominio</b> (conjunto A) a un único elemento del <b style="color:#1864ab">codominio</b> (conjunto B); los valores que realmente se alcanzan forman el <b style="color:#1864ab">rango o imagen</b>. Una variable aleatoria es justamente una función: $X:\Omega\toℝ$. Mueve $x$, cambia la función y compara dominio, codominio y rango.</div>
+        <div class="tabp" id="fn-tabs"></div><div class="demo"><div id="fn-body"></div></div>
+      </section>
+
+      <section class="sec" id="si" data-g="c" data-s="Intervalos abiertos y cerrados"><div class="sec-h"><span class="num">0</span><h2>Intervalos abiertos y cerrados: círculo vacío ○ y relleno ●</h2><span class="lvtag lt1">Básico</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="intervalos"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-record-circle text-warning me-1"></i>¿El extremo cuenta o no?</b> Con «mayor que» y «menor que» el extremo <b>no entra</b> (círculo vacío ○, paréntesis). Con «≤» y «≥» el extremo <b>sí entra</b> (círculo relleno ●, corchete). Elige el signo y el valor de <b>a</b> y mira cuáles de los números del 1 al 10 cumplen.</div>
+        <div class="tabp" id="iv-tabs"></div><div class="demo"><div id="iv-body"></div></div>
+      </section>
+
+      <section class="sec" id="s2" data-g="c" data-s="¿Qué es una V.A.?"><div class="sec-h"><span class="num">0</span><h2>Variable aleatoria: una regla que convierte resultados en números</h2><span class="lvtag lt1">Básico</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="va"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-123 text-warning me-1"></i>Mismo experimento, distintas variables.</b> Con <b>3 monedas</b> hay 8 resultados. Según la regla que elijas, $X$ toma otros valores y la FDP cambia. Escoge una regla y observa cómo se «traducen» los resultados.</div>
+        <div class="tabp" id="va-tabs"></div><div id="va-body"></div>
+      </section>
+
+      <section class="sec" id="s3" data-g="c" data-s="Condiciones de una FDP"><div class="sec-h"><span class="num">0</span><h2>¿Cuándo una tabla es una FDP? Condiciones y la constante k</h2><span class="lvtag lt1">Básico</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="cond"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-check2-square text-warning me-1"></i>Dos condiciones:</b> $0\le p(x)\le 1$ y $\sum p(x)=1$. Mueve los controles de $p(x)$ (en veinteavos) y observa si se cumplen. <i>Nota:</i> «FDP» aquí es la <b>función de masa</b> de una V.A. discreta; «función de densidad» se reserva para las continuas.</div>
+        <div class="demo"><div class="demo-t"><i class="bi bi-sliders"></i>Construye tu propia tabla</div><div id="cd-edit"></div></div>
+        <div class="demo"><div class="demo-t"><i class="bi bi-question-diamond-fill"></i>Encuentra la constante k</div><div class="tabp" id="cd-k-tabs"></div><div id="cd-k"></div></div>
+      </section>
+
+      <section class="sec" id="s4" data-g="c" data-s="Acumulada y probabilidades"><div class="sec-h"><span class="num">0</span><h2>FDP acumulada F(x) y cálculo de probabilidades</h2><span class="lvtag lt2">Intermedio</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="acum"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-graph-up-arrow text-warning me-1"></i>$F(t)=P(X\le t)$ acumula probabilidad de izquierda a derecha.</b> Mueve $t$ y mira cómo sube la escalera. Abajo, elige el tipo de pregunta (≤, &lt;, ≥, &gt;, entre) y compara <b>sumar $p(x)$</b> con el <b>atajo con $F$</b>.</div>
+        <div id="ac-ex"></div><div class="demo"><div class="demo-t"><i class="bi bi-bar-chart-steps"></i>La escalera F(t)</div><div id="ac-t"></div></div>
+        <div class="demo"><div class="demo-t"><i class="bi bi-calculator"></i>Calculadora de probabilidades</div><div id="ac-q"></div></div>
+      </section>
+
+      <section class="sec" id="s5" data-g="c" data-s="Esperanza"><div class="sec-h"><span class="num">0</span><h2>Esperanza E(X): punto de equilibrio y promedio a largo plazo</h2><span class="lvtag lt2">Intermedio</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="esp"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-bullseye text-warning me-1"></i>$\mu=\sum x\,p(x)$ es el promedio ponderado.</b> Dos formas de verlo: (1) como <b>centro de gravedad</b>: cada $x$ es una pesa de tamaño $p(x)$ y la balanza se equilibra en $\mu$; (2) como <b>promedio a largo plazo</b>: repite el experimento muchas veces (ley de los grandes números).</div>
+        <div id="es-ex"></div><div class="demo"><div class="demo-t"><i class="bi bi-hand-index-thumb"></i>La balanza: mueve el apoyo</div><div id="es-bal"></div></div>
+        <div class="demo"><div class="demo-t"><i class="bi bi-dice-5-fill"></i>Simulador: promedio de muchas jugadas</div><div id="lg"></div></div>
+      </section>
+
+      <section class="sec" id="s6" data-g="c" data-s="Varianza y σ"><div class="sec-h"><span class="num">0</span><h2>Varianza, desviación estándar y Chebyshev</h2><span class="lvtag lt3">Avanzado</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="var"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-arrows-expand text-warning me-1"></i>¿Qué tan dispersos están los valores?</b> La varianza promedia los cuadrados de las desviaciones $x-\mu$. Compara la <b>definición</b> con la <b>fórmula corta</b> $E(X^2)-\mu^2$ y comprueba cuánta probabilidad cae en $\mu\pm k\sigma$.</div>
+        <div id="vr-ex"></div><div class="tabp" id="vr-tabs"></div><div id="vr-body"></div>
+      </section>
+
+      <section class="sec" id="s7" data-g="c" data-s="Transformaciones aX+b"><div class="sec-h"><span class="num">0</span><h2>Transformaciones: Y = aX + b</h2><span class="lvtag lt3">Avanzado</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="eprop"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-arrows-move text-warning me-1"></i>Cambiar la escala o desplazar.</b> Si todos los premios se multiplican por $a$ y se les suma $b$: $E(Y)=aE(X)+b$ y $\mathrm{Var}(Y)=a^2\mathrm{Var}(X)$. Mueve $a$ y $b$ y verifica con la tabla de $Y$.</div>
+        <div id="tr-ex"></div><div class="demo"><div id="tr-body"></div></div>
+      </section>
+
+      <section class="sec" id="s8" data-g="c" data-s="Bernoulli y binomial"><div class="sec-h"><span class="num">0</span><h2>Casos especiales: Bernoulli y binomial</h2><span class="lvtag lt3">Avanzado</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="bin"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-diagram-3-fill text-warning me-1"></i>Cuando el árbol se repite igual en cada nivel</b> la FDP tiene fórmula: $p(x)=\binom{n}{x}p^xq^{n-x}$. Con $n=1$ es el ratón al azar (Bernoulli); con $n=4$, los ratones del veneno. Verifica que $E(X)=np$ y $\sigma^2=npq$ coinciden con la definición.</div>
+        <div class="demo"><div id="bi-body"></div></div>
+      </section>
+
+      <section class="sec" id="s9" data-g="a" data-s="Práctica"><div class="sec-h"><span class="num">0</span><h2>Práctica con problemas nuevos</h2><span class="lvtag lt2">Intermedio</span><button class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man=""><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-pencil-square text-warning me-1"></i>Resuelve y comprueba.</b> Escribe tu respuesta como fracción (<span class="mono">3/8</span>) o decimal (<span class="mono">0.375</span>). Tienes pista y solución paso a paso.</div>
+        <div class="demo"><div id="pr-body"></div></div>
+      </section>
+
+      <section class="sec" id="s10" data-g="f" data-s="Formulario"><div class="sec-h"><span class="num">0</span><h2>Formulario completo</h2><span class="lvtag lt4">Referencia</span></div>
+        <div class="intro-box"><b><i class="bi bi-journal-richtext text-warning me-1"></i>Todas las fórmulas</b> agrupadas por tema, con su ejemplo con los datos del problema seleccionado. Abre la ficha completa (definición, teorema, fórmula, uso y ejemplo).</div>
+        <div class="fchips mb-2" id="fm-cat"></div><div class="row g-3" id="fm-grid"></div>
+      </section>
+
+
+    </div>
+  </main>
+  
+  <button class="to-top" id="to-top" aria-label="Subir"><i class="bi bi-arrow-up"></i></button>
+  <div class="modal fade" id="manualModal" tabindex="-1" aria-labelledby="manualTitle" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="manualTitle"><i class="bi bi-book-half me-2 text-warning"></i>Manual: variable aleatoria, FDP, esperanza y desviación</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body"><div class="row g-3"><div class="col-md-3"><input class="form-control form-control-sm mb-2" id="man-q" placeholder="Buscar concepto…" autocomplete="off"><div class="man-nav" id="man-nav"></div></div><div class="col-md-9" id="man-body"></div></div></div></div></div></div>

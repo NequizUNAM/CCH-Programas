@@ -143,6 +143,22 @@ mark{background:#FDF0C4;padding:0 .1rem;border-radius:3px}
 .vacio .bi{font-size:2.5rem;color:var(--texto-suave)}
 .vacio h2{font-size:1.2rem;font-weight:800;margin:.5rem 0}
 .vacio p{margin:0;color:var(--texto-suave)}
+/* Candado del índice (js/acceso.js) */
+.candado{background:var(--blanco);border:1px solid var(--borde);border-top:4px solid var(--oro);border-radius:16px;box-shadow:var(--sombra);text-align:center;padding:2.5rem 1.25rem;margin:2rem auto;max-width:560px}
+.candado__ico{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--unam-azul);color:var(--oro);font-size:1.8rem}
+.candado h2{font-size:1.25rem;font-weight:800;margin:.85rem 0 .35rem;color:var(--unam-azul)}
+.candado p{color:var(--texto-suave);margin:0 0 1.1rem}
+.candado__form{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;position:relative}
+.candado__form input{flex:1 1 220px;max-width:300px;padding:.6rem 2.6rem .6rem .9rem;border:2px solid var(--borde);border-radius:.6rem;font-size:1rem}
+.candado__form input:focus{outline:none;border-color:var(--unam-azul);box-shadow:0 0 0 .2rem rgba(0,38,99,.15)}
+.candado__ver{margin-left:-3rem;width:2.5rem;border:0;background:none;color:var(--texto-suave)}
+.candado__btn{padding:.6rem 1.2rem;border:0;border-radius:.6rem;background:var(--unam-azul);color:var(--blanco);font-weight:700}
+.candado__btn:hover,.candado__btn:focus-visible{background:#0b3a85}
+.candado .candado__err{color:#B91C1C;font-weight:600;margin:.75rem 0 0;min-height:1.5em}
+.candado__form--mal input{border-color:#B91C1C}
+.candado__form--mal{animation:candadoNo .35s ease}
+@keyframes candadoNo{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@media (prefers-reduced-motion:reduce){.candado__form--mal{animation:none}}
 .rv{animation:rvIn .45s ease both}
 @keyframes rvIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 

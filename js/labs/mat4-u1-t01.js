@@ -1,6 +1,6 @@
 /* LABORATORIOS · MAT4-U1-T01 (1.1 Relación, función, dominio, codominio y rango) · Aprendizajes 1 a 4.
    Línea de tiempo del concepto de función (MacTutor), diagrama sagital editable, prueba de la recta vertical (animación),
-   dominio/codominio/rango de una relación (EJ), cinco registros de una función (lab) y banco (PR). */
+   dominio/codominio/rango de una relación (EJ), dominio–codominio–contradominio en dos ejemplos (animación por etapas), cinco registros de una función (lab) y banco (PR). */
 (function () {
   'use strict';
   var X = window.MX, M = X.M, MD = X.MD, $ = X.$, $$ = X.$$, R = X.R, C = X.C, f = X.fmt, vt = X.vtex;
@@ -165,13 +165,18 @@
       X.sagital(svg, A.map(String), B.map(String), FL.slice(0, nf), { W: 640, H: H, nA: 'A', nB: 'B', marcaB: n >= 3 ? ran : null });
       if (n >= 1) el('ellipse', { cx: xa, cy: cy, rx: 86, ry: ry + 8, fill: 'none', stroke: COL.x, 'stroke-width': 4, 'stroke-dasharray': n === 1 ? '' : '8 5', opacity: n === 1 ? 1 : 0.6 }, svg);
       if (n >= 2) el('ellipse', { cx: xb, cy: cy, rx: 86, ry: ry + 8, fill: 'none', stroke: COL.y, 'stroke-width': 4, 'stroke-dasharray': n === 2 ? '' : '8 5', opacity: n === 2 ? 1 : 0.6 }, svg);
-      if (n >= 1) etiqueta(xa - 96, cy, 'Dominio', COL.x, 'end');
-      if (n >= 2) etiqueta(xb + 96, 40, 'Codominio', COL.y, 'start');
-      if (n >= 3) { var ys = [0, 1, 4].map(function (v) { return yy(B.indexOf(v)); }), y0 = Math.min.apply(null, ys) - 22, y1 = Math.max.apply(null, ys) + 22;
-        el('rect', { x: xb + 26, y: y0, width: 10, height: y1 - y0, rx: 5, fill: MOR, opacity: 0.25 + 0.5 * (n === 3 ? t : 1) }, svg);
-        etiqueta(xb + 44, (y0 + y1) / 2, 'Rango', MOR, 'start');
-        [2, 3].forEach(function (v) { var y = yy(B.indexOf(v)); el('text', { x: xb + 24, y: y + 5, class: 'mx-tick', fill: GRIS, text: 'no se alcanza' }, svg); }); }
-      if (n >= 4) { etiqueta(320, 312, 'Contradominio: B (como codominio) o {0, 1, 4} (como imagen)', '#B45309'); }
+      /* rótulos verticales a los lados (no chocan con las flechas) */
+      if (n >= 1) el('text', { x: xa - 100, y: cy, transform: 'rotate(-90 ' + (xa - 100) + ' ' + cy + ')', 'text-anchor': 'middle', class: 'mx-lbl', fill: COL.x, text: 'DOMINIO' }, svg);
+      if (n >= 2) el('text', { x: xb + 100, y: cy, transform: 'rotate(90 ' + (xb + 100) + ' ' + cy + ')', 'text-anchor': 'middle', class: 'mx-lbl', fill: COL.y, text: 'CODOMINIO' }, svg);
+      /* rango: anillos morados solo en 0, 1 y 4 (no es un intervalo); 2 y 3 se atenúan */
+      if (n >= 3) { var op = n === 3 ? t : 1;
+        [0, 1, 4].forEach(function (v) { el('circle', { cx: xb, cy: yy(B.indexOf(v)), r: 22, fill: 'none', stroke: MOR, 'stroke-width': 3.5, opacity: op }, svg); });
+        [2, 3].forEach(function (v) { var y = yy(B.indexOf(v)); el('circle', { cx: xb, cy: y, r: 16, fill: '#f1f5f9', stroke: GRIS, 'stroke-width': 2, 'stroke-dasharray': '4 3', opacity: op }, svg); el('text', { x: xb, y: y + 5, 'text-anchor': 'middle', class: 'mx-lbl', fill: GRIS, opacity: op, text: String(v) }, svg); }); }
+      /* leyenda de la etapa en una franja superior añadida al viewBox */
+      svg.setAttribute('viewBox', '0 -30 640 350');
+      var LEY = [['s(x) = x²: de cada elemento de A sale una sola flecha', COL.par], ['Dominio = A = {−2, −1, 0, 1, 2}', COL.x], ['Codominio = B = {0, 1, 2, 3, 4}', COL.y],
+        ['Rango = {0, 1, 4}   (2 y 3 no se alcanzan)', MOR], ['Contradominio = B  o  {0, 1, 4}, según el libro', '#B45309']];
+      etiqueta(320, -8, LEY[n][0], LEY[n][1]);
     }
     function rac(n, t) {
       var Cc = X.cart(svg, { W: 640, H: 320, x0: -8, x1: 12, y0: -7, y1: 9, step: 1, ystep: 1, lstep: 2, lystep: 2 }); X.recorta(Cc);
@@ -179,10 +184,10 @@
       var e = 1e-3; if (n === 0) { Cc.plot(fr, { from: -8, to: -8 + (3 - e + 8) * t, col: COL.x, n: 400 }); if (t > 0.5) Cc.plot(fr, { from: 3 + e, to: 3 + e + (12 - 3) * (t - 0.5) * 2, col: COL.x, n: 400 }); }
       else { Cc.plot(fr, { from: -8, to: 3 - e, col: COL.x, n: 400 }); Cc.plot(fr, { from: 3 + e, to: 12, col: COL.x, n: 400 }); }
       var g = n === 1 ? t : 1;
-      if (n >= 1) { Cc.seg(-8, 0, -8 + (3 - (-8)) * g, 0, { col: COL.x, w: 8, top: true }); if (g > 0.5) Cc.seg(3, 0, 3 + (12 - 3) * (g - 0.5) * 2, 0, { col: COL.x, w: 8, top: true }); X.hueco(Cc, 3, 0, COL.res); Cc.txt(7.5, 0, 'dominio: ℝ − {3}', { dy: 22, col: COL.x, cls: 'mx-tick' }); }
-      if (n >= 2) { var g2 = n === 2 ? t : 1; Cc.seg(-0.35, -7, -0.35, -7 + 16 * g2, { col: COL.y, w: 6, top: true }); Cc.txt(-0.6, 8.2, 'codominio: ℝ', { anchor: 'end', col: COL.y, cls: 'mx-tick' }); }
-      if (n >= 3) { var g3 = n === 3 ? t : 1; Cc.seg(0.35, -7, 0.35, Math.min(1, -7 + 16 * g3), { col: MOR, w: 6, top: true }); if (-7 + 16 * g3 > 1) Cc.seg(0.35, 1, 0.35, -7 + 16 * g3, { col: MOR, w: 6, top: true }); X.hueco(Cc, 0.35, 1, MOR); Cc.txt(0.7, -6, 'rango: ℝ − {1}', { anchor: 'start', col: MOR, cls: 'mx-tick' }); }
-      if (n >= 4) Cc.txt(2, 9, 'Contradominio: ℝ (como codominio) o ℝ − {1} (como imagen)', { dy: 14, col: '#B45309', cls: 'mx-tick' });
+      if (n >= 1) { Cc.seg(-8, 0, -8 + (3 - (-8)) * g, 0, { col: COL.x, w: 8, top: true }); if (g > 0.5) Cc.seg(3, 0, 3 + (12 - 3) * (g - 0.5) * 2, 0, { col: COL.x, w: 8, top: true }); X.hueco(Cc, 3, 0, COL.res); Cc.txt(8, -2.2, 'dominio: ℝ − {3}', { col: COL.x }); }
+      if (n >= 2) { var g2 = n === 2 ? t : 1; Cc.seg(-0.5, -7, -0.5, -7 + 16 * g2, { col: COL.y, w: 6, top: true }); Cc.txt(-0.9, 8, 'codominio: ℝ', { anchor: 'end', col: COL.y }); }
+      if (n >= 3) { var g3 = n === 3 ? t : 1; Cc.seg(0.5, -7, 0.5, Math.min(1, -7 + 16 * g3), { col: MOR, w: 6, top: true }); if (-7 + 16 * g3 > 1) Cc.seg(0.5, 1, 0.5, -7 + 16 * g3, { col: MOR, w: 6, top: true }); X.hueco(Cc, 0.5, 1, MOR); Cc.txt(-0.9, -6, 'rango: ℝ − {1}', { anchor: 'end', col: MOR }); }
+      if (n >= 4) { Cc.txt(-7.7, 6, 'Contradominio = ℝ (como codominio)', { anchor: 'start', col: '#B45309', cls: 'mx-tick' }); Cc.txt(-7.7, 5, 'o bien ℝ − {1} (como imagen)', { anchor: 'start', col: '#B45309', cls: 'mx-tick' }); }
     }
     var TXT = {
       dis: [

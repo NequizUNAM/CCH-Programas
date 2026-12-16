@@ -1,0 +1,332 @@
+<nav class="sec-nav" id="sec-nav">
+    <a href="#s1">1. Datos</a><a href="#s2">2. Covarianza</a><a href="#s3">3. Pearson (r)</a><a href="#s4">4. Pendiente (m)</a><a href="#s5">5. Ordenada (b)</a><a href="#s6">6. Recta y gráfica</a>
+  </nav>
+
+  <main>
+    <header class="hero-header text-center mb-4">
+      <div class="hero-bars" id="hero-bars"></div>
+      <div class="container">
+        <h1 class="display-5 fw-bold"><i class="bi bi-graph-up-arrow text-info me-2"></i>Correlación lineal</h1>
+        <p class="lead mb-1">Covarianza • coeficiente de Pearson ($r$) • recta de regresión $Y = mx + b$</p>
+        <p class="mb-3 text-light opacity-75">Escribe tus pares $(x, y)$, elige la fórmula y mira cómo se calcula cada columna</p>
+        <button class="btn btn-warning rounded-pill px-4 fw-semibold me-1 mb-1" data-theo="1"><i class="bi bi-mortarboard-fill me-1"></i>Teoremas y fundamentos</button>
+        <button class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" data-form="1"><i class="bi bi-journal-richtext me-1"></i>Formulario</button>
+        <button class="btn btn-info rounded-pill px-4 fw-semibold me-1 mb-1" data-modal="correlacion"><i class="bi bi-diagram-3 me-1"></i>Elementos de correlación</button>
+        <button class="btn btn-success rounded-pill px-4 fw-semibold mb-1" data-modal="recta"><i class="bi bi-sliders me-1"></i>Recta Y = mx + b</button>
+      </div>
+    </header>
+
+    <div class="container mb-5">
+
+      <section class="lesson mb-5" id="s1">
+        <div class="card lesson-card">
+          <div class="lesson-head h-1"><div class="num">1</div><div><h2 class="h4 fw-bold mb-0">Tus datos: pares (x, y)</h2><small>$X$ es la variable independiente y $Y$ la dependiente</small></div></div>
+          <div class="card-body">
+            <div class="tbl-bar">
+              <div><div class="small fw-bold text-muted mb-1"><i class="bi bi-people-fill me-1"></i>Se calcula para…</div>
+                <div class="seg-sw" role="group"><button data-pop-mode="muestra" class="on">Muestra</button><button data-pop-mode="poblacion">Población</button></div></div>
+              <div class="small text-muted align-self-end"><i class="bi bi-info-circle me-1"></i>Afecta a la covarianza y a las desviaciones estándar ($n-1$ en muestra, $N$ en población). $r$, $m$ y $b$ no cambian.</div>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2 mb-3"><strong class="small"><i class="bi bi-table me-1"></i>Pares:</strong>
+              <button class="btn btn-sm btn-outline-secondary rounded-pill" id="g-ex"><i class="bi bi-bookmark-star me-1"></i>Ejemplo</button>
+              <button class="btn btn-sm btn-outline-success rounded-pill" id="g-pos"><i class="bi bi-graph-up-arrow me-1"></i>Positiva</button>
+              <button class="btn btn-sm btn-outline-danger rounded-pill" id="g-neg"><i class="bi bi-graph-down-arrow me-1"></i>Negativa</button>
+              <button class="btn btn-sm btn-outline-secondary rounded-pill" id="g-none"><i class="bi bi-dash-circle me-1"></i>Sin relación</button>
+              <button class="btn btn-sm btn-outline-primary rounded-pill" id="g-add"><i class="bi bi-plus-lg me-1"></i>Agregar par</button>
+              <button class="btn btn-sm btn-outline-primary rounded-pill" id="g-del"><i class="bi bi-dash-lg me-1"></i>Quitar último</button>
+              <span class="small text-muted">…o escribe tus propios valores.</span></div>
+            <div class="row g-3 align-items-start">
+              <div class="col-lg-6"><div class="table-responsive rounded-3 border"><table class="table table-bordered freq-table mb-0" id="d-tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div></div>
+              <div class="col-lg-6"><div class="viz-card"><div id="sc1"></div></div><div class="small text-muted mt-1">Cada punto es un par $(x, y)$. Las líneas punteadas son las medias $\bar{x}$ y $\bar{y}$.</div></div>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mt-3" id="sums"></div>
+            <div id="err" class="tip-box s-res mt-3 d-none"></div>
+          </div>
+        </div>
+      </section>
+
+      <div id="results">
+
+      <section class="lesson mb-5" id="s2">
+        <div class="card lesson-card">
+          <div class="lesson-head h-2"><div class="num">2</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Covarianza</h2><small>Cómo varían juntas $X$ y $Y$ · elige la fórmula</small></div>
+            <button class="btn btn-sm btn-light rounded-pill" data-theo="cov"><i class="bi bi-mortarboard me-1"></i>Teorema</button></div>
+          <div class="card-body">
+            <div class="d-flex flex-wrap gap-2 mb-3" id="v-cov"></div>
+            <div id="x-cov"></div>
+            <div class="tip-box s-volt small mt-3" id="cov-why">
+              <strong><i class="bi bi-info-circle-fill me-1"></i>¿Por qué la covarianza es la base de todo el modelo?</strong>
+              Aparece en <strong>Pearson</strong> como <em>r = s<sub>xy</sub> / (s<sub>x</sub>·s<sub>y</sub>)</em>,
+              en la <strong>pendiente</strong> como <em>m = s<sub>xy</sub> / s<sub>x</sub>²</em>,
+              y su definición usa las <strong>medias</strong>: <em>Cov(X,Y) = E[(X−μ<sub>x</sub>)(Y−μ<sub>y</sub>)]</em>.
+              Es la pieza que conecta media → covarianza → r → m → recta.
+              <button class="btn btn-sm btn-link p-0 ms-1 align-baseline" data-theo="cov">Ver teoremas completos →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lesson mb-5" id="s3">
+        <div class="card lesson-card">
+          <div class="lesson-head h-3"><div class="num">3</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Coeficiente de correlación de Pearson ($r$)</h2><small>Qué tan fuerte y en qué sentido es la relación lineal · elige la fórmula</small></div>
+            <button class="btn btn-sm btn-light rounded-pill" data-theo="r"><i class="bi bi-mortarboard me-1"></i>Teorema</button></div>
+          <div class="card-body"><div class="d-flex flex-wrap gap-2 mb-3" id="v-r"></div><div id="x-r"></div></div>
+        </div>
+      </section>
+
+      <section class="lesson mb-5" id="s4">
+        <div class="card lesson-card">
+          <div class="lesson-head h-4"><div class="num">4</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Pendiente ($m$)</h2><small>«Qué tan inclinada está la recta» · elige la fórmula</small></div>
+            <button class="btn btn-sm btn-light rounded-pill" data-theo="ls"><i class="bi bi-mortarboard me-1"></i>Teorema</button></div>
+          <div class="card-body"><div class="d-flex flex-wrap gap-2 mb-3" id="v-m"></div><div id="x-m"></div></div>
+        </div>
+      </section>
+
+      <section class="lesson mb-5" id="s5">
+        <div class="card lesson-card">
+          <div class="lesson-head h-5"><div class="num">5</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Ordenada al origen ($b$)</h2><small>«Dónde cruza la recta el eje y» · elige la fórmula</small></div>
+            <button class="btn btn-sm btn-light rounded-pill" data-theo="ls"><i class="bi bi-mortarboard me-1"></i>Teorema</button></div>
+          <div class="card-body"><div class="d-flex flex-wrap gap-2 mb-3" id="v-b"></div><div id="x-b"></div></div>
+        </div>
+      </section>
+
+      <section class="lesson mb-5" id="s6">
+        <div class="card lesson-card">
+          <div class="lesson-head h-6"><div class="num">6</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Recta de regresión y gráfica</h2><small>$Y = mx + b$ con tus resultados, predicción y residuos</small></div></div>
+          <div class="card-body">
+            <div class="row g-3 mb-3" id="tiles"></div>
+            <div class="eq-big" id="eq"></div>
+            <div class="row g-3 mt-1">
+              <div class="col-lg-7">
+                <div class="d-flex flex-wrap gap-3 align-items-center mb-2">
+                  <div class="form-check form-switch"><input class="form-check-input g-opt" type="checkbox" id="g-line" checked><label class="form-check-label" for="g-line">Recta</label></div>
+                  <div class="form-check form-switch"><input class="form-check-input g-opt" type="checkbox" id="g-res"><label class="form-check-label" for="g-res">Residuos</label></div>
+                  <div class="form-check form-switch"><input class="form-check-input g-opt" type="checkbox" id="g-mean" checked><label class="form-check-label" for="g-mean">Medias</label></div>
+                  <button class="btn btn-sm btn-outline-dark rounded-pill ms-auto" id="g-play"><i class="bi bi-arrow-repeat me-1"></i>Repetir animación</button>
+                </div>
+                <div class="viz-card"><div id="sc2"></div></div>
+              </div>
+              <div class="col-lg-5">
+                <div class="panel mb-3"><h6 class="fw-bold mb-2"><i class="bi bi-crosshair me-1"></i>Predicción</h6>
+                  <label class="form-label small fw-semibold" for="px">Valor de $x$ para predecir $\hat{y}$</label>
+                  <input type="number" class="form-control" id="px" step="any" placeholder="p. ej. 11">
+                  <div id="pred" class="mt-2"></div></div>
+                <div class="tip-box s-volt small" id="interp"></div>
+              </div>
+            </div>
+            <h6 class="fw-bold mt-4 mb-2"><i class="bi bi-table me-1"></i>Valores predichos y residuos</h6>
+            <div class="table-responsive rounded-3 border" id="w-reg"><table class="table table-bordered freq-table mb-0" id="t-reg"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
+            <div class="small text-muted mt-2">$\hat{y} = mx + b$ es el valor que predice la recta; el residuo $e = y - \hat{y}$ es lo que la recta no explica. La suma de los residuos es 0.</div>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL: FORMULARIO -->
+  <div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white" style="background:#862e9c"><h5 class="modal-title fw-bold"><i class="bi bi-journal-richtext me-2"></i>Formulario · Covarianza, Pearson y recta de regresión</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body bg-light"><div id="form-wrap"></div></div>
+        <div class="modal-footer bg-light border-0"><button class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cerrar</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: TEOREMAS -->
+  <div class="modal fade" id="theoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white" style="background:#0b7285"><h5 class="modal-title fw-bold"><i class="bi bi-mortarboard-fill me-2"></i>Fundamentos y teoremas de la correlación lineal</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body bg-light"><ul class="nav nav-pills mb-3 flex-wrap gap-1" id="theo-tabs"></ul><div id="theo-body"></div></div>
+        <div class="modal-footer bg-light border-0"><button class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Entendido</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ELEMENTOS DE CORRELACIÓN -->
+  <div class="modal fade" id="correlacionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white" style="background:#1864ab">
+          <h5 class="modal-title fw-bold"><i class="bi bi-diagram-3 me-2"></i>Elementos de correlación lineal</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body bg-light">
+          <p class="small text-muted mb-3">Resumen visual de las reglas del coeficiente de correlación de Pearson (<strong>r</strong>), convertidas y vectorizadas desde el material de estudio.</p>
+
+          <div class="table-responsive rounded-3 border mb-4">
+            <table class="table table-bordered align-middle mb-0" style="font-size:.95rem">
+              <thead class="table-dark">
+                <tr>
+                  <th style="width:22%">Valor de <em>r</em></th>
+                  <th>Interpretación</th>
+                  <th style="width:18%">Color guía</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="corr-rule-row">
+                  <td class="text-center fw-bold">r ≈ 0</td>
+                  <td>Indica <strong>poca o ninguna relación lineal</strong> entre las variables.</td>
+                  <td class="text-center"><span class="badge" style="background:#868e96">Gris</span></td>
+                </tr>
+                <tr class="corr-rule-row">
+                  <td class="text-center fw-bold">|r| cercano a 1</td>
+                  <td>Cuanto más se acerque en valor absoluto a 1, <strong>mayor será el grado de asociación lineal</strong> entre las variables.</td>
+                  <td class="text-center"><span class="badge" style="background:#1864ab">Azul</span></td>
+                </tr>
+                <tr class="corr-rule-row">
+                  <td class="text-center fw-bold">r &gt; 0 (positivo)</td>
+                  <td>Indica <strong>asociación lineal positiva</strong>: las variables tienden a variar en el mismo sentido.</td>
+                  <td class="text-center"><span class="badge" style="background:#2f9e44">Verde</span></td>
+                </tr>
+                <tr class="corr-rule-row">
+                  <td class="text-center fw-bold">r &lt; 0 (negativo)</td>
+                  <td>Indica <strong>asociación lineal negativa</strong>: las variables tienden a variar en sentido opuesto.</td>
+                  <td class="text-center"><span class="badge" style="background:#e03131">Rojo</span></td>
+                </tr>
+                <tr class="corr-rule-row">
+                  <td class="text-center fw-bold">r = ±1</td>
+                  <td>La correlación será <strong>perfecta</strong>.</td>
+                  <td class="text-center"><span class="badge" style="background:#f08c00">Dorado</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h6 class="fw-bold mb-2"><i class="bi bi-eye me-1"></i>Ejemplo visual de los tres casos típicos</h6>
+          <div class="row g-3 text-center">
+            <div class="col-md-4">
+              <div class="border rounded-3 p-2 bg-white h-100">
+                <svg viewBox="0 0 120 90" class="w-100 corr-mini-svg" style="max-height:110px">
+                  <line x1="10" y1="80" x2="110" y2="80" stroke="#adb5bd" stroke-width="1"/>
+                  <line x1="10" y1="80" x2="10" y2="10" stroke="#adb5bd" stroke-width="1"/>
+                  <line x1="15" y1="75" x2="105" y2="18" stroke="#2f9e44" stroke-width="1.6" stroke-dasharray="3 3"/>
+                  <circle cx="20" cy="70" r="3.5" fill="#2f9e44"/><circle cx="35" cy="60" r="3.5" fill="#2f9e44"/><circle cx="50" cy="50" r="3.5" fill="#2f9e44"/>
+                  <circle cx="65" cy="40" r="3.5" fill="#2f9e44"/><circle cx="80" cy="30" r="3.5" fill="#2f9e44"/><circle cx="95" cy="20" r="3.5" fill="#2f9e44"/>
+                </svg>
+                <div class="small fw-bold text-success mt-1">r ≈ +1<br><span class="fw-normal">Perfecta positiva</span></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border rounded-3 p-2 bg-white h-100">
+                <svg viewBox="0 0 120 90" class="w-100 corr-mini-svg" style="max-height:110px">
+                  <line x1="10" y1="80" x2="110" y2="80" stroke="#adb5bd" stroke-width="1"/>
+                  <line x1="10" y1="80" x2="10" y2="10" stroke="#adb5bd" stroke-width="1"/>
+                  <line x1="15" y1="18" x2="105" y2="75" stroke="#e03131" stroke-width="1.6" stroke-dasharray="3 3"/>
+                  <circle cx="20" cy="20" r="3.5" fill="#e03131"/><circle cx="35" cy="30" r="3.5" fill="#e03131"/><circle cx="50" cy="40" r="3.5" fill="#e03131"/>
+                  <circle cx="65" cy="50" r="3.5" fill="#e03131"/><circle cx="80" cy="60" r="3.5" fill="#e03131"/><circle cx="95" cy="70" r="3.5" fill="#e03131"/>
+                </svg>
+                <div class="small fw-bold text-danger mt-1">r ≈ −1<br><span class="fw-normal">Perfecta negativa</span></div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="border rounded-3 p-2 bg-white h-100">
+                <svg viewBox="0 0 120 90" class="w-100 corr-mini-svg" style="max-height:110px">
+                  <line x1="10" y1="80" x2="110" y2="80" stroke="#adb5bd" stroke-width="1"/>
+                  <line x1="10" y1="80" x2="10" y2="10" stroke="#adb5bd" stroke-width="1"/>
+                  <circle cx="25" cy="20" r="3.5" fill="#868e96"/><circle cx="60" cy="70" r="3.5" fill="#868e96"/><circle cx="80" cy="25" r="3.5" fill="#868e96"/>
+                  <circle cx="35" cy="60" r="3.5" fill="#868e96"/><circle cx="95" cy="55" r="3.5" fill="#868e96"/><circle cx="50" cy="35" r="3.5" fill="#868e96"/>
+                </svg>
+                <div class="small fw-bold text-secondary mt-1">r ≈ 0<br><span class="fw-normal">Sin relación lineal</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tip-box s-volt small mt-3">
+            <i class="bi bi-lightbulb-fill me-1"></i><strong>Recuerda:</strong> la correlación solo mide relaciones <em>lineales</em>. Un valor de <em>r</em> cercano a 0 no implica que no exista relación, sino que no es lineal.
+          </div>
+        </div>
+        <div class="modal-footer bg-light border-0">
+          <button class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: RECTA Y = mx + b INTERACTIVA -->
+  <div class="modal fade" id="rectaModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white" style="background:#2b8a3e">
+          <h5 class="modal-title fw-bold"><i class="bi bi-sliders me-2"></i>Recta de regresión: Y = mx + b</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body bg-light">
+          <div class="row g-3">
+            <div class="col-lg-4">
+              <div class="panel h-100">
+                <h6 class="fw-bold" style="color:#2b8a3e"><i class="bi bi-info-circle me-1"></i>¿Qué significan <em>m</em> y <em>b</em>?</h6>
+                <p class="small mb-2"><strong>m (pendiente):</strong> indica cuánto cambia el valor promedio de <em>Y</em> por cada unidad que aumenta <em>X</em>. Si <em>m</em> &gt; 0 la recta sube (relación directa); si <em>m</em> &lt; 0 la recta baja (relación inversa); si <em>m</em> = 0 la recta es horizontal.</p>
+                <p class="small mb-2"><strong>b (ordenada al origen):</strong> es el valor de <em>Y</em> cuando <em>X = 0</em> (donde la recta cruza el eje vertical).</p>
+                <p class="small mb-2"><strong>¿Para qué sirve?</strong> Es el modelo de <em>regresión lineal simple</em>: permite <strong>predecir</strong> el valor de <em>Y</em> a partir de un valor de <em>X</em>, y se calcula con <em>mínimos cuadrados</em> para que la recta pase lo más cerca posible de todos los puntos observados.</p>
+                <div class="tip-box s-ok small">
+                  <i class="bi bi-lightbulb-fill me-1"></i>La recta siempre pasa por el punto de las medias <strong>(x̄, ȳ)</strong>, porque se obtiene minimizando la suma de los residuos al cuadrado.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-8">
+              <div class="panel">
+                <div class="recta-slider-wrap mb-3">
+                  <div class="row g-3 align-items-center">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold mb-1" for="slider-m">Pendiente <em>m</em>: <span id="val-m" class="badge recta-badge-m">1.00</span></label>
+                      <input type="range" class="form-range" id="slider-m" min="-5" max="5" step="0.1" value="1">
+                      <div class="d-flex justify-content-between small text-muted"><span>−5</span><span>0</span><span>5</span></div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-bold mb-1" for="slider-b">Ordenada <em>b</em>: <span id="val-b" class="badge recta-badge-b">0.00</span></label>
+                      <input type="range" class="form-range" id="slider-b" min="-10" max="10" step="0.5" value="0">
+                      <div class="d-flex justify-content-between small text-muted"><span>−10</span><span>0</span><span>10</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="viz-card border rounded-3 p-1 bg-white mb-3">
+                  <svg id="recta-svg" viewBox="0 0 500 320" class="w-100" style="max-height:320px">
+                    <g id="recta-grid"></g>
+                    <line id="eje-x" x1="40" y1="270" x2="485" y2="270" stroke="#334155" stroke-width="1.5"/>
+                    <line id="eje-y" x1="40" y1="15" x2="40" y2="285" stroke="#334155" stroke-width="1.5"/>
+                    <text x="262" y="305" text-anchor="middle" font-size="12" fill="#1c7ed6" font-weight="700">X</text>
+                    <text x="18" y="150" text-anchor="middle" font-size="12" fill="#e8590c" font-weight="700" transform="rotate(-90 18,150)">Y</text>
+                    <line id="recta-linea" x1="40" y1="270" x2="485" y2="270" stroke="#e03131" stroke-width="3"/>
+                    <circle id="punto-b" cx="40" cy="270" r="6" fill="#2f9e44" stroke="#fff" stroke-width="1.5"/>
+                    <text id="label-b" x="48" y="262" font-size="11" fill="#2f9e44" font-weight="700">(0, b)</text>
+                    <text id="eq-text" x="262" y="30" text-anchor="middle" font-size="14" fill="#0f172a" font-weight="700">Y = 1.00·X + 0.00</text>
+                  </svg>
+                </div>
+
+                <div class="d-flex flex-wrap gap-3 mb-2 align-items-center">
+                  <span class="recta-legend-item"><i style="background:#e03131"></i>Recta</span>
+                  <span class="recta-legend-item"><i style="background:#2f9e44;border-radius:50%;width:10px;height:10px"></i>Intercepto (0, b)</span>
+                  <span class="recta-legend-item"><i style="background:#adb5bd;height:1px"></i>Cuadrícula</span>
+                </div>
+
+                <div class="small">
+                  <div class="d-flex align-items-start gap-2 mb-1">
+                    <span class="badge rounded-pill bg-primary">1</span>
+                    <span>Si <strong>m</strong> aumenta, la recta se hace más inclinada (sube más rápido). Si <strong>m</strong> es negativa, la recta baja.</span>
+                  </div>
+                  <div class="d-flex align-items-start gap-2 mb-1">
+                    <span class="badge rounded-pill bg-success">2</span>
+                    <span>Si <strong>b</strong> aumenta, toda la recta se desplaza hacia arriba; si disminuye, se desplaza hacia abajo.</span>
+                  </div>
+                  <div class="d-flex align-items-start gap-2">
+                    <span class="badge rounded-pill bg-warning text-dark">3</span>
+                    <span>El punto verde marca <strong>(0, b)</strong>: donde la recta corta el eje <em>Y</em>.</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer bg-light border-0">
+          <button class="btn btn-outline-secondary rounded-pill px-4 me-2" id="reset-recta"><i class="bi bi-arrow-counterclockwise me-1"></i>Reiniciar</button>
+          <button class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>

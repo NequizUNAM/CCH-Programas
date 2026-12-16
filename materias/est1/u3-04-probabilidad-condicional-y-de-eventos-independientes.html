@@ -3,20 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3.4 Probabilidad condicional y de eventos independientes · Estadística y Probabilidad I · NEQUIZ</title>
+  <title>3.4 Probabilidad condicional e independencia · Estadística y Probabilidad I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/est-aula.css" rel="stylesheet">
+  <link href="../../css/est/probabilidad.css" rel="stylesheet">
+  <link href="../../css/est/extras.css" rel="stylesheet">
 </head>
-<body data-base="../../" data-codigo="EST1-U3-T04">
+<body class="est-aula" data-base="../../" data-codigo="EST1-U3-T04">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
-  </main>
+    <header class="hero-header text-center mb-0"><span class="sym" style="left:6%;top:18%;font-size:4.5rem">🎲</span><span class="sym" style="left:20%;bottom:6%;font-size:3.5rem;animation-delay:1s">🪙</span><span class="sym" style="right:8%;top:14%;font-size:4rem;animation-delay:2s">Ω</span><span class="sym" style="right:22%;bottom:8%;font-size:3.2rem;animation-delay:3s">P(A)</span><div class="container"><div class="est-unidad" data-unidad-titulo></div><h1 class="display-5 fw-bold"><i class="bi bi-diagram-2-fill text-info me-2" aria-hidden="true"></i><span data-tema-titulo>Probabilidad condicional y de eventos independientes</span></h1><p class="lead mb-1">Reducción del espacio muestral · probabilidad condicional y conjunta · regla del producto · independencia</p><p class="mb-3 text-light opacity-75">Cuando ya sabes algo, el espacio muestral se reduce: calcula P(A | B) con tablas, Venn y árboles</p><div class="hero-btns d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-info rounded-pill px-4 fw-semibold mb-1" href="#sE2" ><i class="bi bi-table me-1"></i>Tabla de contingencia</a><a class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" href="#sI" ><i class="bi bi-puzzle-fill me-1"></i>Independencia</a><button type="button" class="btn btn-warning fw-bold rounded-pill px-4 fw-semibold mb-1" data-man="condicional"><i class="bi bi-book-half me-1"></i>Manual de conceptos</button><button type="button" class="btn btn-light rounded-pill px-4 fw-semibold mb-1" data-bs-toggle="modal" data-bs-target="#modal-carta"><i class="bi bi-file-earmark-text me-1"></i>Carta descriptiva</button></div></div></header>
+
+    <div class="ctl" id="ctl"><div class="container">
+      <div class="ctl-row"><div class="grp-bar" id="grp-bar"></div></div>
+      <div class="ctl-row tools" style="padding-top:0">
+        <div class="dropdown"><button class="btn sp-btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" id="sp-btn"></button><div class="dropdown-menu sp-menu" id="sp-menu"></div></div>
+        <label class="pie-sw" title="Mostrar resultados como decimales con dos cifras" style="margin-left:0"><span class="form-check form-switch m-0 p-0"><input class="form-check-input" type="checkbox" role="switch" id="dec-sw"></span><span id="dec-lb"><i class="bi bi-123 me-1" style="color:#7048e8"></i>Fracciones</span></label>
+        <button class="btn btn-sm btn-warning rounded-pill fw-bold manb" data-man="" title="Definiciones, teoremas y fórmulas"><i class="bi bi-book-half me-1"></i>Manual</button>
+        <label class="pie-sw" title="Activar o desactivar las animaciones" style="margin-left:0"><span class="form-check form-switch m-0 p-0"><input class="form-check-input" type="checkbox" role="switch" id="anim-sw" checked></span><span><i class="bi bi-stars me-1" style="color:#e8590c"></i>Animaciones</span></label>
+      </div>
+      <nav class="sec-nav" id="sec-nav"><a href="#s1" data-g="b">1 Ω y vectores</a><a href="#s2" data-g="b">2 Eventos</a><a href="#sE1" data-g="e">3 Enfoques</a><a href="#sE2" data-g="e">4 Tablas de contingencia</a><a href="#s3" data-g="t">5 Diagrama de árbol</a><a href="#s4" data-g="t">6 Fórmulas Ω</a><a href="#s5" data-g="v">7 Diagramas de Venn</a><a href="#s6" data-g="a">8 Eventos compuestos</a><a href="#s7" data-g="a">9 Condicional y Bayes</a><a href="#sI" data-g="a">10 Independencia y paradojas</a><a href="#s8" data-g="m">11 Manual paso a paso</a><a href="#s9" data-g="f">12 Formulario</a></nav>
+    </div></div>
+
+    <div class="container mt-4 mb-5" id="content"><div class="est-prog" aria-label="Programa de estudio de esta temática"><div class="est-prog__head"><span class="est-prog__ico" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span><div><div class="est-prog__k">Programa de Estudio 2024 · temática 3.4</div><div class="est-prog__t">Aprendizajes de esta página</div></div><div class="est-prog__btns"><button type="button" class="btn btn-sm btn-warning rounded-pill" data-bs-toggle="modal" data-bs-target="#modal-carta"><i class="bi bi-file-earmark-text me-1"></i>Carta descriptiva</button></div></div><ol class="est-apr"><li style="--c:#7048e8"><div data-aprendizaje="12">Aprendizaje 12</div><div class="est-apr__ir">Se trabaja en: <a href="#sE2"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Condicional en la tabla (X | Y)</a><a href="#s5"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Venn</a></div></li><li style="--c:#1c7ed6"><div data-aprendizaje="13">Aprendizaje 13</div><div class="est-apr__ir">Se trabaja en: <a href="#sE2"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>X | Y</a><a href="#s7"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Condicional y Bayes</a></div></li><li style="--c:#2f9e44"><div data-aprendizaje="14">Aprendizaje 14</div><div class="est-apr__ir">Se trabaja en: <a href="#s3"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Árbol: producto por rama</a><a href="#sE2"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>X ∩ Y</a></div></li><li style="--c:#e8590c"><div data-aprendizaje="15">Aprendizaje 15</div><div class="est-apr__ir">Se trabaja en: <a href="#sI"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Independencia y paradojas</a></div></li></ol><p class="est-prog__nota">Los aprendizajes se citan textualmente del programa oficial. Toca un enlace para ir a la sección donde se trabaja.</p></div>
+
+      <section class="sec" id="s1" data-g="b"><div class="sec-h"><span class="num">1</span><h2>Experimento, espacio muestral Ω y vectores</h2><span class="lvtag lt1">Básico</span></div>
+        <div class="row g-4 mb-3" id="s1-cards"></div>
+        <div class="demo"><div class="demo-t"><i class="bi bi-collection-fill"></i>Espacio muestral activo: <span id="s1-name"></span></div>
+          <p class="small text-muted mb-2" id="s1-desc"></p>
+          <div class="row g-4"><div class="col-lg-7"><div class="small fw-bold text-muted mb-1">Resultados posibles (ω) — cada uno es un elemento de Ω</div><div class="chips mb-3" id="s1-chips"></div>
+            <div class="small fw-bold text-muted mb-1">Vectores del experimento (de 2 hasta 15 elementos)</div><div id="s1-vec"></div></div>
+            <div class="col-lg-5"><div class="small fw-bold text-muted mb-1">Probabilidad de cada resultado</div><div id="s1-bars"></div></div></div>
+          <div id="s1-custom" class="mt-3" hidden></div></div>
+      </section>
+
+      <section class="sec" id="s2" data-g="b"><div class="sec-h"><span class="num">2</span><h2>Eventos y probabilidad clásica</h2><span class="lvtag lt1">Básico</span></div>
+        <div class="row g-4"><div class="col-lg-5"><div class="lesson"><h5>Un evento es un subconjunto de Ω</h5>
+          <p>Un <b>evento</b> A reúne los resultados que nos interesan. Su probabilidad es la proporción de casos favorables:</p>
+          <div class="text-center">$P(A) = \dfrac{n(A)}{n(\Omega)} = \dfrac{\text{casos favorables}}{\text{casos posibles}}$</div>
+          <p class="mt-2 small mb-1">Cuando los resultados no son equiprobables (urna, clima, artefactos) cada resultado tiene un <b>peso</b> w y se suma: $P(A) = \frac{\sum w(\omega)}{\sum w}$.</p>
+          <div class="tip-box s-ok small mt-2"><b>Reglas:</b> $0 \le P(A) \le 1$ · $P(\Omega) = 1$ · $P(\emptyset) = 0$ · $P(A') = 1 - P(A)$</div></div></div>
+        <div class="col-lg-7"><div class="demo"><div class="demo-t"><i class="bi bi-hand-index-thumb-fill"></i>Construye tu evento A (toca los resultados)</div>
+          <div class="d-flex flex-wrap gap-1 mb-2" id="s2-quick"></div><div class="chips mb-2" id="s2-chips"></div><div class="small" id="s2-set"></div></div></div></div>
+        <div id="s2-out"></div>
+      </section>
+
+      <section class="sec" id="sE1" data-g="e"><div class="sec-h"><span class="num">3</span><h2>Enfoques de la probabilidad</h2><span class="lvtag lt1">Básico</span><button class="btn btn-sm btn-warning rounded-pill fw-bold ms-auto manb" data-man="enfoques"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-signpost-split-fill text-warning me-1"></i>¿De dónde sale un número de probabilidad?</b> Hay tres respuestas que se complementan: <b>clásica</b> (contar casos igual de probables), <b>frecuencial</b> (repetir el experimento muchas veces y observar) y <b>subjetiva</b> (grado de creencia con la información disponible). <i>Primero piensa tu respuesta, después compárala con el resultado.</i></div>
+        <div class="tabp" id="en-tabs"></div><div id="en-body"></div>
+      </section>
+
+      <section class="sec" id="sE2" data-g="e"><div class="sec-h"><span class="num">4</span><h2>Tablas de contingencia y reglas básicas</h2><span class="lvtag lt2">Intermedio</span><button class="btn btn-sm btn-warning rounded-pill fw-bold ms-auto manb" data-man="contingencia"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-table text-warning me-1"></i>De la tabla a las reglas:</b> con una tabla de doble entrada se calculan probabilidades por <b>conteo directo</b> y se <b>descubren</b> el complemento, la unión (inclusión–exclusión), la exclusión mutua y la regla de la suma. Puedes <b>editar los datos</b>.</div>
+        <div class="tabp" id="tc-tabs"></div><div id="tc-body"></div>
+      </section>
+
+      <section class="sec" id="s3" data-g="t"><div class="sec-h"><span class="num">5</span><h2>Diagrama de árbol</h2><span class="lvtag lt2">Intermedio</span></div>
+        <div class="demo"><div class="d-flex flex-wrap align-items-center gap-3 mb-2"><div class="demo-t m-0"><i class="bi bi-diagram-3-fill"></i>Etapas (repeticiones del experimento)</div>
+          <div class="btn-group" id="tr-k"></div><label class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="tr-p" checked><span class="form-check-label small fw-bold">Probabilidad en las ramas</span></label>
+          <button class="btn btn-sm btn-dark rounded-pill ms-auto" id="tr-play"><i class="bi bi-play-fill me-1"></i>Animar</button></div>
+          <div class="small text-muted mb-2" id="tr-note"></div><div class="tree-wrap" id="tr-svg"></div><div id="tr-sel" class="mt-2"></div></div>
+        <div class="demo"><div class="demo-t"><i class="bi bi-braces"></i>Espacio muestral Ω del árbol</div><div id="tr-omega"></div></div>
+      </section>
+
+      <section class="sec" id="s4" data-g="t"><div class="sec-h"><span class="num">6</span><h2>Fórmulas: espacio muestral Ω, población y muestra</h2><span class="lvtag lt2">Intermedio</span></div>
+        <div class="row g-4"><div class="col-12"><div id="f4-count"></div></div></div>
+        <div class="demo mt-3"><div class="demo-t"><i class="bi bi-bar-chart-steps"></i>Éxitos en k etapas (distribución binomial del árbol)</div><div id="f4-bin"></div></div>
+        <div class="demo mt-3"><div class="demo-t"><i class="bi bi-people-fill"></i>Población vs muestra</div>
+          <p class="small mb-2">La <b>población</b> es todo Ω (conocemos sus pesos). Una <b>muestra</b> son n lanzamientos reales: sus estadísticos se parecen a los parámetros de la población, y se acercan más mientras n crece.</p>
+          <div class="row g-3"><div class="col-lg-6"><div id="f4-pop"></div><div id="f4-pop-leg"></div></div><div class="col-lg-6"><div id="f4-smp"></div><div id="f4-smp-leg"></div></div></div>
+          <div class="d-flex flex-wrap align-items-center gap-3 my-3"><div class="d-flex align-items-center gap-2"><b class="small">Tamaño de la muestra n:</b><input type="range" id="f4-n" min="5" max="400" value="30" style="width:200px"><b id="f4-nv">30</b></div><button class="btn btn-primary rounded-pill" id="f4-go"><i class="bi bi-shuffle me-1"></i>Tomar muestra</button><span class="small text-muted">El evento usado para p̂ es el A de la sección 2.</span></div>
+          <div id="f4-res"></div></div>
+      </section>
+
+      <section class="sec" id="s5" data-g="v"><div class="sec-h"><span class="num">7</span><h2>Diagramas de Venn: conjunción y disyunción</h2><span class="lvtag lt2">Intermedio</span></div>
+        <div class="row g-4"><div class="col-lg-4"><div class="lesson"><h5>Dos eventos, cuatro zonas</h5>
+          <p><span class="badge-s" style="background:#7048e8">A ∩ B</span> <b>Conjunción</b> («A <b>y</b> B»): ocurren los dos a la vez.</p>
+          <p><span class="badge-s" style="background:#1c7ed6">A ∪ B</span> <b>Disyunción</b> («A <b>o</b> B»): ocurre al menos uno.</p>
+          <p class="small mb-1">Pulsa los resultados para cambiarlos de zona (ninguno → solo A → solo B → ambos) o elige reglas para A y B. Luego selecciona la región y mira su probabilidad.</p>
+          <div class="text-center">$P(A \cup B) = P(A) + P(B) - P(A \cap B)$</div></div></div>
+        <div class="col-lg-8"><div class="demo"><ul class="nav nav-pills tabx mb-2" id="vn-tabs"><li class="nav-item"><button class="nav-link active" data-vm="el">Con los resultados de Ω</button></li><li class="nav-item"><button class="nav-link" data-vm="pr">Con porcentajes</button></li></ul>
+          <div id="vn-el"><div class="row g-2 mb-2 align-items-center"><div class="col-sm-6"><label class="small fw-bold" style="color:#e8590c">A =</label><select class="form-select form-select-sm" id="vn-qa"></select></div><div class="col-sm-6"><label class="small fw-bold" style="color:#1c7ed6">B =</label><select class="form-select form-select-sm" id="vn-qb"></select></div></div>
+            <div class="chips mb-2" id="vn-chips"></div></div>
+          <div id="vn-pr" hidden><div class="row g-3 mb-2"><div class="col-sm-4"><label class="small fw-bold" style="color:#e8590c">P(A) = <span id="pa-v"></span> %</label><input type="range" class="form-range" id="pa" min="0" max="100" value="50"></div><div class="col-sm-4"><label class="small fw-bold" style="color:#1c7ed6">P(B) = <span id="pb-v"></span> %</label><input type="range" class="form-range" id="pb" min="0" max="100" value="40"></div><div class="col-sm-4"><label class="small fw-bold" style="color:#7048e8">P(A∩B) = <span id="pab-v"></span> %</label><input type="range" class="form-range" id="pab" min="0" max="100" value="20"></div></div></div>
+          <div class="rgn-btns mb-2" id="vn-rg"></div><div class="row g-3"><div class="col-lg-7"><div class="venn-wrap" id="vn-svg"></div></div><div class="col-lg-5"><div id="vn-out"></div></div></div></div></div></div>
+      </section>
+
+      <section class="sec" id="s6" data-g="a"><div class="sec-h"><span class="num">8</span><h2>Avanzado: eventos compuestos (hasta 5)</h2><span class="lvtag lt3">Avanzado</span></div>
+        <div class="intro-box"><b><i class="bi bi-lightbulb-fill text-warning me-1"></i>Combina hasta 5 eventos.</b> Siempre hay <b>al menos 2 eventos</b> (por defecto, dos monedas; también puedes usar dos dados). Agrega hasta 5 y cambia —del mismo experimento o de otros— y elige si deben ocurrir <b>todos</b> (conjunción «Y», ∩) o <b>al menos uno</b> (disyunción «O», ∪).</div>
+        <div class="row g-4"><div class="col-lg-7"><div id="ad-rows"></div><div class="d-flex flex-wrap gap-2 align-items-center mb-2"><button class="btn btn-primary rounded-pill" id="ad-add"><i class="bi bi-plus-lg me-1"></i>Agregar evento</button><span class="small text-muted" id="ad-cnt"></span></div>
+          <div class="small fw-bold text-muted mb-1">Ejemplos listos:</div><div class="d-flex flex-wrap gap-1" id="ad-pre"></div></div>
+          <div class="col-lg-5"><div class="demo"><div class="demo-t"><i class="bi bi-sliders"></i>Cómo se combinan</div>
+            <div class="btn-group w-100 mb-2" id="ad-op"><button class="btn btn-outline-dark active" data-o="and">Y · conjunción ∩</button><button class="btn btn-outline-dark" data-o="or">O · disyunción ∪</button></div>
+            <div class="btn-group w-100" id="ad-rp"><button class="btn btn-outline-dark active" data-r="1">Con reemplazo</button><button class="btn btn-outline-dark" data-r="0">Sin reemplazo</button></div>
+            <div class="small text-muted mt-2" id="ad-rn"></div></div></div></div>
+        <div id="ad-omega" class="mt-3"></div>
+        <div id="ad-out" class="mt-3"></div>
+      </section>
+
+      <section class="sec" id="s7" data-g="a"><div class="sec-h"><span class="num">9</span><h2>Probabilidad condicional y teorema de Bayes</h2><span class="lvtag lt3">Avanzado</span></div>
+        <div class="row g-4"><div class="col-lg-5"><div class="lesson"><h5>Actualizar lo que sabemos</h5>
+          <p>$P(A \mid B) = \dfrac{P(A \cap B)}{P(B)}$ es la probabilidad de A <b>sabiendo que</b> B ya ocurrió: Ω se reduce a B.</p>
+          <p class="mb-1"><b>Probabilidad total:</b> $P(E) = \sum P(H_i)\,P(E \mid H_i)$</p>
+          <p class="mb-1"><b>Bayes:</b> $P(H_i \mid E) = \dfrac{P(H_i)\,P(E \mid H_i)}{P(E)}$</p>
+          <div class="d-flex flex-wrap gap-1 mt-2" id="by-pre"></div></div></div>
+        <div class="col-lg-7"><div class="demo"><div class="d-flex align-items-center gap-2 mb-2 flex-wrap"><div class="demo-t m-0"><i class="bi bi-diagram-2-fill"></i>Hipótesis H y evidencia E</div><div class="btn-group btn-group-sm ms-auto" id="by-n"><button class="btn btn-outline-dark" data-n="2">2</button><button class="btn btn-outline-dark active" data-n="3">3</button><button class="btn btn-outline-dark" data-n="4">4</button></div></div>
+          <div class="small mb-2" id="by-ev"></div><div id="by-rows"></div></div></div></div>
+        <div id="by-out" class="mt-3"></div>
+      </section>
+
+      <section class="sec" id="sI" data-g="a"><div class="sec-h"><span class="num">10</span><h2>Independencia, condicionales y paradojas</h2><span class="lvtag lt3">Avanzado</span><button class="btn btn-sm btn-warning rounded-pill fw-bold ms-auto manb" data-man="independencia"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+        <div class="intro-box"><b><i class="bi bi-puzzle-fill text-warning me-1"></i>Conjetura primero, comprueba después:</b> urnas con y sin reemplazo, excluyentes vs. independientes, el problema de los dos hijos y el juego de las tres puertas (Monty Hall). En cada actividad se pide <b>predecir</b> antes de ver el resultado.</div>
+        <div class="tabp" id="in-tabs"></div><div id="in-body"></div>
+      </section>
+
+      <section class="sec" id="s8" data-g="m"><div class="sec-h"><span class="num">11</span><h2>Manual paso a paso</h2><span class="lvtag lt1">Guía</span></div>
+        <div class="intro-box"><b><i class="bi bi-journal-bookmark-fill text-warning me-1"></i>Un solo problema, resuelto en 10 pasos:</b> «se lanza una moneda y un dado». Usa <i>Siguiente</i>, los puntos de abajo o <i>Reproducir</i>. Aquí se explica qué es cada cosa, y la diferencia entre <b>intersección</b> y <b>conjunción</b>.</div>
+        <div class="mm-card" id="mm"><div class="mm-top" id="mm-top"></div><div class="mm-body"><div class="row g-3"><div class="col-lg-6"><div class="mm-vis" id="mm-vis"></div></div><div class="col-lg-6"><div id="mm-say"></div></div></div></div>
+          <div class="mm-dots" id="mm-dots"></div>
+          <div class="d-flex justify-content-between align-items-center p-2 bg-light flex-wrap gap-2"><div class="d-flex gap-2"><button class="btn btn-outline-dark rounded-pill" id="mm-prev"><i class="bi bi-chevron-left me-1"></i>Anterior</button><button class="btn btn-dark rounded-pill px-4" id="mm-next">Siguiente<i class="bi bi-chevron-right ms-1"></i></button></div><span class="small text-muted" id="mm-count"></span><button class="btn btn-warning rounded-pill fw-semibold" id="mm-play"><i class="bi bi-play-fill me-1"></i>Reproducir</button></div></div>
+        <h5 class="fw-bold mt-4 mb-2"><i class="bi bi-book-half me-1 text-primary"></i>¿Qué es cada cosa?</h5><table class="gl" id="gloss"></table>
+      </section>
+
+      <section class="sec" id="s9" data-g="f"><div class="sec-h"><span class="num">12</span><h2>Formulario de probabilidad</h2><span class="lvtag lt4">Referencia</span></div>
+        <div class="intro-box"><b><i class="bi bi-journal-richtext text-warning me-1"></i>Todas las fórmulas</b> agrupadas por tema, con su ejemplo numérico. Filtra por tema.</div>
+        <div class="fcat" id="fm-cat"></div><div class="row g-3" id="fm-grid"></div>
+      </section>
+    </div>
+  <div class="container"><section class="est-fuentes" id="fuentes" aria-labelledby="fuentes-t"><h2 id="fuentes-t"><i class="bi bi-bookmarks-fill text-warning me-2"></i>Fuentes</h2><ol><li>Escuela Nacional Colegio de Ciencias y Humanidades (2024). <i>Programas de Estudio. Estadística y Probabilidad I y II</i>. Primera edición. UNAM.</li><li>Illowsky, B. y Dean, S. (2022). <i>Introducción a la estadística</i>. OpenStax. <a href="https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-introduccion" target="_blank" rel="noopener">openstax.org</a> (acceso libre, en español). Cap. 3 (eventos independientes, regla de la multiplicación, probabilidad condicional).</li><li>Kunin, D., Guo, J., Devlin, T. D. y Xiang, D. <i>Seeing Theory: una introducción visual a la probabilidad y la estadística</i>. Brown University. <a href="https://seeing-theory.brown.edu/" target="_blank" rel="noopener">seeing-theory.brown.edu</a>. Capítulo «Compound probability».</li><li>Nequiz Medina, P. E. Páginas del Aula Digital de Estadística (material de clase del autor), adaptadas a esta temática. Página «Probabilidad».</li></ol></section></div></main>
+  
+  <button class="to-top" id="to-top" aria-label="Subir"><i class="bi bi-arrow-up"></i></button>
+  <div class="modal fade" id="manualModal" tabindex="-1" aria-labelledby="manualTitle" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="manualTitle"><i class="bi bi-book-half me-2 text-warning"></i>Manual de probabilidad: conceptos, teoremas y teoría</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+    <div class="modal-body"><div class="row g-3"><div class="col-md-3"><input class="form-control form-control-sm mb-2" id="man-q" placeholder="Buscar concepto…" autocomplete="off"><div class="man-nav" id="man-nav"></div></div><div class="col-md-9" id="man-body"></div></div></div></div></div></div>
+
+  
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
   <script src="../../js/config.js"></script>
   <script src="../../js/model/data.js"></script>
   <script src="../../js/views/header.js"></script>
@@ -25,5 +153,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script>window.EST_TEMA = {"secs": ["sE2", "s5", "s3", "sI", "s7"], "nombre": "Este tema (3.4)"};</script>
+  <script src="../../js/labs/est/tema.js"></script>
+  <script src="../../js/labs/est/probabilidad.js"></script>
 </body>
 </html>

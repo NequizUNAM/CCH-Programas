@@ -5,18 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1.4 Medidas estadísticas · Estadística y Probabilidad I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/est-aula.css" rel="stylesheet">
+  <link href="../../css/est/cuartiles.css" rel="stylesheet">
+  <link href="../../css/est/extras.css" rel="stylesheet">
 </head>
-<body data-base="../../" data-codigo="EST1-U1-T04">
+<body class="est-aula" data-base="../../" data-codigo="EST1-U1-T04">
   <div id="site-header"></div>
+  <nav class="sec-nav" id="sec-nav">
+    <a href="#s0">0. Ruta</a><a href="#sm">★ Centro y dispersión</a><a href="#s1">1. Posición</a><a href="#sdata">Datos y método</a><a href="#s2">2. Cuartiles</a><a href="#s3">3. Deciles y percentiles</a><a href="#s4">4. Agrupados</a><a href="#st">4b. Tabla interactiva</a><a href="#s5">5. Caja</a><a href="#s6">6. Regla empírica</a><a href="#s7">7. Inferencias</a><a href="#s8">8. Comparar</a><a href="#s9">9. Docencia</a>
+  </nav>
+
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
-  </main>
+    <header class="hero-header text-center mb-4"><div class="hero-bars" id="hero-bars"></div><div class="container"><div class="est-unidad" data-unidad-titulo></div><h1 class="display-5 fw-bold"><i class="bi bi-bar-chart-steps text-info me-2" aria-hidden="true"></i><span data-tema-titulo>Medidas estadísticas</span></h1><p class="lead mb-1">Media, mediana y moda · rango, varianza, desviación estándar y CV · cuartiles, caja, deciles y percentiles · regla empírica</p><p class="mb-3 text-light opacity-75">Calcula, interpreta y compara colecciones de datos para tomar decisiones</p><div class="hero-btns d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-warning rounded-pill px-4 fw-semibold mb-1" href="#sm" ><i class="bi bi-bullseye me-1"></i>Centro y dispersión</a><a class="btn btn-info text-white rounded-pill px-4 fw-semibold mb-1" href="#s5" ><i class="bi bi-box me-1"></i>Diagrama de caja</a><a class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" href="#s6" ><i class="bi bi-bell me-1"></i>Regla empírica</a><button type="button" class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" data-form="1"><i class="bi bi-journal-richtext me-1"></i>Formulario</button><button type="button" class="btn btn-light rounded-pill px-4 fw-semibold mb-1" data-bs-toggle="modal" data-bs-target="#modal-carta"><i class="bi bi-file-earmark-text me-1"></i>Carta descriptiva</button></div></div></header>
+    <div class="container mb-5" id="secs"><div class="est-prog" aria-label="Programa de estudio de esta temática"><div class="est-prog__head"><span class="est-prog__ico" aria-hidden="true"><i class="bi bi-mortarboard-fill"></i></span><div><div class="est-prog__k">Programa de Estudio 2024 · temática 1.4</div><div class="est-prog__t">Aprendizajes de esta página</div></div><div class="est-prog__btns"><button type="button" class="btn btn-sm btn-warning rounded-pill" data-bs-toggle="modal" data-bs-target="#modal-carta"><i class="bi bi-file-earmark-text me-1"></i>Carta descriptiva</button></div></div><ol class="est-apr"><li style="--c:#7048e8"><div data-aprendizaje="12">Aprendizaje 12</div><div class="est-apr__ir">Se trabaja en: <a href="#sm"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Centro y dispersión</a><a href="#s2"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Cuartiles</a><a href="#s3"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Deciles y percentiles</a><a href="#st"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Tabla interactiva</a></div></li><li style="--c:#1c7ed6"><div data-aprendizaje="13">Aprendizaje 13</div><div class="est-apr__ir">Se trabaja en: <a href="#sm"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>¿Qué medida elegir?</a></div></li><li style="--c:#2f9e44"><div data-aprendizaje="14">Aprendizaje 14</div><div class="est-apr__ir">Se trabaja en: <a href="#sm"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Rango y desviación</a><a href="#s5"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Caja</a></div></li><li style="--c:#e8590c"><div data-aprendizaje="15">Aprendizaje 15</div><div class="est-apr__ir">Se trabaja en: <a href="#sm"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Coeficiente de variación</a></div></li><li style="--c:#c2255c"><div data-aprendizaje="16">Aprendizaje 16</div><div class="est-apr__ir">Se trabaja en: <a href="#s7"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Inferencias</a></div></li><li style="--c:#0c8599"><div data-aprendizaje="17">Aprendizaje 17</div><div class="est-apr__ir">Se trabaja en: <a href="#s6"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Regla empírica</a></div></li><li style="--c:#e03131"><div data-aprendizaje="18">Aprendizaje 18</div><div class="est-apr__ir">Se trabaja en: <a href="#s8"><i class="bi bi-arrow-down-right-circle" aria-hidden="true"></i>Comparar y decidir</a></div></li></ol><p class="est-prog__nota">Los aprendizajes se citan textualmente del programa oficial. Toca un enlace para ir a la sección donde se trabaja.</p></div>
+      <section class="lesson mb-5" id="sm"><div class="card lesson-card"><div class="lesson-head hc" style="--c:#1864ab"><div class="num">★</div><div><h2 class="h4 fw-bold mb-0">Tendencia central y dispersión con datos sin agrupar</h2><small>Media, mediana, moda, rango, varianza, desviación estándar y coeficiente de variación, paso a paso</small></div></div><div class="card-body">
+<div class="row g-3">
+  <div class="col-lg-5"><div class="panel">
+    <label class="form-label small fw-semibold" for="cd-data"><i class="bi bi-pencil-square me-1"></i>Datos (separados por coma)</label>
+    <textarea id="cd-data" class="form-control" rows="3" spellcheck="false" style="font-family:'Courier New',monospace;font-size:.88rem"></textarea>
+    <div class="d-flex flex-wrap gap-2 mt-2" id="cd-pre"></div>
+    <div class="d-flex flex-wrap align-items-center gap-2 mt-3"><span class="small fw-bold">Se calcula para…</span>
+      <div class="btn-group btn-group-sm" id="cd-pop"><button class="btn btn-outline-dark active" data-p="0">Muestra (n − 1)</button><button class="btn btn-outline-dark" data-p="1">Población (N)</button></div></div>
+    <div class="form-check form-switch mt-2"><input class="form-check-input" type="checkbox" id="cd-atip"><label class="form-check-label small fw-semibold" for="cd-atip">Agregar un valor atípico</label></div>
+    <div class="d-flex flex-wrap gap-2 mt-3" id="cd-tiles"></div></div></div>
+  <div class="col-lg-7"><div class="viz-card"><div id="cd-svg"></div></div><div class="tip-box s-amp small mt-2" id="cd-eleg"></div></div>
+</div>
+<div class="row g-3 mt-1"><div class="col-lg-6"><div class="table-responsive rounded-3 border"><table class="table table-bordered freq-table mb-0 est-ft" id="cd-tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div></div>
+  <div class="col-lg-6" id="cd-pasos"></div></div>
+<h5 class="fw-bold mt-4" style="color:#7048e8"><i class="bi bi-arrow-left-right me-1"></i>Comparar la variabilidad cuando las medias son muy distintas</h5>
+<p class="small mb-2">La desviación estándar está en las unidades de los datos, así que no sirve para comparar colecciones de tamaños muy distintos. El <b>coeficiente de variación</b> mide la dispersión <i>relativa a la media</i>: $CV = \frac{s}{\bar{x}}\cdot 100\,\%$.</p>
+<div class="d-flex flex-wrap gap-2 mb-2" id="cv-pre"></div>
+<div class="row g-3" id="cv-out"></div></div></div></section><section class="lesson mb-5" id="s0"></section><section class="lesson mb-5" id="s1"></section><section class="lesson mb-5" id="sdata"></section><section class="lesson mb-5" id="s2"></section><section class="lesson mb-5" id="s3"></section><section class="lesson mb-5" id="s4"></section><section class="lesson mb-5" id="st"></section><section class="lesson mb-5" id="s5"></section><section class="lesson mb-5" id="s6"></section><section class="lesson mb-5" id="s7"></section><section class="lesson mb-5" id="s8"></section><section class="lesson mb-5" id="s9"></section>
+    </div>
+  <div class="container"><section class="est-fuentes" id="fuentes" aria-labelledby="fuentes-t"><h2 id="fuentes-t"><i class="bi bi-bookmarks-fill text-warning me-2"></i>Fuentes</h2><ol><li>Escuela Nacional Colegio de Ciencias y Humanidades (2024). <i>Programas de Estudio. Estadística y Probabilidad I y II</i>. Primera edición. UNAM.</li><li>Illowsky, B. y Dean, S. (2022). <i>Introducción a la estadística</i>. OpenStax. <a href="https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-introduccion" target="_blank" rel="noopener">openstax.org</a> (acceso libre, en español). Cap. 2 (medidas de centro, de dispersión y de posición).</li><li>Tukey, J. W. (1977). <i>Exploratory Data Analysis</i>. Addison-Wesley (diagrama de caja y cercas 1.5·RIC).</li><li>NIST/SEMATECH. <i>e-Handbook of Statistical Methods</i>. <a href="https://www.itl.nist.gov/div898/handbook/" target="_blank" rel="noopener">itl.nist.gov/div898/handbook</a>. Sección 1.3.5 (medidas de localización y escala).</li><li>Nequiz Medina, P. E. Páginas del Aula Digital de Estadística (material de clase del autor), adaptadas a esta temática. Página «Cuartiles, percentiles y regla empírica».</li></ol></section></div></main>
+
+  
+  <div class="modal fade" id="formModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white" style="background:#0c8599"><h5 class="modal-title fw-bold"><i class="bi bi-journal-richtext me-2"></i>Formulario interactivo · Posición y regla empírica</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body bg-light"><div id="form-wrap"></div></div>
+        <div class="modal-footer bg-light border-0"><button class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Cerrar</button></div>
+      </div>
+    </div>
+  </div>
+
+  
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
   <script src="../../js/config.js"></script>
   <script src="../../js/model/data.js"></script>
   <script src="../../js/views/header.js"></script>
@@ -25,5 +67,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/est/cuartiles.js"></script>
+  <script src="../../js/labs/est/extras.js"></script>
+  <script src="../../js/labs/est1-u1-t04.js"></script>
 </body>
 </html>

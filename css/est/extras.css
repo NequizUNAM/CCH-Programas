@@ -1,0 +1,58 @@
+/* Estilos de las secciones agregadas a las apps de Estadística (tipos de variables, tablas sin agrupar,
+   barras/circular, puntos, centro y dispersión, aleatorio vs determinista, área bajo la curva). */
+:root{--e-f:#1565C0;--e-F:#1B7A3E;--e-tot:#C62828}
+
+/* Tabla de frecuencias con la regla de colores del README (f azul, F verde, totales rojo) */
+.est-ft td.cf{color:var(--e-f);font-weight:800}
+.est-ft td.cF{color:var(--e-F);font-weight:800}
+.est-ft td.cv{color:#000;font-weight:800}
+.est-ft tfoot td{color:var(--e-tot)!important;background:#fdeaea!important;font-weight:800}
+.est-ft th.hf{background:var(--e-f)!important}.est-ft th.hF{background:var(--e-F)!important}
+.est-ft.ola td.on{animation:estOla .8s both;animation-delay:calc(var(--ci,0)*280ms + var(--ri,0)*60ms)}
+@keyframes estOla{0%{background:#fff3bf;transform:scale(1.08)}100%{background:transparent;transform:none}}
+
+/* Tarjetas de elección (clasificador y cuestionarios) */
+.est-opt{border:2px solid var(--c,#334155);color:var(--c,#334155);background:#fff;border-radius:999px;font-weight:800;font-size:.86rem;padding:.3rem .9rem;min-height:44px;transition:all .2s}
+.est-opt:hover{background:color-mix(in srgb,var(--c,#334155) 12%,#fff)}
+.est-opt.on{background:var(--c,#334155);color:#fff;transform:translateY(-2px);box-shadow:0 4px 12px color-mix(in srgb,var(--c,#334155) 40%,transparent)}
+.est-opt.ok{background:#2f9e44;border-color:#2f9e44;color:#fff}.est-opt.mal{background:#e03131;border-color:#e03131;color:#fff}
+.est-opt.hecho{opacity:.55}
+.est-q{background:#fff;border:2px solid #e2e8f0;border-top:5px solid var(--c,#7048e8);border-radius:16px;padding:.7rem .9rem;height:100%;transition:transform .2s,box-shadow .2s}
+.est-q:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(15,23,42,.12)}
+.est-q.ok{border-color:#2f9e44;background:#ebfbee}.est-q.mal{border-color:#e03131;background:#fff5f5}
+.est-q .fb{font-size:.85rem;margin-top:.4rem;animation:estIn .4s both}
+.est-box{border:2px dashed var(--c);border-radius:14px;padding:.5rem .7rem;background:color-mix(in srgb,var(--c) 6%,#fff);min-height:90px;height:100%}
+.est-box h6{color:var(--c);font-weight:800;font-size:.85rem;margin-bottom:.3rem}
+.est-box .chipv{display:inline-block;background:#fff;border:1.5px solid var(--c);color:#1e293b;border-radius:999px;padding:.05rem .55rem;font-size:.78rem;font-weight:700;margin:.12rem;animation:estPop .4s both}
+@keyframes estPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes estIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* SVG propios */
+.est-svg{width:100%;height:auto;display:block}
+.est-svg text{font-family:'Segoe UI',sans-serif}
+.est-grow{transform-box:fill-box;transform-origin:bottom;animation:estGrow .7s cubic-bezier(.2,.9,.3,1.2) both;animation-delay:var(--d,0s)}
+@keyframes estGrow{from{transform:scaleY(0)}}
+.est-slice{transform-box:fill-box;transform-origin:center;animation:estPop .6s both;animation-delay:var(--d,0s)}
+.est-drop{animation:estDrop .45s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes estDrop{from{transform:translateY(-60px);opacity:0}to{transform:none;opacity:1}}
+.est-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:estDraw 1s forwards;animation-delay:var(--d,0s)}
+@keyframes estDraw{to{stroke-dashoffset:0}}
+.est-path{transition:opacity .3s}
+.est-path.on{opacity:1}.est-path.off{opacity:.25}
+
+/* Pasos con el código de color por tipo (d datos, f fórmula, c cálculo, v comprobación, r respuesta) */
+.est-st{display:flex;gap:.7rem;padding:.55rem .8rem;border-radius:0 14px 14px 0;margin:.45rem 0;border-left:5px solid var(--k);background:var(--kb);animation:estIn .45s both;animation-delay:calc(var(--i,0)*.25s)}
+.est-st[data-k="d"]{--k:#1c7ed6;--kb:#e7f1fb}.est-st[data-k="f"]{--k:#7048e8;--kb:#efeafc}.est-st[data-k="c"]{--k:#f08c00;--kb:#fff4e0}
+.est-st[data-k="v"]{--k:#2f9e44;--kb:#e6f6ea}.est-st[data-k="r"]{--k:#e03131;--kb:#fdeaea}
+.est-st .sn{flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.est-st .sb{min-width:0;flex:1}.est-st .st{font-weight:800;color:#0f172a;font-size:.9rem}
+.est-st .cx.d{text-align:left;overflow-x:auto}
+.est-ans{background:#fdeaea;border:1px solid #f5b8b8;border-left:5px solid #e03131;color:#e03131;font-weight:700;border-radius:0 10px 10px 0;padding:.35rem .7rem;display:inline-block}
+.est-kpi{display:inline-flex;flex-direction:column;align-items:center;background:#fff;border:2px solid var(--c,#7048e8);border-radius:14px;padding:.3rem .8rem;min-width:88px;box-shadow:0 4px 10px rgba(15,23,42,.06);animation:estPop .5s both}
+.est-kpi .kl{font-size:.72rem;font-weight:800;color:var(--c,#7048e8)}.est-kpi .kv{font-size:1.15rem;font-weight:800;color:#e03131;font-family:'Courier New',monospace}
+.est-rg{display:flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:700;margin-bottom:.35rem}
+.est-rg input[type=range]{flex:1;min-width:90px}
+.est-run{display:flex;flex-wrap:wrap;gap:4px;min-height:44px;align-items:center}
+.est-run span{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;font-weight:800;background:#fff;border:2px solid var(--c,#7048e8);animation:estPop .35s both}
+
+@media (prefers-reduced-motion:reduce){.est-grow,.est-slice,.est-drop,.est-draw,.est-st,.est-box .chipv,.est-kpi,.est-ft.ola td.on,.est-q .fb{animation:none!important;stroke-dashoffset:0!important}}

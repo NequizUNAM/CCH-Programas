@@ -1,0 +1,188 @@
+<nav class="sec-nav" id="sec-nav">
+    <a href="#s1">1. Datos</a><a href="#s2">2. Tamaño del intervalo</a><a href="#s3">3. Tabla de frecuencias</a><a href="#s4">4. Intervalos animados</a><a href="#s5">5. Media, mediana y moda</a><a href="#s6">6. Gráfica</a>
+  </nav>
+
+  <main>
+    <header class="hero-header text-center mb-4">
+      <div class="hero-bars" id="hero-bars"></div>
+      <div class="container">
+        <h1 class="display-5 fw-bold"><i class="bi bi-bar-chart-line-fill text-info me-2"></i>Distribución de frecuencias con datos agrupados</h1>
+        <p class="lead mb-1">Estadística descriptiva con datos agrupados: intervalos • frecuencias • media, mediana y moda • histograma</p>
+        <p class="mb-3 text-light opacity-75">Escribe tus datos y mira cómo se construye cada resultado, paso a paso</p>
+        <p class="mb-3 text-light opacity-75 small">La distribución muestral y el teorema central del límite quedan como extensión en el Manual; no son el tema de esta página.</p>
+        <a class="btn btn-info text-white rounded-pill px-4 fw-semibold me-1 mb-1" href="#s4"><i class="bi bi-play-circle-fill me-1"></i>Intervalos animados</a><button class="btn btn-warning rounded-pill px-4 fw-semibold mb-1" data-manual="size"><i class="bi bi-journal-bookmark-fill me-1"></i>Abrir manual</button>
+      </div>
+    </header>
+
+    <div class="container mb-5">
+
+      <!-- 1. DATOS -->
+      <section class="lesson mb-5" id="s1">
+        <div class="card lesson-card">
+          <div class="lesson-head h-1"><div class="num">1</div><div><h2 class="h4 fw-bold mb-0">Tus datos</h2><small>Sepáralos con comas. Se actualiza todo en vivo.</small></div></div>
+          <div class="card-body">
+            <div class="row g-3">
+              <div class="col-lg-7">
+                <label class="form-label fw-semibold" for="data"><i class="bi bi-pencil-square me-1"></i>Conjunto de datos (separados por coma)</label>
+                <textarea id="data" class="form-control" rows="6" spellcheck="false"></textarea>
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                  <button class="btn btn-sm btn-outline-primary" id="b-sample"><i class="bi bi-database me-1"></i>Ejemplo (60 datos)</button>
+                  <button class="btn btn-sm btn-outline-secondary" id="b-random"><i class="bi bi-shuffle me-1"></i>Datos aleatorios</button>
+                  <button class="btn btn-sm btn-outline-danger" id="b-clear"><i class="bi bi-eraser me-1"></i>Limpiar</button>
+                </div>
+                <div class="d-flex flex-wrap gap-2 mt-3" id="data-stats"></div>
+              </div>
+              <div class="col-lg-5">
+                <div class="panel h-100">
+                  <h6 class="fw-bold mb-3"><i class="bi bi-sliders me-1"></i>Parámetros de la clase</h6>
+                  <div class="usebox mb-3" style="--c:#0c8599">
+                    <div class="d-flex flex-wrap align-items-center gap-2"><button class="btn btn-sm btn-info text-white rounded-pill fw-semibold" id="b-sturges"><i class="bi bi-magic me-1"></i>Aplicar Sturges</button><a href="#" class="small" data-manual="sturges" onclick="return false">ver manual</a></div>
+                    <div class="small text-muted mt-2">Fórmula de referencia (regla de Sturges):</div>
+                    <div class="fx" data-f="sturges"></div><div class="small" id="sturges-live"></div>
+                  </div>
+                  <label class="form-label small fw-semibold" for="k">Número de intervalos deseados ($k$): <span id="k-out" class="mono">9</span></label>
+                  <input type="range" class="form-range" id="k" min="2" max="40" step="1" value="9">
+                  <label class="form-label small fw-semibold mt-2" for="dec">Decimales de tus datos (precisión del redondeo)</label>
+                  <select id="dec" class="form-select form-select-sm"><option value="0" selected>0 (números enteros)</option><option value="1">1 decimal</option><option value="2">2 decimales</option></select>
+                  <div class="form-check form-switch mt-3">
+                    <input class="form-check-input" type="checkbox" id="manual"><label class="form-check-label small fw-semibold" for="manual">Fijar yo el tamaño de clase ($c$)</label>
+                  </div>
+                  <input type="number" class="form-control form-control-sm mt-1" id="c-manual" min="0.01" step="any" value="5" disabled aria-label="Tamaño de clase manual">
+                  <div class="small text-muted mt-1">Con tamaño fijo, el número de intervalos se calcula solo.</div>
+                </div>
+              </div>
+            </div>
+            <div id="err" class="tip-box s-res mt-3 d-none"></div>
+          </div>
+        </div>
+      </section>
+
+      <div id="results">
+
+      <!-- 2. INSTRUCTIVO TAMAÑO DEL INTERVALO -->
+      <section class="lesson mb-5" id="s2">
+        <div class="card lesson-card">
+          <div class="lesson-head h-2"><div class="num">2</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Tamaño del intervalo (instructivo)</h2><small>Rango entre número de intervalos deseados, con su comprobación</small></div>
+            <button class="btn btn-sm btn-light rounded-pill" data-manual="size"><i class="bi bi-journal-text me-1"></i>Manual</button></div>
+          <div class="card-body">
+            <div class="row g-3 align-items-center mb-3">
+              <div class="col-lg-6"><div class="fx" data-f="range"></div><div class="fx" data-f="size"></div></div>
+              <div class="col-lg-6"><div class="tip-box s-volt"><i class="bi bi-lightbulb-fill text-warning me-1"></i><strong>Regla de la comprobación:</strong> multiplica el tamaño obtenido por el número de intervalos. Si el resultado <strong>es igual al rango</strong>, la fracción es <span class="verdict pure">pura</span>. Si <strong>no</strong>, es <span class="verdict impure">impura</span>: se <strong>redondea el decimal</strong> (hacia arriba, para que los intervalos cubran todos los datos).</div></div>
+            </div>
+            <div class="row g-3" id="steps"></div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 3. TABLA UNIFICADA -->
+      <section class="lesson mb-5" id="s3">
+        <div class="card lesson-card">
+          <div class="lesson-head h-3"><div class="num">3</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Tabla de distribución de frecuencias</h2><small>Una sola tabla: activa las fronteras reales y se recalcula en el mismo lugar</small></div>
+            <button class="btn btn-sm btn-light rounded-pill" data-manual="marca"><i class="bi bi-journal-text me-1"></i>Manual</button></div>
+          <div class="card-body">
+            <div class="tbl-bar">
+              <div class="real-switch" id="real-switch"><div class="form-check form-switch m-0 p-0 d-flex align-items-center gap-2"><input class="form-check-input m-0" type="checkbox" role="switch" id="sw-real"><label for="sw-real"><i class="bi bi-rulers me-1"></i>Fronteras reales</label></div></div>
+              <div class="d-flex flex-wrap align-items-center gap-2"><strong class="small"><i class="bi bi-highlighter me-1"></i>Resaltar:</strong>
+                <div class="btn-group btn-group-sm" role="group" id="hl-group"><button class="btn btn-outline-dark hl-btn" data-hl="mean">Media</button><button class="btn btn-outline-dark hl-btn" data-hl="med">Mediana</button><button class="btn btn-outline-dark hl-btn" data-hl="mode">Moda</button><button class="btn btn-outline-dark hl-btn active" data-hl="none">Nada</button></div></div>
+              <span class="hl-legend text-muted" id="hl-legend"></span>
+            </div>
+            <div id="real-info" class="mb-3 d-none"></div>
+            <div class="table-responsive rounded-3 border" id="tbl-wrap" data-hl="none">
+              <table class="table table-bordered freq-table mb-0" id="tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table>
+            </div>
+            <div class="tip-box s-volt mt-3 small"><i class="bi bi-hand-index-thumb-fill text-warning me-1"></i><strong>Toca cualquier número o encabezado</strong> (celdas y valores con subrayado punteado): se abre un popover con la operación paso a paso. Pasa el cursor por una fila para verla en la gráfica. Cada dato cae en <strong>[Li, Ls)</strong>; el último intervalo incluye su límite superior.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. INTERVALOS ANIMADOS -->
+      <section class="lesson mb-5" id="s4">
+        <div class="card lesson-card">
+          <div class="lesson-head h-6" id="viz-head" role="button" tabindex="0" aria-expanded="false" aria-controls="viz-body" style="cursor:pointer"><div class="num">4</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Intervalos animados con tus datos</h2><small>Elige una clase: se dibuja en la recta y se listan, ordenados, los datos que entran</small></div>
+            <button class="btn btn-sm btn-light rounded-pill" data-manual="intervalo"><i class="bi bi-journal-text me-1"></i>Manual</button>
+            <button class="btn btn-sm btn-light rounded-pill ms-1" id="v-play"><i class="bi bi-arrow-repeat me-1"></i>Repetir animación</button>
+            <span class="btn btn-sm btn-warning rounded-pill ms-1 fw-semibold" id="viz-toggle"><i class="bi bi-chevron-down me-1"></i>Mostrar</span></div>
+          <div class="card-body d-none" id="viz-body">
+            <div class="row g-3">
+              <div class="col-lg-4">
+                <div class="panel mb-3">
+                  <div class="small fw-bold text-muted mb-2"><i class="bi bi-sliders me-1"></i>Ajusta el intervalo <span class="fw-normal">(es el mismo de la sección 1)</span></div>
+                  <label class="form-label small fw-semibold mb-0" for="k2">Intervalos $k$: <span id="k2-out" class="mono">9</span></label>
+                  <input type="range" class="form-range" id="k2" min="2" max="40" step="1" value="9">
+                  <label class="form-label small fw-semibold mb-0 mt-1" for="c2">Tamaño de clase $c$ <span class="fw-normal text-muted">(escríbelo para fijarlo)</span></label>
+                  <input type="number" class="form-control form-control-sm" id="c2" min="0.01" step="any">
+                  <div class="small text-muted mt-1" id="c2-note"></div>
+                </div>
+                <div class="panel mb-3">
+                  <div class="small fw-bold text-muted mb-2"><i class="bi bi-hand-index-thumb me-1"></i>1. Elige la clase</div>
+                  <div class="d-flex flex-wrap gap-1" id="cls-chips"></div>
+                </div>
+                <div class="panel mb-3">
+                  <div class="small fw-bold text-muted mb-2"><i class="bi bi-code-square me-1"></i>2. Tipo de intervalo</div>
+                  <div class="type-grid" id="type-sw"></div>
+                </div>
+                <div class="real-switch" id="real-switch-v"><div class="form-check form-switch m-0 p-0 d-flex align-items-center gap-2"><input class="form-check-input m-0" type="checkbox" role="switch" id="sw-real-v"><label for="sw-real-v"><i class="bi bi-rulers me-1"></i>Fronteras reales</label></div></div>
+              </div>
+              <div class="col-lg-8">
+                <div class="viz-card"><div id="v-svg"></div></div>
+                <div id="v-expl" class="mt-3"></div>
+              </div>
+            </div>
+            <h6 class="fw-bold mt-4 mb-2"><i class="bi bi-layout-three-columns me-1"></i>Todas las clases en la recta <small class="text-muted fw-normal">(toca una para seleccionarla; el número de abajo es su frecuencia $f_i$)</small></h6>
+            <div class="viz-card"><div id="v-strip"></div></div>
+            <div class="tip-box s-volt mt-3 small"><i class="bi bi-lightbulb-fill text-warning me-1"></i><strong>Convención de la tabla:</strong> cada clase es <strong class="mono">[Li, Ls)</strong>: incluye su límite inferior y no el superior, que pertenece a la clase siguiente; así ningún dato queda en dos clases. La <strong>última clase</strong> se cierra <strong class="mono">[Li, Ls]</strong> si el dato mayor coincide con su límite superior. Prueba otro tipo de intervalo para ver cómo cambia qué datos entran.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. MEDIDAS -->
+      <section class="lesson mb-5" id="s5">
+        <div class="card lesson-card">
+          <div class="lesson-head h-4"><div class="num">5</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Media, mediana y moda</h2><small>Fórmula → qué usamos de la tabla → sustitución → resultado (toca los números subrayados)</small></div></div>
+          <div class="card-body">
+            <div class="row g-4">
+              <div class="col-12"><div class="measure" id="m-mean"></div></div>
+              <div class="col-12"><div class="measure" id="m-med"></div></div>
+              <div class="col-12"><div class="measure" id="m-mode"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. GRÁFICA -->
+      <section class="lesson mb-5" id="s6">
+        <div class="card lesson-card">
+          <div class="lesson-head h-5"><div class="num">6</div><div><h2 class="h4 fw-bold mb-0">Histograma, polígono y ojiva</h2><small>Se redibuja con tu tabla</small></div></div>
+          <div class="card-body">
+            <div class="d-flex flex-wrap gap-3 align-items-center mb-3">
+              <div class="form-check form-switch"><input class="form-check-input g-opt" type="checkbox" id="g-hist" checked><label class="form-check-label" for="g-hist">Histograma</label></div>
+              <div class="form-check form-switch"><input class="form-check-input g-opt" type="checkbox" id="g-poly" checked><label class="form-check-label" for="g-poly">Polígono</label></div>
+              <div class="form-check form-switch"><input class="form-check-input g-opt" type="checkbox" id="g-ojiva"><label class="form-check-label" for="g-ojiva">Ojiva (polígono acumulado)</label></div>
+              <div class="form-check"><input class="form-check-input g-opt" type="checkbox" id="g-mean"><label class="form-check-label" style="color:#1864ab" for="g-mean">Media</label></div>
+              <div class="form-check"><input class="form-check-input g-opt" type="checkbox" id="g-med"><label class="form-check-label" style="color:#c26e00" for="g-med">Mediana</label></div>
+              <div class="form-check"><input class="form-check-input g-opt" type="checkbox" id="g-mode"><label class="form-check-label" style="color:#5130b9" for="g-mode">Moda</label></div>
+              <select id="g-type" class="form-select form-select-sm w-auto g-opt" aria-label="Tipo de frecuencia"><option value="fi">Frecuencia absoluta (fi)</option><option value="fr">Frecuencia relativa</option><option value="Fa">Frecuencia acumulada (Fa)</option><option value="Fr">Relativa acumulada (Fr)</option></select>
+            </div>
+            <div class="chart-box"><canvas id="chart"></canvas></div>
+            <div class="tip-box s-amp mt-3 small"><i class="bi bi-info-circle-fill me-1"></i>El polígono une las <strong>marcas de clase</strong> y se cierra en el eje con una clase vacía a cada lado. Con el tipo <strong>Fa</strong> o <strong>Fr</strong>, la gráfica muestra las frecuencias acumuladas: la <strong>ojiva</strong> une los puntos $(L_{s_j}, Fa_j)$ empezando en $(L_{i_1}, 0)$ y termina en $(L_{s_k}, n)$ — o en 1 si es $Fr$ —; sin ojiva, el polígono acumulado une las marcas de clase. Las líneas de media, mediana y moda solo se dibujan en modo $f_i$ / $f_r$.</div>
+          </div>
+        </div>
+      </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL: MANUAL DE FÓRMULAS -->
+  <div class="modal fade" id="manualModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+        <div class="modal-header text-white" style="background:#0f172a"><h5 class="modal-title fw-bold"><i class="bi bi-journal-bookmark-fill me-2"></i>Manual · Definiciones, teoremas y fórmulas · Datos agrupados</h5><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body bg-light">
+          <ul class="nav nav-pills mb-3 flex-wrap gap-1" id="man-tabs"></ul>
+          <div id="man-body" class="panel"></div>
+        </div>
+        <div class="modal-footer bg-light border-0"><button class="btn btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Entendido</button></div>
+      </div>
+    </div>
+  </div>
