@@ -1,46 +1,484 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2.6 Función lineal · Matemáticas I · NEQUIZ</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
-  <link href="../../css/main.css" rel="stylesheet">
-</head>
-<body data-base="../../" data-codigo="MAT1-U2-T06">
-  <div id="site-header"></div>
-  <main id="contenido">
-    <header class="tema-hero" data-barras>
-      <div class="contenedor">
-        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
-        <p class="tema-hero__tema" data-tema-titulo>2.6 Función lineal</p>
-        <p class="tema-hero__sub" aria-label="f de x igual a a x más b">f(x) = ax + b</p>
-        <div class="tema-hero__acciones">
-          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
-          <span class="tema-hero__horas" data-unidad-horas></span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>2.6 Función lineal · Matemáticas I · NEQUIZ</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      rel="stylesheet"
+    />
+    <link href="../../css/main.css" rel="stylesheet" />
+  </head>
+  <body data-base="../../" data-codigo="MAT1-U2-T06">
+    <div id="site-header"></div>
+    <main id="contenido">
+      <header class="tema-hero" data-barras>
+        <div class="contenedor">
+          <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+          <p class="tema-hero__tema" data-tema-titulo>2.6 Función lineal</p>
+          <p class="tema-hero__sub" aria-label="f de x igual a a x más b">
+            f(x) = ax + b
+          </p>
+          <div class="tema-hero__acciones">
+            <button
+              type="button"
+              class="btn-carta"
+              data-bs-toggle="modal"
+              data-bs-target="#modal-carta"
+            >
+              Carta descriptiva
+            </button>
+            <span class="tema-hero__horas" data-unidad-horas></span>
+          </div>
         </div>
+      </header>
+      <nav
+        class="sec-nav"
+        id="sec-nav"
+        aria-label="Secciones de esta página"
+      ></nav>
+      <div class="contenedor pagina">
+        <section
+          class="leccion revela"
+          id="a5"
+          data-nav="5. Modelar"
+          style="--c: #1565c0"
+          aria-labelledby="apr-a5"
+          data-aprendizaje-seccion="MAT1-U2-A05"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">5</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a5" data-aprendizaje="5">
+                Aprendizaje 5
+              </h2>
+              <small>Funciones lineales en situaciones cotidianas</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="f(x)=\color{#EF6C00}{a}x+\color{#EF6C00}{b}"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>Función y función lineal</h3>
+                <p>
+                  Una <b>función</b> asigna a cada valor de la variable
+                  independiente <b>exactamente un</b> valor de la dependiente.
+                  Una <b>función lineal</b> es de la forma
+                  <span data-tex="f(x)=ax+b"></span>: tiene razón de cambio
+                  constante y su gráfica es una recta.
+                </p>
+                <p class="cita">
+                  OpenStax,
+                  <a
+                    href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/2-1-funciones-lineales"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Precálculo 2ed</i>, 2.1 «Funciones lineales»</a
+                  >;
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro:_Algebra_y_Trigonometria_(OpenStax)/04:_Funciones_lineales/4.01:_Funciones_lineales"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Álgebra y trigonometría</i>, 4.1</a
+                  >
+                  (LibreTexts Español).
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--ctx">
+                <h3>Modelar una situación</h3>
+                <ol class="mb-0">
+                  <li>Identifica las variables y sus unidades.</li>
+                  <li>
+                    Busca la cantidad que cambia a ritmo constante: es <i>a</i>.
+                  </li>
+                  <li>
+                    Busca el valor de partida (cuando <i>x</i> = 0): es
+                    <i>b</i>.
+                  </li>
+                  <li>
+                    Escribe <i>y</i> = <i>ax</i> + <i>b</i> y úsalo para
+                    responder preguntas.
+                  </li>
+                </ol>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: modela, evalúa y responde
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-modelo">
+              <p>
+                <b>Propuesta inicial:</b> un plan de telefonía cobra una renta
+                de <span class="c-par">$199</span> al mes más
+                <span class="c-par">$25</span> por cada GB adicional. ¿Cuánto se
+                paga con 6 GB? ¿Cuántos GB se usaron si se pagaron $374?
+              </p>
+              <form class="lab-form" novalidate>
+                <label for="tipo"
+                  >Situación<select id="tipo" name="tipo">
+                    <option value="plan">Plan de telefonía</option>
+                    <option value="tinaco">Tinaco que se llena</option>
+                    <option value="vela">Vela que se consume</option>
+                    <option value="gym">
+                      Gimnasio: inscripción y mensualidad
+                    </option>
+                  </select></label
+                ><label for="a" class="mx-ancho" style="--w: 9rem"
+                  >Razón de cambio a<input
+                    id="a"
+                    name="a"
+                    type="text"
+                    value="25"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="b" class="mx-ancho" style="--w: 9rem"
+                  >Condición inicial b<input
+                    id="b"
+                    name="b"
+                    type="text"
+                    value="199"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="x" class="mx-ancho" style="--w: 8rem"
+                  >Pregunta 1: x<input
+                    id="x"
+                    name="x"
+                    type="text"
+                    value="6"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="y" class="mx-ancho" style="--w: 8rem"
+                  >Pregunta 2: y<input
+                    id="y"
+                    name="y"
+                    type="text"
+                    value="374"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Modelar</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 300"
+                role="img"
+                aria-label="Gráfica del modelo lineal con las dos preguntas"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="a6"
+          data-nav="6. Razón constante"
+          style="--c: #ef6c00"
+          aria-labelledby="apr-a6"
+          data-aprendizaje-seccion="MAT1-U2-A06"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">6</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a6" data-aprendizaje="6">
+                Aprendizaje 6
+              </h2>
+              <small>La pendiente no depende de los puntos elegidos</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="\dfrac{\Delta y}{\Delta x}=a\quad\text{para cualquier par de puntos}"
+                data-display
+              ></div>
+            </div>
+            <article class="tarjeta tarjeta--def">
+              <h3>
+                La razón de cambio constante caracteriza a la función lineal
+              </h3>
+              <p class="mb-0">
+                Si se toman dos puntos cualesquiera de la recta
+                <span data-tex="y=ax+b"></span>:
+                <span
+                  data-tex="\tfrac{(ax_2+b)-(ax_1+b)}{x_2-x_1}=\tfrac{a(x_2-x_1)}{x_2-x_1}=a"
+                ></span
+                >. Por eso todos los triángulos de cambio son semejantes.
+              </p>
+              <p class="cita">
+                OpenStax,
+                <a
+                  href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/04%3A_Gr%C3%A1ficas/4.04%3A_Comprender_la_pendiente_de_una_l%C3%ADnea"
+                  target="_blank"
+                  rel="noopener"
+                  ><i>Álgebra elemental</i>, 4.4</a
+                >.
+              </p>
+            </article>
+            <h3 class="seccion-titulo">
+              Explora: mueve los puntos sobre la recta
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="lab-pend">
+              <div class="mx-grid2">
+                <div class="ctl"></div>
+                <div>
+                  <svg
+                    class="mx-fig"
+                    viewBox="0 0 640 320"
+                    role="img"
+                    aria-label="Recta con dos puntos movibles y su triángulo de cambio"
+                  ></svg>
+                </div>
+              </div>
+              <div class="mx-resumen" aria-live="polite"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="a7"
+          data-nav="7. Condición inicial"
+          style="--c: #2e7d32"
+          aria-labelledby="apr-a7"
+          data-aprendizaje-seccion="MAT1-U2-A07"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">7</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a7" data-aprendizaje="7">
+                Aprendizaje 7
+              </h2>
+              <small>El valor de y cuando x = 0</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="f(0)=b\quad\text{(ordenada al origen)}"
+                data-display
+              ></div>
+            </div>
+            <article class="tarjeta tarjeta--def">
+              <h3>Condición inicial</h3>
+              <p class="mb-0">
+                Es el valor de la variable dependiente cuando la independiente
+                vale cero: <span data-tex="f(0)=b"></span>. En la gráfica es el
+                punto <span data-tex="(0,b)"></span>, donde la recta corta al
+                eje vertical. En contexto: la renta fija, el banderazo, el agua
+                que ya había en el tinaco.
+              </p>
+              <p class="cita">
+                OpenStax,
+                <a
+                  href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/04%3A_Gr%C3%A1ficas/4.05%3A_Usar_la_forma_pendiente-intercepci%C3%B3n_de_una_ecuaci%C3%B3n_de_una_l%C3%ADnea"
+                  target="_blank"
+                  rel="noopener"
+                  ><i>Álgebra elemental</i>, 4.5</a
+                >.
+              </p>
+            </article>
+            <h3 class="seccion-titulo">Explora: cambia la condición inicial</h3>
+            <article class="tarjeta tarjeta--lab" id="lab-b">
+              <div class="mx-grid2">
+                <div class="ctl"></div>
+                <div>
+                  <svg
+                    class="mx-fig"
+                    viewBox="0 0 640 300"
+                    role="img"
+                    aria-label="Familia de rectas con la misma razón de cambio y distinta condición inicial"
+                  ></svg>
+                </div>
+              </div>
+              <div class="mx-resumen" aria-live="polite"></div>
+            </article>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: encuentra a y b a partir de dos puntos
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-dos">
+              <p>
+                <b>Propuesta inicial:</b> una vela mide
+                <span class="c-y">24 cm</span> a las
+                <span class="c-x">2 h</span> de encendida y
+                <span class="c-y">15 cm</span> a las
+                <span class="c-x">5 h</span>. ¿Cuánto medía al encenderla y
+                cuánto se consume por hora?
+              </p>
+              <form class="lab-form" novalidate>
+                <label for="x1" class="mx-ancho" style="--w: 6rem"
+                  >x₁<input
+                    id="x1"
+                    name="x1"
+                    type="text"
+                    value="2"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="y1" class="mx-ancho" style="--w: 6rem"
+                  >y₁<input
+                    id="y1"
+                    name="y1"
+                    type="text"
+                    value="24"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="x2" class="mx-ancho" style="--w: 6rem"
+                  >x₂<input
+                    id="x2"
+                    name="x2"
+                    type="text"
+                    value="5"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="y2" class="mx-ancho" style="--w: 6rem"
+                  >y₂<input
+                    id="y2"
+                    name="y2"
+                    type="text"
+                    value="15"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Resolver</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 300"
+                role="img"
+                aria-label="Recta por dos puntos con su condición inicial"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="ejercicios"
+          data-nav="Ejercicios"
+          style="--c: #880e4f"
+          aria-labelledby="tit-ejercicios"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">✎</span>
+            <div>
+              <h2 class="leccion__tit" id="tit-ejercicios">
+                Actividades y autoevaluación
+              </h2>
+              <small
+                >Tus respuestas no se guardan al recargar; usa el ícono del ojo
+                para ver u ocultar la resolución paso a paso y «Otro ejercicio»
+                para practicar con datos nuevos.</small
+              >
+            </div>
+          </div>
+          <div class="leccion__body"><div id="banco-ejercicios"></div></div>
+        </section>
+        <section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t">
+          <h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3>
+          <ol class="fuentes">
+            <li>
+              ENCCH-UNAM.
+              <i
+                >Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a
+                IV</i
+              >. Primera edición, julio de 2024. Carta descriptiva de la unidad.
+            </li>
+            <li>
+              OpenStax.
+              <a
+                href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/2-1-funciones-lineales"
+                target="_blank"
+                rel="noopener"
+                ><i>Precálculo 2ed</i>, 2.1 «Funciones lineales»</a
+              >.
+            </li>
+            <li>
+              LibreTexts Español.
+              <a
+                href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/04%3A_Gr%C3%A1ficas/4.04%3A_Comprender_la_pendiente_de_una_l%C3%ADnea"
+                target="_blank"
+                rel="noopener"
+                >OpenStax, <i>Álgebra elemental</i>, 4.4</a
+              >.
+            </li>
+            <li>
+              LibreTexts Español.
+              <a
+                href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/04%3A_Gr%C3%A1ficas/4.05%3A_Usar_la_forma_pendiente-intercepci%C3%B3n_de_una_ecuaci%C3%B3n_de_una_l%C3%ADnea"
+                target="_blank"
+                rel="noopener"
+                >OpenStax, <i>Álgebra elemental</i>, 4.5</a
+              >.
+            </li>
+            <li>
+              PhET Interactive Simulations, Universidad de Colorado.
+              <a
+                href="https://phet.colorado.edu/es/simulations/graphing-slope-intercept"
+                target="_blank"
+                rel="noopener"
+                ><i>Graficando Rectas: Pendiente-Intersección</i></a
+              >
+              (simulación en español).
+            </li>
+            <li>
+              Nequiz Medina, P. E.
+              <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i>
+              (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron
+              de base.
+            </li>
+          </ol>
+        </section>
       </div>
-    </header>
-    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
-    <div class="contenedor pagina">
-<section class="leccion revela" id="a5" data-nav="5. Modelar" style="--c:#1565C0" aria-labelledby="apr-a5" data-aprendizaje-seccion="MAT1-U2-A05"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">5</span><div><h2 class="leccion__apr" id="apr-a5" data-aprendizaje="5">Aprendizaje 5</h2><small>Funciones lineales en situaciones cotidianas</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="f(x)=\color{#EF6C00}{a}x+\color{#EF6C00}{b}" data-display></div></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Función y función lineal</h3><p>Una <b>función</b> asigna a cada valor de la variable independiente <b>exactamente un</b> valor de la dependiente. Una <b>función lineal</b> es de la forma <span data-tex="f(x)=ax+b"></span>: tiene razón de cambio constante y su gráfica es una recta.</p><p class="cita">OpenStax, <a href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/2-1-funciones-lineales" target="_blank" rel="noopener"><i>Precálculo 2ed</i>, 2.1 «Funciones lineales»</a>; <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro:_Algebra_y_Trigonometria_(OpenStax)/04:_Funciones_lineales/4.01:_Funciones_lineales" target="_blank" rel="noopener"><i>Álgebra y trigonometría</i>, 4.1</a> (LibreTexts Español).</p></article><article class="tarjeta tarjeta--ctx"><h3>Modelar una situación</h3><ol class="mb-0"><li>Identifica las variables y sus unidades.</li><li>Busca la cantidad que cambia a ritmo constante: es <i>a</i>.</li><li>Busca el valor de partida (cuando <i>x</i> = 0): es <i>b</i>.</li><li>Escribe <i>y</i> = <i>ax</i> + <i>b</i> y úsalo para responder preguntas.</li></ol></article></div><h3 class="seccion-titulo">Ejemplo interactivo: modela, evalúa y responde</h3><article class="tarjeta tarjeta--lab" id="ej-modelo"><p><b>Propuesta inicial:</b> un plan de telefonía cobra una renta de <span class="c-par">$199</span> al mes más <span class="c-par">$25</span> por cada GB adicional. ¿Cuánto se paga con 6 GB? ¿Cuántos GB se usaron si se pagaron $374?</p><form class="lab-form" novalidate><label for="tipo">Situación<select id="tipo" name="tipo"><option value="plan">Plan de telefonía</option><option value="tinaco">Tinaco que se llena</option><option value="vela">Vela que se consume</option><option value="gym">Gimnasio: inscripción y mensualidad</option></select></label><label for="a" class="mx-ancho" style="--w:9rem">Razón de cambio a<input id="a" name="a" type="text" value="25" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="b" class="mx-ancho" style="--w:9rem">Condición inicial b<input id="b" name="b" type="text" value="199" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="x" class="mx-ancho" style="--w:8rem">Pregunta 1: x<input id="x" name="x" type="text" value="6" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="y" class="mx-ancho" style="--w:8rem">Pregunta 2: y<input id="y" name="y" type="text" value="374" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Modelar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><svg class="mx-fig" viewBox="0 0 640 300" role="img" aria-label="Gráfica del modelo lineal con las dos preguntas"></svg><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="a6" data-nav="6. Razón constante" style="--c:#EF6C00" aria-labelledby="apr-a6" data-aprendizaje-seccion="MAT1-U2-A06"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">6</span><div><h2 class="leccion__apr" id="apr-a6" data-aprendizaje="6">Aprendizaje 6</h2><small>La pendiente no depende de los puntos elegidos</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="\dfrac{\Delta y}{\Delta x}=a\quad\text{para cualquier par de puntos}" data-display></div></div><article class="tarjeta tarjeta--def"><h3>La razón de cambio constante caracteriza a la función lineal</h3><p class="mb-0">Si se toman dos puntos cualesquiera de la recta <span data-tex="y=ax+b"></span>: <span data-tex="\tfrac{(ax_2+b)-(ax_1+b)}{x_2-x_1}=\tfrac{a(x_2-x_1)}{x_2-x_1}=a"></span>. Por eso todos los triángulos de cambio son semejantes.</p><p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/04%3A_Gr%C3%A1ficas/4.04%3A_Comprender_la_pendiente_de_una_l%C3%ADnea" target="_blank" rel="noopener"><i>Álgebra elemental</i>, 4.4</a>.</p></article><h3 class="seccion-titulo">Explora: mueve los puntos sobre la recta</h3><article class="tarjeta tarjeta--lab" id="lab-pend"><div class="mx-grid2"><div class="ctl"></div><div><svg class="mx-fig" viewBox="0 0 640 320" role="img" aria-label="Recta con dos puntos movibles y su triángulo de cambio"></svg></div></div><div class="mx-resumen" aria-live="polite"></div></article></div></section><section class="leccion revela" id="a7" data-nav="7. Condición inicial" style="--c:#2E7D32" aria-labelledby="apr-a7" data-aprendizaje-seccion="MAT1-U2-A07"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">7</span><div><h2 class="leccion__apr" id="apr-a7" data-aprendizaje="7">Aprendizaje 7</h2><small>El valor de y cuando x = 0</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="f(0)=b\quad\text{(ordenada al origen)}" data-display></div></div><article class="tarjeta tarjeta--def"><h3>Condición inicial</h3><p class="mb-0">Es el valor de la variable dependiente cuando la independiente vale cero: <span data-tex="f(0)=b"></span>. En la gráfica es el punto <span data-tex="(0,b)"></span>, donde la recta corta al eje vertical. En contexto: la renta fija, el banderazo, el agua que ya había en el tinaco.</p><p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/04%3A_Gr%C3%A1ficas/4.05%3A_Usar_la_forma_pendiente-intercepci%C3%B3n_de_una_ecuaci%C3%B3n_de_una_l%C3%ADnea" target="_blank" rel="noopener"><i>Álgebra elemental</i>, 4.5</a>.</p></article><h3 class="seccion-titulo">Explora: cambia la condición inicial</h3><article class="tarjeta tarjeta--lab" id="lab-b"><div class="mx-grid2"><div class="ctl"></div><div><svg class="mx-fig" viewBox="0 0 640 300" role="img" aria-label="Familia de rectas con la misma razón de cambio y distinta condición inicial"></svg></div></div><div class="mx-resumen" aria-live="polite"></div></article><h3 class="seccion-titulo">Ejemplo interactivo: encuentra a y b a partir de dos puntos</h3><article class="tarjeta tarjeta--lab" id="ej-dos"><p><b>Propuesta inicial:</b> una vela mide <span class="c-y">24 cm</span> a las <span class="c-x">2 h</span> de encendida y <span class="c-y">15 cm</span> a las <span class="c-x">5 h</span>. ¿Cuánto medía al encenderla y cuánto se consume por hora?</p><form class="lab-form" novalidate><label for="x1" class="mx-ancho" style="--w:6rem">x₁<input id="x1" name="x1" type="text" value="2" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="y1" class="mx-ancho" style="--w:6rem">y₁<input id="y1" name="y1" type="text" value="24" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="x2" class="mx-ancho" style="--w:6rem">x₂<input id="x2" name="x2" type="text" value="5" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="y2" class="mx-ancho" style="--w:6rem">y₂<input id="y2" name="y2" type="text" value="15" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Resolver</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><svg class="mx-fig" viewBox="0 0 640 300" role="img" aria-label="Recta por dos puntos con su condición inicial"></svg><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>ENCCH-UNAM. <i>Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a IV</i>. Primera edición, julio de 2024. Carta descriptiva de la unidad.</li><li>OpenStax. <a href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/2-1-funciones-lineales" target="_blank" rel="noopener"><i>Precálculo 2ed</i>, 2.1 «Funciones lineales»</a>.</li><li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/04%3A_Gr%C3%A1ficas/4.04%3A_Comprender_la_pendiente_de_una_l%C3%ADnea" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 4.4</a>.</li><li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/04%3A_Gr%C3%A1ficas/4.05%3A_Usar_la_forma_pendiente-intercepci%C3%B3n_de_una_ecuaci%C3%B3n_de_una_l%C3%ADnea" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 4.5</a>.</li><li>PhET Interactive Simulations, Universidad de Colorado. <a href="https://phet.colorado.edu/es/simulations/graphing-slope-intercept" target="_blank" rel="noopener"><i>Graficando Rectas: Pendiente-Intersección</i></a> (simulación en español).</li><li>Nequiz Medina, P. E. <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i> (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron de base.</li></ol></section>
-    </div>
-  </main>
-  <div id="site-footer"></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="../../js/config.js"></script>
-  <script src="../../js/model/data.js"></script>
-  <script src="../../js/views/header.js"></script>
-  <script src="../../js/views/footer.js"></script>
-  <script src="../../js/views/util.js"></script>
-  <script src="../../js/views/asignatura-view.js"></script>
-  <script src="../../js/views/tema-view.js"></script>
-  <script src="../../js/controllers/app.js"></script>
-  <script src="../../js/labs/motor-mat.js"></script>
-  <script src="../../js/labs/mat1-u2-t06.js"></script>
-</body>
+    </main>
+    <div id="site-footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/model/data.js"></script>
+    <script src="../../js/views/header.js"></script>
+    <script src="../../js/views/footer.js"></script>
+    <script src="../../js/views/util.js"></script>
+    <script src="../../js/views/asignatura-view.js"></script>
+    <script src="../../js/views/tema-view.js"></script>
+    <script src="../../js/controllers/app.js"></script>
+    <script src="../../js/labs/motor-mat.js"></script>
+    <script src="../../js/labs/mat1-u2-t06.js"></script>
+  </body>
 </html>

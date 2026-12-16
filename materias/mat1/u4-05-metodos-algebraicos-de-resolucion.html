@@ -1,46 +1,422 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>4.5 Métodos algebraicos de resolución · Matemáticas I · NEQUIZ</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
-  <link href="../../css/main.css" rel="stylesheet">
-</head>
-<body data-base="../../" data-codigo="MAT1-U4-T05">
-  <div id="site-header"></div>
-  <main id="contenido">
-    <header class="tema-hero" data-barras>
-      <div class="contenedor">
-        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
-        <p class="tema-hero__tema" data-tema-titulo>4.5 Métodos algebraicos de resolución</p>
-        <p class="tema-hero__sub" aria-label="Igualación, sustitución y reducción">igualación · sustitución · reducción</p>
-        <div class="tema-hero__acciones">
-          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
-          <span class="tema-hero__horas" data-unidad-horas></span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      4.5 Métodos algebraicos de resolución · Matemáticas I · NEQUIZ
+    </title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      rel="stylesheet"
+    />
+    <link href="../../css/main.css" rel="stylesheet" />
+  </head>
+  <body data-base="../../" data-codigo="MAT1-U4-T05">
+    <div id="site-header"></div>
+    <main id="contenido">
+      <header class="tema-hero" data-barras>
+        <div class="contenedor">
+          <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+          <p class="tema-hero__tema" data-tema-titulo>
+            4.5 Métodos algebraicos de resolución
+          </p>
+          <p
+            class="tema-hero__sub"
+            aria-label="Igualación, sustitución y reducción"
+          >
+            igualación · sustitución · reducción
+          </p>
+          <div class="tema-hero__acciones">
+            <button
+              type="button"
+              class="btn-carta"
+              data-bs-toggle="modal"
+              data-bs-target="#modal-carta"
+            >
+              Carta descriptiva
+            </button>
+            <span class="tema-hero__horas" data-unidad-horas></span>
+          </div>
         </div>
+      </header>
+      <nav
+        class="sec-nav"
+        id="sec-nav"
+        aria-label="Secciones de esta página"
+      ></nav>
+      <div class="contenedor pagina">
+        <section
+          class="leccion revela"
+          id="a5"
+          data-nav="5. Métodos"
+          style="--c: #1565c0"
+          aria-labelledby="apr-a5"
+          data-aprendizaje-seccion="MAT1-U4-A05"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">5</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a5" data-aprendizaje="5">
+                Aprendizaje 5
+              </h2>
+              <small>Igualación, sustitución y reducción</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="\text{igualación}\quad\cdot\quad\text{sustitución}\quad\cdot\quad\text{reducción (suma o resta)}"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>Igualación</h3>
+                <p class="mb-0">
+                  Se despeja la <b>misma</b> incógnita en ambas ecuaciones y se
+                  igualan las expresiones. Conveniente si las dos ya están
+                  despejadas (<i>y</i> = …).
+                </p>
+                <p class="cita">
+                  OpenStax,
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/05%3A_Sistemas_de_Ecuaciones_Lineales"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Álgebra elemental</i>, cap. 5 «Sistemas de ecuaciones
+                    lineales»</a
+                  >
+                  (LibreTexts Español);
+                  <a
+                    href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/9-1-sistemas-de-ecuaciones-lineales-dos-variables"
+                    target="_blank"
+                    rel="noopener"
+                    >OpenStax, <i>Precálculo 2ed</i>, 9.1</a
+                  >.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--def">
+                <h3>Sustitución</h3>
+                <p class="mb-0">
+                  Se despeja una incógnita en una ecuación y se
+                  <b>sustituye</b> en la otra. Conveniente si alguna incógnita
+                  tiene coeficiente 1 o −1.
+                </p>
+                <p class="cita">
+                  OpenStax,
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/05%3A_Sistemas_de_Ecuaciones_Lineales"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Álgebra elemental</i>, 5.2</a
+                  >.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--def">
+                <h3>Reducción (suma o resta)</h3>
+                <p class="mb-0">
+                  Se multiplican las ecuaciones para que una incógnita tenga
+                  coeficientes <b>opuestos</b> y se suman. Conveniente en
+                  general, sobre todo con coeficientes enteros.
+                </p>
+                <p class="cita">
+                  OpenStax,
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/05%3A_Sistemas_de_Ecuaciones_Lineales"
+                    target="_blank"
+                    rel="noopener"
+                    ><i>Álgebra elemental</i>, 5.3 «eliminación»</a
+                  >.
+                </p>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: el mismo sistema con el método que elijas
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-met">
+              <p>
+                <b>Propuesta inicial:</b>
+                <span
+                  data-tex="\begin{cases}3x+2y=16\\ 2x-y=6\end{cases}"
+                ></span
+                >. Cambia el método para comparar o escribe otro sistema.
+              </p>
+              <form class="lab-form" novalidate>
+                <label for="m"
+                  >Método<select id="m" name="m">
+                    <option value="red">Reducción (suma o resta)</option>
+                    <option value="sus">Sustitución</option>
+                    <option value="igu">Igualación</option>
+                  </select></label
+                ><label for="a1" class="mx-ancho" style="--w: 5.5rem"
+                  >a₁ (x)<input
+                    id="a1"
+                    name="a1"
+                    type="text"
+                    value="3"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="b1" class="mx-ancho" style="--w: 5.5rem"
+                  >b₁ (y)<input
+                    id="b1"
+                    name="b1"
+                    type="text"
+                    value="2"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="c1" class="mx-ancho" style="--w: 5.5rem"
+                  >c₁<input
+                    id="c1"
+                    name="c1"
+                    type="text"
+                    value="16"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="a2" class="mx-ancho" style="--w: 5.5rem"
+                  >a₂ (x)<input
+                    id="a2"
+                    name="a2"
+                    type="text"
+                    value="2"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="b2" class="mx-ancho" style="--w: 5.5rem"
+                  >b₂ (y)<input
+                    id="b2"
+                    name="b2"
+                    type="text"
+                    value="-1"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="c2" class="mx-ancho" style="--w: 5.5rem"
+                  >c₂<input
+                    id="c2"
+                    name="c2"
+                    type="text"
+                    value="6"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Resolver</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="a6"
+          data-nav="6. Problemas 2×2"
+          style="--c: #bf360c"
+          aria-labelledby="apr-a6"
+          data-aprendizaje-seccion="MAT1-U4-A06"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">6</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a6" data-aprendizaje="6">
+                Aprendizaje 6
+              </h2>
+              <small>Dos incógnitas, dos condiciones</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <article class="tarjeta tarjeta--ctx">
+              <h3>Problemas con dos incógnitas</h3>
+              <p class="mb-0">
+                Cuando hay dos cantidades desconocidas y
+                <b>dos condiciones independientes</b>, se plantea una ecuación
+                por condición. Situaciones típicas: total de artículos y total
+                pagado; mezclas (cantidad y concentración); movimiento a favor y
+                en contra de la corriente.
+              </p>
+              <p class="cita">
+                OpenStax,
+                <a
+                  href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/05%3A_Sistemas_de_Ecuaciones_Lineales"
+                  target="_blank"
+                  rel="noopener"
+                  ><i>Álgebra elemental</i>, cap. 5 «Sistemas de ecuaciones
+                  lineales»</a
+                >
+                (LibreTexts Español);
+                <a
+                  href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/9-1-sistemas-de-ecuaciones-lineales-dos-variables"
+                  target="_blank"
+                  rel="noopener"
+                  >OpenStax, <i>Precálculo 2ed</i>, 9.1</a
+                >.
+              </p>
+            </article>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: plantea y resuelve un problema 2×2
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-prob2">
+              <p>
+                <b>Propuesta inicial:</b> en una papelería,
+                <span class="c-par">14</span> artículos entre cuadernos de
+                <span class="c-par">$18</span> y plumas de
+                <span class="c-par">$9</span> costaron
+                <span class="c-par">$189</span>. ¿Cuántos de cada uno? Elige
+                otro tipo y cambia los datos.
+              </p>
+              <form class="lab-form" novalidate>
+                <label for="tipo"
+                  >Problema<select id="tipo" name="tipo">
+                    <option value="pap">Papelería: dos precios</option>
+                    <option value="mez">Mezcla de soluciones</option>
+                    <option value="lan">Lancha y corriente del río</option>
+                  </select></label
+                ><label for="d1" class="mx-ancho" style="--w: 7rem"
+                  >Dato 1<input
+                    id="d1"
+                    name="d1"
+                    type="text"
+                    value="14"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="d2" class="mx-ancho" style="--w: 7rem"
+                  >Dato 2<input
+                    id="d2"
+                    name="d2"
+                    type="text"
+                    value="18"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="d3" class="mx-ancho" style="--w: 7rem"
+                  >Dato 3<input
+                    id="d3"
+                    name="d3"
+                    type="text"
+                    value="9"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="d4" class="mx-ancho" style="--w: 7rem"
+                  >Dato 4<input
+                    id="d4"
+                    name="d4"
+                    type="text"
+                    value="189"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">
+                  Plantear y resolver</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="ejercicios"
+          data-nav="Ejercicios"
+          style="--c: #880e4f"
+          aria-labelledby="tit-ejercicios"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">✎</span>
+            <div>
+              <h2 class="leccion__tit" id="tit-ejercicios">
+                Actividades y autoevaluación
+              </h2>
+              <small
+                >Tus respuestas no se guardan al recargar; usa el ícono del ojo
+                para ver u ocultar la resolución paso a paso y «Otro ejercicio»
+                para practicar con datos nuevos.</small
+              >
+            </div>
+          </div>
+          <div class="leccion__body"><div id="banco-ejercicios"></div></div>
+        </section>
+        <section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t">
+          <h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3>
+          <ol class="fuentes">
+            <li>
+              ENCCH-UNAM.
+              <i
+                >Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a
+                IV</i
+              >. Primera edición, julio de 2024. Carta descriptiva de la unidad.
+            </li>
+            <li>
+              LibreTexts Español.
+              <a
+                href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/05%3A_Sistemas_de_Ecuaciones_Lineales"
+                target="_blank"
+                rel="noopener"
+                >OpenStax, <i>Álgebra elemental</i>, cap. 5 (5.2 sustitución,
+                5.3 eliminación)</a
+              >.
+            </li>
+            <li>
+              OpenStax.
+              <a
+                href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/9-1-sistemas-de-ecuaciones-lineales-dos-variables"
+                target="_blank"
+                rel="noopener"
+                ><i>Precálculo 2ed</i>, 9.1</a
+              >.
+            </li>
+            <li>
+              Nequiz Medina, P. E.
+              <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i>
+              (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron
+              de base.
+            </li>
+          </ol>
+        </section>
       </div>
-    </header>
-    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
-    <div class="contenedor pagina">
-<section class="leccion revela" id="a5" data-nav="5. Métodos" style="--c:#1565C0" aria-labelledby="apr-a5" data-aprendizaje-seccion="MAT1-U4-A05"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">5</span><div><h2 class="leccion__apr" id="apr-a5" data-aprendizaje="5">Aprendizaje 5</h2><small>Igualación, sustitución y reducción</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="\text{igualación}\quad\cdot\quad\text{sustitución}\quad\cdot\quad\text{reducción (suma o resta)}" data-display></div></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Igualación</h3><p class="mb-0">Se despeja la <b>misma</b> incógnita en ambas ecuaciones y se igualan las expresiones. Conveniente si las dos ya están despejadas (<i>y</i> = …).</p><p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/05%3A_Sistemas_de_Ecuaciones_Lineales" target="_blank" rel="noopener"><i>Álgebra elemental</i>, cap. 5 «Sistemas de ecuaciones lineales»</a> (LibreTexts Español); <a href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/9-1-sistemas-de-ecuaciones-lineales-dos-variables" target="_blank" rel="noopener">OpenStax, <i>Precálculo 2ed</i>, 9.1</a>.</p></article><article class="tarjeta tarjeta--def"><h3>Sustitución</h3><p class="mb-0">Se despeja una incógnita en una ecuación y se <b>sustituye</b> en la otra. Conveniente si alguna incógnita tiene coeficiente 1 o −1.</p><p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/05%3A_Sistemas_de_Ecuaciones_Lineales" target="_blank" rel="noopener"><i>Álgebra elemental</i>, 5.2</a>.</p></article><article class="tarjeta tarjeta--def"><h3>Reducción (suma o resta)</h3><p class="mb-0">Se multiplican las ecuaciones para que una incógnita tenga coeficientes <b>opuestos</b> y se suman. Conveniente en general, sobre todo con coeficientes enteros.</p><p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/05%3A_Sistemas_de_Ecuaciones_Lineales" target="_blank" rel="noopener"><i>Álgebra elemental</i>, 5.3 «eliminación»</a>.</p></article></div><h3 class="seccion-titulo">Ejemplo interactivo: el mismo sistema con el método que elijas</h3><article class="tarjeta tarjeta--lab" id="ej-met"><p><b>Propuesta inicial:</b> <span data-tex="\begin{cases}3x+2y=16\\ 2x-y=6\end{cases}"></span>. Cambia el método para comparar o escribe otro sistema.</p><form class="lab-form" novalidate><label for="m">Método<select id="m" name="m"><option value="red">Reducción (suma o resta)</option><option value="sus">Sustitución</option><option value="igu">Igualación</option></select></label><label for="a1" class="mx-ancho" style="--w:5.5rem">a₁ (x)<input id="a1" name="a1" type="text" value="3" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="b1" class="mx-ancho" style="--w:5.5rem">b₁ (y)<input id="b1" name="b1" type="text" value="2" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="c1" class="mx-ancho" style="--w:5.5rem">c₁<input id="c1" name="c1" type="text" value="16" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="a2" class="mx-ancho" style="--w:5.5rem">a₂ (x)<input id="a2" name="a2" type="text" value="2" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="b2" class="mx-ancho" style="--w:5.5rem">b₂ (y)<input id="b2" name="b2" type="text" value="-1" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="c2" class="mx-ancho" style="--w:5.5rem">c₂<input id="c2" name="c2" type="text" value="6" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Resolver</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="a6" data-nav="6. Problemas 2×2" style="--c:#BF360C" aria-labelledby="apr-a6" data-aprendizaje-seccion="MAT1-U4-A06"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">6</span><div><h2 class="leccion__apr" id="apr-a6" data-aprendizaje="6">Aprendizaje 6</h2><small>Dos incógnitas, dos condiciones</small></div></div><div class="leccion__body"><article class="tarjeta tarjeta--ctx"><h3>Problemas con dos incógnitas</h3><p class="mb-0">Cuando hay dos cantidades desconocidas y <b>dos condiciones independientes</b>, se plantea una ecuación por condición. Situaciones típicas: total de artículos y total pagado; mezclas (cantidad y concentración); movimiento a favor y en contra de la corriente.</p><p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/05%3A_Sistemas_de_Ecuaciones_Lineales" target="_blank" rel="noopener"><i>Álgebra elemental</i>, cap. 5 «Sistemas de ecuaciones lineales»</a> (LibreTexts Español); <a href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/9-1-sistemas-de-ecuaciones-lineales-dos-variables" target="_blank" rel="noopener">OpenStax, <i>Precálculo 2ed</i>, 9.1</a>.</p></article><h3 class="seccion-titulo">Ejemplo interactivo: plantea y resuelve un problema 2×2</h3><article class="tarjeta tarjeta--lab" id="ej-prob2"><p><b>Propuesta inicial:</b> en una papelería, <span class="c-par">14</span> artículos entre cuadernos de <span class="c-par">$18</span> y plumas de <span class="c-par">$9</span> costaron <span class="c-par">$189</span>. ¿Cuántos de cada uno? Elige otro tipo y cambia los datos.</p><form class="lab-form" novalidate><label for="tipo">Problema<select id="tipo" name="tipo"><option value="pap">Papelería: dos precios</option><option value="mez">Mezcla de soluciones</option><option value="lan">Lancha y corriente del río</option></select></label><label for="d1" class="mx-ancho" style="--w:7rem">Dato 1<input id="d1" name="d1" type="text" value="14" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="d2" class="mx-ancho" style="--w:7rem">Dato 2<input id="d2" name="d2" type="text" value="18" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="d3" class="mx-ancho" style="--w:7rem">Dato 3<input id="d3" name="d3" type="text" value="9" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="d4" class="mx-ancho" style="--w:7rem">Dato 4<input id="d4" name="d4" type="text" value="189" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Plantear y resolver</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>ENCCH-UNAM. <i>Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a IV</i>. Primera edición, julio de 2024. Carta descriptiva de la unidad.</li><li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/05%3A_Sistemas_de_Ecuaciones_Lineales" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, cap. 5 (5.2 sustitución, 5.3 eliminación)</a>.</li><li>OpenStax. <a href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/9-1-sistemas-de-ecuaciones-lineales-dos-variables" target="_blank" rel="noopener"><i>Precálculo 2ed</i>, 9.1</a>.</li><li>Nequiz Medina, P. E. <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i> (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron de base.</li></ol></section>
-    </div>
-  </main>
-  <div id="site-footer"></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="../../js/config.js"></script>
-  <script src="../../js/model/data.js"></script>
-  <script src="../../js/views/header.js"></script>
-  <script src="../../js/views/footer.js"></script>
-  <script src="../../js/views/util.js"></script>
-  <script src="../../js/views/asignatura-view.js"></script>
-  <script src="../../js/views/tema-view.js"></script>
-  <script src="../../js/controllers/app.js"></script>
-  <script src="../../js/labs/motor-mat.js"></script>
-  <script src="../../js/labs/mat1-u4-t05.js"></script>
-</body>
+    </main>
+    <div id="site-footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/model/data.js"></script>
+    <script src="../../js/views/header.js"></script>
+    <script src="../../js/views/footer.js"></script>
+    <script src="../../js/views/util.js"></script>
+    <script src="../../js/views/asignatura-view.js"></script>
+    <script src="../../js/views/tema-view.js"></script>
+    <script src="../../js/controllers/app.js"></script>
+    <script src="../../js/labs/motor-mat.js"></script>
+    <script src="../../js/labs/mat1-u4-t05.js"></script>
+  </body>
 </html>
