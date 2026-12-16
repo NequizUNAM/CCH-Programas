@@ -217,6 +217,99 @@ Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre 
   - *Regla 9.1 para senoidales:* colores `MX.PAR` (A azul, B verde, C ámbar, D morado), `MX.pc` (parámetro coloreado en TeX), `MX.senTex`, insignias `MX.insP` y controles coloreados `MX.ctlP`.
   - **`tools/paginas_mat4.py`** regenera las 29 temáticas (`py -3 tools/paginas_mat4.py p41 p42 …` para elegir algunas).
 
+### 11.4 Estadística y Probabilidad I y II: diseño Aula Digital, motor y estilos
+
+**Origen del diseño.** Las 21 temáticas conservan el diseño, los colores, los ejemplos y la distribución de las páginas Aula Digital del autor (frecuencias, amplitudes, cuartiles, correlación, probabilidad, FDP, normal; *variación proporcional* solo como referencia). `tools/separar_aula_est.py` parte cada página en `css/est/{app}.css`, `js/labs/est/{app}.js` y `tools/aula_est/cuerpo/{app}.html`. El código del autor no se reescribe; si tiene un error, se corrige y se anota en «Notas de revisión» (dice / debe decir / por qué).
+
+**Dos tipos de página** (generador `tools/paginas_est.py`; contenido en `tools/paginas_est_datos.py` y `tools/paginas_est_nuevas.py`):
+
+| Tipo | Cómo se arma | Ejemplos |
+|---|---|---|
+| **app** | La página Aula del autor dentro del esqueleto del sitio, más secciones propias de la temática (`js/labs/est{1,2}-u{n}-t{nn}.js`, IIFE con `window.EX` de `js/labs/est/extras.js`). Las apps con grupos (probabilidad, FDP, normal) usan `window.EST_TEMA` + `js/labs/est/tema.js`. | 1.2–1.4, 2.3 y 3.1–3.4 de Est I; 1.1, 1.3 y 1.4 de Est II |
+| **nueva** | El mismo diseño con el motor común `js/labs/est/motor-est.js` (toma `normal.js` del autor) y CSS `normal.css` + `nuevas.css` + `extras.css`. La página define `MOTOR.clave`, `MOTOR.grupos`, `MOTOR.manual()` y `MOTOR.formCats`. | 1.1, 2.1 y 2.2 de Est I; 1.2, 2.1, 2.2 y 3.1–3.3 de Est II |
+
+- Regenerar: `py -3 tools/paginas_est.py` (todas) o `py -3 tools/paginas_est.py n21 f33` (algunas). Las secciones son cadenas Python normales: en el archivo, TeX va con doble diagonal (`\\frac`).
+
+**Esqueleto común**
+- Header y footer del sitio, y hero `.hero-header` slate con filete naranja y símbolos flotantes a opacidad .1 (también con movimiento reducido).
+- Recuadro del programa con los aprendizajes literales y la carta descriptiva.
+- Barra `.ctl` con grupos, «Tabla Z», «Manual», «Formulario» e interruptor de animación, seguida de `#sec-nav` (se arma sola).
+- Secciones `.sec-h` con insignia numerada, nivel (Básico / Intermedio / Avanzado) y botón del Manual. Al final de cada sección, barra «Siguiente: …».
+- Al cierre: fuentes, notas de revisión y botón para volver arriba.
+
+**Código de color**
+
+| Elemento | Color |
+|---|---|
+| Resultados (`ans()`, valor de los KPI, fila Σ) | Rojo `#e03131` |
+| Pasos `stk(n, k, título, cuerpo)` según `data-k` | `d` datos: azul · `f` fórmula: violeta · `c` cálculo: naranja · `v` comprobación: verde · `r` respuesta: rojo |
+| Tablas de frecuencias (`--e-f`, `--e-F` y `--e-tot` en `extras.css`; clases `.est-ft td.cf` / `td.cF` / `tfoot`) | f y fr `#1565C0` · F y Fr `#1B7A3E` · totales `#C62828` |
+| Datos bivariados (tablas y editores) | x azul `#1565C0` · y naranja `#e8590c` |
+| Celda con dato inválido | Rojo pastel `#fdeaea` |
+
+**Notación**
+- Las fórmulas se escriben con el renderizador `fx` del autor (`fd` en bloque, `fi` en línea, `math(el)`). Acepta solo una parte de TeX: no reconoce, por ejemplo, `\underbrace`.
+- Fracciones siempre apiladas.
+- Las probabilidades muy pequeñas van en notación científica (`sci`), nunca como 0.0000.
+
+**Funciones de `motor-est.js`**
+
+| Grupo | Funciones |
+|---|---|
+| Distribuciones | `Phi`, `PhiT` (valor de tabla), `Phinv`, `pmf`, `comb` |
+| Aleatorios | `rng(semilla)`, `gauss` |
+| Gráficas | `CH` (lienzo SVG), `campana({mu, sd, reg, marcas: [[x, texto, color, 'end']]})` |
+| Resultados y pasos | `kpi`, `stk`, `ans`, `datosIlus` |
+| Formato | `nf`, `sci`, `f4`, `r4`, `escH` |
+| Tabla Z | `openTable(zs)` |
+
+- Eventos: botones con `data-a` → `ACT[nombre]`; campos con `data-in` → `INP[nombre]` (evento `input`). Cada sección registra su render con `RENDERS.push(fn)`.
+
+**Datos**
+- Solo se usan datos reales con fuente citada en la página: Titanic (Dawson, 1995), `faithful` y `mtcars` (paquete *datasets* de R), moneda de 1 peso (Banxico, 3.95 g), Censo 2020 (INEGI).
+- Todo lo demás se marca como **ilustrativo** (`datosIlus`).
+
+**Datos editables (regla de estilo para los ejemplos EJ de Estadística).** Toda tabla de datos con la que la página calcula o grafica se edita en la propia tabla. Referencia: EST1 2.1 (`js/labs/est1-u2-t01.js`, estilos al final de `css/est/nuevas.css`).
+
+1. **Celdas:**
+   - números: `<input class="ed-i" inputmode="decimal">` (acepta coma decimal);
+   - categorías: `<select class="ed-i">`;
+   - nombres: `.ed-i.txt`, alineados a la izquierda;
+   - encabezados de una tabla de contingencia: `.ed-i.ed-h`;
+   - color según el papel de la columna: `.ed-x` azul y `.ed-y` naranja.
+2. **Primera vez y guardado:**
+   - La primera vez se cargan los datos de la fuente. Se guardan en `ORIG` y nunca se modifican.
+   - Cada cambio se guarda en `localStorage` en la clave `nequiz:ej:{CODIGO}-EJ01`, con todos los conjuntos de la página en un solo objeto. Si todo vuelve a coincidir con el original, la clave se borra.
+   - Lecturas y escrituras van siempre en `try/catch`. Si no se puede guardar, la página lo avisa y sigue funcionando.
+3. **Recalcular sin redibujar la tabla:** al escribir, el flujo es `INP` → actualizar los datos → `guarda()` → `deriva()` → KPI (n, x̄, ȳ, r, totales) y gráficas.
+   - La tabla solo se reconstruye al agregar, quitar, pegar o restaurar; así el cursor no se sale de la celda.
+   - Mientras se escribe, la gráfica lleva la clase `.still` (sin animación de entrada). La clase se quita al cambiar de pestaña.
+4. **Controles:**
+   - «Agregar fila» (enfoca la fila nueva).
+   - «×» por fila, con `aria-label`; siempre queda al menos una fila.
+   - «Pegar datos»: acepta lo copiado de Excel o Sheets (tabulador), `;` o espacios, e ignora los renglones de encabezado.
+   - «Restaurar originales», con confirmación.
+   - Indicador `aria-live`: «Cambios guardados en este navegador» o «Datos originales de la fuente».
+5. **Validación:**
+   - Una celda con texto donde va un número se marca `.bad` y su fila se omite; la página dice cuántas filas se omitieron.
+   - En tablas de frecuencias, una celda vacía cuenta como 0.
+   - Si faltan datos, se muestra un mensaje en lugar de la gráfica (por ejemplo, el diagrama de dispersión necesita al menos 2 parejas válidas).
+   - Se cuidan los casos límite: variable constante (r no existe), grupos vacíos y frecuencias en 0.
+6. **Totales:** los Σ y los totales usan `.ed-tot` o el `tfoot`, en `#C62828` sobre `#fdeaea`, sin salto de línea, y se actualizan en su lugar.
+7. **Contenedor:** `.ed-wrap` mide como máximo 430 px de alto, con scroll interno y con encabezado y totales pegajosos. A 390 px es la única zona con scroll horizontal.
+8. **Textos que dependen de los datos:**
+   - Se calculan con los datos actuales: porcentajes, diferencias, sentido de la relación.
+   - Los comentarios propios de la fuente (por ejemplo, «se ven dos grupos de erupciones») solo aparecen mientras los datos no se hayan editado.
+   - Si hubo cambios, se muestra el aviso `.ed-flag`: «Editaste estos datos: ya no son los originales de la fuente».
+9. Las tablas de **ejercicios** (PR) no se guardan (§11.1).
+
+**Verificación antes de entregar**
+- Sin errores en consola y sin `$` sueltos.
+- Ningún comando TeX sin reconocer: la lista `UNK` del renderizador debe quedar vacía.
+- Carta descriptiva y aprendizajes presentes.
+- `scrollWidth === innerWidth` a 390 px y a 1280 px.
+- Resultados comprobados a mano contra la salida del código.
+
 ## 12. Flujo de trabajo y checklist
 
 1. Leer la temática en el JSON (`programa-2024-unificado.json`); el texto oficial manda.

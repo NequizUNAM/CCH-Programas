@@ -125,9 +125,12 @@ NUEVAS = {
 N21 = [
     sec('s1', '', 'Datos bivariados', 'Básico', """
 <div class="intro-box"><b><i class="bi bi-table text-warning me-1"></i>Dos características en cada elemento.</b> Los <b>datos bivariados</b> se obtienen al observar <b>dos variables en cada elemento</b> de la población o muestra; se registran como parejas $(x, y)$ en una tabla con una fila por elemento.</div>
-<div class="demo"><div class="demo-t"><i class="bi bi-database-fill"></i>Elige un conjunto de datos reales</div><div class="tabp" id="bv-tabs"></div>
-  <div class="row g-3"><div class="col-lg-5"><div id="bv-desc" class="tbox"></div><div id="bv-tipos" class="dec mt-2"></div></div>
-  <div class="col-lg-7"><div class="table-responsive rounded-3 border"><table class="table table-sm mb-0 freq-table est-ft" id="bv-tbl"></table></div><div class="small text-muted mt-1" id="bv-n"></div></div></div></div>""", man='biv'),
+<div class="demo"><div class="demo-t"><i class="bi bi-database-fill"></i>Elige un conjunto de datos reales y edítalo</div><div class="tabp" id="bv-tabs"></div>
+  <div class="row g-3"><div class="col-lg-5"><div id="bv-desc" class="tbox"></div><div id="bv-tipos" class="dec mt-2"></div><div id="bv-kpi" class="d-flex flex-wrap gap-1 mt-2"></div>
+    <div class="d-flex flex-wrap gap-1 mt-3"><button type="button" class="btn btn-sm btn-outline-primary" data-a="bvAdd"><i class="bi bi-plus-lg me-1"></i>Agregar fila</button><button type="button" class="btn btn-sm btn-outline-secondary" data-a="bvPegT"><i class="bi bi-clipboard me-1"></i>Pegar datos</button><button type="button" class="btn btn-sm btn-outline-danger" data-a="bvRes"><i class="bi bi-arrow-counterclockwise me-1"></i>Restaurar originales</button></div>
+    <div id="bv-peg" class="mt-2" hidden><label class="small fw-bold mb-1" for="bv-txt">Pega tus datos (reemplazan a los de la tabla)</label><textarea class="form-control form-control-sm font-monospace" rows="5" id="bv-txt"></textarea><div class="d-flex flex-wrap align-items-center gap-2 mt-1"><button type="button" class="btn btn-sm btn-primary" data-a="bvPeg"><i class="bi bi-check2 me-1"></i>Usar estos datos</button><span class="small" id="bv-pmsg"></span></div></div>
+    <div class="small mt-2" id="bv-save" aria-live="polite"></div></div>
+  <div class="col-lg-7"><div class="ed-wrap rounded-3 border" id="bv-wrap"><table class="table table-sm mb-0 freq-table est-ft ed-tbl" id="bv-tbl"></table></div><div class="small text-muted mt-1" id="bv-n"></div></div></div></div>""", man='biv'),
     sec('s2', '', 'Covariación según el tipo de variables', 'Básico', """
 <div class="intro-box"><b><i class="bi bi-diagram-2-fill text-warning me-1"></i>¿Cambia una cuando cambia la otra?</b> Dos variables <b>covarían</b> (están relacionadas) si al cambiar los valores de una, los de la otra tienden a cambiar de forma sistemática. La gráfica adecuada depende del tipo de variables.</div>
 <div class="demo"><div class="demo-t"><i class="bi bi-graph-up"></i>Observa la relación</div><div class="tabp" id="cv-tabs"></div>
