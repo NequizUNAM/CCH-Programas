@@ -37,6 +37,7 @@ Este documento registra cambios realizados, pendientes de revision y reglas gene
 | 2026-12-15 | `proyecto-web/pages/matematicas-1/u1-01-significado-numeros-mcm-mcd.html` | Diagrama SVG interactivo y animado de conjuntos numéricos; laboratorio reemplaza el gráfico lineal genérico | Requiere revisión visual |
 | 2026-12-15 | `proyecto-web/js/app.js` | Cambio global: botones con modal agrupan temáticas y aprendizajes en las 127 lecciones y las tarjetas de temas de los 8 índices de asignatura | Verificado en navegador en una lección de Matemáticas I, una de Estadística II y el índice de Matemáticas I; revisión visual de otras asignaturas pendiente |
 | 2026-12-15 | `materias/mat1/*` | Matemáticas I completa: 1.1 ampliada (A4–A6 y ejercicios) y 1.3 a 4.6 con ejemplos interactivos guardados, exploraciones SVG y banco de ejercicios; motor `js/labs/motor-mat.js` y generador `tools/paginas_mat1.py` | Probado en navegador a 1280 y 390 px sin errores |
+| 2026-12-15 | `materias/mat2/*` | Matemáticas II completa (34 temáticas): animaciones SVG, ejemplos interactivos paso a paso y banco de ejercicios; extensión `js/labs/motor-mat2.js` y generador `tools/paginas_mat2.py` | Probado en navegador a 1280 y 390 px sin errores |
 
 ## Checklist por pagina
 
@@ -83,29 +84,45 @@ Laboratorios: `js/labs/motor-mat.js` (compartido) + `js/labs/mat1-u{n}-t{nn}.js`
 
 ### Matematicas II
 
-Ruta: [proyecto-web/pages/matematicas-2](proyecto-web/pages/matematicas-2)
+Ruta: [materias/mat2](materias/mat2)
 
 | Pagina | Estado general |
 |---|---|
-| [index.html](proyecto-web/pages/matematicas-2/index.html) | `[x]` cards completas |
-| [u1-01-problemas-ecuaciones-cuadraticas-planteamiento.html](proyecto-web/pages/matematicas-2/u1-01-problemas-ecuaciones-cuadraticas-planteamiento.html) | `[ ]` |
-| [u1-02-resolucion-transposicion-interpretacion-soluciones.html](proyecto-web/pages/matematicas-2/u1-02-resolucion-transposicion-interpretacion-soluciones.html) | `[ ]` |
-| [u1-03-factorizacion-completar-tcp-formula-general.html](proyecto-web/pages/matematicas-2/u1-03-factorizacion-completar-tcp-formula-general.html) | `[ ]` |
-| [u1-04-discriminante-naturaleza-soluciones-cuadratica.html](proyecto-web/pages/matematicas-2/u1-04-discriminante-naturaleza-soluciones-cuadratica.html) | `[ ]` |
-| [u2-01-modelo-funcion-cuadratica-diferencias-finitas.html](proyecto-web/pages/matematicas-2/u2-01-modelo-funcion-cuadratica-diferencias-finitas.html) | `[ ]` |
-| [u2-02-representaciones-elementos-grafica-cuadratica.html](proyecto-web/pages/matematicas-2/u2-02-representaciones-elementos-grafica-cuadratica.html) | `[ ]` |
-| [u2-03-forma-general-estandar-parametros-ceros.html](proyecto-web/pages/matematicas-2/u2-03-forma-general-estandar-parametros-ceros.html) | `[ ]` |
-| [u2-04-transito-general-estandar-completando-tcp.html](proyecto-web/pages/matematicas-2/u2-04-transito-general-estandar-completando-tcp.html) | `[ ]` |
-| [u2-05-aplicaciones-maximos-minimos-optimizacion.html](proyecto-web/pages/matematicas-2/u2-05-aplicaciones-maximos-minimos-optimizacion.html) | `[ ]` |
-| [u3-01-historia-geometria-elementos-construcciones.html](proyecto-web/pages/matematicas-2/u3-01-historia-geometria-elementos-construcciones.html) | `[ ]` |
-| [u3-02-angulos-clasificacion-rectas-paralelas.html](proyecto-web/pages/matematicas-2/u3-02-angulos-clasificacion-rectas-paralelas.html) | `[ ]` |
-| [u3-03-triangulos-propiedades-rectas-puntos-notables.html](proyecto-web/pages/matematicas-2/u3-03-triangulos-propiedades-rectas-puntos-notables.html) | `[ ]` |
-| [u3-04-poligonos-circunferencia-propiedades-angulos.html](proyecto-web/pages/matematicas-2/u3-04-poligonos-circunferencia-propiedades-angulos.html) | `[ ]` |
-| [u3-05-perimetros-areas-volumenes-aplicaciones.html](proyecto-web/pages/matematicas-2/u3-05-perimetros-areas-volumenes-aplicaciones.html) | `[ ]` |
-| [u4-01-congruencia-triangulos-criterios.html](proyecto-web/pages/matematicas-2/u4-01-congruencia-triangulos-criterios.html) | `[ ]` |
-| [u4-02-semejanza-triangulos-criterios.html](proyecto-web/pages/matematicas-2/u4-02-semejanza-triangulos-criterios.html) | `[ ]` |
-| [u4-03-teorema-de-tales-aplicaciones.html](proyecto-web/pages/matematicas-2/u4-03-teorema-de-tales-aplicaciones.html) | `[ ]` |
-| [u4-04-teorema-de-pitagoras-aplicaciones.html](proyecto-web/pages/matematicas-2/u4-04-teorema-de-pitagoras-aplicaciones.html) | `[ ]` |
+| [index.html](materias/mat2/index.html) | `[x]` cards completas |
+| [1.1 u1-01-problemas-que-dan-lugar-a-ecuaciones-cuadraticas.html](materias/mat2/u1-01-problemas-que-dan-lugar-a-ecuaciones-cuadraticas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.2 u1-02-resolucion-de-ecuaciones-cuadraticas-por-transposicion.html](materias/mat2/u1-02-resolucion-de-ecuaciones-cuadraticas-por-transposicion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.3 u1-03-metodos-algebraicos-para-resolver-ecuaciones-cuadraticas.html](materias/mat2/u1-03-metodos-algebraicos-para-resolver-ecuaciones-cuadraticas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.4 u1-04-discriminante-y-naturaleza-de-las-soluciones.html](materias/mat2/u1-04-discriminante-y-naturaleza-de-las-soluciones.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.1 u2-01-modelo-de-funcion-cuadratica.html](materias/mat2/u2-01-modelo-de-funcion-cuadratica.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.2 u2-02-variacion-lineal-y-cuadratica.html](materias/mat2/u2-02-variacion-lineal-y-cuadratica.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.3 u2-03-definicion-de-funcion-cuadratica-y-elementos-de-su-grafica.html](materias/mat2/u2-03-definicion-de-funcion-cuadratica-y-elementos-de-su-grafica.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.4 u2-04-representacion-analitica-y-grafica-de-la-funcion-cuadratica.html](materias/mat2/u2-04-representacion-analitica-y-grafica-de-la-funcion-cuadratica.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.5 u2-05-ceros-de-la-funcion-soluciones-reales-o-complejas.html](materias/mat2/u2-05-ceros-de-la-funcion-soluciones-reales-o-complejas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.6 u2-06-forma-estandar-de-la-funcion-cuadratica.html](materias/mat2/u2-06-forma-estandar-de-la-funcion-cuadratica.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.7 u2-07-aplicacion-de-funciones-cuadraticas.html](materias/mat2/u2-07-aplicacion-de-funciones-cuadraticas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.1 u3-01-historia-de-la-geometria.html](materias/mat2/u3-01-historia-de-la-geometria.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.2 u3-02-elementos-basicos-de-geometria-plana.html](materias/mat2/u3-02-elementos-basicos-de-geometria-plana.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.3 u3-03-construcciones-con-regla-y-compas.html](materias/mat2/u3-03-construcciones-con-regla-y-compas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.4 u3-04-angulos-clasificacion.html](materias/mat2/u3-04-angulos-clasificacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.5 u3-05-angulos-entre-rectas-paralelas-cortadas-por-una-transversal.html](materias/mat2/u3-05-angulos-entre-rectas-paralelas-cortadas-por-una-transversal.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.6 u3-06-clasificacion-de-los-triangulos.html](materias/mat2/u3-06-clasificacion-de-los-triangulos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.7 u3-07-desigualdad-del-triangulo.html](materias/mat2/u3-07-desigualdad-del-triangulo.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.8 u3-08-propiedades-del-triangulo.html](materias/mat2/u3-08-propiedades-del-triangulo.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.9 u3-09-rectas-notables-del-triangulo.html](materias/mat2/u3-09-rectas-notables-del-triangulo.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.10 u3-10-poligonos.html](materias/mat2/u3-10-poligonos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.11 u3-11-circulo-y-circunferencia.html](materias/mat2/u3-11-circulo-y-circunferencia.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.1 u4-01-congruencia-de-triangulos.html](materias/mat2/u4-01-congruencia-de-triangulos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.2 u4-02-criterios-de-congruencia-de-triangulos.html](materias/mat2/u4-02-criterios-de-congruencia-de-triangulos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.3 u4-03-construcciones-geometricas-y-triangulo-isosceles.html](materias/mat2/u4-03-construcciones-geometricas-y-triangulo-isosceles.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.4 u4-04-problemas-que-involucran-congruencia-de-triangulos.html](materias/mat2/u4-04-problemas-que-involucran-congruencia-de-triangulos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.5 u4-05-semejanza.html](materias/mat2/u4-05-semejanza.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.6 u4-06-semejanza-de-triangulos.html](materias/mat2/u4-06-semejanza-de-triangulos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.7 u4-07-criterios-de-semejanza-de-triangulos.html](materias/mat2/u4-07-criterios-de-semejanza-de-triangulos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.8 u4-08-razon-entre-perimetros-y-entre-areas-de-triangulos.html](materias/mat2/u4-08-razon-entre-perimetros-y-entre-areas-de-triangulos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.9 u4-09-problemas-de-aplicacion-que-involucran-semejanza.html](materias/mat2/u4-09-problemas-de-aplicacion-que-involucran-semejanza.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.10 u4-10-teorema-de-tales.html](materias/mat2/u4-10-teorema-de-tales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.11 u4-11-teorema-de-pitagoras-y-su-reciproco.html](materias/mat2/u4-11-teorema-de-pitagoras-y-su-reciproco.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.12 u4-12-problemas-de-longitudes-y-areas-congruencia-semejanza-tales.html](materias/mat2/u4-12-problemas-de-longitudes-y-areas-congruencia-semejanza-tales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
 
 ### Matematicas III
 
