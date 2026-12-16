@@ -144,6 +144,10 @@
   function simplGen(G) { var ks = ['A', 'C', 'D', 'E', 'F'], ent = ks.every(function (k) { return Number.isInteger(G[k] || 0); }); if (!ent) return G;
     var g = ks.reduce(function (s, k) { return X.gcd(s, G[k] || 0); }, 0) || 1, o = {}; ks.forEach(function (k) { o[k] = (G[k] || 0) / g; }); return o; }
 
+  /* coeficientes de una ecuación general con fracciones → enteros sin factor común (multiplica por el mcm de los denominadores) */
+  function entera(G) { var ks = ['A', 'C', 'D', 'E', 'F'], L = 1, ok = true; ks.forEach(function (k) { var q = X.toFrac(G[k] || 0, 1000); if (!q) ok = false; else L = X.lcm(L, q[1]); });
+    if (!ok) return { G: G, L: 1 }; var o = {}; ks.forEach(function (k) { o[k] = Math.round((G[k] || 0) * L); }); return { G: simplGen(o), L: L }; }
+
   /* ---------------- Completar el cuadrado con fracciones exactas ---------------- */
   /* a·v² + b·v = a(v + b/2a)² − b²/4a ; devuelve {h (= −b/2a), sumar (= b²/4a)} como fracciones */
   function completa(a, b) { a = Q.parse(String(a)); b = Q.parse(String(b)); var m = Q.div(b, Q.mul([2, 1], a)); return { m: m, h: Q.neg(m), mitad2: Q.mul(m, m), sumar: Q.mul(a, Q.mul(m, m)) }; }
@@ -176,7 +180,7 @@
     var a0 = op.desde == null ? Math.min.apply(null, datos.map(function (d) { return d.a; })) : op.desde, a1 = op.hasta == null ? Math.max.apply(null, datos.map(function (d) { return d.a; })) : op.hasta;
     /* escala por rango (posición uniforme por orden, para que no se encimen) */
     function dibuja() {
-      var G = X.geo(svg, 640, 200), n = datos.length, x = function (j) { return 30 + j * (580 / (n - 1)); };
+      var G = X.geo(svg, 640, 200), n = datos.length, x = function (j) { return 56 + j * (528 / (n - 1)); };
       G.seg([20, 100], [620, 100], { col: '#94a3b8', w: 3 });
       datos.forEach(function (d, j) {
         var on = j === i, up = j % 2 === 0, c = d.cat === 'mujer' ? COL.sol : COL.azul, gg = el('g', { class: 'mx-drag', tabindex: 0, role: 'button', 'aria-label': añoTxt(d.a) + ': ' + d.h, 'aria-pressed': on ? 'true' : 'false', style: 'cursor:pointer' }, G.top);
@@ -201,6 +205,24 @@
   }
   function añoTxt(a) { return a < 0 ? 'c. ' + (-a) + ' a. C.' : (a < 1000 ? 'c. ' + a : String(a)); }
 
+  /* ---------------- Fracción apilada en SVG (README §10.1) ----------------
+     g: grupo SVG (G.top de MX.geo o Cc.gTop de MX.cart) o el propio G / Cc; P: [x, y] de la línea base.
+     Dibuja «pre» + num/den apilados + «post». o: {anchor:'start'|'middle'|'end', col, size} */
+  function fracSvg(g, P, pre, num, den, post, o) {
+    o = o || {}; if (g && !g.appendChild) g = g.top || g.gTop; var fs = o.size || 15, cw = fs * 0.56, sp = fs * 0.3;
+    pre = pre || ''; post = post || ''; num = String(num); den = String(den);
+    var wpre = pre.length * cw, wf = Math.max(num.length, den.length) * cw + 6, wpost = post.length * cw, W = wpre + wf + wpost + (pre ? sp : 0) + (post ? sp : 0);
+    var x = P[0] - (o.anchor === 'middle' ? W / 2 : o.anchor === 'end' ? W : 0), y = P[1], col = o.col || '#1f2937', gg = el('g', { 'aria-label': (pre + ' ' + num + ' entre ' + den + ' ' + post).trim() }, g);
+    var at = { class: 'mx-lbl', fill: col, 'font-size': fs };
+    if (pre) el('text', Object.assign({ x: x, y: y + fs * 0.35, 'text-anchor': 'start', text: pre }, at), gg);
+    var xf = x + wpre + (pre ? sp : 0);
+    el('text', Object.assign({ x: xf + wf / 2, y: y - 4, 'text-anchor': 'middle', text: num }, at), gg);
+    el('line', { x1: xf, x2: xf + wf, y1: y, y2: y, stroke: col, 'stroke-width': 1.4 }, gg);
+    el('text', Object.assign({ x: xf + wf / 2, y: y + fs + 1, 'text-anchor': 'middle', text: den }, at), gg);
+    if (post) el('text', Object.assign({ x: xf + wf + sp, y: y + fs * 0.35, 'text-anchor': 'start', text: post }, at), gg);
+    return gg;
+  }
+
   /* lectura de números (null si no se entiende) */
   var num = function (s) { var v = X.parseNum(s); return v === null || !isFinite(v) ? null : v; };
   function nums(v, ks) { var o = {}; for (var i = 0; i < ks.length; i++) { var x = num(v[ks[i]]); if (x === null) return null; o[ks[i]] = x; } return o; }
@@ -215,7 +237,7 @@
     curva: curva, recorta: recorta, ventana: ventana, plano: plano,
     parEl: parEl, parDibuja: parDibuja, parPts: parPts, parOrdTex: parOrdTex, parGen: parGen, genTex: genTex, sq: sq, lin: lin,
     circDibuja: circDibuja, circOrdTex: circOrdTex, elEl: elEl, elDibuja: elDibuja, elPts: elPts, elOrdTex: elOrdTex, elGen: elGen, simplGen: simplGen,
-    completa: completa, rectaGen: rectaGen, normGen: normGen, genRectaTex: genRectaTex, ordRectaTex: ordRectaTex, pend: pend, incl: incl,
-    lineaTiempo: lineaTiempo, añoTxt: añoTxt, num: num, nums: nums, ptx: ptx, pv: pv, pvp: pvp
+    completa: completa, entera: entera, rectaGen: rectaGen, normGen: normGen, genRectaTex: genRectaTex, ordRectaTex: ordRectaTex, pend: pend, incl: incl,
+    lineaTiempo: lineaTiempo, fracSvg: fracSvg, añoTxt: añoTxt, num: num, nums: nums, ptx: ptx, pv: pv, pvp: pvp
   });
 })();

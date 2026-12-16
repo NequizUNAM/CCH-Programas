@@ -504,10 +504,15 @@ button.chipx:hover{transform:translateY(-2px)}
 #lab-disc .mx-sl--a input,#lab-disc .mx-sl--b input,#lab-disc .mx-sl--c input{accent-color:var(--coef-color)}
 .mx-abc-equation{display:inline-flex;align-items:center;gap:.2rem;white-space:nowrap}
 .mx-abc-term{display:inline-flex;align-items:center;gap:.12rem}
-.mx-abc-badge{display:inline-flex;align-items:center;min-height:1.55rem;padding:.2rem .55rem;border:1px solid;border-radius:999px;font-size:.78rem;font-weight:700;line-height:1.1}
+.mx-abc-badge,.mx-value-badge{display:inline-flex;align-items:center;vertical-align:middle;min-height:1.55rem;padding:.2rem .55rem;border:1px solid;border-radius:999px;font-size:.78rem;font-weight:700;line-height:1.1;white-space:nowrap}
 .mx-abc-badge--a{color:#1565C0;background:var(--pastel-azul);border-color:var(--borde-azul)}
 .mx-abc-badge--b{color:#2E7D32;background:var(--pastel-menta);border-color:var(--borde-menta)}
 .mx-abc-badge--c{color:#B45309;background:var(--pastel-crema);border-color:var(--borde-crema)}
+.mx-value-badge--angle{color:#1565C0;background:var(--pastel-azul);border-color:var(--borde-azul)}
+.mx-substitution-fraction{display:inline-grid;grid-template-rows:auto auto;vertical-align:middle;text-align:center;line-height:1.2}
+.mx-substitution-fraction__numerator,.mx-substitution-fraction__denominator{display:flex;align-items:center;justify-content:center;gap:.12rem;white-space:nowrap}
+.mx-substitution-fraction__numerator{padding:0 .15rem .2rem;border-bottom:1px solid currentColor}
+.mx-substitution-fraction__denominator{padding:.2rem .15rem 0}
 .mx-resumen:empty{display:none}
 .mx-resumen{margin:.75rem 0;padding:.75rem 1rem;border-radius:12px;background:var(--blanco);border:1px solid var(--borde);overflow-x:auto}
 .mx-opciones{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}

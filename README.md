@@ -128,6 +128,10 @@ Estilos globales en `css/main.css`: `a` azul `#1565C0` con `.mx-abc-badge--a`, `
 - Insertar cada insignia **dentro de la misma ecuación**, junto al término que representa; no agruparlas en una fila aparte. Usar `.mx-abc-equation` y `.mx-abc-term` para conservar la alineación.
 - Al actualizar coeficientes dinámicamente, actualizar tanto el número visible como `aria-label`. Mantener la misma codificación en la ecuación, los controles, el diagrama y las sustituciones; no omitir el valor de la insignia cuando el coeficiente sea `1` aunque se omita el `1` en la notación algebraica.
 
+### 9.2 Insignias para ángulos y magnitudes destacadas
+
+Para resaltar un valor dinámico dentro de texto o junto a una expresión KaTeX, usar un `<span class="badge mx-value-badge mx-value-badge--angle" aria-label="Ángulo A: 36.87 grados">36.87°</span>`. La apariencia reutiliza la insignia de Bootstrap y el azul de `A`; el contenido visible incluye el valor y su unidad, mientras `aria-label` explica qué representa. Actualizar ambos al cambiar el dato. No aplicar estilos a clases internas de KaTeX como `.mord`: envolver el valor con la clase semántica correspondiente. Para magnitudes similares, usar `.mx-value-badge` con modificadores por tipo y colores coherentes con su significado.
+
 ## 10. Reglas de contenido por asignatura
 
 ### 10.1 Fracciones siempre apiladas
@@ -193,6 +197,14 @@ Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre 
 - **`tools/plantilla_tema.py`**: funciones para generar el HTML de una temática (hero, `leccion` por aprendizaje, tarjetas pastel, `ejemplo`, `explora`, `ejercicios`, `fuentes`). **`tools/paginas_mat1.py`** es el ejemplo completo: `python3 tools/paginas_mat1.py` regenera las páginas de Matemáticas I (la 1.2 se conserva a mano; la 1.1 solo recibe el bloque marcado `AMPLIACION-A4-A6`).
 - Para otra asignatura: crear `tools/paginas_{asig}.py` con la misma plantilla y un `js/labs/{asig}-u{n}-t{nn}.js` por temática que use `MX`.
 - **`js/labs/motor-mat2.js`** (Matemáticas II) amplía `MX`: `MX.raices(a,b,c)` (raíces exactas, simplificadas o complejas), `MX.estandar()` / `MX.estTex()` (forma a(x − h)² + k con fracciones), `MX.parabola()` (parábola animada con vértice, eje, ceros y ordenada), `MX.geo()` (lienzo geométrico: segmentos, arcos, ángulos, ángulo recto, marcas de congruencia, cotas), `MX.construccion()` (reproductor paso a paso de construcciones con regla y compás), `MX.anima()` (animación por cuadros que respeta `prefers-reduced-motion`), `MX.triDrag()` (triángulo con vértices arrastrables), `MX.figStr()` / `MX.cartStr()` (figuras dentro de los enunciados del banco) y `MX.porTipo()` (carga datos adecuados al cambiar la situación de un ejemplo). `pagina()` acepta una lista de scripts. **`tools/paginas_mat2.py`** regenera las 34 temáticas de Matemáticas II.
+
+### 11.3 Libertad de refactorización y diseño interactivo obligatorio
+
+- **Se puede refactorizar** con libertad el motor (`js/labs/motor-*.js`), la plantilla (`tools/plantilla_tema.py`), los generadores y los laboratorios cuando eso mejore la claridad, la reutilización o el rendimiento, siempre que se respeten las reglas de este README (texto literal, `localStorage` solo en ejemplos, accesibilidad, colores) y que las páginas ya construidas sigan funcionando (se regeneran y se prueban después del cambio).
+- **Cada temática debe tener animaciones y diseños interactivos pensados para que el tema se comprenda**, no decorativos: al menos una animación que muestre el *porqué* (una deducción, una construcción, un movimiento que conserve una propiedad) y al menos un elemento manipulable (deslizadores, puntos arrastrables, selección de casos) cuyo efecto se vea en la figura y en las fórmulas al mismo tiempo.
+- Antes de construir una asignatura se **investiga y se documenta** la propuesta de animaciones por temática en `docs/diseno-interactivo-{asig}.md`, partiendo de las estrategias sugeridas del programa y de fuentes verificables (no se inventan datos, fechas ni aplicaciones; los datos reales se citan, p. ej. NOAA o NASA). Ejemplo: [docs/diseno-interactivo-mat3.md](docs/diseno-interactivo-mat3.md).
+- **Formulario:** si la temática usa fórmulas, `pagina(..., formulario=[(subtítulo, [(tex, descripción), ...]), ...])` agrega el botón «Formulario» junto a «Carta descriptiva» con un modal (`#modal-form`) que reúne las ecuaciones de la página.
+- **`js/labs/motor-mat3.js`** (Matemáticas III) amplía `MX`: trigonometría en grados (`MX.T`, `MX.gms`), radicales exactos (`MX.rad`, `MX.radTex`, valores exactos `MX.EX`), resolución de triángulos por casos (`MX.resolver`, `MX.dibujaTri`), curvas paramétricas y recorte (`MX.curva`, `MX.plano`), parábola, circunferencia y elipse con sus elementos y ecuaciones (`MX.parDibuja`, `MX.circDibuja`, `MX.elDibuja`, `MX.parOrdTex`, `MX.elOrdTex`, `MX.genTex`), rectas (`MX.rectaGen`, `MX.genRectaTex`, `MX.incl`), línea de tiempo (`MX.lineaTiempo`) y fracciones apiladas en SVG (`MX.fracSvg`). **`tools/paginas_mat3.py`** regenera las 33 temáticas.
 
 ## 12. Flujo de trabajo y checklist
 

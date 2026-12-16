@@ -173,7 +173,7 @@ def p11():
               + ejercicios() + fuentes([PROG, TRIG, mt('Hipparchus', 'Hipparchus of Rhodes'), mt('Ptolemy', 'Claudius Ptolemy'), mt('Aryabhata_I', 'Aryabhata I'), mt('Al-Tusi_Nasir', 'Nasir al-Din al-Tusi'),
                                         mt('Regiomontanus', 'Johann Müller Regiomontanus'), mt('Pitiscus', 'Bartholomeo Pitiscus'), mt('Hypatia', 'Hypatia of Alexandria'), enlace(U['wang'], 'Wang Zhenyi (astronomer)') + ' (Wikipedia).',
                                         enlace(U['seked'], 'Seked') + ' (Wikipedia).', os_('os54', '5.4 «Trigonometría de triángulos rectángulos»'), PLANTILLA]))
-    return pag(1, 1, 'bosquejo-historico-de-la-trigonometria', '1.1 Bosquejo histórico de la trigonometría', 'sen A = a / c', 'seno de A igual a cateto opuesto entre hipotenusa', cuerpo, [F_RAZ])
+    return pag(1, 1, 'bosquejo-historico-de-la-trigonometria', '1.1 Bosquejo histórico de la trigonometría', tex(r'\operatorname{sen}A=\dfrac{a}{c}'), 'seno de A igual a cateto opuesto entre hipotenusa', cuerpo, [F_RAZ])
 
 
 def p12():
@@ -303,10 +303,604 @@ def p15():
               + leccion('a8', '8. Ley de cosenos', C2, '8', b8, apr=8, small='c² = a² + b² − 2ab cos C', codigo='MAT3-U1-A08')
               + leccion('a9', '9. Resolver', C3, '9', b9, apr=9, small='Distancias inaccesibles y áreas por triangulación', codigo='MAT3-U1-A09')
               + ejercicios() + fuentes([PROG, os_('os81', '8.1 «Triángulos no rectángulos: ley de senos»'), os_('os82', '8.2 «Triángulos no rectángulos: ley de cosenos»'), mt('Heron', 'Heron of Alexandria'), POLYA, PLANTILLA]))
-    return pag(1, 5, 'resolucion-de-triangulos-oblicuangulos', '1.5 Resolución de triángulos oblicuángulos', 'a / sen A = b / sen B', 'a entre seno de A igual a b entre seno de B', cuerpo, [F_OBL])
+    return pag(1, 5, 'resolucion-de-triangulos-oblicuangulos', '1.5 Resolución de triángulos oblicuángulos', tex(r'\dfrac{a}{\operatorname{sen}A}=\dfrac{b}{\operatorname{sen}B}'), 'a entre seno de A igual a b entre seno de B', cuerpo, [F_OBL])
 
 
 PAGINAS = [p11, p12, p13, p14, p15]
+
+# =============================================================== UNIDAD 2 · Elementos básicos de geometría analítica
+F_DIST = ('Distancia y segmentos', [
+    fx(r'd(P_1,P_2)=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}', 'Distancia entre dos puntos'),
+    fx(r'd=|x_2-x_1|\ \ (\text{horizontal}),\qquad d=|y_2-y_1|\ \ (\text{vertical})', 'Segmentos paralelos a los ejes'),
+])
+F_PEND = ('Pendiente e inclinación', [
+    fx(r'm=\dfrac{y_2-y_1}{x_2-x_1},\quad x_1\neq x_2', 'Pendiente de un segmento'),
+    fx(r'm=\tan\alpha,\qquad 0^\circ\le\alpha<180^\circ', 'Pendiente y ángulo de inclinación'),
+    fx(r'\alpha=\tan^{-1}m\ \ (m\ge0),\qquad \alpha=180^\circ+\tan^{-1}m\ \ (m<0)', 'Ángulo a partir de la pendiente'),
+])
+F_RAZON = ('Punto que divide un segmento', [
+    fx(r'r=\dfrac{\overline{P_1P}}{\overline{PP_2}}', 'Razón (positiva: punto interior; negativa: exterior)'),
+    fx(r'x=\dfrac{x_1+r\,x_2}{1+r},\qquad y=\dfrac{y_1+r\,y_2}{1+r},\quad r\neq-1', 'Coordenadas del punto P'),
+    fx(r'x_m=\dfrac{x_1+x_2}{2},\qquad y_m=\dfrac{y_1+y_2}{2}', 'Punto medio (r = 1)'),
+    fx(r'x_2=\dfrac{(1+r)\,x-x_1}{r},\qquad y_2=\dfrac{(1+r)\,y-y_1}{r}', 'Extremo a partir de P y la razón'),
+])
+
+
+def p21():
+    b1 = (setdef(r'P(\color{#1565C0}{x},\ \color{#2E7D32}{y})')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Sistema de coordenadas rectangulares', '<p class="mb-0">Dos rectas numéricas perpendiculares, el eje ' + tex(r'\color{#1565C0}{x}') + ' (horizontal) y el eje ' + tex(r'\color{#2E7D32}{y}') + ' (vertical), se cortan en el <b>origen</b> ' + tex('O(0,0)') + ' y dividen el plano en cuatro <b>cuadrantes</b> (I a IV, en sentido contrario a las manecillas del reloj). A cada punto le corresponde un único <b>par ordenado</b> ' + tex('(x,y)') + ' y a cada par, un único punto.</p>', lt('lt21', 'OpenStax, <i>Álgebra y Trigonometría</i>, 2.1 «Los sistemas de coordenadas rectangulares y gráficas»')),
+              tarjeta('alerta', 'El orden importa', '<p class="mb-0">' + tex('(3,-2)') + ' y ' + tex('(-2,3)') + ' son puntos distintos: primero se escribe la abscisa (horizontal) y después la ordenada (vertical).</p>'),
+              tarjeta('ctx', 'Antes de Descartes', '<p class="mb-0">Los mapas con latitud y longitud o un tablero de «batalla naval» ya usan dos números para localizar un lugar. La geometría analítica de Fermat y Descartes (siglo XVII) convirtió esa idea en el puente entre álgebra y geometría.</p>', mt('Descartes', 'René Descartes')),
+          )
+          + lab_sl('lab-pto', 'Explora: arrastra el punto (o pulsa «Ir al punto»)', 'Plano cartesiano con un punto arrastrable, sus proyecciones sobre los ejes y su cuadrante', vb='0 0 640 380', botones=[('ir', '⏵ Ir al punto'), ('azar', '↻ Punto al azar', 1)])
+          + ejemplo('ej-conj', 'Ejemplo interactivo: ubica todos los puntos que cumplen una condición',
+                    '<b>Propuesta inicial:</b> los puntos cuya <span class="c-par">abscisa es el doble de su ordenada</span>, con ordenadas de −3 a 3. Elige otra condición o cambia el intervalo.',
+                    [campo('regla', 'Condición', [('doble', 'La abscisa es el doble de la ordenada (x = 2y)'), ('cuad', 'La ordenada es el cuadrado de la abscisa (y = x²)'), ('suma', 'La suma de coordenadas es 4 (x + y = 4)'), ('igual', 'Abscisa y ordenada iguales (y = x)')], 'select', ancho='24rem'),
+                     campo('a', 'Desde', '-3', ancho='6rem'), campo('b', 'Hasta', '3', ancho='6rem')],
+                    svg('Puntos que cumplen la condición en el plano', '0 0 640 360'), ch=[('y = x², de −3 a 3', {'regla': 'cuad', 'a': '-3', 'b': '3'}), ('x + y = 4, de −2 a 6', {'regla': 'suma', 'a': '-2', 'b': '6'})], boton='Ubicar'))
+    b2 = (setdef(r'x=\pm\,\text{distancia al eje }y,\qquad y=\pm\,\text{distancia al eje }x')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Distancias dirigidas', '<p class="mb-0">La <b>abscisa</b> es la distancia dirigida del eje ' + tex('y') + ' al punto: positiva si el punto está a la derecha, negativa si está a la izquierda. La <b>ordenada</b> es la distancia dirigida del eje ' + tex('x') + ' al punto: positiva arriba, negativa abajo. El signo dice <b>hacia dónde</b>; el valor absoluto, <b>cuánto</b>.</p>', lt('lt21', 'OpenStax, <i>Álgebra y Trigonometría</i>, 2.1')),
+              tarjeta('def', 'Signos por cuadrante', tabla(['Cuadrante', 'Abscisa', 'Ordenada'], [['I', '+', '+'], ['II', '−', '+'], ['III', '−', '−'], ['IV', '+', '−']])),
+          )
+          + explora('lab-naval', 'Juega: batalla naval en el plano', '<p>Hay un barco escondido en un punto con coordenadas enteras entre −6 y 6. Escribe tu disparo; la pista dice la distancia dirigida que falta en cada eje.</p>'
+                    '<form class="lab-form" novalidate>' + campo('x', 'Abscisa', '', ancho='7rem', fid='nv-x') + campo('y', 'Ordenada', '', ancho='7rem', fid='nv-y') + '<button type="submit" class="btn-lab">Disparar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="nuevo">Nuevo barco</button></form>'
+                    + svg('Tablero de batalla naval con los disparos', '0 0 640 360') + '<div class="mx-resumen" aria-live="polite"></div>'))
+    cuerpo = (leccion('a1', '1. Ubicar puntos', C1, '1', b1, apr=1, small='Del par ordenado al punto y del punto al par', codigo='MAT3-U2-A01')
+              + leccion('a2', '2. Distancias dirigidas', C2, '2', b2, apr=2, small='El signo indica el sentido', codigo='MAT3-U2-A02')
+              + ejercicios() + fuentes([PROG, lt('lt21', 'OpenStax, <i>Álgebra y Trigonometría</i>, 2.1 «Los sistemas de coordenadas rectangulares y gráficas»'), mt('Descartes', 'René Descartes'), mt('Fermat', 'Pierre de Fermat'), PLANTILLA]))
+    return pag(2, 1, 'representacion-de-puntos-en-el-plano-cartesiano', '2.1 Representación de puntos en el plano cartesiano', 'P(x, y)', 'Punto P de coordenadas x, y', cuerpo)
+
+
+def p22():
+    b = (setdef(r'\overline{P_1P_2}:\ \ \{P_1,\,P_2\}\quad\text{o}\quad\{P_1,\ L,\ \alpha\}')
+         + st('Conceptos y descripciones formales')
+         + tarjetas(
+             tarjeta('def', 'Dos maneras de determinar un segmento', '<ol class="mb-0"><li><b>Sus puntos extremos</b> ' + tex('P_1') + ' y ' + tex('P_2') + '.</li><li><b>Un extremo, la longitud y el ángulo de inclinación.</b> Se considera <b>punto inicial</b> el extremo de <b>menor ordenada</b>; el ángulo se mide desde la horizontal hacia la derecha, en sentido contrario a las manecillas del reloj (' + tex(r'0^\circ\le\alpha<180^\circ') + ').</li></ol>', 'Programa de Estudio de Matemáticas III (2024), Unidad 2, temática literal.'),
+             tarjeta('alerta', '¿Por qué hacen falta todos los datos?', '<p class="mb-0">Con solo el punto inicial y la longitud hay infinitos segmentos (todos los radios de una circunferencia). Con el punto y el ángulo, infinitos segmentos sobre el mismo rayo. Los tres datos juntos son <b>necesarios y suficientes</b>.</p>'),
+             tarjeta('ctx', 'Actividad sugerida', '<p class="mb-0">Describe un segmento a un compañero o compañera (sin mostrarlo) y verifica si lo traza igual con regla y transportador.</p>'),
+         )
+         + lab_sl('lab-seg', 'Explora: traza con regla y transportador (animación)', 'Segmento construido desde su punto inicial con un transportador y una regla', vb='0 0 640 360', botones=[('trazar', '⏵ Trazar con transportador'), ('ext', 'Ver con los extremos', 1)],
+                  intro='Mueve el punto inicial, la longitud y el ángulo. «Trazar» anima la construcción: transportador, rayo y medida.')
+         + ejemplo('ej-dicta', 'Ejemplo interactivo: «dicta» tu segmento',
+                   '<b>Propuesta inicial:</b> extremos ' + tex('(5,4)') + ' y ' + tex('(1,1)') + '. Escribe dos extremos: los pasos identifican el punto inicial y la longitud y el ángulo que debes dictar.',
+                   [campo('x1', 'x₁', '5', ancho='5rem'), campo('y1', 'y₁', '4', ancho='5rem'), campo('x2', 'x₂', '1', ancho='5rem'), campo('y2', 'y₂', '1', ancho='5rem')],
+                   svg('Segmento con su punto inicial, longitud y ángulo', '0 0 640 340'),
+                   ch=[('(−2, 5) y (4, −1)', {'x1': '-2', 'y1': '5', 'x2': '4', 'y2': '-1'}), ('(0, 3) y (6, 3)', {'x1': '0', 'y1': '3', 'x2': '6', 'y2': '3'}), ('(2, −3) y (2, 4)', {'x1': '2', 'y1': '-3', 'x2': '2', 'y2': '4'})], boton='Describir'))
+    cuerpo = leccion('a3', '3. Determinar un segmento', C1, '3', b, apr=3, small='Extremos, o punto inicial + longitud + ángulo', codigo='MAT3-U2-A03') + ejercicios() + fuentes([PROG, lt('lt21', 'OpenStax, <i>Álgebra y Trigonometría</i>, 2.1'), PLANTILLA])
+    return pag(2, 2, 'condiciones-necesarias-y-suficientes-para-determinar', '2.2 Condiciones necesarias y suficientes para determinar un segmento', 'P₁, L, α', 'punto inicial, longitud y ángulo', cuerpo,
+               [('Segmento en el plano', [fx(r'\text{Punto inicial: el extremo de menor ordenada}', 'Convención del programa'), fx(r'0^\circ\le\alpha<180^\circ', 'Ángulo de inclinación')])])
+
+
+def p23():
+    b4 = (setdef(r'd=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Primero, segmentos paralelos a los ejes', '<p class="mb-0">Si ' + tex('y_1=y_2') + ' el segmento es horizontal y ' + tex('d=|x_2-x_1|') + '; si ' + tex('x_1=x_2') + ' es vertical y ' + tex('d=|y_2-y_1|') + '. El valor absoluto quita el signo de la distancia dirigida.</p>'),
+              tarjeta('def', 'Deducción con Pitágoras', '<p class="mb-0">Para un segmento inclinado se completa el triángulo rectángulo con el punto ' + tex('Q(x_2,\\,y_1)') + ': los catetos miden ' + tex('|x_2-x_1|') + ' y ' + tex('|y_2-y_1|') + ' y ' + tex('P_1P_2') + ' es la hipotenusa. Como ' + tex('|u|^2=u^2') + ', no importa el orden de los puntos.</p>', lt('lt21', 'OpenStax, <i>Álgebra y Trigonometría</i>, 2.1')),
+          )
+          + lab_sl('lab-dist', 'Explora: arrastra los extremos (animación de la deducción)', 'Segmento con su triángulo rectángulo de catetos delta x y delta y', vb='0 0 640 380', botones=[('play', '⏵ Construir el triángulo')]))
+    b5 = (setdef(r'\text{Área}=\sqrt{s(s-a)(s-b)(s-c)},\quad s=\dfrac{a+b+c}{2}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Para qué sirve', '<p class="mb-0">Con la fórmula de la distancia se obtienen perímetros, se clasifican triángulos por sus lados, se comprueba si un triángulo es rectángulo (recíproco de Pitágoras) y, con la fórmula de Herón, se calculan áreas.</p>', mt('Heron', 'Heron of Alexandria')),
+              tarjeta('ctx', 'En un mapa', '<p class="mb-0">Si en un mapa con cuadrícula cada unidad equivale a cierta distancia real, la fórmula da distancias en línea recta entre dos lugares (multiplica por la escala).</p>'),
+          )
+          + ejemplo('ej-dist', 'Ejemplo interactivo: distancia exacta entre dos puntos',
+                    '<b>Propuesta inicial:</b> ' + tex('P_1(-2,\\,3)') + ' y ' + tex('P_2(4,\\,-5)') + '.',
+                    [campo('x1', 'x₁', '-2', ancho='5rem'), campo('y1', 'y₁', '3', ancho='5rem'), campo('x2', 'x₂', '4', ancho='5rem'), campo('y2', 'y₂', '-5', ancho='5rem')],
+                    svg('Segmento y triángulo rectángulo', '0 0 640 340'), ch=[('(1, 1) y (4, 5)', {'x1': '1', 'y1': '1', 'x2': '4', 'y2': '5'}), ('(0, 0) y (3, 3)', {'x1': '0', 'y1': '0', 'x2': '3', 'y2': '3'}), ('(−3, 2) y (5, 2)', {'x1': '-3', 'y1': '2', 'x2': '5', 'y2': '2'})], boton='Calcular')
+          + ejemplo('ej-tri', 'Ejemplo interactivo: perímetro, tipo y área de un triángulo',
+                    '<b>Propuesta inicial:</b> ' + tex('A(1,1),\\ B(7,1),\\ C(4,6)') + '.',
+                    [campo('ax', 'Aₓ', '1', ancho='4.5rem'), campo('ay', 'A_y', '1', ancho='4.5rem'), campo('bx', 'Bₓ', '7', ancho='4.5rem'), campo('by', 'B_y', '1', ancho='4.5rem'), campo('cx', 'Cₓ', '4', ancho='4.5rem'), campo('cy', 'C_y', '6', ancho='4.5rem')],
+                    svg('Triángulo con sus lados', '0 0 640 340'), ch=[('Rectángulo (0,0) (4,0) (0,3)', {'ax': '0', 'ay': '0', 'bx': '4', 'by': '0', 'cx': '0', 'cy': '3'}), ('(−2,1) (3,4) (5,−2)', {'ax': '-2', 'ay': '1', 'bx': '3', 'by': '4', 'cx': '5', 'cy': '-2'})], boton='Calcular'))
+    cuerpo = (leccion('a4', '4. Deducir la fórmula', C1, '4', b4, apr=4, small='Pitágoras en el plano', codigo='MAT3-U2-A04')
+              + leccion('a5', '5. Problemas', C2, '5', b5, apr=5, small='Perímetros, tipos de triángulo y áreas', codigo='MAT3-U2-A05')
+              + ejercicios() + fuentes([PROG, lt('lt21', 'OpenStax, <i>Álgebra y Trigonometría</i>, 2.1'), lt('lt112', 'OpenStax, <i>Álgebra intermedia</i>, 11.2 «Fórmulas de distancia y punto medio»'), mt('Heron', 'Heron of Alexandria'), PLANTILLA]))
+    return pag(2, 3, 'distancia-entre-dos-puntos-longitud-de-un-segmento', '2.3 Distancia entre dos puntos (longitud de un segmento)', 'd = √((x₂ − x₁)² + (y₂ − y₁)²)', 'distancia igual a raíz de la suma de los cuadrados de las diferencias', cuerpo,
+               [F_DIST, ('Triángulos', [fx(r'\text{Área}=\sqrt{s(s-a)(s-b)(s-c)},\quad s=\dfrac{a+b+c}{2}', 'Fórmula de Herón'), fx(r'c^2=a^2+b^2', 'Recíproco de Pitágoras: si se cumple, es rectángulo')])])
+
+
+def p24():
+    b = (setdef(r'm=\tan\alpha=\dfrac{y_2-y_1}{x_2-x_1}')
+         + st('Conceptos y descripciones formales')
+         + tarjetas(
+             tarjeta('def', 'Ángulo de inclinación', '<p class="mb-0">Es el ángulo ' + tex(r'\alpha') + ' que forma el segmento (o la recta) con la dirección positiva del eje ' + tex('x') + ', medido en sentido contrario a las manecillas del reloj: ' + tex(r'0^\circ\le\alpha<180^\circ') + '.</p>'),
+             tarjeta('def', 'Pendiente', '<p class="mb-0">En el triángulo rectángulo de catetos ' + tex(r'\Delta x=x_2-x_1') + ' y ' + tex(r'\Delta y=y_2-y_1') + ', ' + tex(r'\tan\alpha=\tfrac{\Delta y}{\Delta x}') + ' (unidad 1). Esa tangente se llama <b>pendiente</b>: cuánto sube (o baja) el segmento por cada unidad que avanza a la derecha.</p>', os_('os21', '2.1 «Funciones lineales»')),
+             tarjeta('def', 'Casos', tabla(['α', 'm', 'Segmento'], [[tex(r'0^\circ'), '0', 'horizontal'], [tex(r'0^\circ<\alpha<90^\circ'), tex('m>0'), 'sube'], [tex(r'90^\circ'), 'no definida', 'vertical'], [tex(r'90^\circ<\alpha<180^\circ'), tex('m<0'), 'baja']])),
+             tarjeta('ctx', 'Rampas de acceso', '<p class="mb-0">Las normas de accesibilidad limitan la pendiente de una rampa. Por ejemplo, los estándares ADA de EE. UU. (2010, §405.2) fijan una pendiente máxima de 1:12, es decir ' + tex(r'm=\tfrac{1}{12}\approx8.33\%') + ' (' + tex(r'\alpha\approx4.76^\circ') + '). Investiga la norma vigente en tu localidad y mide las rampas de tu plantel.</p>', enlace(U['ada'], 'U.S. Access Board, <i>ADA Accessibility Standards</i>, §405.2') + '.'),
+         )
+         + lab_sl('lab-pend', 'Explora: arrastra los extremos', 'Segmento con ángulo de inclinación, catetos delta x y delta y y su pendiente', vb='0 0 640 380')
+         + ejemplo('ej-pend', 'Ejemplo interactivo: pendiente y ángulo de inclinación',
+                   '<b>Propuesta inicial:</b> ' + tex('P_1(-1,\\,4)') + ' y ' + tex('P_2(5,\\,-2)') + '.',
+                   [campo('x1', 'x₁', '-1', ancho='5rem'), campo('y1', 'y₁', '4', ancho='5rem'), campo('x2', 'x₂', '5', ancho='5rem'), campo('y2', 'y₂', '-2', ancho='5rem')],
+                   svg('Segmento con su ángulo de inclinación', '0 0 640 340'), ch=[('(0, 0) y (4, 3)', {'x1': '0', 'y1': '0', 'x2': '4', 'y2': '3'}), ('(2, 1) y (2, 6)', {'x1': '2', 'y1': '1', 'x2': '2', 'y2': '6'}), ('(−3, 2) y (3, 2)', {'x1': '-3', 'y1': '2', 'x2': '3', 'y2': '2'})], boton='Calcular')
+         + ejemplo('ej-rampa', 'Ejemplo interactivo: ¿cumple la rampa?',
+                   '<b>Propuesta inicial:</b> una rampa sube <span class="c-par">0.45</span> m en <span class="c-par">5</span> m de recorrido horizontal. Compárala con la pendiente máxima que escribas (1:12 ≈ 8.33 % en ADA).',
+                   [campo('h', 'Altura (m)', '0.45', ancho='7rem'), campo('L', 'Recorrido horizontal (m)', '5', ancho='11rem'), campo('max', 'Pendiente máxima (%)', '8.33', ancho='10rem')],
+                   svg('Perfil de la rampa', '0 0 640 220'), ch=[('0.6 m en 6 m', {'h': '0.6', 'L': '6', 'max': '8.33'}), ('1 m en 10 m', {'h': '1', 'L': '10', 'max': '8.33'})], boton='Revisar'))
+    cuerpo = leccion('a6', '6. Inclinación y pendiente', C1, '6', b, apr=6, small='α y m = tan α desde las coordenadas', codigo='MAT3-U2-A06') + ejercicios() + fuentes(
+        [PROG, os_('os21', '2.1 «Funciones lineales»'), enlace(U['ada'], 'U.S. Access Board. <i>ADA Accessibility Standards</i> (2010), §405.2 «Slope»') + '.', 'PhET Interactive Simulations. ' + enlace('https://phet.colorado.edu/es/simulations/graphing-lines', '<i>Graficando líneas</i>') + ' (simulación en español).', PLANTILLA])
+    return pag(2, 4, 'angulo-de-inclinacion-y-pendiente', '2.4 Ángulo de inclinación y pendiente', 'm = tan α', 'm igual a tangente de alfa', cuerpo, [F_PEND])
+
+
+def p25():
+    b = (setdef(r'P_2=(x_1+L\cos\alpha,\ \ y_1+L\operatorname{sen}\alpha)')
+         + st('Conceptos y descripciones formales')
+         + tarjetas(
+             tarjeta('def', 'Del punto inicial al final', '<p class="mb-0">Desde el punto inicial ' + tex('P_1(x_1,y_1)') + ' el segmento avanza ' + tex(r'L\cos\alpha') + ' en horizontal y ' + tex(r'L\operatorname{sen}\alpha') + ' en vertical (catetos del triángulo con hipotenusa ' + tex('L') + '). Como ' + tex('P_1') + ' tiene la menor ordenada y ' + tex(r'0^\circ\le\alpha<180^\circ') + ', ' + tex(r'\operatorname{sen}\alpha\ge0') + ': el segmento sube o es horizontal.</p>'),
+             tarjeta('def', 'Si te dan la pendiente', '<p class="mb-0">Con ' + tex('m') + ' se obtiene ' + tex(r'\alpha') + ' (' + tex(r'\tan^{-1}m') + ' o ' + tex(r'180^\circ+\tan^{-1}m') + ') o, sin ángulo: ' + tex(r'\cos\alpha=\tfrac{\pm1}{\sqrt{1+m^2}}') + ', ' + tex(r'\operatorname{sen}\alpha=\tfrac{|m|}{\sqrt{1+m^2}}') + ' (signo del coseno igual al de ' + tex('m') + ').</p>'),
+             tarjeta('alerta', 'Si el punto dado es el final', '<p class="mb-0">Si conoces el extremo <b>final</b> (mayor ordenada), retrocede: ' + tex(r'P_1=(x_2-L\cos\alpha,\ y_2-L\operatorname{sen}\alpha)') + '.</p>'),
+         )
+         + lab_sl('lab-loc', 'Explora: localiza el segmento (animación)', 'Segmento que se construye desde el punto inicial con longitud y ángulo', vb='0 0 640 360', botones=[('play', '⏵ Construir')])
+         + ejemplo('ej-loc', 'Ejemplo interactivo: localiza el segmento',
+                   '<b>Propuesta inicial:</b> punto inicial ' + tex('(-2,\\,1)') + ', longitud <span class="c-par">10</span> y ángulo <span class="c-par">36.87°</span>. Elige si das ángulo o pendiente y si el punto es inicial o final.',
+                   [campo('modo', 'Dato de dirección', [('ang', 'Ángulo de inclinación α (°)'), ('m', 'Pendiente m')], 'select', ancho='15rem'), campo('cual', 'El punto dado es', [('ini', 'Inicial'), ('fin', 'Final')], 'select', ancho='9rem'),
+                    campo('x', 'x', '-2', ancho='5rem'), campo('y', 'y', '1', ancho='5rem'), campo('L', 'Longitud L', '10', ancho='7rem'), campo('d', 'α o m', '36.87', ancho='7rem')],
+                   svg('Segmento localizado', '0 0 640 340'), ch=[('m = 3/4, L = 5', {'modo': 'm', 'cual': 'ini', 'x': '1', 'y': '-2', 'L': '5', 'd': '3/4'}), ('α = 120°, L = 6', {'modo': 'ang', 'cual': 'ini', 'x': '3', 'y': '0', 'L': '6', 'd': '120'}), ('final (4, 5), m = −2', {'modo': 'm', 'cual': 'fin', 'x': '4', 'y': '5', 'L': '4', 'd': '-2'})], boton='Localizar'))
+    cuerpo = leccion('a7', '7. Localizar un segmento', C1, '7', b, apr=7, small='Punto, longitud y ángulo (o pendiente)', codigo='MAT3-U2-A07') + ejercicios() + fuentes([PROG, os_('os54', '5.4'), os_('os21', '2.1'), PLANTILLA])
+    return pag(2, 5, 'condiciones-analiticas-necesarias-y-suficientes', '2.5 Condiciones analíticas necesarias y suficientes para localizar un segmento', 'P₂ = P₁ + L(cos α, sen α)', 'punto final igual a punto inicial más L por coseno y seno de alfa', cuerpo,
+               [('Localizar un segmento', [fx(r'x_2=x_1+L\cos\alpha,\qquad y_2=y_1+L\operatorname{sen}\alpha', 'Desde el punto inicial'), fx(r'\cos\alpha=\dfrac{\pm1}{\sqrt{1+m^2}},\quad \operatorname{sen}\alpha=\dfrac{|m|}{\sqrt{1+m^2}}', 'Con la pendiente (signo del coseno = signo de m)')]), F_PEND])
+
+
+def p26():
+    b8 = (setdef(r'P=\left(\dfrac{x_1+r\,x_2}{1+r},\ \dfrac{y_1+r\,y_2}{1+r}\right)')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'La razón', '<p class="mb-0">' + tex('P') + ' divide a ' + tex(r'\overline{P_1P_2}') + ' en la razón ' + tex(r'r=\tfrac{P_1P}{PP_2}') + ' (segmentos dirigidos). Si ' + tex('r>0') + ', ' + tex('P') + ' es <b>interior</b>; si ' + tex('r=1') + ', es el <b>punto medio</b>; si ' + tex('r<0') + ', es <b>exterior</b> (' + tex('r\\neq-1') + ').</p>'),
+              tarjeta('def', 'Deducción', '<p class="mb-0">Las proyecciones sobre el eje ' + tex('x') + ' conservan la razón (teorema de Tales): ' + tex(r'\tfrac{x-x_1}{x_2-x}=r') + '. Despejando, ' + tex(r'x-x_1=r x_2-r x') + ', ' + tex(r'x(1+r)=x_1+r x_2') + '. Igual para ' + tex('y') + '.</p>'),
+          )
+          + lab_sl('lab-razon', 'Explora: mueve la razón r', 'Segmento P1 P2 con el punto P que lo divide en la razón r, interior o exterior', vb='0 0 640 340', botones=[('play', '⏵ Recorrer de r = −0.6 a r = 6')])
+          + ejemplo('ej-razon', 'Ejemplo interactivo: el punto que divide en una razón dada',
+                    '<b>Propuesta inicial:</b> ' + tex('P_1(-3,\\,2)') + ', ' + tex('P_2(6,\\,8)') + ' y ' + tex(r'r=\tfrac12') + '.',
+                    [campo('x1', 'x₁', '-3', ancho='5rem'), campo('y1', 'y₁', '2', ancho='5rem'), campo('x2', 'x₂', '6', ancho='5rem'), campo('y2', 'y₂', '8', ancho='5rem'), campo('r', 'Razón r', '1/2', ancho='6rem')],
+                    svg('Segmento y punto de división', '0 0 640 320'), ch=[('Punto medio', {'x1': '-3', 'y1': '2', 'x2': '6', 'y2': '8', 'r': '1'}), ('r = 2', {'x1': '0', 'y1': '0', 'x2': '6', 'y2': '3', 'r': '2'}), ('Exterior r = −3', {'x1': '1', 'y1': '1', 'x2': '3', 'y2': '2', 'r': '-3'})], boton='Calcular'))
+    b9 = (setdef(r'x_2=\dfrac{(1+r)\,x-x_1}{r},\qquad y_2=\dfrac{(1+r)\,y-y_1}{r}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'El problema inverso', '<p class="mb-0">Si conoces ' + tex('P_1') + ', el punto ' + tex('P') + ' y la razón ' + tex('r') + ', despeja ' + tex('x_2') + ' de ' + tex(r'x(1+r)=x_1+r x_2') + '. Con el punto medio (' + tex('r=1') + '): ' + tex(r'x_2=2x_m-x_1') + '.</p>'),
+              tarjeta('ctx', 'Vértices con los puntos medios', '<p class="mb-0">Si ' + tex('M_1, M_2, M_3') + ' son los puntos medios de los lados de un triángulo, cada vértice cumple ' + tex(r'A=M_1+M_3-M_2') + ' (los puntos medios forman un triángulo cuyos lados son paralelos a los del original y miden la mitad).</p>'),
+          )
+          + ejemplo('ej-ext', 'Ejemplo interactivo: el extremo que falta',
+                    '<b>Propuesta inicial:</b> ' + tex('P_1(2,\\,-1)') + ' y el punto medio ' + tex('M(5,\\,3)') + ' (' + tex('r=1') + '). ¿Dónde está ' + tex('P_2') + '?',
+                    [campo('x1', 'x₁', '2', ancho='5rem'), campo('y1', 'y₁', '-1', ancho='5rem'), campo('x', 'x de P', '5', ancho='6rem'), campo('y', 'y de P', '3', ancho='6rem'), campo('r', 'Razón r', '1', ancho='6rem')],
+                    svg('Extremo encontrado', '0 0 640 320'), ch=[('P(4, 2), r = 1/3', {'x1': '1', 'y1': '1', 'x': '4', 'y': '2', 'r': '1/3'}), ('P(0, 5), r = 2', {'x1': '-6', 'y1': '2', 'x': '0', 'y': '5', 'r': '2'})], boton='Calcular')
+          + ejemplo('ej-medios', 'Ejemplo interactivo: vértices de un triángulo a partir de los puntos medios',
+                    '<b>Propuesta inicial:</b> puntos medios ' + tex('M_1(2,\\,3)') + ' (lado AB), ' + tex('M_2(4,\\,0)') + ' (lado BC) y ' + tex('M_3(0,\\,-1)') + ' (lado CA).',
+                    [campo('m1x', 'M₁ x', '2', ancho='4.5rem'), campo('m1y', 'M₁ y', '3', ancho='4.5rem'), campo('m2x', 'M₂ x', '4', ancho='4.5rem'), campo('m2y', 'M₂ y', '0', ancho='4.5rem'), campo('m3x', 'M₃ x', '0', ancho='4.5rem'), campo('m3y', 'M₃ y', '-1', ancho='4.5rem')],
+                    svg('Triángulo y triángulo medial', '0 0 640 340'), boton='Reconstruir'))
+    cuerpo = (leccion('a8', '8. Dividir en una razón', C1, '8', b8, apr=8, small='Punto medio, interiores y exteriores', codigo='MAT3-U2-A08')
+              + leccion('a9', '9. Extremos', C2, '9', b9, apr=9, small='Del punto de división a los extremos', codigo='MAT3-U2-A09')
+              + ejercicios() + fuentes([PROG, lt('lt112', 'OpenStax, <i>Álgebra intermedia</i>, 11.2 «Fórmulas de distancia y punto medio»'), mt('Thales', 'Thales of Miletus'), PLANTILLA]))
+    return pag(2, 6, 'punto-que-divide-al-segmento-en-una-razon-dada', '2.6 Punto que divide al segmento en una razón dada', tex(r'P=\dfrac{P_1+r\,P_2}{1+r}'), 'P igual a P1 más r P2 entre 1 más r', cuerpo, [F_RAZON])
+
+
+def p27():
+    b = (setdef(r'\{P(x,y)\ :\ P\ \text{cumple una condición}\}\;\longleftrightarrow\;\text{ecuación en }x,\,y')
+         + st('Conceptos y descripciones formales')
+         + tarjetas(
+             tarjeta('def', 'Lugar geométrico', '<p class="mb-0">Es el conjunto de <b>todos</b> los puntos que cumplen una condición geométrica, y <b>solo</b> ellos. Para obtener su ecuación: (1) toma un punto genérico ' + tex('P(x,y)') + '; (2) escribe la condición con fórmulas (distancias, pendientes); (3) simplifica. Un punto pertenece al lugar si y solo si sus coordenadas satisfacen la ecuación.</p>', os_('os103', '10.3 «La parábola»') + ' (definición por lugar geométrico).'),
+             tarjeta('def', 'Tres lugares sencillos', '<ul class="mb-0"><li>Ordenada doble de la abscisa: ' + tex('y=2x') + ' (una recta por el origen).</li><li>Mediatriz de ' + tex(r'\overline{AB}') + ': puntos con ' + tex('PA=PB') + ' (una recta perpendicular a AB por su punto medio).</li><li>Puntos a distancia ' + tex('r') + ' del origen: ' + tex('x^2+y^2=r^2') + ' (una circunferencia).</li></ul>'),
+         )
+         + lab_sl('lab-lg', 'Explora: el punto que cumple la condición deja rastro (animación)', 'Punto móvil que traza un lugar geométrico mostrando las distancias de la condición', vb='0 0 640 380', botones=[('play', '⏵ Trazar el lugar')],
+                  extra='<div class="d-flex flex-wrap gap-2 mt-2 sel-lg" role="group" aria-label="Elige el lugar geométrico"><button type="button" class="btn-lab" data-lg="doble" aria-pressed="true">y = 2x</button><button type="button" class="btn-lab btn-lab--sec" data-lg="medi" aria-pressed="false">Mediatriz de AB</button><button type="button" class="btn-lab btn-lab--sec" data-lg="circ" aria-pressed="false">Equidistantes del origen</button></div>')
+         + ejemplo('ej-medi', 'Ejemplo interactivo: ecuación de la mediatriz como lugar geométrico',
+                   '<b>Propuesta inicial:</b> ' + tex('A(1,\\,2)') + ' y ' + tex('B(5,\\,4)') + '.',
+                   [campo('ax', 'Aₓ', '1', ancho='5rem'), campo('ay', 'A_y', '2', ancho='5rem'), campo('bx', 'Bₓ', '5', ancho='5rem'), campo('by', 'B_y', '4', ancho='5rem')],
+                   svg('Segmento AB y su mediatriz', '0 0 640 340'), ch=[('(−2, 0) y (4, 0)', {'ax': '-2', 'ay': '0', 'bx': '4', 'by': '0'}), ('(0, 0) y (6, 6)', {'ax': '0', 'ay': '0', 'bx': '6', 'by': '6'})], boton='Deducir')
+         + ejemplo('ej-equi', 'Ejemplo interactivo: puntos a distancia r de un punto fijo',
+                   '<b>Propuesta inicial:</b> centro en el origen y ' + tex('r=5') + '. Prueba también un punto para ver si pertenece.',
+                   [campo('h', 'Centro x', '0', ancho='6rem'), campo('k', 'Centro y', '0', ancho='6rem'), campo('r', 'Distancia r', '5', ancho='6rem'), campo('px', 'Punto x', '3', ancho='6rem'), campo('py', 'Punto y', '4', ancho='6rem')],
+                   svg('Circunferencia como lugar geométrico', '0 0 640 340'), boton='Deducir'))
+    cuerpo = leccion('a10', '10. Lugares geométricos', C1, '10', b, apr=10, small='De la condición a la ecuación y a la gráfica', codigo='MAT3-U2-A10') + ejercicios() + fuentes([PROG, os_('os103', '10.3 «La parábola»'), lt('lt112', 'OpenStax, <i>Álgebra intermedia</i>, 11.2'), PLANTILLA])
+    return pag(2, 7, 'lugares-geometricos-en-el-plano-cartesiano', '2.7 Lugares geométricos en el plano cartesiano', 'PA = PB', 'distancia de P a A igual a distancia de P a B', cuerpo,
+               [F_DIST, ('Lugares geométricos', [fx(r'(x-x_A)^2+(y-y_A)^2=(x-x_B)^2+(y-y_B)^2', 'Mediatriz: PA = PB'), fx(r'(x-h)^2+(y-k)^2=r^2', 'Puntos a distancia r de (h, k)')])])
+
+
+PAGINAS += [p21, p22, p23, p24, p25, p26, p27]
+
+# =============================================================== UNIDAD 3 · La recta y su ecuación cartesiana
+NOAA = 'NOAA Global Monitoring Laboratory. ' + enlace(U['noaa'], '«Trends in Atmospheric Carbon Dioxide: Data», promedios anuales de Mauna Loa (co2_annmean_mlo.txt)') + '. Consultado en diciembre de 2026.'
+F_RECTA = ('Ecuación de la recta dadas dos condiciones', [
+    fx(r'y-y_1=\dfrac{y_2-y_1}{x_2-x_1}\,(x-x_1)', 'Dos puntos (x₁ ≠ x₂)'),
+    fx(r'y-y_1=m\,(x-x_1)', 'Un punto y la pendiente'),
+    fx(r'y=mx+b', 'La pendiente y la ordenada al origen'),
+    fx(r'y-y_1=\tan\alpha\,(x-x_1)', 'Un punto y el ángulo de inclinación (α ≠ 90°)'),
+    fx(r'x=x_1', 'Recta vertical (pendiente no definida)'),
+])
+F_ANG = ('Ángulo entre dos rectas', [
+    fx(r'\theta=\alpha_2-\alpha_1', 'Ángulo medido de la recta 1 a la recta 2 (α₂ > α₁)'),
+    fx(r'\tan\theta=\dfrac{m_2-m_1}{1+m_1m_2},\quad m_1m_2\neq-1', 'En términos de las pendientes'),
+    fx(r'\tan(\alpha_2-\alpha_1)=\dfrac{\tan\alpha_2-\tan\alpha_1}{1+\tan\alpha_1\tan\alpha_2}', 'Tangente de una diferencia'),
+])
+F_PP = ('Paralelismo y perpendicularidad', [
+    fx(r'\ell_1\parallel\ell_2\iff m_1=m_2', 'Paralelas (θ = 0°)'),
+    fx(r'\ell_1\perp\ell_2\iff m_1m_2=-1\iff m_2=-\dfrac{1}{m_1}', 'Perpendiculares (θ = 90°)'),
+    fx(r'A_1B_2-A_2B_1=0\ \ (\parallel),\qquad A_1A_2+B_1B_2=0\ \ (\perp)', 'Con la forma general'),
+])
+F_FORMAS = ('Formas de la ecuación de la recta', [
+    fx(r'y=mx+b', 'Ordinaria o canónica: m pendiente, b ordenada al origen'),
+    fx(r'Ax+By+C=0', 'General (A y B no ambos cero)'),
+    fx(r'\dfrac{x}{a}+\dfrac{y}{b}=1', 'Simétrica: a y b intersecciones con los ejes (a, b ≠ 0)'),
+    fx(r'm=-\dfrac{A}{B},\qquad b=-\dfrac{C}{B},\qquad a=-\dfrac{C}{A}', 'De la general a las otras (B ≠ 0, A ≠ 0)'),
+])
+F_DPR = ('Distancias', [
+    fx(r'd(P,\ell)=\dfrac{|Ax_1+By_1+C|}{\sqrt{A^2+B^2}}', 'De P(x₁, y₁) a la recta Ax + By + C = 0'),
+    fx(r'd(\ell_1,\ell_2)=\dfrac{|C_2-C_1|}{\sqrt{A^2+B^2}}', 'Entre paralelas Ax + By + C₁ = 0 y Ax + By + C₂ = 0'),
+    fx(r'G=\left(\dfrac{x_1+x_2+x_3}{3},\ \dfrac{y_1+y_2+y_3}{3}\right)', 'Baricentro (corte de las medianas)'),
+])
+
+
+def p31():
+    b = (setdef(r'\{P_1,P_2\}\ \ \text{o}\ \ \{P_1,m\}\ \ \text{o}\ \ \{P_1,\alpha\}\ \ \text{o}\ \ \{m,b\}\ \Longrightarrow\ \ell')
+         + st('Bosquejo histórico del estudio de las secciones cónicas')
+         + tarjetas(
+             tarjeta('ctx', 'De un problema griego a las órbitas', '<p class="mb-0">Menecmo encontró las cónicas al buscar dos medias proporcionales para <b>duplicar el cubo</b>; Apolonio de Perga las obtuvo todas de un solo cono y les dio los nombres de elipse, parábola e hipérbola; Kepler mostró que los planetas recorren elipses con el Sol en un foco; Fermat y Descartes las describieron con ecuaciones: las de primer grado son rectas y las de segundo grado, cónicas.</p>', mt('Menaechmus', 'Menaechmus') + ' · ' + mt('Apollonius', 'Apollonius of Perga')),
+             tarjeta('def', '¿Por qué «cónicas»?', '<p class="mb-0">Al cortar un cono doble con un plano que no pasa por el vértice se obtiene una <b>circunferencia</b> (plano perpendicular al eje), una <b>elipse</b>, una <b>parábola</b> (plano paralelo a una generatriz) o una <b>hipérbola</b> (el plano corta las dos hojas). La recta aparece cuando el plano pasa por el vértice y toca una generatriz.</p>', "O'Connor, J. J. y Robertson, E. F. " + enlace(MT + 'Curves/Ellipse/', '«Ellipse»') + ', <i>MacTutor Famous Curves</i>.'),
+         )
+         + lab_tl('lab-tl', 'Explora: línea de tiempo de las cónicas', 'Recorre las aportaciones que pide investigar el programa: Menecmo, Apolonio, Kepler, Descartes, Fermat, Euler y Gauss, entre otros. Pulsa un año o usa las flechas.')
+         + lab_sl('lab-cono', 'Explora: corta el cono con un plano', 'A la izquierda, vista lateral del cono doble y del plano de corte; a la derecha, la curva que resulta dibujada en el plano', vb='0 0 640 340', botones=[('play', '⏵ Girar el plano de 0° a 80°')],
+                  intro='Inclina el plano (ángulo β con la horizontal) y compáralo con la inclinación α de las generatrices. La excentricidad es ' + tex(r'e=\dfrac{\operatorname{sen}\beta}{\operatorname{sen}\alpha}') + ': ' + tex('e=0') + ' circunferencia, ' + tex('e<1') + ' elipse, ' + tex('e=1') + ' parábola, ' + tex('e>1') + ' hipérbola.')
+         + st('Elementos que determinan una recta y la recta como lugar geométrico')
+         + tarjetas(
+             tarjeta('def', 'Dos condiciones bastan', '<p class="mb-0">Una recta queda determinada por <b>dos puntos</b>, por <b>un punto y la pendiente</b> o por <b>un punto y el ángulo de inclinación</b> (y, como caso del anterior, por la pendiente y la ordenada al origen, que es el punto ' + tex('(0,b)') + ').</p>', os_('os21', '2.1 «Funciones lineales»')),
+             tarjeta('def', 'Lugar geométrico', '<p class="mb-0">La recta que pasa por ' + tex('P_1(x_1,y_1)') + ' con pendiente ' + tex('m') + ' es el conjunto de puntos ' + tex('P(x,y)') + ' tales que la pendiente de ' + tex(r'\overline{P_1P}') + ' es siempre ' + tex('m') + ': ' + tex(r'\dfrac{y-y_1}{x-x_1}=m') + '. Al quitar el denominador: ' + tex('y-y_1=m(x-x_1)') + '.</p>'),
+         )
+         + lab_sl('lab-lugar', 'Explora: la pendiente desde P₁ no cambia', 'Recta con un punto fijo P1 y un punto P que se mueve sobre ella; el triángulo de pendiente cambia de tamaño pero no de forma', vb='0 0 640 360', botones=[('play', '⏵ Mover P sobre la recta'), ('fuera', 'Probar un punto fuera de la recta', 1)])
+         + lab_sl('lab-mb', 'Explora: el papel de m y b en y = mx + b', 'Recta y igual a m x más b con su ordenada al origen y su triángulo de pendiente', vb='0 0 640 360', botones=[('fam-m', '⏵ Familia: cambia m', 1), ('fam-b', '⏵ Familia: cambia b', 1)])
+         + ejemplo('ej-recta', 'Ejemplo interactivo: ecuación de una recta dadas dos condiciones',
+                   '<b>Propuesta inicial:</b> la recta que pasa por ' + tex('P_1(-2,\\,-1)') + ' y ' + tex('P_2(4,\\,3)') + '. Elige otro par de condiciones; solo se usan los campos de la condición elegida. Acepta fracciones como 2/3.',
+                   [campo('modo', 'Condiciones', [('dp', 'Dos puntos'), ('pm', 'Un punto y la pendiente'), ('mb', 'Pendiente y ordenada al origen'), ('pa', 'Un punto y el ángulo de inclinación')], 'select', ancho='19rem'),
+                    campo('x1', 'x₁', '-2', ancho='4.5rem'), campo('y1', 'y₁', '-1', ancho='4.5rem'), campo('x2', 'x₂', '4', ancho='4.5rem'), campo('y2', 'y₂', '3', ancho='4.5rem'),
+                    campo('m', 'm', '2/3', ancho='4.5rem'), campo('b', 'b', '1', ancho='4.5rem'), campo('a', 'α (°)', '135', ancho='5rem')],
+                   svg('Recta obtenida con las condiciones dadas', '0 0 640 340'),
+                   ch=[('Punto y pendiente', {'modo': 'pm', 'x1': '3', 'y1': '-2', 'm': '-1/2'}), ('m y b', {'modo': 'mb', 'm': '3', 'b': '-4'}), ('Punto y 135°', {'modo': 'pa', 'x1': '1', 'y1': '2', 'a': '135'}), ('Vertical', {'modo': 'dp', 'x1': '2', 'y1': '-3', 'x2': '2', 'y2': '5'})], boton='Obtener la ecuación'))
+    cuerpo = (leccion('a1', '1. Cónicas y la recta', C1, '1', b, apr=1, small='Historia, elementos de la recta, lugar geométrico y ecuaciones', codigo='MAT3-U3-A01')
+              + ejercicios() + fuentes([PROG, mt('Menaechmus', 'Menaechmus'), mt('Apollonius', 'Apollonius of Perga'), mt('Hypatia', 'Hypatia of Alexandria'), mt('Kepler', 'Johannes Kepler'), mt('Fermat', 'Pierre de Fermat'), mt('Descartes', 'René Descartes'), mt('Euler', 'Leonhard Euler'), mt('Gauss', 'Carl Friedrich Gauss'),
+                                        "O'Connor, J. J. y Robertson, E. F. " + enlace(MT + 'HistTopics/Doubling_the_cube/', '«Doubling the cube»') + ', <i>MacTutor</i>.', os_('os21', '2.1 «Funciones lineales»'), os_('os22', '2.2 «Gráficos de funciones lineales»'), PLANTILLA]))
+    return pag(3, 1, 'bosquejo-historico-del-estudio-de-las-secciones-conicas', '3.1 Bosquejo histórico del estudio de las secciones cónicas y elementos que determinan una recta', 'y − y₁ = m(x − x₁)', 'y menos y uno igual a m por x menos x uno', cuerpo, [F_RECTA, F_PEND])
+
+
+def p32():
+    b = (setdef(r'\tan\theta=\dfrac{m_2-m_1}{1+m_1m_2}')
+         + st('Conceptos y descripciones formales')
+         + tarjetas(
+             tarjeta('def', 'Del ángulo de inclinación al ángulo de corte', '<p class="mb-0">Si dos rectas se cortan con inclinaciones ' + tex(r'\alpha_1<\alpha_2') + ', en el triángulo que forman con el eje ' + tex('x') + ' el ángulo exterior ' + tex(r'\alpha_2') + ' es la suma de los interiores no adyacentes: ' + tex(r'\alpha_2=\alpha_1+\theta') + '. Por eso ' + tex(r'\theta=\alpha_2-\alpha_1') + ' (ángulo que se gira, en sentido contrario a las manecillas, de la recta 1 a la recta 2).</p>'),
+             tarjeta('def', 'En términos de las pendientes', '<p class="mb-0">Con la tangente de una diferencia y ' + tex(r'm=\tan\alpha') + ': ' + tex(r'\tan\theta=\dfrac{\tan\alpha_2-\tan\alpha_1}{1+\tan\alpha_1\tan\alpha_2}=\dfrac{m_2-m_1}{1+m_1m_2}') + '. Las rectas forman dos ángulos suplementarios: ' + tex(r'\theta') + ' y ' + tex(r'180^\circ-\theta') + '. Si ' + tex('1+m_1m_2=0') + ' el ángulo es de 90°.</p>'),
+         )
+         + lab_sl('lab-ang', 'Explora: dos rectas que se cortan (animación: trasladar el origen al punto de corte)', 'Dos rectas con sus ángulos de inclinación y el ángulo theta entre ellas', vb='0 0 640 380', botones=[('play', '⏵ Trasladar el origen al punto de corte')])
+         + ejemplo('ej-ang', 'Ejemplo interactivo: ángulo entre dos rectas a partir de sus pendientes',
+                   '<b>Propuesta inicial:</b> ' + tex(r'm_1=\tfrac12') + ' y ' + tex('m_2=3') + '. Acepta fracciones.',
+                   [campo('m1', 'm₁', '1/2', ancho='6rem'), campo('m2', 'm₂', '3', ancho='6rem')],
+                   svg('Las dos rectas y el ángulo entre ellas', '0 0 640 340'), ch=[('m₁ = −2, m₂ = 1', {'m1': '-2', 'm2': '1'}), ('m₁ = 2/3, m₂ = −3/2', {'m1': '2/3', 'm2': '-3/2'}), ('m₁ = 0, m₂ = −1', {'m1': '0', 'm2': '-1'})], boton='Calcular')
+         + ejemplo('ej-triang', 'Ejemplo interactivo: ángulos interiores de un triángulo con pendientes',
+                   '<b>Propuesta inicial:</b> ' + tex('A(-2,-1),\\ B(5,1),\\ C(1,5)') + '. Se calcula cada ángulo con las pendientes de sus lados y se verifica que suman 180°.',
+                   [campo('ax', 'Aₓ', '-2', ancho='4.5rem'), campo('ay', 'A_y', '-1', ancho='4.5rem'), campo('bx', 'Bₓ', '5', ancho='4.5rem'), campo('by', 'B_y', '1', ancho='4.5rem'), campo('cx', 'Cₓ', '1', ancho='4.5rem'), campo('cy', 'C_y', '5', ancho='4.5rem')],
+                   svg('Triángulo con sus ángulos interiores', '0 0 640 340'), ch=[('(0,0) (6,0) (2,4)', {'ax': '0', 'ay': '0', 'bx': '6', 'by': '0', 'cx': '2', 'cy': '4'})], boton='Calcular'))
+    cuerpo = (leccion('a2', '2. Ángulo entre dos rectas', C1, '2', b, apr=2, small='De las inclinaciones a las pendientes', codigo='MAT3-U3-A02')
+              + ejercicios() + fuentes([PROG, os_('os22', '2.2 «Gráficos de funciones lineales»'), os_('os71', '7.1 (identidades trigonométricas)'), PLANTILLA]))
+    return pag(3, 2, 'angulo-entre-dos-rectas-en-terminos-de-sus-pendientes', '3.2 Ángulo entre dos rectas en términos de sus pendientes', tex(r'\tan\theta=\dfrac{m_2-m_1}{1+m_1m_2}'), 'tangente de theta igual a m2 menos m1 entre 1 más m1 m2', cuerpo, [F_ANG, F_PEND])
+
+
+def p33():
+    b3 = (setdef(r'\ell_1\parallel\ell_2\iff m_1=m_2,\qquad \ell_1\perp\ell_2\iff m_1m_2=-1')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Casos extremos de la fórmula del ángulo', '<p class="mb-0">En ' + tex(r'\tan\theta=\dfrac{m_2-m_1}{1+m_1m_2}') + ': si ' + tex(r'\theta=0^\circ') + ' el numerador es 0, así que ' + tex('m_1=m_2') + ' (<b>paralelas</b>). Si ' + tex(r'\theta=90^\circ') + ' la tangente no está definida, así que el denominador es 0: ' + tex('m_1m_2=-1') + ' (<b>perpendiculares</b>).</p>', os_('os22', '2.2 «Gráficos de funciones lineales»') + ' (rectas paralelas y perpendiculares).'),
+              tarjeta('alerta', 'Rectas verticales y horizontales', '<p class="mb-0">Una recta vertical no tiene pendiente: es paralela a otra vertical y perpendicular a cualquier horizontal (' + tex('m=0') + '). Con la forma general no hay excepciones: ' + tex(r'A_1B_2-A_2B_1=0') + ' (paralelas o coincidentes) y ' + tex('A_1A_2+B_1B_2=0') + ' (perpendiculares).</p>'),
+          )
+          + lab_sl('lab-giro', 'Explora: gira una recta 90° (animación)', 'Recta con su triángulo de pendiente que gira 90 grados alrededor de un punto; el triángulo girado da la pendiente perpendicular', vb='0 0 640 360', botones=[('play', '⏵ Girar 90°')])
+          + ejemplo('ej-clasif', 'Ejemplo interactivo: ¿paralelas, perpendiculares o ninguna?',
+                    '<b>Propuesta inicial:</b> ' + tex('2x-3y+6=0') + ' y ' + tex('3x+2y-4=0') + ' (forma general ' + tex('Ax+By+C=0') + ').',
+                    [campo('a1', 'A₁', '2', ancho='4.5rem'), campo('b1', 'B₁', '-3', ancho='4.5rem'), campo('c1', 'C₁', '6', ancho='4.5rem'), campo('a2', 'A₂', '3', ancho='4.5rem'), campo('b2', 'B₂', '2', ancho='4.5rem'), campo('c2', 'C₂', '-4', ancho='4.5rem')],
+                    svg('Las dos rectas', '0 0 640 340'), ch=[('Paralelas', {'a1': '1', 'b1': '2', 'c1': '-4', 'a2': '2', 'b2': '4', 'c2': '6'}), ('Ninguna', {'a1': '1', 'b1': '-1', 'c1': '0', 'a2': '2', 'b2': '1', 'c2': '-3'}), ('Coincidentes', {'a1': '1', 'b1': '2', 'c1': '-4', 'a2': '3', 'b2': '6', 'c2': '-12'})], boton='Clasificar'))
+    b4 = (setdef(r'\ell\parallel:\ y-y_0=m(x-x_0),\qquad \ell\perp:\ y-y_0=-\dfrac{1}{m}(x-x_0)')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Método', '<p class="mb-0">(1) Obtén la pendiente ' + tex('m') + ' de la recta dada (' + tex(r'm=-\tfrac{A}{B}') + ' si está en forma general). (2) La paralela usa ' + tex('m') + ' y la perpendicular ' + tex(r'-\tfrac{1}{m}') + '. (3) Usa la forma punto-pendiente con el punto dado.</p>'),
+              tarjeta('ctx', 'Rectas notables', '<p class="mb-0">La <b>mediatriz</b> de un lado es perpendicular a él por su punto medio; la <b>altura</b> es perpendicular a un lado por el vértice opuesto. Las tres se estudian en 3.5.</p>'),
+          )
+          + lab_sl('lab-parper', 'Explora: arrastra el punto P', 'Recta dada, punto P arrastrable y las rectas paralela y perpendicular que pasan por P', vb='0 0 640 360')
+          + ejemplo('ej-parper', 'Ejemplo interactivo: paralela y perpendicular por un punto',
+                    '<b>Propuesta inicial:</b> la recta ' + tex('3x-4y+8=0') + ' y el punto ' + tex('P(2,\\,-1)') + '.',
+                    [campo('A', 'A', '3', ancho='4.5rem'), campo('B', 'B', '-4', ancho='4.5rem'), campo('C', 'C', '8', ancho='4.5rem'), campo('x0', 'x₀', '2', ancho='4.5rem'), campo('y0', 'y₀', '-1', ancho='4.5rem')],
+                    svg('Recta dada, paralela y perpendicular', '0 0 640 340'), ch=[('y = 2x + 1 por (0, 4)', {'A': '2', 'B': '-1', 'C': '1', 'x0': '0', 'y0': '4'}), ('Horizontal y = 3 por (1, −2)', {'A': '0', 'B': '1', 'C': '-3', 'x0': '1', 'y0': '-2'})], boton='Obtener'))
+    cuerpo = (leccion('a3', '3. Identificar', C1, '3', b3, apr=3, small='Paralelas, perpendiculares o ninguna', codigo='MAT3-U3-A03')
+              + leccion('a4', '4. Construir', C2, '4', b4, apr=4, small='Rectas paralelas o perpendiculares a otra dada', codigo='MAT3-U3-A04')
+              + ejercicios() + fuentes([PROG, os_('os22', '2.2 «Gráficos de funciones lineales»'), PLANTILLA]))
+    return pag(3, 3, 'condiciones-y-relaciones-de-paralelismo-y-perpendicularidad', '3.3 Condiciones y relaciones de paralelismo y perpendicularidad', 'm₁ = m₂ · m₁m₂ = −1', 'm1 igual a m2; m1 por m2 igual a menos uno', cuerpo, [F_PP, F_ANG])
+
+
+def p34():
+    b5 = (setdef(r'y=mx+b\qquad Ax+By+C=0\qquad \dfrac{x}{a}+\dfrac{y}{b}=1')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Qué dice cada forma', tabla(['Forma', 'Ecuación', 'Se lee directamente'], [['Ordinaria o canónica', tex('y=mx+b'), 'Pendiente ' + tex('m') + ' y ordenada al origen ' + tex('b')], ['General', tex('Ax+By+C=0'), 'Sirve para toda recta (también ' + tex('x=k') + '); para distancias y sistemas'], ['Simétrica', tex(r'\dfrac{x}{a}+\dfrac{y}{b}=1'), 'Intersecciones ' + tex('(a,0)') + ' y ' + tex('(0,b)') + ' con los ejes']]), os_('os21', '2.1 «Funciones lineales»')),
+              tarjeta('alerta', 'Restricciones', '<p class="mb-0">La forma ordinaria no existe para rectas verticales (' + tex('B=0') + '). La simétrica no existe si la recta pasa por el origen (' + tex('C=0') + ') o es paralela a un eje (' + tex('A=0') + ' o ' + tex('B=0') + ').</p>'),
+          )
+          + lab_sl('lab-formas', 'Explora: mueve A, B y C y mira las tres formas a la vez', 'Recta de la forma general con sus intersecciones con los ejes y su pendiente', vb='0 0 640 360'))
+    b6 = (setdef(r'm=-\dfrac{A}{B},\quad b=-\dfrac{C}{B},\quad a=-\dfrac{C}{A}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Transitar entre formas', '<ul class="mb-0"><li><b>General → ordinaria:</b> despeja ' + tex('y') + ': ' + tex(r'y=-\tfrac{A}{B}x-\tfrac{C}{B}') + '.</li><li><b>General → simétrica:</b> pasa ' + tex('C') + ' al otro lado y divide entre ' + tex('-C') + '.</li><li><b>Ordinaria o simétrica → general:</b> quita denominadores y pasa todo a un miembro.</li></ul>'),
+              tarjeta('ctx', 'De la gráfica a la ecuación', '<p class="mb-0">Si en la gráfica lees dónde corta la recta a los ejes, la forma simétrica es inmediata. Si lees un punto y la inclinación, usa la forma punto-pendiente.</p>'),
+          )
+          + ejemplo('ej-formas', 'Ejemplo interactivo: de una forma a las otras dos',
+                    '<b>Propuesta inicial:</b> la recta general ' + tex('3x+4y-12=0') + '. Elige la forma de partida; solo se usan sus campos. Acepta fracciones.',
+                    [campo('origen', 'Forma de partida', [('gen', 'General: A, B, C'), ('ord', 'Ordinaria: m, b'), ('sim', 'Simétrica: a, b')], 'select', ancho='14rem'),
+                     campo('A', 'A', '3', ancho='4.5rem'), campo('B', 'B', '4', ancho='4.5rem'), campo('C', 'C', '-12', ancho='4.5rem'),
+                     campo('m', 'm', '-2/3', ancho='4.5rem'), campo('b', 'b (ordinaria)', '2', ancho='6rem'), campo('sa', 'a (simétrica)', '5', ancho='6rem'), campo('sb', 'b (simétrica)', '-2', ancho='6rem')],
+                    svg('Recta con sus intersecciones', '0 0 640 340'), ch=[('Ordinaria y = −2/3 x + 2', {'origen': 'ord', 'm': '-2/3', 'b': '2'}), ('Simétrica x/5 + y/(−2) = 1', {'origen': 'sim', 'sa': '5', 'sb': '-2'}), ('Vertical 2x − 6 = 0', {'origen': 'gen', 'A': '2', 'B': '0', 'C': '-6'})], boton='Transformar'))
+    cuerpo = (leccion('a5', '5. Estructura de cada forma', C1, '5', b5, apr=5, small='Ordinaria, general y simétrica', codigo='MAT3-U3-A05')
+              + leccion('a6', '6. Transitar entre formas', C2, '6', b6, apr=6, small='Despejar, dividir y quitar denominadores', codigo='MAT3-U3-A06')
+              + ejercicios() + fuentes([PROG, os_('os21', '2.1 «Funciones lineales»'), os_('os22', '2.2 «Gráficos de funciones lineales»'), PLANTILLA]))
+    return pag(3, 4, 'ecuacion-de-la-recta', '3.4 Ecuación de la recta', 'Ax + By + C = 0', 'A x más B y más C igual a cero', cuerpo, [F_FORMAS])
+
+
+def p35():
+    b7 = (setdef(r'd=\dfrac{|Ax_1+By_1+C|}{\sqrt{A^2+B^2}}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'La distancia es la perpendicular', '<p class="mb-0">La distancia de ' + tex('P(x_1,y_1)') + ' a la recta ' + tex(r'\ell') + ' es la longitud del segmento perpendicular de ' + tex('P') + ' a ' + tex(r'\ell') + ' (el más corto). Se obtiene: (1) la perpendicular por ' + tex('P') + '; (2) su intersección ' + tex('Q') + ' con ' + tex(r'\ell') + '; (3) ' + tex('d(P,Q)') + '. Al hacerlo en general resulta la fórmula de arriba.</p>'),
+              tarjeta('def', 'Entre paralelas', '<p class="mb-0">Escribe las paralelas con los mismos ' + tex('A') + ' y ' + tex('B') + ': ' + tex('Ax+By+C_1=0') + ' y ' + tex('Ax+By+C_2=0') + '. Toma un punto de una y mide su distancia a la otra: ' + tex(r'd=\dfrac{|C_2-C_1|}{\sqrt{A^2+B^2}}') + '.</p>'),
+          )
+          + lab_sl('lab-dpr', 'Explora: arrastra P y mira bajar la perpendicular (animación)', 'Recta, punto P arrastrable, la perpendicular de P a la recta y su pie Q', vb='0 0 640 360', botones=[('play', '⏵ Bajar la perpendicular')])
+          + ejemplo('ej-dpr', 'Ejemplo interactivo: distancia de un punto a una recta',
+                    '<b>Propuesta inicial:</b> ' + tex('P(5,\\,6)') + ' y ' + tex('3x+4y-4=0') + '.',
+                    [campo('A', 'A', '3', ancho='4.5rem'), campo('B', 'B', '4', ancho='4.5rem'), campo('C', 'C', '-4', ancho='4.5rem'), campo('x1', 'x₁', '5', ancho='4.5rem'), campo('y1', 'y₁', '6', ancho='4.5rem')],
+                    svg('Distancia de P a la recta', '0 0 640 340'), ch=[('(1, 1) a x − y + 3 = 0', {'A': '1', 'B': '-1', 'C': '3', 'x1': '1', 'y1': '1'}), ('(0, 0) a 5x + 12y − 26 = 0', {'A': '5', 'B': '12', 'C': '-26', 'x1': '0', 'y1': '0'})], boton='Calcular')
+          + ejemplo('ej-paral', 'Ejemplo interactivo: distancia entre dos rectas paralelas',
+                    '<b>Propuesta inicial:</b> ' + tex('2x-y+3=0') + ' y ' + tex('4x-2y-8=0') + '. Si los coeficientes son proporcionales, se igualan primero.',
+                    [campo('a1', 'A₁', '2', ancho='4.5rem'), campo('b1', 'B₁', '-1', ancho='4.5rem'), campo('c1', 'C₁', '3', ancho='4.5rem'), campo('a2', 'A₂', '4', ancho='4.5rem'), campo('b2', 'B₂', '-2', ancho='4.5rem'), campo('c2', 'C₂', '-8', ancho='4.5rem')],
+                    svg('Dos rectas paralelas y la distancia entre ellas', '0 0 640 340'), boton='Calcular'))
+    b8 = (setdef(r'\text{Circuncentro}\ \cap\ \text{mediatrices},\quad \text{Baricentro}\ \cap\ \text{medianas},\quad \text{Ortocentro}\ \cap\ \text{alturas}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Rectas notables del triángulo', tabla(['Recta', 'Pasa por', 'Dirección', 'Se cortan en'], [['Mediatriz', 'Punto medio de un lado', 'Perpendicular al lado', '<b>Circuncentro</b> (centro de la circunferencia que pasa por los vértices)'], ['Mediana', 'Un vértice y el punto medio del lado opuesto', 'La de esos dos puntos', '<b>Baricentro</b> ' + tex('G') + ' (a 2/3 de cada mediana desde el vértice)'], ['Altura', 'Un vértice', 'Perpendicular al lado opuesto', '<b>Ortocentro</b>']])),
+              tarjeta('ctx', 'Modelos lineales: predecir con una recta', '<p class="mb-0">Si unos datos crecen a ritmo casi constante, la recta por dos de ellos es un modelo: la pendiente es la <b>razón de cambio</b> (unidades por año) y la ecuación permite <b>estimar</b> valores futuros. El programa sugiere datos como la concentración de CO₂ en la atmósfera. Todo modelo tiene límites: hay que compararlo con los datos reales.</p>', NOAA),
+          )
+          + ejemplo('ej-notables', 'Ejemplo interactivo: rectas notables de un triángulo y su punto de corte',
+                    '<b>Propuesta inicial:</b> ' + tex('A(-4,-2),\\ B(6,0),\\ C(0,6)') + ' y sus <b>alturas</b>.',
+                    [campo('tipo', 'Rectas', [('alt', 'Alturas → ortocentro'), ('med', 'Medianas → baricentro'), ('mtz', 'Mediatrices → circuncentro')], 'select', ancho='16rem'),
+                     campo('ax', 'Aₓ', '-4', ancho='4.5rem'), campo('ay', 'A_y', '-2', ancho='4.5rem'), campo('bx', 'Bₓ', '6', ancho='4.5rem'), campo('by', 'B_y', '0', ancho='4.5rem'), campo('cx', 'Cₓ', '0', ancho='4.5rem'), campo('cy', 'C_y', '6', ancho='4.5rem')],
+                    svg('Triángulo con tres rectas notables y su punto de corte', '0 0 640 360'), ch=[('Medianas', {'tipo': 'med'}), ('Mediatrices', {'tipo': 'mtz'})], boton='Trazar')
+          + ejemplo('ej-co2', 'Ejemplo interactivo: modelo lineal del CO₂ en Mauna Loa (datos de NOAA)',
+                    '<b>Propuesta inicial:</b> la recta por los promedios anuales de 2000 (369.71 ppm) y 2020 (414.21 ppm), para estimar 2030. Elige otros dos años y compara con los datos.',
+                    [campo('t1', 'Año 1', [(str(a), str(a)) for a in (1960, 1970, 1980, 1990, 2000, 2010, 2020)], 'select', ancho='7rem'),
+                     campo('t2', 'Año 2', [(str(a), str(a)) for a in (2020, 2010, 2000, 1990, 1980, 1970, 1960)], 'select', ancho='7rem'),
+                     campo('tp', 'Año a estimar', '2030', ancho='7rem')],
+                    svg('Datos de CO₂ y recta del modelo', '0 0 640 340'), ch=[('1960 y 2020', {'t1': '1960', 't2': '2020', 'tp': '2030'}), ('1960 y 1980', {'t1': '1960', 't2': '1980', 'tp': '2020'})], boton='Modelar'))
+    cuerpo = (leccion('a7', '7. Distancia punto-recta', C1, '7', b7, apr=7, small='La perpendicular es el camino más corto', codigo='MAT3-U3-A07')
+              + leccion('a8', '8. Problemas', C2, '8', b8, apr=8, small='Rectas notables del triángulo y modelos lineales', codigo='MAT3-U3-A08')
+              + ejercicios() + fuentes([PROG, os_('os23', '2.3 «Modelado con funciones lineales»'), os_('os22', '2.2 «Gráficos de funciones lineales»'), NOAA, PLANTILLA]))
+    return pag(3, 5, 'distancia-de-una-recta-a-un-punto', '3.5 Distancia de una recta a un punto', tex(r'd=\dfrac{|Ax_1+By_1+C|}{\sqrt{A^2+B^2}}'), 'd igual a valor absoluto de A x1 más B y1 más C entre raíz de A cuadrada más B cuadrada', cuerpo, [F_DPR, F_FORMAS])
+
+
+PAGINAS += [p31, p32, p33, p34, p35]
+
+# =============================================================== UNIDAD 4 · La parábola y su ecuación cartesiana
+U['os93'] = OS + '9-3-sistemas-de-ecuaciones-e-inecuaciones-no-lineales-dos-variables'
+OS103 = os_('os103', '10.3 «La parábola»')
+F_PAR = ('Parábola: definición y forma ordinaria', [
+    fx(r'd(P,F)=d(P,\text{directriz})', 'Definición como lugar geométrico'),
+    fx(r'(x-h)^2=4p\,(y-k)', 'Eje vertical: abre hacia arriba si p > 0, hacia abajo si p < 0'),
+    fx(r'(y-k)^2=4p\,(x-h)', 'Eje horizontal: abre a la derecha si p > 0, a la izquierda si p < 0'),
+    fx(r'x^2=4py,\qquad y^2=4px', 'Vértice en el origen'),
+])
+F_ELEM = ('Elementos (eje vertical; en el horizontal se intercambian los papeles de x y y)', [
+    fx(r'V(h,k),\qquad F(h,\ k+p)', 'Vértice y foco'),
+    fx(r'y=k-p,\qquad x=h', 'Directriz y eje de simetría'),
+    fx(r'LR=|4p|,\quad \text{extremos }(h\pm2p,\ k+p)', 'Lado recto'),
+    fx(r'|p|=d(V,F)=d(V,\text{directriz})', 'Distancia focal'),
+])
+F_PARGEN = ('Forma general', [
+    fx(r'x^2+Dx+Ey+F=0', 'Eje vertical (E ≠ 0)'),
+    fx(r'y^2+Dx+Ey+F=0', 'Eje horizontal (D ≠ 0)'),
+    fx(r'D=-2h,\quad E=-4p,\quad F=h^2+4pk', 'De la ordinaria vertical a la general'),
+    fx(r'x^2+Dx=\left(x+\dfrac{D}{2}\right)^2-\dfrac{D^2}{4}', 'Completar el cuadrado'),
+])
+F_SIST = ('Sistemas no lineales 2×2', [
+    fx(r'\text{Sustitución: despeja una variable y sustitúyela en la otra ecuación}', 'Método general'),
+    fx(r'ax^2+bx+c=0\ \Rightarrow\ x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}', 'Fórmula general'),
+    fx(r'\Delta>0:\ 2\ \text{puntos};\quad \Delta=0:\ 1\ (\text{tangente});\quad \Delta<0:\ 0', 'Discriminante (recta y parábola)'),
+])
+
+
+def p41():
+    b1 = (setdef(r'd(P,F)=d(P,\ell)')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Parábola', '<p class="mb-0">Es el lugar geométrico de los puntos del plano que están a la <b>misma distancia</b> de un punto fijo, el <b>foco</b> ' + tex('F') + ', y de una recta fija, la <b>directriz</b> ' + tex(r'\ell') + ' (el foco no está en la directriz).</p>', OS103),
+              tarjeta('def', 'Sus elementos', '<ul class="mb-0"><li><b>Eje de simetría:</b> la recta por el foco perpendicular a la directriz.</li><li><b>Vértice</b> ' + tex('V') + ': punto medio entre el foco y la directriz.</li><li><b>Distancia focal</b> ' + tex('|p|') + ' de ' + tex('V') + ' a ' + tex('F') + '.</li><li><b>Lado recto:</b> la cuerda por el foco perpendicular al eje; mide ' + tex('|4p|') + '.</li></ul>'),
+          )
+          + lab_sl('lab-doblado', 'Explora: doblado de papel (animación)', 'Doblado de papel: cada pliegue lleva un punto de la directriz al foco; los pliegues envuelven una parábola', vb='0 0 640 360', botones=[('play', '⏵ Doblar el papel')],
+                   intro='En una hoja se marca una recta (la directriz) y un punto (el foco). Se dobla la hoja para que un punto ' + tex('D') + ' de la recta caiga sobre el foco y se repite con muchos puntos. Cada pliegue es la mediatriz de ' + tex(r'\overline{DF}') + ' y toca la parábola en un punto ' + tex('P') + ' con ' + tex('PF=PD') + '.'))
+    b2 = (setdef(r"P(h+t,\ y)\in\mathcal{P}\iff P'(h-t,\ y)\in\mathcal{P}")
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Simetría', '<p class="mb-0">El eje de simetría divide a la parábola en dos ramas iguales: si ' + tex('P') + ' está en la curva, su reflejo ' + tex("P'") + ' respecto al eje también, porque está a la misma distancia del foco (que está en el eje) y de la directriz (perpendicular al eje).</p>'),
+              tarjeta('ctx', 'Para graficar', '<p class="mb-0">Basta calcular puntos de un lado del eje: los del otro lado se obtienen reflejando. Los extremos del lado recto son un par de puntos simétricos fáciles de ubicar.</p>'),
+          )
+          + lab_sl('lab-sim', 'Explora: mueve P sobre la parábola', 'Parábola con foco, directriz, un punto P, su simétrico y las distancias iguales al foco y a la directriz', vb='0 0 640 360'))
+    b3 = (setdef(r'PF=PD\quad\text{para todo punto }P\text{ de la curva}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'De la observación a la definición', '<p class="mb-0">En el doblado y en el laboratorio, todos los puntos generados cumplen ' + tex('PF=PD') + '. Por inducción se propone la propiedad y después se usa como definición: un punto pertenece a la parábola si y solo si equidista del foco y de la directriz.</p>'),
+              tarjeta('alerta', 'Cómo verificar', '<p class="mb-0">Calcula ' + tex('PF') + ' con la fórmula de la distancia y ' + tex('PD') + ' como distancia a una recta horizontal ' + tex('|y-c|') + ' o vertical ' + tex('|x-c|') + '. Si son iguales, el punto pertenece.</p>'),
+          )
+          + ejemplo('ej-pert', 'Ejemplo interactivo: ¿el punto equidista del foco y de la directriz?',
+                    '<b>Propuesta inicial:</b> foco ' + tex('F(0,\\,2)') + ', directriz ' + tex('y=-2') + ' y el punto ' + tex('P(4,\\,2)') + '.',
+                    [campo('dir', 'Directriz', [('h', 'Horizontal: y = c'), ('v', 'Vertical: x = c')], 'select', ancho='13rem'), campo('c', 'c', '-2', ancho='5rem'),
+                     campo('fx', 'Fₓ', '0', ancho='5rem'), campo('fy', 'F_y', '2', ancho='5rem'), campo('px', 'Pₓ', '4', ancho='5rem'), campo('py', 'P_y', '2', ancho='5rem')],
+                    svg('Foco, directriz y el punto P con sus dos distancias', '0 0 640 340'), ch=[('P(6, 4.5)', {'px': '6', 'py': '4.5'}), ('P(3, 1)', {'px': '3', 'py': '1'}), ('Directriz x = −1, F(3, 0), P(3, 4)', {'dir': 'v', 'c': '-1', 'fx': '3', 'fy': '0', 'px': '3', 'py': '4'})], boton='Verificar'))
+    cuerpo = (leccion('a1', '1. Elementos', C1, '1', b1, apr=1, small='Foco, directriz, eje, vértice y lado recto', codigo='MAT3-U4-A01')
+              + leccion('a2', '2. Simetría', C2, '2', b2, apr=2, small='Dos ramas iguales', codigo='MAT3-U4-A02')
+              + leccion('a3', '3. Lugar geométrico', C3, '3', b3, apr=3, small='La propiedad PF = PD', codigo='MAT3-U4-A03')
+              + ejercicios() + fuentes([PROG, OS103, mt('Apollonius', 'Apollonius of Perga'), PLANTILLA]))
+    return pag(4, 1, 'la-parabola-como-lugar-geometrico', '4.1 La parábola como lugar geométrico', 'PF = Pd', 'distancia de P al foco igual a distancia de P a la directriz', cuerpo, [F_PAR, F_ELEM])
+
+
+def p42():
+    b4 = (setdef(r'\sqrt{x^2+(y-p)^2}=|y+p|\ \Longrightarrow\ x^2=4py')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Deducción (vértice en el origen, eje vertical)', '<p class="mb-0">Con ' + tex('F(0,p)') + ' y directriz ' + tex('y=-p') + ': ' + tex(r'\sqrt{x^2+(y-p)^2}=|y+p|') + '. Elevando al cuadrado, ' + tex('x^2+y^2-2py+p^2=y^2+2py+p^2') + ', así que ' + tex('x^2=4py') + '. Con eje horizontal (' + tex('F(p,0)') + ', directriz ' + tex('x=-p') + ') resulta ' + tex('y^2=4px') + '.</p>', OS103),
+              tarjeta('ctx', 'El signo de p', '<p class="mb-0">Si ' + tex('p>0') + ' la parábola abre hacia el foco que está arriba (o a la derecha); si ' + tex('p<0') + ', hacia abajo (o a la izquierda).</p>'),
+          )
+          + ejemplo('ej-ded', 'Ejemplo interactivo: deduce la ecuación desde PF = Pd',
+                    '<b>Propuesta inicial:</b> vértice en el origen, eje vertical y ' + tex('p=2') + '. Cambia el vértice para el caso fuera del origen.',
+                    [campo('eje', 'Eje', [('v', 'Vertical'), ('h', 'Horizontal')], 'select', ancho='9rem'), campo('h', 'h', '0', ancho='5rem'), campo('k', 'k', '0', ancho='5rem'), campo('p', 'p', '2', ancho='5rem')],
+                    svg('Parábola deducida con foco y directriz', '0 0 640 340'), ch=[('V(3, −1), p = −1', {'eje': 'v', 'h': '3', 'k': '-1', 'p': '-1'}), ('Horizontal, V(0, 0), p = 3/2', {'eje': 'h', 'h': '0', 'k': '0', 'p': '3/2'})], boton='Deducir'))
+    b5 = (setdef(r'(x-h)^2=4p\,(y-k)\qquad (y-k)^2=4p\,(x-h)')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Vértice fuera del origen', '<p class="mb-0">Si el vértice es ' + tex('V(h,k)') + ', basta trasladar: donde había ' + tex('x') + ' se escribe ' + tex('x-h') + ' y donde había ' + tex('y') + ', ' + tex('y-k') + '. La forma no cambia; solo se mueve.</p>', OS103),
+          )
+          + lab_sl('lab-tras', 'Explora: traslada la parábola del origen a V(h, k) (animación)', 'Parábola que se traslada del origen al vértice V(h, k) mientras su ecuación cambia', vb='0 0 640 360', botones=[('play', '⏵ Trasladar')]))
+    b6 = (setdef(r'P(x_0,y_0)\in\mathcal{P}\iff (x_0-h)^2=4p\,(y_0-k)')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Pertenencia', '<p class="mb-0">Un punto pertenece a la parábola si y solo si sus coordenadas satisfacen la ecuación. Equivale a ' + tex('PF=Pd') + ', porque la ecuación salió de esa igualdad con pasos reversibles.</p>'),
+          )
+          + ejemplo('ej-pert2', 'Ejemplo interactivo: ¿el punto pertenece a la parábola?',
+                    '<b>Propuesta inicial:</b> ' + tex('(x-1)^2=8(y+2)') + ' (' + tex('h=1,\\ k=-2,\\ p=2') + ') y ' + tex('P(5,\\,0)') + '.',
+                    [campo('eje', 'Eje', [('v', 'Vertical'), ('h', 'Horizontal')], 'select', ancho='9rem'), campo('h', 'h', '1', ancho='5rem'), campo('k', 'k', '-2', ancho='5rem'), campo('p', 'p', '2', ancho='5rem'), campo('px', 'Pₓ', '5', ancho='5rem'), campo('py', 'P_y', '0', ancho='5rem')],
+                    svg('Parábola y el punto P', '0 0 640 340'), ch=[('P(−3, 0)', {'px': '-3', 'py': '0'}), ('P(3, 1)', {'px': '3', 'py': '1'})], boton='Verificar'))
+    cuerpo = (leccion('a4', '4. Vértice en el origen', C1, '4', b4, apr=4, small='De PF = Pd a x² = 4py', codigo='MAT3-U4-A04')
+              + leccion('a5', '5. Vértice fuera del origen', C2, '5', b5, apr=5, small='Traslación a V(h, k)', codigo='MAT3-U4-A05')
+              + leccion('a6', '6. Pertenencia', C3, '6', b6, apr=6, small='Si y solo si satisface la ecuación', codigo='MAT3-U4-A06')
+              + ejercicios() + fuentes([PROG, OS103, PLANTILLA]))
+    return pag(4, 2, 'ecuacion-ordinaria-de-la-parabola', '4.2 Ecuación ordinaria de la parábola', '(x − h)² = 4p(y − k)', 'x menos h al cuadrado igual a 4 p por y menos k', cuerpo, [F_PAR, F_ELEM])
+
+
+def p43():
+    b7 = (setdef(r'V(h,k),\ F,\ \text{directriz},\ \text{eje},\ LR=|4p|')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Interpretación de h, k y p', tabla(['Ecuación', 'Abre hacia', 'Foco', 'Directriz', 'Eje'], [
+                  [tex('(x-h)^2=4p(y-k)'), 'arriba (p > 0) o abajo (p < 0)', tex('(h,\\ k+p)'), tex('y=k-p'), tex('x=h')],
+                  [tex('(y-k)^2=4p(x-h)'), 'derecha (p > 0) o izquierda (p < 0)', tex('(h+p,\\ k)'), tex('x=h-p'), tex('y=k')]]), OS103),
+              tarjeta('def', 'Dos datos bastan', '<p class="mb-0">Foco y vértice, vértice y directriz, foco y directriz, o los extremos del lado recto y el vértice determinan ' + tex('h') + ', ' + tex('k') + ', ' + tex('p') + ' y la orientación. Primero se hace un <b>bosquejo</b> para decidir hacia dónde abre.</p>'),
+          )
+          + lab_sl('lab-elem', 'Explora: cambia h, k, p y el eje', 'Parábola con vértice, foco, directriz, eje y lado recto', vb='0 0 640 360',
+                   extra='<div class="d-flex flex-wrap gap-2 mt-2 sel-eje" role="group" aria-label="Orientación del eje"><button type="button" class="btn-lab" data-eje="v" aria-pressed="true">Eje vertical</button><button type="button" class="btn-lab btn-lab--sec" data-eje="h" aria-pressed="false">Eje horizontal</button></div>')
+          + ejemplo('ej-dos', 'Ejemplo interactivo: de dos datos a la ecuación ordinaria',
+                    '<b>Propuesta inicial:</b> foco ' + tex('F(2,\\,3)') + ' y vértice ' + tex('V(2,\\,1)') + '. Elige el par de datos; solo se usan sus campos.',
+                    [campo('tipo', 'Datos', [('fv', 'Foco (1) y vértice (2)'), ('vd', 'Vértice (1) y directriz'), ('fd', 'Foco (1) y directriz'), ('lrv', 'Extremos del lado recto (1 y 2) y vértice (3)')], 'select', ancho='22rem'),
+                     campo('x1', 'x₁', '2', ancho='4.5rem'), campo('y1', 'y₁', '3', ancho='4.5rem'), campo('x2', 'x₂', '2', ancho='4.5rem'), campo('y2', 'y₂', '1', ancho='4.5rem'), campo('x3', 'x₃', '0', ancho='4.5rem'), campo('y3', 'y₃', '0', ancho='4.5rem'),
+                     campo('dir', 'Directriz', [('h', 'y = c'), ('v', 'x = c')], 'select', ancho='7rem'), campo('c', 'c', '-1', ancho='4.5rem')],
+                    svg('Bosquejo de la parábola con sus elementos', '0 0 640 340'),
+                    ch=[('V(−1, 2), directriz x = 1', {'tipo': 'vd', 'x1': '-1', 'y1': '2', 'dir': 'v', 'c': '1'}), ('F(0, −3), directriz y = 3', {'tipo': 'fd', 'x1': '0', 'y1': '-3', 'dir': 'h', 'c': '3'}), ('LR (−2, 3), (6, 3); V(2, 1)', {'tipo': 'lrv', 'x1': '-2', 'y1': '3', 'x2': '6', 'y2': '3', 'x3': '2', 'y3': '1'})], boton='Obtener'))
+    b8 = (setdef(r'(x-h)^2=4p(y-k)\ \Longrightarrow\ x^2+Dx+Ey+F=0')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'Desarrolla e iguala a cero', '<p class="mb-0">' + tex('(x-h)^2=4p(y-k)') + ' se desarrolla: ' + tex('x^2-2hx+h^2=4py-4pk') + '. Pasando todo a un miembro: ' + tex('x^2-2hx-4py+h^2+4pk=0') + ', es decir ' + tex('D=-2h,\\ E=-4p,\\ F=h^2+4pk') + '.</p>'),
+          )
+          + ejemplo('ej-gen', 'Ejemplo interactivo: de la ecuación ordinaria a la general',
+                    '<b>Propuesta inicial:</b> ' + tex('(x-2)^2=8(y-1)') + '.',
+                    [campo('eje', 'Eje', [('v', 'Vertical: (x − h)² = 4p(y − k)'), ('h', 'Horizontal: (y − k)² = 4p(x − h)')], 'select', ancho='19rem'), campo('h', 'h', '2', ancho='5rem'), campo('k', 'k', '1', ancho='5rem'), campo('p', 'p', '2', ancho='5rem')],
+                    svg('Parábola con su ecuación general', '0 0 640 320'), ch=[('(y + 1)² = −6(x − 3)', {'eje': 'h', 'h': '3', 'k': '-1', 'p': '-3/2'})], boton='Desarrollar'))
+    cuerpo = (leccion('a7', '7. Elementos y ecuación', C1, '7', b7, apr=7, small='De dos datos al bosquejo y a la ecuación', codigo='MAT3-U4-A07')
+              + leccion('a8', '8. Forma general', C2, '8', b8, apr=8, small='Desarrollar el binomio', codigo='MAT3-U4-A08')
+              + ejercicios() + fuentes([PROG, OS103, PLANTILLA]))
+    return pag(4, 3, 'vertice-eje-de-simetria-foco-directriz-y-lado-recto', '4.3 Vértice, eje de simetría, foco, directriz y lado recto', 'V(h, k) · F · LR = |4p|', 'vértice h k, foco, lado recto igual a valor absoluto de 4 p', cuerpo, [F_ELEM, F_PAR, F_PARGEN])
+
+
+def p44():
+    b9 = (setdef(r'(x-h)^2=4p(y-k)\ \longrightarrow\ \text{gráfica}')
+          + st('Conceptos y descripciones formales')
+          + tarjetas(
+              tarjeta('def', 'De la ecuación a la gráfica', '<ol class="mb-0"><li>Lee ' + tex('h') + ', ' + tex('k') + ' y ' + tex('4p') + ' (cuidado con los signos: ' + tex('(x+3)^2') + ' significa ' + tex('h=-3') + ').</li><li>Ubica el vértice y decide hacia dónde abre.</li><li>Ubica el foco y la directriz a distancia ' + tex('|p|') + '.</li><li>Marca los extremos del lado recto a ' + tex('|2p|') + ' del foco y traza la curva.</li></ol>'),
+          )
+          + ejemplo('ej-graf', 'Ejemplo interactivo: grafica paso a paso',
+                    '<b>Propuesta inicial:</b> ' + tex('(x+1)^2=-8(y-3)') + ': escribe h, k y el coeficiente 4p.',
+                    [campo('eje', 'Eje', [('v', 'Vertical: (x − h)² = 4p(y − k)'), ('h', 'Horizontal: (y − k)² = 4p(x − h)')], 'select', ancho='19rem'), campo('h', 'h', '-1', ancho='5rem'), campo('k', 'k', '3', ancho='5rem'), campo('cp', '4p', '-8', ancho='5rem')],
+                    svg('Construcción de la gráfica', '0 0 640 340'), ch=[('(y − 2)² = 12(x + 1)', {'eje': 'h', 'h': '-1', 'k': '2', 'cp': '12'}), ('x² = 2y', {'eje': 'v', 'h': '0', 'k': '0', 'cp': '2'})], boton='Graficar'))
+    b10 = (setdef(r'\text{gráfica}\ \longrightarrow\ (x-h)^2=4p(y-k)')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'De la gráfica a la ecuación', '<p class="mb-0">Lee el vértice ' + tex('(h,k)') + ' y otro elemento: el foco (da ' + tex('p') + '), la directriz o un punto ' + tex('(x_0,y_0)') + ' de la curva: ' + tex(r'4p=\dfrac{(x_0-h)^2}{y_0-k}') + '.</p>'),
+               tarjeta('ctx', 'Parámetros', '<p class="mb-0">' + tex('h') + ' mueve la parábola a los lados, ' + tex('k') + ' arriba y abajo; ' + tex('|p|') + ' grande la hace más abierta y ' + tex('|p|') + ' pequeño, más cerrada.</p>'),
+           )
+           + explora('lab-arr', 'Explora: arrastra el vértice V y el foco F', '<p>El foco se mueve sobre la vertical o la horizontal del vértice; la ecuación se actualiza.</p>' + svg('Parábola con vértice y foco arrastrables', '0 0 640 380') + '<div class="mx-resumen" aria-live="polite"></div>'))
+    cuerpo = (leccion('a9', '9. De la ecuación a la gráfica', C1, '9', b9, apr=9, small='Vértice, orientación, foco, lado recto', codigo='MAT3-U4-A09')
+              + leccion('a10', '10. De la gráfica a la ecuación', C2, '10', b10, apr=10, small='Leer h, k y p', codigo='MAT3-U4-A10')
+              + ejercicios() + fuentes([PROG, OS103, PLANTILLA]))
+    return pag(4, 4, 'representacion-algebraica-y-grafica-de-la-parabola', '4.4 Representación algebraica y gráfica de la parábola', 'ecuación ⇄ gráfica', 'de la ecuación a la gráfica y de regreso', cuerpo, [F_PAR, F_ELEM])
+
+
+def p45():
+    b = (setdef(r'x^2+Dx+Ey+F=0\ \Longrightarrow\ \left(x+\dfrac{D}{2}\right)^2=-E\left(y-\dfrac{D^2/4-F}{E}\right)')
+         + st('Conceptos y descripciones formales')
+         + tarjetas(
+             tarjeta('def', 'Completar el cuadrado', '<p class="mb-0">' + tex('x^2+Dx') + ' es el principio del cuadrado ' + tex(r'\left(x+\tfrac{D}{2}\right)^2=x^2+Dx+\tfrac{D^2}{4}') + '. Se suma ' + tex(r'\left(\tfrac{D}{2}\right)^2') + ' en ambos miembros y se factoriza. Si el término cuadrático tiene coeficiente ' + tex(r'A\neq1') + ', primero se divide entre ' + tex('A') + '.</p>', OS103),
+             tarjeta('alerta', 'Después: factor común', '<p class="mb-0">Del otro lado queda ' + tex('-Ey-F+\\tfrac{D^2}{4}') + '; se factoriza el coeficiente de ' + tex('y') + ' para obtener ' + tex('4p(y-k)') + ' y leer los elementos.</p>'),
+         )
+         + lab_sl('lab-cuad', 'Explora: completa el cuadrado con piezas (animación)', 'Piezas de área: un cuadrado x por x, un rectángulo D por x partido en dos mitades que se acomodan y el cuadrito que falta', vb='0 0 640 330', botones=[('play', '⏵ Reacomodar las piezas')])
+         + ejemplo('ej-g2o', 'Ejemplo interactivo: de la forma general a la ordinaria y los elementos',
+                   '<b>Propuesta inicial:</b> ' + tex('x^2-4x-8y+28=0') + '. Escribe los coeficientes de ' + tex('Ax^2+Dx+Ey+F=0') + ' (o de ' + tex('Cy^2+Dx+Ey+F=0') + '). Acepta fracciones.',
+                   [campo('eje', 'Término cuadrático', [('v', 'x² (eje vertical)'), ('h', 'y² (eje horizontal)')], 'select', ancho='13rem'), campo('a', 'Coef. del cuadrado', '1', ancho='7rem'), campo('D', 'D', '-4', ancho='5rem'), campo('E', 'E', '-8', ancho='5rem'), campo('F', 'F', '28', ancho='5rem')],
+                   svg('Parábola con sus elementos', '0 0 640 340'), ch=[('y² + 6y + 8x + 25 = 0', {'eje': 'h', 'a': '1', 'D': '8', 'E': '6', 'F': '25'}), ('2x² + 8x − 3y + 5 = 0', {'eje': 'v', 'a': '2', 'D': '8', 'E': '-3', 'F': '5'})], boton='Transformar'))
+    cuerpo = (leccion('a11', '11. General → ordinaria', C1, '11', b, apr=11, small='Completar el cuadrado y leer los elementos', codigo='MAT3-U4-A11')
+              + ejercicios() + fuentes([PROG, OS103, PLANTILLA]))
+    return pag(4, 5, 'transformacion-de-la-ecuacion-general-a-la-ordinaria', '4.5 Transformación de la ecuación general a la ordinaria', 'x² + Dx + Ey + F = 0 → (x − h)² = 4p(y − k)', 'de la forma general a la ordinaria', cuerpo, [F_PARGEN, F_ELEM])
+
+
+def p46():
+    OS93 = os_('os93', '9.3 «Sistemas de ecuaciones e inecuaciones no lineales: dos variables»')
+    b12 = (setdef(r'\begin{cases}(x-h)^2=4p(y-k)\\ Ax+By+C=0\end{cases}')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'Recta y parábola', '<p class="mb-0">Se despeja una variable de la recta y se sustituye en la parábola: queda una ecuación de segundo grado. Su discriminante decide: dos puntos de corte (secante), uno (tangente) o ninguno. Siempre se comprueban las soluciones en las dos ecuaciones.</p>', OS93),
+               tarjeta('alerta', 'Caso especial', '<p class="mb-0">Una recta paralela al eje de la parábola (por ejemplo ' + tex('x=c') + ' con eje vertical) la corta en <b>un solo</b> punto y no es tangente.</p>'),
+           )
+           + lab_sl('lab-sist', 'Explora: desliza la recta', 'Parábola fija y recta movible con sus puntos de corte', vb='0 0 640 360', intro='Parábola ' + tex('x^2=4(y+1)') + ' y recta ' + tex('y=mx+b') + '. Observa cuándo hay 2, 1 o 0 puntos de corte.')
+           + ejemplo('ej-rp', 'Ejemplo interactivo: intersección de una recta y una parábola',
+                     '<b>Propuesta inicial:</b> ' + tex('(x-1)^2=4(y+2)') + ' y ' + tex('x-y-3=0') + '.',
+                     [campo('eje', 'Eje', [('v', 'Vertical'), ('h', 'Horizontal')], 'select', ancho='9rem'), campo('h', 'h', '1', ancho='4.5rem'), campo('k', 'k', '-2', ancho='4.5rem'), campo('p', 'p', '1', ancho='4.5rem'),
+                      campo('A', 'A', '1', ancho='4.5rem'), campo('B', 'B', '-1', ancho='4.5rem'), campo('C', 'C', '-3', ancho='4.5rem')],
+                     svg('Parábola, recta y puntos de intersección', '0 0 640 340'), ch=[('Tangente: x² = 4y y x − y − 1 = 0', {'eje': 'v', 'h': '0', 'k': '0', 'p': '1', 'A': '1', 'B': '-1', 'C': '-1'}), ('Sin corte', {'eje': 'v', 'h': '0', 'k': '0', 'p': '1', 'A': '1', 'B': '-1', 'C': '-3'})], boton='Resolver'))
+    b13 = (setdef(r'\begin{cases}(x-h_1)^2=4p_1(y-k_1)\\ (x-h_2)^2=4p_2(y-k_2)\end{cases}')
+           + st('Conceptos y descripciones formales')
+           + tarjetas(
+               tarjeta('def', 'Dos parábolas', '<p class="mb-0">Si las dos tienen eje vertical, se despeja ' + tex('y') + ' de cada una y se igualan: resulta una ecuación de grado 2 o menor en ' + tex('x') + ' (hasta dos puntos de corte). Si una es vertical y otra horizontal, la sustitución lleva a una ecuación de cuarto grado (hasta cuatro puntos), que se resuelve gráficamente o con aproximaciones.</p>', OS93),
+           )
+           + ejemplo('ej-pp', 'Ejemplo interactivo: intersección de dos parábolas',
+                     '<b>Propuesta inicial:</b> ' + tex('x^2=4y') + ' y ' + tex('x^2=-4(y-8)') + '.',
+                     [campo('e1', 'Eje 1', [('v', 'Vertical'), ('h', 'Horizontal')], 'select', ancho='8rem'), campo('h1', 'h₁', '0', ancho='4.5rem'), campo('k1', 'k₁', '0', ancho='4.5rem'), campo('p1', 'p₁', '1', ancho='4.5rem'),
+                      campo('e2', 'Eje 2', [('v', 'Vertical'), ('h', 'Horizontal')], 'select', ancho='8rem'), campo('h2', 'h₂', '0', ancho='4.5rem'), campo('k2', 'k₂', '8', ancho='4.5rem'), campo('p2', 'p₂', '-1', ancho='4.5rem')],
+                     svg('Dos parábolas y sus puntos de intersección', '0 0 640 340'), ch=[('Vertical y horizontal', {'e1': 'v', 'h1': '0', 'k1': '0', 'p1': '1', 'e2': 'h', 'h2': '0', 'k2': '0', 'p2': '1'})], boton='Resolver'))
+    cuerpo = (leccion('a12', '12. Recta y parábola', C1, '12', b12, apr=12, small='Sustitución y discriminante', codigo='MAT3-U4-A12')
+              + leccion('a13', '13. Dos parábolas', C2, '13', b13, apr=13, small='Igualar y resolver', codigo='MAT3-U4-A13')
+              + ejercicios() + fuentes([PROG, OS93, OS103, PLANTILLA]))
+    return pag(4, 6, 'sistemas-2-2-recta-parabola-y-parabola-parabola', '4.6 Sistemas 2×2: recta-parábola y parábola-parábola', 'Δ = b² − 4ac', 'discriminante b cuadrada menos 4 a c', cuerpo, [F_SIST, F_PAR])
+
+
+def p47():
+    b = (setdef(r'x^2=4py,\qquad p=\dfrac{x_0^2}{4y_0}')
+         + st('Conceptos y descripciones formales')
+         + tarjetas(
+             tarjeta('def', 'Propiedad de reflexión', '<p class="mb-0">Un rayo paralelo al eje que llega a una superficie parabólica se refleja pasando por el <b>foco</b>; y al revés, lo que sale del foco se refleja paralelo al eje. Por eso hay antenas, radiotelescopios, espejos de linternas, reflectores y <b>estufas solares</b> parabólicas.</p>', OS103 + ' (aplicaciones de la parábola).'),
+             tarjeta('ctx', 'Estrategia', '<p class="mb-0">(1) Coloca el vértice en el origen (o en un punto cómodo) y el eje sobre un eje coordenado. (2) Usa un punto conocido del borde para hallar ' + tex('p') + '. (3) Contesta lo que se pide: posición del foco, una altura, un ancho.</p>', POLYA),
+         )
+         + lab_sl('lab-refl', 'Explora: rayos paralelos que se reflejan al foco (animación)', 'Antena parabólica con rayos paralelos al eje que se reflejan y pasan por el foco', vb='0 0 640 360', botones=[('play', '⏵ Enviar rayos')])
+         + ejemplo('ej-antena', 'Ejemplo interactivo: ¿dónde va el receptor de una antena (o la olla de una estufa solar)?',
+                   '<b>Propuesta inicial:</b> un plato parabólico de 120 cm de diámetro y 15 cm de profundidad.',
+                   [campo('D', 'Diámetro (cm)', '120', ancho='7rem'), campo('H', 'Profundidad (cm)', '15', ancho='7rem')],
+                   svg('Corte de la antena con el foco', '0 0 640 340'), ch=[('Estufa solar 100 × 25', {'D': '100', 'H': '25'}), ('Linterna 8 × 3', {'D': '8', 'H': '3'})], boton='Calcular')
+         + ejemplo('ej-arco', 'Ejemplo interactivo: ¿cabe por el arco?',
+                   '<b>Propuesta inicial:</b> un arco parabólico de 20 m de claro y 8 m de altura. ¿Qué altura tiene a 6 m del centro? ¿Pasa un vehículo de 4 m de alto y 2.5 m de ancho centrado en esa posición?',
+                   [campo('L', 'Claro (m)', '20', ancho='6rem'), campo('H', 'Altura (m)', '8', ancho='6rem'), campo('x', 'Distancia al centro (m)', '6', ancho='8rem'), campo('alto', 'Altura del vehículo (m)', '4', ancho='8rem'), campo('ancho', 'Ancho del vehículo (m)', '2.5', ancho='8rem')],
+                   svg('Arco parabólico con la altura en un punto', '0 0 640 340'), boton='Calcular'))
+    cuerpo = (leccion('a14', '14. Problemas de aplicación', C1, '14', b, apr=14, small='Antenas, estufas solares, arcos y puentes', codigo='MAT3-U4-A14')
+              + ejercicios() + fuentes([PROG, OS103, mt('Galileo', 'Galileo Galilei'), POLYA, PLANTILLA]))
+    return pag(4, 7, 'resolucion-de-problemas-en-diversos-contextos', '4.7 Resolución de problemas en diversos contextos', 'F(0, p)', 'el foco en cero, p', cuerpo, [F_PAR, F_ELEM])
+
+
+PAGINAS += [p41, p42, p43, p44, p45, p46, p47]
 
 # @@UNIDADES@@
 

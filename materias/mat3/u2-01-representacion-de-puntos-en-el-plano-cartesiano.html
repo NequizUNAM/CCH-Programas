@@ -1,29 +1,457 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>2.1 Representación de puntos en el plano cartesiano · Matemáticas III · NEQUIZ</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
-  <link href="../../css/main.css" rel="stylesheet">
-</head>
-<body data-base="../../" data-codigo="MAT3-U2-T01">
-  <div id="site-header"></div>
-  <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
-  </main>
-  <div id="site-footer"></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="../../js/config.js"></script>
-  <script src="../../js/model/data.js"></script>
-  <script src="../../js/views/header.js"></script>
-  <script src="../../js/views/footer.js"></script>
-  <script src="../../js/views/util.js"></script>
-  <script src="../../js/views/asignatura-view.js"></script>
-  <script src="../../js/views/tema-view.js"></script>
-  <script src="../../js/controllers/app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      2.1 Representación de puntos en el plano cartesiano · Matemáticas III ·
+      NEQUIZ
+    </title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      rel="stylesheet"
+    />
+    <link href="../../css/main.css" rel="stylesheet" />
+  </head>
+  <body data-base="../../" data-codigo="MAT3-U2-T01">
+    <div id="site-header"></div>
+    <main id="contenido">
+      <header class="tema-hero" data-barras>
+        <div class="contenedor">
+          <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+          <p class="tema-hero__tema" data-tema-titulo>
+            2.1 Representación de puntos en el plano cartesiano
+          </p>
+          <p class="tema-hero__sub" aria-label="Punto P de coordenadas x, y">
+            P(x, y)
+          </p>
+          <div class="tema-hero__acciones">
+            <button
+              type="button"
+              class="btn-carta"
+              data-bs-toggle="modal"
+              data-bs-target="#modal-carta"
+            >
+              Carta descriptiva
+            </button>
+            <span class="tema-hero__horas" data-unidad-horas></span>
+          </div>
+        </div>
+      </header>
+      <nav
+        class="sec-nav"
+        id="sec-nav"
+        aria-label="Secciones de esta página"
+      ></nav>
+      <div class="contenedor pagina">
+        <section
+          class="leccion revela"
+          id="a1"
+          data-nav="1. Ubicar puntos"
+          style="--c: #1565c0"
+          aria-labelledby="apr-a1"
+          data-aprendizaje-seccion="MAT3-U2-A01"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">1</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a1" data-aprendizaje="1">
+                Aprendizaje 1
+              </h2>
+              <small>Del par ordenado al punto y del punto al par</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="P(\color{#1565C0}{x},\ \color{#2E7D32}{y})"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>Sistema de coordenadas rectangulares</h3>
+                <p class="mb-0">
+                  Dos rectas numéricas perpendiculares, el eje
+                  <span data-tex="\color{#1565C0}{x}"></span> (horizontal) y el
+                  eje <span data-tex="\color{#2E7D32}{y}"></span> (vertical), se
+                  cortan en el <b>origen</b> <span data-tex="O(0,0)"></span> y
+                  dividen el plano en cuatro <b>cuadrantes</b> (I a IV, en
+                  sentido contrario a las manecillas del reloj). A cada punto le
+                  corresponde un único <b>par ordenado</b>
+                  <span data-tex="(x,y)"></span> y a cada par, un único punto.
+                </p>
+                <p class="cita">
+                  LibreTexts Español.
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_y_Trigonometria_(OpenStax)/02%3A_Ecuaciones_y_Desigualdades/2.01%3A_Los_Sistemas_de_Coordenadas_Rectangulares_y_Gr%C3%A1ficas"
+                    target="_blank"
+                    rel="noopener"
+                    >OpenStax, <i>Álgebra y Trigonometría</i>, 2.1 «Los sistemas
+                    de coordenadas rectangulares y gráficas»</a
+                  >.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--alerta">
+                <h3>El orden importa</h3>
+                <p class="mb-0">
+                  <span data-tex="(3,-2)"></span> y
+                  <span data-tex="(-2,3)"></span> son puntos distintos: primero
+                  se escribe la abscisa (horizontal) y después la ordenada
+                  (vertical).
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--ctx">
+                <h3>Antes de Descartes</h3>
+                <p class="mb-0">
+                  Los mapas con latitud y longitud o un tablero de «batalla
+                  naval» ya usan dos números para localizar un lugar. La
+                  geometría analítica de Fermat y Descartes (siglo XVII)
+                  convirtió esa idea en el puente entre álgebra y geometría.
+                </p>
+                <p class="cita">
+                  O'Connor, J. J. y Robertson, E. F.
+                  <a
+                    href="https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+                    target="_blank"
+                    rel="noopener"
+                    >René Descartes</a
+                  >. <i>MacTutor History of Mathematics</i>, Universidad de St
+                  Andrews.
+                </p>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">
+              Explora: arrastra el punto (o pulsa «Ir al punto»)
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="lab-pto">
+              <div class="ctl mx-ctl"></div>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <button type="button" class="btn-lab" data-accion="ir">
+                  ⏵ Ir al punto</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="azar"
+                >
+                  ↻ Punto al azar
+                </button>
+              </div>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 380"
+                role="img"
+                aria-label="Plano cartesiano con un punto arrastrable, sus proyecciones sobre los ejes y su cuadrante"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+            </article>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: ubica todos los puntos que cumplen una
+              condición
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-conj">
+              <p>
+                <b>Propuesta inicial:</b> los puntos cuya
+                <span class="c-par">abscisa es el doble de su ordenada</span>,
+                con ordenadas de −3 a 3. Elige otra condición o cambia el
+                intervalo.
+              </p>
+              <div class="mx-chips" role="group" aria-label="Datos de ejemplo">
+                <button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"regla": "cuad", "a": "-3", "b": "3"}'
+                >
+                  y = x², de −3 a 3</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"regla": "suma", "a": "-2", "b": "6"}'
+                >
+                  x + y = 4, de −2 a 6
+                </button>
+              </div>
+              <form class="lab-form" novalidate>
+                <label for="regla" class="mx-ancho" style="--w: 24rem"
+                  >Condición<select id="regla" name="regla">
+                    <option value="doble">
+                      La abscisa es el doble de la ordenada (x = 2y)
+                    </option>
+                    <option value="cuad">
+                      La ordenada es el cuadrado de la abscisa (y = x²)
+                    </option>
+                    <option value="suma">
+                      La suma de coordenadas es 4 (x + y = 4)
+                    </option>
+                    <option value="igual">
+                      Abscisa y ordenada iguales (y = x)
+                    </option>
+                  </select></label
+                ><label for="a" class="mx-ancho" style="--w: 6rem"
+                  >Desde<input
+                    id="a"
+                    name="a"
+                    type="text"
+                    value="-3"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="b" class="mx-ancho" style="--w: 6rem"
+                  >Hasta<input
+                    id="b"
+                    name="b"
+                    type="text"
+                    value="3"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Ubicar</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 360"
+                role="img"
+                aria-label="Puntos que cumplen la condición en el plano"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="a2"
+          data-nav="2. Distancias dirigidas"
+          style="--c: #2e7d32"
+          aria-labelledby="apr-a2"
+          data-aprendizaje-seccion="MAT3-U2-A02"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">2</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a2" data-aprendizaje="2">
+                Aprendizaje 2
+              </h2>
+              <small>El signo indica el sentido</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="x=\pm\,\text{distancia al eje }y,\qquad y=\pm\,\text{distancia al eje }x"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>Distancias dirigidas</h3>
+                <p class="mb-0">
+                  La <b>abscisa</b> es la distancia dirigida del eje
+                  <span data-tex="y"></span> al punto: positiva si el punto está
+                  a la derecha, negativa si está a la izquierda. La
+                  <b>ordenada</b> es la distancia dirigida del eje
+                  <span data-tex="x"></span> al punto: positiva arriba, negativa
+                  abajo. El signo dice <b>hacia dónde</b>; el valor absoluto,
+                  <b>cuánto</b>.
+                </p>
+                <p class="cita">
+                  LibreTexts Español.
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_y_Trigonometria_(OpenStax)/02%3A_Ecuaciones_y_Desigualdades/2.01%3A_Los_Sistemas_de_Coordenadas_Rectangulares_y_Gr%C3%A1ficas"
+                    target="_blank"
+                    rel="noopener"
+                    >OpenStax, <i>Álgebra y Trigonometría</i>, 2.1</a
+                  >.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--def">
+                <h3>Signos por cuadrante</h3>
+                <div class="tabla-wrap">
+                  <table class="tabla-eq tabla-mx">
+                    <thead>
+                      <tr>
+                        <th scope="col">Cuadrante</th>
+                        <th scope="col">Abscisa</th>
+                        <th scope="col">Ordenada</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>I</td>
+                        <td>+</td>
+                        <td>+</td>
+                      </tr>
+                      <tr>
+                        <td>II</td>
+                        <td>−</td>
+                        <td>+</td>
+                      </tr>
+                      <tr>
+                        <td>III</td>
+                        <td>−</td>
+                        <td>−</td>
+                      </tr>
+                      <tr>
+                        <td>IV</td>
+                        <td>+</td>
+                        <td>−</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">Juega: batalla naval en el plano</h3>
+            <article class="tarjeta tarjeta--lab" id="lab-naval">
+              <p>
+                Hay un barco escondido en un punto con coordenadas enteras entre
+                −6 y 6. Escribe tu disparo; la pista dice la distancia dirigida
+                que falta en cada eje.
+              </p>
+              <form class="lab-form" novalidate>
+                <label for="nv-x" class="mx-ancho" style="--w: 7rem"
+                  >Abscisa<input
+                    id="nv-x"
+                    name="x"
+                    type="text"
+                    value=""
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="nv-y" class="mx-ancho" style="--w: 7rem"
+                  >Ordenada<input
+                    id="nv-y"
+                    name="y"
+                    type="text"
+                    value=""
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Disparar</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="nuevo"
+                >
+                  Nuevo barco
+                </button>
+              </form>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 360"
+                role="img"
+                aria-label="Tablero de batalla naval con los disparos"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="ejercicios"
+          data-nav="Ejercicios"
+          style="--c: #880e4f"
+          aria-labelledby="tit-ejercicios"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">✎</span>
+            <div>
+              <h2 class="leccion__tit" id="tit-ejercicios">
+                Actividades y autoevaluación
+              </h2>
+              <small
+                >Tus respuestas no se guardan al recargar; usa el ícono del ojo
+                para ver u ocultar la resolución paso a paso y «Otro ejercicio»
+                para practicar con datos nuevos.</small
+              >
+            </div>
+          </div>
+          <div class="leccion__body"><div id="banco-ejercicios"></div></div>
+        </section>
+        <section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t">
+          <h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3>
+          <ol class="fuentes">
+            <li>
+              ENCCH-UNAM.
+              <i
+                >Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a
+                IV</i
+              >. Primera edición, julio de 2024. Carta descriptiva de
+              Matemáticas III.
+            </li>
+            <li>
+              LibreTexts Español.
+              <a
+                href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_y_Trigonometria_(OpenStax)/02%3A_Ecuaciones_y_Desigualdades/2.01%3A_Los_Sistemas_de_Coordenadas_Rectangulares_y_Gr%C3%A1ficas"
+                target="_blank"
+                rel="noopener"
+                >OpenStax, <i>Álgebra y Trigonometría</i>, 2.1 «Los sistemas de
+                coordenadas rectangulares y gráficas»</a
+              >.
+            </li>
+            <li>
+              O'Connor, J. J. y Robertson, E. F.
+              <a
+                href="https://mathshistory.st-andrews.ac.uk/Biographies/Descartes/"
+                target="_blank"
+                rel="noopener"
+                >René Descartes</a
+              >. <i>MacTutor History of Mathematics</i>, Universidad de St
+              Andrews.
+            </li>
+            <li>
+              O'Connor, J. J. y Robertson, E. F.
+              <a
+                href="https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/"
+                target="_blank"
+                rel="noopener"
+                >Pierre de Fermat</a
+              >. <i>MacTutor History of Mathematics</i>, Universidad de St
+              Andrews.
+            </li>
+            <li>
+              Nequiz Medina, P. E.
+              <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i>
+              (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron
+              de base.
+            </li>
+          </ol>
+        </section>
+      </div>
+    </main>
+    <div id="site-footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/model/data.js"></script>
+    <script src="../../js/views/header.js"></script>
+    <script src="../../js/views/footer.js"></script>
+    <script src="../../js/views/util.js"></script>
+    <script src="../../js/views/asignatura-view.js"></script>
+    <script src="../../js/views/tema-view.js"></script>
+    <script src="../../js/controllers/app.js"></script>
+    <script src="../../js/labs/motor-mat.js"></script>
+    <script src="../../js/labs/motor-mat2.js"></script>
+    <script src="../../js/labs/motor-mat3.js"></script>
+    <script src="../../js/labs/mat3-u2-t01.js"></script>
+  </body>
 </html>

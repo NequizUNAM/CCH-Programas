@@ -5,7 +5,9 @@
   'use strict';
   var X = window.MX, M = X.M, MD = X.MD, $ = X.$, R = X.R, C = X.C, f = X.fmt, T = X.T, Q = X.Q;
   /* q·√r en texto plano para el SVG */
-  function radTxt(a) { var q = Q.str(a.q); if (a.r === 1) return q; return (q === '1' ? '' : q === '-1' ? '-' : q.indexOf('/') > 0 ? '(' + q + ')' : q) + '√' + a.r; }
+  function radTxt(a) { if (a.q[1] !== 1) return null; var q = String(a.q[0]); if (a.r === 1) return q; return (q === '1' ? '' : q === '-1' ? '-' : q) + '√' + a.r; }
+  /* etiqueta «nombre = exacto ≈ decimal»; si el exacto lleva fracción, solo el decimal (las fracciones en SVG van apiladas) */
+  function etq(nom, a) { var t = radTxt(a), v = f(X.radVal(a), 2); return nom + ' = ' + (t === null ? '≈ ' + v : t + (a.r === 1 ? '' : ' ≈ ' + v)); }
 
   function labEsp() {
     var raiz = $('#lab-esp'); if (!raiz) return; var svg = $('svg.mx-fig', raiz), res = $('.mx-resumen', raiz), an = null;
@@ -16,7 +18,7 @@
       if (e > 0.6) { G.poly([A, H, Cc], { col: X.COL.x, fill: 'rgba(21,101,192,.28)' }); G.recto(H, A, Cc, { s: 12 }); G.ang(A, H, Cc, { label: '60°', col: X.COL.par, r: 30 }); G.ang(Cc, A, H, { label: '30°', col: X.COL.y, r: 40 });
         G.cota(A, H, '1', { d: 16 }); G.cota(Cc, A, '2', { d: 18 }); G.txt([H[0] + 22, (H[1] + Cc[1]) / 2], '√3', { col: X.COL.sol, size: 18 }); }
       G.cota(H, B, e > 0.6 ? '1' : '', { d: 16 }); G.cota(B, Cc, '2', { d: 16 }); if (e <= 0.6) G.cota(A, B, '2', { d: 16 });
-      G.txt([470, 70], 'Equilátero de lado 2', { anchor: 'start' }); if (e > 0.6) { G.txt([470, 110], 'altura² = 2² − 1² = 3', { anchor: 'start', col: X.COL.sol }); G.txt([470, 150], 'sen 30° = 1/2', { anchor: 'start' }); G.txt([470, 180], 'cos 30° = √3/2', { anchor: 'start' }); G.txt([470, 210], 'sen 60° = √3/2', { anchor: 'start' }); G.txt([470, 240], 'tan 60° = √3', { anchor: 'start' }); }
+      G.txt([470, 70], 'Equilátero de lado 2', { anchor: 'start' }); if (e > 0.6) { G.txt([470, 110], 'altura² = 2² − 1² = 3', { anchor: 'start', col: X.COL.sol }); X.fracSvg(G, [455, 150], 'sen 30° =', '1', '2'); X.fracSvg(G, [455, 195], 'cos 30° =', '√3', '2'); X.fracSvg(G, [455, 240], 'sen 60° =', '√3', '2'); G.txt([455, 290], 'tan 60° = √3', { anchor: 'start' }); }
       res.innerHTML = '<p class="mb-0">La altura del equilátero es mediana y bisectriz: corta la base en dos partes de 1 y el ángulo de 60° en dos de 30°. Por Pitágoras, ' + M('h = \\sqrt{2^2 - 1^2} = \\sqrt{3}') + '.</p>'; Util.tex(res);
     }
     function cu(t) {
@@ -24,7 +26,7 @@
       G.poly([A, B, Cc, D], { col: '#1f2937', fill: 'rgba(46,125,50,.1)' });
       if (e > 0.05) G.seg(A, X.V2.lerp(A, Cc, Math.min(1, e * 1.4)), { col: X.COL.sol, w: 3 });
       if (e > 0.6) { G.poly([A, B, Cc], { col: X.COL.y, fill: 'rgba(46,125,50,.3)' }); G.recto(B, A, Cc, { s: 12 }); G.ang(A, B, Cc, { label: '45°', col: X.COL.par, r: 36 }); G.ang(Cc, A, B, { label: '45°', col: X.COL.par, r: 36 }); G.cota(Cc, A, '√2', { d: -18, col: X.COL.sol });
-        G.txt([380, 110], 'diagonal² = 1² + 1² = 2', { anchor: 'start', col: X.COL.sol }); G.txt([380, 150], 'sen 45° = 1/√2 = √2/2', { anchor: 'start' }); G.txt([380, 180], 'cos 45° = √2/2', { anchor: 'start' }); G.txt([380, 210], 'tan 45° = 1/1 = 1', { anchor: 'start' }); }
+        G.txt([380, 110], 'diagonal² = 1² + 1² = 2', { anchor: 'start', col: X.COL.sol }); X.fracSvg(G, [380, 160], 'sen 45° =', '1', '√2'); X.fracSvg(G, [500, 160], '=', '√2', '2'); X.fracSvg(G, [380, 210], 'cos 45° =', '√2', '2'); X.fracSvg(G, [380, 260], 'tan 45° =', '1', '1', '= 1'); }
       G.cota(A, B, '1', { d: 16 }); G.cota(B, Cc, '1', { d: 16 }); G.txt([380, 70], 'Cuadrado de lado 1', { anchor: 'start' });
       res.innerHTML = '<p class="mb-0">La diagonal parte el cuadrado en dos triángulos rectángulos <b>isósceles</b>: sus ángulos agudos son iguales, ' + M('\\tfrac{90^\\circ}{2} = 45^\\circ') + ', y la hipotenusa mide ' + M('\\sqrt{2}') + '.</p>'; Util.tex(res);
     }
@@ -55,7 +57,7 @@
         var G = X.geo($('svg.mx-fig', raiz), 640, 260), h = X.radVal(o.H), a = X.radVal(o.op), b = X.radVal(o.ady), s = Math.min(380 / b, 200 / a), A = [110, 235], B = [110 + b * s, 235], Cc = [110 + b * s, 235 - a * s];
         G.poly([A, B, Cc], { col: '#1f2937', fill: 'rgba(21,101,192,.1)' }); G.recto(B, A, Cc, { s: 12 }); G.ang(A, B, Cc, { label: o.th + '°', col: X.COL.x, r: 34 });
         var vis = function (k) { return i < 0 || o.lado === k || i >= 2; };
-        G.cota(A, B, vis('ady') ? 'ady = ' + radTxt(o.ady) + ' ≈ ' + f(b, 2) : 'ady = ?', { d: 16, col: X.COL.y }); G.cota(B, Cc, vis('op') ? 'op = ' + radTxt(o.op) + ' ≈ ' + f(a, 2) : 'op = ?', { d: 20, col: X.COL.par }); G.cota(Cc, A, vis('hip') ? 'hip = ' + radTxt(o.H) + ' ≈ ' + f(h, 2) : 'hip = ?', { d: 16, col: X.COL.sol });
+        G.cota(A, B, vis('ady') ? etq('ady', o.ady) : 'ady = ?', { d: 16, col: X.COL.y }); G.cota(B, Cc, vis('op') ? etq('op', o.op) : 'op = ?', { d: 20, col: X.COL.par }); G.cota(Cc, A, vis('hip') ? etq('hip', o.H) : 'hip = ?', { d: 16, col: X.COL.sol });
       }
     });
   }

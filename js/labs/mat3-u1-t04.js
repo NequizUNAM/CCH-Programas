@@ -19,7 +19,7 @@
       G.poly([[bx + bw * s * s, y], [bx + bw, y], [bx + bw, y + 26], [bx + bw * s * s, y + 26]], { col: X.COL.y, fill: 'rgba(46,125,50,.55)', w: 1 });
       G.txt([bx + bw / 2, y + 50], f(s * s, 3) + ' + ' + f(c * c, 3) + ' = 1', { col: X.COL.sol });
       G.txt([bx, 170], 'sen A = ' + f(s, 4), { anchor: 'start', col: X.COL.par }); G.txt([bx, 200], 'cos A = ' + f(c, 4), { anchor: 'start', col: X.COL.y });
-      G.txt([bx, 230], 'tan A = ' + (Math.abs(c) < 1e-9 ? 'no definida' : f(s / c, 4)), { anchor: 'start', col: X.COL.x }); G.txt([bx, 260], 'sen/cos = ' + (Math.abs(c) < 1e-9 ? '—' : f(s / c, 4)), { anchor: 'start' });
+      G.txt([bx, 230], 'tan A = ' + (Math.abs(c) < 1e-9 ? 'no definida' : f(s / c, 4)), { anchor: 'start', col: X.COL.x }); X.fracSvg(G, [bx, 268], '', 'sen A', 'cos A', '= ' + (Math.abs(c) < 1e-9 ? '—' : f(s / c, 4)));
       res.innerHTML = '<p class="mb-0">En el círculo de radio 1 la hipotenusa vale 1, así que ' + M(S + 'A') + ' es el cateto vertical y ' + M('\\cos A') + ' el horizontal. Por Pitágoras, ' + M(S + '^2A + \\cos^2A = 1^2') + ' para todo ángulo. ' + (a > 90 ? 'Fuera del primer cuadrante seno y coseno pueden ser negativos, pero sus cuadrados no.' : '') + '</p>'; Util.tex(res);
     }
     sl = X.sliders($('.ctl', raiz), [['A', 'Ángulo A (°)', 0, 360, 1, 40]], function (v) { if (an) an.stop(); draw(v.A); });

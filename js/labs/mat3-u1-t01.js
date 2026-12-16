@@ -50,7 +50,7 @@
       var G = X.geo(svg, 640, 320), ks = [1, 1.6, 2.4], kk = 1 + 1.4 * X.suave(t), base = 2.6;
       ks.forEach(function (k, i) { var kz = i === 2 ? k * (0.55 + 0.45 * kk / 2.4) : k; triRect(G, ang, base * kz, { s: 40, A: [40, 300], fill: ['rgba(21,101,192,.18)', 'rgba(46,125,50,.12)', 'rgba(239,108,0,.08)'][i], etq: i === 2 }); });
       var c = base * ks[2] * (0.55 + 0.45 * kk / 2.4), a = c * T.sen(ang), b = c * T.cos(ang);
-      G.txt([470, 70], 'sen A = ' + f(a, 2) + ' / ' + f(c, 2) + ' = ' + f(a / c, 4), { col: X.COL.par }); G.txt([470, 100], 'cos A = ' + f(b, 2) + ' / ' + f(c, 2) + ' = ' + f(b / c, 4), { col: X.COL.y }); G.txt([470, 130], 'tan A = ' + f(a / b, 4), { col: X.COL.x });
+      X.fracSvg(G, [400, 70], 'sen A =', f(a, 2), f(c, 2), '= ' + f(a / c, 4), { col: X.COL.par }); X.fracSvg(G, [400, 125], 'cos A =', f(b, 2), f(c, 2), '= ' + f(b / c, 4), { col: X.COL.y }); X.fracSvg(G, [400, 180], 'tan A =', f(a, 2), f(b, 2), '= ' + f(a / b, 4), { col: X.COL.x });
       res.innerHTML = '<p class="mb-0">Los tres triángulos comparten el ángulo ' + M('A = ' + ang + '^\\circ') + ' y el ángulo recto, así que son semejantes (AA). Al crecer el grande, sus lados cambian pero ' + M('\\operatorname{sen}A \\approx ' + f(T.sen(ang), 4)) + ' permanece.</p>'; Util.tex(res);
     }
     $('[data-accion="play"]', raiz).addEventListener('click', function () { if (an) an.stop(); an = X.anima(2600, draw); });
@@ -58,12 +58,18 @@
     draw(0);
   }
 
+  function badgeAngulo(v) {
+    var valor = f(v, 2);
+    return '<span class="badge mx-value-badge mx-value-badge--angle" aria-label="Ángulo A: ' + valor + ' grados">' + valor + '°</span>';
+  }
+
   function ejRaz() {
     X.ejemplo({
       raiz: '#ej-raz', id: 'MAT3-U1-T01-EJ01', propuesta: { a: '3', b: '4', k: '2' },
       validar: function (v) { var o = X.nums(v, ['a', 'b', 'k']); if (!o) return 'Escribe números en las tres casillas.'; if (o.a <= 0 || o.b <= 0 || o.k <= 0) return '<b>Restricción:</b> los catetos y el factor deben ser positivos.'; return null; },
       preparar: function (v) { var o = X.nums(v, ['a', 'b', 'k']); o.c2 = o.a * o.a + o.b * o.b; o.c = Math.sqrt(o.c2); o.ent = Number.isInteger(o.a) && Number.isInteger(o.b); o.cT = o.ent ? X.raizTex(o.c2) : f(o.c, 4); o.A = T.atan(o.a / o.b); return o; },
-      resumen: function (o) { return '<p class="mb-0">' + M('A \\approx ' + X.gtex(o.A) + '\\ (' + X.gmsTex(o.A) + ')') + ': las seis razones del triángulo escalado (×' + f(o.k) + ') son idénticas.</p>'; },
+      resumen: function (o) { return '<p class="mb-0">' + M('A \\approx') + ' ' + badgeAngulo(o.A) + ' (' + M(X.gmsTex(o.A)) + '): las seis razones del triángulo escalado (×' + f(o.k) + ') son idénticas.</p>' +
+        '<button type="button" class="btn-lab btn-lab--sec mt-2" data-bs-toggle="modal" data-bs-target="#modal-calculo-angulo-a" aria-controls="modal-calculo-angulo-a">¿Cómo se calcula el ángulo A?</button>'; },
       pasos: function (o) {
         var c = o.cT, ka = f(o.k * o.a, 4), kb = f(o.k * o.b, 4), kc = f(o.k * o.c, 4), fr = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };
         return [['Pitágoras: hipotenusa', M('c = \\sqrt{' + f(o.a) + '^2 + ' + f(o.b) + '^2} = \\sqrt{' + f(o.c2, 4) + '} = ' + c + (o.ent && c.indexOf('sqrt') >= 0 ? ' \\approx ' + f(o.c, 4) : ''))],
@@ -71,7 +77,7 @@
           ['Recíprocas', M('\\cot A = ' + fr(f(o.b), f(o.a)) + ',\\quad \\sec A = ' + fr(c, f(o.b)) + ',\\quad \\csc A = ' + fr(c, f(o.a)))],
           ['Escala los lados por k = ' + f(o.k), M("a' = " + ka + ",\\quad b' = " + kb + ",\\quad c' = " + kc)],
           ['Razones del triángulo semejante', M("\\operatorname{sen}A = \\dfrac{a'}{c'} = \\dfrac{" + ka + '}{' + kc + '} \\approx ' + f(o.a / o.c, 4)) + ': igual que antes, porque ' + M("\\tfrac{ka}{kc} = \\tfrac{a}{c}") + '.'],
-          ['Ángulo', M('A = \\tan^{-1}\\!\\left(' + fr(f(o.a), f(o.b)) + '\\right) \\approx ' + X.gtex(o.A)) + ' en ambos triángulos.']];
+          ['Ángulo', M('A = \\tan^{-1}\\!\\left(' + fr(f(o.a), f(o.b)) + '\\right) \\approx') + ' ' + badgeAngulo(o.A) + ' en ambos triángulos.']];
       },
       dibujar: function (o, i, raiz) {
         var G = X.geo($('svg.mx-fig', raiz), 640, 260), m = Math.max(o.a, o.b) * Math.max(1, o.k), s = 200 / m, k2 = o.k;
