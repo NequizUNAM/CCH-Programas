@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1.3 Relación de orden · Matemáticas I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
@@ -13,9 +14,9 @@
   <main id="contenido">
     <header class="tema-hero" data-barras>
       <div class="contenedor">
-        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad 1</h1>
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
         <p class="tema-hero__tema" data-tema-titulo>1.3 Relación de orden</p>
-        <p class="tema-hero__sub" aria-label="Menos un medio es menor que dos tercios, que es igual a ocho doceavos">−½ &lt; ⅔ = ⁸⁄₁₂</p>
+        <p class="tema-hero__sub" aria-label="Tres cuartos es mayor que cero punto siete, que es mayor que dos tercios">¾ &gt; 0.7 &gt; 2⁄3</p>
         <div class="tema-hero__acciones">
           <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
           <span class="tema-hero__horas" data-unidad-horas></span>
@@ -23,126 +24,8 @@
       </div>
     </header>
     <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
-
     <div class="contenedor pagina">
-      <p class="aprendizaje" data-aprendizaje="9">Aprendizaje 9</p>
-      <section class="leccion revela" id="explora" data-nav="Explora" data-aprendizaje-seccion="MAT1-U1-A09" style="--c:#1565C0" aria-labelledby="explora-t">
-        <div class="leccion__head">
-          <span class="leccion__num" aria-hidden="true">&lt; &gt;</span>
-          <div>
-            <h2 class="leccion__tit" id="explora-t">¿Cuál cantidad es mayor?</h2>
-            <small>Compara fracciones, decimales y porcentajes en una misma recta numérica.</small>
-          </div>
-        </div>
-        <div class="leccion__body">
-          <p>Escribe dos cantidades en la representación que prefieras. Puedes usar una fracción como <b>3/4</b>, un decimal como <b>0.8</b> (también se acepta coma) o un porcentaje como <b>65%</b>. La recta y el símbolo se actualizarán al instante.</p>
-          <article class="tarjeta tarjeta--lab orden-lab" id="comparador">
-            <div class="orden-ejemplos" role="group" aria-label="Ejemplos de comparación">
-              <button type="button" class="chipx" data-ejemplo="3/4|0.8">3/4 frente a 0.8</button>
-              <button type="button" class="chipx" data-ejemplo="2/3|8/12">2/3 frente a 8/12</button>
-              <button type="button" class="chipx" data-ejemplo="75%|2/3">75% frente a 2/3</button>
-              <button type="button" class="chipx" data-ejemplo="-1/2|0.25">−1/2 frente a 0.25</button>
-            </div>
-            <form class="lab-form orden-form" novalidate>
-              <label for="orden-a">Cantidad A
-                <input id="orden-a" type="text" value="3/4" autocomplete="off" aria-describedby="orden-ayuda">
-              </label>
-              <span class="orden-versus" aria-hidden="true">?</span>
-              <label for="orden-b">Cantidad B
-                <input id="orden-b" type="text" value="0.8" autocomplete="off">
-              </label>
-              <button type="button" class="btn-lab btn-lab--sec" data-restablecer>Restablecer</button>
-            </form>
-            <small id="orden-ayuda" class="orden-ayuda">Formatos: fracción p/q, decimal o porcentaje con signo %. El denominador debe ser distinto de cero.</small>
-            <p class="lab-msg" id="orden-error" role="alert"></p>
-            <div class="orden-resultado" aria-live="polite">
-              <span class="orden-valor" data-valor="a">3/4</span>
-              <strong class="orden-simbolo" id="orden-simbolo">?</strong>
-              <span class="orden-valor" data-valor="b">0.8</span>
-              <p id="orden-frase">Ingresa dos cantidades válidas para compararlas.</p>
-            </div>
-            <figure class="orden-figura">
-              <svg id="orden-recta" class="orden-recta" viewBox="0 0 700 160" role="img" aria-label="Recta numérica para comparar las dos cantidades">
-                <title>Comparación de cantidades sobre una recta numérica</title>
-              </svg>
-              <figcaption>La cantidad que queda más a la derecha es mayor. Si ambas marcas coinciden, las cantidades son equivalentes.</figcaption>
-            </figure>
-          </article>
-        </div>
-      </section>
-
-      <section class="leccion revela" id="estrategias" data-nav="Estrategias" style="--c:#2E7D32" aria-labelledby="estrategias-t">
-        <div class="leccion__head">
-          <span class="leccion__num" aria-hidden="true">↔</span>
-          <div>
-            <h2 class="leccion__tit" id="estrategias-t">Tres caminos para comparar</h2>
-            <small>Elige una estrategia que conserve el valor de cada cantidad.</small>
-          </div>
-        </div>
-        <div class="leccion__body">
-          <div class="tarjetas tarjetas--3">
-            <article class="tarjeta tarjeta--def orden-estrategia">
-              <span class="orden-paso">01</span>
-              <h3>Misma representación</h3>
-              <p>Si los denominadores son iguales, compara los numeradores. Si los numeradores son iguales y positivos, la fracción con menor denominador es mayor.</p>
-              <div class="orden-mate" aria-label="Tres octavos es menor que cinco octavos">3/8 &lt; 5/8</div>
-              <p class="mb-0">Son partes del mismo tamaño; cinco partes superan a tres.</p>
-            </article>
-            <article class="tarjeta tarjeta--def orden-estrategia">
-              <span class="orden-paso">02</span>
-              <h3>Distinta representación</h3>
-              <p>Convierte a una representación común y compara los valores. Por ejemplo, 3/4 equivale a 0.75 y 0.8 a 0.80.</p>
-              <div class="orden-mate" aria-label="Tres cuartos es menor que cero punto ocho">0.75 &lt; 0.80</div>
-              <p class="mb-0">Por eso, 3/4 &lt; 0.8. Añadir ceros a la derecha de un decimal no cambia su valor.</p>
-            </article>
-            <article class="tarjeta tarjeta--def orden-estrategia">
-              <span class="orden-paso">03</span>
-              <h3>Fracciones equivalentes</h3>
-              <p>Multiplica numerador y denominador por el mismo número distinto de cero; es multiplicar por una forma de 1.</p>
-              <div class="orden-mate" aria-label="Dos tercios es igual a ocho doceavos">2/3 = 2×4 / 3×4 = 8/12</div>
-              <p class="mb-0">Las fracciones equivalentes representan el mismo punto, aunque se escriban distinto.</p>
-            </article>
-          </div>
-          <aside class="orden-nota">
-            <strong>Idea clave</strong>
-            <span>El símbolo &lt; se lee «menor que», &gt; «mayor que» y = «igual a». Para números negativos, el que está más a la derecha en la recta también es el mayor: −1/4 &gt; −1/2.</span>
-          </aside>
-        </div>
-      </section>
-
-      <section class="leccion revela" id="desafio" data-nav="Desafío" style="--c:#880E4F" aria-labelledby="desafio-t">
-        <div class="leccion__head">
-          <span class="leccion__num" aria-hidden="true">?</span>
-          <div>
-            <h2 class="leccion__tit" id="desafio-t">Desafío: decide la relación</h2>
-            <small>Seis comparaciones para poner a prueba tus estrategias.</small>
-          </div>
-        </div>
-        <div class="leccion__body">
-          <article class="tarjeta tarjeta--lab orden-quiz" id="quiz-orden">
-            <div class="orden-quiz__meta">
-              <span id="quiz-progreso">Reto 1 de 6</span>
-              <span id="quiz-puntaje" aria-live="polite">Aciertos: 0</span>
-            </div>
-            <p class="orden-quiz__pregunta" id="quiz-pregunta" aria-live="polite">3/8&nbsp; ? &nbsp;5/8</p>
-            <div class="orden-opciones" role="group" aria-label="Elige la relación correcta">
-              <button type="button" class="btn-lab orden-opcion" data-respuesta="<" aria-label="Menor que">&lt;</button>
-              <button type="button" class="btn-lab orden-opcion" data-respuesta="=" aria-label="Igual a">=</button>
-              <button type="button" class="btn-lab orden-opcion" data-respuesta=">" aria-label="Mayor que">&gt;</button>
-            </div>
-            <p id="quiz-retro" class="orden-retro" aria-live="polite">Elige el símbolo que completa la comparación.</p>
-            <button type="button" class="btn-lab" id="quiz-siguiente" disabled>Siguiente reto</button>
-          </article>
-        </div>
-      </section>
-
-      <section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t">
-        <h2 class="seccion-titulo" id="fuentes-t">Fuentes y referencia</h2>
-        <ol class="fuentes">
-          <li>ENCCH-UNAM. <i>Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a IV</i>. Primera edición, julio de 2024. Unidad 1, tema 1.3 «Relación de orden».</li>
-          <li>OpenStax, <a href="https://openstax.org/books/prealgebra-2e/pages/5-2-introduction-to-the-rational-numbers" target="_blank" rel="noopener"><i>Prealgebra 2e</i>, sección 5.2 «Introduction to the Rational Numbers»</a>.</li>
-        </ol>
-      </section>
+<section class="leccion revela" id="a9" data-nav="9. Orden" style="--c:#1565C0" aria-labelledby="apr-a9" data-aprendizaje-seccion="MAT1-U1-A09"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">9</span><div><h2 class="leccion__apr" id="apr-a9" data-aprendizaje="9">Aprendizaje 9</h2><small>Misma representación · Distinta representación · Fracciones equivalentes</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="a&lt;b\;\;\text{o}\;\;a=b\;\;\text{o}\;\;a&gt;b" data-display></div></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Relación de orden en la recta numérica</h3><p>Para dos números reales cualesquiera <span data-tex="a"></span> y <span data-tex="b"></span> se cumple exactamente una de las relaciones <span data-tex="a&lt;b"></span>, <span data-tex="a=b"></span> o <span data-tex="a&gt;b"></span> (ley de tricotomía). En la recta numérica, <b>el número que está a la derecha es el mayor</b>: <span data-tex="a&lt;b"></span> significa que <span data-tex="a"></span> está a la izquierda de <span data-tex="b"></span>.</p><p>Entre negativos, el de mayor valor absoluto es el menor: <span data-tex="-\tfrac{3}{4}&lt;-\tfrac{1}{2}"></span>.</p><p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/03%3A_Enteros/3.01%3A_Introducci%C3%B3n_a_los_n%C3%BAmeros_enteros_(Parte_1)" target="_blank" rel="noopener"><i>Prealgebra</i>, 3.1 «Introducción a los números enteros»</a> (orden en la recta); <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/04%3A_Fracciones" target="_blank" rel="noopener">cap. 4 «Fracciones»</a>.</p></article><article class="tarjeta tarjeta--def"><h3>Fracciones equivalentes</h3><p>Dos fracciones son <b>equivalentes</b> si representan el mismo número. Propiedad: si <span data-tex="b\neq0"></span> y <span data-tex="c\neq0"></span>, entonces</p><div data-tex="\dfrac{a}{b}=\dfrac{a\cdot c}{b\cdot c}" data-display></div><p>Así se amplifica (multiplicar) o simplifica (dividir entre un divisor común) sin cambiar el valor.</p><p class="cita">OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/04%3A_Fracciones/4.0S%3A_Fracciones_(Resumen)" target="_blank" rel="noopener"><i>Prealgebra</i>, «Fracciones (Resumen)», propiedad de fracciones equivalentes</a>.</p></article><article class="tarjeta tarjeta--ctx"><h3>Misma representación</h3><ul class="mb-0"><li><b>Fracciones con el mismo denominador</b> (positivo): es mayor la de mayor numerador, <span data-tex="\tfrac{5}{8}&gt;\tfrac{3}{8}"></span>.</li><li><b>Decimales:</b> se comparan cifra a cifra desde la izquierda, <span data-tex="0.62&gt;0.6"></span>.</li><li><b>Porcentajes:</b> todos están sobre la misma base 100, <span data-tex="65\%&gt;62\%"></span>.</li></ul></article><article class="tarjeta tarjeta--ctx"><h3>Distinta representación</h3><p>Primero se lleva todo a la <b>misma representación</b>: a decimal (dividiendo), a porcentaje (×100) o a fracciones con <b>común denominador</b> (el m.c.m. de los denominadores). Con denominadores positivos también sirve el criterio de productos cruzados:</p><div data-tex="\dfrac{a}{b}&lt;\dfrac{c}{d}\iff a\cdot d&lt;b\cdot c" data-display></div></article></div><article class="tarjeta tarjeta--alerta"><h3>Error típico</h3><p class="mb-0">«<span data-tex="\tfrac{1}{8}&gt;\tfrac{1}{6}"></span> porque 8 es mayor que 6». Falso: con el mismo numerador, <b>más partes</b> significa partes <b>más pequeñas</b>; <span data-tex="\tfrac{1}{8}=0.125&lt;0.1\overline{6}=\tfrac{1}{6}"></span>.</p></article><h3 class="seccion-titulo">Explora: muro de fracciones equivalentes</h3><article class="tarjeta tarjeta--lab" id="lab-muro"><p>Cada fila divide la misma unidad en partes iguales. <b>Toca una pieza</b> (o usa Tab y Enter): se marcan con una línea todas las fracciones del muro que valen lo mismo que su borde derecho.</p><div class="mx-chips"><label class="mx-sl" style="min-width:14rem"><span>Filas (denominadores hasta) <b class="v-filas">12</b></span><input type="range" class="rango s-filas" min="4" max="12" step="1" value="12" aria-label="Número de filas del muro"></label></div><svg class="mx-fig" viewBox="0 0 640 420" role="img" aria-label="Muro de fracciones con denominadores del 1 al 12"></svg><p class="mx-salida lab-msg tarjeta tarjeta--ej" aria-live="polite"></p></article><h3 class="seccion-titulo">Ejemplo interactivo: compara dos cantidades en cualquier representación</h3><article class="tarjeta tarjeta--lab" id="ej-orden"><p><b>Propuesta inicial:</b> ¿qué es mayor, el <span class="c-x">62 %</span> de aprobados de un grupo o los <span class="c-par">5/8</span> de otro? Escribe dos cantidades como fracción (3/4), decimal (0.7), porcentaje (70%) o número mixto (1 1/2).</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;3/4&quot;, &quot;b&quot;: &quot;0.7&quot;}">3/4 y 0.7</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;-3/4&quot;, &quot;b&quot;: &quot;-1/2&quot;}">−3/4 y −1/2</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;2/3&quot;, &quot;b&quot;: &quot;66%&quot;}">2/3 y 66%</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;5/12&quot;, &quot;b&quot;: &quot;7/18&quot;}">5/12 y 7/18</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;1 1/4&quot;, &quot;b&quot;: &quot;125%&quot;}">1 1/4 y 125%</button></div><form class="lab-form" novalidate><label for="a" class="mx-ancho" style="--w:11rem">Cantidad A<input id="a" name="a" type="text" value="62%" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="b" class="mx-ancho" style="--w:11rem">Cantidad B<input id="b" name="b" type="text" value="5/8" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Comparar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><svg class="mx-fig" viewBox="0 0 640 160" role="img" aria-label="Recta numérica con las dos cantidades"></svg><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><h3 class="seccion-titulo">Ejemplo interactivo: ordena una lista de cantidades</h3><article class="tarjeta tarjeta--lab" id="ej-ordenar"><p><b>Propuesta inicial:</b> ordena de menor a mayor los avances de cuatro equipos en un proyecto. Separa las cantidades con punto y coma (;).</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;lista&quot;: &quot;-1/2; -0.45; -3/5; 0&quot;}">Con negativos</button><button type="button" class="chipx" data-carga="{&quot;lista&quot;: &quot;7/12; 5/12; 11/12; 1/12&quot;}">Mismo denominador</button><button type="button" class="chipx" data-carga="{&quot;lista&quot;: &quot;1 1/3; 1.3; 135%; 4/3&quot;}">Mixta</button></div><form class="lab-form" novalidate><label for="lista" class="mx-ancho" style="--w:22rem">Cantidades<input id="lista" name="lista" type="text" value="3/5; 0.58; 62%; 2/3" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Ordenar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><svg class="mx-fig" viewBox="0 0 640 180" role="img" aria-label="Recta numérica con la lista ordenada"></svg><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>ENCCH-UNAM. <i>Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a IV</i>. Primera edición, julio de 2024. Carta descriptiva de la unidad.</li><li>OpenStax, <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/03%3A_Enteros/3.01%3A_Introducci%C3%B3n_a_los_n%C3%BAmeros_enteros_(Parte_1)" target="_blank" rel="noopener"><i>Prealgebra</i>, 3.1</a> y <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/04%3A_Fracciones" target="_blank" rel="noopener">cap. 4 «Fracciones»</a> (LibreTexts Español).</li><li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Pre-Algebra/Libro%3A_Prealgebra_(OpenStax)/04%3A_Fracciones/4.0S%3A_Fracciones_(Resumen)" target="_blank" rel="noopener">OpenStax, <i>Prealgebra</i>, «Fracciones (Resumen)»</a>.</li><li>PhET Interactive Simulations, Universidad de Colorado. <a href="https://phet.colorado.edu/es/simulations/fractions-equality" target="_blank" rel="noopener"><i>Fracciones: Igualdades</i></a> (simulación en español).</li><li>PhET Interactive Simulations, Universidad de Colorado. <a href="https://phet.colorado.edu/es/simulations/number-line-operations" target="_blank" rel="noopener"><i>Recta numérica: Operaciones</i></a> (simulación en español).</li><li>Nequiz Medina, P. E. <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i> (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron de base.</li></ol></section>
     </div>
   </main>
   <div id="site-footer"></div>
@@ -157,6 +40,7 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
   <script src="../../js/labs/mat1-u1-t03.js"></script>
 </body>
 </html>

@@ -171,6 +171,18 @@ Una temática con varios aprendizajes repite 2 → 4 para cada uno, en orden.
 - **Cada ejercicio muestra su respuesta con un ícono**: un botón de ícono junto al enunciado despliega y oculta el resultado (resolución paso a paso). Va cerrado por defecto, con `aria-expanded`, `aria-controls` y etiqueta accesible («Mostrar respuesta» / «Ocultar respuesta»), y se activa con teclado (`Enter`/`Espacio`).
 - La regla es igual en Matemáticas, Estadística y Cibernética (en Cibernética la respuesta puede ser código con su salida esperada).
 
+### 11.2 Motor compartido y plantilla de páginas (base para todas las materias)
+
+Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre la plantilla «Cuadernillos interactivos de Matemáticas I a IV» del autor, adaptada a estas reglas. Se reutiliza así:
+
+- **`js/labs/motor-mat.js` (`window.MX`)**, se carga antes del archivo de laboratorios de cada temática:
+  - `MX.ejemplo({ raiz, id, propuesta, validar, preparar, resumen, pasos, dibujar })`: ejemplo interactivo (EJ). Rellena la propuesta inicial, recupera lo guardado (`nequiz:ej:{id}`), valida con mensaje coral, arma los pasos con la regla a la izquierda y los controles Anterior / Siguiente / Reproducir; «Restablecer propuesta» borra lo guardado. Los botones `[data-carga]` cargan datos de ejemplo.
+  - `MX.banco('#banco-ejercicios', [generadores])`: ejercicios (PR) que **no** se guardan, con botón de ícono (ojo) para la resolución, «Comprobar», «Reiniciar» y «↻ Otro ejercicio». Un generador devuelve `{ enun, campos:[{et, v, tol}] | opciones, correcta, resp:[[regla, html]] }`; `MX.opcion()` arma opción múltiple.
+  - `MX.Q` (fracciones exactas `[n, d]`, `Q.parse` acepta 3/4, 0.75, 75 %, 1 1/2), `MX.lineal()` (expresiones de primer grado en x), `MX.cart()` / `MX.cartAuto()` (plano cartesiano con puntos arrastrables por ratón, táctil y flechas), `MX.recta()` (recta numérica), `MX.sliders()`, utilidades de sistemas 2×2 (`MX.resuelveSis`, `MX.grafSis`, `MX.sistema2Pasos`).
+  - En los laboratorios, la figura se selecciona con `svg.mx-fig` (nunca `svg` a secas: KaTeX también dibuja SVG).
+- **`tools/plantilla_tema.py`**: funciones para generar el HTML de una temática (hero, `leccion` por aprendizaje, tarjetas pastel, `ejemplo`, `explora`, `ejercicios`, `fuentes`). **`tools/paginas_mat1.py`** es el ejemplo completo: `python3 tools/paginas_mat1.py` regenera las páginas de Matemáticas I (la 1.2 se conserva a mano; la 1.1 solo recibe el bloque marcado `AMPLIACION-A4-A6`).
+- Para otra asignatura: crear `tools/paginas_{asig}.py` con la misma plantilla y un `js/labs/{asig}-u{n}-t{nn}.js` por temática que use `MX`.
+
 ## 12. Flujo de trabajo y checklist
 
 1. Leer la temática en el JSON (`programa-2024-unificado.json`); el texto oficial manda.

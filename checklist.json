@@ -171,12 +171,13 @@
   {
    "orden": 16,
    "titulo": "Componente compartido de ejemplos (localStorage) y ejercicios (sin guardar, ícono para mostrar respuesta)",
-   "estado": "en-progreso",
+   "estado": "hecho",
    "fecha": "2026-12-15",
    "archivos": [
+    "js/labs/motor-mat.js",
     "js/views/util.js (Util.ejemplo, Util.Pasos)"
    ],
-   "notas": "Ejemplos guardados en localStorage listos; falta componente de ejercicios con ícono de respuesta."
+   "notas": "Motor compartido window.MX: MX.ejemplo (EJ con localStorage y pasos), MX.banco (PR con ícono de respuesta, Reiniciar y Otro), fracciones exactas, plano cartesiano y recta numérica."
   },
   {
    "orden": 17,
@@ -187,6 +188,17 @@
     "README.md"
    ],
    "notas": ""
+  },
+  {
+   "orden": 18,
+   "titulo": "Plantilla reutilizable de páginas de temática (tools/plantilla_tema.py) y generador de Matemáticas I (tools/paginas_mat1.py)",
+   "estado": "hecho",
+   "fecha": "2026-12-15",
+   "archivos": [
+    "tools/plantilla_tema.py",
+    "tools/paginas_mat1.py"
+   ],
+   "notas": "Base para las demás asignaturas: tarjetas pastel, ejemplo (EJ), exploración (SVG), ejercicios y fuentes."
   }
  ],
  "bitacora": [
@@ -228,6 +240,11 @@
   {
    "fecha": "2026-12-15",
    "descripcion": "Diseño compartido de temáticas (README §11): VistaTema.estructura() agrega barras al hero, arma la barra de secciones con section[data-nav] y anima .revela; CSS de .leccion, .setdef, .chipx, .mbtn y .panel en main.css. Primera página que lo usa: 1.1.",
+   "aplicado": false
+  },
+  {
+   "fecha": "2026-12-15",
+   "descripcion": "Matemáticas I completa: 22 temáticas construidas o terminadas (1.1 ampliada con A4–A6; 1.3 a 4.6 nuevas) a partir de la plantilla «Cuadernillos interactivos de Matemáticas I a IV», con motor compartido js/labs/motor-mat.js y generador tools/paginas_mat1.py. tema-view.js busca aprendizajes compartidos en la unidad (2.2). Corregido \\Longrightarrow en 1.2.",
    "aplicado": false
   }
  ],
@@ -299,14 +316,14 @@
    "archivo": "materias/mat1/u1-01-significado-de-los-numeros.html",
    "numeracion": "1.1",
    "titulo": "Significado de los números",
-   "estado": "en-progreso",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
     "2": "hecho",
-    "3": "en-progreso",
-    "4": "en-progreso",
-    "5": "en-progreso",
-    "6": "pendiente",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
@@ -338,6 +355,11 @@
     {
      "fecha": "2026-12-15",
      "descripcion": "Aprendizaje 3 (ℚ, verde): definición de conjunto, subunidad (cita literal del programa), definiciones de OpenStax Prealgebra 7.1 y 5.5 (fracción a decimal, decimal repetido), laboratorio «busca la subunidad que cabe exacta» (EJ08) con representaciones (fracción, simplificada, número mixto, decimal, recta) y ejemplo paso a paso de la división larga con residuo que se repite (EJ09). Fuente 5.5 agregada. Revisado a 1280 y 500 px.",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Ampliación: aprendizajes 4 (𝕀: intervalos encajados de √n y EJ ¿√n racional?), 5 (ℝ: EJ clasificar y ordenar reales en la recta) y 6 (m.c.m./M.C.D.: EJ Venn de factores primos + algoritmo de Euclides) y banco de 5 ejercicios con ícono de respuesta. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ],
@@ -396,20 +418,25 @@
    "archivo": "materias/mat1/u1-03-relacion-de-orden.html",
    "numeracion": "1.3",
    "titulo": "Relación de orden",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: conceptos con fuentes, muro de fracciones equivalentes (SVG), EJ comparar en cualquier representación, EJ ordenar listas en la recta, banco de 5 ejercicios. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -421,20 +448,25 @@
    "archivo": "materias/mat1/u1-04-operaciones-de-suma-resta-multiplicacion-y-division.html",
    "numeracion": "1.4",
    "titulo": "Operaciones de suma, resta, multiplicación y división",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa (A10 y A11): modelo de área y de barras (SVG), EJ una operación paso a paso con recta, EJ evaluador con jerarquía de operaciones (fracciones exactas), banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -446,20 +478,25 @@
    "archivo": "materias/mat1/u1-05-operaciones-con-potencias-exponentes-positivos-negativos.html",
    "numeracion": "1.5",
    "titulo": "Operaciones con potencias: exponentes positivos, negativos y fraccionarios",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: escalera de potencias (SVG), EJ leyes de los exponentes con factores cancelados, EJ radicales y exponentes fraccionarios con factorización, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -471,20 +508,25 @@
    "archivo": "materias/mat1/u1-06-significado-contextual-de-las-operaciones.html",
    "numeracion": "1.6",
    "titulo": "Significado contextual de las operaciones",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: juego «¿qué operación?», modelo de barra de la fracción de una cantidad, EJ traducir y resolver (5 situaciones), banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -496,20 +538,25 @@
    "archivo": "materias/mat1/u1-07-problemas-de-aplicacion.html",
    "numeracion": "1.7",
    "titulo": "Problemas de aplicación",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: descuentos sucesivos (SVG), EJ problema con las cuatro fases de Pólya (5 tipos), banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -521,20 +568,25 @@
    "archivo": "materias/mat1/u2-01-variacion-entre-dos-magnitudes.html",
    "numeracion": "2.1",
    "titulo": "Variación entre dos magnitudes",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: tinaco animado con tabla y gráfica, EJ identificar variables y su relación (5 situaciones), banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -546,20 +598,25 @@
    "archivo": "materias/mat1/u2-02-variables-independiente-y-dependiente.html",
    "numeracion": "2.2",
    "titulo": "Variables independiente y dependiente",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa (aprendizaje 1 compartido): clasificador con ejes, EJ máquina de entrada y salida con restricción x ≠ 0, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -571,20 +628,25 @@
    "archivo": "materias/mat1/u2-03-razon-de-cambio.html",
    "numeracion": "2.3",
    "titulo": "Razón de cambio",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: viaje con puntos arrastrables y secante, EJ razón de cambio con triángulo y unidades, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -596,20 +658,25 @@
    "archivo": "materias/mat1/u2-04-variacion-lineal-y-ax-b-variacion-directamente-proporcional.html",
    "numeracion": "2.4",
    "titulo": "Variación lineal y=ax+b / variación directamente proporcional",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: taxi en cuatro representaciones (plantilla), EJ de una representación a las otras tres, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -621,20 +688,25 @@
    "archivo": "materias/mat1/u2-05-variacion-directamente-proporcional.html",
    "numeracion": "2.5",
    "titulo": "Variación directamente proporcional",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: ¿es proporcional? con gráfica, EJ analiza tu tabla, EJ valor faltante (regla de tres), banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -646,20 +718,25 @@
    "archivo": "materias/mat1/u2-06-funcion-lineal.html",
    "numeracion": "2.6",
    "titulo": "Función lineal",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa (A5, A6 y A7): EJ modelar/evaluar/estado específico, pendiente constante con puntos arrastrables, condición inicial con familia de rectas, EJ a y b desde dos puntos, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -671,20 +748,25 @@
    "archivo": "materias/mat1/u3-01-lenguaje-algebraico.html",
    "numeracion": "3.1",
    "titulo": "Lenguaje algebraico",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: traductor de enunciados, EJ ¿el valor es solución? con balanza, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -696,20 +778,25 @@
    "archivo": "materias/mat1/u3-02-la-ecuacion-como-expresion-simbolica-de-un-estado.html",
    "numeracion": "3.2",
    "titulo": "La ecuación como expresión simbólica de un estado específico de una función lineal",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: línea y₀ arrastrable que corta la recta, EJ plantear y resolver en contexto (4 situaciones), banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -721,20 +808,25 @@
    "archivo": "materias/mat1/u3-03-resolucion-de-una-ecuacion-de-primer-grado-con-una-incognita.html",
    "numeracion": "3.3",
    "titulo": "Resolución de una ecuación de primer grado con una incógnita",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: balanza (plantilla), EJ resolvedor general con propiedades de la igualdad (paréntesis, fracciones, identidad y contradicción), banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -746,20 +838,25 @@
    "archivo": "materias/mat1/u3-04-aplicacion-de-ecuaciones-de-primer-grado-en-la-resolucion.html",
    "numeracion": "3.4",
    "titulo": "Aplicación de ecuaciones de primer grado en la resolución de problemas",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: del tanteo a la ecuación (SVG), EJ problemas con planteamiento y comprobación (4 tipos), banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -771,20 +868,25 @@
    "archivo": "materias/mat1/u4-01-soluciones-de-una-ecuacion-lineal-con-dos-incognitas.html",
    "numeracion": "4.1",
    "titulo": "Soluciones de una ecuación lineal con dos incógnitas",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: punto arrastrable sobre ax + by = c, EJ soluciones de tu ecuación con tabla, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -796,20 +898,25 @@
    "archivo": "materias/mat1/u4-02-metodo-grafico.html",
    "numeracion": "4.2",
    "titulo": "Método gráfico",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: dos planes de pago y su punto de equilibrio, EJ método gráfico con tu sistema, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -821,20 +928,25 @@
    "archivo": "materias/mat1/u4-03-sistemas-consistentes-e-inconsistentes.html",
    "numeracion": "4.3",
    "titulo": "Sistemas consistentes e inconsistentes",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: rectas con deslizadores (plantilla), EJ clasificar por cocientes y pendientes, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -846,20 +958,25 @@
    "archivo": "materias/mat1/u4-04-sistemas-equivalentes-de-ecuaciones-lineales.html",
    "numeracion": "4.4",
    "titulo": "Sistemas equivalentes de ecuaciones lineales",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: transformaciones del sistema con el punto solución fijo, EJ sistema equivalente que elimina x, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -871,20 +988,25 @@
    "archivo": "materias/mat1/u4-05-metodos-algebraicos-de-resolucion.html",
    "numeracion": "4.5",
    "titulo": "Métodos algebraicos de resolución",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa (A5 y A6): EJ el mismo sistema por igualación, sustitución o reducción, EJ problemas 2×2 (papelería, mezcla, lancha), banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]
@@ -896,20 +1018,25 @@
    "archivo": "materias/mat1/u4-06-sistemas-de-ecuaciones-lineales-3-3.html",
    "numeracion": "4.6",
    "titulo": "Sistemas de ecuaciones lineales 3×3",
-   "estado": "esqueleto",
+   "estado": "hecho",
    "bloques": {
     "1": "hecho",
-    "2": "pendiente",
-    "3": "pendiente",
-    "4": "pendiente",
-    "5": "pendiente",
-    "6": "pendiente",
+    "2": "hecho",
+    "3": "hecho",
+    "4": "hecho",
+    "5": "hecho",
+    "6": "hecho",
     "7": "hecho"
    },
    "cambios": [
     {
      "fecha": "2026-12-15",
      "descripcion": "Página creada vacía con header y footer compartidos",
+     "aplicado": false
+    },
+    {
+     "fecha": "2026-12-15",
+     "descripcion": "Página completa: EJ eliminación 3×3 con fracciones exactas y comprobación, EJ problema de la cafetería, banco. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
      "aplicado": false
     }
    ]

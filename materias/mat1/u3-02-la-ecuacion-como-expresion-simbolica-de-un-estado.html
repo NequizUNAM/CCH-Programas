@@ -3,15 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>3.2 La ecuación como expresión simbólica de un estado específico de una función lineal · Matemáticas I · NEQUIZ</title>
+  <title>3.2 La ecuación como estado de una función lineal · Matemáticas I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="MAT1-U3-T02">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>3.2 La ecuación como expresión simbólica de un estado específico de una función lineal</p>
+        <p class="tema-hero__sub" aria-label="a x más b igual a y cero">ax + b = y₀</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<section class="leccion revela" id="a2" data-nav="2. Estado específico" style="--c:#00838F" aria-labelledby="apr-a2" data-aprendizaje-seccion="MAT1-U3-A02"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">2</span><div><h2 class="leccion__apr" id="apr-a2" data-aprendizaje="2">Aprendizaje 2</h2><small>La ecuación como estado de una función lineal</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="y=ax+b\quad\text{y}\quad y=y_0\;\Longrightarrow\; ax+b=y_0" data-display></div></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Estado específico de una función lineal</h3><p>Si un fenómeno se modela con <span data-tex="y=ax+b"></span>, preguntar «¿para qué valor de <span data-tex="x"></span> la variable dependiente vale <span data-tex="y_0"></span>?» conduce a la ecuación de primer grado <span data-tex="ax+b=y_0"></span>. En la gráfica, la solución es la <b>abscisa</b> del punto de la recta cuya <b>ordenada</b> es <span data-tex="y_0"></span>.</p><p class="cita">Programa de Estudio de Matemáticas I (2024), Unidad 3, temática; OpenStax, <a href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/2-1-funciones-lineales" target="_blank" rel="noopener"><i>Precálculo 2ed</i>, 2.1 «Funciones lineales»</a>; <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro:_Algebra_y_Trigonometria_(OpenStax)/04:_Funciones_lineales/4.01:_Funciones_lineales" target="_blank" rel="noopener"><i>Álgebra y trigonometría</i>, 4.1</a> (LibreTexts Español).</p></article><article class="tarjeta tarjeta--ej"><h3>Ejemplo</h3><p class="mb-0">Un tinaco tiene 200 L y se llena a 15 L/min: <span data-tex="V=15t+200"></span>. ¿Cuándo tendrá 1100 L? <span data-tex="15t+200=1100\Rightarrow t=60"></span> min.</p></article></div><h3 class="seccion-titulo">Explora: arrastra la línea del estado buscado</h3><article class="tarjeta tarjeta--lab" id="lab-estado"><p>Arrastra el punto verde del eje vertical (o usa las flechas) para elegir el valor <span data-tex="y_0"></span>; la intersección con la recta da la solución de la ecuación.</p><div class="mx-grid2"><div class="ctl"></div><div><svg class="mx-fig" viewBox="0 0 640 320" role="img" aria-label="Recta y línea horizontal movible"></svg></div></div><div class="mx-resumen" aria-live="polite"></div></article><h3 class="seccion-titulo">Ejemplo interactivo: traduce el problema a una ecuación y resuélvela</h3><article class="tarjeta tarjeta--lab" id="ej-estado"><p><b>Propuesta inicial:</b> un tinaco con <span class="c-par">200</span> L recibe <span class="c-par">15</span> L/min. ¿En qué minuto tendrá <span class="c-y">1100</span> L? Elige otra situación o cambia los datos.</p><form class="lab-form" novalidate><label for="tipo">Situación<select id="tipo" name="tipo"><option value="tinaco">Tinaco que se llena</option><option value="ahorro">Ahorro con depósito inicial</option><option value="vela">Vela que se consume</option><option value="taxi">Taxi: ¿cuántos km?</option></select></label><label for="a" class="mx-ancho" style="--w:9rem">Razón de cambio a<input id="a" name="a" type="text" value="15" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="b" class="mx-ancho" style="--w:9rem">Condición inicial b<input id="b" name="b" type="text" value="200" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="y0" class="mx-ancho" style="--w:9rem">Estado buscado y₀<input id="y0" name="y0" type="text" value="1100" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Plantear y resolver</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><svg class="mx-fig" viewBox="0 0 640 300" role="img" aria-label="Gráfica de la función y del estado específico"></svg><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>ENCCH-UNAM. <i>Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a IV</i>. Primera edición, julio de 2024. Carta descriptiva de la unidad.</li><li>OpenStax. <a href="https://openstax.org/books/prec%C3%A1lculo-2ed/pages/2-1-funciones-lineales" target="_blank" rel="noopener"><i>Precálculo 2ed</i>, 2.1</a>.</li><li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/02%3A_Resolver_ecuaciones_lineales_y_desigualdades/2.04%3A_Usar_una_estrategia_general_para_resolver_ecuaciones_lineales" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 2.4</a>.</li><li>PhET Interactive Simulations, Universidad de Colorado. <a href="https://phet.colorado.edu/es/simulations/graphing-lines" target="_blank" rel="noopener"><i>Graficando Rectas</i></a> (simulación en español).</li><li>Nequiz Medina, P. E. <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i> (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron de base.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +40,7 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/mat1-u3-t02.js"></script>
 </body>
 </html>

@@ -481,3 +481,47 @@ button.chipx:hover{transform:translateY(-2px)}
 .mini-grid .cell small{display:block;font-size:.76rem;font-weight:700;color:var(--texto-suave);text-transform:uppercase;letter-spacing:.03em}
 .mini-grid .cell .sym{display:block;font-size:1.45rem;font-weight:800;color:var(--unam-azul);margin:.2rem 0}
 @media (prefers-reduced-motion:reduce){.pieza-todo,.ej-resp,.pie-slice{transition:none!important;animation:none!important}}
+
+/* ================= Motor de laboratorios (js/labs/motor-mat.js) ================= */
+.mx-grid{stroke:#E2E8F0;stroke-width:1}
+.mx-ax{stroke:#334155;stroke-width:1.8}
+.mx-axarr{fill:#334155}
+.mx-tick{font-size:12px;fill:#475569;font-family:inherit}
+.mx-fw{font-weight:800;font-size:14px}
+.mx-lbl{font-size:13px;font-weight:700;font-family:inherit;paint-order:stroke;stroke:#fff;stroke-width:3px}
+.mx-drag{cursor:grab;outline:none}
+.mx-drag circle{transition:r .15s}
+.mx-drag:hover circle,.mx-drag:focus-visible circle,.mx-drag.on circle{r:13;stroke:var(--oro)}
+.mx-drag.on{cursor:grabbing}
+.mx-sl{display:block;margin:.25rem 0 .5rem;font-size:.92rem;font-weight:600}
+.mx-sl span{display:flex;justify-content:space-between;gap:.5rem}
+.mx-sl b{color:var(--c,var(--unam-azul))}
+.mx-resumen:empty{display:none}
+.mx-resumen{margin:.75rem 0;padding:.75rem 1rem;border-radius:12px;background:var(--blanco);border:1px solid var(--borde);overflow-x:auto}
+.mx-opciones{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.mx-op.ok{--c:#1B7A3E;background:var(--pastel-menta)!important}
+.mx-op.mal{--c:#C62828;background:var(--pastel-coral)!important}
+.lab-form input.mx-bien{border-color:#1B7A3E!important;background:var(--pastel-menta)}
+.lab-form input.mx-mal{border-color:#C62828!important;background:var(--pastel-coral)}
+.mx-ej-acc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.mx-nota{font-size:.8rem;color:var(--texto-suave);margin:.4rem 0 0}
+.mx-pasos-fijos{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.mx-pasos-fijos .paso{opacity:1;transform:none;max-height:none}
+.tabla-mx{min-width:0}
+.tabla-mx td,.tabla-mx th{padding:.4rem .6rem}
+.tabla-mx td.hl{background:var(--pastel-crema);font-weight:800}
+.mx-fig{width:100%;height:auto;display:block;background:var(--blanco);border:1px solid var(--borde);border-radius:12px;touch-action:none}
+.mx-leyenda{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.85rem;margin:.5rem 0 0}
+.mx-leyenda i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
+.mx-big{font-size:1.15rem}
+.mx-grid2{display:grid;gap:1rem}
+@media (min-width:992px){.mx-grid2{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}}
+.mx-chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.5rem 0}
+.mx-salida{min-height:2.5rem}
+.mx-cmp{font-size:2.2rem;font-weight:900;color:var(--c-sol);text-align:center}
+.mx-pieza{cursor:pointer;transition:fill-opacity .2s,stroke-width .2s}
+.mx-pieza:hover,.mx-pieza:focus-visible{stroke-width:3;outline:none}
+.mx-in-ani{animation:pop .4s both}
+@media (prefers-reduced-motion:reduce){.mx-in-ani,.mx-pieza,.mx-drag circle{animation:none!important;transition:none!important}}
+.lab-form label.mx-ancho{flex:1 1 var(--w,12rem);max-width:min(100%,var(--w,12rem))}
+.lab-form label.mx-ancho input{width:100%}

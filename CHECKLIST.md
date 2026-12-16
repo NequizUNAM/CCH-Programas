@@ -36,6 +36,7 @@ Este documento registra cambios realizados, pendientes de revision y reglas gene
 | 2026-12-15 | `proyecto-web/css/main.css` | `.js-topic-item` y coincidencias tematicas ocupan `100%` | Requiere revision visual |
 | 2026-12-15 | `proyecto-web/pages/matematicas-1/u1-01-significado-numeros-mcm-mcd.html` | Diagrama SVG interactivo y animado de conjuntos numéricos; laboratorio reemplaza el gráfico lineal genérico | Requiere revisión visual |
 | 2026-12-15 | `proyecto-web/js/app.js` | Cambio global: botones con modal agrupan temáticas y aprendizajes en las 127 lecciones y las tarjetas de temas de los 8 índices de asignatura | Verificado en navegador en una lección de Matemáticas I, una de Estadística II y el índice de Matemáticas I; revisión visual de otras asignaturas pendiente |
+| 2026-12-15 | `materias/mat1/*` | Matemáticas I completa: 1.1 ampliada (A4–A6 y ejercicios) y 1.3 a 4.6 con ejemplos interactivos guardados, exploraciones SVG y banco de ejercicios; motor `js/labs/motor-mat.js` y generador `tools/paginas_mat1.py` | Probado en navegador a 1280 y 390 px sin errores |
 
 ## Checklist por pagina
 
@@ -49,30 +50,36 @@ La agrupacion de tematicas y aprendizajes se genera con las plantillas compartid
 
 ### Matematicas I
 
-Ruta: [proyecto-web/pages/matematicas-1](proyecto-web/pages/matematicas-1)
+Ruta: [materias/mat1](materias/mat1)
 
 | Pagina | Estado general |
 |---|---|
-| [index.html](proyecto-web/pages/matematicas-1/index.html) | `[x]` cards completas |
-| [u1-01-significado-numeros-mcm-mcd.html](proyecto-web/pages/matematicas-1/u1-01-significado-numeros-mcm-mcd.html) | `[x]` diagrama interactivo; modal global de tematicas |
-| [u1-02-representaciones-numero-racional-equivalencias.html](proyecto-web/pages/matematicas-1/u1-02-representaciones-numero-racional-equivalencias.html) | `[ ]` |
-| [u1-03-relacion-orden-fracciones-equivalentes.html](proyecto-web/pages/matematicas-1/u1-03-relacion-orden-fracciones-equivalentes.html) | `[ ]` |
-| [u1-04-operaciones-racionales-jerarquia.html](proyecto-web/pages/matematicas-1/u1-04-operaciones-racionales-jerarquia.html) | `[ ]` |
-| [u1-05-potencias-radicales-leyes-exponentes.html](proyecto-web/pages/matematicas-1/u1-05-potencias-radicales-leyes-exponentes.html) | `[ ]` |
-| [u1-06-problemas-aritmeticos-generalizacion-algebraica.html](proyecto-web/pages/matematicas-1/u1-06-problemas-aritmeticos-generalizacion-algebraica.html) | `[ ]` |
-| [u2-01-variacion-magnitudes-variables-dependencia.html](proyecto-web/pages/matematicas-1/u2-01-variacion-magnitudes-variables-dependencia.html) | `[ ]` |
-| [u2-02-razon-de-cambio-interpretacion.html](proyecto-web/pages/matematicas-1/u2-02-razon-de-cambio-interpretacion.html) | `[ ]` |
-| [u2-03-representaciones-variacion-lineal-proporcional.html](proyecto-web/pages/matematicas-1/u2-03-representaciones-variacion-lineal-proporcional.html) | `[ ]` |
-| [u2-04-variacion-directamente-proporcional.html](proyecto-web/pages/matematicas-1/u2-04-variacion-directamente-proporcional.html) | `[ ]` |
-| [u2-05-funcion-lineal-parametros-modelacion.html](proyecto-web/pages/matematicas-1/u2-05-funcion-lineal-parametros-modelacion.html) | `[ ]` |
-| [u3-01-lenguaje-algebraico-concepto-ecuacion.html](proyecto-web/pages/matematicas-1/u3-01-lenguaje-algebraico-concepto-ecuacion.html) | `[ ]` |
-| [u3-02-ecuacion-estado-especifico-funcion-lineal.html](proyecto-web/pages/matematicas-1/u3-02-ecuacion-estado-especifico-funcion-lineal.html) | `[ ]` |
-| [u3-03-resolucion-ecuaciones-primer-grado-equivalencia.html](proyecto-web/pages/matematicas-1/u3-03-resolucion-ecuaciones-primer-grado-equivalencia.html) | `[ ]` |
-| [u3-04-aplicacion-ecuaciones-primer-grado-problemas.html](proyecto-web/pages/matematicas-1/u3-04-aplicacion-ecuaciones-primer-grado-problemas.html) | `[ ]` |
-| [u4-01-ecuacion-lineal-dos-incognitas-soluciones.html](proyecto-web/pages/matematicas-1/u4-01-ecuacion-lineal-dos-incognitas-soluciones.html) | `[ ]` |
-| [u4-02-metodo-grafico-sistemas-consistentes-inconsistentes.html](proyecto-web/pages/matematicas-1/u4-02-metodo-grafico-sistemas-consistentes-inconsistentes.html) | `[ ]` |
-| [u4-03-sistemas-equivalentes-metodos-algebraicos-2x2.html](proyecto-web/pages/matematicas-1/u4-03-sistemas-equivalentes-metodos-algebraicos-2x2.html) | `[ ]` |
-| [u4-04-sistemas-ecuaciones-lineales-3x3.html](proyecto-web/pages/matematicas-1/u4-04-sistemas-ecuaciones-lineales-3x3.html) | `[ ]` |
+| [index.html](materias/mat1/index.html) | `[x]` cards completas |
+| [1.1 u1-01-significado-de-los-numeros.html](materias/mat1/u1-01-significado-de-los-numeros.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.2 u1-02-representaciones-de-un-numero-racional-y-conversion.html](materias/mat1/u1-02-representaciones-de-un-numero-racional-y-conversion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.3 u1-03-relacion-de-orden.html](materias/mat1/u1-03-relacion-de-orden.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.4 u1-04-operaciones-de-suma-resta-multiplicacion-y-division.html](materias/mat1/u1-04-operaciones-de-suma-resta-multiplicacion-y-division.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.5 u1-05-operaciones-con-potencias-exponentes-positivos-negativos.html](materias/mat1/u1-05-operaciones-con-potencias-exponentes-positivos-negativos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.6 u1-06-significado-contextual-de-las-operaciones.html](materias/mat1/u1-06-significado-contextual-de-las-operaciones.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.7 u1-07-problemas-de-aplicacion.html](materias/mat1/u1-07-problemas-de-aplicacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.1 u2-01-variacion-entre-dos-magnitudes.html](materias/mat1/u2-01-variacion-entre-dos-magnitudes.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.2 u2-02-variables-independiente-y-dependiente.html](materias/mat1/u2-02-variables-independiente-y-dependiente.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.3 u2-03-razon-de-cambio.html](materias/mat1/u2-03-razon-de-cambio.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.4 u2-04-variacion-lineal-y-ax-b-variacion-directamente-proporcional.html](materias/mat1/u2-04-variacion-lineal-y-ax-b-variacion-directamente-proporcional.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.5 u2-05-variacion-directamente-proporcional.html](materias/mat1/u2-05-variacion-directamente-proporcional.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.6 u2-06-funcion-lineal.html](materias/mat1/u2-06-funcion-lineal.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.1 u3-01-lenguaje-algebraico.html](materias/mat1/u3-01-lenguaje-algebraico.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.2 u3-02-la-ecuacion-como-expresion-simbolica-de-un-estado.html](materias/mat1/u3-02-la-ecuacion-como-expresion-simbolica-de-un-estado.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.3 u3-03-resolucion-de-una-ecuacion-de-primer-grado-con-una-incognita.html](materias/mat1/u3-03-resolucion-de-una-ecuacion-de-primer-grado-con-una-incognita.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.4 u3-04-aplicacion-de-ecuaciones-de-primer-grado-en-la-resolucion.html](materias/mat1/u3-04-aplicacion-de-ecuaciones-de-primer-grado-en-la-resolucion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.1 u4-01-soluciones-de-una-ecuacion-lineal-con-dos-incognitas.html](materias/mat1/u4-01-soluciones-de-una-ecuacion-lineal-con-dos-incognitas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.2 u4-02-metodo-grafico.html](materias/mat1/u4-02-metodo-grafico.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.3 u4-03-sistemas-consistentes-e-inconsistentes.html](materias/mat1/u4-03-sistemas-consistentes-e-inconsistentes.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.4 u4-04-sistemas-equivalentes-de-ecuaciones-lineales.html](materias/mat1/u4-04-sistemas-equivalentes-de-ecuaciones-lineales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.5 u4-05-metodos-algebraicos-de-resolucion.html](materias/mat1/u4-05-metodos-algebraicos-de-resolucion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.6 u4-06-sistemas-de-ecuaciones-lineales-3-3.html](materias/mat1/u4-06-sistemas-de-ecuaciones-lineales-3-3.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+
+Laboratorios: `js/labs/motor-mat.js` (compartido) + `js/labs/mat1-u{n}-t{nn}.js`. Generador: `tools/paginas_mat1.py`.
 
 ### Matematicas II
 
