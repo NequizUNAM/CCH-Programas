@@ -81,6 +81,6 @@
   ];
 
   document.addEventListener('DOMContentLoaded', function () {
-    [function () { X.construccion('#lab-circ', ELEM, 'radio', 640, 340); }, labPi, labSect, ejCirc, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (g) { try { g(); } catch (e) { console.error(e); } });
+    [function () { X.construccion('#lab-circ', ELEM, 'radio', 640, 340, 1000); }, labPi, labSect, ejCirc, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (g) { try { g(); } catch (e) { console.error(e); } });
   });
 })();

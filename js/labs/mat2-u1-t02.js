@@ -29,7 +29,7 @@
 
   function labTrans() {
     var raiz = $('#lab-trans'); if (!raiz) return; var svg = $('svg.mx-fig', raiz), res = $('.mx-resumen', raiz);
-    X.sliders($('.ctl', raiz), [['a', 'a', -3, 3, 0.5, 1], ['p', 'p', -5, 5, 1, -1], ['q', 'q', -8, 8, 1, -2], ['r', 'r', -8, 12, 1, 7]], function (v) {
+    X.sliders($('.ctl', raiz), [['a', 'a', -10, 10, 0.5, 1], ['p', 'p', -10, 10, 1, -1], ['q', 'q', -10, 10, 1, -2], ['r', 'r', -10, 12, 1, 7]], function (v) {
       var Cc = X.cart(svg, { W: 640, H: 320, x0: -10, x1: 10, y0: -10, y1: 14, step: 1, ystep: 2, lstep: 2, lystep: 4 });
       if (v.a === 0) { res.innerHTML = '<p class="tarjeta tarjeta--alerta mb-0">Con ' + M('a = 0') + ' no hay término cuadrático.</p>'; Util.tex(res); return; }
       Cc.plot(function (x) { return v.a * (x + v.p) * (x + v.p) + v.q; }, { col: X.COL.y });

@@ -1,47 +1,801 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>1.3 Métodos algebraicos para resolver ecuaciones cuadráticas · Matemáticas II · NEQUIZ</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
-  <link href="../../css/main.css" rel="stylesheet">
-</head>
-<body data-base="../../" data-codigo="MAT2-U1-T03">
-  <div id="site-header"></div>
-  <main id="contenido">
-    <header class="tema-hero" data-barras>
-      <div class="contenedor">
-        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
-        <p class="tema-hero__tema" data-tema-titulo>1.3 Métodos algebraicos para resolver ecuaciones cuadráticas</p>
-        <p class="tema-hero__sub" aria-label="Factorizar, completar el cuadrado o usar la fórmula general">factorizar · completar · fórmula</p>
-        <div class="tema-hero__acciones">
-          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
-          <span class="tema-hero__horas" data-unidad-horas></span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      1.3 Métodos algebraicos para resolver ecuaciones cuadráticas · Matemáticas
+      II · NEQUIZ
+    </title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      rel="stylesheet"
+    />
+    <link href="../../css/main.css" rel="stylesheet" />
+  </head>
+  <body data-base="../../" data-codigo="MAT2-U1-T03">
+    <div id="site-header"></div>
+    <main id="contenido">
+      <header class="tema-hero" data-barras>
+        <div class="contenedor">
+          <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+          <p class="tema-hero__tema" data-tema-titulo>
+            1.3 Métodos algebraicos para resolver ecuaciones cuadráticas
+          </p>
+          <p
+            class="tema-hero__sub"
+            aria-label="Factorizar, completar el cuadrado o usar la fórmula general"
+          >
+            factorizar · completar · fórmula
+          </p>
+          <div class="tema-hero__acciones">
+            <button
+              type="button"
+              class="btn-carta"
+              data-bs-toggle="modal"
+              data-bs-target="#modal-carta"
+            >
+              Carta descriptiva
+            </button>
+            <span class="tema-hero__horas" data-unidad-horas></span>
+          </div>
         </div>
+      </header>
+      <nav
+        class="sec-nav"
+        id="sec-nav"
+        aria-label="Secciones de esta página"
+      ></nav>
+      <div class="contenedor pagina">
+        <section
+          class="leccion revela"
+          id="a4"
+          data-nav="4. Factorización"
+          style="--c: #1565c0"
+          aria-labelledby="apr-a4"
+          data-aprendizaje-seccion="MAT2-U1-A04"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">4</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a4" data-aprendizaje="4">
+                Aprendizaje 4
+              </h2>
+              <small>Producto cero</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="(x-m)(x-n)=0\iff x=m\ \ \text{o}\ \ x=n"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>Propiedad del producto cero</h3>
+                <p>
+                  Si <span data-tex="P\cdot Q=0"></span>, entonces
+                  <span data-tex="P=0"></span> o <span data-tex="Q=0"></span>.
+                  Por eso se iguala la ecuación a cero, se <b>factoriza</b> y se
+                  iguala cada factor a cero.
+                </p>
+                <p class="cita">
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/07%3A_Factoring/7.06%3A_Ecuaciones_cuadr%C3%A1ticas"
+                    target="_blank"
+                    rel="noopener"
+                    >OpenStax, <i>Álgebra elemental</i>, 7.6</a
+                  >.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--def">
+                <h3>Cómo factorizar <span data-tex="ax^2+bx+c"></span></h3>
+                <ul class="mb-0">
+                  <li>
+                    <span data-tex="a=1"></span>: dos números con producto
+                    <span data-tex="c"></span> y suma
+                    <span data-tex="b"></span>:
+                    <span data-tex="x^2+7x+12=(x+3)(x+4)"></span>.
+                  </li>
+                  <li>
+                    <span data-tex="a\neq1"></span> (método
+                    <span data-tex="ac"></span>): dos números con producto
+                    <span data-tex="ac"></span> y suma
+                    <span data-tex="b"></span>; se separa
+                    <span data-tex="bx"></span> y se agrupa.
+                  </li>
+                  <li>
+                    Casos especiales: factor común
+                    <span data-tex="x(x-5)"></span>, diferencia de cuadrados
+                    <span data-tex="(x-3)(x+3)"></span>, TCP
+                    <span data-tex="(x+4)^2"></span>.
+                  </li>
+                </ul>
+              </article>
+              <article class="tarjeta tarjeta--alerta">
+                <h3>Primero iguala a cero</h3>
+                <p class="mb-0">
+                  <span data-tex="x(x+2)=8"></span> <b>no</b> da
+                  <span data-tex="x=8"></span> o <span data-tex="x+2=8"></span>:
+                  el producto cero solo funciona con 0. Pasa todo a un lado:
+                  <span data-tex="x^2+2x-8=0=(x+4)(x-2)"></span>.
+                </p>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">
+              Explora: el modelo de área de la factorización (animación)
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="lab-fact">
+              <p>
+                Las fichas de <span data-tex="x^2+(m+n)x+mn"></span> se
+                reacomodan en un rectángulo de lados
+                <span data-tex="x+m"></span> y <span data-tex="x+n"></span>: el
+                área no cambia, solo se escribe como producto.
+              </p>
+              <div class="ctl mx-ctl"></div>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 270"
+                role="img"
+                aria-label="Fichas de álgebra: un cuadrado x², rectángulos de x por 1 y cuadritos unitarios acomodados en un rectángulo"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+            </article>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: resuelve por factorización
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-fact">
+              <p>
+                <b>Propuesta inicial:</b> <span data-tex="x^2-5x+6=0"></span>.
+                Escribe <span data-tex="a, b, c"></span> enteros; si el trinomio
+                no se factoriza con enteros, los pasos lo indican.
+              </p>
+              <div class="mx-chips" role="group" aria-label="Datos de ejemplo">
+                <button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "1", "b": "2", "c": "-15"}'
+                >
+                  x² + 2x − 15</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "2", "b": "7", "c": "3"}'
+                >
+                  2x² + 7x + 3</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "1", "b": "0", "c": "-9"}'
+                >
+                  x² − 9</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "3", "b": "-12", "c": "0"}'
+                >
+                  3x² − 12x</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "1", "b": "1", "c": "1"}'
+                >
+                  x² + x + 1
+                </button>
+              </div>
+              <form class="lab-form" novalidate>
+                <label for="a" class="mx-ancho" style="--w: 6rem"
+                  >a<input
+                    id="a"
+                    name="a"
+                    type="text"
+                    value="1"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="b" class="mx-ancho" style="--w: 6rem"
+                  >b<input
+                    id="b"
+                    name="b"
+                    type="text"
+                    value="-5"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="c" class="mx-ancho" style="--w: 6rem"
+                  >c<input
+                    id="c"
+                    name="c"
+                    type="text"
+                    value="6"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Factorizar</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="a5"
+          data-nav="5. Completar TCP"
+          style="--c: #2e7d32"
+          aria-labelledby="apr-a5"
+          data-aprendizaje-seccion="MAT2-U1-A05"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">5</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a5" data-aprendizaje="5">
+                Aprendizaje 5
+              </h2>
+              <small>Sumar (b/2)² en ambos lados</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="x^2+bx+\left(\dfrac{b}{2}\right)^2=\left(x+\dfrac{b}{2}\right)^2"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>Completar el trinomio cuadrado perfecto (TCP)</h3>
+                <ol class="mb-0">
+                  <li>
+                    Divide entre <span data-tex="a"></span> y deja los términos
+                    con <span data-tex="x"></span> de un lado.
+                  </li>
+                  <li>
+                    Suma
+                    <span data-tex="\left(\tfrac{b}{2}\right)^2"></span> (la
+                    mitad del coeficiente de <span data-tex="x"></span>, al
+                    cuadrado) en <b>ambos</b> lados.
+                  </li>
+                  <li>Escribe el TCP como binomio al cuadrado.</li>
+                  <li>
+                    Saca raíz cuadrada (<span data-tex="\pm"></span>) y despeja.
+                  </li>
+                </ol>
+                <p class="cita">
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.02%3A_Resolver_ecuaciones_cuadr%C3%A1ticas_completando_el_cuadrado"
+                    target="_blank"
+                    rel="noopener"
+                    >OpenStax, <i>Álgebra elemental</i>, 10.2</a
+                  >.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--ctx">
+                <h3>Por qué se llama «completar el cuadrado»</h3>
+                <p class="mb-0">
+                  Al-Juarismi (Bagdad, siglo IX) planteaba en palabras «un
+                  cuadrado y diez raíces igualan 39 unidades» (hoy
+                  <span data-tex="x^2+10x=39"></span>) y lo resolvía
+                  <b>completando un cuadrado</b> dibujado. Las dos franjas de
+                  <span data-tex="5x"></span> pegadas al cuadrado
+                  <span data-tex="x^2"></span> forman casi un cuadrado de lado
+                  <span data-tex="x+5"></span>; le falta la esquina de
+                  <span data-tex="5^2=25"></span>. Al sumarla:
+                  <span data-tex="(x+5)^2=39+25=64"></span>,
+                  <span data-tex="x=3"></span>.
+                </p>
+                <p class="cita">
+                  O'Connor, J. J. y Robertson, E. F.
+                  <a
+                    href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"
+                    target="_blank"
+                    rel="noopener"
+                    >Al-Khwarizmi</a
+                  >. <i>MacTutor History of Mathematics</i>, Universidad de St
+                  Andrews.
+                </p>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">
+              Explora: el cuadrado de al-Juarismi (animación)
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="lab-tcp">
+              <div class="ctl mx-ctl"></div>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <button type="button" class="btn-lab" data-accion="play">
+                  ⏵ Completar el cuadrado</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="reset"
+                >
+                  Reiniciar
+                </button>
+              </div>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 320"
+                role="img"
+                aria-label="Cuadrado x² con dos franjas de b medios por x y la esquina que falta para completar el cuadrado"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+            </article>
+            <h3 class="seccion-titulo">Ejemplo interactivo: completa el TCP</h3>
+            <article class="tarjeta tarjeta--lab" id="ej-tcp">
+              <p>
+                <b>Propuesta inicial:</b>
+                <span data-tex="x^2+10x=39"></span> (la de al-Juarismi), es
+                decir <span data-tex="a=1, b=10, c=-39"></span>. Usa enteros.
+              </p>
+              <div class="mx-chips" role="group" aria-label="Datos de ejemplo">
+                <button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "1", "b": "-6", "c": "2"}'
+                >
+                  x² − 6x + 2</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "2", "b": "6", "c": "-5"}'
+                >
+                  2x² + 6x − 5</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "1", "b": "4", "c": "13"}'
+                >
+                  x² + 4x + 13
+                </button>
+              </div>
+              <form class="lab-form" novalidate>
+                <label for="a" class="mx-ancho" style="--w: 6rem"
+                  >a<input
+                    id="a"
+                    name="a"
+                    type="text"
+                    value="1"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="b" class="mx-ancho" style="--w: 6rem"
+                  >b<input
+                    id="b"
+                    name="b"
+                    type="text"
+                    value="10"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="c" class="mx-ancho" style="--w: 6rem"
+                  >c<input
+                    id="c"
+                    name="c"
+                    type="text"
+                    value="-39"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Completar</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="a6"
+          data-nav="6. Deducir la fórmula"
+          style="--c: #ef6c00"
+          aria-labelledby="apr-a6"
+          data-aprendizaje-seccion="MAT2-U1-A06"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">6</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a6" data-aprendizaje="6">
+                Aprendizaje 6
+              </h2>
+              <small>El TCP con letras da la fórmula general</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="ax^2+bx+c=0\;\Longrightarrow\;x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>La fórmula general es el TCP hecho una sola vez</h3>
+                <p class="mb-0">
+                  Si se completa el cuadrado con letras en lugar de números, el
+                  resultado sirve para <b>cualquier</b> ecuación cuadrática: no
+                  hay que repetir el procedimiento, basta sustituir
+                  <span data-tex="a, b, c"></span>.
+                </p>
+                <p class="cita">
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.03%3A_Resolver_ecuaciones_cuadr%C3%A1ticas_usando_la_f%C3%B3rmula_cuadr%C3%A1tica"
+                    target="_blank"
+                    rel="noopener"
+                    >OpenStax, <i>Álgebra elemental</i>, 10.3</a
+                  >.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--alerta">
+                <h3>Paso delicado</h3>
+                <p class="mb-0">
+                  Al sumar
+                  <span data-tex="\dfrac{b^2}{4a^2}-\dfrac{c}{a}"></span> se usa
+                  el denominador común <span data-tex="4a^2"></span>: queda
+                  <span data-tex="\dfrac{b^2-4ac}{4a^2}"></span>. Y
+                  <span data-tex="\sqrt{4a^2}=2|a|"></span>; el
+                  <span data-tex="\pm"></span> absorbe el signo.
+                </p>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: deduce la fórmula al mismo tiempo que
+              resuelves
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-deduce">
+              <p>
+                <b>Propuesta inicial:</b> <span data-tex="2x^2+3x-2=0"></span>.
+                Cada paso muestra la versión general (con letras) y la de tu
+                ecuación (con números).
+              </p>
+              <div class="mx-chips" role="group" aria-label="Datos de ejemplo">
+                <button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "1", "b": "-2", "c": "-8"}'
+                >
+                  x² − 2x − 8</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "3", "b": "5", "c": "1"}'
+                >
+                  3x² + 5x + 1
+                </button>
+              </div>
+              <form class="lab-form" novalidate>
+                <label for="a" class="mx-ancho" style="--w: 6rem"
+                  >a<input
+                    id="a"
+                    name="a"
+                    type="text"
+                    value="2"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="b" class="mx-ancho" style="--w: 6rem"
+                  >b<input
+                    id="b"
+                    name="b"
+                    type="text"
+                    value="3"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="c" class="mx-ancho" style="--w: 6rem"
+                  >c<input
+                    id="c"
+                    name="c"
+                    type="text"
+                    value="-2"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Deducir</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="a7"
+          data-nav="7. Fórmula general"
+          style="--c: #880e4f"
+          aria-labelledby="apr-a7"
+          data-aprendizaje-seccion="MAT2-U1-A07"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">7</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a7" data-aprendizaje="7">
+                Aprendizaje 7
+              </h2>
+              <small>Sustituir a, b y c entre paréntesis</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div
+                data-tex="x_{1,2}=\dfrac{-\color{#EF6C00}{b}\pm\sqrt{\color{#EF6C00}{b}^2-4\color{#EF6C00}{a}\color{#EF6C00}{c}}}{2\color{#EF6C00}{a}}"
+                data-display
+              ></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>Procedimiento</h3>
+                <ol class="mb-0">
+                  <li>
+                    Escribe la ecuación como
+                    <span data-tex="ax^2+bx+c=0"></span> e identifica
+                    <span data-tex="a,b,c"></span> <b>con su signo</b>.
+                  </li>
+                  <li>Sustituye cada valor entre paréntesis.</li>
+                  <li>
+                    Calcula el discriminante <span data-tex="b^2-4ac"></span> y
+                    simplifica la raíz.
+                  </li>
+                  <li>
+                    Separa las soluciones con <span data-tex="+"></span> y con
+                    <span data-tex="-"></span> y comprueba.
+                  </li>
+                </ol>
+                <p class="cita">
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.03%3A_Resolver_ecuaciones_cuadr%C3%A1ticas_usando_la_f%C3%B3rmula_cuadr%C3%A1tica"
+                    target="_blank"
+                    rel="noopener"
+                    >OpenStax, <i>Álgebra elemental</i>, 10.3</a
+                  >.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--alerta">
+                <h3>Signos</h3>
+                <p class="mb-0">
+                  Con <span data-tex="b=-5"></span>:
+                  <span data-tex="-b=5"></span> y
+                  <span data-tex="b^2=(-5)^2=25"></span> (no −25). Por eso cada
+                  sustitución va <b>entre paréntesis</b>.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--ctx">
+                <h3>¿Qué método conviene?</h3>
+                <ul class="mb-0">
+                  <li>Falta <span data-tex="bx"></span> → transposición.</li>
+                  <li>
+                    Falta <span data-tex="c"></span> o se factoriza fácil →
+                    factorización.
+                  </li>
+                  <li>
+                    <span data-tex="a=1"></span> y
+                    <span data-tex="b"></span> par → TCP.
+                  </li>
+                  <li>En cualquier caso → fórmula general.</li>
+                </ul>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: aplica la fórmula general
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-formula">
+              <p>
+                <b>Propuesta inicial:</b> <span data-tex="3x^2-5x-2=0"></span>.
+                Escribe <span data-tex="a, b, c"></span> enteros.
+              </p>
+              <div class="mx-chips" role="group" aria-label="Datos de ejemplo">
+                <button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "1", "b": "4", "c": "-1"}'
+                >
+                  x² + 4x − 1</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "-2", "b": "3", "c": "9"}'
+                >
+                  −2x² + 3x + 9</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"a": "4", "b": "-12", "c": "9"}'
+                >
+                  4x² − 12x + 9
+                </button>
+              </div>
+              <form class="lab-form" novalidate>
+                <label for="a" class="mx-ancho" style="--w: 6rem"
+                  >a<input
+                    id="a"
+                    name="a"
+                    type="text"
+                    value="3"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="b" class="mx-ancho" style="--w: 6rem"
+                  >b<input
+                    id="b"
+                    name="b"
+                    type="text"
+                    value="-5"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="c" class="mx-ancho" style="--w: 6rem"
+                  >c<input
+                    id="c"
+                    name="c"
+                    type="text"
+                    value="-2"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Resolver</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 280"
+                role="img"
+                aria-label="Parábola cuyos cruces con el eje x son las soluciones"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="ejercicios"
+          data-nav="Ejercicios"
+          style="--c: #880e4f"
+          aria-labelledby="tit-ejercicios"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">✎</span>
+            <div>
+              <h2 class="leccion__tit" id="tit-ejercicios">
+                Actividades y autoevaluación
+              </h2>
+              <small
+                >Tus respuestas no se guardan al recargar; usa el ícono del ojo
+                para ver u ocultar la resolución paso a paso y «Otro ejercicio»
+                para practicar con datos nuevos.</small
+              >
+            </div>
+          </div>
+          <div class="leccion__body"><div id="banco-ejercicios"></div></div>
+        </section>
+        <section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t">
+          <h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3>
+          <ol class="fuentes">
+            <li>
+              ENCCH-UNAM.
+              <i
+                >Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a
+                IV</i
+              >. Primera edición, julio de 2024. Carta descriptiva de
+              Matemáticas II.
+            </li>
+            <li>
+              LibreTexts Español.
+              <a
+                href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/07%3A_Factoring/7.06%3A_Ecuaciones_cuadr%C3%A1ticas"
+                target="_blank"
+                rel="noopener"
+                >OpenStax, <i>Álgebra elemental</i>, 7.6 «Ecuaciones
+                cuadráticas»</a
+              >.
+            </li>
+            <li>
+              LibreTexts Español.
+              <a
+                href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.02%3A_Resolver_ecuaciones_cuadr%C3%A1ticas_completando_el_cuadrado"
+                target="_blank"
+                rel="noopener"
+                >OpenStax, <i>Álgebra elemental</i>, 10.2 «Resolver ecuaciones
+                cuadráticas completando el cuadrado»</a
+              >.
+            </li>
+            <li>
+              LibreTexts Español.
+              <a
+                href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.03%3A_Resolver_ecuaciones_cuadr%C3%A1ticas_usando_la_f%C3%B3rmula_cuadr%C3%A1tica"
+                target="_blank"
+                rel="noopener"
+                >OpenStax, <i>Álgebra elemental</i>, 10.3 «Resolver ecuaciones
+                cuadráticas usando la fórmula cuadrática»</a
+              >.
+            </li>
+            <li>
+              O'Connor, J. J. y Robertson, E. F.
+              <a
+                href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"
+                target="_blank"
+                rel="noopener"
+                >Abu Ja'far Muhammad ibn Musa Al-Khwarizmi</a
+              >. <i>MacTutor History of Mathematics</i>, Universidad de St
+              Andrews.
+            </li>
+            <li>
+              PhET Interactive Simulations, Universidad de Colorado.
+              <a
+                href="https://phet.colorado.edu/es/simulations/area-model-algebra"
+                target="_blank"
+                rel="noopener"
+                ><i>Modelo de área: álgebra</i></a
+              >
+              (simulación en español).
+            </li>
+            <li>
+              Nequiz Medina, P. E.
+              <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i>
+              (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron
+              de base.
+            </li>
+          </ol>
+        </section>
       </div>
-    </header>
-    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
-    <div class="contenedor pagina">
-<section class="leccion revela" id="a4" data-nav="4. Factorización" style="--c:#1565C0" aria-labelledby="apr-a4" data-aprendizaje-seccion="MAT2-U1-A04"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">4</span><div><h2 class="leccion__apr" id="apr-a4" data-aprendizaje="4">Aprendizaje 4</h2><small>Producto cero</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="(x-m)(x-n)=0\iff x=m\ \ \text{o}\ \ x=n" data-display></div></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Propiedad del producto cero</h3><p>Si <span data-tex="P\cdot Q=0"></span>, entonces <span data-tex="P=0"></span> o <span data-tex="Q=0"></span>. Por eso se iguala la ecuación a cero, se <b>factoriza</b> y se iguala cada factor a cero.</p><p class="cita"><a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/07%3A_Factoring/7.06%3A_Ecuaciones_cuadr%C3%A1ticas" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 7.6</a>.</p></article><article class="tarjeta tarjeta--def"><h3>Cómo factorizar <span data-tex="ax^2+bx+c"></span></h3><ul class="mb-0"><li><span data-tex="a=1"></span>: dos números con producto <span data-tex="c"></span> y suma <span data-tex="b"></span>: <span data-tex="x^2+7x+12=(x+3)(x+4)"></span>.</li><li><span data-tex="a\neq1"></span> (método <span data-tex="ac"></span>): dos números con producto <span data-tex="ac"></span> y suma <span data-tex="b"></span>; se separa <span data-tex="bx"></span> y se agrupa.</li><li>Casos especiales: factor común <span data-tex="x(x-5)"></span>, diferencia de cuadrados <span data-tex="(x-3)(x+3)"></span>, TCP <span data-tex="(x+4)^2"></span>.</li></ul></article><article class="tarjeta tarjeta--alerta"><h3>Primero iguala a cero</h3><p class="mb-0"><span data-tex="x(x+2)=8"></span> <b>no</b> da <span data-tex="x=8"></span> o <span data-tex="x+2=8"></span>: el producto cero solo funciona con 0. Pasa todo a un lado: <span data-tex="x^2+2x-8=0=(x+4)(x-2)"></span>.</p></article></div><h3 class="seccion-titulo">Explora: el modelo de área de la factorización (animación)</h3><article class="tarjeta tarjeta--lab" id="lab-fact"><p>Las fichas de <span data-tex="x^2+(m+n)x+mn"></span> se reacomodan en un rectángulo de lados <span data-tex="x+m"></span> y <span data-tex="x+n"></span>: el área no cambia, solo se escribe como producto.</p><div class="ctl mx-ctl"></div><svg class="mx-fig" viewBox="0 0 640 270" role="img" aria-label="Fichas de álgebra: un cuadrado x², rectángulos de x por 1 y cuadritos unitarios acomodados en un rectángulo"></svg><div class="mx-resumen" aria-live="polite"></div></article><h3 class="seccion-titulo">Ejemplo interactivo: resuelve por factorización</h3><article class="tarjeta tarjeta--lab" id="ej-fact"><p><b>Propuesta inicial:</b> <span data-tex="x^2-5x+6=0"></span>. Escribe <span data-tex="a, b, c"></span> enteros; si el trinomio no se factoriza con enteros, los pasos lo indican.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;1&quot;, &quot;b&quot;: &quot;2&quot;, &quot;c&quot;: &quot;-15&quot;}">x² + 2x − 15</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;2&quot;, &quot;b&quot;: &quot;7&quot;, &quot;c&quot;: &quot;3&quot;}">2x² + 7x + 3</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;1&quot;, &quot;b&quot;: &quot;0&quot;, &quot;c&quot;: &quot;-9&quot;}">x² − 9</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;3&quot;, &quot;b&quot;: &quot;-12&quot;, &quot;c&quot;: &quot;0&quot;}">3x² − 12x</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;1&quot;, &quot;b&quot;: &quot;1&quot;, &quot;c&quot;: &quot;1&quot;}">x² + x + 1</button></div><form class="lab-form" novalidate><label for="a" class="mx-ancho" style="--w:6rem">a<input id="a" name="a" type="text" value="1" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="b" class="mx-ancho" style="--w:6rem">b<input id="b" name="b" type="text" value="-5" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="c" class="mx-ancho" style="--w:6rem">c<input id="c" name="c" type="text" value="6" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Factorizar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="a5" data-nav="5. Completar TCP" style="--c:#2E7D32" aria-labelledby="apr-a5" data-aprendizaje-seccion="MAT2-U1-A05"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">5</span><div><h2 class="leccion__apr" id="apr-a5" data-aprendizaje="5">Aprendizaje 5</h2><small>Sumar (b/2)² en ambos lados</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="x^2+bx+\left(\dfrac{b}{2}\right)^2=\left(x+\dfrac{b}{2}\right)^2" data-display></div></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Completar el trinomio cuadrado perfecto (TCP)</h3><ol class="mb-0"><li>Divide entre <span data-tex="a"></span> y deja los términos con <span data-tex="x"></span> de un lado.</li><li>Suma <span data-tex="\left(\tfrac{b}{2}\right)^2"></span> (la mitad del coeficiente de <span data-tex="x"></span>, al cuadrado) en <b>ambos</b> lados.</li><li>Escribe el TCP como binomio al cuadrado.</li><li>Saca raíz cuadrada (<span data-tex="\pm"></span>) y despeja.</li></ol><p class="cita"><a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.02%3A_Resolver_ecuaciones_cuadr%C3%A1ticas_completando_el_cuadrado" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 10.2</a>.</p></article><article class="tarjeta tarjeta--ctx"><h3>Por qué se llama «completar el cuadrado»</h3><p class="mb-0">Al-Juarismi (Bagdad, siglo IX) planteaba en palabras «un cuadrado y diez raíces igualan 39 unidades» (hoy <span data-tex="x^2+10x=39"></span>) y lo resolvía <b>completando un cuadrado</b> dibujado. Las dos franjas de <span data-tex="5x"></span> pegadas al cuadrado <span data-tex="x^2"></span> forman casi un cuadrado de lado <span data-tex="x+5"></span>; le falta la esquina de <span data-tex="5^2=25"></span>. Al sumarla: <span data-tex="(x+5)^2=39+25=64"></span>, <span data-tex="x=3"></span>.</p><p class="cita">O'Connor, J. J. y Robertson, E. F. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/" target="_blank" rel="noopener">Al-Khwarizmi</a>. <i>MacTutor History of Mathematics</i>, Universidad de St Andrews.</p></article></div><h3 class="seccion-titulo">Explora: el cuadrado de al-Juarismi (animación)</h3><article class="tarjeta tarjeta--lab" id="lab-tcp"><div class="ctl mx-ctl"></div><div class="d-flex flex-wrap gap-2 mt-2"><button type="button" class="btn-lab" data-accion="play">⏵ Completar el cuadrado</button><button type="button" class="btn-lab btn-lab--sec" data-accion="reset">Reiniciar</button></div><svg class="mx-fig" viewBox="0 0 640 320" role="img" aria-label="Cuadrado x² con dos franjas de b medios por x y la esquina que falta para completar el cuadrado"></svg><div class="mx-resumen" aria-live="polite"></div></article><h3 class="seccion-titulo">Ejemplo interactivo: completa el TCP</h3><article class="tarjeta tarjeta--lab" id="ej-tcp"><p><b>Propuesta inicial:</b> <span data-tex="x^2+10x=39"></span> (la de al-Juarismi), es decir <span data-tex="a=1, b=10, c=-39"></span>. Usa enteros.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;1&quot;, &quot;b&quot;: &quot;-6&quot;, &quot;c&quot;: &quot;2&quot;}">x² − 6x + 2</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;2&quot;, &quot;b&quot;: &quot;6&quot;, &quot;c&quot;: &quot;-5&quot;}">2x² + 6x − 5</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;1&quot;, &quot;b&quot;: &quot;4&quot;, &quot;c&quot;: &quot;13&quot;}">x² + 4x + 13</button></div><form class="lab-form" novalidate><label for="a" class="mx-ancho" style="--w:6rem">a<input id="a" name="a" type="text" value="1" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="b" class="mx-ancho" style="--w:6rem">b<input id="b" name="b" type="text" value="10" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="c" class="mx-ancho" style="--w:6rem">c<input id="c" name="c" type="text" value="-39" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Completar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="a6" data-nav="6. Deducir la fórmula" style="--c:#EF6C00" aria-labelledby="apr-a6" data-aprendizaje-seccion="MAT2-U1-A06"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">6</span><div><h2 class="leccion__apr" id="apr-a6" data-aprendizaje="6">Aprendizaje 6</h2><small>El TCP con letras da la fórmula general</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="ax^2+bx+c=0\;\Longrightarrow\;x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}" data-display></div></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>La fórmula general es el TCP hecho una sola vez</h3><p class="mb-0">Si se completa el cuadrado con letras en lugar de números, el resultado sirve para <b>cualquier</b> ecuación cuadrática: no hay que repetir el procedimiento, basta sustituir <span data-tex="a, b, c"></span>.</p><p class="cita"><a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.03%3A_Resolver_ecuaciones_cuadr%C3%A1ticas_usando_la_f%C3%B3rmula_cuadr%C3%A1tica" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 10.3</a>.</p></article><article class="tarjeta tarjeta--alerta"><h3>Paso delicado</h3><p class="mb-0">Al sumar <span data-tex="\dfrac{b^2}{4a^2}-\dfrac{c}{a}"></span> se usa el denominador común <span data-tex="4a^2"></span>: queda <span data-tex="\dfrac{b^2-4ac}{4a^2}"></span>. Y <span data-tex="\sqrt{4a^2}=2|a|"></span>; el <span data-tex="\pm"></span> absorbe el signo.</p></article></div><h3 class="seccion-titulo">Ejemplo interactivo: deduce la fórmula al mismo tiempo que resuelves</h3><article class="tarjeta tarjeta--lab" id="ej-deduce"><p><b>Propuesta inicial:</b> <span data-tex="2x^2+3x-2=0"></span>. Cada paso muestra la versión general (con letras) y la de tu ecuación (con números).</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;1&quot;, &quot;b&quot;: &quot;-2&quot;, &quot;c&quot;: &quot;-8&quot;}">x² − 2x − 8</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;3&quot;, &quot;b&quot;: &quot;5&quot;, &quot;c&quot;: &quot;1&quot;}">3x² + 5x + 1</button></div><form class="lab-form" novalidate><label for="a" class="mx-ancho" style="--w:6rem">a<input id="a" name="a" type="text" value="2" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="b" class="mx-ancho" style="--w:6rem">b<input id="b" name="b" type="text" value="3" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="c" class="mx-ancho" style="--w:6rem">c<input id="c" name="c" type="text" value="-2" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Deducir</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="a7" data-nav="7. Fórmula general" style="--c:#880E4F" aria-labelledby="apr-a7" data-aprendizaje-seccion="MAT2-U1-A07"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">7</span><div><h2 class="leccion__apr" id="apr-a7" data-aprendizaje="7">Aprendizaje 7</h2><small>Sustituir a, b y c entre paréntesis</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="x_{1,2}=\dfrac{-\color{#EF6C00}{b}\pm\sqrt{\color{#EF6C00}{b}^2-4\color{#EF6C00}{a}\color{#EF6C00}{c}}}{2\color{#EF6C00}{a}}" data-display></div></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Procedimiento</h3><ol class="mb-0"><li>Escribe la ecuación como <span data-tex="ax^2+bx+c=0"></span> e identifica <span data-tex="a,b,c"></span> <b>con su signo</b>.</li><li>Sustituye cada valor entre paréntesis.</li><li>Calcula el discriminante <span data-tex="b^2-4ac"></span> y simplifica la raíz.</li><li>Separa las soluciones con <span data-tex="+"></span> y con <span data-tex="-"></span> y comprueba.</li></ol><p class="cita"><a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.03%3A_Resolver_ecuaciones_cuadr%C3%A1ticas_usando_la_f%C3%B3rmula_cuadr%C3%A1tica" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 10.3</a>.</p></article><article class="tarjeta tarjeta--alerta"><h3>Signos</h3><p class="mb-0">Con <span data-tex="b=-5"></span>: <span data-tex="-b=5"></span> y <span data-tex="b^2=(-5)^2=25"></span> (no −25). Por eso cada sustitución va <b>entre paréntesis</b>.</p></article><article class="tarjeta tarjeta--ctx"><h3>¿Qué método conviene?</h3><ul class="mb-0"><li>Falta <span data-tex="bx"></span> → transposición.</li><li>Falta <span data-tex="c"></span> o se factoriza fácil → factorización.</li><li><span data-tex="a=1"></span> y <span data-tex="b"></span> par → TCP.</li><li>En cualquier caso → fórmula general.</li></ul></article></div><h3 class="seccion-titulo">Ejemplo interactivo: aplica la fórmula general</h3><article class="tarjeta tarjeta--lab" id="ej-formula"><p><b>Propuesta inicial:</b> <span data-tex="3x^2-5x-2=0"></span>. Escribe <span data-tex="a, b, c"></span> enteros.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;1&quot;, &quot;b&quot;: &quot;4&quot;, &quot;c&quot;: &quot;-1&quot;}">x² + 4x − 1</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;-2&quot;, &quot;b&quot;: &quot;3&quot;, &quot;c&quot;: &quot;9&quot;}">−2x² + 3x + 9</button><button type="button" class="chipx" data-carga="{&quot;a&quot;: &quot;4&quot;, &quot;b&quot;: &quot;-12&quot;, &quot;c&quot;: &quot;9&quot;}">4x² − 12x + 9</button></div><form class="lab-form" novalidate><label for="a" class="mx-ancho" style="--w:6rem">a<input id="a" name="a" type="text" value="3" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="b" class="mx-ancho" style="--w:6rem">b<input id="b" name="b" type="text" value="-5" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="c" class="mx-ancho" style="--w:6rem">c<input id="c" name="c" type="text" value="-2" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Resolver</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><svg class="mx-fig" viewBox="0 0 640 280" role="img" aria-label="Parábola cuyos cruces con el eje x son las soluciones"></svg><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>ENCCH-UNAM. <i>Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a IV</i>. Primera edición, julio de 2024. Carta descriptiva de Matemáticas II.</li><li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/07%3A_Factoring/7.06%3A_Ecuaciones_cuadr%C3%A1ticas" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 7.6 «Ecuaciones cuadráticas»</a>.</li><li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.02%3A_Resolver_ecuaciones_cuadr%C3%A1ticas_completando_el_cuadrado" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 10.2 «Resolver ecuaciones cuadráticas completando el cuadrado»</a>.</li><li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.03%3A_Resolver_ecuaciones_cuadr%C3%A1ticas_usando_la_f%C3%B3rmula_cuadr%C3%A1tica" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 10.3 «Resolver ecuaciones cuadráticas usando la fórmula cuadrática»</a>.</li><li>O'Connor, J. J. y Robertson, E. F. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/" target="_blank" rel="noopener">Abu Ja'far Muhammad ibn Musa Al-Khwarizmi</a>. <i>MacTutor History of Mathematics</i>, Universidad de St Andrews.</li><li>PhET Interactive Simulations, Universidad de Colorado. <a href="https://phet.colorado.edu/es/simulations/area-model-algebra" target="_blank" rel="noopener"><i>Modelo de área: álgebra</i></a> (simulación en español).</li><li>Nequiz Medina, P. E. <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i> (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron de base.</li></ol></section>
-    </div>
-  </main>
-  <div id="site-footer"></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="../../js/config.js"></script>
-  <script src="../../js/model/data.js"></script>
-  <script src="../../js/views/header.js"></script>
-  <script src="../../js/views/footer.js"></script>
-  <script src="../../js/views/util.js"></script>
-  <script src="../../js/views/asignatura-view.js"></script>
-  <script src="../../js/views/tema-view.js"></script>
-  <script src="../../js/controllers/app.js"></script>
-  <script src="../../js/labs/motor-mat.js"></script>
-  <script src="../../js/labs/motor-mat2.js"></script>
-  <script src="../../js/labs/mat2-u1-t03.js"></script>
-</body>
+    </main>
+    <div id="site-footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/model/data.js"></script>
+    <script src="../../js/views/header.js"></script>
+    <script src="../../js/views/footer.js"></script>
+    <script src="../../js/views/util.js"></script>
+    <script src="../../js/views/asignatura-view.js"></script>
+    <script src="../../js/views/tema-view.js"></script>
+    <script src="../../js/controllers/app.js"></script>
+    <script src="../../js/labs/motor-mat.js"></script>
+    <script src="../../js/labs/motor-mat2.js"></script>
+    <script src="../../js/labs/mat2-u1-t03.js"></script>
+  </body>
 </html>

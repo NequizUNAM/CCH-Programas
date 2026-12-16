@@ -145,7 +145,7 @@
       if (e && anim && !RM()) X.animatePath(e, 800);
     });
   }
-  function construccion(raiz, def, inicial, W, H) {
+  function construccion(raiz, def, inicial, W, H, intervalo) {
     raiz = typeof raiz === 'string' ? X.$(raiz) : raiz; if (!raiz) return;
     var svg = X.$('svg.mx-fig', raiz), txt = X.$('.construct-step', raiz), sel = X.$('.sel', raiz), key = inicial || Object.keys(def)[0], k = 0, S, timer = null;
     sel.innerHTML = Object.keys(def).map(function (kk) { return '<button type="button" class="btn-lab btn-lab--sec" data-k="' + kk + '" aria-pressed="false">' + def[kk].n + '</button>'; }).join('');
@@ -157,7 +157,7 @@
     sel.addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (b) load(b.getAttribute('data-k')); });
     X.$('[data-accion="next"]', raiz).addEventListener('click', function () { parar(); if (k < S.length - 1) { k++; show(); } });
     X.$('[data-accion="prev"]', raiz).addEventListener('click', function () { parar(); if (k > 0) { k--; show(); } });
-    X.$('[data-accion="play"]', raiz).addEventListener('click', function () { parar(); k = 0; show(); timer = setInterval(function () { if (k >= S.length - 1) return parar(); k++; show(); }, RM() ? 400 : 1500); });
+    X.$('[data-accion="play"]', raiz).addEventListener('click', function () { parar(); k = 0; show(); timer = setInterval(function () { if (k >= S.length - 1) return parar(); k++; show(); }, RM() ? 400 : (intervalo || 1500)); });
     load(key); return { load: load };
   }
 

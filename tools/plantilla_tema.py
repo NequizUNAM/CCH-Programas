@@ -105,8 +105,24 @@ def enlace(url, texto):
     return f'<a href="{html.escape(url, quote=True)}" target="_blank" rel="noopener">{texto}</a>'
 
 
-def pagina(archivo, codigo, titulo_doc, tema_tit, asig_nombre, sub, sub_aria, cuerpo, js, base='../../'):
+def formulario_modal(secciones, tema_tit):
+    """Modal «Formulario» (MOD): secciones = [(subtítulo, [(tex, descripción), ...]), ...]."""
+    cuerpo = ''.join(
+        f'<h3 class="formulario__sub">{html.escape(t)}</h3><dl class="formulario__lista">'
+        + ''.join(f'<div class="formulario__fila"><dt>{tex(f, True)}</dt><dd>{d}</dd></div>' for f, d in filas) + '</dl>'
+        for t, filas in secciones)
+    return ('<div class="modal fade" id="modal-form" tabindex="-1" aria-labelledby="modal-form-t" aria-hidden="true">'
+            '<div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">'
+            f'<div class="modal-header"><h2 class="modal-title fs-5" id="modal-form-t">Formulario · {html.escape(tema_tit)}</h2>'
+            '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>'
+            f'<div class="modal-body formulario">{cuerpo}</div></div></div></div>')
+
+
+def pagina(archivo, codigo, titulo_doc, tema_tit, asig_nombre, sub, sub_aria, cuerpo, js, base='../../', formulario=None):
     lista = [js] if isinstance(js, str) else list(js)
+    bform = ('\n          <button type="button" class="btn-carta btn-form" data-bs-toggle="modal" data-bs-target="#modal-form">'
+             '<i class="bi bi-calculator" aria-hidden="true"></i> Formulario</button>') if formulario else ''
+    mform = ('\n  ' + formulario_modal(formulario, tema_tit)) if formulario else ''
     scripts = '\n'.join(f'  <script src="{base}js/labs/{j}"></script>' for j in lista)
     h = f'''<!DOCTYPE html>
 <html lang="es">
@@ -128,7 +144,7 @@ def pagina(archivo, codigo, titulo_doc, tema_tit, asig_nombre, sub, sub_aria, cu
         <p class="tema-hero__tema" data-tema-titulo>{html.escape(tema_tit)}</p>
         <p class="tema-hero__sub" aria-label="{html.escape(sub_aria, quote=True)}">{sub}</p>
         <div class="tema-hero__acciones">
-          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>{bform}
           <span class="tema-hero__horas" data-unidad-horas></span>
         </div>
       </div>
@@ -137,7 +153,7 @@ def pagina(archivo, codigo, titulo_doc, tema_tit, asig_nombre, sub, sub_aria, cu
     <div class="contenedor pagina">
 {cuerpo}
     </div>
-  </main>
+  </main>{mform}
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>

@@ -1,47 +1,383 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>1.1 Problemas que dan lugar a ecuaciones cuadráticas con una incógnita · Matemáticas II · NEQUIZ</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
-  <link href="../../css/main.css" rel="stylesheet">
-</head>
-<body data-base="../../" data-codigo="MAT2-U1-T01">
-  <div id="site-header"></div>
-  <main id="contenido">
-    <header class="tema-hero" data-barras>
-      <div class="contenedor">
-        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
-        <p class="tema-hero__tema" data-tema-titulo>1.1 Problemas que dan lugar a ecuaciones cuadráticas con una incógnita</p>
-        <p class="tema-hero__sub" aria-label="x por x más 3 igual a 40">x(x + 3) = 40</p>
-        <div class="tema-hero__acciones">
-          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
-          <span class="tema-hero__horas" data-unidad-horas></span>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      1.1 Problemas que dan lugar a ecuaciones cuadráticas con una incógnita ·
+      Matemáticas II · NEQUIZ
+    </title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+      rel="stylesheet"
+    />
+    <link href="../../css/main.css" rel="stylesheet" />
+  </head>
+  <body data-base="../../" data-codigo="MAT2-U1-T01">
+    <div id="site-header"></div>
+    <main id="contenido">
+      <header class="tema-hero" data-barras>
+        <div class="contenedor">
+          <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+          <p class="tema-hero__tema" data-tema-titulo>
+            1.1 Problemas que dan lugar a ecuaciones cuadráticas con una
+            incógnita
+          </p>
+          <p class="tema-hero__sub" aria-label="x por x más 3 igual a 40">
+            x(x + 3) = 40
+          </p>
+          <div class="tema-hero__acciones">
+            <button
+              type="button"
+              class="btn-carta"
+              data-bs-toggle="modal"
+              data-bs-target="#modal-carta"
+            >
+              Carta descriptiva
+            </button>
+            <span class="tema-hero__horas" data-unidad-horas></span>
+          </div>
         </div>
+      </header>
+      <nav
+        class="sec-nav"
+        id="sec-nav"
+        aria-label="Secciones de esta página"
+      ></nav>
+      <div class="contenedor pagina">
+        <section
+          class="leccion revela"
+          id="a1"
+          data-nav="1. Plantear"
+          style="--c: #1565c0"
+          aria-labelledby="apr-a1"
+          data-aprendizaje-seccion="MAT2-U1-A01"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">1</span>
+            <div>
+              <h2 class="leccion__apr" id="apr-a1" data-aprendizaje="1">
+                Aprendizaje 1
+              </h2>
+              <small>Incógnita, constantes y la forma ax² + bx + c = 0</small>
+            </div>
+          </div>
+          <div class="leccion__body">
+            <div class="setdef">
+              <div data-tex="ax^2+bx+c=0,\qquad a\neq 0" data-display></div>
+            </div>
+            <h3 class="seccion-titulo">Conceptos y descripciones formales</h3>
+            <div class="tarjetas tarjetas--2">
+              <article class="tarjeta tarjeta--def">
+                <h3>Constantes e incógnita</h3>
+                <p>
+                  En una <b>ecuación cuadrática con una incógnita</b> la
+                  incógnita <span data-tex="\color{#1565C0}{x}"></span> aparece
+                  elevada al cuadrado (y a ninguna potencia mayor). Los números
+                  <span
+                    data-tex="\color{#EF6C00}{a},\ \color{#EF6C00}{b},\ \color{#EF6C00}{c}"
+                  ></span>
+                  son <b>constantes</b>: salen de los datos del problema y no
+                  cambian mientras se resuelve; <span data-tex="a"></span> es el
+                  coeficiente cuadrático, <span data-tex="b"></span> el lineal y
+                  <span data-tex="c"></span> el término independiente.
+                </p>
+                <p class="cita">
+                  Programa de Estudio de Matemáticas II (2024), Unidad 1;
+                  <a
+                    href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/07%3A_Factoring/7.06%3A_Ecuaciones_cuadr%C3%A1ticas"
+                    target="_blank"
+                    rel="noopener"
+                    >OpenStax, <i>Álgebra elemental</i>, 7.6</a
+                  >.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--def">
+                <h3>De la situación a la ecuación</h3>
+                <ol class="mb-0">
+                  <li>¿Qué se pide? Esa cantidad es la <b>incógnita</b>.</li>
+                  <li>¿Qué datos fijos hay? Son las <b>constantes</b>.</li>
+                  <li>
+                    ¿Qué relación los une? (área = largo × ancho, producto de
+                    dos números, altura de un objeto…)
+                  </li>
+                  <li>
+                    Escribe la igualdad y llévala a la forma
+                    <span data-tex="ax^2+bx+c=0"></span>.
+                  </li>
+                </ol>
+                <p class="cita">
+                  Pólya, G. (1945). <i>How to Solve It</i>. Princeton University
+                  Press (en español: <i>Cómo plantear y resolver problemas</i>,
+                  Trillas).
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--ctx">
+                <h3>Un problema de hace 1200 años</h3>
+                <p class="mb-0">
+                  Al-Juarismi (Bagdad, siglo IX) planteaba en palabras «un
+                  cuadrado y diez raíces igualan 39 unidades» (hoy
+                  <span data-tex="x^2+10x=39"></span>) y lo resolvía
+                  <b>completando un cuadrado</b> dibujado.
+                </p>
+                <p class="cita">
+                  O'Connor, J. J. y Robertson, E. F.
+                  <a
+                    href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"
+                    target="_blank"
+                    rel="noopener"
+                    >Al-Khwarizmi</a
+                  >. <i>MacTutor History of Mathematics</i>, Universidad de St
+                  Andrews.
+                </p>
+              </article>
+              <article class="tarjeta tarjeta--alerta">
+                <h3>Cuidado: no todo «x²» queda cuadrático</h3>
+                <p class="mb-0">
+                  <span data-tex="(x+1)^2=x^2+7"></span> parece cuadrática, pero
+                  al desarrollar <span data-tex="x^2+2x+1=x^2+7"></span> los
+                  <span data-tex="x^2"></span> se cancelan y queda la
+                  <b>lineal</b> <span data-tex="2x=6"></span>. La condición es
+                  <span data-tex="a\neq0"></span> <b>después</b> de simplificar.
+                </p>
+              </article>
+            </div>
+            <h3 class="seccion-titulo">
+              Explora: ¿qué ancho da el área pedida? (animación)
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="lab-rect">
+              <p>
+                El largo de un huerto mide <span class="c-par">d</span> metros
+                más que el ancho y su área debe ser
+                <span class="c-par">A</span> m². Mueve los datos y pulsa «Buscar
+                el ancho»: el ancho crece hasta que el área coincide. Así
+                aparece la ecuación <span data-tex="x(x+d)=A"></span>.
+              </p>
+              <div class="ctl mx-ctl"></div>
+              <div class="d-flex flex-wrap gap-2 mt-2">
+                <button type="button" class="btn-lab" data-accion="play">
+                  ⏵ Buscar el ancho</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="reset"
+                >
+                  Reiniciar
+                </button>
+              </div>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 320"
+                role="img"
+                aria-label="Rectángulo de ancho x y largo x más d cuya área se compara con el área pedida"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+            </article>
+            <h3 class="seccion-titulo">
+              Ejemplo interactivo: plantea la ecuación de un problema
+            </h3>
+            <article class="tarjeta tarjeta--lab" id="ej-plantea">
+              <p>
+                <b>Propuesta inicial:</b> el largo de un terreno mide
+                <span class="c-par">3</span> m más que su ancho y su área es de
+                <span class="c-par">40</span> m². Elige otra situación o cambia
+                los datos: los pasos separan la incógnita de las constantes y
+                llegan a <span data-tex="ax^2+bx+c=0"></span>.
+              </p>
+              <div class="mx-chips" role="group" aria-label="Datos de ejemplo">
+                <button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"tipo": "cons", "p": "156", "q": "0", "r": "0"}'
+                >
+                  Consecutivos 156</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"tipo": "suma", "p": "17", "q": "72", "r": "0"}'
+                >
+                  Suma 17, producto 72</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"tipo": "marco", "p": "20", "q": "30", "r": "704"}'
+                >
+                  Marco 20×30, 704 cm²</button
+                ><button
+                  type="button"
+                  class="chipx"
+                  data-carga='{"tipo": "tiro", "p": "25", "q": "30", "r": "0"}'
+                >
+                  Pelota 25 m/s a 30 m
+                </button>
+              </div>
+              <form class="lab-form" novalidate>
+                <label for="tipo" class="mx-ancho" style="--w: 22rem"
+                  >Situación<select id="tipo" name="tipo">
+                    <option value="rect">
+                      Rectángulo: largo = ancho + p, área = q
+                    </option>
+                    <option value="cons">
+                      Dos enteros consecutivos con producto p
+                    </option>
+                    <option value="suma">
+                      Dos números que suman p y multiplican q
+                    </option>
+                    <option value="marco">
+                      Foto de p × q cm con marco de ancho x y área total r
+                    </option>
+                    <option value="tiro">
+                      Pelota: h = p·t − 5t², ¿cuándo llega a q m?
+                    </option>
+                  </select></label
+                ><label for="p" class="mx-ancho" style="--w: 6rem"
+                  >p<input
+                    id="p"
+                    name="p"
+                    type="text"
+                    value="3"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="q" class="mx-ancho" style="--w: 6rem"
+                  >q<input
+                    id="q"
+                    name="q"
+                    type="text"
+                    value="40"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><label for="r" class="mx-ancho" style="--w: 8rem"
+                  >r (solo marco)<input
+                    id="r"
+                    name="r"
+                    type="text"
+                    value="0"
+                    autocomplete="off"
+                    spellcheck="false"
+                    inputmode="decimal" /></label
+                ><button type="submit" class="btn-lab">Plantear</button
+                ><button
+                  type="button"
+                  class="btn-lab btn-lab--sec"
+                  data-accion="restablecer"
+                >
+                  Restablecer propuesta
+                </button>
+              </form>
+              <p class="lab-msg" role="alert"></p>
+              <svg
+                class="mx-fig"
+                viewBox="0 0 640 240"
+                role="img"
+                aria-label="Esquema de la situación"
+              ></svg>
+              <div class="mx-resumen" aria-live="polite"></div>
+              <div class="pasos"></div>
+            </article>
+          </div>
+        </section>
+        <section
+          class="leccion revela"
+          id="ejercicios"
+          data-nav="Ejercicios"
+          style="--c: #880e4f"
+          aria-labelledby="tit-ejercicios"
+        >
+          <div class="leccion__head">
+            <span class="leccion__num" aria-hidden="true">✎</span>
+            <div>
+              <h2 class="leccion__tit" id="tit-ejercicios">
+                Actividades y autoevaluación
+              </h2>
+              <small
+                >Tus respuestas no se guardan al recargar; usa el ícono del ojo
+                para ver u ocultar la resolución paso a paso y «Otro ejercicio»
+                para practicar con datos nuevos.</small
+              >
+            </div>
+          </div>
+          <div class="leccion__body"><div id="banco-ejercicios"></div></div>
+        </section>
+        <section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t">
+          <h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3>
+          <ol class="fuentes">
+            <li>
+              ENCCH-UNAM.
+              <i
+                >Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a
+                IV</i
+              >. Primera edición, julio de 2024. Carta descriptiva de
+              Matemáticas II.
+            </li>
+            <li>
+              LibreTexts Español.
+              <a
+                href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/07%3A_Factoring/7.06%3A_Ecuaciones_cuadr%C3%A1ticas"
+                target="_blank"
+                rel="noopener"
+                >OpenStax, <i>Álgebra elemental</i>, 7.6 «Ecuaciones
+                cuadráticas»</a
+              >.
+            </li>
+            <li>
+              LibreTexts Español.
+              <a
+                href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.04%3A_Resolver_aplicaciones_modeladas_por_ecuaciones_cuadr%C3%A1ticas"
+                target="_blank"
+                rel="noopener"
+                >OpenStax, <i>Álgebra elemental</i>, 10.4 «Resolver aplicaciones
+                modeladas por ecuaciones cuadráticas»</a
+              >.
+            </li>
+            <li>
+              O'Connor, J. J. y Robertson, E. F.
+              <a
+                href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/"
+                target="_blank"
+                rel="noopener"
+                >Abu Ja'far Muhammad ibn Musa Al-Khwarizmi</a
+              >. <i>MacTutor History of Mathematics</i>, Universidad de St
+              Andrews.
+            </li>
+            <li>
+              Pólya, G. (1945). <i>How to Solve It</i>. Princeton University
+              Press (en español: <i>Cómo plantear y resolver problemas</i>,
+              Trillas).
+            </li>
+            <li>
+              Nequiz Medina, P. E.
+              <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i>
+              (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron
+              de base.
+            </li>
+          </ol>
+        </section>
       </div>
-    </header>
-    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
-    <div class="contenedor pagina">
-<section class="leccion revela" id="a1" data-nav="1. Plantear" style="--c:#1565C0" aria-labelledby="apr-a1" data-aprendizaje-seccion="MAT2-U1-A01"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">1</span><div><h2 class="leccion__apr" id="apr-a1" data-aprendizaje="1">Aprendizaje 1</h2><small>Incógnita, constantes y la forma ax² + bx + c = 0</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="ax^2+bx+c=0,\qquad a\neq 0" data-display></div></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Constantes e incógnita</h3><p>En una <b>ecuación cuadrática con una incógnita</b> la incógnita <span data-tex="\color{#1565C0}{x}"></span> aparece elevada al cuadrado (y a ninguna potencia mayor). Los números <span data-tex="\color{#EF6C00}{a},\ \color{#EF6C00}{b},\ \color{#EF6C00}{c}"></span> son <b>constantes</b>: salen de los datos del problema y no cambian mientras se resuelve; <span data-tex="a"></span> es el coeficiente cuadrático, <span data-tex="b"></span> el lineal y <span data-tex="c"></span> el término independiente.</p><p class="cita">Programa de Estudio de Matemáticas II (2024), Unidad 1; <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/07%3A_Factoring/7.06%3A_Ecuaciones_cuadr%C3%A1ticas" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 7.6</a>.</p></article><article class="tarjeta tarjeta--def"><h3>De la situación a la ecuación</h3><ol class="mb-0"><li>¿Qué se pide? Esa cantidad es la <b>incógnita</b>.</li><li>¿Qué datos fijos hay? Son las <b>constantes</b>.</li><li>¿Qué relación los une? (área = largo × ancho, producto de dos números, altura de un objeto…)</li><li>Escribe la igualdad y llévala a la forma <span data-tex="ax^2+bx+c=0"></span>.</li></ol><p class="cita">Pólya, G. (1945). <i>How to Solve It</i>. Princeton University Press (en español: <i>Cómo plantear y resolver problemas</i>, Trillas).</p></article><article class="tarjeta tarjeta--ctx"><h3>Un problema de hace 1200 años</h3><p class="mb-0">Al-Juarismi (Bagdad, siglo IX) planteaba en palabras «un cuadrado y diez raíces igualan 39 unidades» (hoy <span data-tex="x^2+10x=39"></span>) y lo resolvía <b>completando un cuadrado</b> dibujado.</p><p class="cita">O'Connor, J. J. y Robertson, E. F. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/" target="_blank" rel="noopener">Al-Khwarizmi</a>. <i>MacTutor History of Mathematics</i>, Universidad de St Andrews.</p></article><article class="tarjeta tarjeta--alerta"><h3>Cuidado: no todo «x²» queda cuadrático</h3><p class="mb-0"><span data-tex="(x+1)^2=x^2+7"></span> parece cuadrática, pero al desarrollar <span data-tex="x^2+2x+1=x^2+7"></span> los <span data-tex="x^2"></span> se cancelan y queda la <b>lineal</b> <span data-tex="2x=6"></span>. La condición es <span data-tex="a\neq0"></span> <b>después</b> de simplificar.</p></article></div><h3 class="seccion-titulo">Explora: ¿qué ancho da el área pedida? (animación)</h3><article class="tarjeta tarjeta--lab" id="lab-rect"><p>El largo de un huerto mide <span class="c-par">d</span> metros más que el ancho y su área debe ser <span class="c-par">A</span> m². Mueve los datos y pulsa «Buscar el ancho»: el ancho crece hasta que el área coincide. Así aparece la ecuación <span data-tex="x(x+d)=A"></span>.</p><div class="ctl mx-ctl"></div><div class="d-flex flex-wrap gap-2 mt-2"><button type="button" class="btn-lab" data-accion="play">⏵ Buscar el ancho</button><button type="button" class="btn-lab btn-lab--sec" data-accion="reset">Reiniciar</button></div><svg class="mx-fig" viewBox="0 0 640 320" role="img" aria-label="Rectángulo de ancho x y largo x más d cuya área se compara con el área pedida"></svg><div class="mx-resumen" aria-live="polite"></div></article><h3 class="seccion-titulo">Ejemplo interactivo: plantea la ecuación de un problema</h3><article class="tarjeta tarjeta--lab" id="ej-plantea"><p><b>Propuesta inicial:</b> el largo de un terreno mide <span class="c-par">3</span> m más que su ancho y su área es de <span class="c-par">40</span> m². Elige otra situación o cambia los datos: los pasos separan la incógnita de las constantes y llegan a <span data-tex="ax^2+bx+c=0"></span>.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;tipo&quot;: &quot;cons&quot;, &quot;p&quot;: &quot;156&quot;, &quot;q&quot;: &quot;0&quot;, &quot;r&quot;: &quot;0&quot;}">Consecutivos 156</button><button type="button" class="chipx" data-carga="{&quot;tipo&quot;: &quot;suma&quot;, &quot;p&quot;: &quot;17&quot;, &quot;q&quot;: &quot;72&quot;, &quot;r&quot;: &quot;0&quot;}">Suma 17, producto 72</button><button type="button" class="chipx" data-carga="{&quot;tipo&quot;: &quot;marco&quot;, &quot;p&quot;: &quot;20&quot;, &quot;q&quot;: &quot;30&quot;, &quot;r&quot;: &quot;704&quot;}">Marco 20×30, 704 cm²</button><button type="button" class="chipx" data-carga="{&quot;tipo&quot;: &quot;tiro&quot;, &quot;p&quot;: &quot;25&quot;, &quot;q&quot;: &quot;30&quot;, &quot;r&quot;: &quot;0&quot;}">Pelota 25 m/s a 30 m</button></div><form class="lab-form" novalidate><label for="tipo" class="mx-ancho" style="--w:22rem">Situación<select id="tipo" name="tipo"><option value="rect">Rectángulo: largo = ancho + p, área = q</option><option value="cons">Dos enteros consecutivos con producto p</option><option value="suma">Dos números que suman p y multiplican q</option><option value="marco">Foto de p × q cm con marco de ancho x y área total r</option><option value="tiro">Pelota: h = p·t − 5t², ¿cuándo llega a q m?</option></select></label><label for="p" class="mx-ancho" style="--w:6rem">p<input id="p" name="p" type="text" value="3" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="q" class="mx-ancho" style="--w:6rem">q<input id="q" name="q" type="text" value="40" autocomplete="off" spellcheck="false" inputmode="decimal"></label><label for="r" class="mx-ancho" style="--w:8rem">r (solo marco)<input id="r" name="r" type="text" value="0" autocomplete="off" spellcheck="false" inputmode="decimal"></label><button type="submit" class="btn-lab">Plantear</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><svg class="mx-fig" viewBox="0 0 640 240" role="img" aria-label="Esquema de la situación"></svg><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>ENCCH-UNAM. <i>Programas de Estudio 2024, Área de Matemáticas, Matemáticas I a IV</i>. Primera edición, julio de 2024. Carta descriptiva de Matemáticas II.</li><li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/07%3A_Factoring/7.06%3A_Ecuaciones_cuadr%C3%A1ticas" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 7.6 «Ecuaciones cuadráticas»</a>.</li><li>LibreTexts Español. <a href="https://espanol.libretexts.org/Bookshelves/Matematicas/Algebra/Libro%3A_Algebra_elemental_(OpenStax)/10%3A_Ecuaciones_cuadr%C3%A1ticas/10.04%3A_Resolver_aplicaciones_modeladas_por_ecuaciones_cuadr%C3%A1ticas" target="_blank" rel="noopener">OpenStax, <i>Álgebra elemental</i>, 10.4 «Resolver aplicaciones modeladas por ecuaciones cuadráticas»</a>.</li><li>O'Connor, J. J. y Robertson, E. F. <a href="https://mathshistory.st-andrews.ac.uk/Biographies/Al-Khwarizmi/" target="_blank" rel="noopener">Abu Ja'far Muhammad ibn Musa Al-Khwarizmi</a>. <i>MacTutor History of Mathematics</i>, Universidad de St Andrews.</li><li>Pólya, G. (1945). <i>How to Solve It</i>. Princeton University Press (en español: <i>Cómo plantear y resolver problemas</i>, Trillas).</li><li>Nequiz Medina, P. E. <i>Cuadernillos interactivos de repaso de Matemáticas I a IV</i> (CCH-UNAM): laboratorios y generadores de ejercicios que sirvieron de base.</li></ol></section>
-    </div>
-  </main>
-  <div id="site-footer"></div>
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-  <script src="../../js/config.js"></script>
-  <script src="../../js/model/data.js"></script>
-  <script src="../../js/views/header.js"></script>
-  <script src="../../js/views/footer.js"></script>
-  <script src="../../js/views/util.js"></script>
-  <script src="../../js/views/asignatura-view.js"></script>
-  <script src="../../js/views/tema-view.js"></script>
-  <script src="../../js/controllers/app.js"></script>
-  <script src="../../js/labs/motor-mat.js"></script>
-  <script src="../../js/labs/motor-mat2.js"></script>
-  <script src="../../js/labs/mat2-u1-t01.js"></script>
-</body>
+    </main>
+    <div id="site-footer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script src="../../js/config.js"></script>
+    <script src="../../js/model/data.js"></script>
+    <script src="../../js/views/header.js"></script>
+    <script src="../../js/views/footer.js"></script>
+    <script src="../../js/views/util.js"></script>
+    <script src="../../js/views/asignatura-view.js"></script>
+    <script src="../../js/views/tema-view.js"></script>
+    <script src="../../js/controllers/app.js"></script>
+    <script src="../../js/labs/motor-mat.js"></script>
+    <script src="../../js/labs/motor-mat2.js"></script>
+    <script src="../../js/labs/mat2-u1-t01.js"></script>
+  </body>
 </html>

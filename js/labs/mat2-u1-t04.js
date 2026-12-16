@@ -3,21 +3,55 @@
 (function () {
   'use strict';
   var X = window.MX, Q = X.Q, M = X.M, MD = X.MD, $ = X.$, R = X.R, C = X.C, P = X.polyTex;
+  var ABC_COLOR = { a: '#1565C0', b: '#2E7D32', c: '#B45309' };
   var nat = function (D) { return D > 0 ? 'dos soluciones reales distintas' : D === 0 ? 'una solución real (doble)' : 'ninguna solución real (dos complejas conjugadas)'; };
   var tipoT = function (D) { return D > 0 ? 'ej' : D === 0 ? 'ctx' : 'alerta'; };
+
+  function leyendaABC(svg, values) {
+    ['a', 'b', 'c'].forEach(function (name, i) {
+      X.el('text', {
+        x: 32 + i * 190, y: 18, class: 'mx-lbl', fill: ABC_COLOR[name],
+        text: name + ' = ' + X.fmt(values[name], 3)
+      }, svg);
+    });
+  }
+
+  function insigniaABC(name, value) {
+    var formatted = X.fmt(value, 3);
+    return '<span class="badge mx-abc-badge mx-abc-badge--' + name + '" aria-label="Coeficiente ' + name + ': ' + formatted + '">' + formatted + '</span>';
+  }
+
+  function ecuacionABC(values) {
+    return '<span class="mx-abc-equation" role="group" aria-label="Ecuación con los valores de a, b y c">' +
+      '<span class="mx-abc-term">' + M('(') + insigniaABC('a', values.a) + M(')\\cdot x^2') + '</span>' +
+      M('+') +
+      '<span class="mx-abc-term">' + M('(') + insigniaABC('b', values.b) + M(')\\cdot x') + '</span>' +
+      M('+') +
+      '<span class="mx-abc-term">' + M('(') + insigniaABC('c', values.c) + M(')') + '</span>' +
+      M('= 0') + '</span>';
+  }
 
   function labDisc() {
     var raiz = $('#lab-disc'); if (!raiz) return; var svg = $('svg.mx-fig', raiz), res = $('.mx-resumen', raiz);
     X.sliders($('.ctl', raiz), [['a', 'a', -3, 3, 0.5, 1], ['b', 'b', -6, 6, 0.5, -2], ['c', 'c', -6, 6, 0.5, -3]], function (v) {
       var Cc = X.cart(svg, { W: 640, H: 360, x0: -8, x1: 8, y0: -8, y1: 8, step: 1, lstep: 2, lystep: 2 });
-      if (v.a === 0) { Cc.plot(function (x) { return v.b * x + v.c; }, { col: '#64748b' }); res.innerHTML = '<p class="tarjeta tarjeta--alerta mb-0">Con ' + M('a = 0') + ' la ecuación es lineal: no hay discriminante.</p>'; Util.tex(res); return; }
+      if (v.a === 0) {
+        Cc.plot(function (x) { return v.b * x + v.c; }, { col: '#64748b' });
+        leyendaABC(svg, v);
+        res.innerHTML = '<div class="tarjeta tarjeta--alerta mb-0">' + ecuacionABC(v) + '<br>Con ' + M('a = 0') + ' la ecuación es lineal: no hay discriminante.</div>';
+        Util.tex(res); return;
+      }
       var f = function (x) { return v.a * x * x + v.b * x + v.c; }, D = v.b * v.b - 4 * v.a * v.c, h = -v.b / (2 * v.a);
       Cc.plot(f, { col: X.COL.y }); Cc.pt(h, f(h), { col: X.COL.sol, r: 4, label: 'V' });
       if (D > 1e-12) [(-v.b - Math.sqrt(D)) / (2 * v.a), (-v.b + Math.sqrt(D)) / (2 * v.a)].forEach(function (r, i) { Cc.pt(r, 0, { col: X.COL.x, label: X.fmt(r, 2), dy: i ? 20 : -10 }); });
       else if (Math.abs(D) <= 1e-12) Cc.pt(h, 0, { col: X.COL.x, label: X.fmt(h, 2) });
+      leyendaABC(svg, v);
       var Dt = X.fmt(D, 3);
-      res.innerHTML = '<div class="tarjeta tarjeta--' + tipoT(Math.abs(D) < 1e-12 ? 0 : D) + ' mb-0">' + M(P(v.a, v.b, v.c) + ' = 0') + ' &nbsp;·&nbsp; ' + M('D = (' + X.fmt(v.b) + ')^2 - 4(' + X.fmt(v.a) + ')(' + X.fmt(v.c) + ') = ' + C('par', Dt)) + '<br><b>' + nat(Math.abs(D) < 1e-12 ? 0 : D) + '</b>: la parábola ' + (D > 1e-12 ? 'corta al eje x en dos puntos.' : Math.abs(D) <= 1e-12 ? 'toca al eje x solo en su vértice.' : 'no toca al eje x.') + '</div>';
+      res.innerHTML = '<div class="tarjeta tarjeta--' + tipoT(Math.abs(D) < 1e-12 ? 0 : D) + ' mb-0">' + ecuacionABC(v) + ' &nbsp;·&nbsp; ' + M('D = (' + C(ABC_COLOR.b, X.fmt(v.b)) + ')^2 - 4(' + C(ABC_COLOR.a, X.fmt(v.a)) + ')(' + C(ABC_COLOR.c, X.fmt(v.c)) + ') = ' + C('par', Dt)) + '<br><b>' + nat(Math.abs(D) < 1e-12 ? 0 : D) + '</b>: la parábola ' + (D > 1e-12 ? 'corta al eje x en dos puntos.' : Math.abs(D) <= 1e-12 ? 'toca al eje x solo en su vértice.' : 'no toca al eje x.') + '</div>';
       Util.tex(res);
+    });
+    ['a', 'b', 'c'].forEach(function (name) {
+      $('.s-' + name, raiz).closest('.mx-sl').classList.add('mx-sl--' + name);
     });
   }
 
@@ -26,10 +60,10 @@
     X.ejemplo({
       raiz: '#ej-disc', id: 'MAT2-U1-T04-EJ01', propuesta: { a: '1', b: '-6', c: '9' }, validar: leeABC,
       preparar: function (v) { return X.raices(+v.a, +v.b, +v.c); },
-      resumen: function (r) { return '<p class="tarjeta tarjeta--' + tipoT(r.D) + ' mb-0">' + M('D = ' + C('par', r.D)) + ' → <b>' + nat(r.D) + '</b></p>'; },
+      resumen: function (r) { return '<div class="tarjeta tarjeta--' + tipoT(r.D) + ' mb-0">' + ecuacionABC(r) + '<br>' + M('D = ' + C('par', r.D)) + ' → <b>' + nat(r.D) + '</b></div>'; },
       pasos: function (r) {
-        var a = r.a, b = r.b, c = r.c, S = [['Identifica', M(C('par', 'a = ' + a) + ',\\ ' + C('par', 'b = ' + b) + ',\\ ' + C('par', 'c = ' + c))],
-          ['Discriminante (sustituye entre paréntesis)', MD('D = b^2 - 4ac = (' + b + ')^2 - 4(' + a + ')(' + c + ') = ' + b * b + ' ' + (4 * a * c >= 0 ? '- ' + 4 * a * c : '+ ' + (-4 * a * c)) + ' = ' + C('par', r.D))],
+        var a = r.a, b = r.b, c = r.c, S = [['Identifica los coeficientes', ecuacionABC(r)],
+          ['Discriminante (sustituye entre paréntesis)', MD('D = (' + C(ABC_COLOR.b, b) + ')^2 - 4(' + C(ABC_COLOR.a, a) + ')(' + C(ABC_COLOR.c, c) + ') = ' + b * b + ' ' + (4 * a * c >= 0 ? '- ' + 4 * a * c : '+ ' + (-4 * a * c)) + ' = ' + C('par', r.D))],
           ['Compara con cero', M('D ' + (r.D > 0 ? '> 0' : r.D === 0 ? '= 0' : '< 0')) + ' → <b>' + nat(r.D) + '</b>.']];
         if (r.tipo === 'dos') S.push(['Soluciones (fórmula general)', MD(C('sol', 'x_1 = ' + r.t1 + ',\\quad x_2 = ' + r.t2)) + (r.exacta ? '' : '<small>' + M('\\approx ' + X.fmt(r.x1, 4) + ',\\ ' + X.fmt(r.x2, 4)) + '</small>')]);
         if (r.tipo === 'doble') S.push(['Solución doble', MD(C('sol', 'x = -\\dfrac{b}{2a} = ' + r.t1)) + 'El trinomio es un cuadrado perfecto: ' + M(P(a, b, c) + ' = ' + X.estTex(X.estandar(a, b, c)))]);

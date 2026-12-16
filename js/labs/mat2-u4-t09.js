@@ -4,8 +4,8 @@
   'use strict';
   var X = window.MX, M = X.M, MD = X.MD, $ = X.$, R = X.R, C = X.C, f = X.fmt, rad = X.V2.rad;
 
-  function escenaSombra(G, H, h, ang, edif) {
-    var y = 270, s = 200 / Math.max(H, 1), t = Math.tan(rad(ang)), S = H / t, sh = h / t, xb = 40, xp = Math.min(xb + S * s + 70, 520);
+  function escenaSombra(G, H, h, ang, edif, base) {
+    var y = base == null ? 270 : base, s = 200 / Math.max(H, 1), t = Math.tan(rad(ang)), S = H / t, sh = h / t, xb = 40, xp = Math.min(xb + S * s + 70, 520);
     G.seg([10, y], [630, y], { w: 2 }); G.poly([[xb, y], [xb + 30, y], [xb + 30, y - H * s], [xb, y - H * s]], { col: '#475569', fill: 'rgba(100,116,139,.3)' });
     G.seg([xb + 30, y], [xb + 30 + S * s, y], { col: '#1f2937', w: 6 }); G.seg([xb + 30, y - H * s], [xb + 30 + S * s, y], { col: '#C9A227', w: 2, dash: '6 4' });
     G.seg([xp, y], [xp, y - h * s], { col: X.COL.x, w: 5 }); G.circ([xp, y - h * s - 5], 5, { col: X.COL.x, fill: X.COL.x }); G.seg([xp, y], [xp + sh * s, y], { col: '#1f2937', w: 6 }); G.seg([xp, y - h * s], [xp + sh * s, y], { col: '#C9A227', w: 2, dash: '6 4' });
@@ -34,7 +34,7 @@
         return [['Escala', '1 cm del mapa equivale a ' + f(o.p) + ' cm reales.'], ['Distancia real', M(f(o.q) + '\\cdot ' + f(o.p) + ' = ' + f(o.p * o.q) + '\\text{ cm}')], ['Convierte', M(f(o.p * o.q) + '\\text{ cm} = ' + C('sol', f(o.x, 4) + '\\text{ km}'))]];
       },
       dibujar: function (o, i, raiz) { var G = X.geo($('svg.mx-fig', raiz), 640, 260);
-        if (o.t === 'sombra') { var ang = Math.atan(o.p / o.q) * 180 / Math.PI; escenaSombra(G, o.x, o.p, ang, i >= 0 && i < 2); return; }
+        if (o.t === 'sombra') { var ang = Math.atan(o.p / o.q) * 180 / Math.PI; escenaSombra(G, o.x, o.p, ang, i >= 0 && i < 2, 230); return; }
         if (o.t === 'espejo') { var y = 230, tot = o.q + o.r, s = 540 / tot, hs = Math.min(1, 190 / (Math.max(o.x, o.p) * s)), E = [50 + o.q * s, y], ojo = [50, y - o.p * s * hs], top = [50 + tot * s, y - o.x * s * hs];
           G.seg([20, y], [620, y], { w: 2 }); G.seg([50, y], ojo, { col: X.COL.x, w: 4 }); G.seg([50 + tot * s, y], top, { col: '#475569', w: 6 }); G.seg(ojo, E, { col: '#C9A227', w: 2 }); G.seg(E, top, { col: '#C9A227', w: 2 }); G.poly([[E[0] - 15, y], [E[0] + 15, y], [E[0] + 15, y + 6], [E[0] - 15, y + 6]], { col: '#1d4ed8', fill: 'rgba(59,130,246,.5)' });
           G.txt([50 + o.q * s / 2, y + 20], f(o.q) + ' m'); G.txt([E[0] + o.r * s / 2, y + 20], f(o.r) + ' m'); G.txt([40, (y + ojo[1]) / 2], f(o.p) + ' m', { anchor: 'end', col: X.COL.x }); G.txt([top[0] - 10, top[1] - 8], 'h', { col: X.COL.sol }); return; }

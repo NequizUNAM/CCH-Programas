@@ -16,7 +16,19 @@
       P.forEach(function (p, q) { G.pt(p, q === 0 ? 'V' : '', { r: q === 0 ? 6 : 3.5, col: q === 0 ? X.COL.sol : '#1f2937' }); });
       var y = 50, L = function (s, col) { G.txt([360, y], s, { anchor: 'start', col: col || '#1f2937' }); y += 32; };
       L(NOM[n] + ' regular (n = ' + n + ')', '#002663'); L('Diagonales desde V: n − 3 = ' + (n - 3), X.COL.sol); L('Triángulos: n − 2 = ' + k + (t >= 1 ? '  ✔' : ''), X.COL.x);
-      L('Sᵢ = ' + k + ' · 180° = ' + k * 180 + '°'); L('Ángulo interior = ' + f(k * 180 / n, 2) + '°'); L('Ángulo exterior = 360°/' + n + ' = ' + f(360 / n, 2) + '°'); L('Diagonales en total = ' + n * (n - 3) / 2);
+      L('Sᵢ = ' + k + ' · 180° = ' + k * 180 + '°'); L('Ángulo interior = ' + f(k * 180 / n, 2) + '°');
+      var exterior = G.txt([360, y], 'Ángulo exterior =', { anchor: 'start' });
+      exterior.setAttribute('role', 'img');
+      exterior.setAttribute('aria-label', 'Ángulo exterior: 360 grados dividido entre ' + n + ', igual a ' + f(360 / n, 2) + ' grados');
+      var numerador = G.txt([490, y - 4], '360°', { size: 12 });
+      numerador.setAttribute('aria-hidden', 'true');
+      G.seg([478, y], [502, y], { col: '#1f2937', w: 1.2 }).setAttribute('aria-hidden', 'true');
+      var denominador = G.txt([490, y + 13], String(n), { size: 12 });
+      denominador.setAttribute('aria-hidden', 'true');
+      var igualdad = G.txt([511, y], '= ' + f(360 / n, 2) + '°', { anchor: 'start' });
+      igualdad.setAttribute('aria-hidden', 'true');
+      y += 32;
+      L('Diagonales en total = ' + n * (n - 3) / 2);
       res.innerHTML = '<p class="mb-0">Desde un vértice salen ' + M('n - 3') + ' diagonales que dividen al polígono en ' + M('n - 2') + ' triángulos; cada uno aporta 180°: ' + M('S_i = (n - 2)\\cdot 180^\\circ') + '.</p>'; Util.tex(res);
     }
     X.sliders($('.ctl', raiz), [['n', 'Número de lados n', 3, 12, 1, 6]], function (v) { if (an) an.stop(); n = v.n; draw(1); });

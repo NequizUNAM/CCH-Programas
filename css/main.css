@@ -496,6 +496,18 @@ button.chipx:hover{transform:translateY(-2px)}
 .mx-sl{display:block;margin:.25rem 0 .5rem;font-size:.92rem;font-weight:600}
 .mx-sl span{display:flex;justify-content:space-between;gap:.5rem}
 .mx-sl b{color:var(--c,var(--unam-azul))}
+#lab-disc .mx-sl--a{--coef-color:var(--c-x);--coef-bg:var(--pastel-azul)}
+#lab-disc .mx-sl--b{--coef-color:var(--c-y);--coef-bg:var(--pastel-menta)}
+#lab-disc .mx-sl--c{--coef-color:#B45309;--coef-bg:var(--pastel-crema)}
+#lab-disc .mx-sl--a>span,#lab-disc .mx-sl--b>span,#lab-disc .mx-sl--c>span{padding:.1rem .45rem;border-left:4px solid var(--coef-color);border-radius:.35rem;background:var(--coef-bg)}
+#lab-disc .mx-sl--a b,#lab-disc .mx-sl--b b,#lab-disc .mx-sl--c b{color:var(--coef-color)}
+#lab-disc .mx-sl--a input,#lab-disc .mx-sl--b input,#lab-disc .mx-sl--c input{accent-color:var(--coef-color)}
+.mx-abc-equation{display:inline-flex;align-items:center;gap:.2rem;white-space:nowrap}
+.mx-abc-term{display:inline-flex;align-items:center;gap:.12rem}
+.mx-abc-badge{display:inline-flex;align-items:center;min-height:1.55rem;padding:.2rem .55rem;border:1px solid;border-radius:999px;font-size:.78rem;font-weight:700;line-height:1.1}
+.mx-abc-badge--a{color:#1565C0;background:var(--pastel-azul);border-color:var(--borde-azul)}
+.mx-abc-badge--b{color:#2E7D32;background:var(--pastel-menta);border-color:var(--borde-menta)}
+.mx-abc-badge--c{color:#B45309;background:var(--pastel-crema);border-color:var(--borde-crema)}
 .mx-resumen:empty{display:none}
 .mx-resumen{margin:.75rem 0;padding:.75rem 1rem;border-radius:12px;background:var(--blanco);border:1px solid var(--borde);overflow-x:auto}
 .mx-opciones{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
@@ -530,3 +542,15 @@ button.chipx:hover{transform:translateY(-2px)}
 .mx-fig--ej{display:block;max-width:420px;width:100%;margin:.5rem auto;background:#fff;border:1px solid var(--gris-borde,#E2E8F0);border-radius:.5rem}
 .mx-ctl{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem}
 .mx-ctl .mx-sl{flex:1 1 220px}
+
+/* Matemáticas III: modal «Formulario» y curvas */
+.btn-form{background:var(--blanco);border:2px solid var(--oro)}
+.formulario__sub{font-size:1rem;margin:1rem 0 .4rem;color:var(--unam-azul);font-weight:800}
+.formulario__sub:first-child{margin-top:0}
+.formulario__lista{margin:0;display:grid;gap:.4rem}
+.formulario__fila{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:.25rem 1rem;align-items:center;padding:.35rem .6rem;border-radius:10px;background:var(--pastel-crema,#FFF8E1)}
+.formulario__fila dt{font-weight:400;min-width:0;overflow-x:auto}
+.formulario__fila dt .katex-display{margin:.2rem 0}
+.formulario__fila dd{margin:0;font-size:.9rem;color:var(--texto-suave,#475569)}
+@media (max-width:576px){.formulario__fila{grid-template-columns:1fr}}
+.mx-tabla-tl td:first-child{font-weight:700;white-space:nowrap;color:var(--unam-azul)}

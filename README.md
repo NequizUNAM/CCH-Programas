@@ -122,7 +122,17 @@ Las páginas leen estos JSON con **jsrender**; no se copian textos a mano dentro
 - Azul UNAM `#002663` (navbar, H1/H2, botones, footer) · Oro `#C9A227` (filetes, activos, foco) · Blanco `#FFFFFF` · Fondo `#F8FAFC` · Bordes `#E2E8F0`.
 - Contenedores pastel: Azul cielo `#E8F1FA`/`#90CAF9` (definiciones, teoremas) · Crema `#FDF6E3`/`#F5D77F` (analogías, contexto) · Menta `#E8F6EF`/`#82E0AA` (ejemplos resueltos, salidas) · Lavanda `#F3E8FF`/`#C39BD3` (laboratorios, modales) · Coral `#FDECEC`/`#F5B7B1` (alertas, errores típicos).
 
+### 9.1 Insignias reutilizables para coeficientes
+
+Estilos globales en `css/main.css`: `a` azul `#1565C0` con `.mx-abc-badge--a`, `b` verde `#2E7D32` con `.mx-abc-badge--b` y `c` ocre `#B45309` con `.mx-abc-badge--c`. Estructura: `<span class="badge mx-abc-badge mx-abc-badge--a" aria-label="Coeficiente a: 2">2</span>`. El contenido visible de la insignia es **solo el número**; la letra va en `aria-label` y se reconoce por su color y por el término junto al que se coloca.
+- Insertar cada insignia **dentro de la misma ecuación**, junto al término que representa; no agruparlas en una fila aparte. Usar `.mx-abc-equation` y `.mx-abc-term` para conservar la alineación.
+- Al actualizar coeficientes dinámicamente, actualizar tanto el número visible como `aria-label`. Mantener la misma codificación en la ecuación, los controles, el diagrama y las sustituciones; no omitir el valor de la insignia cuando el coeficiente sea `1` aunque se omita el `1` en la notación algebraica.
+
 ## 10. Reglas de contenido por asignatura
+
+### 10.1 Fracciones siempre apiladas
+
+Cuando una fracción represente una operación matemática, debe mostrarse con numerador arriba y denominador abajo, separados por una barra horizontal; no usar formato lineal con `/`. En expresiones HTML, usar KaTeX con `\dfrac{numerador}{denominador}`. En SVG, dibujar numerador, barra y denominador en renglones separados, también en etiquetas como `.mx-lbl`. Si los valores son dinámicos, actualizar numerador y denominador conservando ese formato.
 
 **Matemáticas y Estadística (`reglas-matematicas.md` v1.5):** procedimiento paso a paso con la propiedad aplicada a la izquierda; sustituciones entre paréntesis; fracciones apiladas; color por variable (`x`/dominio `#1565C0`, `y`/rango `#2E7D32`, parámetros `#EF6C00`, solución `#880E4F`, restricciones `#C62828`).
 
