@@ -15,7 +15,7 @@
       Cc.pt(h, k, { col: X.COL.sol, r: 4 + 5 * Math.sin(Math.PI * t), label: 'V(' + f(h, 3) + ', ' + f(k, 3) + ')' });
       var h2 = Q.mul(Q.F(o.b, 2 * o.a), Q.F(o.b, 2 * o.a)), lineas = ['y = ' + P(o.a, o.b, o.c), 'y = ' + lead(Q.F(o.a)) + '\\left(x^2 ' + X.coefTex(Q.F(o.b, o.a), 'x') + '\\right) ' + X.coefTex(o.c, ''), 'y = ' + lead(Q.F(o.a)) + '\\left(x^2 ' + X.coefTex(Q.F(o.b, o.a), 'x') + ' + ' + qt(h2) + ' - ' + qt(h2) + '\\right) ' + X.coefTex(o.c, ''), 'y = ' + X.estTex(e)];
       var n = Math.max(1, Math.ceil(t * lineas.length));
-      res.innerHTML = MD('\\begin{aligned}' + lineas.slice(0, n).map(function (l, i) { return (i === lineas.length - 1 ? '\\color{#880E4F}{' + l + '}' : l); }).join('\\\\ ') + '\\end{aligned}') + '<p class="mb-0 small">Las dos expresiones dan la misma parábola; la estándar muestra el vértice ' + M('(h,\\ k) = (' + qt(e.h) + ',\\ ' + qt(e.k) + ')') + '.</p>'; Util.tex(res);
+      res.innerHTML = '<p class="mb-1">' + X.funABC(o.a, o.b, o.c, 'y =') + '</p>' + MD('\\begin{aligned}' + lineas.slice(0, n).map(function (l, i) { return (i === lineas.length - 1 ? '\\color{#880E4F}{' + l + '}' : l); }).join('\\\\ ') + '\\end{aligned}') + '<p class="mb-0 small">Las dos expresiones dan la misma parábola; la estándar muestra el vértice ' + M('(h,\\ k) = (' + qt(e.h) + ',\\ ' + qt(e.k) + ')') + '.</p>'; Util.tex(res);
     }
     X.sliders($('.ctl', raiz), [['a', 'a', -3, 3, 1, 2], ['b', 'b', -12, 12, 1, -12], ['c', 'c', -10, 15, 1, 13]], function (v) { if (an) an.stop(); o = { a: v.a === 0 ? 1 : v.a, b: v.b, c: v.c }; draw(1); });
     $('[data-accion="play"]', raiz).addEventListener('click', function () { if (an) an.stop(); an = X.anima(4000, function (t) { draw(Math.max(0.01, t)); }); });
@@ -28,7 +28,7 @@
       preparar: function (v) { return X.estandar(v.a, v.b, v.c); },
       resumen: function (e) { return MD(C('sol', 'y = ' + X.estTex(e)) + '\\qquad V\\left(' + qt(e.h) + ',\\ ' + qt(e.k) + '\\right)'); },
       pasos: function (e) {
-        var B = Q.div(e.b, e.a), m = Q.div(B, [2, 1]), m2 = Q.mul(m, m), uno = qt(e.a) === '1', S = [['Forma general', MD('y = ' + P(e.a, e.b, e.c))]];
+        var B = Q.div(e.b, e.a), m = Q.div(B, [2, 1]), m2 = Q.mul(m, m), uno = qt(e.a) === '1', S = [['Forma general', MD('y = ' + P(e.a, e.b, e.c)) + X.funABC(e.a, e.b, e.c, 'y =')]];
         if (!uno) S.push(['Factoriza a = ' + qt(e.a) + ' en los términos con x', MD('y = ' + lead(e.a) + '\\left(x^2 ' + X.coefTex(B, 'x') + '\\right) ' + X.coefTex(e.c, ''))]);
         S.push(['Mitad del coeficiente de x, al cuadrado', M('\\left(\\dfrac{' + qt(B) + '}{2}\\right)^2 = ' + pq(m) + '^2 = ' + C('par', qt(m2)))]);
         S.push(['Suma y resta ese número (elemento neutro)', MD('y = ' + lead(e.a) + '\\left(x^2 ' + X.coefTex(B, 'x') + ' + ' + qt(m2) + ' - ' + qt(m2) + '\\right) ' + X.coefTex(e.c, ''))]);
@@ -70,5 +70,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [labStd, ejStd, ejInv, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (g) { try { g(); } catch (e) { console.error(e); } });
+    X.abcCtl('#lab-std', { a: 'a', b: 'b', c: 'c' }); X.abcCtl('#ej-std', { a: 'a', b: 'b', c: 'c' }); /* regla 9.1 */
   });
 })();

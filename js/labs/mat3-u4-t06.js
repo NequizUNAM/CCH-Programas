@@ -19,7 +19,7 @@
       var D = 16 * v.m * v.m + 16 * (1 + v.b), xs = cuad(1, -4 * v.m, -4 * (1 + v.b));
       xs.forEach(function (x) { Cc.pt(x, v.m * x + v.b, { col: X.COL.par, r: 7 }); });
       var n = xs.length, tipo = n === 2 ? '<b>secante</b>: 2 puntos de corte' : n === 1 ? '<b>tangente</b>: 1 punto de corte' : '<b>exterior</b>: no se cortan';
-      res.innerHTML = '<p class="mb-0">Sustituye ' + M('y = ' + X.terms([[v.m, 'x'], [v.b, '']])) + ' en ' + M('x^2 = 4(y + 1)') + ': ' + M('x^2 ' + X.terms([[-4 * v.m, 'x'], [-4 * (1 + v.b), '']]).replace(/^(?!-)/, '+ ') + ' = 0') + ', ' + M('\\Delta = ' + f(D, 3)) + (D > 1e-9 ? ' > 0' : Math.abs(D) <= 1e-9 ? ' = 0' : ' < 0') + ': la recta es ' + tipo + (n ? ' en ' + xs.map(function (x) { return M(ptT([x, v.m * x + v.b])); }).join(' y ') : '') + '.</p>'; Util.tex(res);
+      res.innerHTML = '<p class="mb-0">Sustituye ' + M('y = ' + X.terms([[v.m, 'x'], [v.b, '']])) + ' en ' + M('x^2 = 4(y + 1)') + ': ' + X.cuadABC(1, -4 * v.m, -4 * (1 + v.b)) + ', ' + M(X.discABC(1, -4 * v.m, -4 * (1 + v.b), D)) + (D > 1e-9 ? ' > 0' : Math.abs(D) <= 1e-9 ? ' = 0' : ' < 0') + ': la recta es ' + tipo + (n ? ' en ' + xs.map(function (x) { return M(ptT([x, v.m * x + v.b])); }).join(' y ') : '') + '.</p>'; Util.tex(res);
     }
     X.sliders($('.ctl', raiz), [['m', 'Pendiente m', -2, 2, 0.25, 0.5], ['b', 'Ordenada b', -4, 5, 0.25, 1]], draw);
   }
@@ -37,17 +37,18 @@
         else { var s0 = -o.C / As; o.par = true; sol.push([s0, kt + Math.pow(s0 - hs, 2) / (4 * o.p)]); }
         o.sol = sol.map(function (q) { return vtc ? q : [q[1], q[0]]; }); return o; },
       resumen: function (o) { return '<p class="mb-0 fs-5">' + (o.sol.length ? M(C('sol', o.sol.map(ptT).join(',\\ '))) : M(C('sol', '\\text{No hay puntos de intersección}'))) + '</p>'; },
-      pasos: function (o) { var st = [['Sistema', M('\\begin{cases}' + X.parOrdTex(o.P) + '\\\\ ' + X.genRectaTex({ A: o.A, B: o.B, C: o.C }) + '\\end{cases}')]];
+      pasos: function (o) { var st = [['Sistema', M('\\begin{cases}' + X.parOrdTex(o.P) + '\\\\ ' + X.genRectaTex({ A: o.A, B: o.B, C: o.C }) + '\\end{cases}') + '<br>Recta: ' + X.rectaABC(o.A, o.B, o.C)]];
         if (o.par) { st.push(['Recta paralela al eje', M(o.s + ' = ' + nt(-o.C / o.As)) + ': corta a la parábola en un solo punto.']); st.push(['Sustituye', M(o.t + ' = ' + nt(o.sol[0][o.vtc ? 1 : 0]))]); }
         else { st.push(['Despeja ' + o.t + ' de la recta', M(o.t + ' = ' + X.terms([[-o.As / o.At, o.s], [-o.C / o.At, '']]))]);
           st.push(['Sustituye en la parábola', M(X.sq(o.s, o.hs) + ' = ' + vt(4 * o.p) + '\\left(' + X.terms([[-o.As / o.At, o.s], [-o.C / o.At - o.kt, '']]) + '\\right)')]);
-          st.push(['Ordena', M(X.terms([[1, o.s + '^2'], [o.qb, o.s], [o.qc, '']]) + ' = 0')]);
-          st.push(['Discriminante', M('\\Delta = ' + X.pvp(+f(o.qb, 6)) + '^2 - 4(' + f(o.qc, 6) + ') = ' + f(o.D, 4)) + (o.D > 1e-9 ? ' > 0: dos puntos (secante).' : Math.abs(o.D) <= 1e-9 ? ' = 0: un punto (tangente).' : ' < 0: no se cortan.')]);
-          if (o.sol.length) st.push(['Resuelve y sustituye', M(o.s + ' = \\dfrac{' + vt(-o.qb) + ' \\pm \\sqrt{' + f(o.D, 4) + '}}{2}') + ' ⇒ ' + o.sol.map(function (P) { return M(ptT(P)); }).join(' y ')]); }
+          st.push(['Ordena', M(X.terms([[1, o.s + '^2'], [o.qb, o.s], [o.qc, '']]) + ' = 0') + '<br>' + X.cuadABC(1, o.qb, o.qc, o.s)]);
+          st.push(['Discriminante', M(X.discABC(1, o.qb, o.qc, o.D)) + (o.D > 1e-9 ? ' > 0: dos puntos (secante).' : Math.abs(o.D) <= 1e-9 ? ' = 0: un punto (tangente).' : ' < 0: no se cortan.')]);
+          if (o.sol.length) st.push(['Resuelve y sustituye', M(o.s + ' = \\dfrac{-b \\pm \\sqrt{\\Delta}}{2a} = \\dfrac{-' + X.cabc('b', o.qb, true) + ' \\pm \\sqrt{' + f(o.D, 4) + '}}{2' + X.cabc('a', 1, true) + '}') + ' ⇒ ' + o.sol.map(function (P) { return M(ptT(P)); }).join(' y ')]); }
         if (o.sol.length) st.push(['Comprueba', 'Cada punto satisface las dos ecuaciones ✔']); return st; },
       dibujar: function (o, i, raiz) { var Cc = X.plano($('svg.mx-fig', raiz), X.parPts(o.P).concat(o.sol), { H: 340, marg: 2 }); X.parDibuja(Cc, o.P, { col: X.COL.sol, lr: false, dir: false, span: 14 });
         Cc.recta(o.A, o.B, -o.C, { col: X.COL.x, w: 3 }); if (i < 0 || i >= 4) o.sol.forEach(function (P) { Cc.pt(P[0], P[1], { col: X.COL.par, r: 7 }); }); }
     });
+    X.abcCtl('#ej-rp', { A: 'a', B: 'b', C: 'c' });
   }
 
   /* intersección de dos parábolas */
@@ -76,8 +77,8 @@
         if (S.mismo) { var v = o.P1.eje === 'v', s = v ? 'x' : 'y', t = v ? 'y' : 'x', d = function (P) { var c = v ? P.h : P.k, kk = v ? P.k : P.h; return t + ' = \\dfrac{' + X.sq(s, c) + '}{' + vt(4 * P.p) + '}' + (kk ? (kk > 0 ? ' + ' : ' - ') + vt(Math.abs(kk)) : ''); };
           st.push(['Despeja ' + t + ' de cada una', M(d(o.P1)) + ' y ' + M(d(o.P2))]);
           if (S.iguales) { st.push(['Iguala', 'Todos los coeficientes se anulan: son la misma parábola.']); return st; }
-          st.push(['Iguala y ordena', M(X.terms([[S.a, s + '^2'], [S.b, s], [S.c, '']]) + ' = 0') + (Math.abs(S.a) < 1e-12 ? ' (de primer grado: misma abertura).' : '')]);
-          if (Math.abs(S.a) > 1e-12) { var D = S.b * S.b - 4 * S.a * S.c; st.push(['Discriminante', M('\\Delta = ' + f(D, 4)) + (D > 1e-9 ? ': dos soluciones.' : Math.abs(D) <= 1e-9 ? ': una (se tocan).' : ': ninguna; no se cortan.')]); }
+          st.push(['Iguala y ordena', M(X.terms([[S.a, s + '^2'], [S.b, s], [S.c, '']]) + ' = 0') + (Math.abs(S.a) < 1e-12 ? ' (de primer grado: misma abertura).' : '<br>' + X.cuadABC(S.a, S.b, S.c, s))]);
+          if (Math.abs(S.a) > 1e-12) { var D = S.b * S.b - 4 * S.a * S.c; st.push(['Discriminante', M(X.discABC(S.a, S.b, S.c, D)) + (D > 1e-9 ? ': dos soluciones.' : Math.abs(D) <= 1e-9 ? ': una (se tocan).' : ': ninguna; no se cortan.')]); }
           if (S.sol.length) st.push(['Puntos', S.sol.map(function (P) { return M(ptT(P)); }).join(' y ') + ' ✔ (satisfacen ambas)']); }
         else { var c = S.c; st.push(['Ejes distintos', 'Una es vertical y la otra horizontal: se despeja de la vertical ' + M('y = ' + vt(S.Vp.k) + ' + \\dfrac{u^2}{' + vt(4 * S.Vp.p) + '}') + ' con ' + M('u = x - ' + X.pvp(S.Vp.h)) + ' y se sustituye en la horizontal.']);
           st.push(['Ecuación de cuarto grado', M(X.terms([[+f(c[0], 6), 'u^4'], [+f(c[1], 6), 'u^2'], [+f(c[2], 6), 'u'], [+f(c[3], 6), '']]) + ' = 0') + ': puede tener hasta 4 soluciones reales.']);

@@ -263,6 +263,11 @@
       "fecha": "2026-12-15",
       "descripcion": "Matemáticas II completa: 34 temáticas (U1 ecuaciones cuadráticas, U2 función cuadrática, U3 geometría plana, U4 congruencia, semejanza, Tales y Pitágoras) con animaciones SVG, ejemplos interactivos y bancos de ejercicios.",
       "aplicado": false
+    },
+    {
+      "fecha": "2026-12-16",
+      "descripcion": "Matemáticas III completa: 33 temáticas (U1 trigonometría, U2 geometría analítica básica, U3 la recta, U4 la parábola, U5 circunferencia y elipse) con animaciones SVG, ejemplos interactivos paso a paso, formularios modales y bancos de ejercicios; motor js/labs/motor-mat3.js (cónicas, completar cuadrados con fracciones exactas, entera(), raizQ()). Datos reales verificados: MacTutor, OpenStax, NOAA (CO₂), NASA (excentricidades y distancias Tierra-Sol).",
+      "aplicado": false
     }
   ],
   "paginas": [
@@ -2110,7 +2115,7 @@
       "archivo": "materias/mat3/index.html",
       "numeracion": null,
       "titulo": "Matemáticas III",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
         "2": "pendiente",
@@ -2125,6 +2130,11 @@
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
           "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Índice de Matemáticas III enlazado a sus 33 temáticas completas.",
+          "aplicado": false
         }
       ]
     },
@@ -2135,20 +2145,25 @@
       "archivo": "materias/mat3/u1-01-bosquejo-historico-de-la-trigonometria.html",
       "numeracion": "1.1",
       "titulo": "Bosquejo histórico de la trigonometría",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u1-t01.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2160,20 +2175,25 @@
       "archivo": "materias/mat3/u1-02-solucion-de-triangulos-rectangulos-especiales.html",
       "numeracion": "1.2",
       "titulo": "Solución de triángulos rectángulos especiales",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u1-t02.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2185,20 +2205,25 @@
       "archivo": "materias/mat3/u1-03-solucion-de-problemas-de-aplicacion.html",
       "numeracion": "1.3",
       "titulo": "Solución de problemas de aplicación",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u1-t03.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2210,20 +2235,25 @@
       "archivo": "materias/mat3/u1-04-identidades-trigonometricas-fundamentales.html",
       "numeracion": "1.4",
       "titulo": "Identidades trigonométricas fundamentales",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u1-t04.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2235,20 +2265,25 @@
       "archivo": "materias/mat3/u1-05-resolucion-de-triangulos-oblicuangulos.html",
       "numeracion": "1.5",
       "titulo": "Resolución de triángulos oblicuángulos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u1-t05.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2260,20 +2295,25 @@
       "archivo": "materias/mat3/u2-01-representacion-de-puntos-en-el-plano-cartesiano.html",
       "numeracion": "2.1",
       "titulo": "Representación de puntos en el plano cartesiano",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u2-t01.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2285,20 +2325,25 @@
       "archivo": "materias/mat3/u2-02-condiciones-necesarias-y-suficientes-para-determinar.html",
       "numeracion": "2.2",
       "titulo": "Condiciones necesarias y suficientes para determinar un segmento",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u2-t02.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2310,20 +2355,25 @@
       "archivo": "materias/mat3/u2-03-distancia-entre-dos-puntos-longitud-de-un-segmento.html",
       "numeracion": "2.3",
       "titulo": "Distancia entre dos puntos (longitud de un segmento)",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u2-t03.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2335,20 +2385,25 @@
       "archivo": "materias/mat3/u2-04-angulo-de-inclinacion-y-pendiente.html",
       "numeracion": "2.4",
       "titulo": "Ángulo de inclinación y pendiente",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u2-t04.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2360,20 +2415,25 @@
       "archivo": "materias/mat3/u2-05-condiciones-analiticas-necesarias-y-suficientes.html",
       "numeracion": "2.5",
       "titulo": "Condiciones analíticas necesarias y suficientes para localizar un segmento",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u2-t05.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2385,20 +2445,25 @@
       "archivo": "materias/mat3/u2-06-punto-que-divide-al-segmento-en-una-razon-dada.html",
       "numeracion": "2.6",
       "titulo": "Punto que divide al segmento en una razón dada",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u2-t06.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2410,20 +2475,25 @@
       "archivo": "materias/mat3/u2-07-lugares-geometricos-en-el-plano-cartesiano.html",
       "numeracion": "2.7",
       "titulo": "Lugares geométricos en el plano cartesiano",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u2-t07.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2435,20 +2505,25 @@
       "archivo": "materias/mat3/u3-01-bosquejo-historico-del-estudio-de-las-secciones-conicas.html",
       "numeracion": "3.1",
       "titulo": "Bosquejo histórico del estudio de las secciones cónicas y elementos que determinan una recta",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u3-t01.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2460,20 +2535,25 @@
       "archivo": "materias/mat3/u3-02-angulo-entre-dos-rectas-en-terminos-de-sus-pendientes.html",
       "numeracion": "3.2",
       "titulo": "Ángulo entre dos rectas en términos de sus pendientes",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u3-t02.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2485,20 +2565,25 @@
       "archivo": "materias/mat3/u3-03-condiciones-y-relaciones-de-paralelismo-y-perpendicularidad.html",
       "numeracion": "3.3",
       "titulo": "Condiciones y relaciones de paralelismo y perpendicularidad",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u3-t03.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2510,20 +2595,25 @@
       "archivo": "materias/mat3/u3-04-ecuacion-de-la-recta.html",
       "numeracion": "3.4",
       "titulo": "Ecuación de la recta",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u3-t04.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2535,20 +2625,25 @@
       "archivo": "materias/mat3/u3-05-distancia-de-una-recta-a-un-punto.html",
       "numeracion": "3.5",
       "titulo": "Distancia de una recta a un punto",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u3-t05.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2560,20 +2655,25 @@
       "archivo": "materias/mat3/u4-01-la-parabola-como-lugar-geometrico.html",
       "numeracion": "4.1",
       "titulo": "La parábola como lugar geométrico",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u4-t01.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2585,20 +2685,25 @@
       "archivo": "materias/mat3/u4-02-ecuacion-ordinaria-de-la-parabola.html",
       "numeracion": "4.2",
       "titulo": "Ecuación ordinaria de la parábola",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u4-t02.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2610,20 +2715,25 @@
       "archivo": "materias/mat3/u4-03-vertice-eje-de-simetria-foco-directriz-y-lado-recto.html",
       "numeracion": "4.3",
       "titulo": "Vértice, eje de simetría, foco, directriz y lado recto",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u4-t03.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2635,20 +2745,25 @@
       "archivo": "materias/mat3/u4-04-representacion-algebraica-y-grafica-de-la-parabola.html",
       "numeracion": "4.4",
       "titulo": "Representación algebraica y gráfica de la parábola",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u4-t04.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2660,20 +2775,25 @@
       "archivo": "materias/mat3/u4-05-transformacion-de-la-ecuacion-general-a-la-ordinaria.html",
       "numeracion": "4.5",
       "titulo": "Transformación de la ecuación general a la ordinaria",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u4-t05.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2685,20 +2805,25 @@
       "archivo": "materias/mat3/u4-06-sistemas-2-2-recta-parabola-y-parabola-parabola.html",
       "numeracion": "4.6",
       "titulo": "Sistemas 2×2: recta-parábola y parábola-parábola",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u4-t06.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2710,20 +2835,25 @@
       "archivo": "materias/mat3/u4-07-resolucion-de-problemas-en-diversos-contextos.html",
       "numeracion": "4.7",
       "titulo": "Resolución de problemas en diversos contextos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u4-t07.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2735,20 +2865,25 @@
       "archivo": "materias/mat3/u5-01-la-circunferencia-como-lugar-geometrico-y-su-ecuacion.html",
       "numeracion": "5.1",
       "titulo": "La circunferencia como lugar geométrico y su ecuación ordinaria",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u5-t01.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2760,20 +2895,25 @@
       "archivo": "materias/mat3/u5-02-ecuacion-general-de-la-circunferencia.html",
       "numeracion": "5.2",
       "titulo": "Ecuación general de la circunferencia",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u5-t02.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2785,20 +2925,25 @@
       "archivo": "materias/mat3/u5-03-relacion-entre-ecuacion-ordinaria-y-ecuacion-general.html",
       "numeracion": "5.3",
       "titulo": "Relación entre ecuación ordinaria y ecuación general",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u5-t03.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2810,20 +2955,25 @@
       "archivo": "materias/mat3/u5-04-problemas-de-aplicacion-de-la-circunferencia.html",
       "numeracion": "5.4",
       "titulo": "Problemas de aplicación de la circunferencia",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u5-t04.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2835,20 +2985,25 @@
       "archivo": "materias/mat3/u5-05-elementos-y-definicion-de-la-elipse.html",
       "numeracion": "5.5",
       "titulo": "Elementos y definición de la elipse",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u5-t05.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2860,20 +3015,25 @@
       "archivo": "materias/mat3/u5-06-ecuacion-ordinaria-de-la-elipse.html",
       "numeracion": "5.6",
       "titulo": "Ecuación ordinaria de la elipse",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u5-t06.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2885,20 +3045,25 @@
       "archivo": "materias/mat3/u5-07-la-elipse-y-los-parametros-de-su-representacion-algebraica.html",
       "numeracion": "5.7",
       "titulo": "La elipse y los parámetros de su representación algebraica",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u5-t07.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2910,20 +3075,25 @@
       "archivo": "materias/mat3/u5-08-ecuacion-general-de-la-elipse.html",
       "numeracion": "5.8",
       "titulo": "Ecuación general de la elipse",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u5-t08.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]
@@ -2935,20 +3105,25 @@
       "archivo": "materias/mat3/u5-09-problemas-de-aplicacion-de-la-elipse.html",
       "numeracion": "5.9",
       "titulo": "Problemas de aplicación de la elipse",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-16",
+          "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u5-t09.js. Probada en navegador (sin errores de consola ni de KaTeX).",
           "aplicado": false
         }
       ]

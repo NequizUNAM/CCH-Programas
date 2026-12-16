@@ -23,9 +23,9 @@
         var c = v.c, neg = v.xy[0] < 0;
         return [
           ['Variables', 'Independiente ' + M(X.C('x', 'x')) + ' = ' + c.x[0] + ' (' + c.x[1] + '); dependiente ' + M(X.C('y', 'y')) + ' = ' + c.y[0] + ' (' + c.y[1] + ').'],
-          ['Parámetros', 'Razón de cambio ' + M('a = ' + X.C('par', Q.tex(v.a))) + ' (' + c.a + '); condición inicial ' + M('b = ' + X.C('par', Q.tex(v.b))) + ' (' + c.b + ').'],
-          ['Modelo', MD(eqQ(v.a, v.b))],
-          ['Pregunta 1: evaluar', MD('f\\left(' + X.C('x', Q.tex(v.x)) + '\\right) = ' + Q.tex(v.a) + '\\left(' + Q.tex(v.x) + '\\right) ' + (v.b[0] < 0 ? '- ' + Q.tex(Q.neg(v.b)) : '+ ' + Q.tex(v.b)) + ' = ' + X.C('sol', Q.tex(v.fx))) + 'Con ' + Q.str(v.x) + ' ' + c.x[1] + ', ' + c.y[0] + ' = ' + X.fmt(Q.val(v.fx), 3) + ' ' + c.y[1] + '.'],
+          ['Parámetros', 'Razón de cambio ' + M('a = ' + X.cabc('a', v.a)) + ' (' + c.a + '); condición inicial ' + M('b = ' + X.cabc('b', v.b)) + ' (' + c.b + ').'],
+          ['Modelo', MD(eqQ(v.a, v.b)) + X.linABC(v.a, v.b)],
+          ['Pregunta 1: evaluar', MD('f\\left(' + X.C('x', Q.tex(v.x)) + '\\right) = ' + X.cabc('a', v.a) + '\\left(' + Q.tex(v.x) + '\\right) + ' + X.cabc('b', v.b) + ' = ' + X.C('sol', Q.tex(v.fx))) + 'Con ' + Q.str(v.x) + ' ' + c.x[1] + ', ' + c.y[0] + ' = ' + X.fmt(Q.val(v.fx), 3) + ' ' + c.y[1] + '.'],
           ['Pregunta 2: estado específico', 'Se busca x con ' + M('f(x) = ' + Q.tex(v.y)) + ':' + MD(Q.tex(v.a) + 'x ' + (v.b[0] < 0 ? '- ' + Q.tex(Q.neg(v.b)) : '+ ' + Q.tex(v.b)) + ' = ' + Q.tex(v.y) + '\\;\\Rightarrow\\; x = \\dfrac{' + Q.tex(v.y) + ' - ' + Q.texp(v.b) + '}{' + Q.tex(v.a) + '} = ' + X.C('sol', Q.tex(v.xy)))],
           ['Interpretar', '<div class="tarjeta tarjeta--' + (neg ? 'alerta' : 'ej') + '">' + (neg ? 'x resulta negativa: en este contexto el valor de y pedido no se alcanza (antes del inicio).' : 'Se alcanza ' + c.y[0] + ' = ' + Q.str(v.y) + ' ' + c.y[1] + ' cuando ' + c.x[0] + ' = ' + X.fmt(Q.val(v.xy), 3) + ' ' + c.x[1] + '.') + '</div>']
         ];
@@ -33,7 +33,7 @@
       dibujar: function (v, i, raiz2) {
         var a = Q.val(v.a), b = Q.val(v.b), x1 = Q.val(v.x), x2 = Q.val(v.xy), pts = [[0, b], [x1, Q.val(v.fx)], [x2, Q.val(v.y)]], C = X.cartAuto($('svg.mx-fig', raiz2), pts, { xn: v.c.x[1], yn: v.c.y[1] });
         C.plot(function (x) { return a * x + b; }, { col: '#1565C0', anim: i < 0 });
-        C.pt(0, b, { col: '#EF6C00', label: 'b' });
+        C.pt(0, b, { col: X.ABC.b, label: 'b' });
         if (i < 0 || i >= 3) { C.vline(x1, { col: '#880E4F' }); C.pt(x1, Q.val(v.fx), { col: '#880E4F', label: 'P1' }); }
         if (i < 0 || i >= 4) { C.hline(Q.val(v.y), { col: '#2E7D32' }); C.pt(x2, Q.val(v.y), { col: '#2E7D32', label: 'P2' }); }
       }
@@ -49,7 +49,7 @@
       function tri() { while (capa.firstChild) capa.removeChild(capa.firstChild); var x1 = Math.min(p1, p2), x2 = Math.max(p1, p2); if (x2 - x1 < 1e-9) { res.innerHTML = 'Separa los puntos.'; return; }
         el('line', { x1: C.sx(x1), y1: C.sy(f(x1)), x2: C.sx(x2), y2: C.sy(f(x1)), stroke: '#1565C0', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }, capa);
         el('line', { x1: C.sx(x2), y1: C.sy(f(x1)), x2: C.sx(x2), y2: C.sy(f(x2)), stroke: '#2E7D32', 'stroke-width': 2.5, 'stroke-dasharray': '5 4' }, capa);
-        res.innerHTML = MD('\\dfrac{\\Delta y}{\\Delta x} = \\dfrac{' + X.C('y', X.fmt(f(x2)) + ' - ' + X.par(X.fmt(f(x1)))) + '}{' + X.C('x', X.fmt(x2) + ' - ' + X.par(X.fmt(x1))) + '} = \\dfrac{' + X.fmt(f(x2) - f(x1)) + '}{' + X.fmt(x2 - x1) + '} = ' + X.C('sol', X.fmt(a))) + 'Mueve los puntos: el triángulo cambia de tamaño, pero el cociente siempre es ' + M('a = ' + X.fmt(a)) + '.'; Util.tex(res); }
+        res.innerHTML = MD('\\dfrac{\\Delta y}{\\Delta x} = \\dfrac{' + X.C('y', X.fmt(f(x2)) + ' - ' + X.par(X.fmt(f(x1)))) + '}{' + X.C('x', X.fmt(x2) + ' - ' + X.par(X.fmt(x1))) + '} = \\dfrac{' + X.fmt(f(x2) - f(x1)) + '}{' + X.fmt(x2 - x1) + '} = ' + X.C('sol', X.fmt(a))) + X.linABC(a, b, 'f(x) =') + '<br>Mueve los puntos: el triángulo cambia de tamaño, pero el cociente siempre es ' + M('a = ' + X.cabc('a', a)) + '.'; Util.tex(res); }
       C.drag(p1, f(p1), function (x) { p1 = x; tri(); return [x, f(x)]; }, { only: 'x', snap: 0.5, label: 'A', col: '#EF6C00' });
       C.drag(p2, f(p2), function (x) { p2 = x; tri(); return [x, f(x)]; }, { only: 'x', snap: 0.5, label: 'B', col: '#880E4F' });
       tri();
@@ -64,8 +64,8 @@
       var C = X.cart(svg, { W: 640, H: 300, x0: -0.5, x1: 10.5, y0: -40, y1: 1000, step: 1, ystep: 100, lstep: 2, lystep: 200, xn: 'GB', yn: '$' });
       [0, 100, 200, 300].forEach(function (bb) { C.plot(function (x) { return o.a * x + bb; }, { from: 0, to: 10, col: '#94a3b8', w: 1.2, dash: '4 4' }); });
       C.plot(function (x) { return o.a * x + o.b; }, { from: 0, to: 10, col: '#2E7D32' });
-      C.pt(0, o.b, { col: '#EF6C00', label: '(0, ' + o.b + ')' });
-      res.innerHTML = MD('f(x) = ' + o.a + 'x + ' + X.C('par', String(o.b)) + '\\qquad f(0) = ' + X.C('par', String(o.b))) + 'La condición inicial es lo que se paga con <b>0 GB</b>: la renta fija. Cambiar <i>b</i> desplaza la recta hacia arriba o abajo <b>sin cambiar su inclinación</b> (las punteadas grises tienen la misma <i>a</i>).';
+      C.pt(0, o.b, { col: X.ABC.b, label: '(0, ' + o.b + ')' });
+      res.innerHTML = '<p class="mb-1">' + X.linABC(o.a, o.b, 'f(x) =') + ' ' + M('\\qquad f(0) = ' + X.cabc('b', o.b)) + '</p>La condición inicial es lo que se paga con <b>0 GB</b>: la renta fija. Cambiar <i>b</i> desplaza la recta hacia arriba o abajo <b>sin cambiar su inclinación</b> (las punteadas grises tienen la misma <i>a</i>).';
       Util.tex(res);
     });
   }
@@ -78,10 +78,10 @@
       resumen: function (v) { return MD(X.C('sol', eqQ(v.a, v.b))); },
       pasos: function (v) {
         return [
-          ['Razón de cambio', MD('a = \\dfrac{y_2 - y_1}{x_2 - x_1} = \\dfrac{' + Q.tex(v.y2) + ' - ' + Q.texp(v.y1) + '}{' + Q.tex(v.x2) + ' - ' + Q.texp(v.x1) + '} = ' + X.C('par', Q.tex(v.a)))],
+          ['Razón de cambio', MD('a = \\dfrac{y_2 - y_1}{x_2 - x_1} = \\dfrac{' + Q.tex(v.y2) + ' - ' + Q.texp(v.y1) + '}{' + Q.tex(v.x2) + ' - ' + Q.texp(v.x1) + '} = ' + X.cabc('a', v.a))],
           ['Sustituir un punto', 'En ' + M('y = ax + b') + ' con ' + M('(x_1, y_1)') + ':' + MD(Q.tex(v.y1) + ' = ' + Q.tex(v.a) + '\\left(' + Q.tex(v.x1) + '\\right) + b')],
-          ['Despejar b (propiedad aditiva)', MD('b = ' + Q.tex(v.y1) + ' - ' + Q.texp(Q.mul(v.a, v.x1)) + ' = ' + X.C('par', Q.tex(v.b)))],
-          ['Modelo', MD(X.C('sol', eqQ(v.a, v.b)))],
+          ['Despejar b (propiedad aditiva)', MD('b = ' + Q.tex(v.y1) + ' - ' + Q.texp(Q.mul(v.a, v.x1)) + ' = ' + X.cabc('b', v.b))],
+          ['Modelo', MD(X.C('sol', eqQ(v.a, v.b))) + X.linABC(v.a, v.b)],
           ['Comprobación', M('f\\left(' + Q.tex(v.x2) + '\\right) = ' + Q.tex(v.a) + '\\left(' + Q.tex(v.x2) + '\\right) ' + (v.b[0] < 0 ? '- ' + Q.tex(Q.neg(v.b)) : '+ ' + Q.tex(v.b)) + ' = ' + Q.tex(v.y2)) + ' ✔'],
           ['Interpretar b', '<div class="tarjeta tarjeta--ej">' + M('f(0) = ' + Q.tex(v.b)) + ': es el valor <b>al inicio</b> (x = 0). En la vela de la propuesta: medía ' + X.fmt(Q.val(v.b), 3) + ' cm al encenderla y cambia ' + X.fmt(Q.val(v.a), 3) + ' cm por hora.</div>']
         ];
@@ -90,7 +90,7 @@
         var a = Q.val(v.a), b = Q.val(v.b), P = [[Q.val(v.x1), Q.val(v.y1)], [Q.val(v.x2), Q.val(v.y2)], [0, b]], C = X.cartAuto($('svg.mx-fig', raiz), P);
         C.plot(function (x) { return a * x + b; }, { col: '#1565C0', anim: i < 0 });
         C.pt(P[0][0], P[0][1], { col: '#880E4F', label: '(x₁, y₁)' }); C.pt(P[1][0], P[1][1], { col: '#880E4F', label: '(x₂, y₂)' });
-        if (i < 0 || i >= 2) C.pt(0, b, { col: '#EF6C00', label: 'b = ' + X.fmt(b, 3) });
+        if (i < 0 || i >= 2) C.pt(0, b, { col: X.ABC.b, label: 'b = ' + X.fmt(b, 3) });
       }
     });
   }
@@ -109,5 +109,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [ejModelo, labPend, labB, ejDos, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    /* regla 9.1: a y b con el mismo color en deslizadores y campos */
+    ['#ej-modelo', '#lab-pend', '#lab-b'].forEach(function (s) { X.abcCtl(s, { a: 'a', b: 'b' }); });
   });
 })();

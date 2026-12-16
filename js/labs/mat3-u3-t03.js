@@ -69,7 +69,7 @@
       validar: function (v) { var o = X.nums(v, ['A', 'B', 'C', 'x0', 'y0']); if (!o) return 'Escribe A, B, C y las coordenadas del punto.'; if (o.A === 0 && o.B === 0) return '<b>Restricción:</b> A y B no pueden ser ambos cero.'; return null; },
       preparar: function (v) { var o = X.nums(v, ['A', 'B', 'C', 'x0', 'y0']); o.Rp = X.normGen(o.A, o.B, -(o.A * o.x0 + o.B * o.y0)); o.Rq = X.normGen(o.B, -o.A, -(o.B * o.x0 - o.A * o.y0)); o.m = o.B === 0 ? null : -o.A / o.B; o.en = Math.abs(o.A * o.x0 + o.B * o.y0 + o.C) < 1e-12; return o; },
       resumen: function (o) { return MD(C(X.COL.x, '\\parallel:\\ ' + X.genRectaTex(o.Rp)) + '\\qquad ' + C(X.COL.y, '\\perp:\\ ' + X.genRectaTex(o.Rq))) + (o.en ? '<p class="mb-0">P está sobre la recta dada: la paralela coincide con ella.</p>' : ''); },
-      pasos: function (o) { var s = [['Pendiente de la recta dada', o.m === null ? 'B = 0: la recta es vertical (' + M('x = ' + X.vtex(-o.C / o.A)) + ').' : M('m = -\\dfrac{A}{B} = -\\dfrac{' + o.A + '}{' + o.B + '} = ' + X.vtex(o.m))]];
+      pasos: function (o) { var s = [['Coeficientes y pendiente de la recta dada', X.rectaABC(o.A, o.B, o.C) + '<br>' + (o.m === null ? M('B = ' + X.cabc('b', 0)) + ': la recta es vertical (' + M('x = -\\dfrac{C}{A} = ' + X.vtex(-o.C / o.A)) + ').' : M('m = -\\dfrac{A}{B} = -\\dfrac{' + X.cabc('a', o.A) + '}{' + X.cabc('b', o.B) + '} = ' + X.vtex(o.m)))]];
         if (o.m === null) { s.push(['Paralela', 'Otra vertical por P: ' + M('x = ' + X.vtex(o.x0))]); s.push(['Perpendicular', 'Una horizontal por P: ' + M('y = ' + X.vtex(o.y0))]); }
         else if (o.m === 0) { s.push(['Paralela', 'Horizontal por P: ' + M('y = ' + X.vtex(o.y0))]); s.push(['Perpendicular', 'Vertical por P: ' + M('x = ' + X.vtex(o.x0))]); }
         else { s.push(['Paralela: misma m', M('y - ' + X.pvp(o.y0) + ' = ' + X.vtex(o.m) + '(x - ' + X.pvp(o.x0) + ')')]); s.push(['Perpendicular: −1/m', M('m_\\perp = -\\dfrac{1}{' + X.vtex(o.m) + '} = ' + X.vtex(-1 / o.m)) + ' ⇒ ' + M('y - ' + X.pvp(o.y0) + ' = ' + X.vtex(-1 / o.m) + '(x - ' + X.pvp(o.x0) + ')')]); }
@@ -79,6 +79,7 @@
         Cc.recta(o.A, o.B, -o.C, { col: '#002663', w: 3.5 }); if (i < 0 || i >= 1) Cc.recta(o.Rp.A, o.Rp.B, -o.Rp.C, { col: X.COL.x, w: 3, dash: '9 6', anim: i >= 0 }); if (i < 0 || i >= 2) Cc.recta(o.Rq.A, o.Rq.B, -o.Rq.C, { col: X.COL.y, w: 3, anim: i >= 0 });
         Cc.pt(o.x0, o.y0, { col: X.COL.sol, label: 'P' }); }
     });
+    X.abcCtl('#ej-parper', { A: 'a', B: 'b', C: 'c' });
   }
 
   var gens = [

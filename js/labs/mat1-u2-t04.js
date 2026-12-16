@@ -12,12 +12,12 @@
     X.sliders($('.ctl', raiz), [['a', 'Costo por km a ($)', 0, 20, 0.5, 9], ['b', 'Banderazo b ($)', 0, 60, 1, 15], ['x', 'Distancia x (km)', 0, 10, 1, 4]], function (o) {
       var a = o.a, b = o.b, x = o.x, ymax = Math.max(40, 10 * a + b) * 1.08;
       var C = X.cart(svg, { W: 640, H: 300, x0: -0.5, x1: 10.5, y0: -ymax * 0.06, y1: ymax, step: 1, ystep: X.niceStep(ymax), lstep: 1, lystep: X.niceStep(ymax) * 2, xn: 'x (km)', yn: 'y ($)' });
-      C.plot(function (t) { return a * t + b; }, { from: 0, to: 10, col: '#00838F' }); C.pt(0, b, { col: '#EF6C00', label: 'b = ' + X.fmt(b) });
+      C.plot(function (t) { return a * t + b; }, { from: 0, to: 10, col: '#00838F' }); C.pt(0, b, { col: X.ABC.b, label: 'b = ' + X.fmt(b) });
       var y1 = a * x + b, y2 = a * (x + 1) + b;
       if (x < 10) { C.seg(x, y1, x + 1, y1, { col: '#1565C0', dash: '4 3' }); C.seg(x + 1, y1, x + 1, y2, { col: '#2E7D32', dash: '4 3' }); C.txt(x + 0.5, y1, 'Δx = 1', { dy: 16, col: '#1565C0' }); C.txt(x + 1, (y1 + y2) / 2, 'Δy = ' + X.fmt(a), { dx: 36, col: '#2E7D32' }); }
       C.pt(x, y1, { col: '#880E4F', label: '(' + x + ', ' + X.fmt(y1) + ')' });
       tb.innerHTML = X.htable(['x (km)', 0, 1, 2, 3, 4, 5], [['y ($)'].concat([0, 1, 2, 3, 4, 5].map(function (t) { return X.fmt(a * t + b); })), ['Δy', '—'].concat([1, 2, 3, 4, 5].map(function () { return '+' + X.fmt(a); }))]);
-      res.innerHTML = '<b>Algebraica:</b> ' + M(eqTex(a, b)) + ' · <b>Verbal:</b> «se cobran $' + X.fmt(b) + ' al subir y $' + X.fmt(a) + ' por cada kilómetro». ' + (b === 0 ? '<b>Como b = 0, la variación es directamente proporcional:</b> la gráfica pasa por el origen y ' + M('\\tfrac{y}{x}') + ' es constante.' : 'Como ' + M('b\\neq0') + ' la variación es lineal pero <b>no</b> proporcional: si la distancia se duplica, el costo no se duplica.');
+      res.innerHTML = '<b>Algebraica:</b> ' + X.linABC(a, b) + ' ·<b>Verbal:</b> «se cobran $' + X.fmt(b) + ' al subir y $' + X.fmt(a) + ' por cada kilómetro». ' + (b === 0 ? '<b>Como b = 0, la variación es directamente proporcional:</b> la gráfica pasa por el origen y ' + M('\\tfrac{y}{x}') + ' es constante.' : 'Como ' + M('b\\neq0') + ' la variación es lineal pero <b>no</b> proporcional: si la distancia se duplica, el costo no se duplica.');
       Util.tex(res);
     });
   }
@@ -76,5 +76,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [labTaxi, ejRepr, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    X.abcCtl('#lab-taxi', { a: 'a', b: 'b' }); /* regla 9.1 */
   });
 })();

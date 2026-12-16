@@ -107,6 +107,43 @@
   function sinAviso(msg) { if (!msg) return; msg.className = 'lab-msg'; msg.textContent = ''; }
   function htable(head, rows, cls) { return '<div class="tabla-wrap"><table class="' + (cls || 'tabla-eq tabla-mx') + '"><thead><tr>' + head.map(function (h) { return '<th scope="col">' + h + '</th>'; }).join('') + '</tr></thead><tbody>' + rows.map(function (r) { return '<tr>' + r.map(function (c) { return c && typeof c === 'object' ? '<td class="' + (c.c || '') + '">' + c.v + '</td>' : '<td>' + c + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>'; }
 
+  /* ---------- Regla 9.1 (README): insignias de coeficientes a, b, c ----------
+     tipo 'a' | 'b' | 'c' da el color (a azul, b verde, c ocre); nombre es la letra que se lee (a, A, a₁, …).
+     valor: número o fracción [n, d]; si no es entero se muestra apilada (regla 10.1). */
+  var ABC = { a: '#1565C0', b: '#2E7D32', c: '#B45309' };
+  function abcTexto(v) { return Array.isArray(v) ? Q.tex(v) : vtex(v); }
+  function abcLeer(v) { return Array.isArray(v) ? Q.str(v) : fmt(v, 4); }
+  function insignia(tipo, valor, nombre) {
+    var ent = Array.isArray(valor) ? Q.F(valor[0], valor[1])[1] === 1 : Number.isInteger(valor) || !toFrac(valor, 1000), vis = ent ? esc(abcLeer(valor)) : M(abcTexto(valor));
+    return '<span class="badge mx-abc-badge mx-abc-badge--' + tipo + '" aria-label="Coeficiente ' + esc(nombre || tipo) + ': ' + esc(abcLeer(valor)) + '">' + vis + '</span>';
+  }
+  /* ecuación con cada insignia junto a su término: partes = [[tipo, valor, términoTeX, nombre], …];
+     op = {pre, rhs (TeX del segundo miembro, '= 0' por omisión), der: [tipo, valor, nombre] (segundo miembro con insignia), aria} */
+  function abcEq(partes, op) {
+    op = op || {};
+    return '<span class="mx-abc-equation" role="group" aria-label="' + esc(op.aria || 'Ecuación con sus coeficientes') + '">' + (op.pre ? M(op.pre) : '') +
+      partes.map(function (p) { return '<span class="mx-abc-term">' + M('(') + insignia(p[0], p[1], p[3]) + M(')' + (p[2] ? '\\cdot ' + p[2] : '')) + '</span>'; }).join(M('+')) +
+      (op.der ? M('=') + '<span class="mx-abc-term">' + insignia(op.der[0], op.der[1], op.der[2]) + '</span>' : M(op.rhs == null ? '= 0' : op.rhs)) + '</span>';
+  }
+  /* valor sustituido en una fórmula KaTeX con el color de su coeficiente; entre paréntesis si es negativo o si par = true */
+  function cabc(tipo, valor, par) { var t = abcTexto(valor), neg = Array.isArray(valor) ? valor[0] < 0 : valor < 0; return (par || neg ? '\\left(' : '') + C(ABC[tipo], t) + (par || neg ? '\\right)' : ''); }
+  /* atajos: recta Ax + By + C = 0, cuadrática ax² + bx + c = 0 y discriminante con los valores en el color de su coeficiente */
+  function rectaABC(A, B, Cn, aria) { return abcEq([['a', A, 'x', 'A'], ['b', B, 'y', 'B'], ['c', Cn, '', 'C']], { aria: aria || 'Coeficientes A, B y C de la recta' }); }
+  function cuadABC(a, b, c, v, aria) { v = v || 'x'; return abcEq([['a', a, v + '^2', 'a'], ['b', b, v, 'b'], ['c', c, '', 'c']], { aria: aria || 'Coeficientes a, b y c de la ecuación cuadrática' }); }
+  function funABC(a, b, c, pre) { return abcEq([['a', a, 'x^2', 'a'], ['b', b, 'x', 'b'], ['c', c, '', 'c']], { pre: pre || 'f(x) =', rhs: '', aria: 'Función cuadrática con sus coeficientes a, b y c' }); }
+  function linABC(a, b, pre, v) { v = v || 'x'; return abcEq([['a', a, v, 'a'], ['b', b, '', 'b']], { pre: pre || 'y =', rhs: '', aria: 'Función lineal con sus coeficientes a y b' }); }
+  /* ax + by = c (sufijo para sistemas: '₁' → a₁, b₁, c₁) */
+  function ecABC(a, b, c, suf) { suf = suf || ''; return abcEq([['a', a, 'x', 'a' + suf], ['b', b, 'y', 'b' + suf]], { der: ['c', c, 'c' + suf], aria: 'Ecuación con sus coeficientes a' + suf + ', b' + suf + ' y c' + suf }); }
+  function discABC(a, b, c, D, sim) { return (sim || '\\Delta') + ' = b^2 - 4ac = ' + cabc('b', b, true) + '^2 - 4' + cabc('a', a, true) + cabc('c', c, true) + ' = ' + fmt(D, 4); }
+  /* misma codificación en los controles: mapa {nombreDelControl: 'a'|'b'|'c'} para deslizadores (.s-k) y campos [name=k] */
+  function abcCtl(raiz, mapa) {
+    raiz = typeof raiz === 'string' ? $(raiz) : raiz; if (!raiz) return;
+    Object.keys(mapa).forEach(function (k) {
+      var s = $('.s-' + k, raiz), lb = s && s.closest('.mx-sl'); if (lb) lb.classList.add('mx-sl--' + mapa[k]);
+      $$('[name="' + k + '"]', raiz).forEach(function (i) { var l = i.closest('label'); if (l) l.classList.add('mx-campo--' + mapa[k]); });
+    });
+  }
+
   /* ---------- SVG ---------- */
   function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) { if (k === 'text') e.textContent = attrs[k]; else e.setAttribute(k, attrs[k]); } if (parent) parent.appendChild(e); return e; }
   function clear(svg) { while (svg.firstChild) svg.removeChild(svg.firstChild); }
@@ -381,6 +418,7 @@
     COL: COL, R: R, Q: Q, gcd: gcd, lcm: lcm, parseNum: parseNum, decimalParts: decimalParts, decTex: decTex, primeFactors: primeFactors, pfTex: pfTex,
     fmt: fmt, toFrac: toFrac, vtex: vtex, par: par, term: term, terms: terms, cx: cx, C: C, esc: esc, $: $, $$: $$,
     M: M, MD: MD, paso: paso, aviso: aviso, okMsg: okMsg, sinAviso: sinAviso, htable: htable,
+    ABC: ABC, insignia: insignia, abcEq: abcEq, cabc: cabc, abcCtl: abcCtl, rectaABC: rectaABC, cuadABC: cuadABC, funABC: funABC, linABC: linABC, ecABC: ecABC, discABC: discABC,
     el: el, clear: clear, niceStep: niceStep, animatePath: animatePath, cart: cart, cartAuto: cartAuto, recta: recta, sliders: sliders,
     ejemplo: ejemplo, banco: banco, opcion: opcion, sistema2Pasos: sistema2Pasos
   };

@@ -27,7 +27,7 @@
       Cc.plot(function (x) { return -o.a * x * x + o.c; }, { col: X.COL.par, w: 1.8, dash: '6 5' });
       rastro.forEach(function (p) { Cc.pt(p[0], p[1], { col: 'rgba(136,14,79,.35)', r: 3.5 }); });
       Cc.plot(function (x) { return o.a * x * x + o.b * x + o.c; }, { col: X.COL.y, w: 3 }); Cc.pt(h, k, { col: X.COL.sol, label: 'V' }); Cc.pt(0, o.c, { col: X.COL.par, r: 4.5, label: '(0, ' + f(o.c) + ')', dx: 8, dy: 16 });
-      res.innerHTML = '<p class="mb-0">' + M('y = ' + X.polyTex(o.a, o.b, o.c)) + ' · vértice ' + M('\\left(-\\tfrac{b}{2a},\\ c - \\tfrac{b^2}{4a}\\right) = (' + f(h, 2) + ',\\ ' + f(k, 2) + ')') + '. Al cambiar solo ' + M('b') + ', la parábola conserva su forma y su corte ' + M('(0,\\ c)') + ', y el vértice se mueve sobre la parábola punteada ' + M('y = ' + X.polyTex(-o.a, 0, o.c)) + '.</p>'; Util.tex(res);
+      res.innerHTML = '<p class="mb-0">' + X.funABC(o.a, o.b, o.c, 'y =') + ' · vértice ' + M('\\left(-\\tfrac{b}{2a},\\ c - \\tfrac{b^2}{4a}\\right) = (' + f(h, 2) + ',\\ ' + f(k, 2) + ')') + '. Al cambiar solo ' + M('b') + ', la parábola conserva su forma y su corte ' + M('(0,\\ c)') + ', y el vértice se mueve sobre la parábola punteada ' + M('y = ' + X.polyTex(-o.a, 0, o.c)) + '.</p>'; Util.tex(res);
     }
     sl = X.sliders($('.ctl', raiz), [['a', 'a', -2, 2, 0.5, 1], ['b', 'b', -6, 6, 0.5, 2], ['c', 'c', -5, 5, 0.5, -1]], function (v) { if (v.a !== o.a || v.c !== o.c) rastro = []; o = { a: v.a === 0 ? 0.5 : v.a, b: v.b, c: v.c }; rastro.push([-o.b / (2 * o.a), o.c - o.b * o.b / (4 * o.a)]); draw(); });
     $('[data-accion="play"]', raiz).addEventListener('click', function () { if (an) an.stop(); rastro = []; an = X.anima(4000, function (t) { o.b = -6 + 12 * t; rastro.push([-o.b / (2 * o.a), o.c - o.b * o.b / (4 * o.a)]); draw(); }); });
@@ -69,5 +69,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [labParam, labAbc, ejTransf, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (g) { try { g(); } catch (e) { console.error(e); } });
+    X.abcCtl('#lab-abc', { a: 'a', b: 'b', c: 'c' }); /* regla 9.1 */
   });
 })();

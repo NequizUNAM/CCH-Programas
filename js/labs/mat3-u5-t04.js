@@ -48,11 +48,12 @@
       preparar: function (v) { var o = leeQ(v, ['h', 'k', 'A', 'B', 'C']); o.N = o.A * o.h + o.B * o.k + o.C; o.S = o.A * o.A + o.B * o.B; o.r2 = o.N * o.N / o.S; var k2 = o.N / o.S; o.T = [o.h - k2 * o.A, o.k - k2 * o.B]; return o; },
       resumen: function (o) { return MD(C('sol', X.circOrdTex(o.h, o.k, o.r2))); },
       pasos: function (o) { return [['Idea', 'Si la recta es tangente, el radio es la distancia del centro a la recta.'],
-        ['Distancia punto-recta', M('r = \\dfrac{|' + f(o.A) + X.pvp(o.h) + ' + ' + X.pvp(o.B) + X.pvp(o.k) + ' + ' + X.pvp(o.C) + '|}{\\sqrt{' + f(o.S) + '}} = ' + X.raizQ(o.r2))],
+        ['Distancia punto-recta', X.rectaABC(o.A, o.B, o.C) + '<br>' + M('r = \\dfrac{|Ah + Bk + C|}{\\sqrt{A^2 + B^2}} = \\dfrac{|' + X.cabc('a', o.A) + '\\cdot' + X.pvp(o.h) + ' + ' + X.cabc('b', o.B) + '\\cdot' + X.pvp(o.k) + ' + ' + X.cabc('c', o.C) + '|}{\\sqrt{' + X.cabc('a', o.A, true) + '^2 + ' + X.cabc('b', o.B, true) + '^2}} = \\dfrac{' + nt(Math.abs(o.N)) + '}{\\sqrt{' + nt(o.S) + '}} = ' + X.raizQ(o.r2))],
         ['Ecuación', M(C('sol', X.circOrdTex(o.h, o.k, o.r2)))], ['Punto de tangencia', 'El pie de la perpendicular desde el centro: ' + M('(' + nt(o.T[0]) + ',\\ ' + nt(o.T[1]) + ')')]]; },
       dibujar: function (o, i, raiz) { var r = Math.sqrt(o.r2), Cc = X.plano($('svg.mx-fig', raiz), [[o.h - r, o.k - r], [o.h + r, o.k + r], o.T], { H: 340, marg: 2 }); Cc.recta(o.A, o.B, -o.C, { col: '#002663', w: 3 }); Cc.pt(o.h, o.k, { col: X.COL.sol, label: 'C' });
         if (i < 0 || i >= 1) Cc.seg(o.h, o.k, o.T[0], o.T[1], { col: X.COL.par, w: 2.5, dash: '6 4' }); if (i < 0 || i >= 2) X.circDibuja(Cc, o.h, o.k, r, { col: X.COL.x, centro: false, anim: i === 2 }); if (i < 0 || i >= 3) Cc.pt(o.T[0], o.T[1], { col: X.COL.par, r: 6, label: 'T' }); }
     });
+    X.abcCtl('#ej-ctan', { A: 'a', B: 'b', C: 'c' });
   }
 
   function det3(m) { return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]); }
@@ -85,14 +86,15 @@
         else { o.x0 = -o.C / o.A; var w = o.r2 - Math.pow(o.x0 - o.h, 2); o.w = w; if (w > 1e-9) sol.push([o.x0, o.k - Math.sqrt(w)], [o.x0, o.k + Math.sqrt(w)]); else if (Math.abs(w) <= 1e-9) sol.push([o.x0, o.k]); }
         o.sol = sol; o.d = Math.abs(o.A * o.h + o.B * o.k + o.C) / Math.sqrt(o.A * o.A + o.B * o.B); return o; },
       resumen: function (o) { return '<p class="mb-0 fs-5">' + (o.sol.length ? M(C('sol', o.sol.map(function (P) { return '(' + nt(P[0]) + ',\\ ' + nt(P[1]) + ')'; }).join(',\\ '))) : M(C('sol', '\\text{No se cortan}'))) + ' · ' + ['exterior', 'tangente', 'secante'][o.sol.length] + '</p>'; },
-      pasos: function (o) { var s = [['Sistema', M('\\begin{cases}' + X.circOrdTex(o.h, o.k, o.r2) + '\\\\ ' + X.genRectaTex({ A: o.A, B: o.B, C: o.C }) + '\\end{cases}')]];
-        if (o.B !== 0) { s.push(['Despeja y', M('y = ' + X.terms([[o.m, 'x'], [o.q, '']]))]); s.push(['Sustituye y ordena', M(X.terms([[+f(o.a, 6), 'x^2'], [+f(o.b, 6), 'x'], [+f(o.c, 6), '']]) + ' = 0')]); s.push(['Discriminante', M('\\Delta = ' + f(o.Dl, 4))]); }
+      pasos: function (o) { var s = [['Sistema', M('\\begin{cases}' + X.circOrdTex(o.h, o.k, o.r2) + '\\\\ ' + X.genRectaTex({ A: o.A, B: o.B, C: o.C }) + '\\end{cases}') + '<br>Recta: ' + X.rectaABC(o.A, o.B, o.C)]];
+        if (o.B !== 0) { var qa = +f(o.a, 6), qb = +f(o.b, 6), qc = +f(o.c, 6); s.push(['Despeja y', M('y = -\\dfrac{A}{B}x - \\dfrac{C}{B} = ' + X.terms([[o.m, 'x'], [o.q, '']]))]); s.push(['Sustituye y ordena', M(X.terms([[qa, 'x^2'], [qb, 'x'], [qc, '']]) + ' = 0') + '<br>' + X.cuadABC(qa, qb, qc)]); s.push(['Discriminante', M(X.discABC(qa, qb, qc, o.Dl)) + (o.Dl > 1e-9 ? ' > 0' : Math.abs(o.Dl) <= 1e-9 ? ' = 0' : ' < 0')]); }
         else s.push(['Recta vertical', M('x = ' + nt(o.x0)) + ' ⇒ ' + M('(y - ' + X.pvp(o.k) + ')^2 = ' + nt(o.w))]);
         s.push(['Puntos', o.sol.length ? o.sol.map(function (P) { return M('(' + nt(P[0]) + ',\\ ' + nt(P[1]) + ')'); }).join(' y ') : 'No hay soluciones reales.']);
         s.push(['Comprueba con la distancia', M('d(C, \\ell) \\approx ' + f(o.d, 4)) + ' ' + (o.sol.length === 2 ? '<' : o.sol.length === 1 ? '=' : '>') + ' ' + M('r \\approx ' + f(Math.sqrt(o.r2), 4)) + ' ✔']); return s; },
       dibujar: function (o, i, raiz) { var r = Math.sqrt(o.r2), Cc = X.plano($('svg.mx-fig', raiz), [[o.h - r, o.k - r], [o.h + r, o.k + r]], { H: 340, marg: 2 }); X.circDibuja(Cc, o.h, o.k, r, { col: X.COL.x, etq: false });
         Cc.recta(o.A, o.B, -o.C, { col: X.COL.y, w: 3 }); if (i < 0 || i >= 3) o.sol.forEach(function (P) { Cc.pt(P[0], P[1], { col: X.COL.sol, r: 7 }); }); }
     });
+    X.abcCtl('#ej-rc', { A: 'a', B: 'b', C: 'c' });
   }
 
   function ejLlanta() {

@@ -26,12 +26,13 @@
       if (F.b !== null && v.C !== 0) Cc.pt(0, F.b, { col: X.COL.y, r: 7, label: 'b = ' + f(F.b, 2), dx: 10 });
       if (F.m !== null && Math.abs(F.b) < 6) { Cc.seg(0, F.b, 1, F.b, { col: X.COL.x, w: 2, dash: '4 3' }); Cc.seg(1, F.b, 1, F.b + F.m, { col: X.COL.y, w: 2, dash: '4 3' }); }
       res.innerHTML = X.htable(['Forma', 'Ecuación', 'Lo que se lee'], [
-        ['General', M(F.gen), M('A = ' + v.A + ',\\ B = ' + v.B + ',\\ C = ' + v.C)],
-        ['Ordinaria', F.ord ? M(F.ord) : '<span class="c-res">No existe: ' + F.porque + '</span>', F.ord ? M('m = -\\dfrac{A}{B} = ' + vt(F.m) + ',\\ b = -\\dfrac{C}{B} = ' + vt(F.b)) : '—'],
+        ['General', M(F.gen), X.rectaABC(v.A, v.B, v.C)],
+        ['Ordinaria', F.ord ? M(F.ord) : '<span class="c-res">No existe: ' + F.porque + '</span>', F.ord ? M('m = -\\dfrac{A}{B} = -\\dfrac{' + X.cabc('a', v.A) + '}{' + X.cabc('b', v.B) + '} = ' + vt(F.m)) + '<br>' + M('b = -\\dfrac{C}{B} = -\\dfrac{' + X.cabc('c', v.C) + '}{' + X.cabc('b', v.B) + '} = ' + vt(F.b)) : '—'],
         ['Simétrica', F.sim ? M(F.sim) : '<span class="c-res">No existe: ' + (F.porque || 'pasa por el origen') + '</span>', F.sim ? 'Corta los ejes en ' + M('(' + vt(F.a) + ',\\ 0)') + ' y ' + M('(0,\\ ' + vt(F.b) + ')') : '—']
       ]); Util.tex(res);
     }
     X.sliders($('.ctl', raiz), [['A', 'A', -5, 5, 1, 2], ['B', 'B', -5, 5, 1, 3], ['C', 'C', -10, 10, 1, -6]], draw);
+    X.abcCtl(raiz, { A: 'a', B: 'b', C: 'c' });
   }
 
   function leeQ(v, ks) { var o = {}; for (var i = 0; i < ks.length; i++) { var q = Q.parse(v[ks[i]]); if (!q) return null; o[ks[i]] = q; } return o; }
@@ -51,8 +52,8 @@
       pasos: function (o) { var s = [], F = o.F, G = o.G;
         if (o.origen === 'ord') { s.push(['Pasa todo a un miembro', M(X.terms([[Q.val(o.m), 'x'], [-1, 'y'], [Q.val(o.b), '']]) + ' = 0')]); s.push(['Quita denominadores y ordena', M(C('sol', F.gen))]); }
         if (o.origen === 'sim') { s.push(['Multiplica por ' + M('ab = ' + Q.tex(Q.mul(o.sa, o.sb))), M('\\dfrac{x}{' + Q.tex(o.sa) + '} + \\dfrac{y}{' + Q.tex(o.sb) + '} = 1 \\;\\Rightarrow\\; ' + X.terms([[Q.val(o.sb), 'x'], [Q.val(o.sa), 'y']]) + ' = ' + Q.tex(Q.mul(o.sa, o.sb)))]); s.push(['Iguala a cero', M(C('sol', F.gen))]); }
-        if (o.origen === 'gen') s.push(['Forma general (simplificada)', M(C('sol', F.gen))]);
-        if (o.origen !== 'ord') { if (F.ord) { s.push(['Despeja y', M(X.terms([[G.B, 'y']]) + ' = ' + X.terms([[-G.A, 'x'], [-G.C, '']]) + ' \\;\\Rightarrow\\; y = -\\dfrac{' + G.A + '}{' + G.B + '}x - \\dfrac{' + X.pvp(G.C) + '}{' + G.B + '}')]); s.push(['Ordinaria', M(C('sol', F.ord)) + ': ' + M('m = ' + vt(F.m) + ',\\ b = ' + vt(F.b))]); }
+        if (o.origen === 'gen') s.push(['Forma general (simplificada)', M(C('sol', F.gen)) + '<br>' + X.rectaABC(G.A, G.B, G.C)]);
+        if (o.origen !== 'ord') { if (F.ord) { s.push(['Despeja y', M(X.terms([[G.B, 'y']]) + ' = ' + X.terms([[-G.A, 'x'], [-G.C, '']]) + ' \\;\\Rightarrow\\; y = -\\dfrac{' + X.cabc('a', G.A) + '}{' + X.cabc('b', G.B) + '}x - \\dfrac{' + X.cabc('c', G.C) + '}{' + X.cabc('b', G.B) + '}')]); s.push(['Ordinaria', M(C('sol', F.ord)) + ': ' + M('m = ' + vt(F.m) + ',\\ b = ' + vt(F.b))]); }
           else s.push(['Ordinaria', 'No existe: la recta ' + F.porque + '.']); }
         if (o.origen !== 'sim') { if (F.sim) { s.push(['Pasa C al otro miembro', M(X.terms([[G.A, 'x'], [G.B, 'y']]) + ' = ' + (-G.C))]); s.push(['Divide entre ' + M(-G.C), M(C('sol', F.sim)) + ': corta los ejes en ' + M('(' + vt(F.a) + ',\\ 0)') + ' y ' + M('(0,\\ ' + vt(F.b) + ')')]); }
           else s.push(['Simétrica', 'No existe: la recta ' + F.porque + '.']); }
@@ -61,6 +62,7 @@
         var Cc = X.plano($('svg.mx-fig', raiz), pts, { H: 340, marg: 2 }); Cc.recta(o.G.A, o.G.B, -o.G.C, { col: X.COL.sol, w: 3.5, anim: i === 0 });
         if (F.a !== null && o.G.C !== 0) Cc.pt(F.a, 0, { col: X.COL.x, r: 6, label: '(' + f(F.a, 2) + ', 0)', dy: 22 }); if (F.b !== null && o.G.C !== 0) Cc.pt(0, F.b, { col: X.COL.y, r: 6, label: '(0, ' + f(F.b, 2) + ')' }); }
     });
+    X.abcCtl('#ej-formas', { A: 'a', B: 'b', C: 'c' });
   }
 
   var gens = [

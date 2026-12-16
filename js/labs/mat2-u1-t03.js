@@ -47,9 +47,9 @@
         o.caso = 'ac'; o.m = m; o.n = n; o.f1 = [A, B]; o.f2 = [g1, g2]; o.x = [Q.F(-B, A), Q.F(-g2, g1)]; return o; },
       resumen: function (o) { return o.caso === 'no' ? MD('\\text{No se factoriza con enteros}') : o.caso === 'comun' ? MD(C('sol', 'x\\left(' + lin(o.a, o.b) + '\\right) = 0')) : MD(C('sol', '\\left(' + lin(o.f1[0], o.f1[1]) + '\\right)\\left(' + lin(o.f2[0], o.f2[1]) + '\\right) = 0')); },
       pasos: function (o) {
-        var S = [['Ecuación igualada a cero', MD(o.e)]];
+        var S = [['Ecuación igualada a cero', MD(o.e) + X.cuadABC(o.a, o.b, o.c)]];
         if (o.caso === 'comun') { var x2 = Q.F(-o.b, o.a); S.push(['Factor común x', MD('x\\left(' + lin(o.a, o.b) + '\\right) = 0')], ['Producto cero', M('x = 0') + ' o ' + M(lin(o.a, o.b) + ' = 0')], ['Soluciones', MD(C('sol', 'x_1 = 0,\\qquad x_2 = ' + qt(x2)))]); return S; }
-        S.push(['Busca dos números', 'con producto ' + M('ac = (' + o.a + ')(' + o.c + ') = ' + C('par', o.a * o.c)) + ' y suma ' + M('b = ' + C('par', o.b)) + ':' +
+        S.push(['Busca dos números', 'con producto ' + M('ac = ' + X.cabc('a', o.a, true) + X.cabc('c', o.c, true) + ' = ' + C('par', o.a * o.c)) + ' y suma ' + M('b = ' + X.cabc('b', o.b)) + ':' +
           X.htable(['m', 'n', 'm + n'], o.pares.slice(0, 8).map(function (p) { var ok = o.h && p[0] === o.h[0] && p[1] === o.h[1]; return [{ v: p[0], c: ok ? 'hl' : '' }, { v: p[1], c: ok ? 'hl' : '' }, { v: (p[0] + p[1]) + (ok ? ' ✔' : ''), c: ok ? 'hl' : '' }]; }))]);
         if (o.caso === 'no') { S.push(['Conclusión', '<div class="tarjeta tarjeta--alerta">Ninguna pareja suma ' + o.b + ': el trinomio <b>no se factoriza con enteros</b> (' + M('D = ' + o.rz.D) + ' no es cuadrado perfecto). Usa completar el TCP o la fórmula general' + (o.rz.tipo === 'complejas' ? '; de hecho, no tiene soluciones reales.' : ': ' + M('x = ' + o.rz.tpm) + '.') + '</div>']); return S; }
         if (o.a !== 1) S.push(['Separa el término lineal', MD(o.a + 'x^2 ' + X.term(o.m, 'x') + X.term(o.n, 'x') + X.term(o.c, '') + ' = 0')], ['Agrupa y saca factor común', MD(lin(o.f2[0], 0) + '\\left(' + lin(o.f1[0], o.f1[1]) + '\\right) ' + (o.f2[1] < 0 ? '-' : '+') + ' ' + Math.abs(o.f2[1]) + '\\left(' + lin(o.f1[0], o.f1[1]) + '\\right) = 0')]);
@@ -92,7 +92,7 @@
       preparar: function (v) { var a = +v.a, b = +v.b, c = +v.c, B = Q.F(b, a), Cq = Q.F(c, a), h = Q.div(B, [2, 1]), K = Q.add(Q.neg(Cq), Q.mul(h, h)); return { a: a, b: b, c: c, B: B, Cq: Cq, h: h, K: K, rz: X.raices(a, b, c) }; },
       resumen: function (o) { var r = o.rz; return MD(r.tipo === 'complejas' ? C('sol', 'x = ' + r.tpm) + '\\ \\ (\\text{complejas})' : r.tipo === 'doble' ? C('sol', 'x = ' + r.t1) : C('sol', 'x_1 = ' + r.t1 + ',\\quad x_2 = ' + r.t2)); },
       pasos: function (o) {
-        var S = [['Ecuación', MD(P(o.a, o.b, o.c) + ' = 0')]], bx = Q.tex(o.B) === '0' ? '' : X.coefTex(o.B, 'x', false);
+        var S = [['Ecuación', MD(P(o.a, o.b, o.c) + ' = 0') + X.cuadABC(o.a, o.b, o.c)]], bx =Q.tex(o.B) === '0' ? '' : X.coefTex(o.B, 'x', false);
         if (o.a !== 1) S.push(['Divide entre a = ' + o.a + ' (inverso multiplicativo)', MD(P(1, o.B, o.Cq) + ' = 0')]);
         S.push(['Deja los términos con x a la izquierda', MD('x^2' + bx + ' = ' + qt(Q.neg(o.Cq)))]);
         S.push(['Suma la mitad del coeficiente de x, al cuadrado', M('\\left(\\dfrac{' + qt(o.B) + '}{2}\\right)^2 = ' + pq(o.h) + '^2 = ' + C('par', qt(Q.mul(o.h, o.h)))) + MD('x^2' + bx + ' + ' + qt(Q.mul(o.h, o.h)) + ' = ' + qt(Q.neg(o.Cq)) + ' + ' + qt(Q.mul(o.h, o.h)))]);
@@ -117,7 +117,7 @@
       pasos: function (o) {
         var h2 = Q.mul(o.h, o.h), bx = X.coefTex(o.B, 'x', false), r = o.rz;
         return [
-          ['Forma general', dos('ax^2 + bx + c = 0', P(o.a, o.b, o.c) + ' = 0')],
+          ['Forma general', dos('ax^2 + bx + c = 0', P(o.a, o.b, o.c) + ' = 0') + X.cuadABC(o.a, o.b, o.c)],
           ['Divide entre a', dos('x^2 + \\dfrac{b}{a}x + \\dfrac{c}{a} = 0', P(1, o.B, o.Cq) + ' = 0')],
           ['Pasa el término independiente', dos('x^2 + \\dfrac{b}{a}x = -\\dfrac{c}{a}', 'x^2' + bx + ' = ' + qt(Q.neg(o.Cq)))],
           ['Suma la mitad del coeficiente de x, al cuadrado', dos('x^2 + \\dfrac{b}{a}x + \\dfrac{b^2}{4a^2} = \\dfrac{b^2}{4a^2} - \\dfrac{c}{a}', 'x^2' + bx + ' + ' + qt(h2) + ' = ' + qt(h2) + ' ' + (o.Cq[0] > 0 ? '- ' : '+ ') + Q.tex([Math.abs(o.Cq[0]), o.Cq[1]]))],
@@ -136,8 +136,8 @@
       preparar: function (v) { return X.raices(+v.a, +v.b, +v.c); },
       resumen: function (r) { return MD(r.tipo === 'complejas' ? C('sol', 'x = ' + r.tpm) : r.tipo === 'doble' ? C('sol', 'x = ' + r.t1) : C('sol', 'x_1 = ' + r.t1 + ',\\quad x_2 = ' + r.t2)); },
       pasos: function (r) {
-        var a = r.a, b = r.b, c = r.c, p = X.par, S = [['Identifica (con signo)', M(C('par', 'a = ' + a) + ',\\quad ' + C('par', 'b = ' + b) + ',\\quad ' + C('par', 'c = ' + c))],
-          ['Sustituye entre paréntesis', MD('x = \\dfrac{-' + '(' + b + ') \\pm \\sqrt{(' + b + ')^2 - 4(' + a + ')(' + c + ')}}{2(' + a + ')}')],
+        var a = r.a, b = r.b, c = r.c, p = X.par, S = [['Identifica (con signo)', X.cuadABC(a, b, c)],
+          ['Sustituye entre paréntesis', MD('x = \\dfrac{-' + X.cabc('b', b, true) + ' \\pm \\sqrt{' + X.cabc('b', b, true) + '^2 - 4' + X.cabc('a', a, true) + X.cabc('c', c, true) + '}}{2' + X.cabc('a', a, true) + '}')],
           ['Discriminante', MD('b^2 - 4ac = ' + b * b + ' ' + (4 * a * c > 0 ? '- ' + 4 * a * c : '+ ' + (-4 * a * c)) + ' = ' + C('par', r.D))]];
         if (r.tipo === 'complejas') { S.push(['Raíz de un negativo', '<div class="tarjeta tarjeta--alerta">' + M('\\sqrt{' + r.D + '} = ' + X.raizTex(-r.D) + 'i') + ': no hay soluciones reales; las complejas son ' + M(C('sol', 'x = ' + r.tpm)) + '.</div>']); return S; }
         S.push(['Simplifica la raíz', M('\\sqrt{' + r.D + '} = ' + X.raizTex(r.D)) + MD('x = \\dfrac{' + (-b) + ' \\pm ' + X.raizTex(r.D) + '}{' + 2 * a + '}')]);
@@ -169,5 +169,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [labFact, ejFact, labTcp, ejTcp, ejDeduce, ejFormula, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (f) { try { f(); } catch (e) { console.error(e); } });
+    /* regla 9.1: a, b, c con el mismo color en deslizadores y campos */
+    X.abcCtl('#lab-tcp', { b: 'b' }); ['#ej-fact', '#ej-tcp', '#ej-deduce', '#ej-formula'].forEach(function (s) { X.abcCtl(s, { a: 'a', b: 'b', c: 'c' }); });
   });
 })();

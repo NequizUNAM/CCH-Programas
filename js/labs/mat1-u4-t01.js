@@ -12,7 +12,7 @@
       C = X.cart(svg, { W: 640, H: 340, x0: -4, x1: 12, y0: -4, y1: 9, step: 1, lstep: 2, lystep: 2 });
       C.recta(a, b, c, { col: '#1565C0' });
       function lee(x, y) { var v = a * x + b * y, ok = Math.abs(v - c) < 1e-9;
-        res.innerHTML = M(a + '\\left(' + X.C('x', X.fmt(x)) + '\\right) + ' + b + '\\left(' + X.C('y', X.fmt(y)) + '\\right) = ' + X.fmt(v)) + ' → ' + (ok ? '<b class="c-y">✔ es solución de ' + M(a + 'x + ' + b + 'y = ' + c) + '</b>' : '<span class="c-res">✘ no es solución (no da ' + c + ')</span>'); Util.tex(res); }
+        res.innerHTML = X.ecABC(a, b, c) + '<br>' + M(X.cabc('a', a) + '\\left(' + X.C('x', X.fmt(x)) + '\\right) + ' + X.cabc('b', b) + '\\left(' + X.C('y', X.fmt(y)) + '\\right) = ' + X.fmt(v)) + ' → ' + (ok ? '<b class="c-y">✔ es solución de ' + M(a + 'x + ' + b + 'y = ' + c) + '</b>' : '<span class="c-res">✘ no es solución (no da ' + c + ')</span>'); Util.tex(res); }
       C.drag(3, (c - 3 * a) / b, function (x, y) { lee(x, y); }, { snap: 0.5, label: 'P', col: '#880E4F' });
       lee(3, (c - 3 * a) / b);
     }
@@ -32,7 +32,7 @@
       pasos: function (v) {
         var t = Q.tex, xs = [0, 3, 6, 9, 12].map(function (k) { return Q.F(k); }), filas = xs.map(function (x) { return [M(t(x)), M(t(v.f(x)))]; });
         return [
-          ['Sustituir x', 'Con ' + M('x = ' + X.C('x', t(v.x))) + ':' + MD(t(v.a) + '\\left(' + t(v.x) + '\\right) + ' + t(v.b) + 'y = ' + t(v.c))],
+          ['Sustituir x', X.ecABC(v.a, v.b, v.c) + '<br>Con ' + M('x = ' + X.C('x', t(v.x))) + ':' + MD(X.cabc('a', v.a) + '\\left(' + t(v.x) + '\\right) + ' + X.cabc('b', v.b) + 'y = ' + X.cabc('c', v.c))],
           ['Propiedad aditiva', MD(t(v.b) + 'y = ' + t(v.c) + ' - ' + Q.texp(Q.mul(v.a, v.x)) + ' = ' + t(Q.sub(v.c, Q.mul(v.a, v.x))))],
           ['Propiedad multiplicativa', MD('y = ' + X.C('y', t(v.y))) + 'El par ' + M('(' + t(v.x) + ',\\ ' + t(v.y) + ')') + ' es <b>una</b> solución.'],
           ['Despeje general', 'Para cualquier x: ' + MD('y = \\dfrac{' + t(v.c) + ' - ' + t(v.a) + 'x}{' + t(v.b) + '}') + 'Es una función lineal: hay una solución por cada valor de x.'],

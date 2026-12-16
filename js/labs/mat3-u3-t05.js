@@ -157,5 +157,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [labDpr, ejDpr, ejParal, ejNotables, ejCO2, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (g) { try { g(); } catch (e) { console.error(e); } });
+    /* regla 9.1: misma codificación de A, B, C en deslizadores y campos */
+    X.abcCtl('#lab-dpr', { A: 'a', B: 'b', C: 'c' }); X.abcCtl('#ej-dpr', { A: 'a', B: 'b', C: 'c' }); X.abcCtl('#ej-paral', { a1: 'a', b1: 'b', c1: 'c', a2: 'a', b2: 'b', c2: 'c' });
   });
 })();

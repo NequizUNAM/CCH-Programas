@@ -24,8 +24,8 @@
       validar: function (v) { var n = ['a', 'b', 'c', 'x0', 'x1'].map(function (k) { return +v[k]; }); if (['a', 'b', 'c', 'x0', 'x1'].some(function (k) { return v[k].trim() === '' || !Number.isInteger(+v[k]); })) return 'Escribe enteros.'; if (n[0] === 0) return '<b>Restricción:</b> a ≠ 0.'; if (n[4] <= n[3]) return 'El extremo derecho debe ser mayor.'; if (n[4] - n[3] > 8) return 'Usa a lo más 9 valores de x (x₁ − x₀ ≤ 8).'; if (n.some(function (z) { return Math.abs(z) > 50; })) return 'Usa números entre −50 y 50.'; return null; },
       preparar: function (v) { var a = +v.a, b = +v.b, c = +v.c, xs = []; for (var x = +v.x0; x <= +v.x1; x++) xs.push(x); return { a: a, b: b, c: c, xs: xs, ys: xs.map(function (x) { return a * x * x + b * x + c; }) }; },
       pasos: function (o) {
-        var S = [['Expresión', MD('f(x) = ' + P(o.a, o.b, o.c))]];
-        o.xs.forEach(function (x, i) { S.push(['x = ' + x, M('f(' + x + ') = ' + X.terms([[o.a, '(' + x + ')^2'], [o.b, '(' + x + ')'], [o.c, '']]) + ' = ' + C('y', o.ys[i]))]); });
+        var S = [['Expresión', MD('f(x) = ' + P(o.a, o.b, o.c)) + X.funABC(o.a, o.b, o.c)]];
+        o.xs.forEach(function (x, i) { S.push(['x = ' + x, M('f(' + x + ') = ' + X.cabc('a', o.a, true) + '(' + x + ')^2 + ' + X.cabc('b', o.b, true) + '(' + x + ') + ' + X.cabc('c', o.c, true) + ' = ' + C('y', o.ys[i]))]); });
         S.push(['Tabla completa', X.htable(['x'].concat(o.xs), [['f(x)'].concat(o.ys)])]);
         S.push(['Gráfica', 'Los puntos ' + M('(x, f(x))') + ' se unen con una curva suave: una <b>parábola</b>' + (o.a > 0 ? ' que abre hacia arriba.' : ' que abre hacia abajo.')]);
         return S;
@@ -57,7 +57,7 @@
       if (act.vert) Cc.pt(o.h, o.k, { col: X.COL.sol, r: 7, label: 'V' });
       if (act.oy) Cc.pt(0, o.c, { col: X.COL.par, r: 6, label: '(0, ' + f(o.c) + ')' });
       if (act.ceros) { var D = o.b * o.b - 4 * o.a * o.c; if (D >= 0) [-1, 1].forEach(function (s) { Cc.pt((-o.b + s * Math.sqrt(D)) / (2 * o.a), 0, { col: X.COL.x, r: 6 }); }); }
-      res.innerHTML = '<p class="mb-1">' + M('f(x) = ' + P(o.a, o.b, o.c)) + '</p>' + (Object.keys(act).filter(function (k) { return act[k]; }).map(function (k) { return '<p class="mb-1">' + EL[k](o) + '</p>'; }).join('') || '<p class="mb-0">Activa un elemento.</p>'); Util.tex(res);
+      res.innerHTML = '<p class="mb-1">' + X.funABC(o.a, o.b, o.c) + '</p>' + (Object.keys(act).filter(function (k) { return act[k]; }).map(function (k) { return '<p class="mb-1">' + EL[k](o) + '</p>'; }).join('') || '<p class="mb-0">Activa un elemento.</p>'); Util.tex(res);
     }
     $$('.sel button', raiz).forEach(function (bt) { var k = bt.getAttribute('data-el'); bt.classList.toggle('btn-lab--sec', !act[k]); bt.setAttribute('aria-pressed', !!act[k]);
       bt.addEventListener('click', function () { act[k] = !act[k]; bt.classList.toggle('btn-lab--sec', !act[k]); bt.setAttribute('aria-pressed', act[k]); draw(); }); });
@@ -72,11 +72,11 @@
       resumen: function (o) { return MD(C('sol', 'V\\left(' + Q.tex(o.e.h) + ',\\ ' + Q.tex(o.e.k) + '\\right)') + '\\quad x = ' + Q.tex(o.e.h) + '\\quad ' + (o.a > 0 ? '\\text{mínimo}' : '\\text{máximo}')); },
       pasos: function (o) {
         var hq = o.e.h, kq = o.e.k, r = o.r;
-        return [['Concavidad', M('a = ' + o.a) + (o.a > 0 ? ' > 0: abre hacia arriba → el vértice es un <b>mínimo</b>.' : ' < 0: abre hacia abajo → el vértice es un <b>máximo</b>.')],
-          ['Abscisa del vértice', MD('h = -\\dfrac{b}{2a} = -\\dfrac{' + o.b + '}{2(' + o.a + ')} = ' + C('x', Q.tex(hq)))],
+        return [['Concavidad', X.funABC(o.a, o.b, o.c) + '<br>' + M('a = ' + X.cabc('a', o.a)) + (o.a > 0 ? ' > 0: abre hacia arriba → el vértice es un <b>mínimo</b>.' : ' < 0: abre hacia abajo → el vértice es un <b>máximo</b>.')],
+          ['Abscisa del vértice', MD('h = -\\dfrac{b}{2a} = -\\dfrac{' + X.cabc('b', o.b) + '}{2' + X.cabc('a', o.a, true) + '} = ' + C('x', Q.tex(hq)))],
           ['Ordenada del vértice (sustituye h)', MD('k = f\\left(' + Q.tex(hq) + '\\right) = ' + X.terms([[o.a, '\\left(' + Q.tex(hq) + '\\right)^2'], [o.b, '\\left(' + Q.tex(hq) + '\\right)'], [o.c, '']]) + ' = ' + C('y', Q.tex(kq)))],
           ['Vértice y eje de simetría', M(C('sol', 'V\\left(' + Q.tex(hq) + ',\\ ' + Q.tex(kq) + '\\right)')) + '; eje ' + M(C('par', 'x = ' + Q.tex(hq)))],
-          ['Ordenada al origen', M('f(0) = ' + o.c) + ' → ' + M('(0,\\ ' + o.c + ')')],
+          ['Ordenada al origen', M('f(0) = c = ' + X.cabc('c', o.c)) + ' → ' + M('(0,\\ ' + o.c + ')')],
           ['Ceros', r.tipo === 'complejas' ? 'No hay ceros reales (' + M('D = ' + r.D + ' < 0') + '); raíces ' + M(r.tpm) + '.' : r.tipo === 'doble' ? 'Un cero doble: ' + M('x = ' + r.t1) + '.' : M('x_1 = ' + r.t1 + ',\\ x_2 = ' + r.t2) + (r.exacta ? '' : ' (' + M('\\approx ' + f(r.x1, 3) + ',\\ ' + f(r.x2, 3)) + ')')],
           ['Dominio y rango', 'Dominio ' + M('\\mathbb{R}') + '; rango ' + M(o.a > 0 ? '\\left[' + Q.tex(kq) + ',\\ \\infty\\right)' : '\\left(-\\infty,\\ ' + Q.tex(kq) + '\\right]')]];
       },
@@ -97,5 +97,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [labRepr, ejTabla, labElem, ejElem, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (g) { try { g(); } catch (e) { console.error(e); } });
+    /* regla 9.1: a, b, c con el mismo color en deslizadores y campos */
+    ['#ej-tabla', '#lab-elem', '#ej-elem'].forEach(function (s) { X.abcCtl(s, { a: 'a', b: 'b', c: 'c' }); });
   });
 })();

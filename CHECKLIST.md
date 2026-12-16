@@ -38,6 +38,7 @@ Este documento registra cambios realizados, pendientes de revision y reglas gene
 | 2026-12-15 | `proyecto-web/js/app.js` | Cambio global: botones con modal agrupan temáticas y aprendizajes en las 127 lecciones y las tarjetas de temas de los 8 índices de asignatura | Verificado en navegador en una lección de Matemáticas I, una de Estadística II y el índice de Matemáticas I; revisión visual de otras asignaturas pendiente |
 | 2026-12-15 | `materias/mat1/*` | Matemáticas I completa: 1.1 ampliada (A4–A6 y ejercicios) y 1.3 a 4.6 con ejemplos interactivos guardados, exploraciones SVG y banco de ejercicios; motor `js/labs/motor-mat.js` y generador `tools/paginas_mat1.py` | Probado en navegador a 1280 y 390 px sin errores |
 | 2026-12-15 | `materias/mat2/*` | Matemáticas II completa (34 temáticas): animaciones SVG, ejemplos interactivos paso a paso y banco de ejercicios; extensión `js/labs/motor-mat2.js` y generador `tools/paginas_mat2.py` | Probado en navegador a 1280 y 390 px sin errores |
+| 2026-12-16 | `materias/mat3/*` | Matemáticas III completa (33 temáticas): animaciones SVG, ejemplos interactivos paso a paso, formularios modales y banco de ejercicios; extensión `js/labs/motor-mat3.js` y generador `tools/paginas_mat3.py` | Probado en navegador (Edge headless) sin errores de consola ni de KaTeX; capturas revisadas |
 
 ## Checklist por pagina
 
@@ -126,29 +127,46 @@ Ruta: [materias/mat2](materias/mat2)
 
 ### Matematicas III
 
-Ruta: [proyecto-web/pages/matematicas-3](proyecto-web/pages/matematicas-3)
+Ruta: [materias/mat3](materias/mat3)
 
 | Pagina | Estado general |
 |---|---|
-| [index.html](proyecto-web/pages/matematicas-3/index.html) | `[x]` cards completas |
-| [u1-01-razones-trigonometricas-triangulo-rectangulo.html](proyecto-web/pages/matematicas-3/u1-01-razones-trigonometricas-triangulo-rectangulo.html) | `[ ]` |
-| [u1-02-identidades-trigonometricas-fundamentales.html](proyecto-web/pages/matematicas-3/u1-02-identidades-trigonometricas-fundamentales.html) | `[ ]` |
-| [u1-03-ley-senos-ley-cosenos-triangulos-oblicuangulos.html](proyecto-web/pages/matematicas-3/u1-03-ley-senos-ley-cosenos-triangulos-oblicuangulos.html) | `[ ]` |
-| [u2-01-sistema-coordenadas-cartesianas-distancia.html](proyecto-web/pages/matematicas-3/u2-01-sistema-coordenadas-cartesianas-distancia.html) | `[ ]` |
-| [u2-02-division-segmento-razon-dada-punto-medio.html](proyecto-web/pages/matematicas-3/u2-02-division-segmento-razon-dada-punto-medio.html) | `[ ]` |
-| [u2-03-lugares-geometricos-plano-cartesiano.html](proyecto-web/pages/matematicas-3/u2-03-lugares-geometricos-plano-cartesiano.html) | `[ ]` |
-| [u3-01-pendiente-angulo-inclinacion-recta.html](proyecto-web/pages/matematicas-3/u3-01-pendiente-angulo-inclinacion-recta.html) | `[ ]` |
-| [u3-02-ecuaciones-recta-punto-pendiente-dos-puntos-ordenada.html](proyecto-web/pages/matematicas-3/u3-02-ecuaciones-recta-punto-pendiente-dos-puntos-ordenada.html) | `[ ]` |
-| [u3-03-ecuacion-general-simetrica-recta.html](proyecto-web/pages/matematicas-3/u3-03-ecuacion-general-simetrica-recta.html) | `[ ]` |
-| [u3-04-distancia-punto-recta-interseccion-aplicaciones.html](proyecto-web/pages/matematicas-3/u3-04-distancia-punto-recta-interseccion-aplicaciones.html) | `[ ]` |
-| [u4-01-parabola-lugar-geometrico-ecuacion-ordinaria.html](proyecto-web/pages/matematicas-3/u4-01-parabola-lugar-geometrico-ecuacion-ordinaria.html) | `[ ]` |
-| [u4-02-elementos-parabola-parametros-ecuacion-general.html](proyecto-web/pages/matematicas-3/u4-02-elementos-parabola-parametros-ecuacion-general.html) | `[ ]` |
-| [u4-03-transicion-general-ordinaria-grafica-parabola.html](proyecto-web/pages/matematicas-3/u4-03-transicion-general-ordinaria-grafica-parabola.html) | `[ ]` |
-| [u4-04-interseccion-recta-parabola-aplicaciones.html](proyecto-web/pages/matematicas-3/u4-04-interseccion-recta-parabola-aplicaciones.html) | `[ ]` |
-| [u5-01-circunferencia-lugar-geometrico-ecuacion-ordinaria.html](proyecto-web/pages/matematicas-3/u5-01-circunferencia-lugar-geometrico-ecuacion-ordinaria.html) | `[ ]` |
-| [u5-02-circunferencia-ecuacion-general-aplicaciones.html](proyecto-web/pages/matematicas-3/u5-02-circunferencia-ecuacion-general-aplicaciones.html) | `[ ]` |
-| [u5-03-elipse-lugar-geometrico-elementos-ecuacion-ordinaria.html](proyecto-web/pages/matematicas-3/u5-03-elipse-lugar-geometrico-elementos-ecuacion-ordinaria.html) | `[ ]` |
-| [u5-04-elipse-parametros-ecuacion-general-aplicaciones.html](proyecto-web/pages/matematicas-3/u5-04-elipse-parametros-ecuacion-general-aplicaciones.html) | `[ ]` |
+| [index.html](materias/mat3/index.html) | `[x]` cards completas |
+| [1.1 u1-01-bosquejo-historico-de-la-trigonometria.html](materias/mat3/u1-01-bosquejo-historico-de-la-trigonometria.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.2 u1-02-solucion-de-triangulos-rectangulos-especiales.html](materias/mat3/u1-02-solucion-de-triangulos-rectangulos-especiales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.3 u1-03-solucion-de-problemas-de-aplicacion.html](materias/mat3/u1-03-solucion-de-problemas-de-aplicacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.4 u1-04-identidades-trigonometricas-fundamentales.html](materias/mat3/u1-04-identidades-trigonometricas-fundamentales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.5 u1-05-resolucion-de-triangulos-oblicuangulos.html](materias/mat3/u1-05-resolucion-de-triangulos-oblicuangulos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.1 u2-01-representacion-de-puntos-en-el-plano-cartesiano.html](materias/mat3/u2-01-representacion-de-puntos-en-el-plano-cartesiano.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.2 u2-02-condiciones-necesarias-y-suficientes-para-determinar.html](materias/mat3/u2-02-condiciones-necesarias-y-suficientes-para-determinar.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.3 u2-03-distancia-entre-dos-puntos-longitud-de-un-segmento.html](materias/mat3/u2-03-distancia-entre-dos-puntos-longitud-de-un-segmento.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.4 u2-04-angulo-de-inclinacion-y-pendiente.html](materias/mat3/u2-04-angulo-de-inclinacion-y-pendiente.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.5 u2-05-condiciones-analiticas-necesarias-y-suficientes.html](materias/mat3/u2-05-condiciones-analiticas-necesarias-y-suficientes.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.6 u2-06-punto-que-divide-al-segmento-en-una-razon-dada.html](materias/mat3/u2-06-punto-que-divide-al-segmento-en-una-razon-dada.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.7 u2-07-lugares-geometricos-en-el-plano-cartesiano.html](materias/mat3/u2-07-lugares-geometricos-en-el-plano-cartesiano.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.1 u3-01-bosquejo-historico-del-estudio-de-las-secciones-conicas.html](materias/mat3/u3-01-bosquejo-historico-del-estudio-de-las-secciones-conicas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.2 u3-02-angulo-entre-dos-rectas-en-terminos-de-sus-pendientes.html](materias/mat3/u3-02-angulo-entre-dos-rectas-en-terminos-de-sus-pendientes.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.3 u3-03-condiciones-y-relaciones-de-paralelismo-y-perpendicularidad.html](materias/mat3/u3-03-condiciones-y-relaciones-de-paralelismo-y-perpendicularidad.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.4 u3-04-ecuacion-de-la-recta.html](materias/mat3/u3-04-ecuacion-de-la-recta.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.5 u3-05-distancia-de-una-recta-a-un-punto.html](materias/mat3/u3-05-distancia-de-una-recta-a-un-punto.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.1 u4-01-la-parabola-como-lugar-geometrico.html](materias/mat3/u4-01-la-parabola-como-lugar-geometrico.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.2 u4-02-ecuacion-ordinaria-de-la-parabola.html](materias/mat3/u4-02-ecuacion-ordinaria-de-la-parabola.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.3 u4-03-vertice-eje-de-simetria-foco-directriz-y-lado-recto.html](materias/mat3/u4-03-vertice-eje-de-simetria-foco-directriz-y-lado-recto.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.4 u4-04-representacion-algebraica-y-grafica-de-la-parabola.html](materias/mat3/u4-04-representacion-algebraica-y-grafica-de-la-parabola.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.5 u4-05-transformacion-de-la-ecuacion-general-a-la-ordinaria.html](materias/mat3/u4-05-transformacion-de-la-ecuacion-general-a-la-ordinaria.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.6 u4-06-sistemas-2-2-recta-parabola-y-parabola-parabola.html](materias/mat3/u4-06-sistemas-2-2-recta-parabola-y-parabola-parabola.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.7 u4-07-resolucion-de-problemas-en-diversos-contextos.html](materias/mat3/u4-07-resolucion-de-problemas-en-diversos-contextos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [5.1 u5-01-la-circunferencia-como-lugar-geometrico-y-su-ecuacion.html](materias/mat3/u5-01-la-circunferencia-como-lugar-geometrico-y-su-ecuacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [5.2 u5-02-ecuacion-general-de-la-circunferencia.html](materias/mat3/u5-02-ecuacion-general-de-la-circunferencia.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [5.3 u5-03-relacion-entre-ecuacion-ordinaria-y-ecuacion-general.html](materias/mat3/u5-03-relacion-entre-ecuacion-ordinaria-y-ecuacion-general.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [5.4 u5-04-problemas-de-aplicacion-de-la-circunferencia.html](materias/mat3/u5-04-problemas-de-aplicacion-de-la-circunferencia.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [5.5 u5-05-elementos-y-definicion-de-la-elipse.html](materias/mat3/u5-05-elementos-y-definicion-de-la-elipse.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [5.6 u5-06-ecuacion-ordinaria-de-la-elipse.html](materias/mat3/u5-06-ecuacion-ordinaria-de-la-elipse.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [5.7 u5-07-la-elipse-y-los-parametros-de-su-representacion-algebraica.html](materias/mat3/u5-07-la-elipse-y-los-parametros-de-su-representacion-algebraica.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [5.8 u5-08-ecuacion-general-de-la-elipse.html](materias/mat3/u5-08-ecuacion-general-de-la-elipse.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [5.9 u5-09-problemas-de-aplicacion-de-la-elipse.html](materias/mat3/u5-09-problemas-de-aplicacion-de-la-elipse.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+
+Laboratorios: `js/labs/motor-mat.js` + `js/labs/motor-mat2.js` + `js/labs/motor-mat3.js` (cónicas) + `js/labs/mat3-u{n}-t{nn}.js`. Generador: `tools/paginas_mat3.py`. Propuestas de diseño: `docs/diseno-interactivo-mat3.md`.
 
 ### Matematicas IV
 

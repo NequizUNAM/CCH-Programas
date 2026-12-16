@@ -31,7 +31,7 @@
       preparar: function (v) { return X.raices(+v.a, +v.b, +v.c); },
       resumen: function (r) { return MD(r.tipo === 'complejas' ? '\\text{Sin ceros reales: } ' + C('sol', 'x = ' + r.tpm) : C('sol', r.tipo === 'doble' ? 'x = ' + r.t1 : 'x_1 = ' + r.t1 + ',\\ x_2 = ' + r.t2)); },
       pasos: function (r) {
-        var a = r.a, A = a === 1 ? '' : a === -1 ? '-' : a, S = [['Ceros: resuelve f(x) = 0', MD(P(a, r.b, r.c) + ' = 0')], ['Discriminante', MD('D = (' + r.b + ')^2 - 4(' + a + ')(' + r.c + ') = ' + C('par', r.D))]];
+        var a = r.a, A = a === 1 ? '' : a === -1 ? '-' : a, S = [['Ceros: resuelve f(x) = 0', MD(P(a, r.b, r.c) + ' = 0') + X.cuadABC(a, r.b, r.c)], ['Discriminante', MD(X.discABC(a, r.b, r.c, r.D, 'D'))]];
         if (r.tipo === 'complejas') { S.push(['Raíces complejas', MD(C('sol', 'x = ' + r.tpm))]); S.push(['Lectura gráfica', '<div class="tarjeta tarjeta--alerta">' + M('D < 0') + ': la parábola <b>no corta</b> al eje de las abscisas. La parte real ' + M(r.reTex) + ' es la abscisa del vértice.</div>']); return S; }
         S.push(['Raíces reales (fórmula general)', MD(C('sol', r.tipo === 'doble' ? 'x = ' + r.t1 : 'x_1 = ' + r.t1 + ',\\quad x_2 = ' + r.t2)) + (r.exacta ? '' : '<small>' + M('\\approx ' + f(r.x1, 4) + ',\\ ' + f(r.x2, 4)) + '</small>')]);
         S.push(['Intersecciones con el eje x', r.tipo === 'doble' ? M('(' + r.t1 + ',\\ 0)') + ': la gráfica toca el eje en el vértice.' : M('(' + r.t1 + ',\\ 0)') + ' y ' + M('(' + r.t2 + ',\\ 0)')]);
@@ -57,5 +57,6 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     [labCeros, ejCeros, function () { X.banco('#banco-ejercicios', gens); }].forEach(function (g) { try { g(); } catch (e) { console.error(e); } });
+    X.abcCtl('#ej-ceros', { a: 'a', b: 'b', c: 'c' }); /* regla 9.1 */
   });
 })();

@@ -496,12 +496,15 @@ button.chipx:hover{transform:translateY(-2px)}
 .mx-sl{display:block;margin:.25rem 0 .5rem;font-size:.92rem;font-weight:600}
 .mx-sl span{display:flex;justify-content:space-between;gap:.5rem}
 .mx-sl b{color:var(--c,var(--unam-azul))}
-#lab-disc .mx-sl--a{--coef-color:var(--c-x);--coef-bg:var(--pastel-azul)}
-#lab-disc .mx-sl--b{--coef-color:var(--c-y);--coef-bg:var(--pastel-menta)}
-#lab-disc .mx-sl--c{--coef-color:#B45309;--coef-bg:var(--pastel-crema)}
-#lab-disc .mx-sl--a>span,#lab-disc .mx-sl--b>span,#lab-disc .mx-sl--c>span{padding:.1rem .45rem;border-left:4px solid var(--coef-color);border-radius:.35rem;background:var(--coef-bg)}
-#lab-disc .mx-sl--a b,#lab-disc .mx-sl--b b,#lab-disc .mx-sl--c b{color:var(--coef-color)}
-#lab-disc .mx-sl--a input,#lab-disc .mx-sl--b input,#lab-disc .mx-sl--c input{accent-color:var(--coef-color)}
+/* Regla 9.1: misma codificación de a, b, c en deslizadores (.mx-sl--x) y campos (.mx-campo--x) */
+.mx-sl--a,.mx-campo--a{--coef-color:var(--c-x);--coef-bg:var(--pastel-azul)}
+.mx-sl--b,.mx-campo--b{--coef-color:var(--c-y);--coef-bg:var(--pastel-menta)}
+.mx-sl--c,.mx-campo--c{--coef-color:#B45309;--coef-bg:var(--pastel-crema)}
+.mx-sl--a>span,.mx-sl--b>span,.mx-sl--c>span{padding:.1rem .45rem;border-left:4px solid var(--coef-color);border-radius:.35rem;background:var(--coef-bg)}
+.mx-sl--a b,.mx-sl--b b,.mx-sl--c b{color:var(--coef-color)}
+.mx-sl--a input,.mx-sl--b input,.mx-sl--c input{accent-color:var(--coef-color)}
+.lab-form label.mx-campo--a,.lab-form label.mx-campo--b,.lab-form label.mx-campo--c{color:var(--coef-color)}
+.lab-form .mx-campo--a input,.lab-form .mx-campo--b input,.lab-form .mx-campo--c input{border-left:4px solid var(--coef-color);background:var(--coef-bg)}
 .mx-abc-equation{display:inline-flex;align-items:center;gap:.2rem;white-space:nowrap}
 .mx-abc-term{display:inline-flex;align-items:center;gap:.12rem}
 .mx-abc-badge,.mx-value-badge{display:inline-flex;align-items:center;vertical-align:middle;min-height:1.55rem;padding:.2rem .55rem;border:1px solid;border-radius:999px;font-size:.78rem;font-weight:700;line-height:1.1;white-space:nowrap}
