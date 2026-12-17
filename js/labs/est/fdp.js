@@ -143,7 +143,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         interp: m => `$E(X)=p=${ftx(m.E)}$: el promedio de una Bernoulli es la probabilidad de «éxito» (hembra). Su varianza es $pq=\\frac{3}{5}\\cdot\\frac{2}{5}=${ftx(m.V)}$.`,
         sym: (x, m) => x === 0 ? `0.40` : `0.60` },
       { id: 'jue', ico: '🎰', tit: 'Un dado y una apuesta justa', lv: 2, kind: 'tree', L: 1,
-        opts: () => [{ s: '6', n: 'Sale 6', p: F(1, 6), c: '#e8590c' }, { s: 'o', n: 'No sale 6', p: F(5, 6), c: '#868e96' }],
+        opts: () => [{ s: '6', n: 'Sale 6', p: F(1, 6), c: '#e8590c' }, { s: 'o', t: '6′', n: 'No sale 6 (sale 1, 2, 3, 4 o 5)', p: F(5, 6), c: '#868e96' }],
         xf: s => s[0] === '6' ? 5 : -1,
         exp: 'Lanzar <b>un dado justo</b>: $P(6)=\\frac{1}{6}$ y $P(\\text{no }6)=\\frac{5}{6}$.',
         enun: `Se juega con <span class="hl hl-e">un dado justo</span>: si sale <b>6</b> el jugador gana <span class="cx">$5</span>; si sale cualquier otro número paga <span class="cx">$1</span>. Sea <span class="hl hl-v">X la variable aleatoria que asocia la ganancia del jugador en una jugada</span>.<br><span class="hl hl-q"><b>a)</b> Construye la FDP. <b>b)</b> Calcula E(X): ¿es un juego justo (E = 0), favorable o desfavorable? <b>c)</b> Calcula σ.</span>`,
@@ -192,7 +192,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     const coinBr = (cnt, name) => pre => { const c = Object.assign({}, cnt); pre.forEach(k => c[k]--); const n = Object.values(c).reduce((a, b) => a + b, 0);
       return Object.keys(c).filter(k => c[k] > 0).map(k => ({ s: k, t: name[k].t, n: name[k].n, p: F(c[k], n), c: name[k].c })); };
     const CNAME = { D: { t: '10', n: 'moneda de 10 pesos', c: OK }, C: { t: '5', n: 'moneda de 5 pesos', c: BLU }, M: { t: '2', n: 'moneda de 2 pesos', c: ORG } };
-    const ANAME = { a: { t: '17', n: 'estudiante de 17', c: OK }, b: { t: '19', n: 'estudiante de 19', c: BLU }, c: { t: '21', n: 'estudiante de 21', c: ORG } };
+    const ANAME = { a: { t: '17', n: 'estudiante de 17 años', c: OK }, b: { t: '19', n: 'estudiante de 19 años', c: BLU }, c: { t: '21', n: 'estudiante de 21 años', c: ORG } };
     EXS.push(
       { id: 'maq', ico: '⚙️', tit: 'Tres máquinas (A, B y C)', lv: 2, kind: 'tree', L: 3, lev: ['máquina A (p = 0.9)', 'máquina B (p = 0.8)', 'máquina C (p = 0.7)'],
         br: pre => { const p = [F(9, 10), F(4, 5), F(7, 10)][pre.length]; return [{ s: 'T', n: 'Trabaja', p, c: OK }, { s: 'N', n: 'No trabaja', p: fsub(F(1), p), c: BAD }]; },
@@ -224,7 +224,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         asks: ['Construir la FDP de X', 'FDP acumulada', 'E(X) y σ'],
         interp: m => `La suma se espera en <b>${decT(m.E, 2)}</b>: el doble del promedio de una etiqueta (5). La FDP es <b>simétrica</b> alrededor de 10, y la suma 10 es la más probable porque tiene más formas de obtenerse (8 pares).`, sym: null },
       { id: 'san', ico: '🩸', tit: 'Grupos sanguíneos (tipo O)', lv: 2, kind: 'tree', L: 4,
-        opts: () => [{ s: 'O', n: 'Tipo O', p: F(9, 20), c: BAD }, { s: 'x', n: 'No es O (A, B o AB)', p: F(11, 20), c: '#868e96' }],
+        opts: () => [{ s: 'O', n: 'Tipo O', p: F(9, 20), c: BAD }, { s: 'x', t: 'O′', n: 'No es O (A, B o AB)', p: F(11, 20), c: '#868e96' }],
         xf: s => s.filter(c => c === 'O').length,
         exp: 'Analizar la sangre de <b>4 personas</b>. Para contar el tipo O basta distinguir <b>«O»</b> ($0.45=\\frac{9}{20}$) de <b>«no O»</b> (A, B o AB: $0.40+0.10+0.05=0.55=\\frac{11}{20}$). Hay $2^4=16$ resultados.',
         enun: `Los cuatro grupos sanguíneos básicos se distribuyen con probabilidades <b>P(O) = 0.45</b>, <b>P(A) = 0.40</b>, <b>P(B) = 0.10</b> y <b>P(AB) = 0.05</b>. Se dispone de <span class="hl hl-e">4 personas</span> a las que se les hará un análisis sanguíneo. Sea <span class="hl hl-v">X la variable aleatoria que asocia el número de personas con sangre tipo «O»</span>.<br><span class="hl hl-q"><b>a)</b> Construye la FDP de X. <b>b)</b> Calcula σ (la desviación estándar).</span>`,
@@ -244,7 +244,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         asks: ['Construir la FDP', 'Esperanza E(X)', 'Desviación estándar σ'],
         interp: m => `En promedio se lanza la moneda <b>${decT(m.E, DEC)}</b> veces. Fíjate: $P(X=4)=\\frac{1}{8}$ junta <b>dos</b> hojas (FFFA y FFFF), porque en el 4.º lanzamiento el experimento termina acierte o no. Es una distribución <b>geométrica truncada</b>.`, sym: null },
       { id: 'fab', ico: '🏭', tit: 'Tres fábricas: aparatos de C', lv: 2, kind: 'tree', L: 3,
-        opts: () => [{ s: 'C', n: 'De la fábrica C', p: F(1, 8), c: ORG }, { s: 'x', n: 'De A o B', p: F(7, 8), c: '#868e96' }],
+        opts: () => [{ s: 'C', n: 'De la fábrica C', p: F(1, 8), c: ORG }, { s: 'x', t: 'C′', n: 'No es de C (es de A o de B)', p: F(7, 8), c: '#868e96' }],
         xf: s => s.filter(c => c === 'C').length,
         exp: 'Elegir <b>3 aparatos al azar</b>. Cada uno viene de C con probabilidad $\\frac{1}{8}$ o de A o B con probabilidad $\\frac{5}{8}+\\frac{2}{8}=\\frac{7}{8}$. Hay $2^3=8$ resultados.',
         enun: `Tres fábricas A, B y C producen aparatos eléctricos: A produce <b>5/8</b> de los aparatos, B produce <b>2/8</b> y C produce <b>1/8</b>. <span class="hl hl-e">Se seleccionan 3 aparatos al azar</span>. Sea <span class="hl hl-v">X la variable aleatoria que asocia el número de aparatos producidos por la fábrica C</span>.<br><span class="hl hl-q"><b>a)</b> Construye la FDP de X. <b>b)</b> Construye la <b>gráfica acumulada</b> F(x) (paso «FDP acumulada»).</span>`,
@@ -316,7 +316,9 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     const kpi = (l, v, c, k = 0) => `<span class="kpi" style="--c:${c};--k:${k}"><span class="kl">${l}</span><span class="kv">${v}</span></span>`;
     const leg = a => `<div class="leg"><b>Donde:</b> ${a.map(x => `<span>${fi(x[0])} = ${x[1]}</span>`).join('')}</div>`;
     function mkChart(o) {
-      const W = o.W || 640, H = o.H || 250, l = o.l || 50, r = o.r || 18, t = o.t || 16, b = o.b || 34, x0 = o.x0, x1 = o.x1, y1 = o.y1;
+      /* SITIO: el margen izquierdo crece con la etiqueta más larga del eje y (fracciones como 8000/160000 no se cortan) */
+      const yl = (o.yl || []).reduce((a, s) => Math.max(a, String(s).length), 0);
+      const W = o.W || 640, H = o.H || 250, l = Math.max(o.l || 50, Math.ceil(yl * 6.4) + 14), r = o.r || 18, t = o.t || 16, b = o.b || 34, x0 = o.x0, x1 = o.x1, y1 = o.y1;
       const sx = x => l + (x - x0) / (x1 - x0) * (W - l - r), sy = y => H - b - y / y1 * (H - t - b);
       const txt = (x, y, s, cls = 'ctx', anc = 'middle') => `<text class="${cls}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}">${s}</text>`;
       const axX = ticks => `<line class="cax" x1="${sx(x0)}" x2="${sx(x1)}" y1="${sy(0)}" y2="${sy(0)}"/>` + ticks.map(k => `<line class="cax" x1="${sx(k)}" x2="${sx(k)}" y1="${sy(0)}" y2="${sy(0) + 5}"/>` + txt(sx(k), sy(0) + 18, xs_(k))).join('');
@@ -331,9 +333,12 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     /* Diagrama de barras finas de la FDP (como en los apuntes) */
     function stemChart(m, o = {}) {
       const [x0, x1] = xRange(m), pmax = rows => rows.reduce((a, r) => fcmp(r.p, a) > 0 ? r.p : a, F(0)), pm = pmax(m.rows), ymax = Math.max(fval(pm) * 1.25, 0.05);
-      const c = mkChart({ x0, x1, y1: ymax }), upto = o.upto === undefined ? m.rows.length : o.upto;
-      const ys = [], D = m.D; const stp_ = Math.max(1, Math.ceil(fover(pm, D) / 4)); for (let k = stp_; k / D <= ymax; k += stp_) ys.push(k / D);
-      let s = c.axY(ys, v => `${Math.round(v * D)}/${D}`) + c.axX(xTicks(m));
+      const ys = [], D = m.D; let lab;
+      if (D <= 100) { const stp_ = Math.max(1, Math.ceil(fover(pm, D) / 4)); for (let k = stp_; k / D <= ymax; k += stp_) ys.push(k / D); lab = v => `${Math.round(v * D)}/${D}`; }
+      else { /* SITIO: con denominadores grandes, marcas decimales redondas (los valores de cada barra siguen en fracción exacta) */
+        const st = [0.01, 0.02, 0.05, 0.1, 0.2, 0.25].find(q => ymax / q <= 5) || 0.25; for (let k = 1; k * st <= ymax + 1e-9; k++) ys.push(+(k * st).toFixed(2)); lab = v => v.toFixed(2); }
+      const c = mkChart({ x0, x1, y1: ymax, yl: ys.map(lab) }), upto = o.upto === undefined ? m.rows.length : o.upto;
+      let s = c.axY(ys, lab) + c.axX(xTicks(m));
       m.rows.forEach((r, i) => { if (i >= upto) return; const fr = i === upto - 1 && o.fresh, x = c.sx(r.x), y = c.sy(fval(r.p)), hot = o.hx === r.x || (o.inc && o.inc.includes(r.x)), dim = o.inc && !hot;
         s += `<line class="stem ${fr ? 'fresh' : ''} ${hot ? 'hot' : ''} ${dim ? 'dim' : ''}" x1="${x}" x2="${x}" y1="${c.sy(0)}" y2="${y}"/><circle class="stdot ${fr ? 'fresh' : ''}" cx="${x}" cy="${y}" r="5" fill="${CP}"/>` + c.txt(x, y - 9, r.p.d === 1 ? r.p.n : `${r.p.n}/${r.p.d}`, 'ctx b'); });
       s += c.txt(c.W - 14, c.sy(0) + 30, 'x', 'ctx b', 'end') + c.txt(c.l + 4, c.t - 3, 'p(x)', 'ctx b', 'start');
@@ -341,7 +346,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     }
     /* Gráfica escalonada de la acumulada */
     function stairChart(m, o = {}) {
-      const [x0, x1] = xRange(m), c = mkChart({ x0, x1, y1: 1.12 }), upto = o.upto === undefined ? m.rows.length : o.upto, rs = m.rows; let s = '';
+      const [x0, x1] = xRange(m), c = mkChart({ x0, x1, y1: 1.12, yl: m.rows.map(r => r.F.d === 1 ? String(r.F.n) : `${r.F.n}/${r.F.d}`) }), upto = o.upto === undefined ? m.rows.length : o.upto, rs = m.rows; let s = '';
       const ys = []; const D = rs.reduce((d, r) => lcm(d, r.F.d), 1); rs.forEach(r => { if (!ys.some(f => fcmp(f, r.F) === 0)) ys.push(r.F); });
       s += c.axY([...ys.map(fval), 1].filter((v, i, a) => a.indexOf(v) === i), v => { const f = F(Math.round(v * D * 1000), D * 1000); return f.d === 1 ? String(f.n) : `${f.n}/${f.d}`; }) + c.axX(xTicks(m));
       s += `<line class="stl ${upto === 1 && o.fresh ? 'fresh' : ''}" x1="${c.sx(x0)}" x2="${c.sx(rs[0].x)}" y1="${c.sy(0)}" y2="${c.sy(0)}"/>`;
@@ -478,6 +483,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     ACT.qz = el => { const m = M, items = null; S.ans[el.dataset.k] = +el.dataset.v; labR(); };
     function labR() {
       const m = M = refreshM(), ex = m.ex, st = STEPS[S.step], ns = NS[S.step](m);
+      const cur = $('#lab-cur'); if (cur) cur.textContent = `${ex.num}. ${ex.ico} ${ex.tit}${S.all ? ' · proceso completo' : ` · paso ${S.step + 1} de ${STEPS.length}`}`;
       S.stage = Math.max(1, Math.min(S.stage, ns));
       $('#lab-par').innerHTML = ex.par ? `<div class="d-flex flex-wrap gap-2 align-items-center mb-2"><b class="small">${ex.parLab || 'Probabilidad de morir p ='}</b><div class="stchips">${(ex.parOpts || [F(1, 5), F(1, 4), F(1, 3), F(1, 2), F(2, 3)]).map(f => `<button class="${fcmp(ex.par.p, f) === 0 ? 'on' : ''}" data-a="setp" data-n="${f.n}" data-d="${f.d}">${f.n}/${f.d}</button>`).join('')}</div><span class="small text-muted">(el árbol y la tabla se recalculan)</span></div>` : '';
       $('#lab-dots').innerHTML = STEPS.map((s, i) => `<button class="mm-dot ${i === S.step ? 'on' : i < S.step ? 'done' : ''}" style="--c:${s.c}" data-a="step" data-v="${i}" title="${s.t}">${i + 1}</button>`).join('') + `<span class="ms-2 fw-bold" style="color:${st.c}"><i class="bi ${st.ic} me-1"></i>${st.t}</span><span class="small text-muted ms-2">${ns > 1 ? `etapa ${S.stage}/${ns}` : ''}</span>`;
@@ -491,18 +497,24 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     const labNext = () => { const ns = NS[S.step](M); if (S.stage < ns) S.stage++; else if (S.step < STEPS.length - 1) { S.step++; S.stage = 1; S.hx = null; } else { labStop(); return; } labR(); };
     const labPrev = () => { if (S.stage > 1) S.stage--; else if (S.step > 0) { S.step--; S.stage = NS[S.step](M); } labR(); };
     function labStop() { if (S.timer) { clearInterval(S.timer); S.timer = null; } const b = $('#lab-play'); if (b) b.innerHTML = '<i class="bi bi-play-fill me-1"></i>Reproducir'; }
-    ACT.all = () => { labStop(); S.all = !S.all; labR(); if (S.all) { const t = $('#lab'); t && t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } };
+    ACT.all = () => { labStop(); S.all = !S.all; labR(); const b = $('#modal-pasos .modal-body'); if (b) b.scrollTop = 0; };
     ACT.next = labNext; ACT.prev = labPrev;
     ACT.play = () => { if (S.timer) { labStop(); return; } $('#lab-play').innerHTML = '<i class="bi bi-pause-fill me-1"></i>Pausa'; if (S.step === STEPS.length - 1 && S.stage >= NS[S.step](M)) { S.step = 0; S.stage = 1; labR(); } S.timer = setInterval(() => { const last = S.step === STEPS.length - 1 && S.stage >= NS[S.step](M); if (last) { labStop(); return; } labNext(); }, 2000); };
     ACT.step = el => { labStop(); S.step = +el.dataset.v; S.stage = 1; S.hx = null; labR(); };
     ACT.leaf = el => { S.leaf = +el.dataset.v; labR(); };
     ACT.hx = el => { const x = +el.dataset.v; S.hx = S.hx === x ? null : x; labR(); };
     ACT.setp = el => { EXS[S.ex].par.p = F(+el.dataset.n, +el.dataset.d); S.ans = {}; renderAll(); };
-    ACT.ex = el => { labStop(); S.ex = +el.dataset.v; S.step = 0; S.stage = 1; S.leaf = 0; S.hx = null; renderAll(); const t = $('#lab'); if (t && el.dataset.scroll) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+    ACT.ex = el => { labStop(); S.ex = +el.dataset.v; S.step = 0; S.stage = 1; S.leaf = 0; S.hx = null; renderAll();
+      /* SITIO: el paso a paso vive en un modal («Paso a Paso», junto a Manual); al elegir un ejercicio en la hoja se abre con él */
+      const mp = $('#modal-pasos'); if (mp && el.dataset.scroll && window.bootstrap) { const b = mp.querySelector('.modal-body'); if (b) b.scrollTop = 0; bootstrap.Modal.getOrCreateInstance(mp).show(); } };
     function exCards() {
-      const card = (e, i) => `<div class="col-6 col-md-4 col-lg-3"><div class="ex-card exsel lv${e.lv} ${S.ex === i ? 'on' : ''}" role="button" data-a="ex" data-v="${i}" data-scroll="1" style="padding:.7rem"><div class="d-flex align-items-center gap-2"><span class="exn">${e.num}</span><span class="fs-3">${e.ico}</span></div><div class="fw-bold small mt-1">${e.tit}</div><span class="lvb">${['', 'Básico', 'Intermedio', 'Avanzado'][e.lv]}</span></div></div>`;
-      let h = '', g = ''; EXS.forEach((e, i) => { if (e.grp !== g) { g = e.grp; h += `<div class="col-12"><div class="exg"><i class="bi ${g === 'Extras' ? 'bi-stars' : 'bi-journal-check'} me-1"></i>${g} <span>${g === 'Extras' ? '(15–17: más ejemplos, incluidos de medicina)' : '(1–14, en orden de dificultad creciente de los temas)'}</span></div></div>`; } h += card(e, i); });
-      $('#ex-cards').innerHTML = h;
+      /* SITIO: botones compactos (número, icono y título) agrupados; el nivel va en el color del borde y del número */
+      const NV = ['', 'Básico', 'Intermedio', 'Avanzado'];
+      const boton = (e, i) => `<button type="button" class="exb lv${e.lv}${S.ex === i ? ' on' : ''}" data-a="ex" data-v="${i}" data-scroll="1" aria-pressed="${S.ex === i}" title="${e.tit} · ${NV[e.lv]}"><span class="exn">${e.num}</span><span class="exi" aria-hidden="true">${e.ico}</span><span class="ext">${e.tit}</span><span class="visually-hidden">, nivel ${NV[e.lv]}</span></button>`;
+      const grupos = []; EXS.forEach((e, i) => { let g = grupos[grupos.length - 1]; if (!g || g.n !== e.grp) grupos.push(g = { n: e.grp, b: [] }); g.b.push(boton(e, i)); });
+      const ley = `<span class="exley">${[1, 2, 3].map(l => `<span class="lv${l}">${NV[l]}</span>`).join('')}</span>`;
+      $('#ex-cards').innerHTML = grupos.map((g, k) => `<div class="col-12"><div class="exg"><i class="bi ${g.n === 'Extras' ? 'bi-stars' : 'bi-journal-check'} me-1"></i>${g.n} <span>${g.n === 'Extras' ? '(15–17: más ejemplos, incluidos de medicina)' : '(1–14, en orden de dificultad creciente de los temas)'}</span>${k ? '' : ley}</div>
+        <div class="exbs" role="group" aria-label="${g.n}">${g.b.join('')}</div></div>`).join('');
     }
     RENDERS.push(exCards, labR);
     /* Selector global de ejemplo para secciones de conceptos */
@@ -644,22 +656,47 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     ACT.ivPlay = () => { ivStop(); IV.k = 0; ivR(); IV.timer = setInterval(() => { IV.k++; if (IV.k >= 10) ivStop(); ivR(); }, 750); };
     RENDERS.push(() => { if (!IV.timer) ivR(); });
     /* ===================== 2. Una V.A. = una regla ===================== */
+    /* SITIO: enlazada con la hoja de ejercicios (S.ex): muestra el enunciado del ejercicio elegido, sus abreviaturas,
+       la regla ω → X(ω), la FDP y la comprobación Σ p(x) = 1. En el ejercicio 1 se pueden probar otras reglas. */
     const VAS = [
       { t: 'N.º de águilas', f: s => s.filter(c => c === 'A').length, d: 'X = cuántas águilas salieron' },
-      { t: 'Ganancia (problema 1)', f: s => [-16, 2, 4, 6][s.filter(c => c === 'A').length], d: 'X = dinero que recibe la persona' },
       { t: 'Águilas − soles', f: s => 2 * s.filter(c => c === 'A').length - 3, d: 'X = (n.º de águilas) − (n.º de soles)' },
       { t: '¿Todas iguales?', f: s => (s.every(c => c === s[0]) ? 1 : 0), d: 'X = 1 si las tres caras son iguales, 0 si no' }
     ];
-    const VA = { k: 1 };
+    const VA = { k: -1, ex: -1 };
+    function abrev(m) {
+      const ex = m.ex;
+      if (ex.kind === 'grid') return { L: [[`(a, b)`, `par ordenado: a = ${ex.grid.rowL}, b = ${ex.grid.colL}`, CX]], o: ex.grid.skipEq ? 'Sin reemplazamiento: no hay pares con a = b.' : '' };
+      const vis = new Map(); m.outs.forEach(o => o.syms.forEach(q => { const k = q.t || q.s; if (!vis.has(k)) vis.set(k, q); }));
+      const L = [...vis.entries()].map(([k, q]) => [k, q.n, q.c]);
+      const o = ex.L === 1 ? 'Una sola etapa: cada resultado es un símbolo.'
+        : `Cada símbolo es una etapa, leída de izquierda a derecha${ex.lev ? ' (' + ex.lev.join(' · ') + ')' : ''}${ex.sep ? '; se separan con coma' : ''}.` + (ex.stop ? ' El resultado termina en cuanto acierta (A) o al llegar a 4 lanzamientos.' : '') + (ex.cond ? ' La 2.ª etapa depende de la 1.ª (probabilidad condicional).' : '');
+      return { L, o };
+    }
     function vaR() {
-      const v = VAS[VA.k], ex = Object.assign({}, EXS[0], { xf: v.f }), m = modelOf(ex), pal = {}; m.xs.forEach((x, i) => pal[x] = COLS[i % 10]);
-      $('#va-tabs').innerHTML = VAS.map((t, i) => `<button class="${VA.k === i ? 'on' : ''}" style="--c:${CX}" data-a="vaTab" data-v="${i}">${t.t}</button>`).join('');
-      $('#va-body').innerHTML = `<div class="row g-3"><div class="col-lg-5"><div class="small fw-bold mb-1">${v.d}</div><div class="omega"><table class="ntb ot"><tr><th>ω</th><th>P(ω)</th><th></th><th>X(ω)</th></tr>${m.outs.map((o, i) => `<tr style="--i:${i}"><td><b>${o.lab}</b></td><td>${fi(ftx(o.pr))}</td><td class="arr">→</td><td><b class="xpill" style="background:${pal[o.x]}">${xs_(o.x)}</b></td></tr>`).join('')}</table></div></div>
-        <div class="col-lg-7"><table class="ntb ft mb-2"><tr><th>x</th>${m.rows.map(r => `<th><span class="xpill" style="background:${pal[r.x]}">${xs_(r.x)}</span></th>`).join('')}</tr><tr><th>p(x)</th>${m.rows.map(r => `<td>${fi(ftx(r.p))}</td>`).join('')}</tr></table>${stemChart(m)}
-        <div class="tip-box s-ok mt-2">$E(X)=${ftx(m.E)}$ · σ ≈ ${dec(m.sd, DEC)}. <b>Mismo experimento, otra regla ⇒ otra FDP.</b> Compara con las otras pestañas.</div></div></div>`;
+      if (VA.ex !== S.ex) { VA.ex = S.ex; VA.k = -1; }
+      const base = EXS[S.ex], alt = base.id === 'mon' && VA.k >= 0 ? VAS[VA.k] : null;
+      const ex = alt ? Object.assign({}, base, { xf: alt.f }) : base, m = alt ? modelOf(ex) : refreshM(), pal = {}; m.xs.forEach((x, i) => pal[x] = COLS[i % 10]);
+      const ab = abrev(m), ok = fval(m.sum) === 1 && m.outs.every(o => fval(o.pr) > 0);
+      if (!ok) console.error('fdp: la FDP no suma 1', base.id, ftx(m.sum));
+      $('#va-tabs').innerHTML = base.id === 'mon' ? `<span class="small fw-bold me-1 align-self-center">Mismo experimento, otra regla:</span><button class="${VA.k < 0 ? 'on' : ''}" style="--c:${CX}" data-a="vaTab" data-v="-1">Regla del ejercicio (ganancia)</button>` + VAS.map((t, i) => `<button class="${VA.k === i ? 'on' : ''}" style="--c:${CX}" data-a="vaTab" data-v="${i}">${t.t}</button>`).join('') : '';
+      const tall = m.outs.length > 10 ? ' tall' : '';
+      $('#va-body').innerHTML = `${exBar()}
+        <div class="va-ej" style="--c:${['', '#2f9e44', '#f08c00', '#e03131'][base.lv]}"><div class="va-ejh"><span class="va-ico" aria-hidden="true">${base.ico}</span><div><div class="va-ejt">${base.grp === 'Extras' ? 'Ejercicio extra' : 'Ejercicio'} ${base.num}${base.grp === 'Extras' ? '' : ' de la hoja'} · ${base.tit}</div><div class="small text-muted">${base.grp} · ${['', 'Básico', 'Intermedio', 'Avanzado'][base.lv]}</div></div>
+          <button type="button" class="btn btn-sm btn-dark rounded-pill ms-auto" data-a="vaLab"><i class="bi bi-list-ol me-1"></i>Ver su paso a paso</button></div>
+          <div class="enun mt-2" data-st="3">${base.enun}</div></div>
+        <div class="va-def"><span class="va-tag">V.A.</span> ${alt ? alt.d : base.va}<span class="va-rule"><i class="bi bi-arrow-right-circle-fill me-1"></i>Regla: ${alt ? alt.d.replace(/^X = /, '') : base.rule}</span></div>
+        <div class="row g-3 mt-1"><div class="col-lg-5">
+          <div class="va-ab"><div class="small fw-bold mb-1"><i class="bi bi-alphabet me-1"></i>Abreviaturas de la tabla</div><div class="va-abl">${ab.L.map(a => `<span style="--c:${a[2] || '#64748b'}"><b>${a[0]}</b> = ${a[1]}</span>`).join('')}</div>${ab.o ? `<div class="small text-muted mt-1">${ab.o}</div>` : ''}</div>
+          <div class="omega${tall}"><table class="ntb ot"><tr><th>ω</th><th>P(ω)</th><th></th><th>X(ω)</th></tr>${m.outs.map((o, i) => `<tr style="--i:${i}"><td><b>${ex.kind === 'grid' ? `(${o.a}, ${o.b})` : o.lab}</b></td><td>${fi(ftx(o.pr))}</td><td class="arr">→</td><td><b class="xpill" style="background:${pal[o.x]}">${xs_(o.x)}</b></td></tr>`).join('')}</table></div>
+          <div class="leg"><b>Donde:</b> <span>ω = un resultado del experimento</span><span>P(ω) = su probabilidad${ex.kind === 'grid' ? '' : ' (producto de las ramas del árbol)'}</span><span>X(ω) = el número que la regla le asigna</span></div></div>
+        <div class="col-lg-7"><div class="small fw-bold mb-1">FDP: se agrupan los resultados con el mismo valor de X</div><div class="table-responsive"><table class="ntb ft mb-2"><tr><th>x</th>${m.rows.map(r => `<th><span class="xpill" style="background:${pal[r.x]}">${xs_(r.x)}</span></th>`).join('')}</tr><tr><th>n.º de ω</th>${m.rows.map(r => `<td>${r.n}</td>`).join('')}</tr><tr><th>p(x)</th>${m.rows.map(r => `<td data-x="${r.x}" data-p="${r.p.n}/${r.p.d}">${fi(ftx(r.p))}</td>`).join('')}</tr></table></div>${stemChart(m)}
+          <div class="tip-box ${ok ? 's-ok' : 's-res'} mt-2"><b><i class="bi ${ok ? 'bi-check-circle-fill' : 'bi-x-circle-fill'} me-1"></i>Comprobación:</b> n(Ω) = ${m.outs.length} resultados<div class="va-sum">$\\sum p(x) = ${m.rows.map(r => ftx(r.p)).join(' + ')} = ${ftx(m.sum)}$ ${ok ? '✓' : '✗'}</div>$E(X)=${ftx(m.E)}$ · σ ≈ ${dec(m.sd, DEC)}</div>
+          <div class="leg"><b>Donde:</b> <span>x = valor posible de X</span><span>n.º de ω = cuántos resultados dan ese valor</span><span>p(x) = P(X = x), la suma de sus P(ω)</span></div></div></div>`;
       math($('#va-body'));
     }
     ACT.vaTab = el => { VA.k = +el.dataset.v; vaR(); };
+    ACT.vaLab = () => ACT.ex({ dataset: { v: S.ex, scroll: '1' } });
     RENDERS.push(vaR);
 
     /* ===================== 3. Condiciones de una FDP ===================== */
@@ -1026,6 +1063,20 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       const rt = document.createElement('div'); rt.className = 'route'; rt.innerHTML = '<div class="rt-h"><i class="bi bi-signpost-2-fill me-1"></i>Ruta de aprendizaje sugerida <span>(toca un paso para ir a él)</span></div><div class="rt-c">' + $$('section.sec').map((sc, i) => `<a href="#${sc.id}" data-go="${sc.dataset.g}" style="--g:${(GROUPS.find(x => x[0] === sc.dataset.g) || [0, 0, '#0f172a'])[2]}"><b>${i + 1}</b>${sc.dataset.s || ''}</a>`).join('<i class="bi bi-chevron-right rt-s"></i>') + '</div>'; $('#content').prepend(rt);
       $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); setGroup(a.dataset.go, false); setTimeout(() => $(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth', block: 'start' }), 40); })); }
     function eventsInit() {
+      /* SITIO: el modal «Paso a Paso» se monta en <body> (fuera de las secciones animadas); al cerrarlo se detiene la reproducción.
+         Si desde un paso se abre el Manual o se va a otra sección, primero se cierra este modal. */
+      const mp = $('#modal-pasos');
+      if (mp) {
+        document.body.appendChild(mp);
+        mp.addEventListener('hidden.bs.modal', labStop);
+        document.addEventListener('click', e => {
+          if (!mp.classList.contains('show')) return;
+          const b = e.target.closest('#modal-pasos [data-man], #modal-pasos [data-a="go"]'); if (!b) return;
+          e.preventDefault(); e.stopPropagation();
+          mp.addEventListener('hidden.bs.modal', () => { if (b.hasAttribute('data-man')) openManual(b.dataset.man); else ACT.go(b); }, { once: true });
+          bootstrap.Modal.getOrCreateInstance(mp).hide();
+        }, true);
+      }
       document.addEventListener('click', e => {
         const m = e.target.closest('[data-man]'); if (m) { e.preventDefault(); openManual(m.dataset.man || MN.k); return; }
         const k = e.target.closest('#manualModal [data-mk]'); if (k) { MN.k = k.dataset.mk; manR(); const mb = $('#manualModal .modal-body'); if (mb) mb.scrollTo({ top: 0, behavior: 'smooth' }); return; }
