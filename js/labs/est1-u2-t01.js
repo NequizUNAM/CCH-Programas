@@ -75,12 +75,12 @@ const EST_BIV = {"faithful":[[3.6,79],[1.8,54],[3.333,74],[2.283,62],[4.533,85],
     let h;
     if (k === 'tit') {
       const t = D.tit, ni = (v, at, lab, cl) => `<input class="ed-i ${cl}" value="${escH(String(v ?? ''))}" ${at} aria-label="${lab}">`;
-      h = `<thead><tr><th class="hf">x: ${d.vx[0]}</th>${t.cols.map((c, j) => `<th style="background:#e8590c">${ni(c, `data-in="bvE" data-k="tit" data-c="h" data-j="${j}" data-t="txt"`, `Categoría ${j + 1} de y`, 'ed-h')}</th>`).join('')}<th>Total</th><th><span class="visually-hidden">Quitar</span></th></tr></thead><tbody>`
+      h = `<thead><tr><th class="hf">x: ${d.vx[0]}</th>${t.cols.map((c, j) => `<th class="hy">${ni(c, `data-in="bvE" data-k="tit" data-c="h" data-j="${j}" data-t="txt"`, `Categoría ${j + 1} de y`, 'ed-h')}</th>`).join('')}<th>Total</th><th><span class="visually-hidden">Quitar</span></th></tr></thead><tbody>`
         + t.filas.map((f, i) => `<tr><td>${ni(f, `data-in="bvE" data-k="tit" data-r="${i}" data-c="f" data-t="txt"`, `Grupo ${i + 1}`, 'txt')}</td>${[0, 1].map(j => `<td>${ni(t.n[i][j], `data-in="bvE" data-k="tit" data-r="${i}" data-c="${j}" data-t="num" inputmode="numeric"`, `Frecuencia fila ${i + 1}, columna ${j + 1}`, 'ed-n' + (malo(t.n[i][j]) ? ' bad' : ''))}</td>`).join('')}<td class="ed-tot" id="tt-r${i}"></td>${del(i, t.filas.length)}</tr>`).join('')
         + `</tbody><tfoot><tr><td>Total</td><td id="tt-c0"></td><td id="tt-c1"></td><td id="tt-all"></td><td></td></tr></tfoot>`;
     } else {
       const C = COLS[d.k];
-      h = `<thead><tr><th>#</th>${C.map(c => `<th class="${c[3] === 'x' ? 'hf' : ''}"${c[3] === 'y' ? ' style="background:#e8590c"' : ''}>${c[3] ? c[3] + ': ' : ''}${c[1]}</th>`).join('')}<th><span class="visually-hidden">Quitar</span></th></tr></thead><tbody>`
+      h = `<thead><tr><th>#</th>${C.map(c => `<th class="${c[3] === 'x' ? 'hf' : c[3] === 'y' ? 'hy' : ''}">${c[3] ? c[3] + ': ' : ''}${c[1]}</th>`).join('')}<th><span class="visually-hidden">Quitar</span></th></tr></thead><tbody>`
         + D[k].map((r, i) => `<tr><td class="text-muted small">${i + 1}</td>${C.map(c => `<td>${cel(k, i, c)}</td>`).join('')}${del(i, D[k].length)}</tr>`).join('') + '</tbody>';
     }
     $('#bv-tbl').innerHTML = h;
@@ -104,7 +104,7 @@ const EST_BIV = {"faithful":[[3.6,79],[1.8,54],[3.333,74],[2.283,62],[4.533,85],
         nota = `${tot} filas${tot - autT.length ? ` · ${tot - autT.length} sin rendimiento válido se omiten` : ''}.`;
       } else {
         const P = d.k === 'gei' ? gei : aut, n = P.length, mx = n ? mean(P.map(p => p.x)) : NaN, my = n ? mean(P.map(p => p.y)) : NaN, r = n > 1 ? pear(P.map(p => p.x), P.map(p => p.y)) : NaN;
-        kp = kpi('Parejas válidas', n, '#e03131') + kpi('x̄', isFinite(mx) ? nf(+mx.toFixed(3)) : '—', '#1565C0', 1) + kpi('ȳ', isFinite(my) ? nf(+my.toFixed(3)) : '—', '#e8590c', 2) + kpi('r', isFinite(r) ? nf(r.toFixed(4)) : '—', '#7048e8', 3);
+        kp = kpi('Parejas válidas', n, '#e03131') + kpi('x̄', isFinite(mx) ? nf(fR(mx)) : '—', '#1565C0', 1) + kpi('ȳ', isFinite(my) ? nf(fR(my)) : '—', '#e8590c', 2) + kpi('r', isFinite(r) ? nf(fR(r)) : '—', '#7048e8', 3);
         nota = `${tot} filas${tot - n ? ` · ${tot - n} incompleta(s) o con texto no numérico se omiten` : ''}.`;
       }
     }
@@ -190,7 +190,7 @@ const EST_BIV = {"faithful":[[3.6,79],[1.8,54],[3.333,74],[2.283,62],[4.533,85],
       const P = d.k === 'gei' ? gei : aut;
       if (P.length < 2) return vacio('Se necesitan al menos 2 parejas (x, y) válidas para dibujar el diagrama de dispersión.');
       const g = disp(P, d, d.c); $('#cv-chart').innerHTML = g.svg;
-      $('#cv-kpi').innerHTML = kpi('Cuadrantes I y III', g.q13, '#2f9e44') + kpi('Cuadrantes II y IV', g.q24, '#e03131', 1) + kpi('r (Pearson)', isFinite(g.r) ? nf(g.r.toFixed(4)) : '—', '#7048e8', 2);
+      $('#cv-kpi').innerHTML = kpi('Cuadrantes I y III', g.q13, '#2f9e44') + kpi('Cuadrantes II y IV', g.q24, '#e03131', 1) + kpi('r (Pearson)', isFinite(g.r) ? nf(fR(g.r)) : '—', '#7048e8', 2);
       let t;
       if (!isFinite(g.r)) t = 'Una de las dos variables tiene el mismo valor en todas las parejas: no cambia, así que no puede covariar con la otra.';
       else if (Math.abs(g.r) < .1) t = `Los puntos se reparten parejo entre los cuadrantes (${g.q13} en I y III, ${g.q24} en II y IV): <b>no se ve una relación lineal</b> clara.`;
@@ -233,22 +233,169 @@ const EST_BIV = {"faithful":[[3.6,79],[1.8,54],[3.333,74],[2.283,62],[4.533,85],
   ACT.cvT = el => { S.cv = +el.dataset.v; $('#cv-chart').classList.remove('still'); s2R(); };
   RENDERS.push(s2R);
 
-  /* ===================== 3. Construir nubes ===================== */
-  const NU = { r: 70, n: 50, curva: false, seed: 5 };
-  function s3R() {
-    $('#nu-rv').textContent = (NU.r / 100).toFixed(2); $('#nu-nv').textContent = NU.n; $('[data-in="nuR"]').value = NU.r; $('[data-in="nuN"]').value = NU.n;
-    const rn = rng(NU.seed), rho = NU.r / 100, pts = Array.from({ length: NU.n }, () => { const x = gauss(rn), e = gauss(rn); return NU.curva ? { x, y: Math.sign(rho || 1) * (x * x - 1) * Math.abs(rho) * 1.2 + e * (1 - Math.abs(rho)) * .9 } : { x, y: rho * x + Math.sqrt(1 - rho * rho) * e }; });
-    const c = CH({ x0: -3.2, x1: 3.2, y1: 1, H: 280, l: 20, b: 20 }), y0 = -3.4, y1 = 3.4, sy = y => c.sy((Math.max(y0, Math.min(y1, y)) - y0) / (y1 - y0));
-    let s = `<rect x="${c.l}" y="${c.t}" width="${c.W - c.l - c.r}" height="${c.sy(0) - c.t}" fill="#f8fafc" stroke="#e2e8f0"/>`;
-    s += pts.map((p, i) => `<circle class="est-drop" style="--d:${(i * 1.2 / NU.n).toFixed(3)}s" cx="${c.sx(p.x).toFixed(1)}" cy="${sy(p.y).toFixed(1)}" r="5" fill="#7048e8" opacity=".7"/>`).join('');
-    $('#nu-chart').innerHTML = c.svg(s);
-    const r = pear(pts.map(p => p.x), pts.map(p => p.y)), a = Math.abs(r);
-    const sentido = NU.curva ? 'curva' : r > .1 ? 'positiva' : r < -.1 ? 'negativa' : 'sin sentido claro', inten = a >= .7 ? 'fuerte' : a >= .3 ? 'moderada' : 'débil o nula';
-    $('#nu-info').innerHTML = NU.curva ? `<b>Relación curva.</b> Hay una relación clara, pero no es lineal: r = ${r.toFixed(2)} ${a < .3 ? 'sale cercano a 0 aunque las variables sí están relacionadas. Por eso siempre hay que <b>ver la gráfica</b>.' : 'no describe bien la forma.'}`
-      : `<b>Sentido:</b> ${sentido}. <b>Intensidad:</b> ${inten}. Con estos ${NU.n} puntos el coeficiente de Pearson es r = <b style="color:#e03131">${r.toFixed(2)}</b>. ${a >= .7 ? 'Los puntos se agrupan cerca de una recta.' : a >= .3 ? 'Se ve una tendencia, con bastante dispersión.' : 'Es una nube sin tendencia.'}`;
+  /* ===================== 3. Forma, sentido e intensidad ===================== */
+  /* Fuentes: rango y significado de r: Illowsky y Dean, OpenStax, 12.3. Escala de intensidad: Hinkle, Wiersma y Jurs (2003),
+     citada por Mukaka (2012), Tabla 1. Los ejemplos reales se calculan en vivo con los datos originales (mtcars y faithful). */
+  const NIV = [[.9, 'muy fuerte'], [.7, 'fuerte'], [.5, 'moderada'], [.3, 'débil'], [0, 'nula o despreciable']];
+  const nivel = a => a > .9999 ? 'perfecta' : NIV.find(v => a >= v[0])[1];
+  const MT = EST_BIV.mtcars, pt = (x, y) => ({ x, y });
+  const EXS = {
+    wh: { p: () => MT.map(m => pt(+(m[1] * TON).toFixed(3), m[5])), vx: 'Peso (t)', vy: 'Potencia (hp)', src: '32 autos, <code>mtcars</code> (R)', txt: 'Los autos más pesados suelen tener motores más potentes.' },
+    hm: { p: () => MT.map(m => pt(m[5], +(m[2] * KM).toFixed(2))), vx: 'Potencia (hp)', vy: 'Rendimiento (km/L)', src: '32 autos, <code>mtcars</code> (R)', txt: 'A más potencia, menos kilómetros por litro.' },
+    wm: { p: () => MT.map(m => pt(+(m[1] * TON).toFixed(3), +(m[2] * KM).toFixed(2))), vx: 'Peso (t)', vy: 'Rendimiento (km/L)', src: '32 autos, <code>mtcars</code> (R)', txt: 'Los autos más pesados recorren menos kilómetros por litro.' },
+    gf: { p: () => EST_BIV.faithful.map(f => pt(f[0], f[1])), vx: 'Duración (min)', vy: 'Espera (min)', src: '272 erupciones, <code>faithful</code> (R)', txt: 'Erupciones más largas van seguidas de esperas más largas.' },
+    s0: { p: () => { const rn = rng(15); return Array.from({ length: 40 }, () => pt(1 + Math.floor(31 * rn()), Math.round(165 + 8 * gauss(rn)))); }, vx: 'Día del mes en que naciste', vy: 'Estatura (cm)', sim: 1, src: '40 alumnos', txt: 'No hay ningún mecanismo que ligue el día de nacimiento con la estatura.' }
+  };
+  const NC = [
+    { k: 'dir', t: 'Directa', s: 'positiva · r > 0', tt: 'Correlación directa (positiva)', c: '#2f9e44', ic: 'bi-graph-up-arrow', rho: .6, ex: 'wh',
+      def: 'Cuando una variable aumenta, la otra <b>también tiende a aumentar</b> (y cuando una disminuye, la otra también). El coeficiente $r$ es positivo.',
+      ve: 'La nube «sube» de izquierda a derecha: la mayoría de los puntos queda en los cuadrantes I y III respecto a las medias.',
+      ojo: '«Directa» habla del <b>sentido</b>, no de la intensidad: el sentido lo da el signo de $r$ y la intensidad, qué tan cerca está de 1 o de −1.' },
+    { k: 'inv', t: 'Inversa', s: 'negativa · r < 0', tt: 'Correlación inversa (negativa)', c: '#e8590c', ic: 'bi-graph-down-arrow', rho: -.6, ex: 'hm',
+      def: 'Cuando una variable aumenta, la otra <b>tiende a disminuir</b> (y al revés). También se llama correlación negativa: el coeficiente $r$ es negativo.',
+      ve: 'La nube «baja» de izquierda a derecha: la mayoría de los puntos queda en los cuadrantes II y IV.',
+      ojo: '<b>Inversa no es lo mismo que «inversamente proporcional».</b> Dos magnitudes son inversamente proporcionales si su producto es constante, $y = \\frac{k}{x}$: la gráfica es una curva (hipérbola). Es una relación inversa, pero <b>no lineal</b>, así que $r$ sale negativo sin llegar a −1. Ejemplo: para recorrer 100 km, $t = \\frac{100}{v}$; con v = 40, 50, …, 120 km/h se obtiene r = −0.95.',
+      b: ['kx', 'bi-bezier2', 'Ver y = k/x en la nube'] },
+    { k: 'nul', t: 'Nula', s: 'r ≈ 0', tt: 'Correlación nula (r ≈ 0)', c: '#64748b', ic: 'bi-circle', rho: 0, ex: 's0',
+      def: 'No hay <b>relación lineal</b>: conocer el valor de una variable no ayuda a predecir la otra con una recta. Si $r = 0$ probablemente no hay correlación lineal; en la escala de Hinkle, $|r| < 0.30$ es despreciable.',
+      ve: 'Una nube redonda o sin dirección: los puntos se reparten parejo en los cuatro cuadrantes y la recta de tendencia queda casi horizontal.',
+      ojo: '<b>r ≈ 0 no significa que no haya relación:</b> una relación curva (en forma de U) puede dar $r$ cercano a 0. Por eso siempre hay que ver la gráfica.',
+      b: ['cur', 'bi-cup', 'Ver una curva con r ≈ 0'] },
+    { k: 'fpos', t: 'Fuerte positiva', s: 'r cerca de 1', tt: 'Correlación fuerte positiva (r cerca de 1)', c: '#1c7ed6', ic: 'bi-arrow-up-right', rho: .92, ex: 'gf',
+      def: 'Valores de $r$ cercanos a $+1$ indican una relación lineal directa fuerte ($r \\ge 0.70$). Si $r = 1$ la correlación es <b>positiva perfecta</b>: todos los puntos están sobre una recta creciente.',
+      ve: 'Puntos muy juntos alrededor de una recta que sube.',
+      ojo: 'En datos reales casi nunca se obtiene $r = 1$ exacto. Una correlación fuerte tampoco prueba que una variable cause la otra (sección 4).',
+      b: ['p1', 'bi-1-circle', 'Ver r = 1'] },
+    { k: 'fneg', t: 'Fuerte negativa', s: 'r cerca de −1', tt: 'Correlación fuerte negativa (r cerca de −1)', c: '#c2255c', ic: 'bi-arrow-down-right', rho: -.92, ex: 'wm',
+      def: 'Valores de $r$ cercanos a $-1$ indican una relación lineal inversa fuerte ($r \\le -0.70$). Si $r = -1$ la correlación es <b>negativa perfecta</b>: todos los puntos están sobre una recta decreciente.',
+      ve: 'Puntos muy juntos alrededor de una recta que baja.',
+      ojo: 'El signo menos indica el sentido, no una relación «más débil»: $r = -0.87$ es tan intensa como $r = 0.87$.',
+      b: ['m1', 'bi-dash-circle', 'Ver r = −1'] }
+  ];
+  const ncOf = k => NC.find(c => c.k === k);
+  const autoC = r => r >= .7 ? 'fpos' : r <= -.7 ? 'fneg' : r >= .3 ? 'dir' : r <= -.3 ? 'inv' : 'nul';
+  const FORMAS = [['lin', 'Lineal'], ['cur', 'Curva (U)'], ['kx', 'y = k/x']];
+  const NU = { rho: .7, n: 50, forma: 'lin', seed: 5, k: 'dir', fk: '', base: null, anim: 0, hold: false, play: false };
+  const quieto = () => document.body.classList.contains('no-anim') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function nuBase() { const rn = rng(NU.seed); NU.base = Array.from({ length: NU.n }, () => ({ g: gauss(rn), e: gauss(rn), u: rn() })); }
+  function nuPts() {
+    const p = NU.rho, a = Math.abs(p);
+    return NU.base.map(b => {
+      if (NU.forma === 'cur') return pt(b.g, (p < 0 ? -1 : 1) * (b.g * b.g - 1) * a * 1.2 + b.e * (1 - a) * .9);
+      if (NU.forma === 'kx') { const X = .5 + 2.7 * b.u; return pt((X - 1.85) * 2.2, (1 / X - 1) * 2.4 + b.e * (1 - a) * .9); }
+      return pt(b.g, p * b.g + Math.sqrt(Math.max(0, 1 - p * p)) * b.e);
+    });
   }
-  INP.nuR = el => { NU.r = +el.value; s3R(); }; INP.nuN = el => { NU.n = +el.value; s3R(); }; INP.nuC = el => { NU.curva = el.checked; s3R(); };
-  ACT.nuNew = () => { NU.seed++; s3R(); };
+  const NCH = CH({ x0: -3.4, x1: 3.4, y1: 1, H: 360, l: 14, r: 14, t: 14, b: 14 }), NY0 = -3.4, NY1 = 3.4;
+  const nyr = y => NCH.sy((y - NY0) / (NY1 - NY0)), nyc = y => nyr(Math.max(NY0, Math.min(NY1, y))), nxc = x => NCH.sx(Math.max(-3.4, Math.min(3.4, x)));
+  const SC = [-1, -.9, -.7, -.5, -.3, .3, .5, .7, .9, 1];
+  const scPos = v => ((v + 1) / 2 * 100).toFixed(2) + '%';
+  function nuScale() {
+    const col = (a, b) => { const m = (a + b) / 2, i = Math.abs(m); return m < -.3 ? `color-mix(in srgb,#e8590c ${Math.round(25 + 70 * (i - .3) / .65)}%,#fff)` : m > .3 ? `color-mix(in srgb,#2f9e44 ${Math.round(25 + 70 * (i - .3) / .65)}%,#fff)` : '#e2e8f0'; };
+    $('#nu-scale').innerHTML = `<div class="nu-sc-t">¿Dónde cae r? <span>escala de Hinkle et al. (2003)</span></div><div class="nu-sc-bar">${SC.slice(0, -1).map((a, i) => `<i style="width:${((SC[i + 1] - a) / 2 * 100).toFixed(2)}%;background:${col(a, SC[i + 1])}" title="${nivel(Math.abs((a + SC[i + 1]) / 2))}"></i>`).join('')}<span class="nu-sc-mk" id="nu-mk"><b id="nu-mkv"></b></span></div>`
+      + `<div class="nu-sc-tk">${[-1, -.7, -.3, 0, .3, .7, 1].map(v => `<span style="left:${scPos(v)}">${nf(String(v).replace(/^(-?)0\./, '$1.'))}</span>`).join('')}</div>`
+      + `<div class="nu-sc-lb"><span style="--c:#e8590c">◀ inversa</span><span style="--c:#64748b">nula</span><span style="--c:#2f9e44">directa ▶</span></div>`
+      + `<div class="nu-sc-n">|r|: 0–0.30 despreciable · 0.30–0.50 débil · 0.50–0.70 moderada · 0.70–0.90 fuerte · 0.90–1 muy fuerte</div>`;
+  }
+  function nuBtns() {
+    $('#nu-conc').innerHTML = NC.map(c => `<button type="button" class="nu-cb${c.k === NU.k ? ' on' : ''}" style="--c:${c.c}" data-a="nuK" data-k="${c.k}" aria-pressed="${c.k === NU.k}"><i class="bi ${c.ic}"></i><span><b>${c.t}</b><small>${c.s}</small></span></button>`).join('');
+    $('#nu-forma').innerHTML = FORMAS.map(f => `<button type="button" class="${f[0] === NU.forma ? 'on' : ''}" data-a="nuF" data-v="${f[0]}" aria-pressed="${f[0] === NU.forma}">${f[1]}</button>`).join('');
+  }
+  function miniDisp(E, col) {
+    const P = E.p(), xs = P.map(q => q.x), ys = P.map(q => q.y), r = pear(xs, ys), mx = mean(xs), my = mean(ys);
+    let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const px = (x1 - x0) * .08, py = (y1 - y0) * .1; x0 -= px; x1 += px; y0 -= py; y1 += py;
+    const c = CH({ x0, x1, y1: 1, W: 360, H: 220, l: 40, b: 34, t: 10, r: 10 }), sy = y => c.sy((y - y0) / (y1 - y0));
+    let sxx = 0, sxy = 0; P.forEach(q => { sxx += (q.x - mx) ** 2; sxy += (q.x - mx) * (q.y - my); }); const bb = sxy / sxx;
+    let s = c.axis(tickSet(x0, x1, niceStep(x1 - x0, 5)), v => +v.toFixed(2));
+    tickSet(y0, y1, niceStep(y1 - y0, 4)).forEach(v => { s += `<line class="grd" x1="${c.l}" x2="${c.W - c.r}" y1="${sy(v)}" y2="${sy(v)}"/><text class="axy" x="${c.l - 5}" y="${sy(v) + 4}">${+v.toFixed(2)}</text>`; });
+    s += `<defs><clipPath id="nu-mclip"><rect x="${c.l}" y="${c.t}" width="${c.W - c.l - c.r}" height="${c.sy(0) - c.t}"/></clipPath></defs>`;
+    s += `<line clip-path="url(#nu-mclip)" class="nu-mln" x1="${c.sx(x0)}" y1="${sy(my + bb * (x0 - mx))}" x2="${c.sx(x1)}" y2="${sy(my + bb * (x1 - mx))}" stroke="${col}"/>`;
+    s += P.map((q, i) => `<circle class="est-drop" style="--d:${(i * .8 / P.length).toFixed(3)}s" cx="${c.sx(q.x).toFixed(1)}" cy="${sy(q.y).toFixed(1)}" r="${P.length > 100 ? 2.6 : 3.6}" fill="${col}" opacity=".7"/>`).join('');
+    s += c.txt(c.W - c.r, c.H - 2, E.vx, 'cap s', 'end') + c.txt(c.l + 4, c.t + 10, E.vy, 'cap s', 'start');
+    return { svg: c.svg(s), r };
+  }
+  function nuFicha() {
+    const c = ncOf(NU.k), E = EXS[c.ex], g = miniDisp(E, c.c); NU.fk = NU.k;
+    const sim = E.sim ? ' <span class="badge rounded-pill text-bg-light border fw-normal">Datos simulados (ilustrativos)</span>' : '';
+    $('#nu-ficha').innerHTML = `<div class="nu-fc" style="--c:${c.c}"><div class="nu-fh"><span class="nu-fi"><i class="bi ${c.ic}"></i></span><div class="me-auto"><div class="nu-ft">${c.tt}</div><div class="nu-fs">${c.s}</div></div>${c.b ? `<button type="button" class="btn btn-sm rounded-pill nu-fb" data-a="nuX" data-v="${c.b[0]}"><i class="bi ${c.b[1]} me-1"></i>${c.b[2]}</button>` : ''}</div>
+      <div class="row g-3"><div class="col-md-7"><div class="nu-fq"><b><i class="bi bi-bookmark-fill me-1"></i>Qué significa</b><div>${c.def}</div></div><div class="nu-fq"><b><i class="bi bi-eye-fill me-1"></i>Cómo se ve la nube</b><div>${c.ve}</div></div><div class="nu-fq nu-ojo"><b><i class="bi bi-lightbulb-fill me-1"></i>Ojo</b><div>${c.ojo}</div></div></div>
+      <div class="col-md-5"><div class="nu-fex"><b><i class="bi bi-clipboard-data me-1"></i>${E.sim ? 'Ejemplo' : 'Ejemplo con datos reales'}</b>${sim}<div class="small mt-1">${E.txt}</div>${g.svg}<div class="nu-fr">r = <span>${nf(fR(g.r))}</span> · ${nivel(Math.abs(g.r))}${Math.abs(g.r) >= .3 ? (g.r > 0 ? ', directa' : ', inversa') : ''}</div><div class="nu-fsrc">${E.src}${E.sim ? '' : ' · r calculado en vivo'}</div></div></div></div></div>`;
+    math($('#nu-ficha'));
+  }
+  function nuDraw(full) {
+    const P = nuPts(), xs = P.map(q => q.x), ys = P.map(q => q.y), r0 = pear(xs, ys), r = isFinite(r0) ? r0 : 0, mx = mean(xs), my = mean(ys), a = Math.abs(r);
+    if (NU.forma === 'lin' && !NU.hold) NU.k = autoC(r);   /* fuera de un clic, el botón sigue la clase más específica */
+    const c = ncOf(NU.k);
+    if (full || !$('#nu-dots')) {
+      let s = `<defs><clipPath id="nu-clip"><rect x="${NCH.l}" y="${NCH.t}" width="${NCH.W - NCH.l - NCH.r}" height="${NCH.sy(0) - NCH.t}" rx="10"/></clipPath></defs>`;
+      s += `<rect class="nu-bg" x="${NCH.l}" y="${NCH.t}" width="${NCH.W - NCH.l - NCH.r}" height="${NCH.sy(0) - NCH.t}" rx="10"/><g clip-path="url(#nu-clip)"><rect id="nu-q1" class="nu-q13"/><rect id="nu-q3" class="nu-q13"/><rect id="nu-q2" class="nu-q24"/><rect id="nu-q4" class="nu-q24"/>`;
+      s += `<line id="nu-mx" class="nu-mean"/><line id="nu-my" class="nu-mean"/><line id="nu-ln" class="nu-ln"/></g>`;
+      s += `<g id="nu-dots">${P.map((q, i) => `<circle class="est-drop nu-dot" style="--d:${(i * 1.1 / NU.n).toFixed(3)}s" r="${NU.n > 100 ? 4 : 5.2}"/>`).join('')}</g>`;
+      s += NCH.txt(NCH.W - NCH.r - 8, NCH.sy(0) - 8, 'x →', 'cap s', 'end') + NCH.txt(NCH.l + 8, NCH.t + 16, '↑ y', 'cap s', 'start');
+      $('#nu-chart').innerHTML = NCH.svg(s, 'nu-svg');
+    }
+    const svg = $('#nu-chart svg'); svg.style.setProperty('--nc', c.c);
+    [...svg.querySelectorAll('.nu-dot')].forEach((el, i) => { el.setAttribute('cx', nxc(P[i].x).toFixed(1)); el.setAttribute('cy', nyc(P[i].y).toFixed(1)); });
+    const X = NCH.sx(mx), Y = nyc(my), L = NCH.l, R = NCH.W - NCH.r, T = NCH.t, B = NCH.sy(0), set = (id, o) => { const e = svg.querySelector('#' + id); Object.entries(o).forEach(([k, v]) => e.setAttribute(k, typeof v === 'number' ? v.toFixed(1) : v)); };
+    set('nu-q1', { x: X, y: T, width: Math.max(0, R - X), height: Math.max(0, Y - T) }); set('nu-q3', { x: L, y: Y, width: Math.max(0, X - L), height: Math.max(0, B - Y) });
+    set('nu-q2', { x: L, y: T, width: Math.max(0, X - L), height: Math.max(0, Y - T) }); set('nu-q4', { x: X, y: Y, width: Math.max(0, R - X), height: Math.max(0, B - Y) });
+    set('nu-mx', { x1: X, x2: X, y1: T, y2: B }); set('nu-my', { x1: L, x2: R, y1: Y, y2: Y });
+    let sxx = 0, sxy = 0; P.forEach(q => { sxx += (q.x - mx) ** 2; sxy += (q.x - mx) * (q.y - my); }); const bb = sxx ? sxy / sxx : 0;
+    set('nu-ln', { x1: NCH.sx(-3.4), y1: nyr(my + bb * (-3.4 - mx)), x2: NCH.sx(3.4), y2: nyr(my + bb * (3.4 - mx)) });
+    const q13 = P.filter(q => (q.x - mx) * (q.y - my) > 0).length, q24 = P.length - q13;
+    /* deslizador, escala y botones */
+    $('#nu-rv').textContent = nf(NU.rho.toFixed(2)); $('#nu-nv').textContent = NU.n;
+    const sl = $('[data-in="nuR"]'); if (document.activeElement !== sl) sl.value = Math.round(NU.rho * 20) * 5; $('[data-in="nuN"]').value = NU.n;
+    const mk = $('#nu-mk'); if (mk) { mk.style.left = scPos(r); mk.style.setProperty('--c', c.c); $('#nu-mkv').textContent = 'r = ' + nf(fR(r)); }
+    $$('#nu-conc .nu-cb').forEach(b => { const on = b.dataset.k === NU.k; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if (NU.fk !== NU.k) nuFicha();
+    const sen = r >= .3 ? 'directa (positiva)' : r <= -.3 ? 'inversa (negativa)' : 'no se define (la nube no sube ni baja)', rr = `r = <b class="nu-r">${nf(fR(r))}</b>`;
+    const cuad = `<div class="nu-cu"><span style="--c:#2f9e44">I y III: <b>${q13}</b></span><span style="--c:#e8590c">II y IV: <b>${q24}</b></span></div>`;
+    $('#nu-info').style.setProperty('--c', c.c);
+    $('#nu-info').innerHTML = NU.forma === 'cur'
+      ? `<b>Forma curva.</b> Hay una relación clara, pero no es lineal: ${rr} ${a < .3 ? 'sale cercano a 0 aunque las variables sí están relacionadas. Por eso siempre hay que <b>ver la gráfica</b>.' : 'no describe bien la forma.'}${cuad}`
+      : NU.forma === 'kx'
+        ? `<b>Forma y = k/x (inversamente proporcional).</b> Cuando x aumenta, y disminuye, pero no al mismo ritmo: la nube es una curva. ${rr} es negativo${a >= .7 ? ' y cercano a −1' : ''}, pero no llega a −1 porque los puntos no están sobre una recta. <span class="text-muted">Aquí el deslizador solo cambia la dispersión.</span>${cuad}`
+        : `<b>Sentido:</b> ${sen}. <b>Intensidad:</b> ${nivel(a)}. Con estos ${NU.n} puntos el coeficiente de Pearson es ${rr}. ${a > .9999 ? 'Todos los puntos están sobre una recta: correlación perfecta.' : a >= .7 ? 'Los puntos se agrupan cerca de la recta de tendencia.' : a >= .3 ? 'Se ve una tendencia, con bastante dispersión.' : 'Es una nube sin tendencia lineal: la recta queda casi horizontal.'}${cuad}`;
+  }
+  /* Cambia ρ poco a poco (animado). hold: mantiene el botón elegido mientras la nube pasa por otras zonas. */
+  function nuTo(target, dur = 900, hold = true, done) {
+    cancelAnimationFrame(NU.anim); clearTimeout(NU.anim); const from = NU.rho; NU.hold = hold;
+    const fin = () => { NU.rho = target; nuDraw(false); NU.hold = false; done && done(); };
+    if (Math.abs(from - target) < 1e-9) return fin();
+    if (quieto()) {   /* movimiento reducido: sin transición suave; en recorridos largos, saltos de 0.1 */
+      if (dur < 2000) return fin();
+      const sg = Math.sign(target - from); let v = Math.round(from * 10) / 10;
+      const tick = () => { v = Math.round((v + sg * .1) * 10) / 10; if ((target - v) * sg <= 1e-9) return fin(); NU.rho = v; nuDraw(false); NU.anim = setTimeout(tick, Math.round(dur / 20)); };
+      NU.anim = setTimeout(tick, Math.round(dur / 20)); return;
+    }
+    const t0 = performance.now();
+    const step = t => { const k = Math.min(1, (t - t0) / dur), e = k < .5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2; NU.rho = from + (target - from) * e; if (k < 1) { nuDraw(false); NU.anim = requestAnimationFrame(step); } else fin(); };
+    NU.anim = requestAnimationFrame(step);
+  }
+  function nuStop() { cancelAnimationFrame(NU.anim); clearTimeout(NU.anim); NU.hold = false; if (NU.play) { NU.play = false; nuPlayBtn(); } }
+  function nuPlayBtn() { const b = $('#nu-play'); if (b) b.innerHTML = NU.play ? '<i class="bi bi-stop-fill me-1"></i>Detener' : '<i class="bi bi-play-fill me-1"></i>Recorrer de −1 a 1'; }
+  function s3R() {
+    if (!NU.base || NU.base.length !== NU.n) nuBase();
+    nuBtns(); if (!$('#nu-mk')) nuScale(); NU.fk = ''; nuDraw(true);
+  }
+  INP.nuR = el => { nuStop(); NU.rho = +el.value / 100; nuDraw(false); };
+  INP.nuN = el => { nuStop(); NU.n = +el.value; nuBase(); nuDraw(true); };
+  ACT.nuStep = el => { nuStop(); nuTo(Math.max(-1, Math.min(1, Math.round(NU.rho * 20) / 20 + +el.dataset.v / 100)), 350, false); };
+  ACT.nuNew = () => { nuStop(); NU.seed++; nuBase(); nuDraw(true); };
+  ACT.nuK = el => { nuStop(); const c = ncOf(el.dataset.k); NU.k = c.k; if (NU.forma !== 'lin') { NU.forma = 'lin'; nuBtns(); nuDraw(true); } nuTo(c.rho); };
+  ACT.nuF = el => { nuStop(); NU.forma = el.dataset.v; if (NU.forma === 'kx') { NU.k = 'inv'; if (Math.abs(NU.rho) < .5) NU.rho = .85; } nuBtns(); nuDraw(true); };
+  ACT.nuX = el => {
+    nuStop(); const v = el.dataset.v;
+    if (v === 'kx' || v === 'cur') { NU.forma = v; nuBtns(); nuDraw(true); nuTo(.9); }
+    else { if (NU.forma !== 'lin') { NU.forma = 'lin'; nuBtns(); nuDraw(true); } nuTo(v === 'p1' ? 1 : -1); }
+  };
+  ACT.nuPlay = () => {
+    if (NU.play) return nuStop();
+    NU.play = true; nuPlayBtn(); if (NU.forma !== 'lin') { NU.forma = 'lin'; nuBtns(); nuDraw(true); }
+    nuTo(-1, 600, false, () => { if (NU.play) nuTo(1, 7000, false, () => { NU.play = false; nuPlayBtn(); }); });
+  };
   RENDERS.push(s3R);
 
   /* ===================== 4. ¿Hay relación? ===================== */
@@ -270,6 +417,12 @@ const EST_BIV = {"faithful":[[3.6,79],[1.8,54],[3.333,74],[2.283,62],[4.533,85],
 
   MOTOR.manual = () => [
     { k: 'biv', t: 'Datos bivariados', c: '#1c7ed6', def: 'Parejas de valores (x, y) obtenidas al observar dos variables en cada elemento.', thm: ['Las dos observaciones de una pareja pertenecen al <b>mismo</b> elemento: no se pueden reordenar por separado.'], f: ['(x_1, y_1),\\ (x_2, y_2),\\ \\dots,\\ (x_n, y_n)'], use: 'Organízalos en una tabla con una fila por elemento y una columna por variable.', ex: () => 'Erupción 1 del Old Faithful: (3.6 min, 79 min).' },
-    { k: 'cov', t: 'Covariación', c: '#2f9e44', def: 'Dos variables covarían si los valores de una tienden a cambiar de forma sistemática cuando cambian los de la otra.', thm: ['Dos cuantitativas → diagrama de dispersión.', 'Una cualitativa y una cuantitativa → gráficas de puntos o de caja por grupo; se comparan las medias.', 'Dos cualitativas → tabla de contingencia y barras con subdivisiones; se comparan porcentajes.', 'Covariación no implica causalidad.'], f: [], use: 'Elige la gráfica según el tipo de variables y describe sentido, forma e intensidad.', ex: () => 'Peso del auto y rendimiento: relación negativa y fuerte (r ≈ −0.87).' }
+    { k: 'cov', t: 'Covariación', c: '#2f9e44', def: 'Dos variables covarían si los valores de una tienden a cambiar de forma sistemática cuando cambian los de la otra.', thm: ['Dos cuantitativas → diagrama de dispersión.', 'Una cualitativa y una cuantitativa → gráficas de puntos o de caja por grupo; se comparan las medias.', 'Dos cualitativas → tabla de contingencia y barras con subdivisiones; se comparan porcentajes.', 'Covariación no implica causalidad.'], f: [], use: 'Elige la gráfica según el tipo de variables y describe sentido, forma e intensidad.', ex: () => 'Peso del auto y rendimiento: relación negativa y fuerte (r ≈ −0.87).' },
+    { k: 'int', t: 'Sentido e intensidad (r)', c: '#7048e8', def: 'El coeficiente de correlación de Pearson $r$ resume el <b>sentido</b> y la <b>intensidad</b> de la relación <b>lineal</b> entre dos variables cuantitativas. Siempre está entre −1 y 1.',
+      thm: ['$r > 0$: correlación <b>directa</b> (positiva): cuando una aumenta, la otra tiende a aumentar.', '$r < 0$: correlación <b>inversa</b> (negativa): cuando una aumenta, la otra tiende a disminuir.',
+        '$r = 1$ o $r = -1$: correlación perfecta; todos los puntos están sobre una recta.', '$r = 0$: no hay correlación lineal, aunque puede haber una relación curva. Siempre mira la gráfica.',
+        'Escala de Hinkle, Wiersma y Jurs (2003), citada por Mukaka (2012), para $|r|$: 0–0.30 despreciable · 0.30–0.50 baja (débil) · 0.50–0.70 moderada · 0.70–0.90 alta (fuerte) · 0.90–1 muy alta (muy fuerte).',
+        '«Inversamente proporcional» ($y = \\frac{k}{x}$) es una relación inversa <b>no lineal</b>: $r$ es negativo, pero no llega a −1.'],
+      f: ['-1 \\le r \\le 1'], use: 'Primero mira la gráfica (forma); después el signo de $r$ (sentido) y su valor absoluto (intensidad).', ex: () => 'Peso y rendimiento de 32 autos: r = −0.87, inversa y fuerte; duración y espera del Old Faithful: r = 0.90, directa y muy fuerte.' }
   ];
 })();

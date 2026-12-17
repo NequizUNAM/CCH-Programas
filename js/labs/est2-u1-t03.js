@@ -15,7 +15,7 @@
       ctx: '<b>Distancia al centro</b> (cm) de un punto elegido al azar dentro de un círculo de radio 10 cm. Hay más área lejos del centro, por eso la densidad crece: f(r) = 2r/R².', fig: 'trapecio' }
   ];
   var S = { m: 0, a: 2, b: 5, timer: null };
-  var r4 = function (v) { return X.f(v, 4); };
+  var r4 = function (v) { return X.r(v); };   /* Regla 10.2: resultados a 2 decimales */
 
   function trap(md, a, b) { var fa = md.f(a), fb = md.f(b); return { fa: fa, fb: fb, A: (b - a) * (fa + fb) / 2 }; }
   function pasos(md, a, b, P) {

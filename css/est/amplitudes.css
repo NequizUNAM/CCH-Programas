@@ -167,12 +167,12 @@
     .col-legend { display:flex; flex-wrap:wrap; gap:.4rem .8rem; font-size:.82rem; margin:.6rem 0 0; }
     .col-legend span { display:inline-flex; align-items:center; gap:.35rem; } .col-legend i { width:14px; height:14px; border-radius:4px; display:inline-block; }
     /* Tarjetas de resultado */
-    .tile { cursor:pointer; border:2px solid var(--c); border-radius:16px; background:#fff; padding:.8rem 1rem; text-align:center; transition:transform .25s, box-shadow .25s, background .25s; height:100%; position:relative; overflow:hidden; }
+    .tile { cursor:pointer; border:2px solid var(--c); border-radius:16px; background:#fff; padding:1rem; text-align:center; transition:transform .25s, box-shadow .25s, background .25s; height:100%; min-height:120px; position:relative; overflow:hidden; }
     .tile:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
     .tile.on { background:var(--c); color:#fff; transform:translateY(-4px); box-shadow:0 10px 26px color-mix(in srgb,var(--c) 45%,transparent); }
     .tile .tl { font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; opacity:.85; }
-    .tile .tv { font-family:'Courier New',monospace; font-weight:800; font-size:1.7rem; line-height:1.2; }
-    .tile .ts { font-size:.78rem; opacity:.8; }
+    .tile .tv { font-family:'Courier New',monospace; font-weight:800; font-size:2rem; line-height:1.2; }
+    .tile .ts { font-size:1.2rem; font-weight:700; line-height:1.2; opacity:.9; }
     .tile .cx { font-size:1em; }
     .tile::after { content:''; position:absolute; left:0; bottom:0; height:5px; width:100%; background:var(--c); transform:scaleX(0); transform-origin:left; animation:tileBar 1s .2s forwards; } .tile.on::after { background:rgba(255,255,255,.5); }
     @keyframes tileBar { to { transform:scaleX(1); } }
@@ -229,7 +229,7 @@
     .freq-table tr.r-sel td:first-child { box-shadow:inset 5px 0 0 #0ca678; font-weight:800; }
     .freq-table td.cl-n { cursor:pointer; } .freq-table td.cl-n:hover { background:#e6fcf5; }
     .freq-table td.cb-i { background:rgba(12,166,120,.10); }
-    .tile .tv { font-size:1.7rem; }
+    .tile .tv { font-size:2rem; }
     /* Ejercicios */
     .ex-card { border:2px solid #e2e8f0; border-radius:18px; background:#fff; margin-bottom:1.4rem; overflow:hidden; box-shadow:var(--shadow-sm); animation:pop .5s both; }
     .ex-head { background:#f8f9ff; border-bottom:2px solid #e2e8f0; padding:.7rem 1rem; display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; }

@@ -136,6 +136,10 @@ Estilos globales en `css/main.css`: `a` azul `#1565C0` con `.mx-abc-badge--a`, `
 
 Para resaltar un valor dinámico dentro de texto o junto a una expresión KaTeX, se debe usar un `<span class="badge mx-value-badge mx-value-badge--angle" aria-label="Ángulo A: 36.87 grados">36.87°</span>`. La apariencia reutiliza la insignia de Bootstrap y el azul de `A`; el contenido visible incluye el valor y su unidad, mientras `aria-label` explica qué representa. Actualizar ambos al cambiar el dato. No aplicar estilos a clases internas de KaTeX como `.mord`: envolver el valor con la clase semántica correspondiente. Para magnitudes similares, usar `.mx-value-badge` con modificadores por tipo y colores coherentes con su significado.
 
+### 9.3 Actividades y ejercicios colapsados
+
+Las actividades y ejercicios autocontenidos para que el estudiante los intente deben iniciar colapsados y abrirse al activar un botón accesible. Usar la leyenda **«Actividad: Inténtalo tú mismo»** para actividades y **«Ejercicio: Inténtalo tú mismo»** para ejercicios; el botón debe indicar su estado con `aria-expanded` y asociarse al contenido mediante `aria-controls`.
+
 ## 10. Reglas de contenido por asignatura
 
 ### 10.1 Fracciones siempre apiladas
@@ -147,6 +151,58 @@ Cuando una fracción represente una operación matemática, debe mostrarse con n
 **Tablas de frecuencias (Estadística I y II):** 4 colores en negrita sobre blanco: negro `#000000` (clases, límites, marcas), azul `#1565C0` (`f_i`, `f_r`), verde `#1B7A3E` (`F_i`, `F_r`), rojo `#C62828` (sumatorias y totales).
 
 **Cibernética:** consola (`Scanner`/`System.out`) con bloque de salida esperada en Cib I (U3) y Cib II (U1–U3); `javax.swing` solo en Cib II (U4). Índice superior con claves `COD-U{u}-{nn}` (`#cod-uX-YY`). Tema oscuro `#1E1E1E` / blanco `#FFFFFF` alternando solo clases CSS en `.code-card`, sin tocar `white-space: pre;` ni `tab-size: 4;`.
+
+### 10.2 Dos decimales por defecto en los cálculos (Regla 10.2)
+
+**Regla 10.2.** En Estadística y Probabilidad I y II, todo resultado calculado se muestra **a 2 decimales por defecto**: medias, medianas, varianzas, desviaciones, `f_r`/`F_r`, cuartiles, `r`, `m`, `b`, probabilidades, errores estándar, márgenes e intervalos.
+
+1. **Un solo punto de cambio.** El generador (`tools/paginas_est.py`) escribe `<script>window.EST_DEC = 2;</script>` antes de los scripts de laboratorio. Cada formateador lee `window.EST_DEC ?? 2`:
+   - `fR()` en `motor-est.js` y `normal.js`;
+   - `EX.r()` en `extras.js`;
+   - `DEC` en `amplitudes.js`, `frecuencias.js`, `correlacion.js`, `cuartiles.js`, `probabilidad.js` y `fdp.js`.
+2. **Selector de precisión.** Donde la página tiene un selector de decimales (p. ej. `#dec` en `u1-02`), viene en «2 decimales» y el alumno puede cambiarlo.
+3. **Solo se redondea lo que se muestra.** Los cálculos internos usan el valor completo; no se encadenan redondeos.
+4. **Valores cercanos a cero.** Si un resultado no nulo saldría `0.00`, se muestran 2 cifras significativas (`0.0038`). Si es menor que 0.0001, se usa notación científica. Nunca se escribe `0.00` ni `0.0000`.
+
+**Excepciones (no se fuerzan a 2 decimales):**
+
+- **a) Datos y valores derivados de la precisión de los datos.** Límites, fronteras o límites reales, media unidad (`u/2`), marcas de clase, amplitud y rango conservan los decimales que necesitan. Por ejemplo, la frontera 7.225 con `u/2 = 0.005`. Por eso, cuando `u1-02` usa una hoja de datos, la precisión es la de los datos (`data.dec`): forzar 2 decimales en datos enteros daría fronteras falsas como 151.995.
+- **b) Tabla Z y valor p.** Los valores leídos en la tabla (Φ(z), sus complementos `1 − Φ` y el área 0→z) y el valor p conservan **4 decimales**, como en la tabla impresa. El valor p se compara con α: a 2 decimales, 0.0495 y 0.0505 se verían iguales a 0.05. Los valores críticos `z` (1.645, 1.96, 2.576) se escriben como en la tabla.
+- **c) Valor sin redondear.** Las filas «Valor sin redondear» y los intermediarios que explican un redondeo (p. ej. `R/k` exacto antes de subirlo) conservan 6 decimales, porque su propósito es mostrar de dónde sale el redondeo. La fila siguiente da el resultado a 2 decimales en rojo.
+- **d) Fracciones exactas.** En probabilidad y FDP la vista por defecto sigue siendo la fracción. El botón a/b | 0.00 muestra su decimal según esta regla.
+- **e) Productos exactos de parámetros.** Valores como `np`, `npq` o `p` se muestran sin ceros sobrantes, porque no son aproximaciones.
+
+### 10.3 Clases cerradas por defecto; la última, cerrada a abierta (Regla 10.3)
+
+**Regla 10.3.** En las tablas de datos agrupados de Estadística, las clases son **cerradas por defecto**, `[Li, Ls]`: incluyen sus dos límites. La **última clase** es **cerrada a abierta**, `[Li, Ls)`: incluye su límite inferior pero no el superior.
+
+| Clase | Notación | Contiene (datos enteros) | Fronteras reales | Amplitud |
+|---|---|---|---|---|
+| 1 | `[55, 59]` | 55 … 59 | 54.5 – 59.5 | 5 |
+| 2 | `[60, 64]` | 60 … 64 | 59.5 – 64.5 | 5 |
+| … | … | … | … | … |
+| última | `[95, 100)` | 95 … 99 | 94.5 – 99.5 | 5 |
+
+1. **Encadenado.** La clase siguiente empieza una unidad después: `Li(siguiente) = Ls + u`. Por ejemplo, `[58, 65]` va seguida de `[66, 73]`. Así ningún dato queda en dos clases ni entre dos clases.
+2. **Unidad `u`.** Es la precisión de los datos: 1 con enteros, 0.1 con un decimal, 0.01 con dos.
+3. **Amplitud.**
+   - Clase cerrada: `A = Ls − Li + u`. Con enteros, `[55, 59]` → 59 − 55 + 1 = 5; es la distancia de un `Li` al `Li` de la siguiente.
+   - Última clase, cerrada a abierta: `A = Ls − Li`, porque `Ls` no se incluye.
+4. **Fronteras reales.** Se usa la media unidad `u/2`, que vale **0.5** con datos enteros, 0.05 con un decimal y 0.005 con dos:
+   - en cualquier clase, `F_inf = Li − u/2`;
+   - en una clase cerrada, `F_sup = Ls + u/2`;
+   - en la última, cerrada a abierta, `F_sup = Ls − u/2`.
+
+   Con eso, las fronteras de clases vecinas coinciden (59.5, 64.5…) y la amplitud real `F_sup − F_inf` es igual a `A`.
+5. **Marca de clase.** `x_i = (Li + Ls)/2` en clases cerradas, por ejemplo (55 + 59)/2 = 57; en la última se toma el mayor valor que cabe, `Ls − u`. Coincide con el punto medio de las fronteras reales.
+6. **El dato mayor siempre queda dentro.** Si `A·k = R` (fracción pura), el dato mayor `X_sup` coincidiría con el límite abierto de la última clase y quedaría fuera. En ese caso la última clase se abre en `X_sup + u` y mide `A + u`. Ejemplo con datos de 55 a 100 y `k = 9`: la última clase es `[95, 101)`, que sí contiene al 100.
+7. **Notación en la recta.** Un límite incluido se marca con corchete `[ ]` y círculo relleno ●; un límite excluido, con paréntesis `( )` y círculo vacío ○. Para la desigualdad: `Li ≤ x ≤ Ls` en las cerradas y `Li ≤ x < Ls` en la última.
+8. **Implementación** (u1-02, `js/labs/est/amplitudes.js`, función `build()`). Cada fila guarda:
+   - `closed`: `false` solo en la última clase;
+   - `top`: el mayor valor que cabe en la clase;
+   - `ext`: `true` cuando la última clase se abrió en `X_sup + u`.
+
+   Las frecuencias no cambian respecto a la convención semiabierta `[Li, Ls)`, porque con datos de precisión `u` ambas contienen exactamente los mismos datos. Los ejercicios generados también usan esta convención (`20–24`, `25–29`, …, última `[45, 50)`).
 
 ## 11. Plantilla de 7 bloques por página
 
@@ -251,6 +307,8 @@ Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre 
 - Las fórmulas se escriben con el renderizador `fx` del autor (`fd` en bloque, `fi` en línea, `math(el)`). Acepta solo una parte de TeX: no reconoce, por ejemplo, `\underbrace`.
 - Fracciones siempre apiladas.
 - Las probabilidades muy pequeñas van en notación científica (`sci`), nunca como 0.0000.
+- Decimales: se aplica la **Regla 10.2** (2 decimales por defecto con `fR`/`EX.r`/`DEC` y `window.EST_DEC`). La Tabla Z y el valor p usan `f4`.
+- Clases de datos agrupados: se aplica la **Regla 10.3** (cerradas `[Li, Ls]`; la última, cerrada a abierta `[Li, Ls)`; fronteras con `u/2`).
 
 **Funciones de `motor-est.js`**
 

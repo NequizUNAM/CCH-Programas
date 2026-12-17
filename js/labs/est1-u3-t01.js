@@ -31,7 +31,7 @@
     var yp = 8 + (H - B - 8) * (1 - e.p);
     return '<svg class="est-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Frecuencia relativa acumulada"><line x1="' + L + '" x2="' + (W - 6) + '" y1="' + (H - B) + '" y2="' + (H - B) + '" stroke="#334155"/><line x1="' + L + '" x2="' + L + '" y1="8" y2="' + (H - B) + '" stroke="#334155"/>'
       + [0, .5, 1].map(function (v) { var y = 8 + (H - B - 8) * (1 - v); return '<text x="' + (L - 5) + '" y="' + (y + 4) + '" text-anchor="end" font-size="10" fill="#64748b">' + v + '</text>'; }).join('')
-      + '<line x1="' + L + '" x2="' + (W - 6) + '" y1="' + yp + '" y2="' + yp + '" stroke="#e03131" stroke-dasharray="5 4"/><text x="' + (W - 8) + '" y="' + (yp - 4) + '" text-anchor="end" font-size="10.5" font-weight="800" fill="#e03131">p = ' + X.f(e.p, 3) + '</text>'
+      + '<line x1="' + L + '" x2="' + (W - 6) + '" y1="' + yp + '" y2="' + yp + '" stroke="#e03131" stroke-dasharray="5 4"/><text x="' + (W - 8) + '" y="' + (yp - 4) + '" text-anchor="end" font-size="10.5" font-weight="800" fill="#e03131">p = ' + X.r(e.p) + '</text>'
       + (n ? '<polyline points="' + pts.map(function (p) { return p.join(','); }).join(' ') + '" fill="none" stroke="' + e.c + '" stroke-width="2.4" stroke-linejoin="round"/>' : '')
       + '<text x="' + ((W + L) / 2) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="10" fill="#64748b">repeticiones (n = ' + n + ')</text></svg>';
   }
@@ -42,7 +42,7 @@
       + '<div class="mt-2 d-flex flex-wrap gap-1" aria-label="Historial">' + hist.slice(-40).map(function (v) { return '<span class="badge rounded-pill" style="background:' + X.pastel(e.res.indexOf(v)) + ';color:#0f172a">' + v + '</span>'; }).join('') + (n > 40 ? '<span class="small text-muted">… (' + n + ' en total)</span>' : '') + '</div>';
     if (e.al) {
       var k = hist.filter(function (v) { return v === e.ev; }).length;
-      $('#ad-exp').innerHTML = '<div class="viz-card">' + linea(e) + '</div><div class="small mt-2"><span class="badge text-bg-primary">Aleatorio</span> No se puede saber qué saldrá, pero la frecuencia relativa de «' + e.evt + '» = ' + k + '/' + n + (n ? ' = <b style="color:#e03131">' + X.f(k / n, 3) + '</b>' : '') + ' se acerca a ' + X.fi(e.pt) + ' cuando n crece (ley de los grandes números).</div>';
+      $('#ad-exp').innerHTML = '<div class="viz-card">' + linea(e) + '</div><div class="small mt-2"><span class="badge text-bg-primary">Aleatorio</span> No se puede saber qué saldrá, pero la frecuencia relativa de «' + e.evt + '» = ' + k + '/' + n + (n ? ' = <b style="color:#e03131">' + X.r(k / n) + '</b>' : '') + ' se acerca a ' + X.fi(e.pt) + ' cuando n crece (ley de los grandes números).</div>';
     } else {
       $('#ad-exp').innerHTML = '<div class="tip-box s-ok small"><span class="badge text-bg-success">Determinista</span> ' + (n ? 'Repetiste el experimento <b>' + n + '</b> ' + (n === 1 ? 'vez' : 'veces') + ' y el resultado fue <b>siempre el mismo</b>. ' : '') + e.nota + '</div>';
     }

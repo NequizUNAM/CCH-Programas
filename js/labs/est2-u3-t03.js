@@ -58,11 +58,11 @@
   const graf = (r, t) => campana({ mu: 0, sd: 1, reg: regiones(t, r.zc), z: false, dec: 0, et: 'z (suponiendo H₀ cierta)', marcas: [[r.z, `z = ${nf(r.z.toFixed(2))}`, r.rej ? '#e03131' : '#2f9e44']] });
   function hMedia(m0, t, x, s, n, a, ctx) {
     const se = s / Math.sqrt(n);
-    return contraste({ par: '\\mu', v0: m0, t, a, z: (x - m0) / se, datos: `μ₀ = ${m0}, x̄ = ${x}, σ = ${s}, n = ${n}. ${n >= 30 ? 'n ≥ 30: por el TLC se usa z.' : '<b style="color:#e03131">n &lt; 30: se requiere población normal con σ conocida.</b>'}`, seTex: `\\frac{\\sigma}{\\sqrt{n}} = \\frac{${s}}{\\sqrt{${n}}} = ${g4(se)}`, zTex: `z = \\frac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{n}} = \\frac{${x} - ${m0}}{${g4(se)}}`, ctx });
+    return contraste({ par: '\\mu', v0: m0, t, a, z: (x - m0) / se, datos: `μ₀ = ${m0}, x̄ = ${x}, σ = ${s}, n = ${n}. ${n >= 30 ? 'n ≥ 30: por el TLC se usa z.' : '<b style="color:#e03131">n &lt; 30: se requiere población normal con σ conocida.</b>'}`, seTex: `\\frac{\\sigma}{\\sqrt{n}} = \\frac{${s}}{\\sqrt{${n}}} = ${fR(se)}`, zTex: `z = \\frac{\\bar{x} - \\mu_0}{\\sigma / \\sqrt{n}} = \\frac{${x} - ${m0}}{${fR(se)}}`, ctx });
   }
   function hProp(p0, t, x, n, a, ctx) {
     const ph = x / n, q0 = 1 - p0, se = Math.sqrt(p0 * q0 / n), ok = n * p0 >= 5 && n * q0 >= 5;
-    return contraste({ par: 'p', v0: p0, t, a, z: (ph - p0) / se, datos: `p₀ = ${p0}, x = ${x}, n = ${n} → p̂ = ${x}/${n} = ${g4(ph)}. np₀ = ${g4(n * p0)}, nq₀ = ${g4(n * q0)} ${ok ? '≥ 5 ✓' : '<b style="color:#e03131">(no cumplen ≥ 5)</b>'}.`, seTex: `\\sqrt{\\frac{p_0 q_0}{n}} = \\sqrt{\\frac{${p0} \\cdot ${g4(q0)}}{${n}}} = ${g4(se)}`, zTex: `z = \\frac{\\hat{p} - p_0}{\\sqrt{p_0 q_0 / n}} = \\frac{${g4(ph)} - ${p0}}{${g4(se)}}`, ctx });
+    return contraste({ par: 'p', v0: p0, t, a, z: (ph - p0) / se, datos: `p₀ = ${p0}, x = ${x}, n = ${n} → p̂ = ${x}/${n} = ${g4(ph)}. np₀ = ${g4(n * p0)}, nq₀ = ${g4(n * q0)} ${ok ? '≥ 5 ✓' : '<b style="color:#e03131">(no cumplen ≥ 5)</b>'}.`, seTex: `\\sqrt{\\frac{p_0 q_0}{n}} = \\sqrt{\\frac{${p0} \\cdot ${g4(q0)}}{${n}}} = ${fR(se)}`, zTex: `z = \\frac{\\hat{p} - p_0}{\\sqrt{p_0 q_0 / n}} = \\frac{${g4(ph)} - ${p0}}{${fR(se)}}`, ctx });
   }
   function s3R() {
     const t = $('#hm-t').value, r = hMedia(+$('#hm-m').value, t, +$('#hm-x').value, Math.abs(+$('#hm-s').value) || 1, Math.max(2, Math.round(+$('#hm-n').value) || 2), +$('#hm-a').value, $('#hm-u').value.trim() || 'la media');

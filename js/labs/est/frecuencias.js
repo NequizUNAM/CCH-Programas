@@ -5,6 +5,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
     const T = String.raw;
     const fmt = (x, d = 4) => isFinite(x) ? String(+x.toFixed(d)) : '—';
+    const DEC = window.EST_DEC ?? 2;   /* Regla 10.2: resultados a 2 decimales; fmt sin decimales conserva la precisión de los datos */
     const r10 = x => Math.round(x * 1e10) / 1e10;
     /*FX*/
     /* ---- Renderizador estilo calculadora: convierte la notación de fórmulas a HTML (fracciones apiladas, √ con vinculum, exponentes elevados) ---- */
@@ -357,18 +358,18 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
           fi: reg(`${t}: frecuencia`, [['Datos que cumplen ' + cond, `<div class="mem">${r.mem.map(v => `<span>${f(v)}</span>`).join('') || '(ninguno)'}</div>`, 'html'], ['Se cuentan', T`f_i = ${r.fi}`, 'res'], R ? 'Las fronteras no cambian cuántos datos caen en cada clase.' : ''].filter(Boolean), CL.fi),
           xi: reg(`${t}: marca de clase`, mid, CL.xi),
           xifi: reg(`${t}: xi · fi`, [['Marca de clase por frecuencia', T`x_i \cdot f_i = ${f(r.x)} \cdot ${r.fi} = ${f(r.xifi)}`, 'res'], R ? 'Sin fronteras: ' + f(r.xi) + ' · ' + r.fi + ' = ' + f(r.xifi0) : ''].filter(Boolean), CL.xi),
-          fr: reg(`${t}: frecuencia relativa`, [['Frecuencia entre el total', T`f_r = \frac{f_i}{n} = \frac{${r.fi}}{${s.n}} = ${f(r.fr, 6)}`], ['Como porcentaje', T`${f(r.fr, 6)} \cdot 100 = ${f(r.fr * 100, 2)}\,\%`, 'res']], CL.fi),
-          frPct: reg(`${t}: frecuencia relativa %`, [['Frecuencia relativa por 100', T`f_r\% = f_r \cdot 100 = ${f(r.fr, 6)} \cdot 100 = ${f(r.frPct, 2)}\,\%`, 'res']], CL.fi),
+          fr: reg(`${t}: frecuencia relativa`, [['Frecuencia entre el total', T`f_r = \frac{f_i}{n} = \frac{${r.fi}}{${s.n}} = ${f(r.fr, DEC)}`], ['Como porcentaje', T`${f(r.fr, DEC)} \cdot 100 = ${f(r.fr * 100, 2)}\,\%`, 'res']], CL.fi),
+          frPct: reg(`${t}: frecuencia relativa %`, [['Frecuencia relativa por 100', T`f_r\% = f_r \cdot 100 = ${f(r.fr, DEC)} \cdot 100 = ${f(r.frPct, 2)}\,\%`, 'res']], CL.fi),
           fa: reg(`${t}: frecuencia acumulada`, [['Acumulada anterior + frecuencia de la clase', j ? T`Fa = ${r.faPrev} + ${r.fi} = ${r.Fa}` : T`Fa = f_1 = ${r.Fa}`, 'res']], CL.fa),
-          Fr: reg(`${t}: frecuencia relativa acumulada`, [['Acumulada entre n', T`Fr_j = \frac{Fa_j}{n} = \frac{${r.Fa}}{${s.n}} = ${f(r.Fr, 6)}`, 'res'], ['También es la suma de las fr hasta esta clase', T`Fr_j = \sum_{i \le j} f_{r_i} = ${sumList(s.rows.slice(0, j + 1), q => f(q.fr, 3))} = ${f(r.Fr, 4)}`]], CL.fa),
-          FrPct: reg(`${t}: frecuencia relativa acumulada %`, [['Relativa acumulada por 100', T`Fr\% = Fr_j \cdot 100 = ${f(r.Fr, 6)} \cdot 100 = ${f(r.FrPct, 2)}\,\%`, 'res']], CL.fa)
+          Fr: reg(`${t}: frecuencia relativa acumulada`, [['Acumulada entre n', T`Fr_j = \frac{Fa_j}{n} = \frac{${r.Fa}}{${s.n}} = ${f(r.Fr, DEC)}`, 'res'], ['También es la suma de las fr hasta esta clase', T`Fr_j = \sum_{i \le j} f_{r_i} = ${sumList(s.rows.slice(0, j + 1), q => f(q.fr, DEC))} = ${f(r.Fr, DEC)}`]], CL.fa),
+          FrPct: reg(`${t}: frecuencia relativa acumulada %`, [['Relativa acumulada por 100', T`Fr\% = Fr_j \cdot 100 = ${f(r.Fr, DEC)} \cdot 100 = ${f(r.FrPct, 2)}\,\%`, 'res']], CL.fa)
         };
       });
       const rs = s.rows, all = f => sumList(rs, f);
       RP.tot = {
         fi: reg('Suma de frecuencias', [['Todas las clases', T`\sum f_i = ${all(r => r.fi)} = ${s.n}`, 'res'], 'Debe ser igual al tamaño de la muestra n.'], CL.fi),
         xf: reg('Suma de xi · fi', [['Se suman todos los productos', T`\sum x_i f_i = ${all(r => f(r.xifi))} = ${f(s.sxf)}`, 'res'], s.real ? 'Sin fronteras: ' + f(s.sxf0) + '.' : 'Este total es el numerador de la media.'], CL.mean),
-        fr: reg('Suma de frecuencias relativas', [['Todas deben sumar 1', T`\sum f_r = ${all(r => f(r.fr, 3))} = ${f(rs.reduce((a, r) => a + r.fr, 0), 4)}`, 'res']], CL.fi),
+        fr: reg('Suma de frecuencias relativas', [['Todas deben sumar 1', T`\sum f_r = ${all(r => f(r.fr, DEC))} = ${f(rs.reduce((a, r) => a + r.fr, 0), 4)}`, 'res']], CL.fi),
         frPct: reg('Suma de frecuencias relativas %', [['Todas deben sumar 100 %', T`\sum f_r\% = ${all(r => f(r.frPct, 2))} = ${f(rs.reduce((a, r) => a + r.frPct, 0), 2)}\,\%`, 'res']], CL.fi),
         Fr: reg('Relativa acumulada final', [['Última clase: Fa = n', T`Fr_k = \frac{Fa_k}{n} = \frac{${s.n}}{${s.n}} = 1`, 'res']], CL.fa),
         FrPct: reg('Relativa acumulada final %', [['Última clase', T`Fr\%_k = Fr_k \cdot 100 = 1 \cdot 100 = 100\,\%`, 'res']], CL.fa)
@@ -402,7 +403,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         ${td(RP[j].fa, r.Fa, 'c-fa')}
         ${td(RP[j].Fr, f(r.Fr))}
         ${td(RP[j].FrPct, f(r.FrPct, 2) + ' %')}</tr>`).join('');
-      $('#tbl tfoot').innerHTML = `<tr><td colspan="2">Total</td>${td(RP.tot.fi, s.n)}<td>—</td>${td(RP.tot.xf, `${f(s.sxf)}${old(f(s.sxf0))}`, R ? 'chg' : '')}${td(RP.tot.fr, f(s.rows.reduce((a, r) => a + r.fr, 0), 4))}${td(RP.tot.frPct, f(s.rows.reduce((a, r) => a + r.frPct, 0), 2) + ' %')}<td>${s.n}</td>${td(RP.tot.Fr, f(s.rows[s.k - 1].Fr, 4))}${td(RP.tot.FrPct, f(s.rows[s.k - 1].FrPct, 2) + ' %')}</tr>`;
+      $('#tbl tfoot').innerHTML = `<tr><td colspan="2">Total</td>${td(RP.tot.fi, s.n)}<td>—</td>${td(RP.tot.xf, `${f(s.sxf)}${old(f(s.sxf0))}`, R ? 'chg' : '')}${td(RP.tot.fr, f(s.rows.reduce((a, r) => a + r.fr, 0), 4))}${td(RP.tot.frPct, f(s.rows.reduce((a, r) => a + r.frPct, 0), 2) + ' %')}<td>${s.n}</td>${td(RP.tot.Fr, f(s.rows[s.k - 1].Fr, DEC))}${td(RP.tot.FrPct, f(s.rows[s.k - 1].FrPct, 2) + ' %')}</tr>`;
       $$('#tbl tbody tr').forEach(tr => { tr.onmouseenter = () => setHover(+tr.dataset.j); tr.onmouseleave = () => setHover(-1); });
       const t = $('#tbl'); t.classList.remove('anim'); if (ANIM) { void t.offsetWidth; t.classList.add('anim'); } ANIM = false;
     }
@@ -441,7 +442,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       const nId = reg('Tamaño de la muestra', [['Suma de todas las frecuencias', T`n = \sum f_i = ${s.n}`, 'res']], CL.n);
       // MEDIA
       const sId = reg('Numerador: suma de productos', [['Suma de todos los xi · fi', T`\sum x_i f_i = ${sumList(s.rows, r => f(r.xifi))} = ${f(s.sxf)}`, 'res'], s.real ? 'Con las marcas reales xi.' : ''].filter(Boolean), CL.mean);
-      const mId = reg('Resultado de la media', [['Suma entre n', T`\bar{x} = \frac{${f(s.sxf)}}{${s.n}} = ${f(s.mean, 6)}`, 'res'], ['Referencia: datos sin agrupar', T`\bar{x} = ${f(s.raw.mean, 6)}`], ['Diferencia', T`|${f(s.mean, 4)} - ${f(s.raw.mean, 4)}| = ${f(Math.abs(s.mean - s.raw.mean), 4)}`]], CL.mean);
+      const mId = reg('Resultado de la media', [['Suma entre n', T`\bar{x} = \frac{${f(s.sxf)}}{${s.n}} = ${f(s.mean, DEC)}`, 'res'], ['Referencia: datos sin agrupar', T`\bar{x} = ${f(s.raw.mean, DEC)}`], ['Diferencia', T`|${f(s.mean, DEC)} - ${f(s.raw.mean, DEC)}| = ${f(Math.abs(s.mean - s.raw.mean), DEC)}`]], CL.mean);
       const terms = s.rows.map((r, j) => pp(RP[j].xifi, T`(${K(CL.xi, f(r.x))})(${K(CL.fi, r.fi)})`));
       const tx = terms.length > 6 ? [...terms.slice(0, 3), '\\cdots', terms[terms.length - 1]] : terms;
       measure('#m-mean', CL.mean, 'bi-graph-up', 'Media', 'mean',
@@ -455,12 +456,12 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       const pFm = reg('Frecuencia de la clase mediana', [['Se lee en la tabla', T`f_{med} = f_{${r.j + 1}} = ${r.fi}`, 'res']], CL.fmed);
       const pLi = reg('Li de la clase mediana', rLi(r), CL.Li), pC = reg('Tamaño de la clase', rW(r), CL.c);
       const q = (s.half - r.faPrev) / r.fi;
-      const pRes = reg('Resultado de la mediana', [['Numerador', T`\frac{n}{2} - Fa_{j-1} = ${f(s.half)} - ${r.faPrev} = ${f(s.half - r.faPrev)}`], ['Se divide entre f_med', T`\frac{${f(s.half - r.faPrev)}}{${r.fi}} = ${f(q, 6)}`], ['Se multiplica por c', T`${f(q, 6)} \cdot ${f(r.w)} = ${f(q * r.w, 6)}`], ['Se suma Li', T`\tilde{x} = ${f(r.L)} + ${f(q * r.w, 6)} = ${f(s.median, 6)}`, 'res'], ['Referencia: datos sin agrupar', T`\tilde{x} = ${f(s.raw.median, 6)}`]], CL.med);
+      const pRes = reg('Resultado de la mediana', [['Numerador', T`\frac{n}{2} - Fa_{j-1} = ${f(s.half)} - ${r.faPrev} = ${f(s.half - r.faPrev)}`], ['Se divide entre f_med', T`\frac{${f(s.half - r.faPrev)}}{${r.fi}} = ${f(q, DEC)}`], ['Se multiplica por c', T`${f(q, DEC)} \cdot ${f(r.w)} = ${f(q * r.w, DEC)}`], ['Se suma Li', T`\tilde{x} = ${f(r.L)} + ${f(q * r.w, DEC)} = ${f(s.median, DEC)}`, 'res'], ['Referencia: datos sin agrupar', T`\tilde{x} = ${f(s.raw.median, DEC)}`]], CL.med);
       measure('#m-med', CL.med, 'bi-distribute-vertical', 'Mediana', 'med',
         use(CL.fmed, `<strong>1) Posición:</strong> $n/2 = ${s.n}/2 = ${f(s.half)}$. La primera frecuencia acumulada ≥ ${f(s.half)} es <strong>Fa = ${r.Fa}</strong>, en la <strong>clase ${r.j + 1}</strong> (${lbl(r)}).`) +
         use(CL.Li, `<strong>2) De esa clase tomamos:</strong> ${chip(CL.Li, '$L_i = ' + f(r.L) + '$')} ${chip(CL.fmed, '$f_{med} = ' + r.fi + '$')} y de la anterior ${chip(CL.fa, '$Fa_{j-1} = ' + r.faPrev + '$')} ${chip(CL.c, '$c = ' + f(r.w) + '$')}`) +
         `<div class="small fw-bold text-muted">Sustitución <span class="fw-normal">(toca los números)</span></div>${fd(T`\tilde{x} = ${pp(pLi, K(CL.Li, f(r.L)))} + \left( \frac{\frac{${pp(nId, K(CL.n, s.n))}}{2} - ${pp(pFa, K(CL.fa, r.faPrev))}}{${pp(pFm, K(CL.fmed, r.fi))}} \right) ${pp(pC, K(CL.c, f(r.w)))}`)}
-        ${fd(T`= ${f(r.L)} + \left( \frac{${pp(pPos, f(s.half - r.faPrev))}}{${r.fi}} \right) ${f(r.w)} = ${f(r.L)} + ${f(q, 4)} \cdot ${f(r.w)}`)}`,
+        ${fd(T`= ${f(r.L)} + \left( \frac{${pp(pPos, f(s.half - r.faPrev))}}{${r.fi}} \right) ${f(r.w)} = ${f(r.L)} + ${f(q, DEC)} \cdot ${f(r.w)}`)}`,
         T`\tilde{x} = ${pp(pRes, f(s.median))}`, 'med', cmpOf('median', f));
       // MODA
       const o = s.rows[s.oi];
@@ -468,7 +469,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       const pD1 = reg('Δ₁', [['Frecuencia modal − anterior', T`\Delta_1 = ${o.fi} - ${s.fprev} = ${s.d1}`, 'res'], o.j ? '' : 'No hay clase anterior: se toma 0.'].filter(Boolean), CL.d1);
       const pD2 = reg('Δ₂', [['Frecuencia modal − posterior', T`\Delta_2 = ${o.fi} - ${s.fnext} = ${s.d2}`, 'res'], o.j < s.k - 1 ? '' : 'No hay clase posterior: se toma 0.'].filter(Boolean), CL.d2);
       const pLi2 = reg('Li de la clase modal', rLi(o), CL.Li), pC2 = reg('Tamaño de la clase', rW(o), CL.c);
-      const pRes2 = isNaN(s.mode) ? reg('Moda indeterminada', ['Δ₁ + Δ₂ = 0: no se puede dividir.'], CL.mode) : reg('Resultado de la moda', [['Cociente de excesos', T`\frac{\Delta_1}{\Delta_1 + \Delta_2} = \frac{${s.d1}}{${s.d1 + s.d2}} = ${f(s.d1 / (s.d1 + s.d2), 6)}`], ['Se multiplica por c', T`${f(s.d1 / (s.d1 + s.d2), 6)} \cdot ${f(o.w)} = ${f(s.d1 / (s.d1 + s.d2) * o.w, 6)}`], ['Se suma Li', T`\hat{x} = ${f(o.L)} + ${f(s.d1 / (s.d1 + s.d2) * o.w, 6)} = ${f(s.mode, 6)}`, 'res'], ['Referencia: datos sin agrupar', s.raw.modes.length ? T`\text{moda} = ${s.raw.modes.join(', ')}` : '<em>Sin moda</em> (ningún dato se repite)']], CL.mode);
+      const pRes2 = isNaN(s.mode) ? reg('Moda indeterminada', ['Δ₁ + Δ₂ = 0: no se puede dividir.'], CL.mode) : reg('Resultado de la moda', [['Cociente de excesos', T`\frac{\Delta_1}{\Delta_1 + \Delta_2} = \frac{${s.d1}}{${s.d1 + s.d2}} = ${f(s.d1 / (s.d1 + s.d2), DEC)}`], ['Se multiplica por c', T`${f(s.d1 / (s.d1 + s.d2), DEC)} \cdot ${f(o.w)} = ${f(s.d1 / (s.d1 + s.d2) * o.w, DEC)}`], ['Se suma Li', T`\hat{x} = ${f(o.L)} + ${f(s.d1 / (s.d1 + s.d2) * o.w, DEC)} = ${f(s.mode, DEC)}`, 'res'], ['Referencia: datos sin agrupar', s.raw.modes.length ? T`\text{moda} = ${s.raw.modes.join(', ')}` : '<em>Sin moda</em> (ningún dato se repite)']], CL.mode);
       measure('#m-mode', CL.mode, 'bi-bar-chart-fill', 'Moda', 'mode',
         use(CL.mode, `<strong>1) Clase modal:</strong> la de mayor frecuencia, <strong>${o.fi}</strong>, es la <strong>clase ${o.j + 1}</strong> (${lbl(o)}).${s.modals.length > 1 ? ` <span class="text-danger">Hay ${s.modals.length} clases empatadas (multimodal); se usa la primera.</span>` : ''}`) +
         use(CL.d1, `<strong>2) Excesos:</strong> ${chip(CL.d1, '$\\Delta_1 = ' + o.fi + ' - ' + s.fprev + ' = ' + s.d1 + '$')} ${chip(CL.d2, '$\\Delta_2 = ' + o.fi + ' - ' + s.fnext + ' = ' + s.d2 + '$')} ${chip(CL.Li, '$L_i = ' + f(o.L) + '$')} ${chip(CL.c, '$c = ' + f(o.w) + '$')}<br><span class="text-muted">Anterior: ${o.j ? 'f = ' + s.fprev : 'no existe → 0'} · Posterior: ${o.j < s.k - 1 ? 'f = ' + s.fnext : 'no existe → 0'}</span>`) +
@@ -642,7 +643,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       const data = parseData($('#data').value);
       if (data.length >= 2) {
         const kS = sturgesK(data.length), lg = Math.log10(data.length), kr = Math.max(2, Math.round(kS)), f = fmt;
-        const id = reg('Regla de Sturges', [['Logaritmo base 10 de n', T`\log_{10}(${data.length}) = ${f(lg, 4)}`], ['Se multiplica por 3.322', T`3.322 \cdot ${f(lg, 4)} = ${f(3.322 * lg, 4)}`], ['Se suma 1', T`1 + ${f(3.322 * lg, 4)} = ${f(kS, 4)}`], ['Se redondea al entero más cercano', T`k \approx ${kr}`, 'res']], '#0c8599');
+        const id = reg('Regla de Sturges', [['Logaritmo base 10 de n', T`\log_{10}(${data.length}) = ${f(lg, DEC)}`], ['Se multiplica por 3.322', T`3.322 \cdot ${f(lg, DEC)} = ${f(3.322 * lg, DEC)}`], ['Se suma 1', T`1 + ${f(3.322 * lg, DEC)} = ${f(kS, DEC)}`], ['Se redondea al entero más cercano', T`k \approx ${kr}`, 'res']], '#0c8599');
         $('#sturges-live').innerHTML = fi(T`k = 1 + 3.322 \, \log_{10}(${data.length}) = ${pp(id, f(kS, 2))} \approx \mathbf{${kr}}`);
       } else $('#sturges-live').textContent = 'Escribe datos para calcular.';
       const o = { k: +k.value, d: +$('#dec').value, manual: $('#manual').checked, cm: +$('#c-manual').value };

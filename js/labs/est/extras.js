@@ -6,8 +6,11 @@
   var esc = function (s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   /* número sin ceros sobrantes; d decimales como máximo */
   var f = function (x, d) { if (!isFinite(x)) return '—'; var s = String(+(+x).toFixed(d === undefined ? 4 : d)); return s === '-0' ? '0' : s; };
+  /* Regla 10.2: resultado a EST_DEC decimales (2 por defecto); si saldría 0.00 usa 2 cifras significativas. f() sin d conserva la precisión de los datos */
+  var DEC = window.EST_DEC == null ? 2 : window.EST_DEC;
+  var r = function (x) { if (!isFinite(x)) return '—'; x = +x; var s = x.toFixed(DEC); if (+s === 0 && x !== 0) return String(+x.toPrecision(2)); return /^-0\.?0*$/.test(s) ? s.slice(1) : s; };
   window.EX = {
-    reduce: reduce, esc: esc, f: f,
+    reduce: reduce, esc: esc, f: f, r: r, dec: DEC,
     nums: function (t) { return String(t).split(/[,;\s]+/).map(function (s) { return parseFloat(s.replace(',', '.')); }).filter(isFinite); },
     cats: function (t) { return String(t).split(/[,;\n]+/).map(function (s) { return s.trim(); }).filter(Boolean); },
     /* paso con su tipo: d datos · f fórmula · c cálculo · v comprobación · r respuesta */

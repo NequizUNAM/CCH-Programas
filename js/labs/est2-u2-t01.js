@@ -41,10 +41,10 @@
     $('#mu-nv').textContent = S2.n; const r = $('[data-in="muN"]'); r.max = P.rep ? 10 : P.vals.length - 1; r.value = S2.n;
     $('#mu-pob').innerHTML = `${P.desc}<div class="mt-1">${P.vals.map((v, i) => `<span class="badge rounded-pill text-bg-light border me-1">${P.nom ? P.nom[i] + ': ' : ''}${v}</span>`).join('')}</div><div class="small mt-1"><b>Parámetros:</b> μ = ${g4(mu)}, σ = ${g4(sg)}, p (${P.et}) = ${g4(pp)}</div>`;
     $('#mu-tbl').innerHTML = `<thead><tr><th>#</th><th>Muestra</th><th class="hf">x̄</th><th style="background:#e8590c">p̂</th></tr></thead><tbody>` + S2.M.slice().reverse().slice(0, 40).map((m, k) => { const v = m.map(i => P.vals[i]), xb = mean(v), ph = v.filter(P.exito).length / v.length;
-      return `<tr><td>${S2.M.length - k}</td><td class="small mono">${v.map((x, j) => P.nom ? P.nom[m[j]][0] + '=' + x : x).join(', ')}</td><td class="cf">${g4(xb)}</td><td style="color:#e8590c;font-weight:700">${g4(ph)}</td></tr>`; }).join('') + '</tbody>';
+      return `<tr><td>${S2.M.length - k}</td><td class="small mono">${v.map((x, j) => P.nom ? P.nom[m[j]][0] + '=' + x : x).join(', ')}</td><td class="cf">${fR(xb)}</td><td style="color:#e8590c;font-weight:700">${g4(ph)}</td></tr>`; }).join('') + '</tbody>';
     const xs = S2.M.map(m => mean(m.map(i => P.vals[i]))), ps = S2.M.map(m => m.map(i => P.vals[i]).filter(P.exito).length / m.length);
-    $('#mu-kpi').innerHTML = kpi('Muestras', S2.M.length, '#334155') + (xs.length ? kpi('Promedio de x̄', g4(mean(xs)), '#e03131', 1) + kpi('Rango de x̄', `${g4(Math.min(...xs))} – ${g4(Math.max(...xs))}`, '#1c7ed6', 2) + kpi('Promedio de p̂', g4(mean(ps)), '#e8590c', 3) : '');
-    $('#mu-info').innerHTML = xs.length < 2 ? 'Cada renglón es una muestra aleatoria simple con su media y su proporción.' : `Las medias muestrales van de ${g4(Math.min(...xs))} a ${g4(Math.max(...xs))}: <b>x̄ cambia de muestra a muestra</b>, es una variable aleatoria. Su promedio (${g4(mean(xs))}) se acerca a μ = ${g4(mu)}.`;
+    $('#mu-kpi').innerHTML = kpi('Muestras', S2.M.length, '#334155') + (xs.length ? kpi('Promedio de x̄', fR(mean(xs)), '#e03131', 1) + kpi('Rango de x̄', `${g4(Math.min(...xs))} – ${g4(Math.max(...xs))}`, '#1c7ed6', 2) + kpi('Promedio de p̂', fR(mean(ps)), '#e8590c', 3) : '');
+    $('#mu-info').innerHTML = xs.length < 2 ? 'Cada renglón es una muestra aleatoria simple con su media y su proporción.' : `Las medias muestrales van de ${g4(Math.min(...xs))} a ${g4(Math.max(...xs))}: <b>x̄ cambia de muestra a muestra</b>, es una variable aleatoria. Su promedio (${fR(mean(xs))}) se acerca a μ = ${g4(mu)}.`;
   }
   ACT.muT = el => { S2.i = +el.dataset.v; S2.M = []; s2R(); };
   ACT.mu1 = () => { S2.M.push(tomar()); s2R(); }; ACT.mu10 = () => { for (let k = 0; k < 10; k++) S2.M.push(tomar()); s2R(); }; ACT.mu0 = () => { S2.M = []; s2R(); };
@@ -61,7 +61,7 @@
     const vals = X5n($('#dm-pob').value).slice(0, 6), rep = $('#dm-rep').checked; $('#dm-nv').textContent = S3.n;
     if (vals.length < 3) { $('#dm-tbl').innerHTML = ''; $('#dm-chart').innerHTML = '<div class="small text-muted">Escribe de 3 a 6 valores.</div>'; $('#dm-dist').innerHTML = $('#dm-pasos').innerHTML = $('#dm-kpi').innerHTML = ''; return; }
     const N = vals.length, n = S3.n, M = muestras(N, n, rep), xb = M.map(m => mean(m.map(i => vals[i]))), mu = mean(vals), sg = sdp(vals);
-    $('#dm-tbl').innerHTML = `<thead><tr><th>#</th><th>Muestra</th><th class="hf">x̄</th></tr></thead><tbody>` + M.map((m, k) => `<tr><td>${k + 1}</td><td class="mono">{${m.map(i => vals[i]).join(', ')}}</td><td class="cf on" style="--ci:0;--ri:${k}">${g4(xb[k])}</td></tr>`).join('') + `</tbody><tfoot><tr><td colspan="2">${M.length} muestras</td><td>Σ = ${g4(xb.reduce((a, b) => a + b, 0))}</td></tr></tfoot>`;
+    $('#dm-tbl').innerHTML = `<thead><tr><th>#</th><th>Muestra</th><th class="hf">x̄</th></tr></thead><tbody>` + M.map((m, k) => `<tr><td>${k + 1}</td><td class="mono">{${m.map(i => vals[i]).join(', ')}}</td><td class="cf on" style="--ci:0;--ri:${k}">${fR(xb[k])}</td></tr>`).join('') + `</tbody><tfoot><tr><td colspan="2">${M.length} muestras</td><td>Σ = ${g4(xb.reduce((a, b) => a + b, 0))}</td></tr></tfoot>`;
     const cnt = {}; xb.forEach(v => { const k = g4(v); cnt[k] = (cnt[k] || 0) + 1; }); const ks = Object.keys(cnt).map(Number).sort((a, b) => a - b), T = M.length;
     const ym = Math.max(...ks.map(k => cnt[g4(k)])) / T * 1.25, w = ks.length > 1 ? Math.min(...ks.slice(1).map((k, i) => k - ks[i])) : 1;
     const c = CH({ x0: ks[0] - w, x1: ks[ks.length - 1] + w, y1: ym, W: 360, H: 250, l: 40 }); let s = c.yax(tickSet(0, ym, niceStep(ym, 4)), v => +v.toFixed(2)) + c.axis(ks.length <= 12 ? ks : tickSet(ks[0], ks[ks.length - 1], niceStep(ks[ks.length - 1] - ks[0], 8)), v => g4(v));
@@ -70,12 +70,12 @@
     $('#dm-chart').innerHTML = c.svg(s);
     $('#dm-dist').innerHTML = `<table class="table table-sm freq-table mb-0 mt-1"><thead><tr><th>x̄</th><th>P(x̄)</th></tr></thead><tbody>${ks.map(k => `<tr><td>${g4(k)}</td><td>${fi(`\\frac{${cnt[g4(k)]}}{${T}}`)}</td></tr>`).join('')}</tbody></table>`;
     const Ex = xb.reduce((a, b) => a + b, 0) / T, sx = Math.sqrt(xb.reduce((a, v) => a + (v - Ex) ** 2, 0) / T);
-    $('#dm-kpi').innerHTML = kpi('μ', g4(mu), '#2f9e44') + kpi('σ', g4(sg), '#7048e8', 1) + kpi('E(x̄)', g4(Ex), '#e03131', 2) + kpi('σ de x̄', g4(sx), '#e8590c', 3);
+    $('#dm-kpi').innerHTML = kpi('μ', g4(mu), '#2f9e44') + kpi('σ', g4(sg), '#7048e8', 1) + kpi('E(x̄)', fR(Ex), '#e03131', 2) + kpi('σ de x̄', fR(sx), '#e8590c', 3);
     $('#dm-pasos').innerHTML = stk(1, 'd', 'Población y muestras', `N = ${N}, n = ${n}, ${rep ? `con reemplazo (con orden): ${N}<sup>${n}</sup> = ${T}` : `sin reemplazo: ${fi(`\\binom{${N}}{${n}}`)} = ${T}`} muestras posibles, todas igual de probables.`)
       + stk(2, 'f', 'Media de la distribución de x̄', fd('E(\\bar{x}) = \\sum \\bar{x} \\cdot P(\\bar{x})'))
-      + stk(3, 'c', 'Sustituir', fd(`E(\\bar{x}) = \\frac{${g4(xb.reduce((a, b) => a + b, 0))}}{${T}} = ${g4(Ex)}`))
-      + stk(4, 'v', 'Comparar con μ', fd(`\\mu = \\frac{${vals.join(' + ')}}{${N}} = ${g4(mu)}`) + `<div class="small">E(x̄) = μ: la media muestral <b>no tiene sesgo</b>. ${rep ? `Además σ<sub>x̄</sub> = σ/√n = ${g4(sg / Math.sqrt(n))}.` : `Sin reemplazo, σ<sub>x̄</sub> = (σ/√n)·√((N − n)/(N − 1)) = ${g4(sg / Math.sqrt(n) * Math.sqrt((N - n) / (N - 1)))}.`}</div>`)
-      + ans(`E(x̄) = ${g4(Ex)} = μ`);
+      + stk(3, 'c', 'Sustituir', fd(`E(\\bar{x}) = \\frac{${g4(xb.reduce((a, b) => a + b, 0))}}{${T}} = ${fR(Ex)}`))
+      + stk(4, 'v', 'Comparar con μ', fd(`\\mu = \\frac{${vals.join(' + ')}}{${N}} = ${g4(mu)}`) + `<div class="small">E(x̄) = μ: la media muestral <b>no tiene sesgo</b>. ${rep ? `Además σ<sub>x̄</sub> = σ/√n = ${fR(sg / Math.sqrt(n))}.` : `Sin reemplazo, σ<sub>x̄</sub> = (σ/√n)·√((N − n)/(N − 1)) = ${g4(sg / Math.sqrt(n) * Math.sqrt((N - n) / (N - 1)))}.`}</div>`)
+      + ans(`E(x̄) = ${fR(Ex)} = μ`);
     math($('#dm-pasos')); math($('#dm-dist')); math($('#dm-tbl'));
   }
   const X5n = t => String(t).split(/[,;\s]+/).filter(s => s.trim() !== '').map(Number).filter(isFinite);

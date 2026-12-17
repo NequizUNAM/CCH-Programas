@@ -28,6 +28,17 @@ APR_COL = ['#7048e8', '#1c7ed6', '#2f9e44', '#e8590c', '#c2255c', '#0c8599', '#e
 e = lambda t: html.escape(str(t), quote=True)
 
 
+def ver(url):
+    """Agrega ?v=<huella del contenido> a un CSS/JS propio de Estadística: si el archivo cambia, el navegador
+    descarga la versión nueva en lugar de usar la copia en caché (sin esto, un cambio puede «no verse»)."""
+    import hashlib
+    rel = url.replace('../../', '', 1)
+    f = R / rel
+    if not f.is_file():
+        return url
+    return f'{url}?v={hashlib.md5(f.read_bytes()).hexdigest()[:8]}'
+
+
 def hero(p, ids_barras):
     syms = ''.join(f'<span class="sym" style="{s}">{t}</span>' for t, s in p.get('syms', []))
     barras = '<div class="hero-bars" id="hero-bars"></div>' if ids_barras else ''
@@ -153,7 +164,7 @@ def pagina(clave, p):
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="{base}css/main.css" rel="stylesheet">
-{chr(10).join(f'  <link href="{c}" rel="stylesheet">' for c in css)}
+{chr(10).join(f'  <link href="{ver(c)}" rel="stylesheet">' for c in css)}
 </head>
 <body class="est-aula" data-base="{base}" data-codigo="{p["codigo"]}">
   <div id="site-header"></div>
@@ -172,7 +183,8 @@ def pagina(clave, p):
   <script src="{base}js/views/asignatura-view.js"></script>
   <script src="{base}js/views/tema-view.js"></script>
   <script src="{base}js/controllers/app.js"></script>
-{pre}{chr(10).join(f'  <script src="{j}"></script>' for j in js)}
+  <script>window.EST_DEC = 2; /* README Regla 10.2: decimales de los resultados por defecto */</script>
+{pre}{chr(10).join(f'  <script src="{ver(j)}"></script>' for j in js)}
 </body>
 </html>
 '''

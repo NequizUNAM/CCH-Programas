@@ -63,7 +63,7 @@
     $('#gb-barras').innerHTML = barras(filas, n); $('#gb-circ').innerHTML = circular(filas, n);
     t.querySelector('thead').innerHTML = '<tr><th>Categoría</th><th class="hf">f</th><th class="hf">f<sub>r</sub></th><th class="hf">%</th><th>Ángulo</th></tr>';
     t.querySelector('tbody').innerHTML = filas.map(function (r, i) {
-      return '<tr><td class="cv"><span class="d-inline-block rounded-circle me-1" style="width:.7em;height:.7em;background:' + X.fuerte(i) + '"></span>' + X.esc(r[0]) + '</td><td class="cf">' + r[1] + '</td><td class="cf">' + X.f(r[1] / n, 4) + '</td><td class="cf">' + X.f(100 * r[1] / n, 2) + ' %</td><td>' + X.f(360 * r[1] / n, 1) + '°</td></tr>';
+      return '<tr><td class="cv"><span class="d-inline-block rounded-circle me-1" style="width:.7em;height:.7em;background:' + X.fuerte(i) + '"></span>' + X.esc(r[0]) + '</td><td class="cf">' + r[1] + '</td><td class="cf">' + X.r(r[1] / n) + '</td><td class="cf">' + X.f(100 * r[1] / n, 2) + ' %</td><td>' + X.f(360 * r[1] / n, 1) + '°</td></tr>';
     }).join('');
     t.querySelector('tfoot').innerHTML = '<tr><td>Σ</td><td>' + n + '</td><td>1</td><td>100 %</td><td>360°</td></tr>';
     var m = filas.reduce(function (a, r) { return r[1] > a[1] ? r : a; });

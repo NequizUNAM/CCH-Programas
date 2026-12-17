@@ -184,12 +184,12 @@
     .col-legend { display:flex; flex-wrap:wrap; gap:.4rem .8rem; font-size:.82rem; margin:.6rem 0 0; }
     .col-legend span { display:inline-flex; align-items:center; gap:.35rem; } .col-legend i { width:14px; height:14px; border-radius:4px; display:inline-block; }
     /* Tarjetas de resultado */
-    .tile { cursor:pointer; border:2px solid var(--c); border-radius:16px; background:#fff; padding:.8rem 1rem; text-align:center; transition:transform .25s, box-shadow .25s, background .25s; height:100%; position:relative; overflow:hidden; }
+    .tile { cursor:pointer; border:2px solid var(--c); border-radius:16px; background:#fff; padding:1rem; text-align:center; transition:transform .25s, box-shadow .25s, background .25s; height:100%; min-height:120px; position:relative; overflow:hidden; }
     .tile:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
     .tile.on { background:var(--c); color:#fff; transform:translateY(-4px); box-shadow:0 10px 26px color-mix(in srgb,var(--c) 45%,transparent); }
     .tile .tl { font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; opacity:.85; }
-    .tile .tv { font-family:'Courier New',monospace; font-weight:800; font-size:1.7rem; line-height:1.2; }
-    .tile .ts { font-size:.78rem; opacity:.8; }
+    .tile .tv { font-family:'Courier New',monospace; font-weight:800; font-size:2rem; line-height:1.2; }
+    .tile .ts { font-size:1.2rem; font-weight:700; line-height:1.2; opacity:.9; }
     .tile .cx { font-size:1em; }
     .tile::after { content:''; position:absolute; left:0; bottom:0; height:5px; width:100%; background:var(--c); transform:scaleX(0); transform-origin:left; animation:tileBar 1s .2s forwards; } .tile.on::after { background:rgba(255,255,255,.5); }
     @keyframes tileBar { to { transform:scaleX(1); } }
@@ -246,7 +246,7 @@
     .freq-table tr.r-sel td:first-child { box-shadow:inset 5px 0 0 #0ca678; font-weight:800; }
     .freq-table td.cl-n { cursor:pointer; } .freq-table td.cl-n:hover { background:#e6fcf5; }
     .freq-table td.cb-i { background:rgba(12,166,120,.10); }
-    .tile .tv { font-size:1.7rem; }
+    .tile .tv { font-size:2rem; }
     /* Ejercicios */
     .ex-card { border:2px solid #e2e8f0; border-radius:18px; background:#fff; margin-bottom:1.4rem; overflow:hidden; box-shadow:var(--shadow-sm); animation:pop .5s both; }
     .ex-head { background:#f8f9ff; border-bottom:2px solid #e2e8f0; padding:.7rem 1rem; display:flex; align-items:center; gap:.7rem; flex-wrap:wrap; }
@@ -325,8 +325,9 @@
       <!-- 1. DATOS -->
       <section class="lesson mb-5" id="s1">
         <div class="card lesson-card">
-          <div class="lesson-head h-1"><div class="num">1</div><div><h2 class="h4 fw-bold mb-0">Límites y número de clases</h2><small>Pon el límite inferior, el superior y cuántas clases quieres (o aplica Sturges)</small></div></div>
+          <div class="lesson-head h-1"><div class="num">1</div><div class="me-auto"><h2 class="h4 fw-bold mb-0">Límites y número de clases</h2><small>Pon el límite inferior, el superior y cuántas clases quieres (o aplica Sturges)</small></div><div class="d-flex flex-wrap align-items-center gap-2"><label class="small fw-semibold mb-0" for="est1-dataset">Hoja de datos</label><select class="form-select form-select-sm w-auto" id="est1-dataset" aria-label="Hoja de datos para las secciones 3 a 6" style="min-width:220px"><option value="demo">Datos de práctica</option></select><button type="button" class="btn btn-sm btn-light rounded-pill" data-bs-toggle="modal" data-bs-target="#est1-data-modal"><i class="bi bi-table me-1"></i>Ver datos</button></div></div>
           <div class="card-body">
+            <div class="small text-muted mb-3" id="est1-dataset-status" role="status" aria-live="polite"></div>
             <div class="row g-3">
               <div class="col-lg-7"><div class="panel h-100">
                 <h6 class="fw-bold mb-3"><i class="bi bi-arrows-collapse-vertical me-1"></i>Límites de los datos</h6>
@@ -366,6 +367,14 @@
           </div>
         </div>
       </section>
+
+      <div class="modal fade" id="est1-data-modal" tabindex="-1" aria-labelledby="est1-data-title" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content">
+          <div class="modal-header"><h2 class="modal-title fs-5 fw-bold" id="est1-data-title"><i class="bi bi-table me-2 text-primary"></i>Datos de la hoja seleccionada</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+          <div class="modal-body"><p class="small text-muted" id="est1-data-summary" aria-live="polite"></p><div class="d-flex flex-wrap gap-2" id="est1-data-values" role="list"></div></div>
+          <div class="modal-footer"><button type="button" class="btn btn-secondary rounded-pill" data-bs-dismiss="modal">Cerrar</button></div>
+        </div></div>
+      </div>
 
       <div id="results">
 
@@ -419,6 +428,7 @@
               <div class="d-flex flex-wrap align-items-center gap-2 mb-2"><h5 class="fw-bold mb-0 me-auto"><i class="bi bi-distribute-horizontal me-1" style="color:#0ca678"></i>Diferentes amplitudes: fórmula y cómo calcularlas</h5>
                 <div class="var-sw"><div class="form-check form-switch m-0 p-0 d-flex align-items-center gap-2"><input class="form-check-input m-0 sw-var" type="checkbox" role="switch" id="sw-var3"><label for="sw-var3">Activar</label></div></div>
                 <button class="btn btn-sm btn-outline-success rounded-pill b-wrand d-none"><i class="bi bi-shuffle me-1"></i>Aleatorias</button></div>
+              <div id="var-details" class="d-none">
               <p class="small mb-2">Cuando los datos están muy concentrados en unas zonas y dispersos en otras, se usan clases <strong>angostas donde hay muchos datos</strong> y <strong>anchas donde hay pocos</strong>. Cada clase tiene su propia amplitud $A_j$, pero las clases siguen pegadas: el límite superior de una es el inferior de la siguiente.</p>
               <div class="row g-3">
                 <div class="col-lg-6">
@@ -431,6 +441,7 @@
                 <div class="col-lg-6"><div class="tip-box s-volt"><i class="bi bi-lightbulb-fill text-warning me-1"></i><strong>¿Por qué la densidad?</strong> Una clase ancha acumula más datos solo por ser ancha. Para comparar de forma justa se divide la frecuencia entre la amplitud: $h_j = f_j / A_j$ (datos por unidad). La <strong>clase modal</strong> es la de mayor densidad, no la de mayor frecuencia. <hr class="my-2">La <strong>media</strong> y la <strong>mediana</strong> se calculan con las mismas fórmulas, usando la amplitud de <em>su propia</em> clase. Además, el área de cada barra del histograma es $h_j \cdot A_j = f_j$.</div></div>
               </div>
               <div class="row g-3 mt-1" id="var-live"></div>
+              </div>
             </div>
             <h6 class="fw-bold mt-4 mb-2"><i class="bi bi-table me-1"></i>Amplitud de cada clase <small class="text-muted fw-normal">(toca una fila para dibujarla arriba)</small></h6>
             <div class="table-responsive rounded-3 border"><table class="table table-bordered freq-table mb-0" id="amp-tbl"><thead></thead><tbody></tbody></table></div>
@@ -701,6 +712,7 @@
 
     /* ---------- Estado ---------- */
     const S = { lo: 55, hi: 100, d: 0, n: 60, k: 9, fi: [], dist: 'bell', real: false, m: 'mean', sel: 2, vt: 'auto', var: false, ws: [], wKey: '', wVer: 0 };
+    let SOURCE_VALUES = null;
     let ST = null, RP = [], HP = {}, TOT = {}, ANIM = false, VKEY = '', SELPOP = null;
     const lab = r => `[${fmt(r.Li)}, ${fmt(r.Ls)}${r.closed ? ']' : ')'}`, labF = r => `[${fmt(r.lb)}, ${fmt(r.ub)}${r.closed ? ']' : ')'}`;
     const sumList = (a, f = x => x) => a.length > 6 ? [...a.slice(0, 3).map(f), '\\cdots', f(a[a.length - 1])].join(' + ') : a.map(f).join(' + ');
@@ -757,6 +769,15 @@
       const mode = n && d1 + d2 > 1e-12 ? or.L + (d1 / (d1 + d2)) * or.w : NaN;
       return { lo, c, k, d, u, rows, ws, var: !!vary, n, sfx, mean, half, mi, median, modals, oi, fprev, fnext, hprev, hnext, d1, d2, mode, real, closedEnd, val: { mean, median, mode } };
     }
+    function binObservations(values, lo, widths) {
+      const counts = Array(widths.length).fill(0);
+      values.forEach(value => {
+        let edge = lo, j = 0;
+        while (j < widths.length - 1 && value >= r10(edge + widths[j]) - 1e-9) { edge = r10(edge + widths[j]); j++; }
+        counts[j]++;
+      });
+      return counts;
+    }
     function calc() {
       const lo = S.lo, hi = S.hi, k = S.k, d = S.d;
       if (!isFinite(lo) || !isFinite(hi)) return { err: 'Escribe el límite inferior y el límite superior (números).' };
@@ -772,7 +793,9 @@
         ws = Array(k).fill(c);
       }
       const sumW = r10(ws.reduce((a, b) => a + b, 0)), closedEnd = Math.abs(hi - r10(lo + sumW)) < 1e-9;
-      const s = build({ lo, c, k, d, fi: S.fi, real: S.real, closedEnd, ws, vary: S.var });
+      const fi = SOURCE_VALUES ? binObservations(SOURCE_VALUES, lo, ws) : S.fi;
+      if (SOURCE_VALUES) S.fi = fi;
+      const s = build({ lo, c, k, d, fi, real: S.real, closedEnd, ws, vary: S.var });
       return Object.assign(s, { hi, R, sumW, step: { raw, trunc, prod, pure }, fine: [lo, hi].some(v => Math.abs(v * p - Math.round(v * p)) > 1e-7) });
     }
 
@@ -867,18 +890,18 @@
       $('#tbl-wrap').dataset.m = S.m;
       const TH = { h: 'Densidad<small>h = f / A</small>', fx: 'x<sub>i</sub> · f<sub>i</sub>', fr: 'Frec. relativa<small>f<sub>r</sub></small>', fa: 'Acumulada<small>Fa</small>' };
       const thc = (k, extra = '') => `<th class="pp ${cols.includes(k) ? 'mc' : ''} ${extra}" ${cols.includes(k) ? `style="--ci:${cols.indexOf(k)}"` : ''} data-pop="${HP[k]}" tabindex="0" role="button">${TH[k]} <i class="bi bi-question-circle"></i></th>`;
-      $('#tbl thead').innerHTML = `<tr><th>Clase</th><th class="pp" data-pop="${HP.ivl}" tabindex="0" role="button">${R ? 'Fronteras reales<small>[Li − u/2 , Ls − u/2)</small>' : 'Intervalos<small>[Li, Ls)</small>'} <i class="bi bi-question-circle"></i></th><th class="cb-fi pp" data-pop="${HP.fi}" tabindex="0" role="button">Frecuencia<small>f<sub>i</sub> (editable)</small></th><th class="cb-x pp" data-pop="${HP.xi}" tabindex="0" role="button">${R ? 'Marca real' : 'Marca de clase'}<small>x<sub>i</sub></small></th>${thc('fx')}${thc('fr')}${thc('fa')}${s.var ? thc('h') : ''}</tr>`;
+      $('#tbl thead').innerHTML = `<tr><th>Clase</th><th class="pp" data-pop="${HP.ivl}" tabindex="0" role="button">${R ? 'Fronteras reales<small>[Li − u/2 , Ls − u/2)</small>' : 'Intervalos<small>[Li, Ls)</small>'} <i class="bi bi-question-circle"></i></th><th class="cb-fi pp" data-pop="${HP.fi}" tabindex="0" role="button">Frecuencia<small>f<sub>i</sub> (${SOURCE_VALUES ? 'de la hoja' : 'editable'})</small></th><th class="cb-x pp" data-pop="${HP.xi}" tabindex="0" role="button">${R ? 'Marca real' : 'Marca de clase'}<small>x<sub>i</sub></small></th>${thc('fx')}${thc('fr')}${thc('fa')}${s.var ? thc('h') : ''}</tr>`;
       const td = (id, inner, c = '', st = '') => `<td class="pp ${c}" ${st ? `style="${st}"` : ''} data-pop="${id}" tabindex="0" role="button">${inner}</td>`;
       const cls = r => S.m === 'median' ? (r.j < s.mi ? 'r-before' : r.j === s.mi ? 'r-med' : '') : S.m === 'mode' ? (r.j === s.oi ? 'r-mode' : (r.j === s.oi - 1 || r.j === s.oi + 1) ? 'r-near' : '') : '';
       const mcc = (k, r) => cols.includes(k) ? `mc${k === cols[cols.length - 1] ? ' last' : ''}` : '';
       $('#tbl tbody').innerHTML = s.rows.map((r, j) => `<tr data-j="${j}" class="${cls(r)} ${j === S.sel ? 'r-sel' : ''}"><td class="cl-n" data-sel="${j}" title="Dibujar esta clase">${j + 1}</td>
         ${td(RP[j].ivl, `<span class="mono">${R ? labF(r) : lab(r)}</span>${s.var ? `<small class="d-block fw-bold" style="color:#087f5b">A = ${f(r.A)}</small>` : ''}`)}
-        <td class="cb-fi"><input class="fi-in" type="text" inputmode="numeric" autocomplete="off" data-j="${j}" value="${r.fi}" aria-label="Frecuencia de la clase ${j + 1}"></td>
+        <td class="cb-fi"><input class="fi-in" type="text" inputmode="numeric" autocomplete="off" data-j="${j}" value="${r.fi}" aria-label="Frecuencia de la clase ${j + 1}" ${SOURCE_VALUES ? 'disabled' : ''}></td>
         ${td(RP[j].xi, f(r.x), 'cb-x')}
         ${td(RP[j].fx, f2(r.fx), mcc('fx', r), `--ci:0;--ri:${j}`)}${td(RP[j].fr, `${f(r.fr, 4)}`, '')}${td(RP[j].fa, r.Fa, mcc('fa', r), `--ci:0;--ri:${j}`)}${s.var ? td(RP[j].h, f(r.h, 4), mcc('h', r), `--ci:0;--ri:${j}`) : ''}</tr>`).join('');
       $('#tbl tfoot').innerHTML = `<tr><td colspan="2">Total</td>${td(TOT.fi, s.n, 'cb-fi')}<td class="cb-x">—</td>${td(TOT.fx, f2(s.sfx), cols.includes('fx') ? 'mc' : '')}${td(TOT.fr, '1')}<td>—</td>${s.var ? '<td>—</td>' : ''}</tr>`;
       const M = { mean: 'Media: se usa la columna x<sub>i</sub>·f<sub>i</sub> y su total, entre n.', median: 'Mediana: la primera clase con Fa ≥ n/2 (fila naranja); las anteriores en tono suave.', mode: s.var ? 'Moda: la clase de mayor densidad h = f / A (fila morada) y sus vecinas (turquesa).' : 'Moda: la clase de mayor frecuencia (fila morada) y sus vecinas (turquesa).' }[S.m];
-      $('#col-legend').innerHTML = `<span><i style="background:${CL.fi}"></i>f<sub>i</sub> (la escribes tú)</span><span><i style="background:${CL.xi}"></i>x<sub>i</sub></span><span><i style="background:${MC[S.m]}"></i>${M}</span>`;
+      $('#col-legend').innerHTML = `<span><i style="background:${CL.fi}"></i>f<sub>i</sub> (${SOURCE_VALUES ? 'calculada desde la hoja' : 'la escribes tú'})</span><span><i style="background:${CL.xi}"></i>x<sub>i</sub></span><span><i style="background:${MC[S.m]}"></i>${M}</span>`;
       const t = $('#tbl'); t.classList.remove('anim'); if (ANIM) { void t.offsetWidth; t.classList.add('anim'); }
     }
     function renderReal(s) {
@@ -1066,7 +1089,7 @@
       const on = S.var;
       $$('.sw-var').forEach(e => { e.checked = on; }); $$('.var-sw').forEach(e => e.classList.toggle('on', on));
       $$('.b-wrand').forEach(e => e.classList.toggle('d-none', !on));
-      $('#w-edit').classList.toggle('d-none', !on); $('#var-block').classList.toggle('on', on);
+      $('#w-edit').classList.toggle('d-none', !on); $('#var-block').classList.toggle('on', on); $('#var-details').classList.toggle('d-none', !on);
       if (!on) return;
       const grid = $('#w-grid'), ver = S.k + '|' + S.wVer;
       if (grid.dataset.ver !== ver) { grid.innerHTML = Array.from({ length: S.k }, (_, j) => `<label class="w-cell">A<sub>${j + 1}</sub><input class="w-in" data-j="${j}" type="text" inputmode="decimal" autocomplete="off" value="${fmt(S.ws[j])}" aria-label="Amplitud de la clase ${j + 1}"></label>`).join(''); grid.dataset.ver = ver; }
@@ -1223,9 +1246,11 @@
       hideAllPops(); $$('.popover').forEach(p => p.remove());
       S.lo = parseFloat($('#lo').value); S.hi = parseFloat($('#hi').value); S.d = +$('#dec').value;
       syncW(); renderW();
-      if (S.fi.length !== S.k) S.fi = genFi(S.dist);
-      S.n = S.fi.reduce((a, b) => a + b, 0); S.sel = clamp(S.sel, 0, S.k - 1);
+      if (!SOURCE_VALUES && S.fi.length !== S.k) S.fi = genFi(S.dist);
+      S.n = SOURCE_VALUES ? SOURCE_VALUES.length : S.fi.reduce((a, b) => a + b, 0); S.sel = clamp(S.sel, 0, S.k - 1);
       $('#k').value = S.k; $('#k-out').textContent = S.k; if (document.activeElement !== $('#nn')) $('#nn').value = S.n;
+      ['#lo', '#hi', '#dec', '#nn'].forEach(q => { $(q).disabled = !!SOURCE_VALUES; });
+      ['#b-bell', '#b-rand', '#b-flat'].forEach(q => { $(q).disabled = !!SOURCE_VALUES; });
       $('#m-group').innerHTML = MS.map(m => `<button class="mbtn ${S.m === m.k ? 'on' : ''}" data-mm="${m.k}" style="--c:${MC[m.k]}"><i class="bi ${m.ic} me-1"></i>${m.name}</button>`).join('');
       $$('.sw-real').forEach(e => e.checked = S.real);
       const ae = document.activeElement, keep = ae && ae.classList && ae.classList.contains('fi-in') ? { j: +ae.dataset.j, a: ae.selectionStart, b: ae.selectionEnd } : null;
@@ -1248,6 +1273,23 @@
       if ($('#manualModal').classList.contains('show')) renderManual();
       if (keep) { const el = $(`.fi-in[data-j="${keep.j}"]`); if (el) { el.focus(); try { el.setSelectionRange(keep.a, keep.b); } catch (e) {} } }
     }
+
+    window.addEventListener('est1:grouped-data', e => {
+      const values = e.detail && Array.isArray(e.detail.values) ? e.detail.values : null;
+      SOURCE_VALUES = values && values.length ? values : null;
+      if (SOURCE_VALUES) {
+        S.lo = Math.min(...SOURCE_VALUES); S.hi = Math.max(...SOURCE_VALUES);
+        S.d = e.detail.digits || 0; S.n = SOURCE_VALUES.length;
+        S.k = clamp(Math.round(sturgesK(S.n)), 2, 20); S.fi = Array(S.k).fill(0); S.dist = 'custom';
+        S.real = false; S.var = false; S.ws = []; S.wKey = '';
+        $('#lo').value = S.lo; $('#hi').value = S.hi; $('#dec').value = S.d; $('#nn').value = S.n;
+      } else {
+        S.lo = 55; S.hi = 100; S.d = 0; S.n = 60; S.k = 9; S.fi = [];
+        S.dist = 'bell'; S.real = false; S.var = false; S.ws = []; S.wKey = '';
+        $('#lo').value = 55; $('#hi').value = 100; $('#dec').value = 0; $('#nn').value = 60;
+      }
+      update(true);
+    });
 
     /* ---------- Eventos ---------- */
     let tm; const later = (ms = 200) => { clearTimeout(tm); tm = setTimeout(update, ms); };

@@ -98,6 +98,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     const fact = n => { let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
     const perm = (n, r) => { let x = 1; for (let i = 0; i < r; i++) x *= (n - i); return x; };
     const comb = (n, r) => { if (r < 0 || r > n) return 0; r = Math.min(r, n - r); let x = 1; for (let i = 1; i <= r; i++) x = x * (n - r + i) / i; return Math.round(x); };
+    const DEC = window.EST_DEC ?? 2;   /* Regla 10.2: decimales de los resultados (las fracciones se muestran exactas) */
     const fmtN = n => Number(n).toLocaleString('es-MX', { maximumFractionDigits: 0 });
     const tag = (t, c) => `<span class="badge-s" style="background:${c}">${t}</span>`;
     const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) { } } };
@@ -123,6 +124,18 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     def('urna', 'Urna con bolas', '🔮', 'Una urna con 5 bolas rojas, 3 azules y 2 verdes (pesos 5-3-2).', [L('Roja', { ic: '🔴', w: 5, col: '#e03131' }), L('Azul', { ic: '🔵', w: 3, col: '#1c7ed6' }), L('Verde', { ic: '🟢', w: 2, col: '#2f9e44' })], { grp: 1, quick: [['Roja', it => it.label === 'Roja'], ['Azul', it => it.label === 'Azul'], ['No roja', it => it.label !== 'Roja']] });
     def('ruleta', 'Ruleta de 8 sectores', '🎡', 'Ruleta numerada del 1 al 8, sectores iguales.', Array.from({ length: 8 }, (_, i) => L(String(i + 1), { ic: '🎡' })), { grp: 1, quick: [['Pares', it => it.val % 2 === 0], ['Impares', it => it.val % 2 === 1], ['Múltiplos de 3', it => it.val % 3 === 0], ['Mayor que 5', it => it.val > 5]] });
     def('clima', 'Clima del día', '🌦️', 'Pronóstico de un día (pesos de ejemplo 4-3-2-1).', [L('Soleado', { ic: '☀️', w: 4, col: '#f08c00' }), L('Nublado', { ic: '☁️', w: 3, col: '#868e96' }), L('Lluvioso', { ic: '🌧️', w: 2, col: '#1c7ed6' }), L('Tormenta', { ic: '⛈️', w: 1, col: '#7048e8' })], { grp: 1, quick: [['Llueve (lluvia o tormenta)', it => ['Lluvioso', 'Tormenta'].includes(it.label)], ['Sin lluvia', it => ['Soleado', 'Nublado'].includes(it.label)]] });
+    /* SITIO · EST1-U3-T03: espacios de tres monedas y de dos dados para el Venn; no se agregan al menú de experimentos */
+    const U33 = document.body.dataset.codigo === 'EST1-U3-T03';
+    if (U33) {
+      const SOLC = ['#7048e8', '#1c7ed6', '#f08c00', '#e8590c'];
+      const m3 = []; for (let m = 0; m < 8; m++) { const t = [4, 2, 1].map(b => m & b ? 'A' : 'S').join(''), so = [...t].filter(c => c === 'S').length; m3.push(L(t, { val: so, col: SOLC[so] })); }
+      def('monedas3', 'Tres monedas', '🪙', 'Se lanzan tres monedas (o una moneda tres veces): Ω tiene 2 · 2 · 2 = 8 resultados igual de probables. S = sol, A = águila.', m3,
+        { quick: [['Al menos 2 soles', it => it.val >= 2], ['Primera moneda sol', it => it.label[0] === 'S'], ['3 soles', it => it.val === 3], ['2 soles', it => it.val === 2], ['1 sol', it => it.val === 1], ['0 soles', it => it.val === 0], ['Al menos un sol', it => it.val >= 1]] });
+      const d2 = []; for (let i = 1; i <= 6; i++) for (let j = 1; j <= 6; j++) d2.push(L(`(${i},${j})`, { val: i + j, d1: i, d2: j, col: '#1e293b' }));
+      def('dados2', 'Dos dados', '🎲', 'Se lanza un par de dados: Ω tiene 6 · 6 = 36 parejas (primer dado, segundo dado) igual de probables.', d2,
+        { quick: [['Primer dado = 4', it => it.d1 === 4], ['Segundo dado = 4', it => it.d2 === 4], ['Suma = 7', it => it.val === 7], ['Suma a lo más 3', it => it.val <= 3], ['Suma = 6', it => it.val === 6], ['Suma a lo más 7', it => it.val <= 7], ['Suma menor que 3', it => it.val < 3], ['Dobles', it => it.d1 === it.d2], ['Suma par', it => it.val % 2 === 0]] });
+      SP_ORDER.splice(SP_ORDER.indexOf('monedas3'), 1); SP_ORDER.splice(SP_ORDER.indexOf('dados2'), 1);
+    }
     const CUS = { n: 5, items: ['A', 'B', 'C', 'D', 'E'].map((x, i) => ({ label: x, w: 1 })) };
     const ES = { id: 'dado' };
     function getSp() { if (ES.id !== 'custom') return SP[ES.id];
@@ -223,8 +236,12 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       const uni = sp.items.every(i => i.w === 1);
       $('#tr-omega').innerHTML = `<div class="small mb-2">Todos los caminos posibles del árbol forman el espacio muestral de ${k} ${k === 1 ? 'etapa' : 'etapas'}:</div>${fd(`\\Omega_{${k}} = \\Omega^{${k}} \\quad\\Rightarrow\\quad |\\Omega_{${k}}| = n^{k} = ${n}^{${k}} = ${fmtN(tot)}`)}${k === 2 && n <= 13 ? `<div style="overflow-x:auto"><table class="sgm" style="--hc:#7048e8"><thead><tr><th class="corner">1.ª ↓ &nbsp; 2.ª →</th>${sp.items.map(it => `<th>${it.ic || ''}${escH(it.label)}</th>`).join('')}</tr></thead><tbody>${sp.items.map((a, i) => `<tr><th>${a.ic || ''}${escH(a.label)}</th>${sp.items.map((b, j) => `<td class="c all" style="--d:${(i + j) * 70}ms">${escH(a.label)}·${escH(b.label)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : ''}<div class="chips" ${k === 2 && n <= 13 ? 'hidden' : ''} style="max-height:220px;overflow:auto">${out.map((x, i) => `<span class="och sm" style="--c:#7048e8;--k:${Math.min(i, 40)}">${escH(x)}</span>`).join('')}${tot > lim ? `<span class="och sm" style="--c:#868e96">… y ${fmtN(tot - lim)} más</span>` : ''}</div>${leg([['\\Omega_{k}', 'espacio muestral tras k etapas (todas las secuencias)'], ['n', 'resultados de un solo experimento'], ['k', 'número de etapas (repeticiones)'], ['\\omega', 'un resultado completo: secuencia de k etapas']])}<div class="mt-2 small">${uni ? `Todos son equiprobables: ${fi(`P(\\omega) = \\frac{1}{${fmtN(tot)}}`)}` : 'Los resultados no son equiprobables: la probabilidad de cada camino es el producto de los pesos de sus ramas.'}</div>`; }
     function trR() { trDraw(); $('#tr-sel').innerHTML = trSelHTML(); trOmega();
-      $('#tr-k').innerHTML = [2, 3, 4].map(k => `<button class="btn btn-outline-dark ${TR.k === k ? 'active' : ''}" data-k="${k}">${k}</button>`).join(''); }
+      $('#tr-k').innerHTML = [2, 3, 4].map(k => `<button class="btn btn-outline-dark ${TR.k === k ? 'active' : ''}" data-k="${k}">${k}</button>`).join('');
+      if (U33) { let ex = $('#tr-ex'); if (!ex) { $('#tr-k').closest('.demo').insertAdjacentHTML('afterbegin', '<div class="tabp mb-2" id="tr-ex" role="group" aria-label="Ejemplos del árbol"></div>'); ex = $('#tr-ex'); }
+        const on = (id, k) => ES.id === id && TR.k === k;
+        ex.innerHTML = `<button type="button" style="--c:#f08c00" class="${on('moneda', 3) ? 'on' : ''}" data-trx="moneda" data-trk="3">🪙 Tres monedas (2 · 2 · 2 = 8)</button><button type="button" style="--c:#1c7ed6" class="${on('dado', 2) ? 'on' : ''}" data-trx="dado" data-trk="2">🎲 Dos dados (6 · 6 = 36)</button>`; } }
     function trSetup() {
+      if (U33) $('#s3').addEventListener('click', e => { const b = e.target.closest('[data-trx]'); if (!b) return; TR.k = +b.dataset.trk; setSpace(b.dataset.trx); });
       $('#tr-k').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (!b) return; TR.k = +b.dataset.k; TR.sel = null; renderAll(); });
       $('#tr-p').addEventListener('change', e => { TR.probs = e.target.checked; trDraw(); });
       $('#tr-play').addEventListener('click', trDraw);
@@ -267,11 +284,14 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     RENDERS.push(trR, f4Count, f4Bin, f4Pop, f4Smp);
 
     /* ===================== 5. Diagramas de Venn ===================== */
-    const VN = { mode: 'el', rg: 'and', st: [], qa: 0, qb: 1, pa: 50, pb: 40, pab: 20,
-      init() { const sp = getSp(); this.qa = 0; this.qb = Math.min(1, sp.quick.length - 1); const A = quickSet(sp, sp.quick[this.qa]), B = quickSet(sp, sp.quick[this.qb]); this.st = sp.items.map((_, i) => (A.has(i) ? 1 : 0) + (B.has(i) ? 2 : 0)); } };
+    const VN = { mode: 'el', rg: 'and', st: [], qa: 0, qb: 1, pa: 50, pb: 40, pab: 20, sp: U33 ? 'dados2' : null,
+      init() { const sp = vnSp(); this.qa = 0; this.qb = Math.min(1, sp.quick.length - 1); const A = quickSet(sp, sp.quick[this.qa]), B = quickSet(sp, sp.quick[this.qb]); this.st = sp.items.map((_, i) => (A.has(i) ? 1 : 0) + (B.has(i) ? 2 : 0)); } };
     const RG = [['and', 'A ∩ B', 'Conjunción · A y B', '#7048e8', (a, b) => a && b], ['or', 'A ∪ B', 'Disyunción · A o B', '#1c7ed6', (a, b) => a || b], ['aonly', 'A − B', 'Solo A', '#e8590c', (a, b) => a && !b], ['bonly', 'B − A', 'Solo B', '#1098ad', (a, b) => b && !a], ['na', "A′", 'No A', '#868e96', a => !a], ['nb', "B′", 'No B', '#868e96', (a, b) => !b], ['none', '(A ∪ B)′', 'Ninguno', '#2f9e44', (a, b) => !a && !b], ['xor', 'A △ B', 'Uno solo de los dos', '#f08c00', (a, b) => a !== b]];
+    /* SITIO · EST1-U3-T03: regiones extra para enlazar con el espacio muestral (un evento solo y la negación de la intersección) */
+    if (U33) { RG.unshift(['a', 'A', 'Todo el evento A', '#e8590c', a => a], ['b', 'B', 'Todo el evento B', '#1c7ed6', (a, b) => b]); RG.push(['nand', '(A ∩ B)′', 'No ambos (negación de A ∩ B)', '#495057', (a, b) => !(a && b)]); }
     const VP = { A: 'M320 92.4 A115 115 0 1 0 320 257.6 A115 115 0 0 1 320 92.4 Z', L: 'M320 92.4 A115 115 0 0 1 320 257.6 A115 115 0 0 1 320 92.4 Z', B: 'M320 92.4 A115 115 0 1 1 320 257.6 A115 115 0 0 0 320 92.4 Z', U: 'M320 92.4 A115 115 0 1 0 320 257.6 A115 115 0 1 0 320 92.4 Z' };
-    function vennData() { const sp = getSp(); let lists, R;
+    const vnSp = () => VN.sp ? SP[VN.sp] : getSp();
+    function vennData() { const sp = vnSp(); let lists, R;
       if (VN.mode === 'el') { const W = totW(sp), g = k => sp.items.map((it, i) => ({ it, i })).filter(x => VN.st[x.i] === k), w = a => a.reduce((s, x) => s + x.it.w, 0);
         lists = { aonly: g(1), both: g(3), bonly: g(2), none: g(0) }; R = { aonly: F(w(lists.aonly), W), both: F(w(lists.both), W), bonly: F(w(lists.bonly), W), none: F(w(lists.none), W) };
       } else { const pa = VN.pa, pb = VN.pb, pab = VN.pab; lists = null; R = { aonly: F(pa - pab, 100), both: F(pab, 100), bonly: F(pb - pab, 100), none: F(100 - pa - pb + pab, 100) }; }
@@ -300,24 +320,35 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         case 'bonly': L = [['Solo B: B pero no A', `P(B \\setminus A) = P(B) - P(A \\cap B) = ${ptex(pb)} - ${ptex(pab)} = ${ptex(R.bonly)}`]]; break;
         case 'na': L = [['Complemento de A', `P(A') = 1 - P(A) = 1 - ${ptex(pa)} = ${ptex(fsub(F1, pa))}`]]; break;
         case 'nb': L = [['Complemento de B', `P(B') = 1 - P(B) = 1 - ${ptex(pb)} = ${ptex(fsub(F1, pb))}`]]; break;
+        case 'a': L = [['Evento A: todo el círculo A (solo A y la zona común)', `P(A) = P(A \\setminus B) + P(A \\cap B) = ${ptex(R.aonly)} + ${ptex(pab)} = ${ptex(pa)}`]]; break;
+        case 'b': L = [['Evento B: todo el círculo B (solo B y la zona común)', `P(B) = P(B \\setminus A) + P(A \\cap B) = ${ptex(R.bonly)} + ${ptex(pab)} = ${ptex(pb)}`]]; break;
+        case 'nand': L = [['No ambos: negación de la intersección (ley de De Morgan: (A ∩ B)′ = A′ ∪ B′)', `P((A \\cap B)') = 1 - P(A \\cap B) = 1 - ${ptex(pab)} = ${ptex(fsub(F1, pab))}`]]; break;
         case 'none': L = [['Ni A ni B (ley de De Morgan: (A ∪ B)′ = A′ ∩ B′)', `P((A \\cup B)') = 1 - P(A \\cup B) = 1 - ${ptex(pu)} = ${ptex(R.none)}`]]; break;
         default: L = [['Exactamente uno de los dos (diferencia simétrica)', `P(A \\triangle B) = P(A) + P(B) - 2\\,P(A \\cap B) = ${ptex(pa)} + ${ptex(pb)} - 2 \\cdot ${ptex(pab)} = ${ptex(fadd(R.aonly, R.bonly))}`]]; }
       let sel = fi(''); const selP = (() => { let s = F0; [['aonly', 1, 0], ['both', 1, 1], ['bonly', 0, 1], ['none', 0, 0]].forEach(x => { if (rg[4](!!x[1], !!x[2])) s = fadd(s, R[x[0]]); }); return s; })();
       return `<div class="mb-2">${kpi(rg[1], pfx(selP), rg[3], 0)} <span class="small fw-bold" style="color:${rg[3]}">${rg[2]}</span></div>${stepsBox(L)}${leg([['A, B', 'los dos eventos'], ['A \\cap B', 'intersección = conjunción «A y B»'], ['A \\cup B', 'unión = disyunción «A o B»'], ['A \\setminus B', 'A pero no B'], ["A'", 'complemento de A'], ['P(A \\mid B)', 'probabilidad de A sabiendo que ocurrió B']])}
         <table class="table table-sm bg-white mt-2 mb-1" style="font-size:.86rem"><tbody><tr><td>P(A)</td><td>${pfx(pa)}</td><td>P(B)</td><td>${pfx(pb)}</td></tr><tr><td>P(A∩B)</td><td>${pfx(pab)}</td><td>P(A∪B)</td><td>${pfx(pu)}</td></tr><tr><td>P(A | B)</td><td>${cond(pab, pb) === '—' ? '—' : pfx(fdiv(pab, pb))}</td><td>P(B | A)</td><td>${cond(pab, pa) === '—' ? '—' : pfx(fdiv(pab, pa))}</td></tr></tbody></table>
         ${tag(indep ? 'Independientes: P(A∩B) = P(A)·P(B)' : 'No independientes', indep ? '#2f9e44' : '#e03131')} ${tag(excl ? 'Mutuamente excluyentes (A∩B = ∅)' : 'Se traslapan', excl ? '#7048e8' : '#868e96')}`; }
-    function vnR() { const sp = getSp(), D = vennData(); const N = sp.items.length;
+    function vnR() { const sp = vnSp(), D = vennData(); vnSpBar(); const N = sp.items.length;
       $('#vn-rg').innerHTML = RG.map(r => `<button class="btn btn-sm ${VN.rg === r[0] ? 'text-white' : ''}" style="border:2px solid ${r[3]};color:${VN.rg === r[0] ? '#fff' : r[3]};background:${VN.rg === r[0] ? r[3] : '#fff'}" data-r="${r[0]}" title="${r[2]}">${r[1]}</button>`).join('');
       if (VN.mode === 'el') { const opts = sp.quick.map((q, i) => `<option value="${i}">${q[0]}</option>`).join('') + '<option value="c">Personalizado (tú eliges)</option>'; $('#vn-qa').innerHTML = opts; $('#vn-qb').innerHTML = opts;
         const isQ = (bit, q) => { const S = quickSet(sp, sp.quick[q] || sp.quick[0]); return sp.items.every((_, i) => !!(VN.st[i] & bit) === S.has(i)); };
         let qa = sp.quick.findIndex((_, q) => isQ(1, q)), qb = sp.quick.findIndex((_, q) => isQ(2, q)); $('#vn-qa').value = qa < 0 ? 'c' : qa; $('#vn-qb').value = qb < 0 ? 'c' : qb;
         $('#vn-chips').innerHTML = sp.items.map((it, i) => chipHTML(it, i, ['s0', 'sA', 'sB', 'sAB'][VN.st[i]] + (N > 20 ? ' sm' : ''), false)).join(''); }
       $('#vn-svg').innerHTML = vennSVG(D); $('#vn-out').innerHTML = vennOut(D); }
+    /* SITIO · EST1-U3-T03: el Venn elige su experimento (dos dados o tres monedas) y recuerda la negación */
+    const VN_SP = [['dados2', '🎲 Dos dados (36)', '#1c7ed6'], ['monedas3', '🪙 Tres monedas (8)', '#f08c00']];
+    function vnSpBar() {
+      if (!U33) return; let bar = $('#vn-sp');
+      if (!bar) { $('#vn-tabs').insertAdjacentHTML('beforebegin', '<div class="tabp mb-2" id="vn-sp" role="group" aria-label="Experimento del diagrama de Venn"></div><div class="tip-box small mb-2 u33-neg"><b>Negación (complemento):</b> A′ es todo lo que está en Ω y <b>fuera</b> de A. Pulsa A′, B′ o (A ∪ B)′: $P(A\') = 1 - P(A)$.</div>'); bar = $('#vn-sp'); math(bar.nextElementSibling); }
+      bar.innerHTML = VN_SP.map(x => `<button type="button" style="--c:${x[2]}" class="${VN.sp === x[0] ? 'on' : ''}" data-vsp="${x[0]}">${x[1]}</button>`).join('');
+    }
     function vnSetup() {
+      if (U33) $('#s5').addEventListener('click', e => { const b = e.target.closest('[data-vsp]'); if (!b) return; VN.sp = b.dataset.vsp; VN.init(); vnR(); });
       $('#vn-tabs').addEventListener('click', e => { const b = e.target.closest('[data-vm]'); if (!b) return; VN.mode = b.dataset.vm; $$('#vn-tabs .nav-link').forEach(x => x.classList.toggle('active', x === b)); $('#vn-el').hidden = VN.mode !== 'el'; $('#vn-pr').hidden = VN.mode !== 'pr'; vnR(); });
       $('#vn-rg').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (!b) return; VN.rg = b.dataset.r; vnR(); });
       $('#vn-chips').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; const i = +b.dataset.i; VN.st[i] = (VN.st[i] + 1) % 4; vnR(); });
-      const setQ = bit => e => { const v = e.target.value; if (v === 'c') return; const sp = getSp(), S = quickSet(sp, sp.quick[+v]); VN.st = VN.st.map((s, i) => (s & (3 - bit)) | (S.has(i) ? bit : 0)); vnR(); };
+      const setQ = bit => e => { const v = e.target.value; if (v === 'c') return; const sp = vnSp(), S = quickSet(sp, sp.quick[+v]); VN.st = VN.st.map((s, i) => (s & (3 - bit)) | (S.has(i) ? bit : 0)); vnR(); };
       $('#vn-qa').addEventListener('change', setQ(1)); $('#vn-qb').addEventListener('change', setQ(2));
       const sl = () => { let pa = +$('#pa').value, pb = +$('#pb').value, pab = +$('#pab').value; const lo = Math.max(0, pa + pb - 100), hi = Math.min(pa, pb); pab = Math.min(hi, Math.max(lo, pab)); $('#pab').min = lo; $('#pab').max = hi; $('#pab').value = pab; VN.pa = pa; VN.pb = pb; VN.pab = pab; $('#pa-v').textContent = pa; $('#pb-v').textContent = pb; $('#pab-v').textContent = pab; vnR(); };
       ['pa', 'pb', 'pab'].forEach(id => $('#' + id).addEventListener('input', sl)); sl(); }
@@ -566,9 +597,9 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       let h = `<div class="tip-box mb-3" style="background:#ebfbee;border:1px solid #b2f2bb"><b>Reto:</b> quieres sacar una bola <b>negra</b> con los ojos cerrados. Hay tres urnas (bolas del mismo tamaño y mezcladas). <b>¿De cuál urna te conviene extraer?</b> Elige una y luego revisa.</div><div class="row g-3">`;
       h += URNS.map((u, i) => { const T = u[0] + u[1];
         return `<div class="col-md-4"><div class="urn ${sel === i ? 'sel' : ''} ${sel !== null && best === i ? 'best' : ''}"><div class="fw-bold">Urna ${i + 1}</div>${ballsH(u[0], u[1])}<div class="small text-muted">${u[0]} negras · ${u[1]} blancas</div>
-          ${sel === null ? `<button class="btn btn-sm btn-dark rounded-pill mt-2" data-u="${i}">Elijo esta urna</button>` : `<div class="mt-2">${fd(R`P(N)=\frac{n(N)}{n(\Omega)}=\frac{${u[0]}}{${T}}\approx ${fval(ps[i]).toFixed(4)}`)}<div class="pbar" style="--c:${best === i ? '#f08c00' : '#2f9e44'}"><div class="pt"><i style="--w:${(fval(ps[i]) * 100).toFixed(1)}%"></i></div><b>${pct(ps[i])}</b></div>
-          <button class="btn btn-sm btn-outline-dark rounded-pill" data-us="${i}"><i class="bi bi-play-fill"></i> 200 extracciones</button>${EN.usim[i] !== null ? `<div class="small mt-1">p̂ = ${(EN.usim[i] / 200).toFixed(3)} <span class="text-muted">(teórica ${fval(ps[i]).toFixed(3)})</span></div>` : ''}</div>`}</div></div>`; }).join('') + '</div>';
-      if (sel !== null) h += verd(sel === best, sel === best ? '¡Acertaste!' : `La mejor era la urna ${best + 1}.`, `Lo que importa no es cuántas negras hay, sino la <b>proporción</b> $\\frac{n(N)}{n(\\Omega)}$: ${URNS.map((u, i) => `${u[0]}/${u[0] + u[1]} = ${fval(ps[i]).toFixed(4)}`).join(' · ')}.`) + `<button class="btn btn-sm btn-outline-secondary rounded-pill mt-2" data-ureset="1"><i class="bi bi-arrow-repeat me-1"></i>Intentar de nuevo</button>`;
+          ${sel === null ? `<button class="btn btn-sm btn-dark rounded-pill mt-2" data-u="${i}">Elijo esta urna</button>` : `<div class="mt-2">${fd(R`P(N)=\frac{n(N)}{n(\Omega)}=\frac{${u[0]}}{${T}}\approx ${fval(ps[i]).toFixed(DEC)}`)}<div class="pbar" style="--c:${best === i ? '#f08c00' : '#2f9e44'}"><div class="pt"><i style="--w:${(fval(ps[i]) * 100).toFixed(1)}%"></i></div><b>${pct(ps[i])}</b></div>
+          <button class="btn btn-sm btn-outline-dark rounded-pill" data-us="${i}"><i class="bi bi-play-fill"></i> 200 extracciones</button>${EN.usim[i] !== null ? `<div class="small mt-1">p̂ = ${(EN.usim[i] / 200).toFixed(DEC)} <span class="text-muted">(teórica ${fval(ps[i]).toFixed(DEC)})</span></div>` : ''}</div>`}</div></div>`; }).join('') + '</div>';
+      if (sel !== null) h += verd(sel === best, sel === best ? '¡Acertaste!' : `La mejor era la urna ${best + 1}.`, `Lo que importa no es cuántas negras hay, sino la <b>proporción</b> $\\frac{n(N)}{n(\\Omega)}$: ${URNS.map((u, i) => `${u[0]}/${u[0] + u[1]} = ${fval(ps[i]).toFixed(DEC)}`).join(' · ')}.`) + `<button class="btn btn-sm btn-outline-secondary rounded-pill mt-2" data-ureset="1"><i class="bi bi-arrow-repeat me-1"></i>Intentar de nuevo</button>`;
       h += `<div class="lesson mt-3"><h5>Enfoque clásico (Laplace)</h5><p>Si los $n(\\Omega)$ resultados son <b>igualmente probables</b>, la probabilidad de un evento A es casos favorables entre casos posibles.</p>${fd(R`P(A)=\frac{n(A)}{n(\Omega)}`)}
         <p class="mb-1"><b>Cuidado:</b> el espacio $\\Omega=\\{N, B\\}$ <u>no</u> es equiprobable (salir negra no vale 1/2). Lo equiprobable son las <b>bolas</b>: cada bola tiene la misma oportunidad, así que se cuentan bolas, no colores.</p></div>`;
       return h; }
@@ -598,7 +629,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         <div class="lesson mt-3"><h5>Enfoque frecuencial</h5><p>Cuando no hay simetría que permita contar casos, se <b>repite</b> el experimento y se observa $\\hat{p}_n=\\frac{x}{n}$. Con muchas repeticiones esa proporción se estabiliza cerca de la probabilidad $p$ (<b>ley de los grandes números</b>).</p>${fd(R`\hat{p}_n=\frac{x}{n}\;\to\;p \qquad (n \to \infty)`)}<p class="mb-0">Con pocas repeticiones, ${fi('\\hat{p}_n')} puede ser muy distinto de $p$; con cientos o miles, casi siempre queda dentro de la franja.</p></div>`;
       return h; }
     function enFreTab() { const Z = EN.runs, cks = [10, 100, 1000].filter(c => c < Z.N).concat([Z.N]);
-      return `<div class="table-responsive mt-2"><table class="table table-sm align-middle text-center mb-0"><thead><tr><th>Corrida</th>${cks.map(c => `<th>p̂ con n = ${fmtN(c)}</th>`).join('')}<th>|p̂ − p| final</th></tr></thead><tbody>${Z.runs.map((r, k) => `<tr><td><span class="sw-x" style="background:${RUNC[k]}">${k + 1}</span></td>${cks.map(c => `<td>${r.chk[c] !== undefined ? r.chk[c].toFixed(3) : '—'}</td>`).join('')}<td class="${Math.abs(r.chk[Z.N] - Z.p) <= .05 ? 'text-success' : 'text-danger'} fw-bold">${Math.abs(r.chk[Z.N] - Z.p).toFixed(3)}</td></tr>`).join('')}</tbody></table></div><div class="small text-muted mt-1">p teórica = ${Z.p.toFixed(3)}. Observa cómo las diferencias se hacen pequeñas al crecer n.</div>`; }
+      return `<div class="table-responsive mt-2"><table class="table table-sm align-middle text-center mb-0"><thead><tr><th>Corrida</th>${cks.map(c => `<th>p̂ con n = ${fmtN(c)}</th>`).join('')}<th>|p̂ − p| final</th></tr></thead><tbody>${Z.runs.map((r, k) => `<tr><td><span class="sw-x" style="background:${RUNC[k]}">${k + 1}</span></td>${cks.map(c => `<td>${r.chk[c] !== undefined ? r.chk[c].toFixed(DEC) : '—'}</td>`).join('')}<td class="${Math.abs(r.chk[Z.N] - Z.p) <= .05 ? 'text-success' : 'text-danger'} fw-bold">${Math.abs(r.chk[Z.N] - Z.p).toFixed(DEC)}</td></tr>`).join('')}</tbody></table></div><div class="small text-muted mt-1">p teórica = ${Z.p.toFixed(DEC)}. Observa cómo las diferencias se hacen pequeñas al crecer n.</div>`; }
     function enTen() { const o = $('#ten-out'); if (!o) return; o.innerHTML = EN.ten.length ? EN.ten.slice(-6).map((t, i) => `<div class="small mb-1">${t.map(x => x ? '☀️' : '🦅').join('')} → <b>${t.filter(Boolean).length}</b> soles, p̂ = <b>${(t.filter(Boolean).length / 10).toFixed(1)}</b></div>`).join('') + `<div class="small text-muted">${EN.ten.length} intento(s). ¿Siempre sale 0.5? La variación con n = 10 es grande.</div>` : '<div class="small text-muted">Aún no has lanzado.</div>'; }
     function enDos() { const Z = EN.two, two = Z && Z.n;
       let h = `<div class="row g-3"><div class="col-lg-6"><div class="lesson"><h5>Se lanzan dos monedas justas</h5><p>Dos alumnos proponen espacios muestrales distintos para contar los <b>soles</b>:</p>
@@ -609,12 +640,12 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         <div class="col-lg-6"><div class="demo"><div class="demo-t"><i class="bi bi-bar-chart-fill"></i>Resultados</div>`;
       if (!two) h += '<div class="text-muted">Pulsa un botón de lanzamientos.</div>';
       else { const c = Z.c, n = Z.n; const rows = [['0 soles', 0, 1 / 3, 1 / 4, '#1c7ed6'], ['1 sol', 1, 1 / 3, 1 / 2, '#e8590c'], ['2 soles', 2, 1 / 3, 1 / 4, '#2f9e44']];
-        h += rows.map(r => `<div class="pbar" style="--c:${r[4]}"><span class="pl">${r[0]}</span><div class="pt"><i style="--w:${(100 * c[r[1]] / n).toFixed(1)}%"></i></div><b style="min-width:128px">${c[r[1]]} → ${(c[r[1]] / n).toFixed(3)}</b></div>`).join('')
+        h += rows.map(r => `<div class="pbar" style="--c:${r[4]}"><span class="pl">${r[0]}</span><div class="pt"><i style="--w:${(100 * c[r[1]] / n).toFixed(1)}%"></i></div><b style="min-width:128px">${c[r[1]]} → ${(c[r[1]] / n).toFixed(DEC)}</b></div>`).join('')
           + `<div class="small mt-2">Teoría Ω₁: <b>0.333</b> cada uno · Teoría Ω₂: <b>0.250 · 0.500 · 0.250</b></div>` + verd(Math.abs(c[1] / n - .5) < Math.abs(c[1] / n - 1 / 3), 'Los datos apoyan a Ω₂:', `«1 sol» ocurre en ${(100 * c[1] / n).toFixed(1)} % de los casos, cerca de 1/2 y lejos de 1/3. Ω₁ <u>no es equiprobable</u>: el resultado «1 sol» agrupa dos casos (SA y AS).`); }
       return h + '</div></div></div><div class="lesson mt-3"><h5>Lección</h5><p class="mb-0">Para usar $P(A)=\\frac{n(A)}{n(\\Omega)}$ hay que elegir un espacio muestral <b>cuyos resultados sean igualmente probables</b>. Si no lo son, se usan pesos (o se refina Ω) y la simulación sirve para comprobar.</p></div>'; }
     function enSubOut() { const o = $('#sub-out'); if (!o) return; const pr = EN.pri / 100, a = EN.pEH / 100, b = EN.pEN / 100, pe = pr * a + (1 - pr) * b, post = pe > 0 ? pr * a / pe : 0;
       o.innerHTML = `<div class="meter mb-2"><span style="background:#adb5bd;--w:${(100 * pr).toFixed(1)}%">antes ${(100 * pr).toFixed(0)}%</span></div><div class="meter mb-2"><span style="background:#7048e8;--w:${(100 * post).toFixed(1)}%">después ${(100 * post).toFixed(1)}%</span></div>`
-        + fd(R`P(H \mid E)=\frac{P(H)\,P(E \mid H)}{P(H)\,P(E \mid H)+P(H^{c})\,P(E \mid H^{c})}`) + fd(`=\\frac{${pr.toFixed(2)} \\cdot ${a.toFixed(2)}}{${pr.toFixed(2)} \\cdot ${a.toFixed(2)} + ${(1 - pr).toFixed(2)} \\cdot ${b.toFixed(2)}} = ${post.toFixed(3)}`)
+        + fd(R`P(H \mid E)=\frac{P(H)\,P(E \mid H)}{P(H)\,P(E \mid H)+P(H^{c})\,P(E \mid H^{c})}`) + fd(`=\\frac{${pr.toFixed(2)} \\cdot ${a.toFixed(2)}}{${pr.toFixed(2)} \\cdot ${a.toFixed(2)} + ${(1 - pr).toFixed(2)} \\cdot ${b.toFixed(2)}} = ${post.toFixed(DEC)}`)
         + `<div class="small text-muted">${a > b ? 'La evidencia es más probable si H es cierta, así que tu creencia <b>sube</b>.' : a < b ? 'La evidencia es más probable si H es falsa, así que tu creencia <b>baja</b>.' : 'La evidencia no distingue entre H y no H: tu creencia no cambia.'}</div>`; }
     function enSub() { return `<div class="row g-3"><div class="col-lg-5"><div class="lesson"><h5>Enfoque subjetivo</h5><p>Algunos eventos <b>no se repiten</b> ni tienen casos simétricos: «¿lloverá mañana?», «¿ganará mi equipo el domingo?», «¿aprobaré el examen?». Ahí la probabilidad es un <b>grado de creencia</b> entre 0 y 1 de una persona con cierta información.</p>
       <ul class="mb-2"><li>Debe ser <b>coherente</b>: cumplir los axiomas (si no, se pueden armar apuestas perdedoras).</li><li>Se <b>actualiza</b> con nueva evidencia mediante el teorema de Bayes.</li><li>Personas con información distinta pueden dar valores distintos.</li></ul>
@@ -624,8 +655,75 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         <label class="small fw-bold d-flex justify-content-between"><span>P(evidencia | H cierta)</span><b id="sl-b">${EN.pEH}%</b></label><input type="range" class="form-range" min="1" max="99" value="${EN.pEH}" id="sub-eh">
         <label class="small fw-bold d-flex justify-content-between"><span>P(evidencia | H falsa)</span><b id="sl-c">${EN.pEN}%</b></label><input type="range" class="form-range" min="1" max="99" value="${EN.pEN}" id="sub-en">
         <div id="sub-out"></div></div></div></div>`; }
-    function enR() { $('#en-tabs').innerHTML = tabsP(EN_TABS, EN.tab); const b = $('#en-body'); b.innerHTML = EN.tab === 'cla' ? enCla() : EN.tab === 'fre' ? enFre() : EN.tab === 'dos' ? enDos() : enSub(); math(b); if (EN.tab === 'fre') enTen(); if (EN.tab === 'sub') enSubOut(); }
+    /* ---------- 3. Enfoques · Moneda: águila o sol (solo EST1-U3-T02) ----------
+       Moneda 3D (dos caras con backface-visibility) que se lanza con Web Animations: sube, gira sobre su eje X y cae
+       en la cara que salió al azar; después se ilumina la tarjeta de esa cara y se actualizan p̂ = x/n e historial. */
+    const MO = { s: 0, a: 0, h: [], rot: 0, busy: false, batch: false, last: null };
+    const moQuieto = () => document.body.classList.contains('no-anim') || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const MO_C = { S: ['Sol', '☀️', '#f08c00'], A: ['Águila', '🦅', '#1c7ed6'] };
+    const moRays = () => Array.from({ length: 12 }, (_, i) => `<path d="M100 40 L106 61 L94 61 Z" transform="rotate(${i * 30} 100 92)"/>`).join('');
+    const moRim = id => `<defs><radialGradient id="${id}" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#fff9db"/><stop offset=".5" stop-color="#fcc419"/><stop offset="1" stop-color="#d9480f"/></radialGradient></defs><circle cx="100" cy="100" r="96" fill="url(#${id})" stroke="#9c4a00" stroke-width="5"/><circle cx="100" cy="100" r="84" fill="none" stroke="#9c4a00" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="1 5.5" stroke-linecap="round"/>`;
+    const moFace = k => k === 'S'
+      ? `<svg viewBox="0 0 200 200" class="mo-svg" role="img" aria-label="Cara Sol">${moRim('mo-gs')}<g class="mo-rays" fill="#d9480f">${moRays()}</g><circle cx="100" cy="92" r="27" fill="#ffd43b" stroke="#9c4a00" stroke-width="3"/><circle cx="92" cy="85" r="9" fill="#fff9db" opacity=".7"/><text x="100" y="166" text-anchor="middle" class="mo-lbl">SOL</text></svg>`
+      : `<svg viewBox="0 0 200 200" class="mo-svg" role="img" aria-label="Cara Águila">${moRim('mo-ga')}<text x="100" y="120" text-anchor="middle" class="mo-emo">🦅</text><text x="100" y="166" text-anchor="middle" class="mo-lbl">ÁGUILA</text></svg>`;
+    function moMsg() {
+      const r = MO.last; if (!r) return 'Pulsa «Lanzar» y observa en qué cara cae.';
+      let k = 0; for (let i = MO.h.length - 1; i >= 0 && MO.h[i] === r; i--) k++;
+      return `Cayó <b style="color:${MO_C[r][2]}">${MO_C[r][1]} ${MO_C[r][0]}</b>.` + (k >= 3 ? ` <span class="mo-racha">Van ${k} ${r === 'S' ? 'soles' : 'águilas'} seguidos: la moneda <b>no tiene memoria</b>; en el siguiente lanzamiento la probabilidad sigue siendo 1/2.</span>` : '');
+    }
+    function moStats() {
+      const n = MO.s + MO.a, ph = n ? MO.s / n : 0, w = n ? 100 * ph : 50;
+      return `<div class="mo-om">${fd(R`\Omega=\{\text{Sol},\ \text{Águila}\} \qquad n(\Omega)=2`)}</div>
+        <div class="row g-2"><div class="col-sm-6"><div class="mo-en" style="--c:#2f9e44"><div class="mo-et"><i class="bi bi-box-seam-fill me-1"></i>Clásico: contar</div>${fd(R`P(\text{Sol})=\frac{n(\text{Sol})}{n(\Omega)}=\frac{1}{2}`)}<div class="mo-res">P(Sol) = ${(0.5).toFixed(DEC)}</div><div class="small text-muted">Las dos caras son igual de probables (moneda equilibrada): no hace falta lanzar.</div></div></div>
+        <div class="col-sm-6"><div class="mo-en" style="--c:#e8590c"><div class="mo-et"><i class="bi bi-graph-up me-1"></i>Frecuencial: lanzar</div>${n ? fd(R`\hat{p}=\frac{x}{n}=\frac{${MO.s}}{${n}}`) + `<div class="mo-res">p̂ = ${ph.toFixed(DEC)}</div><div class="small text-muted">x = soles obtenidos · n = lanzamientos.</div>` : '<div class="small text-muted py-3">Aún no hay lanzamientos: lanza la moneda.</div>'}</div></div></div>
+        <div class="mo-bar mt-3" role="img" aria-label="Proporción de soles: ${n ? (100 * ph).toFixed(0) : 0} %"><i class="mo-bs" style="width:${w.toFixed(1)}%"><span>${n ? `☀️ ${(100 * ph).toFixed(0)} %` : ''}</span></i><i class="mo-ba"><span>${n ? `🦅 ${(100 - 100 * ph).toFixed(0)} %` : ''}</span></i><span class="mo-half" title="1/2"></span></div>
+        <div class="small text-muted mt-1">La línea blanca marca la mitad (1/2). ${n < 10 ? 'Con pocos lanzamientos la barra puede quedar lejos de ella.' : n < 100 ? `Con ${n} lanzamientos, p̂ se aleja ${Math.abs(ph - .5).toFixed(DEC)} de 0.50.` : `Con ${n} lanzamientos, p̂ ya está cerca de 0.50 (diferencia ${Math.abs(ph - .5).toFixed(DEC)}): <b>ley de los grandes números</b>.`}</div>
+        <div class="mo-hl mt-2"><b class="small">Historial</b> <span class="small text-muted">(${n > 40 ? `últimos 40 de ${n}` : `${n} lanzamiento${n === 1 ? "" : "s"}`})</span></div><div class="mo-hist">${MO.h.slice(-40).map((r, i, a) => `<span class="mo-h ${r}${i === a.length - 1 ? ' new' : ''}" title="${MO_C[r][0]}">${r}</span>`).join('') || '<span class="small text-muted">—</span>'}</div>`;
+    }
+    function enMon() {
+      return `<div class="row g-3"><div class="col-lg-5"><div class="demo mo-demo h-100"><div class="demo-t"><i class="bi bi-coin"></i>Lanza la moneda</div>
+        <div class="mo-stage"><div class="mo-coin" id="mo-coin" style="transform:rotateX(${MO.rot}deg)" aria-hidden="true"><div class="mo-face mo-f-s">${moFace('S')}</div><div class="mo-face mo-f-a">${moFace('A')}</div></div><div class="mo-shadow" id="mo-shadow"></div></div>
+        <div class="mo-cards">${['S', 'A'].map(k => `<div class="mo-card${MO.last === k ? ' on' : ''}" data-r="${k}" style="--c:${MO_C[k][2]}"><span class="mo-ci">${MO_C[k][1]}</span><b>${MO_C[k][0]}</b><span class="mo-cn" id="mo-n${k}">${k === 'S' ? MO.s : MO.a}</span></div>`).join('')}</div>
+        <div class="mo-msg" id="mo-msg" aria-live="polite">${moMsg()}</div>
+        <div class="d-flex flex-wrap gap-2 justify-content-center mt-2"><button class="btn btn-warning fw-bold rounded-pill" data-mo="1"${MO.batch ? ' disabled' : ''}><i class="bi bi-hand-index-thumb-fill me-1"></i>Lanzar</button><button class="btn btn-outline-dark rounded-pill" data-mo="10"${MO.batch ? ' disabled' : ''}><i class="bi bi-fast-forward-fill me-1"></i>Lanzar 10 veces</button><button class="btn btn-outline-secondary rounded-pill" data-mo="0"${MO.batch ? ' disabled' : ''}><i class="bi bi-arrow-counterclockwise me-1"></i>Reiniciar</button></div></div></div>
+        <div class="col-lg-7"><div class="demo h-100"><div class="demo-t"><i class="bi bi-calculator-fill"></i>Una moneda, dos enfoques</div><div id="mo-stats">${moStats()}</div></div></div></div>
+        <div class="lesson mt-3"><h5>La moneda: el ejemplo más sencillo</h5><p>Con el enfoque <b>clásico</b> se cuenta: hay dos caras igual de probables, así que $P(\\text{Sol})=\\frac{1}{2}$ sin lanzar (es el modelo ideal de una moneda equilibrada). Con el enfoque <b>frecuencial</b> se lanza muchas veces y se calcula $\\hat{p}=\\frac{x}{n}$: con pocos lanzamientos $\\hat{p}$ puede alejarse bastante de 0.50, y con muchos se estabiliza cerca de ese valor (ley de los grandes números).</p><p class="mb-0"><b>Ojo:</b> la moneda <b>no tiene memoria</b>. Aunque salgan varios soles seguidos, el siguiente lanzamiento sigue teniendo probabilidad $\\frac{1}{2}$ de caer en Sol.</p></div>`;
+    }
+    function moUpdate() {
+      const st = $('#mo-stats'); if (!st) return;
+      ['S', 'A'].forEach(k => { const c = $(`.mo-card[data-r="${k}"]`), on = MO.last === k; $('#mo-n' + k).textContent = k === 'S' ? MO.s : MO.a; c.classList.remove('pop'); c.classList.toggle('on', on); c.classList.remove('wait'); if (on) { void c.offsetWidth; c.classList.add('pop'); } });
+      $('#mo-msg').innerHTML = moMsg(); st.innerHTML = moStats(); math(st);
+    }
+    /* Un lanzamiento: devuelve una promesa que se cumple cuando la moneda ya cayó. */
+    function moFlip(dur) {
+      return new Promise(done => {
+        const r = Math.random() < .5 ? 'S' : 'A', coin = $('#mo-coin'), sh = $('#mo-shadow'), from = MO.rot;
+        const to = Math.ceil((from + 1) / 360) * 360 + 360 * (dur > 1000 ? 3 + Math.floor(Math.random() * 2) : 2) + (r === 'A' ? 180 : 0);
+        const end = () => { MO.rot = to % 360; if (coin) coin.style.transform = `rotateX(${MO.rot}deg)`; if (r === 'S') MO.s++; else MO.a++; MO.h.push(r); MO.last = r; MO.busy = false; moUpdate(); done(); };
+        MO.busy = true;
+        $$('.mo-card').forEach(c => { c.classList.remove('on', 'pop'); c.classList.add('wait'); }); const m = $('#mo-msg'); if (m) m.innerHTML = '<span class="mo-wait"><i class="bi bi-arrow-repeat me-1"></i>Girando…</span>';
+        if (!coin || !coin.animate || moQuieto()) return end();
+        const a = coin.animate([
+          { transform: `translateY(0) rotateX(${from}deg) scale(1)`, easing: 'cubic-bezier(.2,.7,.4,1)' },
+          { transform: `translateY(-118px) rotateX(${(from + to) / 2}deg) scale(1.16)`, offset: .45, easing: 'cubic-bezier(.6,0,.8,.45)' },
+          { transform: `translateY(0) rotateX(${to}deg) scale(1)`, offset: .84, easing: 'ease-out' },
+          { transform: `translateY(-14px) rotateX(${to}deg) scale(1)`, offset: .92, easing: 'ease-in' },
+          { transform: `translateY(0) rotateX(${to}deg) scale(1)` }], { duration: dur });
+        if (sh) sh.animate([{ transform: 'scale(1)', opacity: .4 }, { transform: 'scale(.45)', opacity: .12, offset: .45 }, { transform: 'scale(1)', opacity: .4, offset: .84 }, { transform: 'scale(.85)', opacity: .3, offset: .92 }, { transform: 'scale(1)', opacity: .4 }], { duration: dur });
+        a.onfinish = end; a.oncancel = end;
+      });
+    }
+    async function moGo(v) {
+      if (MO.busy || MO.batch) return;
+      if (v === 0) { Object.assign(MO, { s: 0, a: 0, h: [], last: null }); enR(); return; }
+      MO.batch = true; $$('[data-mo]').forEach(b => { b.disabled = true; });
+      for (let i = 0; i < v; i++) await moFlip(v === 1 ? 1500 : 650);
+      MO.batch = false; $$('[data-mo]').forEach(b => { b.disabled = false; });
+    }
+    if (document.body.dataset.codigo === 'EST1-U3-T02') { EN_TABS.unshift(['mon', 'Moneda: águila o sol', 'bi-coin', '#f08c00']); EN.tab = 'mon'; }
+    function enR() { $('#en-tabs').innerHTML = tabsP(EN_TABS, EN.tab); const b = $('#en-body'); b.innerHTML = EN.tab === 'mon' ? enMon() : EN.tab === 'cla' ? enCla() : EN.tab === 'fre' ? enFre() : EN.tab === 'dos' ? enDos() : enSub(); math(b); if (EN.tab === 'fre') enTen(); if (EN.tab === 'sub') enSubOut(); }
     function enSetup() { const sec = $('#sE1');
+      sec.addEventListener('click', e => { const m = e.target.closest('[data-mo]'); if (m) moGo(+m.dataset.mo); });
       sec.addEventListener('click', e => { const t = e.target.closest('[data-t]'); if (t && t.parentElement.id === 'en-tabs') { EN.tab = t.dataset.t; enR(); return; }
         const u = e.target.closest('[data-u]'); if (u) { EN.pick = +u.dataset.u; enR(); return; }
         if (e.target.closest('[data-ureset]')) { EN.pick = null; EN.usim = [null, null, null]; enR(); return; }
@@ -718,7 +816,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     function unSim() { const N = IN.N, T = IN.N + IN.B, n = 3000; let a1 = 0, ab1 = 0, b1 = 0, a2 = 0, ab2 = 0, b2 = 0;
       for (let i = 0; i < n; i++) { const arr = Array.from({ length: T }, (_, k) => k < N ? 'N' : 'B'); const p = rndI(T), f = arr.splice(p, 1)[0], s = arr[rndI(T - 1)]; if (f === 'N') { a1++; if (s === 'B') ab1++; } if (s === 'B') b1++;
         const f2 = rndI(T) < N ? 'N' : 'B', s2 = rndI(T) < N ? 'N' : 'B'; if (f2 === 'N') { a2++; if (s2 === 'B') ab2++; } if (s2 === 'B') b2++; }
-      $('#un-simout').innerHTML = `<table class="table table-sm text-center mb-0"><thead><tr><th></th><th>P̂(B | A)</th><th>P̂(B)</th><th>¿Iguales?</th></tr></thead><tbody><tr><td class="fw-bold">Sin reemplazo</td><td>${(ab1 / a1).toFixed(3)}</td><td>${(b1 / n).toFixed(3)}</td><td>${Math.abs(ab1 / a1 - b1 / n) > .05 ? '❌ no' : '≈ sí'}</td></tr><tr><td class="fw-bold">Dos urnas</td><td>${(ab2 / a2).toFixed(3)}</td><td>${(b2 / n).toFixed(3)}</td><td>${Math.abs(ab2 / a2 - b2 / n) > .05 ? '❌ no' : '≈ sí'}</td></tr></tbody></table>`; }
+      $('#un-simout').innerHTML = `<table class="table table-sm text-center mb-0"><thead><tr><th></th><th>P̂(B | A)</th><th>P̂(B)</th><th>¿Iguales?</th></tr></thead><tbody><tr><td class="fw-bold">Sin reemplazo</td><td>${(ab1 / a1).toFixed(DEC)}</td><td>${(b1 / n).toFixed(DEC)}</td><td>${Math.abs(ab1 / a1 - b1 / n) > .05 ? '❌ no' : '≈ sí'}</td></tr><tr><td class="fw-bold">Dos urnas</td><td>${(ab2 / a2).toFixed(DEC)}</td><td>${(b2 / n).toFixed(DEC)}</td><td>${Math.abs(ab2 / a2 - b2 / n) > .05 ? '❌ no' : '≈ sí'}</td></tr></tbody></table>`; }
     const DICE = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
     function inExc() { const A = IN.A, B = IN.Bs, nA = A.size, nB = B.size, nI = [...A].filter(x => B.has(x)).length, nU = new Set([...A, ...B]).size, excl = nI === 0, ind = nI * 6 === nA * nB;
       const row = (nm, S, col, key) => `<div class="d-flex align-items-center gap-2 mb-2"><b style="color:${col};width:24px">${nm}</b>${[1, 2, 3, 4, 5, 6].map(v => `<button class="btn btn-sm ${S.has(v) ? '' : 'btn-outline-secondary'}" style="font-size:1.5rem;line-height:1;${S.has(v) ? `background:${col};color:#fff` : ''}" data-d="${key}${v}">${DICE[v - 1]}</button>`).join('')}</div>`;
@@ -751,7 +849,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         <div id="mon-msg" class="mb-2">${M.stage === 0 ? '<b>Paso 1:</b> elige una puerta.' : M.stage === 1 ? `<b>Paso 2:</b> el conductor abrió la puerta ${M.open + 1} (cabra). ¿Qué haces? <div class="mt-1"><button class="btn btn-dark rounded-pill btn-sm" data-mv="stay">Mantener</button> <button class="btn btn-warning fw-bold rounded-pill btn-sm" data-mv="sw">Cambiar</button></div>` : `${M.last.win ? '🎉 <b>¡Ganaste!</b>' : '😕 <b>Perdiste.</b>'} Elegiste ${M.last.sw ? 'cambiar' : 'mantener'}. <div class="mt-1"><button class="btn btn-outline-dark rounded-pill btn-sm" data-mv="again">Jugar de nuevo</button></div>`}</div>
         <div class="small">Tus partidas — Mantener: <b>${S.stay[0]}/${S.stay[1]}</b> (${pc(S.stay)}) · Cambiar: <b>${S.sw[0]}/${S.sw[1]}</b> (${pc(S.sw)})</div></div>
         <div class="col-lg-5"><div class="demo"><div class="demo-t"><i class="bi bi-cpu-fill"></i>Simulación masiva</div><button class="btn btn-warning fw-bold rounded-pill w-100" id="mon-sim"><i class="bi bi-play-fill"></i> Simular 3,000 juegos</button>
-          ${IN.ms ? `<div class="mt-2"><div class="pbar" style="--c:#e03131"><span class="pl">Mantener</span><div class="pt"><i style="--w:${(100 * IN.ms.st / IN.ms.n).toFixed(1)}%"></i></div><b>${(IN.ms.st / IN.ms.n).toFixed(3)}</b></div><div class="pbar" style="--c:#2f9e44"><span class="pl">Cambiar</span><div class="pt"><i style="--w:${(100 * IN.ms.sw / IN.ms.n).toFixed(1)}%"></i></div><b>${(IN.ms.sw / IN.ms.n).toFixed(3)}</b></div></div>` : ''}</div></div></div>
+          ${IN.ms ? `<div class="mt-2"><div class="pbar" style="--c:#e03131"><span class="pl">Mantener</span><div class="pt"><i style="--w:${(100 * IN.ms.st / IN.ms.n).toFixed(1)}%"></i></div><b>${(IN.ms.st / IN.ms.n).toFixed(DEC)}</b></div><div class="pbar" style="--c:#2f9e44"><span class="pl">Cambiar</span><div class="pt"><i style="--w:${(100 * IN.ms.sw / IN.ms.n).toFixed(1)}%"></i></div><b>${(IN.ms.sw / IN.ms.n).toFixed(DEC)}</b></div></div>` : ''}</div></div></div>
         <div class="lesson mt-3"><h5>¿Por qué cambiar gana 2/3?</h5><table class="table table-sm text-center align-middle mb-2"><thead><tr><th>El regalo está…</th><th>Probabilidad</th><th>Si mantienes</th><th>Si cambias</th></tr></thead><tbody><tr><td>en tu puerta</td><td>${ptxt(F(1, 3))}</td><td class="text-success fw-bold">gana</td><td class="text-danger fw-bold">pierde</td></tr><tr><td>en otra puerta</td><td>${ptxt(F(2, 3))}</td><td class="text-danger fw-bold">pierde</td><td class="text-success fw-bold">gana</td></tr></tbody></table>
         <p class="mb-0">Tu primera elección acierta con probabilidad ${fi('\\frac{1}{3}')} y eso no cambia cuando el conductor abre una puerta con cabra (él <b>no abre al azar</b>: usa su información). Por la <b>probabilidad total</b>, cambiar gana con ${fi('1-\\frac{1}{3}=\\frac{2}{3}')}.</p></div>`; }
     function inR() { $('#in-tabs').innerHTML = tabsP(IN_TABS, IN.tab); const b = $('#in-body'); b.innerHTML = IN.tab === 'urn' ? inUrn() : IN.tab === 'exc' ? inExc() : IN.tab === 'kid' ? inKid() : inMon(); math(b); }
@@ -807,7 +905,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
           thm: [R`<b>Ley (débil) de los grandes números, Bernoulli:</b> para todo $\varepsilon>0$, $P\left(\,|\hat{p}_n - p| \ge \varepsilon\,\right) \to 0$ cuando $n \to \infty$.`, R`<b>Cota de Chebyshev:</b> $P\left(|\hat{p}_n - p| \ge \varepsilon\right) \le \frac{p(1-p)}{n\,\varepsilon^{2}} \le \frac{1}{4n\varepsilon^{2}}$.`, R`<b>Falacia del apostador:</b> la <i>proporción</i> converge, pero las desviaciones absolutas $x-np$ no se «compensan»; los lanzamientos pasados no cambian los futuros (son independientes).`],
           f: [R`\hat{p}_n = \frac{x}{n} \;\to\; p`, R`P\left(|\hat{p}_n - p| \ge \varepsilon\right) \le \frac{p(1-p)}{n\,\varepsilon^{2}}`], dn: [[R`\hat{p}_n`, 'frecuencia relativa con n repeticiones'], ['p', 'probabilidad verdadera'], [R`\varepsilon`, 'error tolerado']],
           use: 'Para aproximar una probabilidad por simulación usa muchas repeticiones (≥ 500); con pocas, la frecuencia varía demasiado. Repite la simulación varias veces para ver la variación.',
-          ex: () => { const b1 = 0.25 / (500 * 0.0025), b2 = 0.25 / (5000 * 0.0025); return R`Moneda, $\varepsilon=0.05$: con $n=500$ la cota es $\frac{0.25}{500\cdot 0.0025}=${b1.toFixed(2)}$ (a lo más 20 % de las corridas se alejan más de 0.05); con $n=5000$ baja a $${b2.toFixed(3)}$.`; } },
+          ex: () => { const b1 = 0.25 / (500 * 0.0025), b2 = 0.25 / (5000 * 0.0025); return R`Moneda, $\varepsilon=0.05$: con $n=500$ la cota es $\frac{0.25}{500\cdot 0.0025}=${b1.toFixed(2)}$ (a lo más 20 % de las corridas se alejan más de 0.05); con $n=5000$ baja a $${b2.toFixed(DEC)}$.`; } },
         { k: 'axiomas', t: 'Axiomas de Kolmogorov y propiedades', c: '#7048e8',
           def: R`Una <b>probabilidad</b> es una función $P$ que asigna a cada evento $A \subseteq \Omega$ un número real y cumple los tres <b>axiomas de Kolmogorov</b> (1933).`,
           thm: [R`<b>Axioma 1 (no negatividad):</b> $P(A) \ge 0$.`, R`<b>Axioma 2 (normalización):</b> $P(\Omega)=1$.`, R`<b>Axioma 3 (aditividad):</b> si $A_1, A_2, \dots$ son disjuntos, $P(A_1 \cup A_2 \cup \cdots)=P(A_1)+P(A_2)+\cdots$.`, R`<b>Consecuencias:</b> $P(\emptyset)=0$; $0 \le P(A) \le 1$; si $A \subseteq B$ entonces $P(A) \le P(B)$ (monotonía).`],
@@ -867,13 +965,13 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
           thm: [R`<b>Bayes:</b> $P(H_i \mid E)=\frac{P(H_i)\,P(E \mid H_i)}{P(E)}$. <i>Demostración:</i> $P(H_i \cap E)=P(H_i)P(E \mid H_i)=P(E)P(H_i \mid E)$; se despeja y se usa la probabilidad total en $P(E)$.`, R`<b>Forma en razones (odds):</b> posterior = a priori × razón de verosimilitudes.`],
           f: [R`P(H_i \mid E) = \frac{P(H_i)\,P(E \mid H_i)}{\sum_{j} P(H_j)\,P(E \mid H_j)}`, R`\frac{P(H \mid E)}{P(H^{c} \mid E)} = \frac{P(H)}{P(H^{c})} \cdot \frac{P(E \mid H)}{P(E \mid H^{c})}`], dn: [[R`P(H_i)`, 'a priori'], [R`P(E \mid H_i)`, 'verosimilitud'], [R`P(H_i \mid E)`, 'posterior']],
           use: 'Pasos: (1) a priori de cada hipótesis, (2) verosimilitud de la evidencia, (3) multiplica, (4) divide entre la suma (probabilidad total).',
-          ex: () => { const pr = .01, a = .9, b = .05, pe = pr * a + (1 - pr) * b; return R`Prueba médica: prevalencia 1 %, sensibilidad 90 %, falsos positivos 5 %. $P(+)=0.01\cdot 0.90+0.99\cdot 0.05=${pe.toFixed(4)}$ y $P(\text{enfermo} \mid +)=\frac{0.009}{${pe.toFixed(4)}}=${(pr * a / pe).toFixed(3)}$: solo ≈ ${(100 * pr * a / pe).toFixed(1)} % aunque la prueba parezca buena.`; } },
+          ex: () => { const pr = .01, a = .9, b = .05, pe = pr * a + (1 - pr) * b; return R`Prueba médica: prevalencia 1 %, sensibilidad 90 %, falsos positivos 5 %. $P(+)=0.01\cdot 0.90+0.99\cdot 0.05=${pe.toFixed(DEC)}$ y $P(\text{enfermo} \mid +)=\frac{0.009}{${pe.toFixed(DEC)}}=${(pr * a / pe).toFixed(DEC)}$: solo ≈ ${(100 * pr * a / pe).toFixed(1)} % aunque la prueba parezca buena.`; } },
         { k: 'subjetiva', t: 'Probabilidad subjetiva', c: '#7048e8',
           def: R`La <b>probabilidad subjetiva</b> (o bayesiana) es el <b>grado de creencia</b> racional de una persona en que un evento ocurra, dada su información. Se usa en eventos únicos o no repetibles.`,
           thm: [R`<b>Coherencia (de Finetti):</b> si las probabilidades asignadas violan los axiomas, existe un conjunto de apuestas que garantiza pérdida (libro holandés).`, R`<b>Actualización:</b> la creencia se modifica con Bayes al llegar evidencia; con suficiente evidencia común, creencias iniciales distintas tienden a coincidir.`],
           f: [R`P(H \mid E) = \frac{P(H)\,P(E \mid H)}{P(H)\,P(E \mid H) + P(H^{c})\,P(E \mid H^{c})}`], dn: [[R`P(H)`, 'creencia inicial'], [R`P(H \mid E)`, 'creencia después de la evidencia']],
           use: 'Asigna un valor inicial honesto, estima cuán probable es la evidencia con y sin H y actualiza.',
-          ex: () => { const pr = .3, a = .8, b = .3, pe = pr * a + (1 - pr) * b; return R`Creencia inicial 30 %; la evidencia es 80 % probable si H es cierta y 30 % si es falsa: $P(H \mid E)=\frac{0.30\cdot 0.80}{0.30\cdot 0.80+0.70\cdot 0.30}=${(pr * a / pe).toFixed(3)}$ → sube a ≈ ${(100 * pr * a / pe).toFixed(1)} %.`; } },
+          ex: () => { const pr = .3, a = .8, b = .3, pe = pr * a + (1 - pr) * b; return R`Creencia inicial 30 %; la evidencia es 80 % probable si H es cierta y 30 % si es falsa: $P(H \mid E)=\frac{0.30\cdot 0.80}{0.30\cdot 0.80+0.70\cdot 0.30}=${(pr * a / pe).toFixed(DEC)}$ → sube a ≈ ${(100 * pr * a / pe).toFixed(1)} %.`; } },
         { k: 'conteo', t: 'Técnicas de conteo', c: '#1c7ed6',
           def: R`Las <b>técnicas de conteo</b> calculan $n(A)$ y $n(\Omega)$ sin listar todos los casos. Dependen de si <b>importa el orden</b> y de si hay <b>reemplazo</b>.`,
           thm: [R`<b>Principio multiplicativo:</b> $n_1 \cdot n_2 \cdots n_k$. Con reemplazo y $k$ etapas iguales: $n^{k}$.`, R`<b>Permutaciones</b> (orden importa, sin reemplazo): $P(n,k)=\frac{n!}{(n-k)!}$.`, R`<b>Combinaciones</b> (orden no importa): $C(n,k)=\binom{n}{k}=\frac{n!}{k!\,(n-k)!}$ y $\binom{n}{k}=\binom{n}{n-k}$.`],
@@ -962,7 +1060,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     AulaDatos.link('IN', IN, ['N', 'B']);
     (function boot() {
       s1cards(); s2setup(); trSetup(); f4Setup(); vnSetup(); advSetup(); bySetup(); mmSetup(); fmSetup(); enSetup(); tcSetup(); inSetup(); manSetup(); menuInit(); customInit(); switchesInit();
-      setSpace('dado'); navInit(); math(document.body); revealInit();
+      if (U33) TR.k = 3; setSpace(U33 ? 'moneda' : 'dado'); navInit(); math(document.body); revealInit();
       $$('section.sec:not([hidden]) .reveal').forEach(r => r.classList.add('in'));
     })();
 

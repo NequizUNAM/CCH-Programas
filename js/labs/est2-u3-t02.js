@@ -40,8 +40,8 @@
       + `<text x="${sx(100)}" y="40" text-anchor="middle" font-size="13" font-weight="800" fill="#e03131">longitud 2E = ${(2 * E).toFixed(2)}</text></svg>`;
     $('#re-chart').innerHTML = sv;
     const n2 = Math.ceil((z * s / (E / 2)) ** 2);
-    $('#re-pasos').innerHTML = stk(1, 'f', 'Margen de error', fd('E = z_{\\alpha/2} \\cdot \\frac{\\sigma}{\\sqrt{n}}')) + stk(2, 'c', 'Sustituir', fd(`E = ${z.toFixed(3)} \\cdot \\frac{${s}}{\\sqrt{${n}}} = ${E.toFixed(3)}`))
-      + stk(3, 'v', '¿Cuánta muestra para la mitad de E?', fd(`n = \\left(\\frac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2 = \\left(\\frac{${z.toFixed(3)} \\cdot ${s}}{${(E / 2).toFixed(3)}}\\right)^2 \\approx ${n2}`) + '<div class="small">Para reducir el margen a la mitad hay que <b>cuadruplicar</b> n (siempre se redondea hacia arriba).</div>');
+    $('#re-pasos').innerHTML = stk(1, 'f', 'Margen de error', fd('E = z_{\\alpha/2} \\cdot \\frac{\\sigma}{\\sqrt{n}}')) + stk(2, 'c', 'Sustituir', fd(`E = ${z.toFixed(3)} \\cdot \\frac{${s}}{\\sqrt{${n}}} = ${fR(E)}`))
+      + stk(3, 'v', '¿Cuánta muestra para la mitad de E?', fd(`n = \\left(\\frac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2 = \\left(\\frac{${z.toFixed(3)} \\cdot ${s}}{${fR(E / 2)}}\\right)^2 \\approx ${n2}`) + '<div class="small">Para reducir el margen a la mitad hay que <b>cuadruplicar</b> n (siempre se redondea hacia arriba).</div>');
     math($('#re-pasos'));
   }
   INP.reC = el => { RE.c = +el.value; s2R(); }; INP.reN = el => { RE.n = +el.value; s2R(); }; INP.reS = el => { RE.s = +el.value; s2R(); };
@@ -53,17 +53,17 @@
     return `<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="Intervalo de confianza"><line x1="20" x2="${W - 20}" y1="80" y2="80" stroke="#334155"/>`
       + `<line class="est-draw" pathLength="1" x1="${sx(lo)}" x2="${sx(hi)}" y1="60" y2="60" stroke="${col}" stroke-width="6" stroke-linecap="round"/><line x1="${sx(lo)}" x2="${sx(lo)}" y1="48" y2="80" stroke="${col}" stroke-width="2"/><line x1="${sx(hi)}" x2="${sx(hi)}" y1="48" y2="80" stroke="${col}" stroke-width="2"/>`
       + `<circle cx="${sx(est)}" cy="60" r="7" fill="#e03131"/><text x="${sx(est)}" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#e03131">${et} = ${g4(est)}</text>`
-      + `<text x="${sx(lo)}" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">${g4(lo)}</text><text x="${sx(hi)}" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">${g4(hi)}</text></svg>`;
+      + `<text x="${sx(lo)}" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">${fR(lo)}</text><text x="${sx(hi)}" y="100" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">${fR(hi)}</text></svg>`;
   }
   function icMedia(x, s, n, c, ctx, u) {
     const z = ZC[c], se = s / Math.sqrt(n), E = z * se, lo = x - E, hi = x + E;
     const h = stk(1, 'd', 'Datos', `x̄ = ${x}, σ = ${s}, n = ${n}, confianza ${c} % → α = ${((100 - c) / 100).toFixed(2)}. ${n >= 30 ? 'Como n ≥ 30, por el TLC x̄ es aproximadamente normal.' : '<b style="color:#e03131">n &lt; 30: se requiere que la población sea normal y σ conocida.</b>'}`)
       + stk(2, 'f', 'Fórmula', fd('\\bar{x} \\pm z_{\\alpha/2} \\cdot \\frac{\\sigma}{\\sqrt{n}}'))
       + stk(3, 'c', 'Valor crítico en la tabla Z', fd(`\\Phi(z) = 1 - \\frac{\\alpha}{2} = ${(1 - (100 - c) / 200).toFixed(3)} \\Rightarrow z_{\\alpha/2} = ${z}`))
-      + stk(4, 'c', 'Error estándar y margen de error', fd(`\\frac{\\sigma}{\\sqrt{n}} = \\frac{${s}}{\\sqrt{${n}}} = ${g4(se)} \\qquad E = ${z} \\cdot ${g4(se)} = ${g4(E)}`))
-      + stk(5, 'c', 'Intervalo', fd(`${x} \\pm ${g4(E)} \\;\\Rightarrow\\; (${g4(lo)},\\ ${g4(hi)})`))
-      + ans(`IC ${c} % para μ: (${g4(lo)}, ${g4(hi)})${u ? ' ' + escH(u) : ''}`)
-      + stk(6, 'v', 'Interpretación', `Con ${c} % de confianza, ${escH(ctx)} está entre ${g4(lo)} y ${g4(hi)}${u ? ' ' + escH(u) : ''}.`);
+      + stk(4, 'c', 'Error estándar y margen de error', fd(`\\frac{\\sigma}{\\sqrt{n}} = \\frac{${s}}{\\sqrt{${n}}} = ${fR(se)} \\qquad E = ${z} \\cdot ${fR(se)} = ${fR(E)}`))
+      + stk(5, 'c', 'Intervalo', fd(`${x} \\pm ${fR(E)} \\;\\Rightarrow\\; (${fR(lo)},\\ ${fR(hi)})`))
+      + ans(`IC ${c} % para μ: (${fR(lo)}, ${fR(hi)})${u ? ' ' + escH(u) : ''}`)
+      + stk(6, 'v', 'Interpretación', `Con ${c} % de confianza, ${escH(ctx)} está entre ${fR(lo)} y ${fR(hi)}${u ? ' ' + escH(u) : ''}.`);
     return { h, lo, hi };
   }
   function icProp(x, n, c, ctx) {
@@ -71,9 +71,9 @@
     const h = stk(1, 'd', 'Datos', `x = ${x} éxitos de n = ${n}; confianza ${c} %.`)
       + stk(2, 'c', 'Proporción muestral', fd(`\\hat{p} = \\frac{${x}}{${n}} = ${g4(p)} \\qquad \\hat{q} = ${g4(q)}`) + `<div class="small">n·p̂ = ${g4(n * p)} y n·q̂ = ${g4(n * q)} ${ok ? 'son ≥ 5 ✓' : '<b style="color:#e03131">no cumplen ≥ 5: el intervalo no es confiable.</b>'}</div>`)
       + stk(3, 'f', 'Fórmula', fd('\\hat{p} \\pm z_{\\alpha/2} \\sqrt{\\frac{\\hat{p}\\hat{q}}{n}}'))
-      + stk(4, 'c', 'Margen de error', fd(`E = ${z} \\sqrt{\\frac{${g4(p)} \\cdot ${g4(q)}}{${n}}} = ${z} \\cdot ${g4(se)} = ${g4(E)}`))
-      + stk(5, 'c', 'Intervalo', fd(`${g4(p)} \\pm ${g4(E)} \\;\\Rightarrow\\; (${g4(lo)},\\ ${g4(hi)})`))
-      + ans(`IC ${c} % para p: (${g4(lo)}, ${g4(hi)}) → de ${(lo * 100).toFixed(1)} % a ${(hi * 100).toFixed(1)} %`)
+      + stk(4, 'c', 'Margen de error', fd(`E = ${z} \\sqrt{\\frac{${g4(p)} \\cdot ${g4(q)}}{${n}}} = ${z} \\cdot ${fR(se)} = ${fR(E)}`))
+      + stk(5, 'c', 'Intervalo', fd(`${g4(p)} \\pm ${fR(E)} \\;\\Rightarrow\\; (${fR(lo)},\\ ${fR(hi)})`))
+      + ans(`IC ${c} % para p: (${fR(lo)}, ${fR(hi)}) → de ${(lo * 100).toFixed(1)} % a ${(hi * 100).toFixed(1)} %`)
       + stk(6, 'v', 'Interpretación', `Con ${c} % de confianza, ${escH(ctx)} está entre ${(lo * 100).toFixed(1)} % y ${(hi * 100).toFixed(1)} %.`);
     return { h, lo, hi, p };
   }

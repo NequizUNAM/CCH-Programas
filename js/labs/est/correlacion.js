@@ -65,8 +65,9 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
     const T = String.raw;
     const fmt = (x, d = 4) => isFinite(x) ? String(+x.toFixed(d)) : '—';
+    const DEC = window.EST_DEC ?? 2;   /* Regla 10.2: resultados a 2 decimales; fmt sin decimales conserva la precisión de los datos */
     const f2 = x => { if (!isFinite(x)) return '—'; const v = x.toFixed(2); return v === '-0.00' ? '0.00' : v; };
-    const f4 = x => { if (!isFinite(x)) return '—'; const v = x.toFixed(4); return v === '-0.0000' ? '0.0000' : v; };
+    const f4 = x => { if (!isFinite(x)) return '—'; const v = x.toFixed(DEC); return /^-0\.?0*$/.test(v) ? v.slice(1) : v; };   /* Regla 10.2 (antes 4 decimales) */
     const ng = v => v < 0 ? `(${f2(v)})` : f2(v), ngx = v => v < 0 ? `(${fmt(v)})` : fmt(v);
     const num = v => { const q = parseFloat(String(v).replace(',', '.')); return isFinite(q) ? q : 0; };
     const sumList = (a, f = x => x) => a.length > 5 ? [...a.slice(0, 2).map(f), '\\cdots', f(a[a.length - 1])].join(' + ') : a.map(f).join(' + ');
@@ -194,16 +195,16 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         sxy: reg('Suma de x · y', [['Se suman los productos', T`\sum xy = ${L(r => f2(r.xy))} = ${f2(st.sxy)}`, 'res']], CR),
         sx2: reg('Suma de x²', [['Se suman los cuadrados', T`\sum x^2 = ${L(r => f2(r.x2))} = ${f2(st.sx2)}`, 'res']], CX),
         sy2: reg('Suma de y²', [['Se suman los cuadrados', T`\sum y^2 = ${L(r => f2(r.y2))} = ${f2(st.sy2)}`, 'res']], CY),
-        mx: reg('Media de x', [['Suma de x entre n', T`\bar{x} = \frac{${f2(st.sx)}}{${st.n}} = ${f(st.mx, 6)}`, 'res']], CX),
-        my: reg('Media de y', [['Suma de y entre n', T`\bar{y} = \frac{${f2(st.sy)}}{${st.n}} = ${f(st.my, 6)}`, 'res']], CY),
+        mx: reg('Media de x', [['Suma de x entre n', T`\bar{x} = \frac{${f2(st.sx)}}{${st.n}} = ${f(st.mx, DEC)}`, 'res']], CX),
+        my: reg('Media de y', [['Suma de y entre n', T`\bar{y} = \frac{${f2(st.sy)}}{${st.n}} = ${f(st.my, DEC)}`, 'res']], CY),
         Sxy: reg('Sxy = Σ(x − x̄)(y − ȳ)', [['Suma de productos de desviaciones', T`S_{xy} = \sum (x_i - \bar{x})(y_i - \bar{y}) = ${L(r => ng(r.dxy))} = ${f2(st.Sxy)}`, 'res'], ['Comprobación con sumas', T`S_{xy} = \sum xy - \frac{(\sum x)(\sum y)}{n} = ${f2(st.sxy)} - \frac{(${f2(st.sx)})(${f2(st.sy)})}{${st.n}} = ${f2(st.sxy - st.sx * st.sy / st.n)}`]], CC),
         Sxx: reg('Sxx = Σ(x − x̄)²', [['Suma de desviaciones al cuadrado', T`S_{xx} = \sum (x_i - \bar{x})^2 = ${L(r => f2(r.dx2))} = ${f2(st.Sxx)}`, 'res'], ['Comprobación con sumas', T`S_{xx} = \sum x^2 - \frac{(\sum x)^2}{n} = ${f2(st.sx2)} - \frac{(${f2(st.sx)})^2}{${st.n}} = ${f2(st.sx2 - st.sx * st.sx / st.n)}`]], CX),
         Syy: reg('Syy = Σ(y − ȳ)²', [['Suma de desviaciones al cuadrado', T`S_{yy} = \sum (y_i - \bar{y})^2 = ${L(r => f2(r.dy2))} = ${f2(st.Syy)}`, 'res'], ['Comprobación con sumas', T`S_{yy} = \sum y^2 - \frac{(\sum y)^2}{n} = ${f2(st.sy2)} - \frac{(${f2(st.sy)})^2}{${st.n}} = ${f2(st.sy2 - st.sy * st.sy / st.n)}`]], CY),
         den: reg(st.pop ? 'Denominador N' : 'Denominador n − 1', st.pop ? [['Población: se divide entre N', T`N = ${st.n}`, 'res']] : [['Muestra: n − 1 (corrección de Bessel)', T`n - 1 = ${st.n} - 1 = ${st.n - 1}`, 'res']], CN),
-        cov: reg('Covarianza', [['Suma de productos entre el denominador', T`${y.cov} = \frac{${f2(st.Sxy)}}{${st.den}} = ${f(st.cov, 6)}`, 'res']], CC),
-        vx: reg('Varianza de x', [['Σ(x − x̄)² entre el denominador', T`${y.vx} = \frac{${f2(st.Sxx)}}{${st.den}} = ${f(st.vx, 6)}`, 'res']], CX),
-        sdx: reg('Desviación estándar de x', [['Raíz de la varianza', T`${y.sx} = \sqrt{${f(st.vx, 6)}} = ${f(st.sdx, 6)}`, 'res']], CX),
-        sdy: reg('Desviación estándar de y', [['Raíz de la varianza', T`${y.sy} = \sqrt{${f(st.vy, 6)}} = ${f(st.sdy, 6)}`, 'res']], CY),
+        cov: reg('Covarianza', [['Suma de productos entre el denominador', T`${y.cov} = \frac{${f2(st.Sxy)}}{${st.den}} = ${f(st.cov, DEC)}`, 'res']], CC),
+        vx: reg('Varianza de x', [['Σ(x − x̄)² entre el denominador', T`${y.vx} = \frac{${f2(st.Sxx)}}{${st.den}} = ${f(st.vx, DEC)}`, 'res']], CX),
+        sdx: reg('Desviación estándar de x', [['Raíz de la varianza', T`${y.sx} = \sqrt{${f(st.vx, DEC)}} = ${f(st.sdx, DEC)}`, 'res']], CX),
+        sdy: reg('Desviación estándar de y', [['Raíz de la varianza', T`${y.sy} = \sqrt{${f(st.vy, DEC)}} = ${f(st.sdy, DEC)}`, 'res']], CY),
         num: reg('Numerador: nΣxy − (Σx)(Σy)', [['Se sustituyen las sumas', T`n\sum xy - (\sum x)(\sum y) = ${st.n}(${f2(st.sxy)}) - (${f2(st.sx)})(${f2(st.sy)}) = ${f2(st.num)}`, 'res']], CR),
         Dx: reg('nΣx² − (Σx)²', [['Se sustituyen las sumas', T`n\sum x^2 - (\sum x)^2 = ${st.n}(${f2(st.sx2)}) - (${f2(st.sx)})^2 = ${f2(st.Dx)}`, 'res']], CX),
         Dy: reg('nΣy² − (Σy)²', [['Se sustituyen las sumas', T`n\sum y^2 - (\sum y)^2 = ${st.n}(${f2(st.sy2)}) - (${f2(st.sy)})^2 = ${f2(st.Dy)}`, 'res']], CY),
@@ -263,17 +264,17 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         sym = y.cov;
         if (v === 'std') {
           cols = ['dx', 'dy', 'dxy'];
-          steps = [stp('Hallar las medias', fd(mm)), stp('Restar la media y multiplicar (columnas de la tabla)', fd(T`\sum (x_i - ${y.mx})(y_i - ${y.my}) = ${tr('dxy', r => T`(${f2(r.dx)})(${f2(r.dy)})`)}`)), stp('Sumar los productos', fd(T`\sum = ${pp(P.Sxy, f2(st.Sxy))}`)), stp(st.pop ? 'Dividir entre N' : 'Dividir entre n − 1', fd(T`${y.cov} = \frac{${pp(P.Sxy, f2(st.Sxy))}}{${den}} = ${f(val, 4)}`))];
+          steps = [stp('Hallar las medias', fd(mm)), stp('Restar la media y multiplicar (columnas de la tabla)', fd(T`\sum (x_i - ${y.mx})(y_i - ${y.my}) = ${tr('dxy', r => T`(${f2(r.dx)})(${f2(r.dy)})`)}`)), stp('Sumar los productos', fd(T`\sum = ${pp(P.Sxy, f2(st.Sxy))}`)), stp(st.pop ? 'Dividir entre N' : 'Dividir entre n − 1', fd(T`${y.cov} = \frac{${pp(P.Sxy, f2(st.Sxy))}}{${den}} = ${f(val, DEC)}`))];
         } else if (v === 'ari') {
           cols = ['xy'];
           steps = [stp('Hallar las medias', fd(mm)), stp('Multiplicar x por y en cada par y sumar', fd(T`\sum x_i y_i = ${tr('xy', r => T`(${ngx(r.x)})(${ngx(r.y)})`)} = ${pp(P.sxy, f2(st.sxy))}`)),
             st.pop ? stp('Promedio de los productos y producto de medias', fd(T`\frac{\sum xy}{N} = \frac{${f2(st.sxy)}}{${n}} = ${f2(st.sxy / n)} \qquad ${y.mx} \, ${y.my} = (${f2(st.mx)})(${f2(st.my)}) = ${f2(st.mx * st.my)}`)) : stp('Restar n · x̄ · ȳ', fd(T`n \bar{x} \bar{y} = ${n}(${f2(st.mx)})(${f2(st.my)}) = ${f2(n * st.mx * st.my)}`) + fd(T`\sum xy - n\bar{x}\bar{y} = ${f2(st.sxy)} - ${ng(n * st.mx * st.my)} = ${f2(st.sxy - n * st.mx * st.my)}`)),
-            stp(st.pop ? 'Restar' : 'Dividir entre n − 1', fd(st.pop ? T`${y.cov} = ${f2(st.sxy / n)} - ${ng(st.mx * st.my)} = ${f(val, 4)}` : T`${y.cov} = \frac{${f2(st.sxy - n * st.mx * st.my)}}{${den}} = ${f(val, 4)}`))];
+            stp(st.pop ? 'Restar' : 'Dividir entre n − 1', fd(st.pop ? T`${y.cov} = ${f2(st.sxy / n)} - ${ng(st.mx * st.my)} = ${f(val, DEC)}` : T`${y.cov} = \frac{${f2(st.sxy - n * st.mx * st.my)}}{${den}} = ${f(val, DEC)}`))];
         } else {
           cols = ['xy'];
           steps = [stp('Sumas necesarias', fd(T`\sum x = ${pp(P.sx, f2(st.sx))} \quad \sum y = ${pp(P.sy, f2(st.sy))} \quad \sum xy = ${pp(P.sxy, f2(st.sxy))}`)),
             stp(st.pop ? 'Producto de sumas entre N²' : 'Producto de sumas entre n', fd(st.pop ? T`\frac{(\sum x)(\sum y)}{N^2} = \frac{(${f2(st.sx)})(${f2(st.sy)})}{${n * n}} = ${f2(st.sx * st.sy / (n * n))}` : T`\frac{(\sum x)(\sum y)}{n} = \frac{(${f2(st.sx)})(${f2(st.sy)})}{${n}} = ${f2(st.sx * st.sy / n)}`)),
-            stp(st.pop ? 'Promedio de productos menos lo anterior' : 'Restar y dividir entre n − 1', fd(st.pop ? T`${y.cov} = ${f2(st.sxy / n)} - ${ng(st.sx * st.sy / (n * n))} = ${f(val, 4)}` : T`${y.cov} = \frac{${f2(st.sxy)} - ${ng(st.sx * st.sy / n)}}{${den}} = ${f(val, 4)}`))];
+            stp(st.pop ? 'Promedio de productos menos lo anterior' : 'Restar y dividir entre n − 1', fd(st.pop ? T`${y.cov} = ${f2(st.sxy / n)} - ${ng(st.sx * st.sy / (n * n))} = ${f(val, DEC)}` : T`${y.cov} = \frac{${f2(st.sxy)} - ${ng(st.sx * st.sy / n)}}{${den}} = ${f(val, DEC)}`))];
         }
         valId = res('Resultado de la covarianza', [['Valor sin redondear', T`${y.cov} = ${f(val, 6)}`], ['A 2 decimales', T`${y.cov} = ${f2(val)}`, 'res']]);
       } else if (sec === 'r') {
@@ -281,34 +282,34 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         if (v === 'sums') {
           cols = ['xy', 'x2', 'y2'];
           steps = [stp('Numerador: nΣxy − (Σx)(Σy)', fd(T`${pn}(${pp(P.sxy, f2(st.sxy))}) - (${pp(P.sx, f2(st.sx))})(${pp(P.sy, f2(st.sy))}) = ${pp(P.num, f2(st.num))}`)), stp('Primer radicando (x)', fd(T`${pn}(${pp(P.sx2, f2(st.sx2))}) - (${pp(P.sx, f2(st.sx))})^2 = ${pp(P.Dx, f2(st.Dx))}`)), stp('Segundo radicando (y)', fd(T`${pn}(${pp(P.sy2, f2(st.sy2))}) - (${pp(P.sy, f2(st.sy))})^2 = ${pp(P.Dy, f2(st.Dy))}`)),
-            stp('Multiplicar, sacar la raíz y dividir', fd(T`r = \frac{${f2(st.num)}}{\sqrt{\left[${f2(st.Dx)}\right]\left[${f2(st.Dy)}\right]}} = \frac{${f2(st.num)}}{\sqrt{${f2(st.Dx * st.Dy)}}} = \frac{${f2(st.num)}}{${f2(Math.sqrt(st.Dx * st.Dy))}} = ${f(val, 4)}`))];
+            stp('Multiplicar, sacar la raíz y dividir', fd(T`r = \frac{${f2(st.num)}}{\sqrt{\left[${f2(st.Dx)}\right]\left[${f2(st.Dy)}\right]}} = \frac{${f2(st.num)}}{\sqrt{${f2(st.Dx * st.Dy)}}} = \frac{${f2(st.num)}}{${f2(Math.sqrt(st.Dx * st.Dy))}} = ${f(val, DEC)}`))];
         } else if (v === 'dev') {
           cols = ['dx', 'dy', 'dxy', 'dx2', 'dy2'];
           steps = [stp('Hallar las medias', fd(mm)), stp('Calcular Sxy, Sxx y Syy (sumar las columnas de la tabla)', fd(T`S_{xy} = \sum (x-\bar{x})(y-\bar{y}) = ${pp(P.Sxy, f2(st.Sxy))}`) + fd(T`S_{xx} = \sum (x-\bar{x})^2 = ${pp(P.Sxx, f2(st.Sxx))}`) + fd(T`S_{yy} = \sum (y-\bar{y})^2 = ${pp(P.Syy, f2(st.Syy))}`)),
-            stp('Multiplicar Sxx · Syy y sacar la raíz', fd(T`\sqrt{S_{xx} \cdot S_{yy}} = \sqrt{\left[${f2(st.Sxx)}\right]\left[${f2(st.Syy)}\right]} = \sqrt{${f2(st.Sxx * st.Syy)}} = ${f2(Math.sqrt(st.Sxx * st.Syy))}`)), stp('Dividir Sxy entre la raíz', fd(T`r = \frac{S_{xy}}{\sqrt{S_{xx} \cdot S_{yy}}} = \frac{${f2(st.Sxy)}}{${f2(Math.sqrt(st.Sxx * st.Syy))}} = ${f(val, 4)}`))];
+            stp('Multiplicar Sxx · Syy y sacar la raíz', fd(T`\sqrt{S_{xx} \cdot S_{yy}} = \sqrt{\left[${f2(st.Sxx)}\right]\left[${f2(st.Syy)}\right]} = \sqrt{${f2(st.Sxx * st.Syy)}} = ${f2(Math.sqrt(st.Sxx * st.Syy))}`)), stp('Dividir Sxy entre la raíz', fd(T`r = \frac{S_{xy}}{\sqrt{S_{xx} \cdot S_{yy}}} = \frac{${f2(st.Sxy)}}{${f2(Math.sqrt(st.Sxx * st.Syy))}} = ${f(val, DEC)}`))];
         } else if (v === 'cov') {
           cols = ['dx2', 'dy2', 'dxy'];
           steps = [stp('Covarianza', fd(T`${y.cov} = \frac{${pp(P.Sxy, f2(st.Sxy))}}{${den}} = ${pp(P.cov, f2(st.cov))}`)), stp('Desviaciones estándar', fd(T`${y.sx} = \sqrt{\frac{${pp(P.Sxx, f2(st.Sxx))}}{${denV}}} = ${pp(P.sdx, f2(st.sdx))} \qquad ${y.sy} = \sqrt{\frac{${pp(P.Syy, f2(st.Syy))}}{${denV}}} = ${pp(P.sdy, f2(st.sdy))}`)),
-            stp('Dividir la covarianza entre el producto', fd(T`r = \frac{${f2(st.cov)}}{(${f2(st.sdx)})(${f2(st.sdy)})} = \frac{${f2(st.cov)}}{${f2(st.sdx * st.sdy)}} = ${f(val, 4)}`))];
+            stp('Dividir la covarianza entre el producto', fd(T`r = \frac{${f2(st.cov)}}{(${f2(st.sdx)})(${f2(st.sdy)})} = \frac{${f2(st.cov)}}{${f2(st.sdx * st.sdy)}} = ${f(val, DEC)}`))];
         } else {
           cols = ['dx', 'dy', 'zx', 'zy', 'zxy'];
-          steps = [stp('Desviaciones estándar', fd(T`${y.sx} = ${pp(P.sdx, f2(st.sdx))} \qquad ${y.sy} = ${pp(P.sdy, f2(st.sdy))}`)), stp('Estandarizar cada dato (columnas z)', fd(T`z_x = \frac{x_i - \bar{x}}{${y.sx}} \qquad z_y = \frac{y_i - \bar{y}}{${y.sy}}`)), stp('Multiplicar z_x · z_y y sumar', fd(T`\sum z_x z_y = ${tr('zxy', r => f2(r.zxy))} = ${f2(st.rows.reduce((a, r) => a + r.zxy, 0))}`)), stp(st.pop ? 'Dividir entre N' : 'Dividir entre n − 1', fd(T`r = \frac{${f2(st.rows.reduce((a, r) => a + r.zxy, 0))}}{${den}} = ${f(val, 4)}`))];
+          steps = [stp('Desviaciones estándar', fd(T`${y.sx} = ${pp(P.sdx, f2(st.sdx))} \qquad ${y.sy} = ${pp(P.sdy, f2(st.sdy))}`)), stp('Estandarizar cada dato (columnas z)', fd(T`z_x = \frac{x_i - \bar{x}}{${y.sx}} \qquad z_y = \frac{y_i - \bar{y}}{${y.sy}}`)), stp('Multiplicar z_x · z_y y sumar', fd(T`\sum z_x z_y = ${tr('zxy', r => f2(r.zxy))} = ${f2(st.rows.reduce((a, r) => a + r.zxy, 0))}`)), stp(st.pop ? 'Dividir entre N' : 'Dividir entre n − 1', fd(T`r = \frac{${f2(st.rows.reduce((a, r) => a + r.zxy, 0))}}{${den}} = ${f(val, DEC)}`))];
         }
         valId = res('Resultado de r', [['Valor sin redondear', T`r = ${f(val, 6)}`], ['A 2 decimales', T`r = ${f2(val)}`, 'res']]);
       } else if (sec === 'm') {
         sym = 'm';
         if (v === 'sums') {
           cols = ['xy', 'x2'];
-          steps = [stp('Numerador: nΣxy − (Σx)(Σy)', fd(T`${pn}(${pp(P.sxy, f2(st.sxy))}) - (${pp(P.sx, f2(st.sx))})(${pp(P.sy, f2(st.sy))}) = ${pp(P.num, f2(st.num))}`)), stp('Denominador: nΣx² − (Σx)²', fd(T`${pn}(${pp(P.sx2, f2(st.sx2))}) - (${pp(P.sx, f2(st.sx))})^2 = ${pp(P.Dx, f2(st.Dx))}`)), stp('Dividir', fd(T`m = \frac{${f2(st.num)}}{${f2(st.Dx)}} = ${f(val, 4)}`))];
+          steps = [stp('Numerador: nΣxy − (Σx)(Σy)', fd(T`${pn}(${pp(P.sxy, f2(st.sxy))}) - (${pp(P.sx, f2(st.sx))})(${pp(P.sy, f2(st.sy))}) = ${pp(P.num, f2(st.num))}`)), stp('Denominador: nΣx² − (Σx)²', fd(T`${pn}(${pp(P.sx2, f2(st.sx2))}) - (${pp(P.sx, f2(st.sx))})^2 = ${pp(P.Dx, f2(st.Dx))}`)), stp('Dividir', fd(T`m = \frac{${f2(st.num)}}{${f2(st.Dx)}} = ${f(val, DEC)}`))];
         } else if (v === 'dev') {
           cols = ['dx', 'dy', 'dxy', 'dx2'];
-          steps = [stp('Hallar las medias', fd(mm)), stp('Calcular Sxy y Sxx (sumar las columnas)', fd(T`S_{xy} = \sum (x-\bar{x})(y-\bar{y}) = ${pp(P.Sxy, f2(st.Sxy))}`) + fd(T`S_{xx} = \sum (x-\bar{x})^2 = ${pp(P.Sxx, f2(st.Sxx))}`)), stp('Dividir Sxy entre Sxx', fd(T`m = \frac{S_{xy}}{S_{xx}} = \frac{${f2(st.Sxy)}}{${f2(st.Sxx)}} = ${f(val, 4)}`))];
+          steps = [stp('Hallar las medias', fd(mm)), stp('Calcular Sxy y Sxx (sumar las columnas)', fd(T`S_{xy} = \sum (x-\bar{x})(y-\bar{y}) = ${pp(P.Sxy, f2(st.Sxy))}`) + fd(T`S_{xx} = \sum (x-\bar{x})^2 = ${pp(P.Sxx, f2(st.Sxx))}`)), stp('Dividir Sxy entre Sxx', fd(T`m = \frac{S_{xy}}{S_{xx}} = \frac{${f2(st.Sxy)}}{${f2(st.Sxx)}} = ${f(val, DEC)}`))];
         } else if (v === 'cov') {
           cols = ['dx', 'dy', 'dxy', 'dx2'];
-          steps = [stp('Covarianza', fd(T`${y.cov} = \frac{${pp(P.Sxy, f2(st.Sxy))}}{${den}} = ${pp(P.cov, f2(st.cov))}`)), stp('Varianza de x', fd(T`${y.vx} = \frac{${pp(P.Sxx, f2(st.Sxx))}}{${den}} = ${pp(P.vx, f2(st.vx))}`)), stp('Dividir covarianza entre varianza', fd(T`m = \frac{${f2(st.cov)}}{${f2(st.vx)}} = ${f(val, 4)}`))];
+          steps = [stp('Covarianza', fd(T`${y.cov} = \frac{${pp(P.Sxy, f2(st.Sxy))}}{${den}} = ${pp(P.cov, f2(st.cov))}`)), stp('Varianza de x', fd(T`${y.vx} = \frac{${pp(P.Sxx, f2(st.Sxx))}}{${den}} = ${pp(P.vx, f2(st.vx))}`)), stp('Dividir covarianza entre varianza', fd(T`m = \frac{${f2(st.cov)}}{${f2(st.vx)}} = ${f(val, DEC)}`))];
         } else {
           cols = ['dx2', 'dy2', 'dxy'];
-          steps = [stp('Coeficiente r', fd(T`r = ${pp(P.r, f2(st.r))}`)), stp('Desviaciones estándar', fd(T`${y.sx} = ${pp(P.sdx, f2(st.sdx))} \qquad ${y.sy} = ${pp(P.sdy, f2(st.sdy))}`)), stp('Sustituir', fd(T`m = r \, \frac{${y.sy}}{${y.sx}} = (${f4(st.r)}) \frac{${f2(st.sdy)}}{${f2(st.sdx)}} = ${f(val, 4)}`))];
+          steps = [stp('Coeficiente r', fd(T`r = ${pp(P.r, f2(st.r))}`)), stp('Desviaciones estándar', fd(T`${y.sx} = ${pp(P.sdx, f2(st.sdx))} \qquad ${y.sy} = ${pp(P.sdy, f2(st.sdy))}`)), stp('Sustituir', fd(T`m = r \, \frac{${y.sy}}{${y.sx}} = (${f4(st.r)}) \frac{${f2(st.sdy)}}{${f2(st.sdx)}} = ${f(val, DEC)}`))];
         }
         valId = res('Resultado de m', [['Valor sin redondear', T`m = ${f(val, 6)}`], ['A 2 decimales', T`m = ${f2(val)}`, 'res'], val >= 0 ? 'Pendiente positiva: la recta sube.' : 'Pendiente negativa: la recta baja.']);
       } else {
@@ -316,10 +317,10 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         const mId = P.m;
         if (v === 'sums') {
           cols = ['mxc', 'ymx'];
-          steps = [stp('Necesitamos la pendiente', fd(T`m = ${pp(mId, f2(st.m))}`)), stp('Restar a Σy la pendiente por Σx', fd(T`\sum y - m \sum x = ${pp(P.sy, f2(st.sy))} - (${pp(mId, f2(st.m))})(${pp(P.sx, f2(st.sx))}) = ${f2(st.sy - st.m * st.sx)}`), 'Es lo mismo que sumar la columna y − m·x de la tabla.'), stp('Dividir entre n', fd(T`b = \frac{${f2(st.sy - st.m * st.sx)}}{${pn}} = ${f(val, 4)}`))];
+          steps = [stp('Necesitamos la pendiente', fd(T`m = ${pp(mId, f2(st.m))}`)), stp('Restar a Σy la pendiente por Σx', fd(T`\sum y - m \sum x = ${pp(P.sy, f2(st.sy))} - (${pp(mId, f2(st.m))})(${pp(P.sx, f2(st.sx))}) = ${f2(st.sy - st.m * st.sx)}`), 'Es lo mismo que sumar la columna y − m·x de la tabla.'), stp('Dividir entre n', fd(T`b = \frac{${f2(st.sy - st.m * st.sx)}}{${pn}} = ${f(val, DEC)}`))];
         } else {
           cols = ['mxc'];
-          steps = [stp('Hallar las medias', fd(mm)), stp('Pendiente por la media de x', fd(T`m \, \bar{x} = (${pp(mId, f2(st.m))})(${pp(P.mx, f2(st.mx))}) = ${f2(st.m * st.mx)}`)), stp('Restar a la media de y', fd(T`b = ${f2(st.my)} - ${ng(st.m * st.mx)} = ${f(val, 4)}`))];
+          steps = [stp('Hallar las medias', fd(mm)), stp('Pendiente por la media de x', fd(T`m \, \bar{x} = (${pp(mId, f2(st.m))})(${pp(P.mx, f2(st.mx))}) = ${f2(st.m * st.mx)}`)), stp('Restar a la media de y', fd(T`b = ${f2(st.my)} - ${ng(st.m * st.mx)} = ${f(val, DEC)}`))];
         }
         valId = res('Resultado de b', [['Valor sin redondear', T`b = ${f(val, 6)}`], ['A 2 decimales', T`b = ${f2(val)}`, 'res'], 'Es el valor de Y cuando X = 0.']);
       }

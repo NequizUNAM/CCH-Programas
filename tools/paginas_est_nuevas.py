@@ -10,11 +10,16 @@ F_WILD = ('Wild, C. J. y Pfannkuch, M. (1999). Statistical thinking in empirical
           '(ciclo de investigación PPDAC).')
 F_GAISE = ('Bargagliotti, A. et al. (2020). <i>Pre-K–12 Guidelines for Assessment and Instruction in Statistics Education II (GAISE II)</i>. '
            'American Statistical Association.')
+F_HINKLE = ('Mukaka, M. M. (2012). A guide to appropriate use of Correlation coefficient in medical research. <i>Malawi Medical Journal</i>, 24(3), 69–71. '
+            'Tabla 1 «Rule of thumb for interpreting the size of a correlation coefficient», tomada de Hinkle, D. E., Wiersma, W. y Jurs, S. G. (2003). '
+            '<i>Applied Statistics for the Behavioral Sciences</i> (5.ª ed.). <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3576830/" target="_blank" rel="noopener">pmc.ncbi.nlm.nih.gov</a>.')
 F_RDATA = ('R Core Team. Conjuntos de datos del paquete <code>datasets</code> de R: <code>faithful</code> (Härdle, 1991; géiser Old Faithful, '
            'Parque Yellowstone) y <code>mtcars</code> (Henderson y Velleman, 1981; revista <i>Motor Trend</i>, 1974). '
            '<a href="https://vincentarelbundock.github.io/Rdatasets/" target="_blank" rel="noopener">vincentarelbundock.github.io/Rdatasets</a>.')
 F_BANXICO = ('Banco de México. Características de las monedas en circulación: moneda de 1 peso, peso 3.95 g. '
              '<a href="https://www.banxico.org.mx/billetes-y-monedas/" target="_blank" rel="noopener">banxico.org.mx</a>.')
+F_FORM = ('Nequiz Medina, P. E. <i>Formulario de Estadística</i> (material de clase del autor): definiciones del glosario y de las ramas de la estadística. '
+          'Las correcciones están en «Notas de revisión».')
 F_TRIOLA = 'Triola, M. F. (2018). <i>Estadística</i> (12.ª ed.). Pearson Educación.'
 
 SYM_EST = [('n', 'left:6%;top:18%;font-size:4.5rem'), ('N', 'left:20%;bottom:6%;font-size:3.4rem;animation-delay:1s'),
@@ -72,6 +77,17 @@ def nueva(**k):
 #  EST I · 1.1 Nociones básicas
 # ===================================================================================
 N11 = [
+    sec('sD', '', 'Estadística descriptiva e inferencial', 'Básico', """
+<div class="intro-box"><b><i class="bi bi-diagram-3-fill text-warning me-1"></i>¿Qué es la estadística?</b> Es descrita como la ciencia aplicada de la matemática que, a partir de la selección de una muestra y basándose en la probabilidad, permite realizar descripciones, optimizaciones y predicciones de la población de la cual procede. Se divide en dos grandes ramas: la <b style="color:#1c7ed6">estadística descriptiva</b>, que se estudia en Estadística y Probabilidad I, y la <b style="color:#8B2F4F">estadística inferencial</b>, que se estudia en Estadística y Probabilidad II.</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-6"><div class="rama" style="--c:#1c7ed6"><div class="rama-h"><span class="rama-b">Estadística I</span><h3>Estadística descriptiva</h3></div><div class="rama-img" id="rm-imgD"></div>
+    <p>Se ocupa del aspecto computacional: se encarga de <b>recolectar, ordenar, condensar, analizar y presentar</b> un conjunto de datos.</p><div class="rama-v"><i class="bi bi-question-circle-fill me-1"></i>Responde: ¿cómo son <b>estos</b> datos?</div></div></div>
+  <div class="col-md-6"><div class="rama" style="--c:#8B2F4F"><div class="rama-h"><span class="rama-b">Estadística II</span><h3>Estadística inferencial</h3></div><div class="rama-img" id="rm-imgI"></div>
+    <p>Sobrepasa el aspecto computacional para entrar a la parte <b>interpretativa</b>: del conjunto que interesa estudiar se selecciona una pequeña parte (la <b>muestra</b>) y, con ayuda de la probabilidad, se <b>infieren conclusiones de toda la población</b>.</p><div class="rama-v"><i class="bi bi-question-circle-fill me-1"></i>Responde: ¿qué podemos decir de <b>toda la población</b>?</div></div></div>
+</div>
+<div class="demo"><div class="demo-t"><i class="bi bi-map-fill"></i>¿Dónde está cada rama en el programa?</div><div class="row g-3" id="rm-mapa"></div></div>
+<div class="demo"><button type="button" class="btn btn-sm btn-outline-primary rounded-pill fw-bold mb-2" data-bs-toggle="collapse" data-bs-target="#rm-quiz-activity" aria-expanded="false" aria-controls="rm-quiz-activity"><i class="bi bi-ui-checks me-1"></i>Actividad: Inténtalo tú mismo <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></button>
+  <div class="collapse" id="rm-quiz-activity"><div class="demo-t"><i class="bi bi-ui-checks"></i>¿Descriptiva o inferencial?</div><div class="row g-2" id="rm-quiz"></div><div class="small fw-bold mt-2" id="rm-score"></div></div></div>""", man='ramas'),
     sec('s1', '', 'Variable, población y muestra', 'Básico', '''
 <div class="intro-box"><b><i class="bi bi-people-fill text-warning me-1"></i>¿De quién y de qué hablamos?</b> La <b>población</b> es el conjunto completo de elementos (personas, objetos, eventos) sobre los que se quiere saber algo. Una <b>muestra</b> es una parte de la población que sí se observa. La <b>variable estadística</b> es la característica que se observa en cada elemento y que puede tomar distintos valores; cada elemento observado es una <b>unidad</b>.</div>
 <div class="demo"><div class="demo-t"><i class="bi bi-search"></i>Identifica los elementos de cada investigación</div>
@@ -86,7 +102,12 @@ N11 = [
     sec('s3', '', 'Investigación estadística y recolección de datos', 'Básico', '''
 <div class="intro-box"><b><i class="bi bi-arrow-repeat text-warning me-1"></i>Una investigación estadística es un ciclo.</b> Empieza con una <b>pregunta</b> que se responde con datos que varían. Los datos se obtienen por <b>levantamiento</b> (se observa o se pregunta sin intervenir: encuestas, censos, registros) o por <b>experimentación</b> (se aplica un tratamiento y se mide su efecto).</div>
 <div class="row g-3"><div class="col-lg-6"><div class="viz-card p-2"><div id="ic-ciclo"></div></div><div id="ic-paso" class="tbox mt-2"></div></div>
-  <div class="col-lg-6"><div class="demo"><div class="demo-t"><i class="bi bi-ui-checks"></i>¿Levantamiento o experimentación?</div><div class="row g-2" id="ic-quiz"></div><div class="small fw-bold mt-2" id="ic-score"></div></div></div></div>''', man='ciclo'),
+  <div class="col-lg-6"><div class="demo"><div class="demo-t"><i class="bi bi-ui-checks"></i>¿Levantamiento o experimentación?</div><div class="row g-2" id="ic-quiz"></div><div class="small fw-bold mt-2" id="ic-score"></div></div></div></div>
+<div class="demo"><div class="demo-t"><i class="bi bi-play-circle-fill"></i>Mira cada rama en acción con los mismos 20 datos</div><div class="tabp" id="rm-tabs"></div>
+  <div class="row g-3"><div class="col-lg-8"><div class="rm-card"><div id="rm-svg"></div></div></div>
+  <div class="col-lg-4"><div class="rm-steps" id="rm-steps"></div><div id="rm-paso" class="mt-2" aria-live="polite"></div>
+    <div class="d-flex flex-wrap gap-1 mt-2"><button type="button" class="btn btn-sm btn-outline-dark rounded-pill" data-a="rmPrev"><i class="bi bi-chevron-left"></i> Anterior</button><button type="button" class="btn btn-sm btn-dark rounded-pill" data-a="rmNext">Siguiente <i class="bi bi-chevron-right"></i></button><button type="button" class="btn btn-sm btn-outline-primary rounded-pill" data-a="rmPlay"><i class="bi bi-play-fill"></i> Reproducir</button></div></div></div>
+  <div class="row g-2 mt-2" id="rm-comp"></div><div class="small text-muted mt-1"><i class="bi bi-info-circle me-1"></i>Datos ilustrativos: horas de sueño de 20 alumnos.</div></div>''', man='ciclo'),
     sec('s4', '', 'Muestreo aleatorio', 'Intermedio', '''
 <div class="intro-box"><b><i class="bi bi-grid-3x3-gap-fill text-warning me-1"></i>Una población conocida para experimentar.</b> Los 400 cuadros son los alumnos de un turno (población simulada). Los <b style="color:#e8590c">naranjas</b> llegan en metro. Como aquí conocemos a <i>toda</i> la población, podemos comparar lo que dice una muestra con el valor verdadero.</div>
 <div class="demo"><div class="demo-t"><i class="bi bi-hand-index"></i>Elige cómo tomar la muestra</div>
@@ -101,21 +122,41 @@ N11 = [
   <div class="row g-3"><div class="col-lg-4"><div class="rg">n <input type="range" min="10" max="100" step="5" value="20" data-in="azN" aria-label="Tamaño de cada muestra"><b id="az-nv"></b></div>
     <div class="d-flex flex-wrap gap-2 my-2"><button class="btn btn-sm btn-dark rounded-pill" data-a="az1">+1 muestra</button><button class="btn btn-sm btn-outline-dark rounded-pill" data-a="az50">+50 muestras</button><button class="btn btn-sm btn-outline-secondary rounded-pill" data-a="az0">Borrar</button></div>
     <div id="az-kpi" class="d-flex flex-wrap gap-1"></div></div>
-  <div class="col-lg-8"><div id="az-chart"></div><div id="az-info" class="tbox mt-2"></div></div></div></div>'''),
+  <div class="col-lg-8"><div id="az-chart"></div><div id="az-info" class="tbox mt-2"></div></div></div></div>'''),    sec('sG', '', 'Glosario', 'Referencia', """
+<div class="intro-box"><b><i class="bi bi-journal-bookmark-fill text-warning me-1"></i>Glosario del formulario de Estadística.</b> Los términos que se usan en todo el curso, cada uno con una imagen de referencia, su fórmula cuando la tiene, un ejemplo y el enlace a la temática donde se trabaja. Escribe para buscar o filtra por tema.</div>
+<div class="gl-bar"><input class="form-control form-control-sm" id="gl-q" placeholder="Buscar término…" autocomplete="off" aria-label="Buscar en el glosario" data-in="glQ"><div class="tabp m-0" id="gl-cat"></div></div>
+<div class="small text-muted mb-2" id="gl-n"></div><div class="row g-3" id="gl-grid"></div>"""),
 ]
 
 NUEVAS = {
     'n11': nueva(asig=E1, codigo='EST1-U1-T01', archivo='materias/est1/u1-01-nociones-basicas.html', num='1.1',
                  titulo='Nociones básicas', titulo_doc='Nociones básicas', icono='bi-people-fill',
-                 lead='Variable, población y muestra · variabilidad · investigación estadística · muestreo, azar y probabilidad',
+                 lead='Estadística descriptiva e inferencial · variable, población y muestra · variabilidad · investigación estadística · muestreo, azar y probabilidad · glosario',
                  sub='Por qué existe la estadística, de dónde salen los datos y por qué una buena muestra se elige al azar',
                  syms=SYM_EST, secciones=N11,
-                 btns=[lnk('Empezar', 'bi-rocket-takeoff-fill', '#s1', 'btn-info'), lnk('Muestreo aleatorio', 'bi-grid-3x3-gap-fill', '#s4'), btn('Manual', 'bi-book-half', 'btn-warning fw-bold', 'data-man=""')],
+                 btns=[lnk('Empezar', 'bi-rocket-takeoff-fill', '#sD', 'btn-info'), lnk('Muestreo aleatorio', 'bi-grid-3x3-gap-fill', '#s4'), lnk('Glosario', 'bi-journal-bookmark-fill', '#sG'), btn('Manual', 'bi-book-half', 'btn-warning fw-bold', 'data-man=""')],
                  apr=[(1, [('s2', 'Variabilidad')]), (2, [('s1', 'Variable, población y muestra')]), (3, [('s3', 'Levantamiento o experimento')]),
                       (4, [('s3', 'Ciclo de investigación')]), (5, [('s4', 'Muestreo aleatorio')]), (6, [('s4', 'Muestra aleatoria vs. población')]), (7, [('s5', 'El azar y la variabilidad')])],
                  js='est1-u1-t01.js',
                  fuentes=[F_PROG, F_OS + ' Cap. 1 (definiciones de estadística, probabilidad y términos clave; datos, muestreo y variación).',
-                          F_WILD, F_GAISE, F_BANXICO, F_AULA]),
+                          F_WILD, F_GAISE, F_BANXICO, F_AULA, F_FORM],
+                 notas=[dict(donde='Glosario · Frecuencia acumulada', dice='Es la frecuencia menor que existe al límite superior real de un intervalo de clase.',
+                             debe='Es el número de datos menores que el límite superior real de un intervalo de clase: la frecuencia de ese intervalo más las de todos los anteriores.',
+                             porque='La frase original no dice qué se cuenta. La frecuencia acumulada «menor que» cuenta los datos que quedan por debajo de la frontera superior de la clase.'),
+                        dict(donde='Glosario · Ojiva', dice='…puede obtenerse uniendo los límites superiores de clase (o límites superiores reales de ciase), a través de segmentos de recta…',
+                             debe='…se colocan las frecuencias acumuladas sobre los límites superiores reales de clase y se unen con segmentos de recta…',
+                             porque='Lo que se une son los puntos (límite superior real, frecuencia acumulada), no los límites. Con límites reales no quedan huecos entre clases cuando los datos son discretos. «ciase» es errata de «clase».'),
+                        dict(donde='Glosario · Estadística inferencial', dice='Esta rama sobre pasa el aspecto computacional… el conjunto de datos que nos interese estudiar, se puede seleccionar una pequeña parte de ella…',
+                             debe='Sobrepasa el aspecto computacional… del conjunto de datos que interesa estudiar se selecciona una pequeña parte…',
+                             porque='«Sobrepasar» se escribe junto, y en la oración original «de ella» no concuerda con «el conjunto».'),
+                        dict(donde='Glosario · Rango', dice='…la diferencia que existe entre el dato mayor al de menor magnitud…', debe='…la diferencia que existe entre el dato mayor y el de menor magnitud…',
+                             porque='La construcción correcta es «la diferencia entre A y B».'),
+                        dict(donde='Glosario · Reglas para construir una distribución de frecuencia', dice='…para el caso en que el residuo de la división sea cero… Para los casos en que el residuo sea cero y el resultado de la división termine con un decimal o con dos decimales…',
+                             debe='Tres pasos numerados con el mismo criterio: si la división es exacta (un entero o un número con uno o dos decimales) se toma el cociente; si tiene más decimales, se trabaja con un decimal aumentando en una unidad el primer decimal.',
+                             porque='El párrafo original repite «residuo cero» en los dos casos y es difícil de seguir; el criterio no cambia.'),
+                        dict(donde='Glosario · Erratas', dice='«nombré dé tamaño dé clase» · «trabajaremos con uh decimal» · «el tamaño de clase de determina» · «Sí las frecuencias se sustituyen» · «la frecuencia acumulada divida por el total» · «sumando el límite superior… a el límite inferior»',
+                             debe='«nombre de tamaño de clase» · «un decimal» · «se determina» · «Si las frecuencias se sustituyen» · «dividida entre el total» · «sumando el límite superior… y el límite inferior»',
+                             porque='Erratas de acentuación y de tecleo; el «si» condicional no lleva acento.')]),
 }
 
 
@@ -136,14 +177,20 @@ N21 = [
 <div class="demo"><div class="demo-t"><i class="bi bi-graph-up"></i>Observa la relación</div><div class="tabp" id="cv-tabs"></div>
   <div class="row g-3"><div class="col-lg-8"><div id="cv-chart"></div></div><div class="col-lg-4"><div id="cv-kpi" class="d-flex flex-wrap gap-1"></div><div id="cv-info" class="tbox mt-2"></div></div></div></div>""", man='cov'),
     sec('s3', '', 'Forma, sentido e intensidad', 'Intermedio', """
-<div class="intro-box"><b><i class="bi bi-sliders text-warning me-1"></i>Cómo describir una nube de puntos.</b> Observa el <b>sentido</b> (positiva: crecen juntas; negativa: una crece y la otra decrece), la <b>forma</b> (lineal o curva) y la <b>intensidad</b> (qué tan cerca están los puntos de una tendencia). En la temática 2.3 se mide con el coeficiente de Pearson.</div>
-<div class="demo"><div class="demo-t"><i class="bi bi-magic"></i>Construye nubes con distinta relación</div>
-  <div class="row g-3"><div class="col-lg-4"><div class="rg">Relación <input type="range" min="-100" max="100" step="5" value="70" data-in="nuR" aria-label="Intensidad y sentido"><b id="nu-rv"></b></div>
-    <div class="rg">Puntos <input type="range" min="10" max="150" step="10" value="50" data-in="nuN" aria-label="Número de puntos"><b id="nu-nv"></b></div>
-    <div class="form-check form-switch small mt-2"><input class="form-check-input" type="checkbox" id="nu-curva" data-in="nuC"><label class="form-check-label" for="nu-curva">Relación curva (no lineal)</label></div>
-    <button class="btn btn-sm btn-outline-dark rounded-pill mt-2" data-a="nuNew"><i class="bi bi-shuffle me-1"></i>Otra muestra</button>
-    <div id="nu-info" class="tbox mt-2"></div></div>
-  <div class="col-lg-8"><div id="nu-chart"></div></div></div></div>"""),
+<div class="intro-box"><b><i class="bi bi-sliders text-warning me-1"></i>Cómo describir una nube de puntos.</b> Observa el <b>sentido</b> (directa o positiva: crecen juntas; inversa o negativa: una crece y la otra decrece), la <b>forma</b> (lineal o curva) y la <b>intensidad</b> (qué tan cerca están los puntos de una recta). El coeficiente de Pearson $r$ resume sentido e intensidad con un número entre $-1$ y $1$; en la temática 2.3 aprenderás a calcularlo.</div>
+<div class="demo nu-demo"><div class="demo-t"><i class="bi bi-magic"></i>Elige un tipo de correlación y observa la nube</div>
+  <div class="nu-conc" id="nu-conc" role="group" aria-label="Tipos de correlación"></div>
+  <div class="row g-3 mt-1"><div class="col-lg-5 nu-side">
+    <div class="nu-ctl"><div class="nu-ctl-t"><i class="bi bi-arrow-left-right me-1"></i>Aumenta o disminuye la relación poco a poco</div>
+      <div class="rg nu-rg"><button type="button" class="nu-step" data-a="nuStep" data-v="-5" aria-label="Disminuir la relación 0.05"><i class="bi bi-dash-lg"></i></button><span class="visually-hidden">Relación</span><input type="range" min="-100" max="100" step="5" value="70" data-in="nuR" aria-label="Intensidad y sentido de la relación (ρ)"><button type="button" class="nu-step" data-a="nuStep" data-v="5" aria-label="Aumentar la relación 0.05"><i class="bi bi-plus-lg"></i></button><b id="nu-rv"></b></div>
+      <div class="rg">Puntos <input type="range" min="10" max="150" step="10" value="50" data-in="nuN" aria-label="Número de puntos"><b id="nu-nv"></b></div>
+      <div class="nu-forma"><span class="small fw-bold">Forma:</span><div class="nu-seg" id="nu-forma" role="group" aria-label="Forma de la relación"></div></div>
+      <div class="d-flex flex-wrap gap-2 mt-2"><button type="button" class="btn btn-sm btn-outline-dark rounded-pill" data-a="nuNew"><i class="bi bi-shuffle me-1"></i>Otra muestra</button><button type="button" class="btn btn-sm btn-dark rounded-pill" data-a="nuPlay" id="nu-play"><i class="bi bi-play-fill me-1"></i>Recorrer de −1 a 1</button></div>
+    </div>
+    <div class="nu-scale" id="nu-scale" aria-hidden="true"></div>
+    <div id="nu-info" class="tbox nu-info" aria-live="polite"></div></div>
+  <div class="col-lg-7"><div class="nu-card"><div id="nu-chart"></div></div></div></div>
+  <div class="nu-ficha" id="nu-ficha"></div></div>""", man='int'),
     sec('s4', '', '¿Hay relación? ¿Es causa?', 'Intermedio', """
 <div class="intro-box"><b><i class="bi bi-exclamation-diamond-fill text-warning me-1"></i>Relación no es causalidad.</b> Que dos variables covaríen no prueba que una cause a la otra: puede haber una <b>tercera variable</b> que influya en ambas (en verano aumentan las ventas de helado y también los accidentes en albercas, porque hace calor).</div>
 <div class="demo"><div class="demo-t"><i class="bi bi-ui-checks"></i>¿Qué relación esperarías?</div><div class="row g-2" id="hr-quiz"></div><div class="small fw-bold mt-2" id="hr-score"></div></div>"""),
@@ -185,7 +232,7 @@ NUEVAS.update({
                  btns=[lnk('Empezar', 'bi-rocket-takeoff-fill', '#s1', 'btn-info'), lnk('Construir nubes', 'bi-magic', '#s3'), btn('Manual', 'bi-book-half', 'btn-warning fw-bold', 'data-man=""')],
                  apr=[(1, [('s1', 'Datos bivariados')]), (2, [('s2', 'Covariación por tipo'), ('s3', 'Sentido e intensidad'), ('s4', '¿Hay relación?')])],
                  js='est1-u2-t01.js',
-                 fuentes=[F_PROG, F_RDATA, F_DAWSON, F_OS + ' Cap. 12 (regresión lineal y correlación).', F_ST + ' Capítulo «Regression analysis».', F_AULA + ' Página «Correlación lineal».']),
+                 fuentes=[F_PROG, F_RDATA, F_DAWSON, F_OS + ' Cap. 12 (regresión lineal y correlación; 12.3, «El coeficiente de correlación r»: rango de −1 a 1, r = ±1 correlación perfecta, r = 0 sin correlación lineal).', F_ST + ' Capítulo «Regression analysis».', F_HINKLE, F_AULA + ' Página «Correlación lineal».']),
     'n22': nueva(asig=E1, codigo='EST1-U2-T02', archivo='materias/est1/u2-02-relacion-entre-dos-variables-cualitativas.html', num='2.2',
                  titulo='Relación entre dos variables cualitativas', titulo_doc='Relación entre dos variables cualitativas', icono='bi-grid-3x3',
                  lead='Tablas de contingencia y su interpretación · gráficos y su interpretación',

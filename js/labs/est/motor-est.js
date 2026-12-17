@@ -84,6 +84,10 @@
     const kpi = (l, v, c, k = 0) => `<span class="kpi" style="--c:${c};--k:${k}"><span class="kl">${l}</span><span class="kv">${v}</span></span>`;
     const leg = a => `<div class="leg"><b>Donde:</b> ${a.map(x => `<span>${fi(x[0])} = ${x[1]}</span>`).join('')}</div>`;
     const f2 = v => v.toFixed(2), f4 = v => v.toFixed(4), pc = v => (v * 100).toFixed(2) + ' %';
+    /* Regla 10.2: resultados a EST_DEC decimales (2 por defecto). Si saldría 0.00 → 2 cifras significativas (o notación científica si < 0.0001).
+       Los valores de la Tabla Z (Φ) y el valor p conservan 4 decimales con f4. */
+    const DEC = window.EST_DEC ?? 2;
+    const fR = v => { if (!isFinite(v)) return '—'; const s = v.toFixed(DEC); if (+s === 0 && v !== 0) return Math.abs(v) < 1e-4 ? v.toExponential(1).replace('e', ' × 10^').replace('^-', '^−') : String(+v.toPrecision(2)); return /^-0\.?0*$/.test(s) ? s.slice(1) : s; };
     const fz = z => (Math.abs(z) < 0.005 ? 0 : z).toFixed(2).replace('-', '−');
     const sg = v => String(v).replace('-', '−');
     /* ===================== Matemática de la normal ===================== */

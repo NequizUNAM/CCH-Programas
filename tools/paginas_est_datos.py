@@ -65,14 +65,16 @@ TIPOS_VAR = leccion('sv', 'h-3', 'Tipos de variables', 'Cualitativas (nominal, o
     Es <b>cualitativa</b> (categórica) si sus valores son categorías o etiquetas, y <b>cuantitativa</b> (numérica) si sus valores son números con los que tiene sentido operar.
     <ul class="mb-0 mt-2 small"><li><b>Nominal:</b> categorías sin orden (color, medio de transporte).</li><li><b>Ordinal:</b> categorías con un orden natural (talla CH, M, G; satisfacción).</li>
     <li><b>Discreta:</b> resulta de <i>contar</i>; toma valores aislados (número de hermanos).</li><li><b>Continua:</b> resulta de <i>medir</i>; puede tomar cualquier valor de un intervalo (estatura, tiempo).</li></ul></div></div>
-  <div class="col-lg-6"><div class="viz-card"><div id="tv-arbol"></div></div><div class="small text-muted mt-1">Árbol de decisión: elige una variable y se ilumina el camino que lleva a su tipo.</div></div>
+  <div class="col-lg-6"><div class="viz-card"><div id="tv-ctx"></div><div id="tv-arbol"></div></div><div id="tv-globo" class="tv-globo" aria-live="polite"></div>
+    <div class="small text-muted mt-1">Árbol de decisión: elige una variable y se ilumina el camino que lleva a su tipo. <i class="bi bi-hand-index-thumb"></i> Pasa el cursor o toca cada elemento para ver su definición; los que tienen <b class="tv-plus-i">+</b> abren un globo con más información.</div></div>
 </div>
-<div class="panel"><div class="d-flex flex-wrap align-items-center gap-2 mb-2"><b class="small"><i class="bi bi-hand-index-thumb me-1"></i>1. Elige una variable de la encuesta del grupo:</b><span class="small ms-auto" id="tv-score"></span></div>
+<div class="d-flex flex-wrap align-items-center gap-2 mb-2"><button type="button" class="btn btn-sm btn-outline-primary rounded-pill fw-bold" data-bs-toggle="collapse" data-bs-target="#tv-exercise" aria-expanded="false" aria-controls="tv-exercise"><i class="bi bi-hand-index-thumb me-1"></i>Ejercicio: Inténtalo tú mismo <i class="bi bi-chevron-down ms-1" aria-hidden="true"></i></button></div>
+<div class="collapse" id="tv-exercise"><div class="panel"><div class="d-flex flex-wrap align-items-center gap-2 mb-2"><b class="small"><i class="bi bi-hand-index-thumb me-1"></i>1. Elige una variable de la encuesta del grupo:</b><span class="small ms-auto" id="tv-score"></span></div>
   <div class="d-flex flex-wrap gap-2 mb-3" id="tv-vars"></div>
   <div class="small fw-bold mb-1">2. ¿De qué tipo es?</div><div class="d-flex flex-wrap gap-2 mb-2" id="tv-tipos"></div>
   <div id="tv-fb" aria-live="polite"></div></div>
 <div class="row g-2 mt-2" id="tv-tablero"></div>
-<div class="tip-box s-volt small mt-3"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i><b>Cuidado:</b> que un dato se escriba con números no lo vuelve cuantitativo. El código postal o el número de cuenta son <b>etiquetas</b>: no tiene sentido sacar su promedio.</div>''')
+<div class="tip-box s-volt small mt-3"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i><b>Cuidado:</b> que un dato se escriba con números no lo vuelve cuantitativo. El código postal o el número de cuenta son <b>etiquetas</b>: no tiene sentido sacar su promedio.</div></div>''')
 
 TABLA_CUAL = leccion('sq', 'h-1', 'Tabla de frecuencias para datos no agrupados', 'Variables cualitativas y discretas: cada valor (o categoría) es una fila', '''
 <div class="row g-3">
@@ -81,7 +83,7 @@ TABLA_CUAL = leccion('sq', 'h-1', 'Tabla de frecuencias para datos no agrupados'
     <textarea id="tq-data" class="form-control" rows="5" spellcheck="false" style="font-family:'Courier New',monospace;font-size:.88rem"></textarea>
     <div class="d-flex flex-wrap gap-2 mt-2" id="tq-pre"></div>
     <label class="form-label small fw-semibold mt-3" for="tq-tipo">Tipo de variable</label>
-    <select id="tq-tipo" class="form-select form-select-sm"><option value="nom">Cualitativa nominal</option><option value="ord">Cualitativa ordinal</option><option value="dis">Cuantitativa discreta</option></select>
+    <select id="tq-tipo" class="form-select form-select-sm"><option value="nom">Cualitativa nominal</option><option value="ord">Cualitativa ordinal</option><option value="dis">Cuantitativa discreta</option><option value="con">Cuantitativa continua (observaciones)</option></select>
     <div class="small text-muted mt-2" id="tq-nota"></div>
     <button class="btn btn-sm btn-outline-dark rounded-pill mt-2" id="tq-anim"><i class="bi bi-play-fill me-1"></i>Animar tabla</button></div></div>
   <div class="col-lg-7"><div class="table-responsive rounded-3 border"><table class="table table-bordered freq-table mb-0 est-ft" id="tq-tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div>
@@ -130,6 +132,7 @@ CENTRO_DISP = leccion_c('sm', '#1864ab', '★', 'Tendencia central y dispersión
     <div class="d-flex flex-wrap gap-2 mt-3" id="cd-tiles"></div></div></div>
   <div class="col-lg-7"><div class="viz-card"><div id="cd-svg"></div></div><div class="tip-box s-amp small mt-2" id="cd-eleg"></div></div>
 </div>
+<div class="cd-mbar mt-3"><div class="small fw-bold text-muted mb-1"><i class="bi bi-palette-fill me-1"></i>Medida (muestra en la tabla las columnas que usa y su paso a paso):</div><div class="d-flex flex-wrap gap-2" id="cd-med" role="group" aria-label="Medida que se calcula"></div></div>
 <div class="row g-3 mt-1"><div class="col-lg-6"><div class="table-responsive rounded-3 border"><table class="table table-bordered freq-table mb-0 est-ft" id="cd-tbl"><thead></thead><tbody></tbody><tfoot></tfoot></table></div></div>
   <div class="col-lg-6" id="cd-pasos"></div></div>
 <h5 class="fw-bold mt-4" style="color:#7048e8"><i class="bi bi-arrow-left-right me-1"></i>Comparar la variabilidad cuando las medias son muy distintas</h5>
@@ -143,6 +146,39 @@ ALEATORIO = sec('sD', 'b', 'Experimentos aleatorios y deterministas', 'Básico',
   <div class="tabp" id="ad-tabs"></div><div class="row g-3"><div class="col-lg-6"><div id="ad-run"></div><div class="d-flex gap-2 flex-wrap mt-2"><button class="btn btn-sm btn-dark rounded-pill" id="ad-1"><i class="bi bi-play-fill"></i> Repetir 1 vez</button><button class="btn btn-sm btn-outline-dark rounded-pill" id="ad-10">Repetir 10 veces</button><button class="btn btn-sm btn-outline-secondary rounded-pill" id="ad-0">Borrar</button></div></div>
   <div class="col-lg-6" id="ad-exp"></div></div></div>
 <div class="demo"><div class="demo-t"><i class="bi bi-ui-checks"></i>¿Aleatorio o determinista?</div><div class="small text-muted mb-2">Toca cada tarjeta y decide. Las respuestas se explican al instante.</div><div class="row g-2" id="ad-quiz"></div><div class="small fw-bold mt-2" id="ad-score"></div></div>''')
+
+ESPACIO33 = sec('sEM', 'b', 'Espacio muestral y eventos: tres monedas y dos dados', 'Básico', """
+<div class="intro-box"><b><i class="bi bi-grid-3x3-gap-fill text-warning me-1"></i>Contar en el espacio muestral.</b> El <b>espacio muestral</b> Ω reúne todos los resultados posibles y un <b>evento</b> es cualquier subconjunto de Ω. Si los resultados son igual de probables, $P(E) = \\dfrac{n(E)}{n(\\Omega)}$: basta contar. Elige un evento, mira cómo se colorea en Ω y busca el <b>patrón</b> de su cardinalidad n(E).</div>
+<div class="tabp" id="em-tabs" role="group" aria-label="Experimento"></div>
+<div class="row g-3"><div class="col-lg-4"><div class="demo h-100 u33-lanza"><div class="demo-t"><i class="bi bi-dice-5-fill"></i>Lanza y ubica el resultado</div>
+    <div class="u33-stage" id="em-stage" aria-hidden="true"></div><div class="u33-res" id="em-res" aria-live="polite"></div>
+    <div class="d-flex flex-wrap gap-2 justify-content-center mt-2"><button type="button" class="btn btn-warning fw-bold rounded-pill" data-eml="1"><i class="bi bi-hand-index-thumb-fill me-1"></i>Lanzar</button><button type="button" class="btn btn-sm btn-outline-dark rounded-pill" data-eml="10"><i class="bi bi-fast-forward-fill me-1"></i>10 veces</button><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" data-eml="0"><i class="bi bi-eraser me-1"></i>Borrar</button></div></div></div>
+  <div class="col-lg-8"><div class="demo h-100"><div class="demo-t"><i class="bi bi-palette-fill"></i>Colorea un evento en Ω</div>
+    <div class="em-evs" id="em-evs" role="group" aria-label="Eventos"></div>
+    <div class="d-flex flex-wrap align-items-center gap-3 my-2"><div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="em-neg"><label class="form-check-label small fw-bold" for="em-neg">Negación (complemento): E′ = lo que NO está en E</label></div>
+      <div class="d-flex align-items-center gap-2" id="em-verw" hidden><span class="small fw-bold">Ver:</span><div class="u33-seg" id="em-ver" role="group" aria-label="Qué mostrar en cada casilla"><button type="button" data-ver="suma">Suma</button><button type="button" data-ver="par">Pareja</button></div></div></div>
+    <div id="em-om"></div></div></div></div>
+<div class="row g-3 mt-1"><div class="col-lg-7" id="em-calc"></div><div class="col-lg-5" id="em-pat"></div></div>""")
+
+EJERCICIOS33 = sec('sEP', 'b', 'Ejercicios propuestos', 'Intermedio', """
+<div class="intro-box"><b><i class="bi bi-journal-check text-warning me-1"></i>Vocabulario de los eventos.</b>
+<ul class="mb-0 mt-1"><li>A un evento que contiene un <b>solo elemento</b> se le llama <b>evento simple o elemental</b>. Ejemplos: {SSS}, {(4, 4)}.</li>
+<li>Un evento que contiene <b>todos los elementos de Ω</b> se denomina <b>evento seguro</b>: es Ω mismo y $P(\\Omega) = 1$. El evento sin elementos, ∅, es el <b>evento imposible</b>: $P(\\emptyset) = 0$.</li>
+<li><b>Intersección:</b> $C \\cap D = \\{x \\mid x \\in C \\text{ y } x \\in D\\}$ · <b>Unión:</b> $C \\cup D = \\{x \\mid x \\in C \\text{ o } x \\in D\\}$ · <b>Negación:</b> $C' = \\{x \\in \\Omega \\mid x \\notin C\\}$.</li>
+<li><b>Tercer teorema (regla de la adición)</b> para dos eventos cualesquiera: $P(C \\cup D) = P(C) + P(D) - P(C \\cap D)$. Se resta una vez $P(C \\cap D)$ porque los resultados comunes se cuentan dos veces al sumar $P(C) + P(D)$.</li></ul></div>
+<div class="row g-3" id="ep-list"></div>""")
+
+VENN34 = sec('sVP', 'v', 'Venn a fondo: palabras, símbolos y probabilidades', 'Intermedio', """
+<div class="intro-box"><b><i class="bi bi-circle-half text-warning me-1"></i>Leer un problema es traducirlo.</b> Cada palabra del enunciado es una operación entre eventos y cada operación es una <b>región</b> del diagrama de Venn: <b>«o»</b> es la unión $\\cup$, <b>«y»</b> es la intersección $\\cap$ y <b>«no»</b> es el complemento $'$. Cuando las regiones tienen su probabilidad, la respuesta se obtiene <b>sumando las regiones sombreadas</b>: el Venn sirve a la vez para plantear y para comprobar.</div>
+<div class="demo"><div class="demo-t"><i class="bi bi-translate"></i>Del lenguaje al símbolo: la torta y el refresco</div><div id="vp-tr"></div></div>
+<div class="demo"><div class="demo-t"><i class="bi bi-bounding-box-circles"></i>Venn con probabilidades: construye las regiones y resuelve</div>
+  <div class="tabp" id="vp-tabs" role="group" aria-label="Problema"></div><div id="vp-lab"></div></div>
+<div id="vp-form"></div>""")
+
+EJ34 = sec('sEJ', 'a', 'Ejercicios de repaso: árbol, espacio muestral y Venn', 'Intermedio', """
+<div class="intro-box"><b><i class="bi bi-journal-check text-warning me-1"></i>Elige la herramienta.</b> El <b>diagrama de árbol</b> ordena experimentos por etapas, el <b>espacio muestral</b> permite contar resultados igual de probables y el <b>diagrama de Venn</b> muestra cómo se combinan los eventos. Lee el enunciado, juega con la figura y, antes de abrir la solución, intenta plantear el problema tú mismo.</div>
+<div class="row g-3" id="ej-list"></div>""")
+
 
 AREA = sec('sU', 'b', 'La probabilidad como área bajo la curva', 'Básico', '''
 <div class="intro-box"><b><i class="bi bi-bounding-box text-warning me-1"></i>En una variable continua la probabilidad está en los intervalos.</b> Una <b>función de densidad</b> $f(x)\\ge 0$ encierra con el eje un área total igual a 1. La probabilidad de que $X$ caiga entre $a$ y $b$ es el <b>área bajo $f$ sobre $[a,b]$</b>. Un solo punto no tiene área: $P(X=c)=0$, por eso $P(a\\le X\\le b)=P(a&lt;X&lt;b)$.</div>
@@ -167,7 +203,18 @@ PAGINAS = {
                      (10, [('sc', 'Conclusiones'), ('s7', 'Ejercicios')])],
                 antes=[TIPOS_VAR, TABLA_CUAL], despues=[CONCL],
                 nav={'sv': 'Tipos de variables', 'sq': 'Datos sin agrupar', 'sc': 'Conclusiones'}, js='est1-u1-t02.js',
-                fuentes=[F_PROG, F_OS + ' Cap. 1 (tipos de datos) y cap. 2 (tablas de frecuencias).', F_STURGES, F_AULA + ' Página «Amplitudes de clase».']),
+                fuentes=[F_PROG, F_OS + ' Cap. 1 (tipos de datos) y cap. 2 (tablas de frecuencias).', F_STURGES, F_AULA + ' Página «Amplitudes de clase».',
+                         'Nequiz Medina, P. E. Definiciones de población, variable (cualitativa: nominal y ordinal; cuantitativa: discreta y continua) y muestra (material de clase del autor), usadas en los popovers y globos de «Tipos de variables».'],
+                notas=[dict(donde='Tipos de variables · popover «Ordinal»', dice='<b>Ordinarias:</b> Son valores que sí tienen un orden natural.', debe='<b>Ordinales:</b> sus valores sí tienen un orden natural.',
+                            porque='El término estadístico es «ordinal» (de «orden»); «ordinario» significa común o habitual.'),
+                       dict(donde='Tipos de variables · popover «Discreta»', dice='Son valores enteros, ya sea finitos o infinitos.',
+                            debe='Toma valores aislados, generalmente enteros porque resultan de contar; puede haber un número finito o infinito de valores posibles.',
+                            porque='Lo que define a una variable discreta es que sus valores están separados y se pueden contar, no que sean enteros: la talla de calzado (23, 23.5, 24…) es discreta. Al contar, los valores sí resultan enteros.'),
+                       dict(donde='Tipos de variables · ejemplo de discreta', dice='Edad', debe='Edad (años cumplidos)',
+                            porque='La edad exacta transcurre de forma continua; registrada en años cumplidos se cuenta y es discreta.'),
+                       dict(donde='Tipos de variables · erratas y precisiones', dice='«a los cuales se le estudian» · «semi abierto» · ejemplos «Signo», «Sangre», «Día»',
+                            debe='«a los cuales se les estudian» · «semiabierto» · «Signo zodiacal», «Tipo de sangre», «Día de la semana»',
+                            porque='Concordancia («elementos… se les»), «semiabierto» se escribe junto y los ejemplos se precisan para que quede clara la variable.')]),
 
     'e13': dict(app='frecuencias', asig=E1, codigo='EST1-U1-T03', archivo='materias/est1/u1-03-representacion-grafica.html', num='1.3',
                 titulo='Representación gráfica', titulo_doc='Representación gráfica', icono='bi-bar-chart-line-fill', hero_mb='mb-4',
@@ -228,20 +275,60 @@ PAGINAS = {
                 titulo='Cálculo de la probabilidad de eventos simples y compuestos', titulo_doc='Eventos simples y compuestos', icono='bi-intersect',
                 lead='Conteo directo · complemento · unión · eventos mutuamente excluyentes y regla de la suma',
                 sub='Construye eventos con unión, intersección y complemento y calcula su probabilidad con tablas, árboles y Venn',
-                syms=SYM_PROB, secs=['s2', 'sE2', 's5', 's3', 's4', 's6'], grupo='Este tema (3.3)',
-                btns=[lnk('Tablas de contingencia', 'bi-table', '#sE2', 'btn-info'), lnk('Venn', 'bi-circle-half', '#s5'), btn('Manual de conceptos', 'bi-book-half', 'btn-warning fw-bold', 'data-man="union"')],
-                apr=[(9, [('s2', 'Eventos'), ('s5', 'Venn: ∪, ∩ y complemento'), ('s6', 'Compuestos')]), (10, [('sE2', 'Tabla de contingencia'), ('s3', 'Árbol'), ('s4', 'Conteo')]), (11, [('sE2', 'Excluyentes y regla de la suma'), ('s5', 'Venn')])],
+                syms=SYM_PROB, secs=['s3', 'sEM', 's5', 'sEP', 's2', 'sE2', 's4', 's6'], grupo='Este tema (3.3)', nuevas=[ESPACIO33, EJERCICIOS33],
+                nav_nuevas=[('sEM', 'tema', 'Espacio muestral y eventos'), ('sEP', 'tema', 'Ejercicios propuestos')], js='est1-u3-t03.js',
+                btns=[lnk('Diagrama de árbol', 'bi-diagram-3-fill', '#s3', 'btn-info'), lnk('Espacio muestral 6 × 6', 'bi-grid-3x3-gap-fill', '#sEM'), lnk('Venn', 'bi-circle-half', '#s5'), btn('Manual de conceptos', 'bi-book-half', 'btn-warning fw-bold', 'data-man="union"')],
+                apr=[(9, [('sEM', 'Eventos en Ω'), ('s5', 'Venn: ∪, ∩ y negación'), ('s6', 'Compuestos')]), (10, [('s3', 'Árbol'), ('sEM', 'Espacio muestral 6 × 6'), ('sE2', 'Tabla de contingencia'), ('s4', 'Conteo')]), (11, [('sEP', 'Regla de la adición'), ('s5', 'Venn'), ('sE2', 'Excluyentes y regla de la suma')])],
+                notas=[dict(donde='Ejercicios propuestos · definición de evento seguro', dice='Un elemento con los mismos datos que omega se le denomina evento seguro',
+                            debe='Un evento que contiene todos los elementos de Ω se denomina evento seguro',
+                            porque='Un evento es un conjunto (un subconjunto de Ω), no un elemento. El evento seguro es Ω mismo y su probabilidad es 1.'),
+                       dict(donde='Ejercicios propuestos · tres monedas, inciso C', dice='C) Que salgan 1 sol', debe='c) Que salga 1 sol',
+                            porque='Concordancia: el verbo va en singular con «1 sol».'),
+                       dict(donde='Ejercicios propuestos · tercer teorema', dice='Tercer teorema (regla de la adición) para dos eventos cualquiera', debe='Tercer teorema (regla de la adición) para dos eventos cualesquiera',
+                            porque='«Cualquiera» va en plural («cualesquiera») cuando acompaña a un sustantivo en plural.'),
+                       dict(donde='Ejercicios propuestos · explicación de la resta', dice='Donde Solo hay una intersección en C y D (Debemos restarle una vez el dato por que se repite este 2 veces)',
+                            debe='C y D tienen un solo resultado en común, (4, 4). Al sumar P(C) + P(D) ese resultado se cuenta dos veces; por eso se resta una vez P(C ∩ D).',
+                            porque='Se precisa qué se repite (el resultado común) y por qué se resta. «Porque» (causa) se escribe junto.'),
+                       dict(donde='Ejercicios propuestos · definición de la intersección', dice='P(C ∩ D) = {x | x ∈ A y x ∈ B}',
+                            debe='C ∩ D = {x | x ∈ C y x ∈ D}',
+                            porque='La intersección es un conjunto (un evento), no una probabilidad: P(C ∩ D) es un número (aquí 1/36). Además, las letras deben ser las de los eventos C y D, no A y B.')],
                 fuentes=[F_PROG, F_OS + ' Cap. 3 (reglas de la suma y del complemento; tablas de contingencia).', F_AULA + ' Página «Probabilidad».']),
 
     'e34': dict(app='probabilidad', asig=E1, codigo='EST1-U3-T04', archivo='materias/est1/u3-04-probabilidad-condicional-y-de-eventos-independientes.html', num='3.4',
                 titulo='Probabilidad condicional y de eventos independientes', titulo_doc='Probabilidad condicional e independencia', icono='bi-diagram-2-fill',
                 lead='Reducción del espacio muestral · probabilidad condicional y conjunta · regla del producto · independencia',
                 sub='Cuando ya sabes algo, el espacio muestral se reduce: calcula P(A | B) con tablas, Venn y árboles',
-                syms=SYM_PROB, secs=['sE2', 's5', 's3', 'sI', 's7'], grupo='Este tema (3.4)',
-                btns=[lnk('Tabla de contingencia', 'bi-table', '#sE2', 'btn-info'), lnk('Independencia', 'bi-puzzle-fill', '#sI'), btn('Manual de conceptos', 'bi-book-half', 'btn-warning fw-bold', 'data-man="condicional"')],
-                apr=[(12, [('sE2', 'Condicional en la tabla (X | Y)'), ('s5', 'Venn')]), (13, [('sE2', 'X | Y'), ('s7', 'Condicional y Bayes')]), (14, [('s3', 'Árbol: producto por rama'), ('sE2', 'X ∩ Y')]),
-                     (15, [('sI', 'Independencia y paradojas')])],
-                fuentes=[F_PROG, F_OS + ' Cap. 3 (eventos independientes, regla de la multiplicación, probabilidad condicional).', F_ST + ' Capítulo «Compound probability».', F_AULA + ' Página «Probabilidad».']),
+                syms=SYM_PROB, secs=['s3', 'sE2', 's5', 'sVP', 'sI', 's7', 'sEJ'], grupo='Este tema (3.4)', nuevas=[VENN34, EJ34],
+                nav_nuevas=[('sVP', 'tema', 'Venn a fondo'), ('sEJ', 'tema', 'Ejercicios de repaso')], js='est1-u3-t04.js',
+                btns=[lnk('Venn a fondo', 'bi-circle-half', '#sVP', 'btn-info'), lnk('Tabla de contingencia', 'bi-table', '#sE2'), lnk('Independencia', 'bi-puzzle-fill', '#sI'), lnk('Ejercicios', 'bi-journal-check', '#sEJ'), btn('Manual de conceptos', 'bi-book-half', 'btn-warning fw-bold', 'data-man="condicional"')],
+                apr=[(12, [('sE2', 'Condicional en la tabla (X | Y)'), ('s5', 'Venn'), ('sVP', 'Venn con probabilidades')]), (13, [('sE2', 'X | Y'), ('s7', 'Condicional y Bayes')]),
+                     (14, [('s3', 'Árbol: producto por rama'), ('sE2', 'X ∩ Y'), ('sVP', 'Regla del producto en el Venn'), ('sEJ', 'Árbol, Ω y Venn')]),
+                     (15, [('sI', 'Independencia y paradojas'), ('sVP', 'Hombres y biología: ¿independientes?')])],
+                notas=[dict(donde='Venn · hombres y biología', dice='En una institución se sabe que el 40% de ellos son hombres y el 60% son mujeres […] la mitad de las mujeres estudia biología responde las siguientes probabilidades',
+                            debe='En una institución, el 40 % de los estudiantes son hombres y el 60 % son mujeres. […] la mitad de las mujeres estudia biología. Calcula la probabilidad de que un estudiante elegido al azar:',
+                            porque='«Ellos» no tiene antecedente (¿de quiénes?). Falta el punto antes de la instrucción, y una probabilidad se calcula, no se responde. Entre la cifra y el signo % va un espacio (Ortografía de la RAE, 2010).'),
+                       dict(donde='Venn · caballos', dice='Tres. Caballos A, B y C intervienen en una carrera por experiencia se sabe que el caballo A tiene el doble de probabilidad de ganar que el caballo B y el caballo B tiene. El triple de probabilidad de ganar que el caballo. C',
+                            debe='Tres caballos, A, B y C, intervienen en una carrera. Por experiencia se sabe que el caballo A tiene el doble de probabilidad de ganar que el caballo B, y que el caballo B tiene el triple de probabilidad de ganar que el caballo C.',
+                            porque='Los puntos después de «Tres», «tiene» y «caballo» cortan las oraciones; falta el punto antes de «Por experiencia».'),
+                       dict(donde='Venn · caballos', dice='calcular la probabilidad de equilibrio', debe='Calcula la probabilidad de que:',
+                            porque='«Probabilidad de equilibrio» no es un concepto de probabilidad. Los incisos piden la probabilidad de que gane cada caballo (parece un error al dictar «de que»).'),
+                       dict(donde='Del lenguaje al símbolo · torta y refresco', dice='Torta ó Refresco', debe='Torta o refresco',
+                            porque='La conjunción «o» no lleva tilde, ni siquiera entre cifras (Ortografía de la RAE, 2010). «Refresco» es un sustantivo común: va en minúscula.'),
+                       dict(donde='Del lenguaje al símbolo · torta y refresco', dice='si no te alcanza solo podrás comprar una cosa que seria Torta ó Refresco = P(T ∪ R) Sin embargo no ambos',
+                            debe='Si no te alcanza, solo podrás comprar una de las dos cosas: torta o refresco, pero no ambos. Su probabilidad es P(T ∪ R) − P(T ∩ R) («o» exclusivo).',
+                            porque='En probabilidad «o» es incluyente: T ∪ R también contiene a quien compra las dos cosas. «Solo una, no ambas» es la unión sin la intersección. Además, «sería» lleva tilde.'),
+                       dict(donde='Actividades deportivas · datos', dice='futbol y básquet 5% , basquetbol y natación 18% ,', debe='futbol y básquet, 5 %; basquetbol y natación, 18 %;',
+                            porque='No va espacio antes de la coma; entre la cifra y % sí va un espacio. En una enumeración que ya lleva comas, conviene separar los elementos con punto y coma.'),
+                       dict(donde='Ejercicios · tetraedros', dice='¿qué resultado tiene mayor probabilidad de ocurrir cuando se lanzan los 3 tetraedros en forma simultánea Por resultado queremos decir…',
+                            debe='¿Qué resultado tiene mayor probabilidad de ocurrir cuando se lanzan los 3 tetraedros en forma simultánea? Por resultado queremos decir…',
+                            porque='Falta el signo de cierre de la pregunta. Al resolver, las sumas 7 y 8 empatan como las más probables (12/64 cada una): la respuesta tiene dos resultados.'),
+                       dict(donde='Ejercicios · drogas', dice='la clase de sabor que tiene 3 drogas diferentes (ácidos, dulce o amargo)', debe='el sabor que tienen 3 drogas diferentes (ácido, dulce o amargo)',
+                            porque='Concordancia: el sujeto «3 drogas» es plural («tienen»), y los tres sabores van en singular.'),
+                       dict(donde='Ejercicios · drogas, inciso a', dice='Construir el espacio muestra', debe='Construye el espacio muestral',
+                            porque='El término es «espacio muestral»; además, la instrucción se escribe en imperativo, igual que en los demás ejercicios.')],
+                fuentes=[F_PROG, F_OS + ' Cap. 3 (eventos independientes, regla de la multiplicación, probabilidad condicional, diagramas de Venn y de árbol).', F_ST + ' Capítulo «Compound probability».',
+                         'Real Academia Española y Asociación de Academias de la Lengua Española (2010). <i>Ortografía de la lengua española</i>. Espasa (la conjunción «o» sin tilde; espacio entre la cifra y el signo %).',
+                         F_AULA + ' Página «Probabilidad». Ejercicios del profesor (hombres y biología, caballos, actividades deportivas, tetraedros, drogas y comité); los datos son de los enunciados.']),
 
     # =============================== ESTADÍSTICA II ===============================
     'f11': dict(app='fdp', asig=E2, codigo='EST2-U1-T01', archivo='materias/est2/u1-01-variables-aleatorias-discretas-y-sus-distribuciones.html', num='1.1',

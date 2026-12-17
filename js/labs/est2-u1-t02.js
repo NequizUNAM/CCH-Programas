@@ -4,7 +4,7 @@
   MOTOR.grupos = [['b', 'Básico', '#2f9e44', 'bi-1-circle-fill'], ['m', 'El modelo', '#1c7ed6', 'bi-diagram-3-fill'], ['a', 'Aplicaciones', '#e8590c', 'bi-trophy-fill'], ['f', 'Formulario', '#c2255c', 'bi-journal-richtext'], ['all', 'Todo', '#0f172a', 'bi-grid-fill']];
   const n4 = v => +v.toFixed(4), dec = v => String(+v.toFixed(4)), pq = p => +(1 - p).toFixed(4);
   const ficha = (e, i) => `<span class="badge rounded-pill est-drop" style="--d:${(i * .04).toFixed(2)}s;background:${e ? '#2f9e44' : '#e03131'};font-size:.85rem;min-width:2rem">${e ? 'É' : 'F'}</span>`;
-  const prob = v => v === 0 ? '0' : v < 1e-4 ? sci(v) : f4(v);
+  const prob = v => v === 0 ? '0' : fR(v);   /* Regla 10.2 */
 
   /* ===================== 1. Bernoulli ===================== */
   const BE = { p: 30, res: [] };
@@ -16,7 +16,7 @@
     [[0, q, '#e03131'], [1, p, '#2f9e44']].forEach(([x, v, col], i) => { s += `<rect class="est-grow" style="--d:${i * .15}s" x="${c.sx(x - .3)}" y="${c.sy(v)}" width="${c.sx(x + .3) - c.sx(x - .3)}" height="${c.sy(0) - c.sy(v)}" rx="5" fill="${col}"/><text x="${c.sx(x)}" y="${c.sy(v) - 5}" text-anchor="middle" font-size="12" font-weight="800" fill="${col}">${x ? 'p' : 'q'} = ${v.toFixed(2)}</text>`; });
     $('#be-chart').innerHTML = c.svg(s);
     $('#be-pasos').innerHTML = stk(1, 'f', 'Media y varianza de una Bernoulli (binomial con n = 1)', fd('\\mu = 0 \\cdot q + 1 \\cdot p = p \\qquad \\sigma^2 = pq'))
-      + stk(2, 'c', 'Sustituir', fd(`\\mu = ${p.toFixed(2)} \\qquad \\sigma^2 = ${p.toFixed(2)} \\cdot ${q.toFixed(2)} = ${dec(p * q)} \\qquad \\sigma = ${f4(Math.sqrt(p * q))}`));
+      + stk(2, 'c', 'Sustituir', fd(`\\mu = ${p.toFixed(2)} \\qquad \\sigma^2 = ${p.toFixed(2)} \\cdot ${q.toFixed(2)} = ${dec(p * q)} \\qquad \\sigma = ${fR(Math.sqrt(p * q))}`));
   }
   INP.beP = el => { BE.p = +el.value; BE.res = []; s1R(); };
   ACT.beGo = () => { const p = BE.p / 100; BE.res = Array.from({ length: 20 }, () => Math.random() < p); s1R(); };
@@ -85,7 +85,7 @@
     const n = FB.n, p = FB.p / 100, q = 1 - p; $('#fb-nv').textContent = n; $('#fb-pv').textContent = p.toFixed(2);
     const b = barras(n, p); $('#fb-chart').innerHTML = b.svg;
     const moda = b.ps.indexOf(Math.max(...b.ps)), sk = b.sd ? (q - p) / b.sd : 0;
-    $('#fb-kpi').innerHTML = kpi('μ = np', +b.mu.toFixed(3), '#2f9e44') + kpi('σ = √npq', b.sd.toFixed(4), '#7048e8', 1) + kpi('Moda', moda, '#e8590c', 2) + kpi('Asimetría', sk.toFixed(3), '#c2255c', 3);
+    $('#fb-kpi').innerHTML = kpi('μ = np', fR(b.mu), '#2f9e44') + kpi('σ = √npq', fR(b.sd), '#7048e8', 1) + kpi('Moda', moda, '#e8590c', 2) + kpi('Asimetría', fR(sk), '#c2255c', 3);
     $('#fb-info').innerHTML = `${Math.abs(sk) < .1 ? 'Distribución <b>casi simétrica</b>' : sk > 0 ? 'Sesgada a la <b>derecha</b> (cola larga hacia más éxitos)' : 'Sesgada a la <b>izquierda</b>'}. La franja morada es μ ± σ. ${n * p >= 5 && n * q >= 5 ? 'Como np ≥ 5 y nq ≥ 5, ya tiene forma de campana (ver la temática 1.4).' : 'Aumenta n para verla acampanarse.'}`;
   }
   INP.fbN = el => { FB.n = +el.value; s4R(); }; INP.fbP = el => { FB.p = +el.value; s4R(); };
@@ -103,8 +103,8 @@
     s += `<g font-size="11" font-weight="700"><rect x="${c.W - 220}" y="${c.t}" width="12" height="10" fill="#ffd8a8" stroke="#e8590c"/><text x="${c.W - 204}" y="${c.t + 9}">Frecuencia relativa simulada</text><circle cx="${c.W - 214}" cy="${c.t + 22}" r="4" fill="#1c7ed6"/><text x="${c.W - 204}" y="${c.t + 26}">Modelo binomial</text></g>`;
     $('#si-chart').innerHTML = c.svg(s);
     const xb = SI.m ? SI.cnt.reduce((a, k, x) => a + k * x, 0) / SI.m : 0, err = SI.m ? Math.max(...fr.map((v, x) => Math.abs(v - ps[x]))) : 0;
-    $('#si-kpi').innerHTML = kpi('Repeticiones', SI.m, '#334155') + kpi('Promedio de éxitos', xb.toFixed(3), '#e03131', 1) + kpi('np', +(n * p).toFixed(3), '#2f9e44', 2) + kpi('Dif. máx.', err.toFixed(3), '#7048e8', 3);
-    $('#si-info').innerHTML = SI.m < 50 ? 'Con pocas repeticiones las barras naranjas se alejan del modelo.' : `Con ${SI.m} repeticiones las frecuencias relativas ya se parecen al modelo (diferencia máxima ${err.toFixed(3)}) y el promedio de éxitos (${xb.toFixed(2)}) se acerca a np = ${+(n * p).toFixed(2)}.`;
+    $('#si-kpi').innerHTML = kpi('Repeticiones', SI.m, '#334155') + kpi('Promedio de éxitos', fR(xb), '#e03131', 1) + kpi('np', +(n * p).toFixed(3), '#2f9e44', 2) + kpi('Dif. máx.', fR(err), '#7048e8', 3);
+    $('#si-info').innerHTML = SI.m < 50 ? 'Con pocas repeticiones las barras naranjas se alejan del modelo.' : `Con ${SI.m} repeticiones las frecuencias relativas ya se parecen al modelo (diferencia máxima ${fR(err)}) y el promedio de éxitos (${xb.toFixed(2)}) se acerca a np = ${+(n * p).toFixed(2)}.`;
   }
   const sim = k => { const n = SI.n, p = SI.p / 100; s5R(); for (let r = 0; r < k; r++) { let x = 0; for (let i = 0; i < n; i++) if (Math.random() < p) x++; SI.cnt[x]++; SI.m++; } s5R(); };
   ACT.si1 = () => sim(10); ACT.si2 = () => sim(500); ACT.si0 = () => { SI.cnt = []; s5R(); };
@@ -136,7 +136,7 @@
     const r = resolver(n, p, t, a, b);
     $('#bk-chart').innerHTML = barras(n, p, r.marca, 240).svg;
     $('#bk-pasos').innerHTML = r.h; math($('#bk-pasos'));
-    $('#bk-ctx').innerHTML = `μ = np = ${+(n * p).toFixed(3)} · σ = √npq = ${Math.sqrt(n * p * (1 - p)).toFixed(4)}`;
+    $('#bk-ctx').innerHTML = `μ = np = ${+(n * p).toFixed(3)} · σ = √npq = ${fR(Math.sqrt(n * p * (1 - p)))}`;
   }
   INP.bkI = () => s6R();
   RENDERS.push(s6R);
@@ -158,7 +158,7 @@
   }
   ACT.bpV = el => { const pb = PB[+el.dataset.i], ic = pb.inc[+el.dataset.j], box = $(`#bp-${el.dataset.i}-${el.dataset.j}`);
     if (box.innerHTML) { box.innerHTML = ''; return; }
-    if (ic[1] === 'mu') { const mu = pb.n * pb.p, v = mu * (1 - pb.p); box.innerHTML = stk(1, 'd', 'Datos', `n = ${pb.n}, p = ${pb.p}, q = ${dec(1 - pb.p)}`) + stk(2, 'f', 'Fórmulas', fd('\\mu = np \\qquad \\sigma = \\sqrt{npq}')) + stk(3, 'c', 'Sustituir', fd(`\\mu = ${pb.n} \\cdot ${pb.p} = ${+mu.toFixed(4)} \\qquad \\sigma = \\sqrt{${pb.n} \\cdot ${pb.p} \\cdot ${dec(1 - pb.p)}} = \\sqrt{${+v.toFixed(4)}} = ${f4(Math.sqrt(v))}`)) + ans(`Se esperan ${+mu.toFixed(2)} éxitos, con σ ≈ ${Math.sqrt(v).toFixed(2)}`); }
+    if (ic[1] === 'mu') { const mu = pb.n * pb.p, v = mu * (1 - pb.p); box.innerHTML = stk(1, 'd', 'Datos', `n = ${pb.n}, p = ${pb.p}, q = ${dec(1 - pb.p)}`) + stk(2, 'f', 'Fórmulas', fd('\\mu = np \\qquad \\sigma = \\sqrt{npq}')) + stk(3, 'c', 'Sustituir', fd(`\\mu = ${pb.n} \\cdot ${pb.p} = ${+mu.toFixed(4)} \\qquad \\sigma = \\sqrt{${pb.n} \\cdot ${pb.p} \\cdot ${dec(1 - pb.p)}} = \\sqrt{${+v.toFixed(4)}} = ${fR(Math.sqrt(v))}`)) + ans(`Se esperan ${+mu.toFixed(2)} éxitos, con σ ≈ ${Math.sqrt(v).toFixed(2)}`); }
     else box.innerHTML = resolver(pb.n, pb.p, ic[1], ic[2], ic[3] || ic[2]).h;
     math(box); };
   RENDERS.push(s7R);
@@ -167,7 +167,7 @@
   MOTOR.manual = () => [
     { k: 'bern', cat: 'b', t: 'Experimento de Bernoulli', c: '#2f9e44', def: 'Experimento aleatorio con dos resultados: éxito (probabilidad p) y fracaso (probabilidad q = 1 − p).', thm: ['Es la binomial con n = 1: μ = p y σ² = pq.'], f: ['P(X = 1) = p \\qquad P(X = 0) = q = 1 - p', '\\mu = p \\qquad \\sigma^2 = pq'], dn: [['p', 'probabilidad de éxito'], ['q', 'probabilidad de fracaso']], use: 'Define qué resultado es «éxito» antes de calcular.', ex: () => 'Lanzar un dado y que salga 6: p = 1/6, q = 5/6.' },
     { k: 'cond', cat: 'b', t: 'Condiciones del proceso binomial', c: '#1c7ed6', def: 'n ensayos fijos, dos resultados por ensayo, p constante e independencia entre ensayos.', thm: ['Si se extrae sin reemplazo de una población pequeña, p cambia: no es binomial.'], f: [], use: 'Revisa las cuatro condiciones antes de usar la fórmula.', ex: () => 'Contar soles en 10 lanzamientos de moneda: sí es binomial.' },
-    { k: 'bin', cat: 'm', t: 'Función de probabilidad binomial', c: '#7048e8', def: 'Probabilidad de obtener exactamente x éxitos en n ensayos.', thm: ['Hay C(n, x) caminos con x éxitos y cada uno tiene probabilidad p^x q^(n−x).', 'P(X ≥ a) = 1 − P(X ≤ a − 1).'], f: ['P(X = x) = \\binom{n}{x} p^x q^{n - x}', '\\binom{n}{x} = \\frac{n!}{x!\\,(n - x)!}'], dn: [['n', 'número de ensayos'], ['x', 'número de éxitos (0, 1, …, n)']], use: 'Para «a lo más» o «al menos» suma términos o usa el complemento.', ex: () => `n = 10, p = 0.25: P(X = 5) = 252 · 0.25⁵ · 0.75⁵ = ${f4(pmf(10, 5, .25))}.` },
+    { k: 'bin', cat: 'm', t: 'Función de probabilidad binomial', c: '#7048e8', def: 'Probabilidad de obtener exactamente x éxitos en n ensayos.', thm: ['Hay C(n, x) caminos con x éxitos y cada uno tiene probabilidad p^x q^(n−x).', 'P(X ≥ a) = 1 − P(X ≤ a − 1).'], f: ['P(X = x) = \\binom{n}{x} p^x q^{n - x}', '\\binom{n}{x} = \\frac{n!}{x!\\,(n - x)!}'], dn: [['n', 'número de ensayos'], ['x', 'número de éxitos (0, 1, …, n)']], use: 'Para «a lo más» o «al menos» suma términos o usa el complemento.', ex: () => `n = 10, p = 0.25: P(X = 5) = 252 · 0.25⁵ · 0.75⁵ = ${fR(pmf(10, 5, .25))}.` },
     { k: 'forma', cat: 'm', t: 'Esperanza y desviación estándar', c: '#e8590c', def: 'Centro y dispersión de la distribución binomial.', thm: ['Con p = 0.5 la distribución es simétrica; si np ≥ 5 y nq ≥ 5 es aproximadamente normal.'], f: ['\\mu = E(X) = np', '\\sigma = \\sqrt{npq}'], use: 'μ es el número de éxitos que se espera en promedio; σ, cuánto suele alejarse el resultado de μ.', ex: () => 'n = 10, p = 0.25: μ = 2.5 y σ = √1.875 ≈ 1.3693.' }
   ];
 })();
