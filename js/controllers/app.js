@@ -9,6 +9,10 @@
       var ub = Modelo.ubicar(cat, codigo);
       VistaHeader.render(cat, { ubicacion: ub });
       if (cuerpo.dataset.pagina === 'index') return VistaIndex.render(cat);
+      if (ub.anexo && window.VistaTema) {
+        VistaTema.estructura();
+        return document.dispatchEvent(new CustomEvent('tema:listo', { detail: { anexo: ub.anexo } }));
+      }
       if (ub.asignatura && !ub.unidad && window.VistaAsignatura) return VistaAsignatura.render(ub.asignatura);
       if (ub.tema && window.VistaTema) {
         return Modelo.asignatura(ub.asignatura.carpeta).then(function (asig) {

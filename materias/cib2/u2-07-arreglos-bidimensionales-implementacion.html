@@ -5,13 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2.7 Arreglos bidimensionales: implementación · Cibernética y Computación II · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB2-U2-T07">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>2.7 Arreglos bidimensionales: implementación</p>
+        <p class="tema-hero__sub" aria-label="Totales por fila y por columna">Totales por fila y por columna</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u2-16"><b>COD-U2-16</b> Ventas.java</a></li></ol></nav>
+<section class="leccion revela" id="a9" data-nav="Implementación" style="--c:#2E7D32" aria-labelledby="apr-a9"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">9</span><div><h2 class="leccion__apr" id="apr-a9" data-aprendizaje="9">Aprendizaje 9</h2><small>Métodos con matrices · filas · columnas · diagonal · transpuesta</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Métodos que reciben matrices</h3><p>Una matriz se pasa a un método como cualquier objeto: <code>static int totalFila(int[][] v, int f)</code>. El método recibe la <b>referencia</b>, así que puede leer (y modificar) las casillas originales.</p></article><article class="tarjeta tarjeta--def"><h3>Operaciones típicas</h3><ul><li>Total de una fila: fija <code>f</code>, recorre <code>c</code>.</li><li>Total de una columna: fija <code>c</code>, recorre <code>f</code>.</li><li>Diagonal principal (matriz cuadrada): casillas <code>v[i][i]</code>.</li><li>Transpuesta: <code>t[c][f] = v[f][c]</code>.</li></ul></article></div><figure class="code-card code-card--oscuro" id="cod-u2-16" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U2-16</span><span class="code-card__tit">Ventas.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Ventas {
+    public static int totalFila(int[][] v, int f) {
+        int s = 0;
+        for (int c = 0; c &lt; v[f].length; c++) s += v[f][c];
+        return s;
+    }
+
+    public static int totalColumna(int[][] v, int c) {
+        int s = 0;
+        for (int f = 0; f &lt; v.length; f++) s += v[f][c];
+        return s;
+    }
+
+    public static void main(String[] args) {
+        int[][] v = {
+            {12, 15, 9},
+            {8, 11, 14},
+            {20, 18, 16}
+        };
+        for (int f = 0; f &lt; v.length; f++) {
+            System.out.println(&quot;Sucursal &quot; + (f + 1) + &quot;: &quot; + totalFila(v, f));
+        }
+        System.out.println(&quot;Mes 1: &quot; + totalColumna(v, 0));
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>Sucursal 1: 36
+Sucursal 2: 33
+Sucursal 3: 54
+Mes 1: 40</pre></div></figure><h3 class="seccion-titulo">Ejemplo interactivo: operaciones con una matriz</h3><article class="tarjeta tarjeta--lab" id="ej-mat"><p>Escribe la matriz (filas separadas por <b>;</b> y valores por espacios o comas) y elige la operación. Los pasos resaltan las casillas que se suman o se mueven. Tus datos se guardan en este navegador.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;m&quot;:&quot;12 15 9; 8 11 14; 20 18 16&quot;,&quot;op&quot;:&quot;filas&quot;}">Ventas 3 × 3</button><button type="button" class="chipx" data-carga="{&quot;m&quot;:&quot;12 15 9; 8 11 14; 20 18 16&quot;,&quot;op&quot;:&quot;cols&quot;}">Columnas</button><button type="button" class="chipx" data-carga="{&quot;m&quot;:&quot;1 2 3; 4 5 6&quot;,&quot;op&quot;:&quot;tr&quot;}">Transpuesta 2 × 3</button></div><form class="lab-form" novalidate><label for="m" class="mx-ancho" style="--w:28ch">Matriz<input id="m" name="m" type="text" value="12 15 9; 8 11 14; 20 18 16" autocomplete="off" spellcheck="false" inputmode="text"></label><label for="op">Operación<select id="op" name="op"><option value="filas">Total de cada fila</option><option value="cols">Total de cada columna</option><option value="diag">Suma de la diagonal</option><option value="tr">Transpuesta</option></select></label><button type="submit" class="btn-lab">Calcular</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div id="mat-vis"></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><details class="intenta" id="act-gato"><summary>Actividad: Inténtalo tú mismo</summary><div class="intenta__cuerpo"><p>Tablero de «gato» como <code>char[][] t = new char[3][3]</code>. Juega por turnos: cada jugada muestra la asignación en Java y el método revisa filas, columnas y diagonales.</p><div class="gato" id="gato" role="grid" aria-label="Tablero de 3 por 3"></div><pre class="traza-consola" id="gato-log" aria-live="polite"></pre><button type="button" class="btn-lab btn-lab--sec" id="gato-reini">Nuevo juego</button></div></details></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/arrays.html" target="_blank" rel="noopener">«Arrays»</a>, <i>The Java Tutorials</i>.</li><li>Gosling, J. <i>et al.</i> <a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html" target="_blank" rel="noopener"><i>The Java Language Specification, Java SE 21 Edition</i></a>. Oracle, 2023.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +68,9 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/java-eval.js"></script>
+  <script src="../../js/labs/cib2-u2.js"></script>
 </body>
 </html>

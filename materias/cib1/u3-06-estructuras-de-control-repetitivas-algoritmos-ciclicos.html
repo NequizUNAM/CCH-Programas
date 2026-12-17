@@ -5,13 +5,85 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3.6 Estructuras de control repetitivas (algoritmos cíclicos) · Cibernética y Computación I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB1-U3-T06">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>3.6 Estructuras de control repetitivas (algoritmos cíclicos)</p>
+        <p class="tema-hero__sub" aria-label="Mientras hacer, repetir hasta que, para">Mientras … Hacer · Repetir … Hasta Que · Para</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u3-06"><b>COD-U3-06</b> Promedio.psc (Mientras, contador y acumulador)</a></li><li><a href="#cod-u3-07"><b>COD-U3-07</b> Promedio.psc (prueba de escritorio)</a></li><li><a href="#cod-u3-08"><b>COD-U3-08</b> TablaDel7.psc</a></li><li><a href="#cod-u3-09"><b>COD-U3-09</b> ValidarEdad.psc</a></li></ol></nav>
+<section class="leccion revela" id="a9" data-nav="Ciclos" style="--c:#00838F" aria-labelledby="apr-a9"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">9</span><div><h2 class="leccion__apr" id="apr-a9" data-aprendizaje="9">Aprendizaje 9</h2><small>Inicio · condición · cuerpo · cambio · contador · acumulador · bandera</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="ciclo-partes"><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>1. Valor inicial</h3><p>Asignación que prepara la <b>variable de control</b> antes del ciclo: <code>i &lt;- 1</code>.</p></article><article class="tarjeta tarjeta--def"><h3>2. Condición</h3><p>Expresión booleana que se evalúa para decidir si se repite: <code>i &lt;= n</code>.</p></article><article class="tarjeta tarjeta--def"><h3>3. Cuerpo</h3><p>Sentencias que se repiten en cada <b>iteración</b>.</p></article><article class="tarjeta tarjeta--def"><h3>4. Modificación de estado</h3><p>Cambio de la variable de control para que algún día la condición sea falsa: <code>i &lt;- i + 1</code>. Sin ella el ciclo es <b>infinito</b>.</p></article></div></div><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>Contador</h3><p>Variable que aumenta (o disminuye) una cantidad <b>fija</b> en cada iteración; cuenta cuántas veces ocurre algo. <span data-tex="c\leftarrow c+1"></span></p></article><article class="tarjeta tarjeta--def"><h3>Acumulador</h3><p>Variable que suma (o multiplica) cantidades <b>variables</b>; se inicia en 0 para sumas o en 1 para productos. <span data-tex="s\leftarrow s+x"></span></p></article><article class="tarjeta tarjeta--def"><h3>Bandera (switch)</h3><p>Variable <b>lógica</b> que recuerda si algo ocurrió; se inicia en Falso y cambia a Verdadero cuando sucede el evento (por ejemplo, «hay un reprobado»).</p></article></div><h3 class="seccion-titulo">Los tres ciclos de PSeInt</h3><div class="tabla-wrap"><table class="tabla-eq"><thead><tr><th scope="col">Estructura</th><th scope="col">Se evalúa la condición…</th><th scope="col">Mínimo de repeticiones</th><th scope="col">Uso típico</th></tr></thead><tbody><tr><td><code>Mientras c Hacer … FinMientras</code></td><td>antes del cuerpo</td><td>0</td><td>no se sabe cuántas veces</td></tr><tr><td><code>Repetir … Hasta Que c</code></td><td>después del cuerpo (repite hasta que c sea verdadera)</td><td>1</td><td>validar datos, menús</td></tr><tr><td><code>Para i &lt;- a Hasta b Con Paso p Hacer … FinPara</code></td><td>antes de cada vuelta (control automático)</td><td>0</td><td>número conocido de veces</td></tr></tbody></table></div><figure class="code-card code-card--oscuro" id="cod-u3-06" data-lang="pseudo"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-06</span><span class="code-card__tit">Promedio.psc (Mientras, contador y acumulador)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>Algoritmo Promedio
+	Definir n, i Como Entero
+	Definir cal, suma Como Real
+	Escribir &quot;¿Cuántas calificaciones?&quot;
+	Leer n
+	suma &lt;- 0
+	i &lt;- 1
+	Mientras i &lt;= n Hacer
+		Escribir &quot;Calificación &quot;, i, &quot;:&quot;
+		Leer cal
+		suma &lt;- suma + cal
+		i &lt;- i + 1
+	FinMientras
+	Escribir &quot;Promedio = &quot;, suma / n
+FinAlgoritmo</code></pre><div class="code-card__salida"><span>Salida en PSeInt</span><pre>¿Cuántas calificaciones?
+&gt; 3
+Calificación 1:
+&gt; 8
+Calificación 2:
+&gt; 9
+Calificación 3:
+&gt; 10
+Promedio = 9</pre></div></figure><h3 class="seccion-titulo">Ejemplo interactivo: prueba de escritorio de un ciclo</h3><article class="tarjeta tarjeta--lab" id="ej-prom"><p>Escribe las calificaciones separadas por comas. Observa cómo cambian el contador <code>i</code> y el acumulador <code>suma</code> en cada vuelta y cómo el diagrama regresa al rombo.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;cals&quot;:&quot;8, 9, 10&quot;}">8, 9, 10</button><button type="button" class="chipx" data-carga="{&quot;cals&quot;:&quot;6, 7.5, 9, 10&quot;}">6, 7.5, 9, 10</button><button type="button" class="chipx" data-carga="{&quot;cals&quot;:&quot;5&quot;}">5</button></div><form class="lab-form" novalidate><label for="cals" class="mx-ancho" style="--w:18ch">Calificaciones<input id="cals" name="cals" type="text" value="8, 9, 10" autocomplete="off" spellcheck="false" inputmode="text"></label><button type="submit" class="btn-lab">Ejecutar prueba de escritorio</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="traza"><figure class="code-card code-card--oscuro" id="cod-u3-07" data-lang="pseudo"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-07</span><span class="code-card__tit">Promedio.psc (prueba de escritorio)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>Algoritmo Promedio
+	Definir n, i Como Entero
+	Definir cal, suma Como Real
+	Escribir &quot;¿Cuántas calificaciones?&quot;
+	Leer n
+	suma &lt;- 0
+	i &lt;- 1
+	Mientras i &lt;= n Hacer
+		Escribir &quot;Calificación &quot;, i, &quot;:&quot;
+		Leer cal
+		suma &lt;- suma + cal
+		i &lt;- i + 1
+	FinMientras
+	Escribir &quot;Promedio = &quot;, suma / n
+FinAlgoritmo</code></pre></figure><div class="traza-panel"><h4>Variables (memoria)</h4><div class="traza-vars"></div><h4>Consola</h4><pre class="traza-consola" aria-live="polite"></pre></div></div><figure class="mx-figura flujo-fig"><figcaption>Diagrama de flujo (se resalta el símbolo que se ejecuta)</figcaption><svg class="mx-fig fl-svg" viewBox="0 0 400 600" role="img" aria-label="Diagrama de flujo con ciclo Mientras" id="fl-prom"></svg></figure><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--ej"><h3>Ciclo Para</h3><figure class="code-card code-card--oscuro" id="cod-u3-08" data-lang="pseudo"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-08</span><span class="code-card__tit">TablaDel7.psc</span></figcaption><pre class="code-card__pre" tabindex="0"><code>Algoritmo TablaDel7
+	Definir i Como Entero
+	Para i &lt;- 1 Hasta 5 Con Paso 1 Hacer
+		Escribir &quot;7 x &quot;, i, &quot; = &quot;, 7 * i
+	FinPara
+FinAlgoritmo</code></pre><div class="code-card__salida"><span>Salida en PSeInt</span><pre>7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35</pre></div></figure></article><article class="tarjeta tarjeta--ej"><h3>Ciclo Repetir (validación)</h3><figure class="code-card code-card--oscuro" id="cod-u3-09" data-lang="pseudo"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-09</span><span class="code-card__tit">ValidarEdad.psc</span></figcaption><pre class="code-card__pre" tabindex="0"><code>Algoritmo ValidarEdad
+	Definir edad Como Entero
+	Repetir
+		Escribir &quot;Edad (0 a 120):&quot;
+		Leer edad
+	Hasta Que edad &gt;= 0 Y edad &lt;= 120
+	Escribir &quot;Edad registrada: &quot;, edad
+FinAlgoritmo</code></pre><div class="code-card__salida"><span>Salida en PSeInt</span><pre>Edad (0 a 120):
+&gt; -4
+Edad (0 a 120):
+&gt; 16
+Edad registrada: 16</pre></div></figure></article></div><details class="intenta" id="act-ccb"><summary>Actividad: Inténtalo tú mismo</summary><div class="intenta__cuerpo"><p>Escribe calificaciones separadas por comas. La tabla muestra, vuelta por vuelta, un <b>contador</b> de aprobados, un <b>acumulador</b> de la suma y una <b>bandera</b> que se enciende si hay algún reprobado (calificación menor que 6).</p><form class="lab-form" id="ccb-form" novalidate><label for="ccb-in">Calificaciones<input id="ccb-in" value="9, 5, 7, 10" autocomplete="off" class="mx-ancho" style="--w:20ch"></label><button type="submit" class="btn-lab">Recorrer</button></form><div id="ccb-res" aria-live="polite"></div></div></details></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Novara, P. <a href="https://pseint.sourceforge.net/" target="_blank" rel="noopener"><i>PSeInt</i></a> (intérprete de pseudocódigo en español, software libre).</li><li>CCH-UNAM. <a href="https://e1.portalacademico.cch.unam.mx/alumno/cibernetica1" target="_blank" rel="noopener"><i>Portal Académico: Cibernética y Computación I</i></a> (objetos de aprendizaje por unidad).</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +97,9 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/java-eval.js"></script>
+  <script src="../../js/labs/cib1-u3.js"></script>
 </body>
 </html>

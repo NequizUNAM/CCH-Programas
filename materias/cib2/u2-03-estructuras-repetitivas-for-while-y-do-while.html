@@ -5,13 +5,94 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2.3 Estructuras repetitivas for, while y do-while · Cibernética y Computación II · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB2-U2-T03">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>2.3 Estructuras repetitivas for, while y do-while</p>
+        <p class="tema-hero__sub" aria-label="for, while y do while dentro de métodos">for · while · do-while dentro de métodos</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u2-08"><b>COD-U2-08</b> Series.java (tres métodos con ciclos)</a></li><li><a href="#cod-u2-09"><b>COD-U2-09</b> PruebaSeries.java</a></li><li><a href="#cod-u2-10"><b>COD-U2-10</b> Series.java (prueba de escritorio)</a></li></ol></nav>
+<section class="leccion revela" id="a3" data-nav="Ciclos" style="--c:#00838F" aria-labelledby="apr-a3"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">3</span><div><h2 class="leccion__apr" id="apr-a3" data-aprendizaje="3">Aprendizaje 3</h2><small>for · while · do-while en métodos</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>for</h3><p>Cuando se conoce el número de repeticiones: <code>for (int i = 2; i &lt;= n; i++)</code>. Ejemplo: factorial <span data-tex="n!=1\cdot 2\cdots n"></span>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html" target="_blank" rel="noopener">«The for Statement»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>while</h3><p>Cuando la repetición depende de una condición que se evalúa <b>antes</b>: separar los dígitos de un número mientras sea mayor que 0 (<code>n % 10</code> da el último dígito y <code>n /= 10</code> lo quita).</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html" target="_blank" rel="noopener">«The while and do-while Statements»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>do-while</h3><p>El cuerpo se ejecuta <b>al menos una vez</b>. El algoritmo de Euclides para el máximo común divisor repite «dividir y quedarse con el residuo» hasta que el residuo es 0.</p><p class="cita">Knuth, D. E. (1997). <a href="https://www-cs-faculty.stanford.edu/~knuth/taocp.html" target="_blank" rel="noopener"><i>The Art of Computer Programming, Vol. 1</i></a> (3.ª ed.): §1.1 (algoritmo de Euclides) y cap. 2 «Information Structures». Addison-Wesley.</p></article></div><div class="setdef"><div data-tex="\text{mcd}(a,b)=\text{mcd}(b,\;a \bmod b),\qquad \text{mcd}(a,0)=a" data-display></div></div><figure class="code-card code-card--oscuro" id="cod-u2-08" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U2-08</span><span class="code-card__tit">Series.java (tres métodos con ciclos)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Series {
+    public long factorial(int n) {
+        long f = 1;
+        for (int i = 2; i &lt;= n; i++) {
+            f *= i;
+        }
+        return f;
+    }
+
+    public int sumaDigitos(int n) {
+        int s = 0;
+        while (n &gt; 0) {
+            s += n % 10;
+            n /= 10;
+        }
+        return s;
+    }
+
+    public int mcd(int a, int b) {
+        int r;
+        do {
+            r = a % b;
+            a = b;
+            b = r;
+        } while (r != 0);
+        return a;
+    }
+}</code></pre></figure><figure class="code-card code-card--oscuro" id="cod-u2-09" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U2-09</span><span class="code-card__tit">PruebaSeries.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class PruebaSeries {
+    public static void main(String[] args) {
+        Series s = new Series();
+        System.out.println(s.factorial(5));
+        System.out.println(s.factorial(20));
+        System.out.println(s.sumaDigitos(2026));
+        System.out.println(s.mcd(48, 18));
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>120
+2432902008176640000
+10
+6</pre></div></figure><p class="mx-nota"><code>factorial</code> devuelve <code>long</code> porque <span data-tex="20!"></span> no cabe en un <code>int</code> (máximo 2 147 483 647); <span data-tex="21!"></span> ya no cabe ni en <code>long</code>.</p><h3 class="seccion-titulo">Ejemplo interactivo: prueba de escritorio de los métodos</h3><article class="tarjeta tarjeta--lab" id="ej-series"><p>Elige el método y sus argumentos. Observa la variable de control y el acumulador vuelta por vuelta.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;m&quot;:&quot;mcd&quot;,&quot;a&quot;:&quot;48&quot;,&quot;b&quot;:&quot;18&quot;}">mcd(48, 18)</button><button type="button" class="chipx" data-carga="{&quot;m&quot;:&quot;fact&quot;,&quot;n&quot;:&quot;5&quot;}">factorial(5)</button><button type="button" class="chipx" data-carga="{&quot;m&quot;:&quot;dig&quot;,&quot;n&quot;:&quot;2026&quot;}">sumaDigitos(2026)</button><button type="button" class="chipx" data-carga="{&quot;m&quot;:&quot;mcd&quot;,&quot;a&quot;:&quot;1071&quot;,&quot;b&quot;:&quot;462&quot;}">mcd(1071, 462)</button></div><form class="lab-form" novalidate><label for="m">Método<select id="m" name="m"><option value="mcd">mcd(a, b) · do-while</option><option value="fact">factorial(n) · for</option><option value="dig">sumaDigitos(n) · while</option></select></label><label for="n" class="mx-ancho" style="--w:8ch">n<input id="n" name="n" type="number" value="5" autocomplete="off" spellcheck="false"></label><label for="a" class="mx-ancho" style="--w:8ch">a<input id="a" name="a" type="number" value="48" autocomplete="off" spellcheck="false"></label><label for="b" class="mx-ancho" style="--w:8ch">b<input id="b" name="b" type="number" value="18" autocomplete="off" spellcheck="false"></label><button type="submit" class="btn-lab">Ejecutar prueba de escritorio</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="traza"><figure class="code-card code-card--oscuro" id="cod-u2-10" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U2-10</span><span class="code-card__tit">Series.java (prueba de escritorio)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Series {
+    public long factorial(int n) {
+        long f = 1;
+        for (int i = 2; i &lt;= n; i++) {
+            f *= i;
+        }
+        return f;
+    }
+
+    public int sumaDigitos(int n) {
+        int s = 0;
+        while (n &gt; 0) {
+            s += n % 10;
+            n /= 10;
+        }
+        return s;
+    }
+
+    public int mcd(int a, int b) {
+        int r;
+        do {
+            r = a % b;
+            a = b;
+            b = r;
+        } while (r != 0);
+        return a;
+    }
+}</code></pre></figure><div class="traza-panel"><h4>Variables (memoria)</h4><div class="traza-vars"></div><h4>Consola</h4><pre class="traza-consola" aria-live="polite"></pre></div></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html" target="_blank" rel="noopener">«The for Statement»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html" target="_blank" rel="noopener">«The while and do-while Statements»</a>, <i>The Java Tutorials</i>.</li><li>Knuth, D. E. (1997). <a href="https://www-cs-faculty.stanford.edu/~knuth/taocp.html" target="_blank" rel="noopener"><i>The Art of Computer Programming, Vol. 1</i></a> (3.ª ed.): §1.1 (algoritmo de Euclides) y cap. 2 «Information Structures». Addison-Wesley.</li><li>Gosling, J. <i>et al.</i> <a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html" target="_blank" rel="noopener"><i>The Java Language Specification, Java SE 21 Edition</i></a>. Oracle, 2023.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +106,9 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/java-eval.js"></script>
+  <script src="../../js/labs/cib2-u2.js"></script>
 </body>
 </html>

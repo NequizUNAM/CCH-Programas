@@ -1,7 +1,7 @@
 {
   "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
   "version": 1,
-  "actualizado": "2026-12-16",
+  "actualizado": "2026-12-17",
   "instrucciones": [
     "Archivo vivo: se actualiza en cada cambio. Orden de construcción = campo \"orden\".",
     "Estados: pendiente → en-progreso → hecho (construido en local) → aplicado (revisado por el autor y publicado).",
@@ -272,6 +272,16 @@
     {
       "fecha": "2026-12-16",
       "descripcion": "Matemáticas IV completa: 29 temáticas (U1 función y funciones polinomiales, U2 funciones racionales y con radicales, U3 funciones exponenciales y logarítmicas, U4 funciones trigonométricas) con animaciones SVG, ejemplos interactivos paso a paso, formularios modales, insignias de coeficientes (regla 9.1) y bancos de ejercicios; motor js/labs/motor-mat4.js (polinomios, división sintética, racionales, radicales, exponenciales, logaritmos y trigonometría). Datos verificados: MacTutor, MathWorld, OpenStax, INEGI, USGS, NOAA (¹⁴C y ecuaciones solares), NIST, NASA y PEMBU-UNAM. Propuestas de diseño en docs/diseno-interactivo-mat4.md.",
+      "aplicado": false
+    },
+    {
+      "fecha": "2026-12-17",
+      "descripcion": "Cibernética y Computación I completa: 34 temáticas (U1 cibernética y sistemas, U2 binario y álgebra de Boole, U3 metodología y Java) más el anexo A.1 Circuitos eléctricos. Generador PHP tools/cib/ (plantilla.php, generar.php, cib1_u{n}.php), motor js/labs/motor-cib.js (códigos COD, prueba de escritorio, diagramas de flujo, circuitos, UML, secuencia, ventanas Swing simuladas) y evaluador js/labs/java-eval.js. Fuentes: programa oficial, Wiener, Rosenblueth, Bertalanffy, All About Circuits, hojas de datos TI, ISO 5807, Pólya, Knuth, JLS y Oracle. Diseño en docs/diseno-interactivo-cib1.md.",
+      "aplicado": false
+    },
+    {
+      "fecha": "2026-12-17",
+      "descripcion": "Cibernética y Computación II completa: 26 temáticas (U1 POO y UML, U2 estructuras de control y datos, U3 herencia y polimorfismo, U4 interfaz gráfica Swing). Consola en U1-U3 con salida esperada verificada; javax.swing solo en U4, con ventanas simuladas y registro de eventos. Fuentes: programa oficial, JLS, API y Java Tutorials de Oracle, UML 2.5.1, Booch, Krasner y Pope, OMS. Diseño en docs/diseno-interactivo-cib2.md.",
       "aplicado": false
     }
   ],
@@ -4605,6 +4615,11 @@
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
           "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Sección «Anexos» al final del índice con A.1 Circuitos eléctricos básicos (complementario, no forma parte del programa).",
+          "aplicado": false
         }
       ]
     },
@@ -4615,20 +4630,25 @@
       "archivo": "materias/cib1/u1-01-cibernetica-concepto-antecedentes-y-transdisciplina.html",
       "numeracion": "1.1",
       "titulo": "Cibernética: concepto, antecedentes y transdisciplina",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conceptos con fuente, ejemplo interactivo paso a paso guardado en localStorage, SVG animado, actividad «Inténtalo tú mismo» y banco de ejercicios (tools/cib/cib1_u1.php + js/labs/cib1-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4640,20 +4660,25 @@
       "archivo": "materias/cib1/u1-02-obra-de-autores-y-autoras-de-la-cibernetica.html",
       "numeracion": "1.2",
       "titulo": "Obra de autores y autoras de la cibernética",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conceptos con fuente, ejemplo interactivo paso a paso guardado en localStorage, SVG animado, actividad «Inténtalo tú mismo» y banco de ejercicios (tools/cib/cib1_u1.php + js/labs/cib1-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4665,20 +4690,25 @@
       "archivo": "materias/cib1/u1-03-sistemas-concepto-elementos-ambiente-y-clasificacion.html",
       "numeracion": "1.3",
       "titulo": "Sistemas: concepto, elementos, ambiente y clasificación",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conceptos con fuente, ejemplo interactivo paso a paso guardado en localStorage, SVG animado, actividad «Inténtalo tú mismo» y banco de ejercicios (tools/cib/cib1_u1.php + js/labs/cib1-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4690,20 +4720,25 @@
       "archivo": "materias/cib1/u1-04-funcionamiento-y-control-de-un-sistema.html",
       "numeracion": "1.4",
       "titulo": "Funcionamiento y control de un sistema",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conceptos con fuente, ejemplo interactivo paso a paso guardado en localStorage, SVG animado, actividad «Inténtalo tú mismo» y banco de ejercicios (tools/cib/cib1_u1.php + js/labs/cib1-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4715,20 +4750,25 @@
       "archivo": "materias/cib1/u1-05-sustentabilidad.html",
       "numeracion": "1.5",
       "titulo": "Sustentabilidad",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conceptos con fuente, ejemplo interactivo paso a paso guardado en localStorage, SVG animado, actividad «Inténtalo tú mismo» y banco de ejercicios (tools/cib/cib1_u1.php + js/labs/cib1-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4740,20 +4780,25 @@
       "archivo": "materias/cib1/u1-06-modelos-de-sistemas.html",
       "numeracion": "1.6",
       "titulo": "Modelos de sistemas",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conceptos con fuente, ejemplo interactivo paso a paso guardado en localStorage, SVG animado, actividad «Inténtalo tú mismo» y banco de ejercicios (tools/cib/cib1_u1.php + js/labs/cib1-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4765,20 +4810,25 @@
       "archivo": "materias/cib1/u1-07-desarrollo-de-un-modelo-de-un-sistema.html",
       "numeracion": "1.7",
       "titulo": "Desarrollo de un modelo de un sistema",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conceptos con fuente, ejemplo interactivo paso a paso guardado en localStorage, SVG animado, actividad «Inténtalo tú mismo» y banco de ejercicios (tools/cib/cib1_u1.php + js/labs/cib1-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4790,20 +4840,25 @@
       "archivo": "materias/cib1/u2-01-sistemas-de-numeracion-y-conversiones.html",
       "numeracion": "2.1",
       "titulo": "Sistemas de numeración y conversiones",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4815,20 +4870,25 @@
       "archivo": "materias/cib1/u2-02-tipos-de-datos-primitivos.html",
       "numeracion": "2.2",
       "titulo": "Tipos de datos primitivos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4840,20 +4900,25 @@
       "archivo": "materias/cib1/u2-03-aritmetica-del-sistema-binario.html",
       "numeracion": "2.3",
       "titulo": "Aritmética del sistema binario",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4865,20 +4930,25 @@
       "archivo": "materias/cib1/u2-04-operaciones-en-octal-y-hexadecimal.html",
       "numeracion": "2.4",
       "titulo": "Operaciones en octal y hexadecimal",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4890,20 +4960,25 @@
       "archivo": "materias/cib1/u2-05-variable-booleana.html",
       "numeracion": "2.5",
       "titulo": "Variable booleana",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4915,20 +4990,25 @@
       "archivo": "materias/cib1/u2-06-operaciones-basicas-del-algebra-de-boole.html",
       "numeracion": "2.6",
       "titulo": "Operaciones básicas del álgebra de Boole",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4940,20 +5020,25 @@
       "archivo": "materias/cib1/u2-07-funcion-booleana-y-tablas-de-verdad.html",
       "numeracion": "2.7",
       "titulo": "Función booleana y tablas de verdad",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4965,20 +5050,25 @@
       "archivo": "materias/cib1/u2-08-modelo-de-caja-negra.html",
       "numeracion": "2.8",
       "titulo": "Modelo de caja negra",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -4990,20 +5080,25 @@
       "archivo": "materias/cib1/u2-09-suma-de-productos-minterminos.html",
       "numeracion": "2.9",
       "titulo": "Suma de productos (mintérminos)",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5015,20 +5110,25 @@
       "archivo": "materias/cib1/u2-10-simplificacion-de-funciones-booleanas.html",
       "numeracion": "2.10",
       "titulo": "Simplificación de funciones booleanas",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5040,20 +5140,25 @@
       "archivo": "materias/cib1/u2-11-mapas-de-karnaugh.html",
       "numeracion": "2.11",
       "titulo": "Mapas de Karnaugh",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5065,20 +5170,25 @@
       "archivo": "materias/cib1/u2-12-implementacion-de-circuitos-digitales.html",
       "numeracion": "2.12",
       "titulo": "Implementación de circuitos digitales",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5090,20 +5200,25 @@
       "archivo": "materias/cib1/u2-13-construccion-o-simulacion-del-circuito-logico.html",
       "numeracion": "2.13",
       "titulo": "Construcción o simulación del circuito lógico",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5115,20 +5230,25 @@
       "archivo": "materias/cib1/u2-14-circuitos-complejos-a-partir-de-circuitos-simples.html",
       "numeracion": "2.14",
       "titulo": "Circuitos complejos a partir de circuitos simples",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5140,20 +5260,25 @@
       "archivo": "materias/cib1/u2-15-expresiones-booleanas-y-proposiciones-logicas.html",
       "numeracion": "2.15",
       "titulo": "Expresiones booleanas y proposiciones lógicas",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5165,20 +5290,25 @@
       "archivo": "materias/cib1/u3-01-el-problema-elementos-y-tipos.html",
       "numeracion": "3.1",
       "titulo": "El problema: elementos y tipos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5190,20 +5320,25 @@
       "archivo": "materias/cib1/u3-02-etapas-de-la-metodologia-de-solucion-de-problemas.html",
       "numeracion": "3.2",
       "titulo": "Etapas de la metodología de solución de problemas",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5215,20 +5350,25 @@
       "archivo": "materias/cib1/u3-03-algoritmo-diagrama-de-flujo-y-pseudocodigo-secuenciales.html",
       "numeracion": "3.3",
       "titulo": "Algoritmo, diagrama de flujo y pseudocódigo (secuenciales)",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5240,20 +5380,25 @@
       "archivo": "materias/cib1/u3-04-expresiones-y-operadores-relacionales-y-logicos.html",
       "numeracion": "3.4",
       "titulo": "Expresiones y operadores relacionales y lógicos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5265,20 +5410,25 @@
       "archivo": "materias/cib1/u3-05-algoritmos-para-problemas-condicionales.html",
       "numeracion": "3.5",
       "titulo": "Algoritmos para problemas condicionales",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5290,20 +5440,25 @@
       "archivo": "materias/cib1/u3-06-estructuras-de-control-repetitivas-algoritmos-ciclicos.html",
       "numeracion": "3.6",
       "titulo": "Estructuras de control repetitivas (algoritmos cíclicos)",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5315,20 +5470,25 @@
       "archivo": "materias/cib1/u3-07-lenguajes-de-programacion-y-lenguaje-java.html",
       "numeracion": "3.7",
       "titulo": "Lenguajes de programación y lenguaje Java",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5340,20 +5500,25 @@
       "archivo": "materias/cib1/u3-08-entorno-de-desarrollo-de-java.html",
       "numeracion": "3.8",
       "titulo": "Entorno de desarrollo de Java",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5365,20 +5530,25 @@
       "archivo": "materias/cib1/u3-09-expresiones-y-operadores-aritmeticos.html",
       "numeracion": "3.9",
       "titulo": "Expresiones y operadores aritméticos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5390,20 +5560,25 @@
       "archivo": "materias/cib1/u3-10-entrada-de-datos-con-scanner.html",
       "numeracion": "3.10",
       "titulo": "Entrada de datos con Scanner",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5415,20 +5590,25 @@
       "archivo": "materias/cib1/u3-11-sentencias-condicionales-en-java.html",
       "numeracion": "3.11",
       "titulo": "Sentencias condicionales en Java",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5440,20 +5620,25 @@
       "archivo": "materias/cib1/u3-12-estructuras-de-control-de-ciclo-en-java.html",
       "numeracion": "3.12",
       "titulo": "Estructuras de control de ciclo en Java",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: pseudocódigo y diagramas de flujo (ISO 5807) con prueba de escritorio, evaluador de expresiones Java (js/labs/java-eval.js), códigos COD con salida esperada verificada, actividad y banco (tools/cib/cib1_u3.php + js/labs/cib1-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5490,20 +5675,25 @@
       "archivo": "materias/cib2/u1-01-conceptos-basicos-de-la-programacion-orientada-a-objetos.html",
       "numeracion": "1.1",
       "titulo": "Conceptos básicos de la programación orientada a objetos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: POO, UML de clase/objeto/secuencia, generador de código, MVC; códigos COD de consola con salida esperada, ejemplo interactivo, actividad y banco (tools/cib/cib2_u1.php + js/labs/cib2-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5515,20 +5705,25 @@
       "archivo": "materias/cib2/u1-02-diagramas-de-clase-y-de-objetos-uml.html",
       "numeracion": "1.2",
       "titulo": "Diagramas de clase y de objetos (UML)",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: POO, UML de clase/objeto/secuencia, generador de código, MVC; códigos COD de consola con salida esperada, ejemplo interactivo, actividad y banco (tools/cib/cib2_u1.php + js/labs/cib2-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5540,20 +5735,25 @@
       "archivo": "materias/cib2/u1-03-codificacion-del-modelo-de-clase.html",
       "numeracion": "1.3",
       "titulo": "Codificación del modelo de clase",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: POO, UML de clase/objeto/secuencia, generador de código, MVC; códigos COD de consola con salida esperada, ejemplo interactivo, actividad y banco (tools/cib/cib2_u1.php + js/labs/cib2-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5565,20 +5765,25 @@
       "archivo": "materias/cib2/u1-04-colaboracion-de-clases-e-instanciacion.html",
       "numeracion": "1.4",
       "titulo": "Colaboración de clases e instanciación",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: POO, UML de clase/objeto/secuencia, generador de código, MVC; códigos COD de consola con salida esperada, ejemplo interactivo, actividad y banco (tools/cib/cib2_u1.php + js/labs/cib2-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5590,20 +5795,25 @@
       "archivo": "materias/cib2/u1-05-metodos-de-clase-y-de-instancia.html",
       "numeracion": "1.5",
       "titulo": "Métodos de clase y de instancia",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: POO, UML de clase/objeto/secuencia, generador de código, MVC; códigos COD de consola con salida esperada, ejemplo interactivo, actividad y banco (tools/cib/cib2_u1.php + js/labs/cib2-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5615,20 +5825,25 @@
       "archivo": "materias/cib2/u2-01-estructuras-condicionales.html",
       "numeracion": "2.1",
       "titulo": "Estructuras condicionales",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5640,20 +5855,25 @@
       "archivo": "materias/cib2/u2-02-excepciones-try-y-catch.html",
       "numeracion": "2.2",
       "titulo": "Excepciones: try y catch",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5665,20 +5885,25 @@
       "archivo": "materias/cib2/u2-03-estructuras-repetitivas-for-while-y-do-while.html",
       "numeracion": "2.3",
       "titulo": "Estructuras repetitivas for, while y do-while",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5690,20 +5915,25 @@
       "archivo": "materias/cib2/u2-04-arreglos-unidimensionales.html",
       "numeracion": "2.4",
       "titulo": "Arreglos unidimensionales",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5715,20 +5945,25 @@
       "archivo": "materias/cib2/u2-05-estructura-repetitiva-for-each.html",
       "numeracion": "2.5",
       "titulo": "Estructura repetitiva for-each",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5740,20 +5975,25 @@
       "archivo": "materias/cib2/u2-06-arreglos-bidimensionales-concepto-y-recorrido.html",
       "numeracion": "2.6",
       "titulo": "Arreglos bidimensionales: concepto y recorrido",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5765,20 +6005,25 @@
       "archivo": "materias/cib2/u2-07-arreglos-bidimensionales-implementacion.html",
       "numeracion": "2.7",
       "titulo": "Arreglos bidimensionales: implementación",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5790,20 +6035,25 @@
       "archivo": "materias/cib2/u2-08-arraylist.html",
       "numeracion": "2.8",
       "titulo": "ArrayList",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5815,20 +6065,25 @@
       "archivo": "materias/cib2/u2-09-integracion-de-los-aprendizajes-previos.html",
       "numeracion": "2.9",
       "titulo": "Integración de los aprendizajes previos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5840,20 +6095,25 @@
       "archivo": "materias/cib2/u3-01-herencia-y-jerarquia-de-objetos.html",
       "numeracion": "3.1",
       "titulo": "Herencia y jerarquía de objetos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: herencia (cadena de constructores, búsqueda de métodos), polimorfismo, clases abstractas con suma de Riemann, interfaces, clases anónimas/anidadas, modelado de jerarquías y separación lógica/presentación; actividad y banco (tools/cib/cib2_u3.php + js/labs/cib2-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5865,20 +6125,25 @@
       "archivo": "materias/cib2/u3-02-concepto-de-polimorfismo.html",
       "numeracion": "3.2",
       "titulo": "Concepto de polimorfismo",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: herencia (cadena de constructores, búsqueda de métodos), polimorfismo, clases abstractas con suma de Riemann, interfaces, clases anónimas/anidadas, modelado de jerarquías y separación lógica/presentación; actividad y banco (tools/cib/cib2_u3.php + js/labs/cib2-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5890,20 +6155,25 @@
       "archivo": "materias/cib2/u3-03-polimorfismo-sobreescritura-y-clases-abstractas.html",
       "numeracion": "3.3",
       "titulo": "Polimorfismo, sobreescritura y clases abstractas",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: herencia (cadena de constructores, búsqueda de métodos), polimorfismo, clases abstractas con suma de Riemann, interfaces, clases anónimas/anidadas, modelado de jerarquías y separación lógica/presentación; actividad y banco (tools/cib/cib2_u3.php + js/labs/cib2-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5915,20 +6185,25 @@
       "archivo": "materias/cib2/u3-04-interpretacion-y-modelado-de-una-jerarquia-de-objetos.html",
       "numeracion": "3.4",
       "titulo": "Interpretación y modelado de una jerarquía de objetos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: herencia (cadena de constructores, búsqueda de métodos), polimorfismo, clases abstractas con suma de Riemann, interfaces, clases anónimas/anidadas, modelado de jerarquías y separación lógica/presentación; actividad y banco (tools/cib/cib2_u3.php + js/labs/cib2-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5940,20 +6215,25 @@
       "archivo": "materias/cib2/u3-05-proyecto-logica-y-presentacion-en-un-formulario-swing.html",
       "numeracion": "3.5",
       "titulo": "Proyecto: lógica y presentación en un formulario Swing",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo: herencia (cadena de constructores, búsqueda de métodos), polimorfismo, clases abstractas con suma de Riemann, interfaces, clases anónimas/anidadas, modelado de jerarquías y separación lógica/presentación; actividad y banco (tools/cib/cib2_u3.php + js/labs/cib2-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5965,20 +6245,25 @@
       "archivo": "materias/cib2/u4-01-interfaces-de-usuario-consola-y-formularios.html",
       "numeracion": "4.1",
       "titulo": "Interfaces de usuario: consola y formularios",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -5990,20 +6275,25 @@
       "archivo": "materias/cib2/u4-02-mecanismos-de-interaccion-consola-y-formularios.html",
       "numeracion": "4.2",
       "titulo": "Mecanismos de interacción: consola y formularios",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -6015,20 +6305,25 @@
       "archivo": "materias/cib2/u4-03-jerarquia-de-clases-de-swing.html",
       "numeracion": "4.3",
       "titulo": "Jerarquía de clases de Swing",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -6040,20 +6335,25 @@
       "archivo": "materias/cib2/u4-04-contenedores-y-captura-de-texto-jlabel-jtextfield-jtextarea.html",
       "numeracion": "4.4",
       "titulo": "Contenedores y captura de texto (JLabel, JTextField, JTextArea)",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -6065,20 +6365,25 @@
       "archivo": "materias/cib2/u4-05-acciones-con-jbutton-y-eventos.html",
       "numeracion": "4.5",
       "titulo": "Acciones con JButton y eventos",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -6090,20 +6395,25 @@
       "archivo": "materias/cib2/u4-06-seleccion-de-datos-jcheckbox-y-jradiobutton.html",
       "numeracion": "4.6",
       "titulo": "Selección de datos: JCheckBox y JRadioButton",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
           "aplicado": false
         }
       ]
@@ -6115,20 +6425,50 @@
       "archivo": "materias/cib2/u4-07-menus-jmenubar-jmenu-y-jmenuitem.html",
       "numeracion": "4.7",
       "titulo": "Menús: JMenuBar, JMenu y JMenuItem",
-      "estado": "esqueleto",
+      "estado": "hecho",
       "bloques": {
         "1": "hecho",
-        "2": "pendiente",
-        "3": "pendiente",
-        "4": "pendiente",
-        "5": "pendiente",
-        "6": "pendiente",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
         "7": "hecho"
       },
       "cambios": [
         {
           "fecha": "2026-12-15",
           "descripcion": "Página creada vacía con header y footer compartidos",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
+          "aplicado": false
+        }
+      ]
+    },
+    {
+      "orden": 209,
+      "id": "CIB1-AX01",
+      "tipo": "anexo",
+      "archivo": "materias/cib1/anexo-01-circuitos-electricos.html",
+      "numeracion": "A.1",
+      "titulo": "Circuitos eléctricos básicos (complementario)",
+      "estado": "hecho",
+      "bloques": {
+        "1": "hecho",
+        "2": "hecho",
+        "3": "hecho",
+        "4": "hecho",
+        "5": "hecho",
+        "6": "hecho",
+        "7": "hecho"
+      },
+      "cambios": [
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Página adicional (no está en el programa) a partir de los materiales de circuitos del autor: analogía del agua, V-I-R con prefijos, CD/CA, ley de Ohm, código de colores (IEC 60062), resistencia para LED, serie y paralelo, seguridad y quiz. Se enlaza al final de Cibernética I (sección Anexos) como apoyo a 2.12-2.14. tools/cib/anexo_circuitos.php + css/anexo-circuitos.css + js/labs/cib1-anexo-circuitos.js.",
           "aplicado": false
         }
       ]

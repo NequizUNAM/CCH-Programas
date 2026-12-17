@@ -5,13 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3.9 Expresiones y operadores aritméticos · Cibernética y Computación I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB1-U3-T09">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>3.9 Expresiones y operadores aritméticos</p>
+        <p class="tema-hero__sub" aria-label="17 entre 5 es 3, 17 módulo 5 es 2, 17 entre 2.0 es 8.5">17 / 5 = 3 · 17 % 5 = 2 · 17 / 2.0 = 8.5</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u3-13"><b>COD-U3-13</b> Operaciones.java</a></li><li><a href="#cod-u3-14"><b>COD-U3-14</b> Formulas.java (clase Math)</a></li></ol></nav>
+<section class="leccion revela" id="a14" data-nav="Aritmética" style="--c:#2E7D32" aria-labelledby="apr-a14"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">14</span><div><h2 class="leccion__apr" id="apr-a14" data-aprendizaje="14">Aprendizaje 14</h2><small>Asignación · operadores · jerarquía · Math</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="\underbrace{\texttt{area}}_{\text{variable}} \;\texttt{=}\; \underbrace{\texttt{base * altura / 2}}_{\text{expresión}}" data-display></div></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Asignación</h3><p>El operador <code>=</code> evalúa primero la expresión de la derecha y guarda el resultado en la variable de la izquierda. No es una igualdad matemática: <code>x = x + 1;</code> significa «el nuevo valor de x es el anterior más 1». Formas abreviadas: <code>x += 3;</code> <code>x++;</code> <code>x--;</code></p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html" target="_blank" rel="noopener">«Assignment, Arithmetic, and Unary Operators»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Operadores aritméticos</h3><div class="tabla-wrap"><table class="tabla-eq"><thead><tr><th scope="col">Java</th><th scope="col">Operación</th><th scope="col">Ejemplo</th><th scope="col">Resultado</th></tr></thead><tbody><tr><td><code>+</code></td><td>suma (y concatenación con texto)</td><td><code>7 + 2</code></td><td>9</td></tr><tr><td><code>-</code></td><td>resta</td><td><code>7 - 2</code></td><td>5</td></tr><tr><td><code>*</code></td><td>multiplicación</td><td><code>7 * 2</code></td><td>14</td></tr><tr><td><code>/</code></td><td>división</td><td><code>7 / 2</code> · <code>7 / 2.0</code></td><td>3 · 3.5</td></tr><tr><td><code>%</code></td><td>residuo (módulo)</td><td><code>7 % 2</code></td><td>1</td></tr></tbody></table></div></article><article class="tarjeta tarjeta--alerta"><h3>División entera</h3><p>Si los <b>dos</b> operandos son enteros, <code>/</code> descarta la parte decimal (trunca hacia cero): <code>17 / 5</code> vale <code>3</code>. Si al menos uno es <code>double</code>, el resultado es <code>double</code>: <code>17 / 5.0</code> vale <code>3.4</code>. Dividir un entero entre 0 lanza <code>ArithmeticException</code>.</p><p class="cita">Gosling, J. <i>et al.</i> <a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html" target="_blank" rel="noopener"><i>The Java Language Specification, Java SE 21 Edition</i></a>. Oracle, 2023.</p></article><article class="tarjeta tarjeta--def"><h3>Jerarquía y evaluación</h3><p>Primero paréntesis; luego <code>*</code>, <code>/</code>, <code>%</code>; al final <code>+</code> y <code>-</code>. Con la misma prioridad se evalúa de <b>izquierda a derecha</b>. Así, <span data-tex="\dfrac{a+b}{2}"></span> se escribe <code>(a + b) / 2</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html" target="_blank" rel="noopener">«Operators»</a>, <i>The Java Tutorials</i>.</p></article></div><h3 class="seccion-titulo">Funciones de la clase Math</h3><div class="tabla-wrap"><table class="tabla-eq"><thead><tr><th scope="col">Método</th><th scope="col">Calcula</th><th scope="col">Ejemplo</th><th scope="col">Resultado</th></tr></thead><tbody><tr><td><code>Math.sqrt(x)</code></td><td><span data-tex="\sqrt{x}"></span></td><td><code>Math.sqrt(16)</code></td><td>4.0</td></tr><tr><td><code>Math.pow(a, b)</code></td><td><span data-tex="a^b"></span></td><td><code>Math.pow(2, 10)</code></td><td>1024.0</td></tr><tr><td><code>Math.abs(x)</code></td><td><span data-tex="|x|"></span></td><td><code>Math.abs(-7)</code></td><td>7</td></tr><tr><td><code>Math.max(a, b)</code> / <code>min</code></td><td>mayor / menor</td><td><code>Math.max(4, 9)</code></td><td>9</td></tr><tr><td><code>Math.round(x)</code></td><td>redondeo al entero más cercano</td><td><code>Math.round(2.5)</code></td><td>3</td></tr><tr><td><code>Math.ceil(x)</code> / <code>floor</code></td><td>techo / piso</td><td><code>Math.ceil(2.1)</code></td><td>3.0</td></tr><tr><td><code>Math.PI</code></td><td><span data-tex="\pi"></span></td><td><code>Math.PI</code></td><td>3.141592653589793</td></tr></tbody></table></div><p class="mx-nota">Valores tomados de la especificación de <code>java.lang.Math</code>: <code>sqrt</code>, <code>pow</code>, <code>ceil</code> y <code>floor</code> devuelven <code>double</code>; <code>Math.round(double)</code> devuelve <code>long</code>.</p><figure class="code-card code-card--oscuro" id="cod-u3-13" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-13</span><span class="code-card__tit">Operaciones.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Operaciones {
+    public static void main(String[] args) {
+        int a = 17, b = 5;
+        System.out.println(a + b);
+        System.out.println(a / b);
+        System.out.println(a % b);
+        System.out.println(a / 2.0);
+        System.out.println(2 + 3 * 4);
+        System.out.println((2 + 3) * 4);
+        System.out.println(&quot;a + b = &quot; + a + b);
+        System.out.println(&quot;a + b = &quot; + (a + b));
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>22
+3
+2
+8.5
+14
+20
+a + b = 175
+a + b = 22</pre></div></figure><p class="mx-nota">La penúltima línea muestra «175» porque <code>"a + b = " + a</code> ya es texto y después se le pega <code>b</code>. Con paréntesis se suma primero.</p><figure class="code-card code-card--oscuro" id="cod-u3-14" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-14</span><span class="code-card__tit">Formulas.java (clase Math)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Formulas {
+    public static void main(String[] args) {
+        double a = 1, b = -3, c = 2;
+        double d = b * b - 4 * a * c;
+        double x1 = (-b + Math.sqrt(d)) / (2 * a);
+        double x2 = (-b - Math.sqrt(d)) / (2 * a);
+        System.out.println(&quot;d = &quot; + d);
+        System.out.println(&quot;x1 = &quot; + x1 + &quot;, x2 = &quot; + x2);
+        System.out.println(Math.pow(2, 10));
+        System.out.println(Math.abs(-7));
+        System.out.println(Math.max(4, 9));
+        System.out.println(Math.round(2.5));
+        System.out.println(Math.round(-2.5));
+        System.out.println(Math.PI);
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>d = 1.0
+x1 = 2.0, x2 = 1.0
+1024.0
+7
+9
+3
+-2
+3.141592653589793</pre></div></figure><h3 class="seccion-titulo">Ejemplo interactivo: evaluar una expresión aritmética</h3><article class="tarjeta tarjeta--lab" id="ej-eval"><p>Escribe una expresión de Java (puedes usar <code>Math</code>) y el valor de las variables. Cada paso resuelve la operación de mayor prioridad, indica el tipo del resultado y el árbol muestra el orden.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;e&quot;:&quot;(a + b) \/ 2&quot;,&quot;vars&quot;:&quot;a=7, b=4&quot;}">Promedio entero</button><button type="button" class="chipx" data-carga="{&quot;e&quot;:&quot;(a + b) \/ 2.0&quot;,&quot;vars&quot;:&quot;a=7, b=4&quot;}">Promedio real</button><button type="button" class="chipx" data-carga="{&quot;e&quot;:&quot;Math.sqrt(Math.pow(x, 2) + Math.pow(y, 2))&quot;,&quot;vars&quot;:&quot;x=3, y=4&quot;}">Hipotenusa</button><button type="button" class="chipx" data-carga="{&quot;e&quot;:&quot;a + b \/ 2&quot;,&quot;vars&quot;:&quot;a=7, b=4&quot;}">Sin paréntesis</button><button type="button" class="chipx" data-carga="{&quot;e&quot;:&quot;Math.PI * r * r&quot;,&quot;vars&quot;:&quot;r=2.5&quot;}">Área del círculo</button></div><form class="lab-form" novalidate><label for="e" class="mx-ancho" style="--w:30ch">Expresión<input id="e" name="e" type="text" value="(a + b) / 2 + a % 3 * 2" autocomplete="off" spellcheck="false" inputmode="text"></label><label for="vars" class="mx-ancho" style="--w:30ch">Variables<input id="vars" name="vars" type="text" value="a=7, b=4" autocomplete="off" spellcheck="false" inputmode="text"></label><button type="submit" class="btn-lab">Evaluar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="ev-linea" aria-live="polite"></div><figure class="mx-figura"><svg class="mx-fig ev-arbol" viewBox="0 0 640 300" role="img" aria-label="Árbol de la expresión en orden de evaluación"></svg></figure><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><details class="intenta" id="act-form"><summary>Actividad: Inténtalo tú mismo</summary><div class="intenta__cuerpo"><p>Traduce la fórmula a una expresión de Java. Se prueba con varios valores de las variables.</p><div id="form-reto"></div><form class="lab-form" id="form-form" novalidate><label for="form-in">Expresión en Java<input id="form-in" autocomplete="off" spellcheck="false" class="mx-ancho" style="--w:30ch"></label><button type="submit" class="btn-lab">Probar</button><button type="button" class="btn-lab btn-lab--sec" id="form-otro">Otra fórmula</button></form><p class="lab-msg" id="form-msg" role="alert"></p><div id="form-tabla"></div></div></details></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op1.html" target="_blank" rel="noopener">«Assignment, Arithmetic, and Unary Operators»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/operators.html" target="_blank" rel="noopener">«Operators»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Math.html" target="_blank" rel="noopener"><i>Math</i></a>, Java SE 21 API Specification.</li><li>Gosling, J. <i>et al.</i> <a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html" target="_blank" rel="noopener"><i>The Java Language Specification, Java SE 21 Edition</i></a>. Oracle, 2023.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +82,9 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/java-eval.js"></script>
+  <script src="../../js/labs/cib1-u3.js"></script>
 </body>
 </html>

@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.1 Circuitos eléctricos básicos · Cibernética y Computación I · NEQUIZ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/anexo-circuitos.css" rel="stylesheet">
+</head>
+<body data-base="../../" data-codigo="CIB1-AX01">
+  <div id="site-header"></div>
+  <main id="contenido">
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad">Anexo complementario · Cibernética y Computación I</h1>
+        <p class="tema-hero__tema">A.1 Circuitos eléctricos básicos</p>
+        <p class="tema-hero__sub" aria-label="Voltaje igual a corriente por resistencia">V = I · R</p>
+        <div class="tema-hero__acciones"><span class="tema-hero__horas">Voltaje · Corriente · Resistencia · Ley de Ohm · LED · Serie y paralelo</span></div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina anexo-circ">
+      <article class="tarjeta tarjeta--ctx my-3"><h2 class="h5">¿Por qué este anexo?</h2><p class="mb-0">Este tema <b>no forma parte del Programa de Estudio</b> de Cibernética y Computación I. Se incluye como apoyo para la Unidad 2 (temáticas 2.12 a 2.14), donde se implementan circuitos lógicos con compuertas, resistencias y LED en la protoboard: aquí se repasan las magnitudes eléctricas y la ley de Ohm que se necesitan para conectar un LED sin dañarlo.</p></article>
+<!-- ============ 1. ANALOGÍA DEL AGUA ============ -->
+          <section class="lesson mb-5" id="s1" data-nav="1. Agua" data-title="La analogía del agua" data-icon="bi-droplet-half">
+            <div class="card lesson-card">
+              <div class="lesson-head h-1"><div class="num">1</div><div><h2 class="h4 fw-bold mb-0">La analogía del agua</h2><small>Entender la electricidad sin fórmulas</small></div></div>
+              <div class="card-body">
+                <p>La electricidad no se ve, pero se parece mucho al <strong>agua que corre por tuberías</strong>. Si entiendes el agua, ya entiendes el circuito. Mueve los controles y mira qué pasa.</p>
+                <div class="row g-3">
+                  <div class="col-lg-8">
+                    <div class="canvas-wrap"><canvas id="water-canvas"></canvas></div>
+                  </div>
+                  <div class="col-lg-4">
+                    <div class="panel mb-3">
+                      <label class="form-label fw-bold mb-0 t-volt" for="w-v"><i class="bi bi-battery-charging me-1"></i>Voltaje (altura del tanque): <span id="w-vout" class="mono">6 V</span></label>
+                      <input type="range" class="form-range" id="w-v" min="1" max="24" value="6">
+                      <label class="form-label fw-bold mb-0 t-res" for="w-r"><i class="bi bi-funnel-fill me-1"></i>Resistencia (estrechamiento): <span id="w-rout" class="mono">20 Ω</span></label>
+                      <input type="range" class="form-range" id="w-r" min="1" max="100" value="20">
+                      <div class="form-check form-switch mt-1">
+                        <input class="form-check-input" type="checkbox" id="w-labels" checked>
+                        <label class="form-check-label small" for="w-labels">Mostrar etiquetas</label>
+                      </div>
+                    </div>
+                    <div class="result-big b-amp text-center">
+                      <div class="small"><i class="bi bi-water me-1"></i>Corriente (caudal)</div>
+                      <div class="fs-3 mono" id="w-iout">0.3 A</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="tip-box s-amp mt-3" id="w-msg"></div>
+
+                <h5 class="fw-bold mt-4"><i class="bi bi-signpost-2-fill text-primary me-1"></i>Recorrido paso a paso</h5>
+                <div id="water-stepper" class="mb-4"></div>
+
+                <h5 class="fw-bold"><i class="bi bi-arrow-left-right text-primary me-1"></i>Tabla de equivalencias</h5>
+                <div class="table-responsive panel p-0">
+                  <table class="table table-hover mb-0 text-center align-middle eq-table">
+                    <thead class="table-dark"><tr><th>En el agua</th><th>En electricidad</th><th>Unidad</th><th>Se mide con</th></tr></thead>
+                    <tbody>
+                      <tr><td><i class="bi bi-arrow-bar-up t-volt me-1"></i>Altura / presión</td><td class="fw-bold t-volt">Voltaje (V)</td><td>Volt (V)</td><td>Voltímetro</td></tr>
+                      <tr><td><i class="bi bi-water t-amp me-1"></i>Caudal (litros por segundo)</td><td class="fw-bold t-amp">Corriente (I)</td><td>Ampere (A)</td><td>Amperímetro</td></tr>
+                      <tr><td><i class="bi bi-funnel-fill t-res me-1"></i>Tubo estrecho</td><td class="fw-bold t-res">Resistencia (R)</td><td>Ohm (Ω)</td><td>Óhmetro</td></tr>
+                      <tr><td><i class="bi bi-gear-wide-connected me-1"></i>Rueda de agua</td><td class="fw-bold">Carga (foco, motor, LED)</td><td>Watt (W)</td><td>Wattímetro</td></tr>
+                      <tr><td><i class="bi bi-moisture me-1"></i>Bomba que sube el agua</td><td class="fw-bold">Batería / fuente</td><td>—</td><td>—</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 2. CONCEPTOS ============ -->
+          <section class="lesson mb-5" id="s2" data-nav="2. V, I, R" data-title="Voltaje, corriente y resistencia" data-icon="bi-lightning-charge">
+            <div class="card lesson-card">
+              <div class="lesson-head h-2"><div class="num">2</div><div><h2 class="h4 fw-bold mb-0">Voltaje, corriente y resistencia</h2><small>Las tres magnitudes básicas</small></div></div>
+              <div class="card-body">
+                <p>Ya viste la idea con agua. Ahora ponles nombre, símbolo, unidad y el instrumento con el que se miden.</p>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-4">
+                    <div class="card concept-card">
+                      <div class="card-body">
+                        <div class="big t-volt">V</div>
+                        <h4 class="fw-bold mt-2">Voltaje</h4>
+                        <span class="badge b-volt mb-2">Unidad: Volt (V)</span>
+                        <p class="small mb-2">Es la “fuerza” que empuja a los electrones por el circuito. También se llama <em>tensión</em> o <em>diferencia de potencial</em>.</p>
+                        <p class="small mb-2"><i class="bi bi-droplet-half me-1"></i><strong>Agua:</strong> la altura del tanque.</p>
+                        <p class="small mb-3"><i class="bi bi-speedometer2 me-1"></i><strong>Voltímetro:</strong> se conecta en <u>paralelo</u>.</p>
+                        <button class="btn btn-sm b-volt" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-placement="top" data-bs-title="Valores típicos" data-bs-content="Pila AA: 1.5 V · Puerto USB: 5 V · Pila rectangular: 9 V · Auto: 12 V · Contacto en México: 127 V"><i class="bi bi-info-circle me-1"></i>Valores típicos</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="card concept-card">
+                      <div class="card-body">
+                        <div class="big t-amp">I</div>
+                        <h4 class="fw-bold mt-2">Corriente</h4>
+                        <span class="badge b-amp mb-2">Unidad: Ampere (A)</span>
+                        <p class="small mb-2">Es la cantidad de carga eléctrica que pasa por un punto cada segundo. Se usa <strong>I</strong> por “intensidad”.</p>
+                        <p class="small mb-2"><i class="bi bi-droplet-half me-1"></i><strong>Agua:</strong> el caudal del tubo.</p>
+                        <p class="small mb-3"><i class="bi bi-speedometer2 me-1"></i><strong>Amperímetro:</strong> se conecta en <u>serie</u>.</p>
+                        <button class="btn btn-sm b-amp" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-placement="top" data-bs-title="Valores típicos" data-bs-content="LED: 10–20 mA · Teléfono cargando: 1–2 A · Foco de 60 W en México: ≈ 0.5 A · Plancha: ≈ 8 A"><i class="bi bi-info-circle me-1"></i>Valores típicos</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-md-4">
+                    <div class="card concept-card">
+                      <div class="card-body">
+                        <div class="big t-res">R</div>
+                        <h4 class="fw-bold mt-2">Resistencia</h4>
+                        <span class="badge b-res mb-2">Unidad: Ohm (Ω)</span>
+                        <p class="small mb-2">Es la oposición que un material pone al paso de la corriente. Más resistencia, menos corriente.</p>
+                        <p class="small mb-2"><i class="bi bi-droplet-half me-1"></i><strong>Agua:</strong> un tubo más angosto.</p>
+                        <p class="small mb-3"><i class="bi bi-speedometer2 me-1"></i><strong>Óhmetro:</strong> con el circuito <u>sin energía</u>.</p>
+                        <button class="btn btn-sm b-res" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-placement="top" data-bs-title="Valores típicos" data-bs-content="Cable de cobre: casi 0 Ω · Resistencia para LED: 150 Ω a 1 kΩ · Cuerpo humano seco: ≈ 100 kΩ · Aislante (plástico): millones de Ω"><i class="bi bi-info-circle me-1"></i>Valores típicos</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <h5 class="fw-bold"><i class="bi bi-rulers text-warning me-1"></i>Prefijos y convertidor</h5>
+                <p class="small text-muted">En electrónica casi nunca se usan números enormes: se usan prefijos. Escribe un valor y mira sus equivalencias.</p>
+                <div class="row g-3 align-items-end">
+                  <div class="col-sm-5"><label class="form-label fw-semibold" for="uc-val">Valor</label><input type="number" step="any" class="form-control form-control-lg mono" id="uc-val" value="4.7"></div>
+                  <div class="col-sm-4"><label class="form-label fw-semibold" for="uc-pre">Prefijo</label>
+                    <select class="form-select form-select-lg" id="uc-pre">
+                      <option value="1e9">G (giga, 10⁹)</option><option value="1e6">M (mega, 10⁶)</option><option value="1e3" selected>k (kilo, 10³)</option>
+                      <option value="1">(unidad base)</option><option value="1e-3">m (mili, 10⁻³)</option><option value="1e-6">µ (micro, 10⁻⁶)</option><option value="1e-9">n (nano, 10⁻⁹)</option>
+                    </select></div>
+                  <div class="col-sm-3"><div class="tip-box s-amp small"><i class="bi bi-lightbulb-fill me-1"></i>Ej.: 4.7 kΩ = 4,700 Ω</div></div>
+                </div>
+                <div class="table-responsive panel p-0 mt-3"><table class="table table-sm mb-0 text-center mono"><thead class="table-light"><tr id="uc-head"></tr></thead><tbody><tr id="uc-row"></tr></tbody></table></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 3. CC vs CA ============ -->
+          <section class="lesson mb-5" id="s3" data-nav="3. CD y CA" data-title="Corriente directa y alterna" data-icon="bi-activity">
+            <div class="card lesson-card">
+              <div class="lesson-head h-3"><div class="num">3</div><div><h2 class="h4 fw-bold mb-0">Corriente directa (CD) y alterna (CA)</h2><small>Hacia dónde se mueve la electricidad</small></div></div>
+              <div class="card-body">
+                <p>La corriente puede moverse de dos formas. Observa los electrones (puntos) y la gráfica de voltaje contra tiempo. Los controles solo cambian la velocidad visual: en tu casa la CA oscila <strong>60 veces por segundo</strong>.</p>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <div class="panel h-100">
+                      <h5 class="fw-bold t-amp"><i class="bi bi-battery-full me-1"></i>CD / DC — Corriente directa <span class="badge b-amp ms-1 mono">⎓</span></h5>
+                      <div class="canvas-wrap mb-2"><canvas id="dc-loop"></canvas></div>
+                      <div class="canvas-wrap mb-2"><canvas id="dc-wave"></canvas></div>
+                      <ul class="small mb-0">
+                        <li>Fluye <strong>siempre en el mismo sentido</strong> (de + a −).</li>
+                        <li>El voltaje es constante: una línea recta.</li>
+                        <li>Símbolo: línea continua sobre otra punteada (⎓) o “−−−”.</li>
+                        <li>Ejemplos: pilas, baterías, USB, celular, LED, Arduino.</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="panel h-100">
+                      <h5 class="fw-bold t-res"><i class="bi bi-plug-fill me-1"></i>CA / AC — Corriente alterna <span class="badge b-res ms-1 mono">~</span></h5>
+                      <div class="canvas-wrap mb-2"><canvas id="ac-loop"></canvas></div>
+                      <div class="canvas-wrap mb-2"><canvas id="ac-wave"></canvas></div>
+                      <ul class="small mb-0">
+                        <li>Cambia de sentido muchas veces por segundo: <strong>va y viene</strong>.</li>
+                        <li>El voltaje dibuja una onda senoidal (sube, baja, se hace negativo).</li>
+                        <li>Símbolo: una ondita (~).</li>
+                        <li>Ejemplos: el contacto de casa, la red eléctrica, motores grandes.</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                <div class="row g-3 align-items-center mb-3">
+                  <div class="col-md-4"><label class="form-label fw-semibold mb-0" for="ac-f">Frecuencia (visual): <span id="ac-f-out" class="mono">1 Hz</span></label><input type="range" class="form-range" id="ac-f" min="0.5" max="4" step="0.5" value="1"></div>
+                  <div class="col-md-4"><label class="form-label fw-semibold mb-0" for="ac-a">Amplitud: <span id="ac-a-out" class="mono">8 V</span></label><input type="range" class="form-range" id="ac-a" min="1" max="10" value="8"></div>
+                  <div class="col-md-4"><div class="tip-box s-watt"><i class="bi bi-arrow-repeat me-1"></i>Sentido ahora: <strong id="ac-dir" class="mono">→</strong></div></div>
+                </div>
+
+                <h5 class="fw-bold"><i class="bi bi-calculator text-primary me-1"></i>Calculadora de CA: valor eficaz y valor pico</h5>
+                <p class="small text-muted">Cuando dices “127 V” en el contacto, hablas del valor <strong>eficaz (RMS)</strong>. La onda en realidad sube más alto: su <strong>pico</strong> es RMS × √2.</p>
+                <div class="row g-3 align-items-end">
+                  <div class="col-sm-4"><label class="form-label fw-semibold" for="ac-val">Valor</label><input type="number" step="any" class="form-control mono" id="ac-val" value="127"></div>
+                  <div class="col-sm-4"><label class="form-label fw-semibold" for="ac-type">Es el voltaje…</label><select id="ac-type" class="form-select"><option value="rms">Eficaz (RMS)</option><option value="peak">Pico</option></select></div>
+                  <div class="col-sm-4"><label class="form-label fw-semibold" for="ac-hz">Frecuencia (Hz)</label><input type="number" step="any" min="0.1" class="form-control mono" id="ac-hz" value="60"></div>
+                </div>
+                <div class="row g-2 mt-1" id="ac-out"></div>
+                <div class="tip-box s-amp mt-3 small"><i class="bi bi-geo-alt-fill me-1"></i>En México y Estados Unidos la red es de ≈127/120 V a 60 Hz. En Europa es de 230 V a 50 Hz.</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 4. LEY DE OHM ============ -->
+          <section class="lesson mb-5" id="s4" data-nav="4. Ohm" data-title="Ley de Ohm" data-icon="bi-triangle-fill">
+            <div class="card lesson-card">
+              <div class="lesson-head h-4"><div class="num">4</div><div><h2 class="h4 fw-bold mb-0">Ley de Ohm</h2><small>La relación entre V, I y R</small></div></div>
+              <div class="card-body">
+                <p>En 1827 Georg Ohm descubrió que, en muchos materiales, <strong>la corriente es proporcional al voltaje e inversamente proporcional a la resistencia</strong>. En la analogía: más altura → más caudal; tubo más angosto → menos caudal.</p>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-4"><div class="rule-card s-volt text-center"><div class="fs-3 mono">V = I × R</div><small>Voltaje (V) = corriente × resistencia</small></div></div>
+                  <div class="col-md-4"><div class="rule-card s-amp text-center"><div class="fs-3 mono">I = V ÷ R</div><small>Corriente (A) = voltaje ÷ resistencia</small></div></div>
+                  <div class="col-md-4"><div class="rule-card s-res text-center"><div class="fs-3 mono">R = V ÷ I</div><small>Resistencia (Ω) = voltaje ÷ corriente</small></div></div>
+                </div>
+
+                <div class="row g-4 align-items-start">
+                  <div class="col-lg-5">
+                    <div class="panel text-center">
+                      <h6 class="fw-bold"><i class="bi bi-hand-index-thumb me-1"></i>Triángulo de Ohm: toca lo que quieres calcular</h6>
+                      <svg id="ohm-tri" viewBox="0 0 300 180" style="width:100%;max-width:320px">
+                        <g class="tri-zone" data-v="V"><polygon points="150,10 220,90 80,90" fill="#f08c00"/><text x="150" y="76" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">V</text></g>
+                        <g class="tri-zone" data-v="I"><polygon points="80,90 150,90 150,170 10,170" fill="#1c7ed6"/><text x="82" y="152" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">I</text></g>
+                        <g class="tri-zone" data-v="R"><polygon points="150,90 220,90 290,170 150,170" fill="#e03131"/><text x="218" y="152" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">R</text></g>
+                        <path d="M80,90 H220 M150,90 V170" stroke="#fff" stroke-width="4" fill="none"/>
+                      </svg>
+                      <div class="btn-group mt-2" role="group" aria-label="Qué calcular">
+                        <button class="btn btn-outline-warning btn-target" data-t="V">V</button>
+                        <button class="btn btn-outline-primary btn-target active" data-t="I">I</button>
+                        <button class="btn btn-outline-danger btn-target" data-t="R">R</button>
+                      </div>
+                      <div class="fs-4 mono mt-2" id="ohm-formula">I = V ÷ R</div>
+                      <small class="text-muted">“Tapa” la letra que buscas: lo que queda visible indica la operación.</small>
+                    </div>
+                  </div>
+                  <div class="col-lg-7">
+                    <div class="panel">
+                      <div class="d-flex flex-wrap gap-2 mb-2 align-items-center"><strong class="me-1"><i class="bi bi-magic me-1"></i>Ejemplos:</strong>
+                        <button class="btn btn-sm btn-outline-dark" data-preset="1">Hallar I</button>
+                        <button class="btn btn-sm btn-outline-dark" data-preset="2">Hallar R</button>
+                        <button class="btn btn-sm btn-outline-dark" data-preset="3">Hallar V</button></div>
+                      <div class="row g-3" id="ohm-inputs"></div>
+                      <div id="ohm-error" class="text-danger small mt-2"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="row g-3 mt-1">
+                  <div class="col-lg-6"><div id="ohm-result"></div></div>
+                  <div class="col-lg-6"><div class="panel"><h6 class="fw-bold mb-1"><i class="bi bi-graph-up me-1"></i>Gráfica V – I</h6><div class="canvas-wrap shadow-none"><canvas id="ohm-chart"></canvas></div><small class="text-muted">Con R fija, la corriente crece en línea recta con el voltaje. La pendiente es 1/R.</small></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 5. RESISTENCIAS ============ -->
+          <section class="lesson mb-5" id="s5" data-nav="5. Colores" data-title="Resistencias y código de colores" data-icon="bi-palette-fill">
+            <div class="card lesson-card">
+              <div class="lesson-head h-5"><div class="num">5</div><div><h2 class="h4 fw-bold mb-0">Resistencias y código de colores</h2><small>Cómo leer el valor de una resistencia</small></div></div>
+              <div class="card-body">
+                <p>Una <strong>resistencia (resistor)</strong> es un componente que limita la corriente. Es tan pequeña que no cabe el número impreso, así que su valor se codifica con <strong>franjas de colores</strong>. Se lee de izquierda a derecha, empezando por el lado donde las franjas están más juntas.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+                  <strong><i class="bi bi-sliders me-1"></i>Tipo:</strong>
+                  <div class="btn-group" role="group"><button class="btn btn-outline-dark active" data-bands="4">4 franjas</button><button class="btn btn-outline-dark" data-bands="5">5 franjas</button></div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-lg-6">
+                    <div class="panel text-center mb-3"><svg id="rc-svg" viewBox="0 0 300 100" style="width:100%;max-width:420px"></svg></div>
+                    <div id="rc-result"></div>
+                  </div>
+                  <div class="col-lg-6"><div class="panel" id="rc-rows"></div></div>
+                </div>
+                <div class="panel mt-3">
+                  <h6 class="fw-bold"><i class="bi bi-arrow-repeat me-1"></i>Al revés: del valor a los colores</h6>
+                  <div class="input-group" style="max-width:420px">
+                    <input type="text" class="form-control mono" id="rc-rev" placeholder="Ej.: 4.7k, 330, 1M" aria-label="Valor en ohms" value="4.7k">
+                    <button class="btn btn-dark" id="rc-rev-btn"><i class="bi bi-palette me-1"></i>Mostrar colores</button>
+                  </div>
+                  <div class="small mt-2" id="rc-rev-msg"></div>
+                </div>
+                <div class="table-responsive panel p-0 mt-3">
+                  <table class="table table-sm mb-0 text-center align-middle">
+                    <thead class="table-dark"><tr><th>Color</th><th>Dígito</th><th>Multiplicador</th><th>Tolerancia</th></tr></thead>
+                    <tbody id="rc-table"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 6. LED ============ -->
+          <section class="lesson mb-5" id="s6" data-nav="6. LED" data-title="El LED y su resistencia" data-icon="bi-lightbulb-fill">
+            <div class="card lesson-card">
+              <div class="lesson-head h-6"><div class="num">6</div><div><h2 class="h4 fw-bold mb-0">El LED y cómo conectarlo</h2><small>Tu primer circuito completo</small></div></div>
+              <div class="card-body">
+                <p>Un <strong>LED</strong> (diodo emisor de luz) solo deja pasar la corriente en <strong>un sentido</strong> y no limita la corriente por sí mismo. Por eso siempre va con una <strong>resistencia en serie</strong>; si no, pasa demasiada corriente y se quema. Aplicamos aquí la Ley de Ohm:</p>
+                <div class="rule-card s-watt text-center mb-3"><span class="fs-4 mono">R = (V<sub>fuente</sub> − V<sub>LED</sub>) ÷ I<sub>LED</sub></span><br><small>V<sub>LED</sub> (o V<sub>f</sub>) es la caída de voltaje típica del LED según su color.</small></div>
+
+                <h5 class="fw-bold"><i class="bi bi-signpost-2-fill text-success me-1"></i>Cómo conectarlo, paso a paso</h5>
+                <div id="led-stepper" class="mb-3"></div>
+
+                <div class="row g-3">
+                  <div class="col-lg-7">
+                    <div class="canvas-wrap p-2"><div id="led-svg-wrap"></div></div>
+                    <div class="d-flex flex-wrap gap-2 mt-2">
+                      <button class="btn btn-success" id="led-sw"><i class="bi bi-toggle-on me-1"></i><span>Interruptor: cerrado</span></button>
+                      <div class="form-check form-switch align-self-center">
+                        <input class="form-check-input" type="checkbox" id="led-noR"><label class="form-check-label small" for="led-noR">Quitar la resistencia (solo en el simulador)</label>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-lg-5">
+                    <div class="panel mb-3">
+                      <div class="mb-2"><label class="form-label fw-semibold mb-1" for="led-vs">Fuente</label>
+                        <div class="input-group"><select class="form-select" id="led-vs"><option value="3">3 V (2 pilas AA)</option><option value="5" selected>5 V (USB / Arduino)</option><option value="9">9 V (pila rectangular)</option><option value="12">12 V</option><option value="custom">Otro…</option></select>
+                        <input type="number" step="any" min="0" class="form-control mono d-none" id="led-vs-c" value="6" aria-label="Voltaje de la fuente"></div></div>
+                      <div class="mb-2"><label class="form-label fw-semibold mb-1" for="led-color">Color del LED (V<sub>f</sub> típico)</label>
+                        <select class="form-select" id="led-color"></select></div>
+                      <label class="form-label fw-semibold mb-0" for="led-if">Corriente deseada: <span class="mono" id="led-if-out">20 mA</span></label>
+                      <input type="range" class="form-range" id="led-if" min="5" max="30" value="20">
+                    </div>
+                    <div id="led-out"></div>
+                  </div>
+                </div>
+                <div class="row g-3 mt-1">
+                  <div class="col-md-6">
+                    <div class="panel h-100"><h6 class="fw-bold"><i class="bi bi-compass me-1"></i>¿Cómo sé cuál pata es cuál?</h6>
+                      <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <svg viewBox="0 0 120 150" style="width:110px">
+                          <path d="M30,70 V40 a30,30 0 0 1 60,0 V70 Z" fill="#ffc9c9" stroke="#e03131" stroke-width="3"/>
+                          <path d="M90,60 V70 H96" fill="none" stroke="none"/>
+                          <line x1="38" y1="70" x2="38" y2="145" stroke="#495057" stroke-width="4" stroke-linecap="round"/>
+                          <line x1="82" y1="70" x2="82" y2="118" stroke="#495057" stroke-width="4" stroke-linecap="round"/>
+                          <rect x="90" y="45" width="4" height="25" fill="#fff" opacity=".7"/>
+                          <text x="38" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#e03131">+</text>
+                          <text x="82" y="62" text-anchor="middle" font-size="14" font-weight="800" fill="#212529">−</text>
+                        </svg>
+                        <ul class="small mb-0 ps-3">
+                          <li><strong>Ánodo (+):</strong> la pata <u>larga</u>.</li>
+                          <li><strong>Cátodo (−):</strong> la pata corta, junto al lado <u>plano</u> de la cápsula.</li>
+                          <li>Si lo conectas al revés no se enciende (y con voltajes altos puede dañarse).</li>
+                        </ul>
+                      </div></div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="panel h-100"><h6 class="fw-bold"><i class="bi bi-shield-check me-1"></i>Reglas de oro</h6>
+                      <ul class="small mb-0 ps-3">
+                        <li>Siempre una resistencia <strong>en serie</strong> con el LED.</li>
+                        <li>Usa el valor comercial <u>igual o mayor</u> al calculado (más seguro).</li>
+                        <li>Un LED común trabaja bien entre 10 y 20 mA.</li>
+                        <li>La resistencia puede ir antes o después del LED: da lo mismo.</li>
+                      </ul></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 7. SERIE Y PARALELO ============ -->
+          <section class="lesson mb-5" id="s7" data-nav="7. Serie y paralelo" data-title="Circuitos en serie y en paralelo" data-icon="bi-diagram-3-fill">
+            <div class="card lesson-card">
+              <div class="lesson-head h-7"><div class="num">7</div><div><h2 class="h4 fw-bold mb-0">Circuitos en serie y en paralelo</h2><small>Cómo se conectan varios componentes</small></div></div>
+              <div class="card-body">
+                <p>Cuando hay más de un componente, hay dos formas básicas de conectarlos. <strong>Analogía:</strong> en <em>serie</em> el agua tiene un solo camino y pasa por todo en fila; en <em>paralelo</em> el tubo se divide y el agua se reparte por varios caminos.</p>
+                <div class="d-flex flex-wrap gap-2 mb-3 align-items-center">
+                  <strong><i class="bi bi-diagram-2 me-1"></i>Circuito:</strong>
+                  <div class="btn-group" role="group"><button class="btn btn-outline-dark active" data-mode="serie"><i class="bi bi-three-dots me-1"></i>Serie</button><button class="btn btn-outline-dark" data-mode="paralelo"><i class="bi bi-distribute-vertical me-1"></i>Paralelo</button></div>
+                </div>
+                <div class="row g-3">
+                  <div class="col-lg-7"><div class="canvas-wrap p-2"><div id="sp-svg-wrap"></div></div>
+                    <div class="small text-muted mt-1"><i class="bi bi-cursor me-1"></i>Los puntos naranjas son la corriente: mientras más rápidos, más corriente. Los focos brillan según la potencia que reciben.</div></div>
+                  <div class="col-lg-5">
+                    <div class="panel mb-3">
+                      <label class="form-label fw-bold mb-0 t-volt" for="sp-v">Voltaje de la fuente: <span class="mono" id="sp-v-out">12 V</span></label>
+                      <input type="range" class="form-range" id="sp-v" min="1" max="24" value="12">
+                      <div class="row g-2">
+                        <div class="col-4"><label class="form-label small fw-semibold mb-0" for="sp-r1">R1 (Ω)</label><input type="number" min="1" step="any" class="form-control mono" id="sp-r1" value="100"></div>
+                        <div class="col-4"><label class="form-label small fw-semibold mb-0" for="sp-r2">R2 (Ω)</label><input type="number" min="1" step="any" class="form-control mono" id="sp-r2" value="220"></div>
+                        <div class="col-4"><label class="form-label small fw-semibold mb-0" for="sp-r3">R3 (Ω)</label><input type="number" min="1" step="any" class="form-control mono" id="sp-r3" value="330"></div>
+                      </div>
+                      <div class="mt-2 small fw-semibold">¿Se funde algún foco? (circuito abierto)</div>
+                      <div class="d-flex gap-3 flex-wrap">
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="sp-b1"><label class="form-check-label" for="sp-b1">R1</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="sp-b2"><label class="form-check-label" for="sp-b2">R2</label></div>
+                        <div class="form-check"><input class="form-check-input" type="checkbox" id="sp-b3"><label class="form-check-label" for="sp-b3">R3</label></div>
+                      </div>
+                    </div>
+                    <div id="sp-msg" class="tip-box s-amp small"></div>
+                  </div>
+                </div>
+                <div class="table-responsive panel p-0 mt-3">
+                  <table class="table table-sm mb-0 text-center align-middle"><thead class="table-dark"><tr><th>Elemento</th><th>R</th><th>V en el elemento</th><th>I por el elemento</th><th>Potencia</th></tr></thead><tbody id="sp-table"></tbody></table>
+                </div>
+                <div class="row g-3 mt-1" id="sp-rules"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 8. SÍMBOLOS Y SEGURIDAD ============ -->
+          <section class="lesson mb-5" id="s8" data-nav="8. Seguridad" data-title="Símbolos y seguridad" data-icon="bi-shield-exclamation">
+            <div class="card lesson-card">
+              <div class="lesson-head h-8"><div class="num">8</div><div><h2 class="h4 fw-bold mb-0">Símbolos y seguridad</h2><small>Para leer esquemas y practicar sin riesgos</small></div></div>
+              <div class="card-body">
+                <p>Los esquemas son el “mapa” de un circuito. Pasa el cursor (o toca) cada símbolo para ver qué es.</p>
+                <div class="row g-3 mb-4" id="symbols"></div>
+                <div class="row g-3">
+                  <div class="col-md-6"><div class="tip-box s-res h-100"><h6 class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-1"></i>Seguridad primero</h6>
+                    <ul class="small mb-0 ps-3"><li>Practica con pilas, USB o fuentes de 12 V o menos.</li><li>Nunca abras ni manipules el contacto de 127 V sin supervisión.</li><li>Apaga y desconecta antes de cambiar el circuito.</li><li>Las resistencias pueden calentarse: revisa su potencia (vatios).</li></ul></div></div>
+                  <div class="col-md-6"><div class="tip-box s-amp h-100"><h6 class="fw-bold"><i class="bi bi-stars me-1"></i>Datos curiosos</h6>
+                    <ul class="small mb-0 ps-3"><li>El Volt se llama así por Alessandro Volta, inventor de la pila.</li><li>El Ampere honra a André-Marie Ampère y el Ohm a Georg Ohm.</li><li>La corriente “convencional” se dibuja de + a −, aunque los electrones van de − a +.</li><li>Una pila AA nueva tiene unos 1.5 V, pero con carga baja cae por debajo de 1.2 V.</li></ul></div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ============ 9. QUIZ ============ -->
+          <section class="lesson mb-5" id="s9" data-nav="9. Quiz" data-title="Pon a prueba lo aprendido" data-icon="bi-trophy-fill">
+            <div class="card lesson-card">
+              <div class="lesson-head h-9"><div class="num">9</div><div><h2 class="h4 fw-bold mb-0">Pon a prueba lo aprendido</h2><small>9 preguntas rápidas</small></div></div>
+              <div class="card-body"><div id="quiz-box"></div></div>
+            </div>
+          </section>
+<section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>OpenStax. <i>Física universitaria, volumen 2</i>, cap. 9 «Corriente y resistencia» (9.4 Ley de Ohm). <a href="https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/9-4-ley-de-ohm" target="_blank" rel="noopener">openstax.org</a>.</li><li>OpenStax. <i>Física universitaria, volumen 2</i>, cap. 10 «Circuitos de corriente directa» (10.2 Resistencias en serie y en paralelo). <a href="https://openstax.org/books/f%C3%ADsica-universitaria-volumen-2/pages/10-2-resistores-en-serie-y-en-paralelo" target="_blank" rel="noopener">openstax.org</a>.</li><li>PhET Interactive Simulations, Universidad de Colorado. <a href="https://phet.colorado.edu/es/simulations/ohms-law" target="_blank" rel="noopener"><i>Ley de Ohm</i></a> y <a href="https://phet.colorado.edu/es/simulations/circuit-construction-kit-dc" target="_blank" rel="noopener"><i>Kit de construcción de circuitos: CD</i></a>.</li><li>IEC 60062:2016. <i>Marking codes for resistors and capacitors</i> (código de colores de resistencias). <a href="https://webstore.iec.ch/en/publication/25395" target="_blank" rel="noopener">webstore.iec.ch</a>.</li><li>Nequiz Medina, P. E. <i>Aula Digital · Circuitos eléctricos</i> (página interactiva que sirvió de base para este anexo).</li></ol></section>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/model/data.js"></script>
+  <script src="../../js/views/header.js"></script>
+  <script src="../../js/views/footer.js"></script>
+  <script src="../../js/views/util.js"></script>
+  <script src="../../js/views/asignatura-view.js"></script>
+  <script src="../../js/views/tema-view.js"></script>
+  <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/cib1-anexo-circuitos.js"></script>
+</body>
+</html>

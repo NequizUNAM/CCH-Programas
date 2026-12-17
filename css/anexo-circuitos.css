@@ -1,0 +1,92 @@
+/* Anexo · Circuitos eléctricos básicos (CIB1-AX01). Estilos tomados de la página del Aula circuitos.html,
+   acotados a .anexo-circ para no chocar con css/main.css. Generado por tools/cib/anexo_circuitos.php. */
+
+    :root {
+--volt:#f08c00; --amp:#1c7ed6; --res:#e03131; --watt:#7048e8; --ok:#2f9e44;
+--volt-soft:#fff4e0; --amp-soft:#e7f1fb; --res-soft:#fdeaea; --watt-soft:#efeafc;
+--shadow-sm:0 2px 6px rgba(15,23,42,.08);
+--shadow-md:0 8px 22px rgba(15,23,42,.12);
+--shadow-lg:0 16px 38px rgba(15,23,42,.2);
+}
+
+    /* Header */
+
+
+    /* Colores semánticos */
+ .anexo-circ .t-volt { color:var(--volt); } .anexo-circ .t-amp { color:var(--amp); } .anexo-circ .t-res { color:var(--res); } .anexo-circ .t-watt { color:var(--watt); }
+ .anexo-circ .b-volt { background:var(--volt)!important; color:#fff; } .anexo-circ .b-amp { background:var(--amp)!important; color:#fff; }
+ .anexo-circ .b-res { background:var(--res)!important; color:#fff; } .anexo-circ .b-watt { background:var(--watt)!important; color:#fff; }
+ .anexo-circ .s-volt { background:var(--volt-soft); } .anexo-circ .s-amp { background:var(--amp-soft); } .anexo-circ .s-res { background:var(--res-soft); } .anexo-circ .s-watt { background:var(--watt-soft); }
+ .anexo-circ .mono { font-family:'Courier New',Courier,monospace; font-weight:700; }
+
+    /* Navegación lateral */
+
+    /* Lecciones */
+ .anexo-circ .lesson-card { border:0; border-radius:18px; box-shadow:var(--shadow-md); overflow:hidden; }
+ .anexo-circ .lesson-head { padding:1.1rem 1.4rem; color:#fff; display:flex; align-items:center; gap:.9rem; }
+ .anexo-circ .lesson-head .num { width:44px; height:44px; border-radius:50%; background:rgba(255,255,255,.22); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:1.2rem; flex:0 0 auto; }
+ .anexo-circ .h-1 { background:linear-gradient(135deg,#1c7ed6,#1864ab); } .anexo-circ .h-2 { background:linear-gradient(135deg,#f08c00,#c26e00); }
+ .anexo-circ .h-3 { background:linear-gradient(135deg,#7048e8,#5130b9); } .anexo-circ .h-4 { background:linear-gradient(135deg,#e03131,#a61e1e); }
+ .anexo-circ .h-5 { background:linear-gradient(135deg,#d6336c,#a4204f); } .anexo-circ .h-6 { background:linear-gradient(135deg,#2f9e44,#1f6f2f); }
+ .anexo-circ .h-7 { background:linear-gradient(135deg,#0c8599,#075f6d); } .anexo-circ .h-8 { background:linear-gradient(135deg,#495057,#212529); }
+ .anexo-circ .h-9 { background:linear-gradient(135deg,#f08c00,#e03131); }
+ .anexo-circ .lesson-foot { background:#f8f9fa; padding:.8rem 1.4rem; display:flex; flex-wrap:wrap; gap:.6rem; justify-content:space-between; align-items:center; }
+ .anexo-circ .tip-box { border-radius:12px; padding:.7rem .9rem; font-size:.9rem; }
+ .anexo-circ .panel { background:#fff; border-radius:14px; box-shadow:var(--shadow-sm); padding:1rem; }
+ .anexo-circ .canvas-wrap { background:#fff; border-radius:14px; box-shadow:var(--shadow-sm); overflow:hidden; }
+ .anexo-circ canvas { width:100%; height:auto; display:block; }
+
+    /* Stepper */
+ .anexo-circ .step-card { background:#fff; border-left:5px solid var(--amp); border-radius:0 12px 12px 0; box-shadow:var(--shadow-sm); padding:.9rem 1.1rem; min-height:110px; }
+ .anexo-circ .dot { width:28px; height:28px; border-radius:50%; border:2px solid #ced4da; background:#fff; font-size:.8rem; font-weight:700; cursor:pointer; transition:all .15s; }
+ .anexo-circ .dot.active { background:#0f172a; color:#fff; border-color:#0f172a; transform:scale(1.15); }
+ .anexo-circ .dot.seen { border-color:var(--ok); color:var(--ok); }
+ .anexo-circ .dot.active.seen { color:#fff; }
+
+    /* Conceptos */
+ .anexo-circ .concept-card { border:0; border-radius:16px; box-shadow:var(--shadow-md); transition:transform .2s, box-shadow .2s; overflow:hidden; height:100%; }
+ .anexo-circ .concept-card:hover { transform:translateY(-5px); box-shadow:var(--shadow-lg); }
+ .anexo-circ .concept-card .big { font-size:3rem; font-weight:800; line-height:1; }
+ .anexo-circ .eq-table td, .anexo-circ .eq-table th { vertical-align:middle; }
+
+    /* Ley de Ohm */
+ .anexo-circ .tri-zone { cursor:pointer; transition:opacity .2s, transform .2s; }
+ .anexo-circ .tri-zone:hover { opacity:.85; }
+ .anexo-circ .tri-zone.target { opacity:.4; }
+ .anexo-circ .btn-target { font-weight:800; font-size:1.2rem; width:56px; }
+ .anexo-circ .result-big { border-radius:16px; padding:1rem 1.2rem; color:#fff; box-shadow:var(--shadow-md); }
+ .anexo-circ .step-box { background:#fff; border-left:4px solid var(--watt); padding:.7rem .9rem; margin-bottom:.6rem; border-radius:0 10px 10px 0; box-shadow:var(--shadow-sm); font-size:.92rem; }
+ .anexo-circ .step-num { display:inline-flex; width:22px; height:22px; border-radius:50%; background:#212529; color:#fff; align-items:center; justify-content:center; font-size:.75rem; margin-right:.4rem; }
+
+    /* Resistencias */
+ .anexo-circ .swatch { width:34px; height:34px; border-radius:50%; border:3px solid #fff; box-shadow:0 0 0 1px #adb5bd, var(--shadow-sm); cursor:pointer; transition:transform .12s, box-shadow .12s; padding:0; }
+ .anexo-circ .swatch:hover { transform:scale(1.15); }
+ .anexo-circ .swatch.sel { box-shadow:0 0 0 3px #0f172a, var(--shadow-md); transform:scale(1.18); }
+ .anexo-circ .band-chip { display:inline-block; width:16px; height:34px; border-radius:3px; margin-right:3px; box-shadow:0 0 0 1px rgba(0,0,0,.25); vertical-align:middle; }
+
+    /* LED y circuitos (SVG) */
+ .anexo-circ .flow { fill:none; stroke:#f08c00; stroke-width:4; stroke-linecap:round; stroke-dasharray:1 14; animation:dash 2s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset:-15; } }
+ .anexo-circ .wire { fill:none; stroke:#495057; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+ .anexo-circ .sym { fill:none; stroke:#212529; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+ .anexo-circ .svg-text { font-family:'Segoe UI',Tahoma,sans-serif; font-size:13px; fill:#343a40; font-weight:600; }
+ .anexo-circ .svg-text.small { font-size:11px; font-weight:500; }
+ .anexo-circ #led-svg .g-led, .anexo-circ #led-svg .g-res, .anexo-circ #led-svg .g-bat, .anexo-circ #led-svg .g-sw { transition:filter .2s; }
+#led-svg[data-hl="led"] .g-led, #led-svg[data-hl="resled"] .g-led,
+#led-svg[data-hl="resistor"] .g-res, #led-svg[data-hl="resled"] .g-res,
+ .anexo-circ #led-svg[data-hl="battery"] .g-bat, .anexo-circ #led-svg[data-hl="switch"] .g-sw { filter:drop-shadow(0 0 7px #1c7ed6) drop-shadow(0 0 3px #1c7ed6); }
+    @keyframes burst { 0% { opacity:0; transform:scale(.5);} 30% { opacity:1; transform:scale(1.6);} 100% { opacity:.0; transform:scale(2.2);} }
+ .anexo-circ .burst { transform-origin:center; transform-box:fill-box; animation:burst .8s ease-out 1; }
+ .anexo-circ .rule-card { border-radius:14px; padding:1rem; box-shadow:var(--shadow-sm); height:100%; }
+
+    /* Símbolos */
+ .anexo-circ .symbol-card { background:#fff; border-radius:14px; box-shadow:var(--shadow-sm); text-align:center; padding:.8rem .4rem; transition:transform .15s, box-shadow .15s; cursor:default; height:100%; }
+ .anexo-circ .symbol-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); }
+
+    /* Quiz */
+ .anexo-circ .quiz-opt { text-align:left; border-radius:12px; box-shadow:var(--shadow-sm); }
+@media (prefers-reduced-motion:reduce) { .anexo-circ .flow, .anexo-circ .burst { animation:none; }  }
+  
+.anexo-circ section.lesson{scroll-margin-top:calc(var(--header-h,56px) + 3.5rem)}
+.anexo-circ .lesson-card .card-body{min-width:0}
+.anexo-circ canvas{max-width:100%}

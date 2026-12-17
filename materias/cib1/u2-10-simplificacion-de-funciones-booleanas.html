@@ -5,13 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2.10 Simplificación de funciones booleanas · Cibernética y Computación I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB1-U2-T10">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>2.10 Simplificación de funciones booleanas</p>
+        <p class="tema-hero__sub" aria-label="A por B más A por B negada es igual a A">AB + AB′ = A</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<section class="leccion revela" id="a5" data-nav="5. Simplificación" style="--c:#00838F" aria-labelledby="apr-a5"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">5</span><div><h2 class="leccion__apr" id="apr-a5" data-aprendizaje="5">Aprendizaje 5</h2><small>Postulados y teoremas · Funciones equivalentes</small></div></div><div class="leccion__body"><div class="setdef"><div data-tex="XY+X\overline{Y}=X(Y+\overline{Y})=X\cdot 1=X" data-display></div><p class="mb-0 text-center small">la regla de oro: dos productos que solo difieren en una variable se combinan y esa variable desaparece</p></div><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Simplificar</h3><p>Es transformar la suma de productos en una <b>expresión equivalente</b> con menos términos y menos literales, aplicando postulados y teoremas (distributiva, complemento, identidad, idempotencia, absorción, De Morgan). Menos literales significa menos compuertas.</p><p class="cita">Kuphaldt, T. R. <i>Lessons in Electric Circuits, Vol. IV — Digital</i>, <a href="https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-rules-for-simplification/" target="_blank" rel="noopener">«Boolean Rules for Simplification»</a> (libro abierto).</p></article><article class="tarjeta tarjeta--def"><h3>Estrategia</h3><ul><li>Agrupa términos que comparten factores y saca factor común (distributiva).</li><li>Usa <span data-tex="X+\overline{X}=1"></span> y <span data-tex="X\cdot 1=X"></span>.</li><li>Si un término se usa dos veces, duplícalo: <span data-tex="X=X+X"></span> (idempotencia).</li><li>Elimina términos absorbidos: <span data-tex="X+XY=X"></span>.</li><li>Comprueba siempre con la tabla de verdad.</li></ul></article></div><h3 class="seccion-titulo">Ejemplo interactivo: simplificación paso a paso</h3><article class="tarjeta tarjeta--lab" id="ej-simp"><p>Elige un ejemplo. Cada paso indica la ley aplicada. Al final, la tabla de verdad confirma que la expresión simplificada es equivalente. Tu elección se guarda.</p><form class="lab-form" novalidate><label for="e">Ejemplo<select id="e" name="e"><option value="e1">Σm(1,3,6,7) con 3 variables</option><option value="e2">Σm(3,5,6,7): mayoría</option><option value="e3">Σm(0,1,2,3,7)</option><option value="e4">Σm(2,3,6,7)</option></select></label><button type="submit" class="btn-lab">Simplificar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div id="simp-fig"></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><h3 class="seccion-titulo">Comprobador de equivalencia</h3><article class="tarjeta tarjeta--lab" id="lab-equiv"><p>Escribe dos expresiones. La página compara sus tablas de verdad fila por fila.</p><form class="lab-form" id="eq-form" novalidate><label for="eq-1">Expresión 1<input id="eq-1" type="text" value="A'BC + AB'C + ABC' + ABC" autocomplete="off" spellcheck="false"></label><label for="eq-2">Expresión 2<input id="eq-2" type="text" value="AB + AC + BC" autocomplete="off" spellcheck="false"></label><button type="submit" class="btn-lab">Comparar</button></form><p class="lab-msg" id="eq-msg" role="alert"></p><div id="eq-tabla"></div></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Kuphaldt, T. R. <i>Lessons in Electric Circuits, Vol. IV — Digital</i>, <a href="https://www.allaboutcircuits.com/textbook/digital/chpt-7/boolean-rules-for-simplification/" target="_blank" rel="noopener">«Boolean Rules for Simplification»</a> (libro abierto).</li><li>Kuphaldt, T. R. <i>Lessons in Electric Circuits, Vol. IV — Digital</i>, <a href="https://www.allaboutcircuits.com/textbook/digital/chpt-7/circuit-simplification-examples/" target="_blank" rel="noopener">«Circuit Simplification Examples»</a> (libro abierto).</li><li>Nequiz Medina, P. E. <i>Aula Digital</i> (páginas interactivas de Cibernética: compuertas lógicas, conversiones, precursores, protoboard y circuitos) que sirvieron de base.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +40,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/cib1-u2.js"></script>
 </body>
 </html>

@@ -5,13 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3.8 Entorno de desarrollo de Java · Cibernética y Computación I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB1-U3-T08">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>3.8 Entorno de desarrollo de Java</p>
+        <p class="tema-hero__sub" aria-label="javac Hola punto java, luego java Hola">javac Hola.java → java Hola</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u3-10"><b>COD-U3-10</b> HolaMundo.java</a></li><li><a href="#cod-u3-11"><b>COD-U3-11</b> Caratula.java (print y println)</a></li><li><a href="#cod-u3-12"><b>COD-U3-12</b> Salida.java (lo construyes tú)</a></li></ol></nav>
+<section class="leccion revela" id="a13" data-nav="Entorno" style="--c:#1565C0" aria-labelledby="apr-a13"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">13</span><div><h2 class="leccion__apr" id="apr-a13" data-aprendizaje="13">Aprendizaje 13</h2><small>JDK · JVM · IDE · clase · main · print/println · errores</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>JDK (Java Development Kit)</h3><p>Kit de desarrollo: incluye el compilador <code>javac</code>, el lanzador <code>java</code>, el generador de documentación <code>javadoc</code>, otras herramientas, la biblioteca estándar y la máquina virtual. Es lo que se instala para <b>programar</b>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html" target="_blank" rel="noopener"><i>The javac Command</i></a> y <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html" target="_blank" rel="noopener"><i>The java Command</i></a>, JDK 21 Tool Specifications.</p></article><article class="tarjeta tarjeta--def"><h3>JVM (Java Virtual Machine)</h3><p>Máquina abstracta que carga, verifica y ejecuta el <i>bytecode</i> de los archivos <code>.class</code>. Hay una JVM para cada sistema operativo; por eso el mismo <code>.class</code> funciona en Windows, macOS o Linux.</p><p class="cita">Lindholm, T. <i>et al.</i> <a href="https://docs.oracle.com/javase/specs/jvms/se21/html/index.html" target="_blank" rel="noopener"><i>The Java Virtual Machine Specification, Java SE 21 Edition</i></a>. Oracle.</p></article><article class="tarjeta tarjeta--def"><h3>IDE (entorno de desarrollo integrado)</h3><p>Programa que reúne editor con resaltado, compilación, ejecución y depuración en una sola ventana: BlueJ, NetBeans, Eclipse, Visual Studio Code, JCreator o Replit (en línea). En tableta o teléfono: Jvdroid o Dcoder.</p></article></div><figure class="mx-figura"><svg class="mx-fig" id="jdk-svg" viewBox="0 0 640 230" role="img" aria-label="El JDK contiene herramientas como javac y la JVM con la biblioteca estándar"></svg></figure><h3 class="seccion-titulo">Pasos para implementar un programa</h3><ol class="etapas"><li><b>Crear un proyecto</b><span>En el IDE: Archivo → Nuevo proyecto (Java). El IDE crea la carpeta del proyecto.</span></li><li><b>Declarar la clase</b><span><code>public class HolaMundo { … }</code>. El archivo debe llamarse igual que la clase pública: <code>HolaMundo.java</code>.</span></li><li><b>Escribir el método main</b><span><code>public static void main(String[] args)</code> es el punto donde inicia la ejecución.</span></li><li><b>Compilar</b><span><code>javac HolaMundo.java</code> genera <code>HolaMundo.class</code> (bytecode).</span></li><li><b>Ejecutar</b><span><code>java HolaMundo</code> hace que la JVM ejecute el bytecode.</span></li></ol><figure class="code-card code-card--oscuro" id="cod-u3-10" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-10</span><span class="code-card__tit">HolaMundo.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class HolaMundo {
+    public static void main(String[] args) {
+        System.out.println(&quot;¡Hola, mundo!&quot;);
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>¡Hola, mundo!</pre></div></figure><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3><code>System.out.println</code></h3><p>Muestra su argumento en la consola y después <b>salta de línea</b>. Sin argumento, solo salta de línea.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/PrintStream.html" target="_blank" rel="noopener"><i>PrintStream</i></a>, Java SE 21 API Specification.</p></article><article class="tarjeta tarjeta--def"><h3><code>System.out.print</code></h3><p>Muestra su argumento y <b>deja el cursor en la misma línea</b>; lo siguiente se escribe a continuación. <code>\n</code> dentro de un texto es un salto de línea y <code>\t</code> un tabulador.</p></article></div><figure class="code-card code-card--oscuro" id="cod-u3-11" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-11</span><span class="code-card__tit">Caratula.java (print y println)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Caratula {
+    public static void main(String[] args) {
+        System.out.println(&quot;Universidad Nacional Autónoma de México&quot;);
+        System.out.println(&quot;Colegio de Ciencias y Humanidades&quot;);
+        System.out.print(&quot;Materia: &quot;);
+        System.out.println(&quot;Cibernética y Computación I&quot;);
+        System.out.print(&quot;Unidad &quot;);
+        System.out.print(3);
+        System.out.println();
+        System.out.println(&quot;Grupo: 301\tTurno: matutino&quot;);
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>Universidad Nacional Autónoma de México
+Colegio de Ciencias y Humanidades
+Materia: Cibernética y Computación I
+Unidad 3
+Grupo: 301	Turno: matutino</pre></div></figure><h3 class="seccion-titulo">Ejemplo interactivo: ¿print o println?</h3><article class="tarjeta tarjeta--lab" id="ej-print"><p>Escribe hasta tres textos y elige el método de cada uno. El código se actualiza y la ejecución muestra dónde queda el cursor.</p><form class="lab-form" novalidate><label for="t1" class="mx-ancho" style="--w:14ch">Texto 1<input id="t1" name="t1" type="text" value="Nombre: " autocomplete="off" spellcheck="false" inputmode="text"></label><label for="m1">Método 1<select id="m1" name="m1"><option value="print">print</option><option value="println">println</option></select></label><label for="t2" class="mx-ancho" style="--w:14ch">Texto 2<input id="t2" name="t2" type="text" value="Ana" autocomplete="off" spellcheck="false" inputmode="text"></label><label for="m2">Método 2<select id="m2" name="m2"><option value="println">println</option><option value="print">print</option></select></label><label for="t3" class="mx-ancho" style="--w:14ch">Texto 3<input id="t3" name="t3" type="text" value="Grupo 301" autocomplete="off" spellcheck="false" inputmode="text"></label><label for="m3">Método 3<select id="m3" name="m3"><option value="println">println</option><option value="print">print</option></select></label><button type="submit" class="btn-lab">Ejecutar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="traza"><figure class="code-card code-card--oscuro" id="cod-u3-12" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-12</span><span class="code-card__tit">Salida.java (lo construyes tú)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Salida {
+    public static void main(String[] args) {
+        System.out.println(&quot;Hola&quot;);
+    }
+}</code></pre></figure><div class="traza-panel"><h4>Variables (memoria)</h4><div class="traza-vars"></div><h4>Consola</h4><pre class="traza-consola" aria-live="polite"></pre></div></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><h3 class="seccion-titulo">Errores sintácticos y lógicos</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--alerta"><h3>Error sintáctico</h3><p>Viola las reglas del lenguaje; el <b>compilador lo detecta</b> y no genera el <code>.class</code>. Ejemplo: falta el punto y coma.</p><pre class="mini-pre">Errores.java:3: error: ';' expected
+        System.out.println("Hola")
+                                  ^
+1 error</pre></article><article class="tarjeta tarjeta--alerta"><h3>Error lógico</h3><p>El programa compila y se ejecuta, pero el <b>resultado es incorrecto</b> porque el algoritmo está mal. Ejemplo: promedio <code>a + b / 2</code> en lugar de <code>(a + b) / 2</code>. Se descubre con la <b>prueba de escritorio</b>.</p></article></div><details class="intenta" id="act-err"><summary>Actividad: Inténtalo tú mismo</summary><div class="intenta__cuerpo"><p>¿Qué tipo de error tiene cada fragmento? Elige y revisa.</p><div id="err-lista"></div><button type="button" class="btn-lab" id="err-rev">Revisar</button><p class="lab-msg" id="err-msg" role="alert"></p></div></details></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/javac.html" target="_blank" rel="noopener"><i>The javac Command</i></a> y <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html" target="_blank" rel="noopener"><i>The java Command</i></a>, JDK 21 Tool Specifications.</li><li>Lindholm, T. <i>et al.</i> <a href="https://docs.oracle.com/javase/specs/jvms/se21/html/index.html" target="_blank" rel="noopener"><i>The Java Virtual Machine Specification, Java SE 21 Edition</i></a>. Oracle.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/getStarted/application/index.html" target="_blank" rel="noopener">«The "Hello World!" Application»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/PrintStream.html" target="_blank" rel="noopener"><i>PrintStream</i></a>, Java SE 21 API Specification.</li><li>Gosling, J. <i>et al.</i> <a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html" target="_blank" rel="noopener"><i>The Java Language Specification, Java SE 21 Edition</i></a>. Oracle, 2023.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +67,9 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/java-eval.js"></script>
+  <script src="../../js/labs/cib1-u3.js"></script>
 </body>
 </html>

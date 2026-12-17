@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-15",
+ "actualizado": "2026-12-17",
  "asignaturas": [
   {
    "codigo": "MAT1",
@@ -1301,6 +1301,14 @@
        "archivo": "materias/cib1/u3-12-estructuras-de-control-de-ciclo-en-java.html"
       }
      ]
+    }
+   ],
+   "anexos": [
+    {
+     "codigo": "CIB1-AX01",
+     "numeracion": "A.1",
+     "titulo": "Circuitos eléctricos básicos (complementario)",
+     "archivo": "materias/cib1/anexo-01-circuitos-electricos.html"
     }
    ]
   },

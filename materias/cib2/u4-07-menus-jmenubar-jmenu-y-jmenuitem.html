@@ -5,13 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.7 Menús: JMenuBar, JMenu y JMenuItem · Cibernética y Computación II · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB2-U4-T07">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>4.7 Menús: JMenuBar, JMenu y JMenuItem</p>
+        <p class="tema-hero__sub" aria-label="Barra de menús, menús y elementos">Barra → menú → elemento</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u4-10"><b>COD-U4-10</b> Notas.java</a></li></ol></nav>
+<section class="leccion revela" id="a8" data-nav="Menús" style="--c:#7B3FA0" aria-labelledby="apr-a8"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">7</span><div><h2 class="leccion__apr" id="apr-a8" data-aprendizaje="7">Aprendizaje 7</h2><small>JMenuBar · JMenu · JMenuItem · ActionListener</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>JMenuBar</h3><p>Barra de menús de la ventana. Se agregan menús con <code>barra.add(menu)</code> y se coloca con <code>frame.setJMenuBar(barra)</code> (no con <code>add</code>, que la pondría dentro del panel de contenido).</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/menu.html" target="_blank" rel="noopener">«How to Use Menus»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>JMenu</h3><p>Menú desplegable con un título («Archivo»). Contiene elementos (<code>add</code>), separadores (<code>addSeparator</code>) y otros <code>JMenu</code> como submenús. <code>JMenu</code> hereda de <code>JMenuItem</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JMenu.html" target="_blank" rel="noopener">«JMenu»</a>, <i>Java SE 21 API</i>.</p></article><article class="tarjeta tarjeta--def"><h3>JMenuItem</h3><p>Opción de un menú. Es un <code>AbstractButton</code>: al elegirlo genera un <code>ActionEvent</code>, así que se atiende con <code>addActionListener</code> como un botón. Puede tener atajo de teclado con <code>setAccelerator</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JMenuItem.html" target="_blank" rel="noopener">«JMenuItem»</a>, <i>Java SE 21 API</i>.</p></article></div><figure class="code-card code-card--oscuro" id="cod-u4-10" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U4-10</span><span class="code-card__tit">Notas.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>import javax.swing.*;
+
+public class Notas extends JFrame {
+    private JTextArea area = new JTextArea();
+
+    public Notas() {
+        super(&quot;Notas&quot;);
+        JMenuBar barra = new JMenuBar();
+        JMenu archivo = new JMenu(&quot;Archivo&quot;);
+        JMenu edicion = new JMenu(&quot;Edición&quot;);
+        JMenuItem nuevo = new JMenuItem(&quot;Nuevo&quot;);
+        JMenuItem salir = new JMenuItem(&quot;Salir&quot;);
+        JMenuItem mayus = new JMenuItem(&quot;Mayúsculas&quot;);
+        JMenuItem contar = new JMenuItem(&quot;Contar palabras&quot;);
+
+        nuevo.addActionListener(e -&gt; area.setText(&quot;&quot;));
+        salir.addActionListener(e -&gt; dispose());
+        mayus.addActionListener(e -&gt; area.setText(area.getText().toUpperCase()));
+        contar.addActionListener(e -&gt; {
+            String t = area.getText().trim();
+            int n = t.isEmpty() ? 0 : t.split(&quot;\\s+&quot;).length;
+            setTitle(&quot;Notas · &quot; + n + &quot; palabras&quot;);
+        });
+
+        archivo.add(nuevo);
+        archivo.addSeparator();
+        archivo.add(salir);
+        edicion.add(mayus);
+        edicion.add(contar);
+        barra.add(archivo);
+        barra.add(edicion);
+        setJMenuBar(barra);
+        add(new JScrollPane(area));
+        setSize(400, 260);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new Notas().setVisible(true));
+    }
+}</code></pre></figure><p class="mx-nota">Ventana simulada: abre los menús, escribe en el área y elige opciones. El registro muestra qué escuchador se ejecuta.</p><div class="vista-jf" id="no-win" role="group" aria-label="Simulación de la ventana Notas"></div><pre class="eventos" id="no-log" aria-live="polite"></pre><h3 class="seccion-titulo">Ejemplo interactivo: construye una barra de menús</h3><article class="tarjeta tarjeta--lab" id="ej-menu"><p>Escribe un menú por renglón: <code>Menú: elemento, elemento, -, elemento</code> (el guion es un separador). Se genera el código y la barra simulada; los pasos crean cada objeto en orden. Tus datos se guardan en este navegador.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;spec&quot;:&quot;Archivo: Nuevo, -, Salir\nEdición: Mayúsculas, Contar palabras&quot;}">Notas</button><button type="button" class="chipx" data-carga="{&quot;spec&quot;:&quot;Juego: Nuevo, Pausa, -, Salir\nNivel: Fácil, Medio, Difícil\nAyuda: Instrucciones, Acerca de&quot;}">Juego</button><button type="button" class="chipx" data-carga="{&quot;spec&quot;:&quot;Operación: Sumar, Restar, Multiplicar, Dividir\nVer: Historial&quot;}">Calculadora</button></div><form class="lab-form" novalidate><label class="mx-ancho" style="--w:100%">Menús<textarea name="spec" rows="4" spellcheck="false" class="form-control font-monospace"></textarea></label><button type="submit" class="btn-lab">Construir</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="form-gen"><pre class="mini-pre" id="menu-code"></pre><div id="menu-win"></div></div><pre class="eventos" id="menu-log" aria-live="polite"></pre><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/menu.html" target="_blank" rel="noopener">«How to Use Menus»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JMenuBar.html" target="_blank" rel="noopener">«JMenuBar»</a>, <i>Java SE 21 API</i>.</li><li>Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JMenu.html" target="_blank" rel="noopener">«JMenu»</a>, <i>Java SE 21 API</i>.</li><li>Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/javax/swing/JMenuItem.html" target="_blank" rel="noopener">«JMenuItem»</a>, <i>Java SE 21 API</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/events/actionlistener.html" target="_blank" rel="noopener">«How to Write an Action Listener»</a>, <i>The Java Tutorials</i>.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +81,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/cib2-u4.js"></script>
 </body>
 </html>

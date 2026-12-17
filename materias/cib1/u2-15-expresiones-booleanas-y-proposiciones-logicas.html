@@ -5,13 +5,45 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>2.15 Expresiones booleanas y proposiciones lógicas · Cibernética y Computación I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB1-U2-T15">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>2.15 Expresiones booleanas y proposiciones lógicas</p>
+        <p class="tema-hero__sub" aria-label="Y, O y NO corresponden a AND, OR y NOT">Y · O · NO ⇄ AND · OR · NOT</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u2-02"><b>COD-U2-02</b> Votar.psc — decisión con una proposición compuesta</a></li></ol></nav>
+<section class="leccion revela" id="a7" data-nav="7. Proposiciones lógicas" style="--c:#7B3FA0" aria-labelledby="apr-a7"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">7</span><div><h2 class="leccion__apr" id="apr-a7" data-aprendizaje="7">Aprendizaje 7</h2><small>Proposiciones · Variables booleanas · Toma de decisiones</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>Proposición lógica</h3><p>Es un enunciado que es <b>verdadero o falso</b>, pero no ambos: «18 es mayor que 15» (V), «hoy llueve» (depende). Las proposiciones se representan con <b>variables booleanas</b> y se combinan con conectivos.</p><p class="cita">Boole, G. (1854). <a href="https://www.gutenberg.org/ebooks/15114" target="_blank" rel="noopener"><i>An Investigation of the Laws of Thought</i></a>. Londres: Walton and Maberly (Proyecto Gutenberg).</p></article><article class="tarjeta tarjeta--def"><h3>Conectivos y operadores</h3><div class="tabla-wrap"><table class="tabla-eq"><thead><tr><th scope="col">Lógica</th><th scope="col">Álgebra de Boole</th><th scope="col">PSeInt</th><th scope="col">Java</th></tr></thead><tbody><tr><td>negación ¬p («no»)</td><td><span data-tex="\overline{p}"></span></td><td><code>NO p</code> / <code>~p</code></td><td><code>!p</code></td></tr><tr><td>conjunción p ∧ q («y»)</td><td><span data-tex="p\cdot q"></span></td><td><code>p Y q</code> / <code>p &amp; q</code></td><td><code>p &amp;&amp; q</code></td></tr><tr><td>disyunción p ∨ q («o»)</td><td><span data-tex="p+q"></span></td><td><code>p O q</code> / <code>p | q</code></td><td><code>p || q</code></td></tr></tbody></table></div></article><article class="tarjeta tarjeta--ctx"><h3>Toma de decisiones</h3><p class="mb-0">Un programa decide con una <b>condición</b>: una expresión booleana. «Puede votar si tiene 18 años o más <b>y</b> tiene credencial» se escribe <span data-tex="p\cdot q"></span> en álgebra de Boole, <code>edad &gt;= 18 Y credencial</code> en PSeInt y <code>edad &gt;= 18 &amp;&amp; credencial</code> en Java.</p></article></div><figure class="code-card code-card--oscuro" id="cod-u2-02" data-lang="pseudo"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U2-02</span><span class="code-card__tit">Votar.psc — decisión con una proposición compuesta</span></figcaption><pre class="code-card__pre" tabindex="0"><code>Algoritmo Votar
+	Definir edad Como Entero
+	Definir credencial Como Logico
+	Escribir &quot;¿Cuántos años tienes?&quot;
+	Leer edad
+	Escribir &quot;¿Tienes credencial? (Verdadero/Falso)&quot;
+	Leer credencial
+	Si edad &gt;= 18 Y credencial Entonces
+		Escribir &quot;Puedes votar&quot;
+	SiNo
+		Escribir &quot;No puedes votar&quot;
+	FinSi
+FinAlgoritmo</code></pre><div class="code-card__salida"><span>Salida en PSeInt</span><pre>¿Cuántos años tienes?
+&gt; 19
+¿Tienes credencial? (Verdadero/Falso)
+&gt; Verdadero
+Puedes votar</pre></div></figure><h3 class="seccion-titulo">Ejemplo interactivo: evalúa una proposición compuesta</h3><article class="tarjeta tarjeta--lab" id="ej-prop"><p>Elige una situación y escribe los datos. Los pasos traducen el enunciado a variables booleanas, a álgebra de Boole, a PSeInt y a Java, y lo evalúan. Tus datos se guardan.</p><form class="lab-form" novalidate><label for="s">Situación<select id="s" name="s"><option value="voto">Votar: edad ≥ 18 Y tiene credencial</option><option value="beca">Beca: promedio ≥ 9 O (promedio ≥ 8 Y NO adeuda materias)</option><option value="cine">Cine: NO es menor de edad O viene con adulto</option></select></label><label for="x">Edad o promedio<input id="x" name="x" type="number" value="17" autocomplete="off" spellcheck="false" step="0.1"></label><label for="y">¿Credencial / adeuda / con adulto?<select id="y" name="y"><option value="1">Sí (Verdadero)</option><option value="0">No (Falso)</option></select></label><button type="submit" class="btn-lab">Evaluar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div id="prop-fig"></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Boole, G. (1854). <a href="https://www.gutenberg.org/ebooks/15114" target="_blank" rel="noopener"><i>An Investigation of the Laws of Thought</i></a>. Londres: Walton and Maberly (Proyecto Gutenberg).</li><li>Novara, P. <a href="https://pseint.sourceforge.net/" target="_blank" rel="noopener"><i>PSeInt</i></a> (intérprete de pseudocódigo en español, software libre).</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/op2.html" target="_blank" rel="noopener">«Equality, Relational, and Conditional Operators»</a>, <i>The Java Tutorials</i>.</li><li>Nequiz Medina, P. E. <i>Aula Digital</i> (páginas interactivas de Cibernética: compuertas lógicas, conversiones, precursores, protoboard y circuitos) que sirvieron de base.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +57,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/cib1-u2.js"></script>
 </body>
 </html>

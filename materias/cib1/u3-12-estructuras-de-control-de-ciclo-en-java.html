@@ -5,13 +5,99 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3.12 Estructuras de control de ciclo en Java · Cibernética y Computación I · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB1-U3-T12">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>3.12 Estructuras de control de ciclo en Java</p>
+        <p class="tema-hero__sub" aria-label="for, while, do while">for · while · do-while</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u3-22"><b>COD-U3-22</b> Tabla.java (for)</a></li><li><a href="#cod-u3-23"><b>COD-U3-23</b> SumaWhile.java (while con centinela)</a></li><li><a href="#cod-u3-24"><b>COD-U3-24</b> SumaWhile.java (prueba de escritorio)</a></li><li><a href="#cod-u3-25"><b>COD-U3-25</b> Menu.java (do-while)</a></li></ol></nav>
+<section class="leccion revela" id="a17" data-nav="Ciclos en Java" style="--c:#00838F" aria-labelledby="apr-a17"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">17</span><div><h2 class="leccion__apr" id="apr-a17" data-aprendizaje="17">Aprendizaje 17</h2><small>for · while · do-while · variable de control</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tabla-wrap"><table class="tabla-eq"><thead><tr><th scope="col">PSeInt</th><th scope="col">Java</th><th scope="col">Condición</th><th scope="col">Mínimo de vueltas</th></tr></thead><tbody><tr><td><code>Para i &lt;- 1 Hasta n Con Paso 1 Hacer</code></td><td><code>for (int i = 1; i &lt;= n; i++) { … }</code></td><td>antes</td><td>0</td></tr><tr><td><code>Mientras c Hacer</code></td><td><code>while (c) { … }</code></td><td>antes</td><td>0</td></tr><tr><td><code>Repetir … Hasta Que c</code></td><td><code>do { … } while (!c);</code></td><td>después</td><td>1</td></tr></tbody></table></div><p class="mx-nota">Ojo: <code>Repetir … Hasta Que</code> termina cuando la condición es <b>verdadera</b>, mientras que <code>do … while</code> repite mientras es verdadera; por eso la condición se niega al traducir.</p><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Sentencia for</h3><p><code>for (inicialización; condición; actualización) sentencia</code>. Reúne en una línea los tres lugares de la variable de control: valor inicial, evaluación para continuar y modificación del estado.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html" target="_blank" rel="noopener">«The for Statement»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Sentencias while y do-while</h3><p><code>while</code> evalúa la condición antes de cada vuelta. <code>do { … } while (c);</code> la evalúa al final, de modo que el cuerpo se ejecuta al menos una vez (útil en menús). Nota el <code>;</code> final del <code>do-while</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html" target="_blank" rel="noopener">«The while and do-while Statements»</a>, <i>The Java Tutorials</i>.</p></article></div><figure class="code-card code-card--oscuro" id="cod-u3-22" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-22</span><span class="code-card__tit">Tabla.java (for)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Tabla {
+    public static void main(String[] args) {
+        int n = 7;
+        for (int i = 1; i &lt;= 5; i++) {
+            System.out.println(n + &quot; x &quot; + i + &quot; = &quot; + (n * i));
+        }
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>7 x 1 = 7
+7 x 2 = 14
+7 x 3 = 21
+7 x 4 = 28
+7 x 5 = 35</pre></div></figure><h3 class="seccion-titulo">Ejemplo interactivo: anatomía de un for</h3><article class="tarjeta tarjeta--lab" id="ej-for"><p>Cambia el inicio, la condición y el incremento. La tabla muestra cada vuelta: el valor de la variable de control, si la condición se cumple y lo que se imprime. Tus datos se guardan en este navegador.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;ini&quot;:&quot;1&quot;,&quot;op&quot;:&quot;&lt;=&quot;,&quot;lim&quot;:&quot;10&quot;,&quot;inc&quot;:&quot;3&quot;}">1 a 10 de 3 en 3</button><button type="button" class="chipx" data-carga="{&quot;ini&quot;:&quot;5&quot;,&quot;op&quot;:&quot;&gt;&quot;,&quot;lim&quot;:&quot;0&quot;,&quot;inc&quot;:&quot;-1&quot;}">Cuenta regresiva</button><button type="button" class="chipx" data-carga="{&quot;ini&quot;:&quot;10&quot;,&quot;op&quot;:&quot;&lt;&quot;,&quot;lim&quot;:&quot;5&quot;,&quot;inc&quot;:&quot;1&quot;}">Ninguna vuelta</button><button type="button" class="chipx" data-carga="{&quot;ini&quot;:&quot;1&quot;,&quot;op&quot;:&quot;!=&quot;,&quot;lim&quot;:&quot;10&quot;,&quot;inc&quot;:&quot;2&quot;}">¿Infinito?</button></div><form class="lab-form" novalidate><label for="ini" class="mx-ancho" style="--w:7ch">int i =<input id="ini" name="ini" type="number" value="1" autocomplete="off" spellcheck="false"></label><label for="op">condición i<select id="op" name="op"><option value="&lt;=">&lt;=</option><option value="&lt;">&lt;</option><option value="&gt;=">&gt;=</option><option value="&gt;">&gt;</option><option value="!=">!=</option></select></label><label for="lim" class="mx-ancho" style="--w:7ch">límite<input id="lim" name="lim" type="number" value="10" autocomplete="off" spellcheck="false"></label><label for="inc" class="mx-ancho" style="--w:7ch">i +=<input id="inc" name="inc" type="number" value="3" autocomplete="off" spellcheck="false"></label><button type="submit" class="btn-lab">Recorrer</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><pre class="mini-pre" id="for-code"></pre><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><figure class="code-card code-card--oscuro" id="cod-u3-23" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-23</span><span class="code-card__tit">SumaWhile.java (while con centinela)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>import java.util.Scanner;
+
+public class SumaWhile {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int suma = 0, cuenta = 0;
+        System.out.print(&quot;Número (0 para terminar): &quot;);
+        int x = sc.nextInt();
+        while (x != 0) {
+            suma = suma + x;
+            cuenta++;
+            System.out.print(&quot;Número (0 para terminar): &quot;);
+            x = sc.nextInt();
+        }
+        System.out.println(&quot;Datos: &quot; + cuenta + &quot;, suma: &quot; + suma);
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>Número (0 para terminar): 4
+Número (0 para terminar): 6
+Número (0 para terminar): 5
+Número (0 para terminar): 0
+Datos: 3, suma: 15</pre></div></figure><h3 class="seccion-titulo">Ejemplo interactivo: contador y acumulador en un while</h3><article class="tarjeta tarjeta--lab" id="ej-suma"><p>Escribe los números que teclearía la persona usuaria (el 0 final es el <b>centinela</b> que detiene el ciclo).</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;xs&quot;:&quot;4, 6, 5, 0&quot;}">4, 6, 5, 0</button><button type="button" class="chipx" data-carga="{&quot;xs&quot;:&quot;0&quot;}">Solo 0</button><button type="button" class="chipx" data-carga="{&quot;xs&quot;:&quot;10, -3, 8, 1, 0&quot;}">10, -3, 8, 1, 0</button></div><form class="lab-form" novalidate><label for="xs" class="mx-ancho" style="--w:18ch">Datos tecleados<input id="xs" name="xs" type="text" value="4, 6, 5, 0" autocomplete="off" spellcheck="false" inputmode="text"></label><button type="submit" class="btn-lab">Ejecutar prueba de escritorio</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="traza"><figure class="code-card code-card--oscuro" id="cod-u3-24" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-24</span><span class="code-card__tit">SumaWhile.java (prueba de escritorio)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>import java.util.Scanner;
+
+public class SumaWhile {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int suma = 0, cuenta = 0;
+        System.out.print(&quot;Número (0 para terminar): &quot;);
+        int x = sc.nextInt();
+        while (x != 0) {
+            suma = suma + x;
+            cuenta++;
+            System.out.print(&quot;Número (0 para terminar): &quot;);
+            x = sc.nextInt();
+        }
+        System.out.println(&quot;Datos: &quot; + cuenta + &quot;, suma: &quot; + suma);
+    }
+}</code></pre></figure><div class="traza-panel"><h4>Variables (memoria)</h4><div class="traza-vars"></div><h4>Consola</h4><pre class="traza-consola" aria-live="polite"></pre></div></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><figure class="code-card code-card--oscuro" id="cod-u3-25" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-25</span><span class="code-card__tit">Menu.java (do-while)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>import java.util.Scanner;
+
+public class Menu {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        int op;
+        do {
+            System.out.println(&quot;1. Saludar  2. Despedirse  0. Salir&quot;);
+            System.out.print(&quot;Opción: &quot;);
+            op = sc.nextInt();
+            if (op == 1) System.out.println(&quot;¡Hola!&quot;);
+            else if (op == 2) System.out.println(&quot;¡Hasta luego!&quot;);
+        } while (op != 0);
+        System.out.println(&quot;Fin del programa&quot;);
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>1. Saludar  2. Despedirse  0. Salir
+Opción: 1
+¡Hola!
+1. Saludar  2. Despedirse  0. Salir
+Opción: 2
+¡Hasta luego!
+1. Saludar  2. Despedirse  0. Salir
+Opción: 0
+Fin del programa</pre></div></figure><article class="tarjeta tarjeta--ctx"><h3>Extra clase: el Megaprocesador</h3><p>El programa sugiere revisar de nuevo el video del <b>Megaprocesador</b> (visto en la Unidad 2), entre los minutos 3:20 y 5:35, e identificar las estructuras de control que se plantean: cómo una computadora real repite instrucciones y toma decisiones con saltos condicionales.</p><p class="cita">Newbould, J. <a href="http://www.megaprocessor.com/" target="_blank" rel="noopener"><i>The Megaprocessor</i></a> (computadora construida con transistores discretos; videos explicativos).</p></article></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/for.html" target="_blank" rel="noopener">«The for Statement»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/nutsandbolts/while.html" target="_blank" rel="noopener">«The while and do-while Statements»</a>, <i>The Java Tutorials</i>.</li><li>Gosling, J. <i>et al.</i> <a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html" target="_blank" rel="noopener"><i>The Java Language Specification, Java SE 21 Edition</i></a>. Oracle, 2023.</li><li>Novara, P. <a href="https://pseint.sourceforge.net/" target="_blank" rel="noopener"><i>PSeInt</i></a> (intérprete de pseudocódigo en español, software libre).</li><li>Newbould, J. <a href="http://www.megaprocessor.com/" target="_blank" rel="noopener"><i>The Megaprocessor</i></a> (computadora construida con transistores discretos; videos explicativos).</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +111,9 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/java-eval.js"></script>
+  <script src="../../js/labs/cib1-u3.js"></script>
 </body>
 </html>

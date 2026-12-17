@@ -5,13 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3.1 Herencia y jerarquía de objetos · Cibernética y Computación II · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB2-U3-T01">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>3.1 Herencia y jerarquía de objetos</p>
+        <p class="tema-hero__sub" aria-label="De la superclase a la subclase">Superclase → subclase</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u3-01"><b>COD-U3-01</b> Persona.java (superclase)</a></li><li><a href="#cod-u3-02"><b>COD-U3-02</b> Estudiante.java (agrega atributo y método)</a></li><li><a href="#cod-u3-03"><b>COD-U3-03</b> Profesor.java (redefine presentarse)</a></li><li><a href="#cod-u3-04"><b>COD-U3-04</b> Escuela.java</a></li><li><a href="#cod-u3-05"><b>COD-U3-05</b> Cadena.java (prueba de escritorio)</a></li><li><a href="#cod-u3-06"><b>COD-U3-06</b> Envolturas.java (arreglo de Object)</a></li></ol></nav>
+<section class="leccion revela" id="a1" data-nav="Herencia" style="--c:#7B3FA0" aria-labelledby="apr-a1"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">1</span><div><h2 class="leccion__apr" id="apr-a1" data-aprendizaje="1">Aprendizaje 1</h2><small>Clase · subclase · this y super · atributos y métodos nuevos</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>Herencia</h3><p>Mecanismo por el que una clase (<b>subclase</b>, clase derivada o hija) se define a partir de otra (<b>superclase</b>, clase base o padre) con <code>extends</code>: recibe sus atributos y métodos y puede <b>agregar</b> nuevos o <b>redefinir</b> los heredados. Así se <b>reutiliza</b> código y se <b>especializa</b> el comportamiento.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html" target="_blank" rel="noopener">«Inheritance»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Jerarquía de clases</h3><p>Árbol que forman las clases relacionadas por herencia. En Java cada clase tiene <b>una sola</b> superclase directa (herencia simple) y todas descienden, directa o indirectamente, de <code>java.lang.Object</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html" target="_blank" rel="noopener">«Inheritance»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Relación «es un»</h3><p>La herencia modela la relación <b>es un</b>: un <code>Estudiante</code> <i>es una</i> <code>Persona</code>. Si la relación es <b>tiene un</b> (un grupo <i>tiene</i> alumnos), se usa composición o agregación, no herencia.</p><p class="cita">Booch, G. <i>et al.</i> (2007). <i>Object-Oriented Analysis and Design with Applications</i> (3.ª ed.), cap. 3 «Classes and Objects». Addison-Wesley.</p></article></div><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3><code>this</code></h3><p>Referencia al <b>objeto actual</b>. <code>this.nombre</code> distingue el atributo del parámetro con el mismo nombre; <code>this(…)</code> llama a otro constructor de la misma clase.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/thiskey.html" target="_blank" rel="noopener">«Using the this Keyword»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3><code>super</code></h3><p>Referencia a la parte heredada. <code>super(…)</code> llama al constructor de la superclase y debe ser la <b>primera</b> instrucción del constructor; si se omite, Java inserta <code>super()</code>. <code>super.metodo()</code> llama a la versión de la superclase.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/super.html" target="_blank" rel="noopener">«Using the Keyword super»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Lo que no se hereda</h3><p>Los <b>constructores</b> no se heredan (por eso cada subclase define los suyos). Los miembros <code>private</code> existen en el objeto, pero la subclase no puede usarlos directamente; <code>protected</code> sí permite el acceso desde subclases.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html" target="_blank" rel="noopener">«Inheritance»</a>, <i>The Java Tutorials</i>.</p></article></div><h3 class="seccion-titulo">Jerarquía en UML</h3><figure class="mx-figura"><svg class="mx-fig" viewBox="0 0 640 360" role="img" aria-label="Diagrama de clases: Object, Persona, Estudiante y Profesor" id="uml-her"></svg><figcaption class="mx-nota">La flecha con triángulo hueco apunta a la superclase. <code>#</code> indica <code>protected</code>.</figcaption></figure><figure class="code-card code-card--oscuro" id="cod-u3-01" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-01</span><span class="code-card__tit">Persona.java (superclase)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Persona {
+    protected String nombre;
+    protected int edad;
+
+    public Persona(String nombre, int edad) {
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+
+    public String presentarse() {
+        return &quot;Soy &quot; + nombre + &quot;, tengo &quot; + edad + &quot; años&quot;;
+    }
+}</code></pre></figure><figure class="code-card code-card--oscuro" id="cod-u3-02" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-02</span><span class="code-card__tit">Estudiante.java (agrega atributo y método)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Estudiante extends Persona {
+    private String cuenta;
+
+    public Estudiante(String nombre, int edad, String cuenta) {
+        super(nombre, edad);       // constructor de Persona
+        this.cuenta = cuenta;      // atributo nuevo
+    }
+
+    public String getCuenta() {    // método nuevo
+        return cuenta;
+    }
+}</code></pre></figure><figure class="code-card code-card--oscuro" id="cod-u3-03" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-03</span><span class="code-card__tit">Profesor.java (redefine presentarse)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Profesor extends Persona {
+    private String materia;
+
+    public Profesor(String nombre, int edad, String materia) {
+        super(nombre, edad);
+        this.materia = materia;
+    }
+
+    @Override
+    public String presentarse() {
+        return super.presentarse() + &quot; y doy &quot; + materia;
+    }
+}</code></pre></figure><figure class="code-card code-card--oscuro" id="cod-u3-04" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-04</span><span class="code-card__tit">Escuela.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Escuela {
+    public static void main(String[] args) {
+        Estudiante e = new Estudiante(&quot;Ana&quot;, 16, &quot;323001234&quot;);
+        Profesor p = new Profesor(&quot;Elena&quot;, 41, &quot;Cibernética&quot;);
+        System.out.println(e.presentarse());
+        System.out.println(&quot;Cuenta: &quot; + e.getCuenta());
+        System.out.println(p.presentarse());
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>Soy Ana, tengo 16 años
+Cuenta: 323001234
+Soy Elena, tengo 41 años y doy Cibernética</pre></div></figure><h3 class="seccion-titulo">Ejemplo interactivo: la cadena de constructores</h3><article class="tarjeta tarjeta--lab" id="ej-ctor"><p>Cambia los datos del estudiante. La prueba de escritorio muestra que <code>new Estudiante(…)</code> ejecuta primero el constructor de <code>Persona</code> (y antes el de <code>Object</code>) y después el suyo.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;n&quot;:&quot;Ana&quot;,&quot;e&quot;:&quot;16&quot;,&quot;c&quot;:&quot;323001234&quot;}">Ana</button><button type="button" class="chipx" data-carga="{&quot;n&quot;:&quot;Luis&quot;,&quot;e&quot;:&quot;17&quot;,&quot;c&quot;:&quot;323004567&quot;}">Luis</button></div><form class="lab-form" novalidate><label for="n" class="mx-ancho" style="--w:10ch">nombre<input id="n" name="n" type="text" value="Ana" autocomplete="off" spellcheck="false" inputmode="text"></label><label for="e" class="mx-ancho" style="--w:6ch">edad<input id="e" name="e" type="number" value="16" autocomplete="off" spellcheck="false"></label><label for="c" class="mx-ancho" style="--w:12ch">cuenta<input id="c" name="c" type="text" value="323001234" autocomplete="off" spellcheck="false" inputmode="text"></label><button type="submit" class="btn-lab">Ejecutar prueba de escritorio</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="traza"><figure class="code-card code-card--oscuro" id="cod-u3-05" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-05</span><span class="code-card__tit">Cadena.java (prueba de escritorio)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>class Persona {
+    protected String nombre;
+    protected int edad;
+
+    Persona(String nombre, int edad) {
+        super();                   // Object()
+        this.nombre = nombre;
+        this.edad = edad;
+    }
+}
+
+class Estudiante extends Persona {
+    private String cuenta;
+
+    Estudiante(String nombre, int edad, String cuenta) {
+        super(nombre, edad);
+        this.cuenta = cuenta;
+    }
+}
+
+public class Cadena {
+    public static void main(String[] args) {
+        Estudiante e = new Estudiante(&quot;Ana&quot;, 16, &quot;323001234&quot;);
+        System.out.println(e.nombre + &quot; (&quot; + e.edad + &quot;)&quot;);
+    }
+}</code></pre></figure><div class="traza-panel"><h4>Variables (memoria)</h4><div class="traza-vars"></div><h4>Consola</h4><pre class="traza-consola" aria-live="polite"></pre></div></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><h3 class="seccion-titulo">Ejemplo interactivo: ¿dónde está el método?</h3><article class="tarjeta tarjeta--lab" id="ej-busca"><p>Elige un objeto y un mensaje. Java busca el método en la clase del objeto y, si no lo encuentra, sube por la jerarquía hasta <code>Object</code>. Tus datos se guardan en este navegador.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;o&quot;:&quot;e&quot;,&quot;m&quot;:&quot;presentarse()&quot;}">e.presentarse()</button><button type="button" class="chipx" data-carga="{&quot;o&quot;:&quot;p&quot;,&quot;m&quot;:&quot;presentarse()&quot;}">p.presentarse()</button><button type="button" class="chipx" data-carga="{&quot;o&quot;:&quot;p&quot;,&quot;m&quot;:&quot;getCuenta()&quot;}">p.getCuenta()</button><button type="button" class="chipx" data-carga="{&quot;o&quot;:&quot;e&quot;,&quot;m&quot;:&quot;getClass()&quot;}">e.getClass()</button></div><form class="lab-form" novalidate><label for="o">Objeto<select id="o" name="o"><option value="e">e : Estudiante</option><option value="p">p : Profesor</option><option value="q">q : Persona</option></select></label><label for="m">Mensaje<select id="m" name="m"><option value="presentarse()">presentarse()</option><option value="getCuenta()">getCuenta()</option><option value="toString()">toString()</option><option value="getClass()">getClass()</option></select></label><button type="submit" class="btn-lab">Buscar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="cadena" aria-live="polite"></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><h3 class="seccion-titulo">Object y las clases envolventes</h3><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>La clase <code>Object</code></h3><p>Raíz de la jerarquía. Todos los objetos heredan sus métodos, entre ellos <code>toString()</code>, <code>equals(Object)</code>, <code>hashCode()</code> y <code>getClass()</code>. Por eso cualquier objeto puede imprimirse o preguntar su clase.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/objectclass.html" target="_blank" rel="noopener">«Object as a Superclass»</a>, <i>The Java Tutorials</i>. Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" target="_blank" rel="noopener">«Class Object»</a>, <i>Java SE 21 API</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Clases envolventes (wrappers)</h3><p>Cada tipo primitivo tiene una clase que lo «envuelve» como objeto: <code>Integer</code> (int), <code>Double</code> (double), <code>Float</code> (float), <code>Boolean</code> (boolean), <code>Character</code> (char), etc. Los primitivos guardan el valor directamente; las envolventes son objetos y descienden de <code>Object</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/data/numberclasses.html" target="_blank" rel="noopener">«The Numbers Classes»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Autoboxing y unboxing</h3><p>Java convierte automáticamente <code>int → Integer</code> (autoboxing) e <code>Integer → int</code> (unboxing). El constructor <code>new Integer(5)</code> que aparece en textos antiguos está <b>obsoleto</b> desde Java 9; se usa <code>Integer.valueOf(5)</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html" target="_blank" rel="noopener">«Autoboxing and Unboxing»</a>, <i>The Java Tutorials</i>.</p></article></div><figure class="code-card code-card--oscuro" id="cod-u3-06" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-06</span><span class="code-card__tit">Envolturas.java (arreglo de Object)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Envolturas {
+    public static void main(String[] args) {
+        Integer a = Integer.valueOf(5);
+        Double d = 2.5;                 // autoboxing: double → Double
+        int b = a + 1;                  // unboxing: Integer → int
+        Object[] cosas = {a, d, &quot;hola&quot;, Boolean.TRUE};
+        for (Object o : cosas) {
+            System.out.println(o.getClass().getName() + &quot; &quot; + o);
+        }
+        System.out.println(b);
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>java.lang.Integer 5
+java.lang.Double 2.5
+java.lang.String hola
+java.lang.Boolean true
+6</pre></div></figure><p class="mx-nota">Un arreglo de <code>Object</code> puede guardar <b>cualquier</b> objeto, porque todos «son un» <code>Object</code>. <code>getClass().getName()</code> revela la clase real de cada elemento.</p><article class="tarjeta tarjeta--ctx"><h3>Extiende tus clases (sugerencia del programa)</h3><p>A partir de clases del semestre: crea <code>Figura3D</code> a partir de una figura 2D agregando la altura y el cálculo del volumen; agrega a <code>Estadistica</code> una subclase con la desviación estándar que aproveche el promedio ya calculado.</p></article><details class="intenta" id="act-esun"><summary>Actividad: Inténtalo tú mismo</summary><div class="intenta__cuerpo"><p>¿Herencia («es un») o composición («tiene un»)?</p><div id="esun-lista"></div><button type="button" class="btn-lab" id="esun-rev">Revisar</button><p class="lab-msg" id="esun-msg" role="alert"></p></div></details></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/subclasses.html" target="_blank" rel="noopener">«Inheritance»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/super.html" target="_blank" rel="noopener">«Using the Keyword super»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/objectclass.html" target="_blank" rel="noopener">«Object as a Superclass»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/data/autoboxing.html" target="_blank" rel="noopener">«Autoboxing and Unboxing»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" target="_blank" rel="noopener">«Class Object»</a>, <i>Java SE 21 API</i>.</li><li>Booch, G. <i>et al.</i> (2007). <i>Object-Oriented Analysis and Design with Applications</i> (3.ª ed.), cap. 3 «Classes and Objects». Addison-Wesley.</li><li>Object Management Group. <a href="https://www.omg.org/spec/UML/2.5.1" target="_blank" rel="noopener"><i>Unified Modeling Language (UML), versión 2.5.1</i></a>, 2017.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +126,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/cib2-u3.js"></script>
 </body>
 </html>

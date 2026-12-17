@@ -5,13 +5,153 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>3.3 Polimorfismo, sobreescritura y clases abstractas · Cibernética y Computación II · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB2-U3-T03">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>3.3 Polimorfismo, sobreescritura y clases abstractas</p>
+        <p class="tema-hero__sub" aria-label="Clases abstractas, interfaces y sobrescritura">abstract · interface · @Override</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u3-12"><b>COD-U3-12</b> Funcion.java (clase abstracta)</a></li><li><a href="#cod-u3-13"><b>COD-U3-13</b> Cuadrado.java (clase de implementación)</a></li><li><a href="#cod-u3-14"><b>COD-U3-14</b> PruebaFuncion.java (clase aparte y clase anónima)</a></li><li><a href="#cod-u3-15"><b>COD-U3-15</b> Principal.java (clase anidada)</a></li><li><a href="#cod-u3-16"><b>COD-U3-16</b> Evaluable.java y Recta.java</a></li><li><a href="#cod-u3-17"><b>COD-U3-17</b> Imc.java, ImcAdulto.java e ImcAdolescente.java</a></li><li><a href="#cod-u3-18"><b>COD-U3-18</b> PruebaImc.java</a></li></ol></nav>
+<section class="leccion revela" id="a3" data-nav="Abstracción" style="--c:#00838F" aria-labelledby="apr-a3"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">3</span><div><h2 class="leccion__apr" id="apr-a3" data-aprendizaje="3">Aprendizaje 3</h2><small>Sobrescritura · super y this · clases abstractas · interfaces · implementación</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>Método y clase abstractos</h3><p>Un método <code>abstract</code> se declara <b>sin cuerpo</b>; obliga a las subclases a implementarlo. Una clase con algún método abstracto debe declararse <code>abstract</code> y <b>no puede instanciarse</b> con <code>new</code>, aunque sí tener atributos, constructores y métodos completos.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html" target="_blank" rel="noopener">«Abstract Methods and Classes»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Interfaz</h3><p>Tipo que declara un <b>contrato</b>: métodos que una clase promete tener (por omisión <code>public abstract</code>). Se declara con <code>interface</code> y una clase la cumple con <code>implements</code>. Una clase puede implementar <b>varias</b> interfaces, pero heredar de una sola clase.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html" target="_blank" rel="noopener">«Defining an Interface»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Clase de implementación</h3><p>Clase concreta que da cuerpo a los métodos abstractos de su superclase o de la interfaz que implementa. Puede escribirse como clase aparte, como clase <b>anidada</b> dentro de otra o como clase <b>anónima</b> en el punto donde se usa.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html" target="_blank" rel="noopener">«Nested Classes»</a>, <i>The Java Tutorials</i>. Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/anonymousclasses.html" target="_blank" rel="noopener">«Anonymous Classes»</a>, <i>The Java Tutorials</i>.</p></article></div><article class="tarjeta tarjeta--ctx"><h3>Una idea del programa: f(x) intercambiable</h3><p>El algoritmo para <b>tabular</b> una función o aproximar su integral con una <b>suma de Riemann</b> es el mismo para cualquier f(x); lo único que cambia es f(x). Por eso f(x) se declara abstracta y cada subclase la define.</p><p>Suma de Riemann por la izquierda con n rectángulos de ancho <span data-tex="h=\frac{b-a}{n}"></span>:</p><div data-tex="\int_a^b f(x)\,dx\approx h\sum_{i=0}^{n-1} f(a+ih)" data-display></div><p class="cita">Stewart, J. (2012). <i>Cálculo de una variable: trascendentes tempranas</i> (7.ª ed.), sec. 5.1 «Áreas y distancias». Cengage.</p></article><figure class="code-card code-card--oscuro" id="cod-u3-12" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-12</span><span class="code-card__tit">Funcion.java (clase abstracta)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public abstract class Funcion {
+    public abstract double f(double x);      // cada subclase la define
+
+    public void tabular(double a, double b, int n) {
+        double h = (b - a) / n;
+        for (int i = 0; i &lt;= n; i++) {
+            double x = a + i * h;
+            System.out.println(x + &quot;\t&quot; + f(x));
+        }
+    }
+
+    public double riemann(double a, double b, int n) {
+        double h = (b - a) / n, suma = 0;
+        for (int i = 0; i &lt; n; i++) {
+            suma += f(a + i * h);            // extremo izquierdo
+        }
+        return suma * h;
+    }
+}</code></pre></figure><figure class="code-card code-card--oscuro" id="cod-u3-13" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-13</span><span class="code-card__tit">Cuadrado.java (clase de implementación)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Cuadrado extends Funcion {
+    @Override
+    public double f(double x) {
+        return x * x;
+    }
+}</code></pre></figure><figure class="code-card code-card--oscuro" id="cod-u3-14" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-14</span><span class="code-card__tit">PruebaFuncion.java (clase aparte y clase anónima)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class PruebaFuncion {
+    public static void main(String[] args) {
+        Funcion q = new Cuadrado();              // clase aparte
+        q.tabular(0, 2, 4);
+        System.out.println(&quot;x² en [0, 2], n = 4: &quot; + q.riemann(0, 2, 4));
+
+        Funcion lin = new Funcion() {            // clase anónima
+            @Override
+            public double f(double x) {
+                return 2 * x + 1;
+            }
+        };
+        System.out.println(&quot;2x + 1 en [0, 1], n = 4: &quot; + lin.riemann(0, 1, 4));
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>0.0	0.0
+0.5	0.25
+1.0	1.0
+1.5	2.25
+2.0	4.0
+x² en [0, 2], n = 4: 1.75
+2x + 1 en [0, 1], n = 4: 1.75</pre></div></figure><p class="mx-nota">Las integrales exactas son <span data-tex="\int_0^2 x^2\,dx=\frac{8}{3}"></span> y <span data-tex="\int_0^1 (2x+1)\,dx=2"></span>: con extremos izquierdos en funciones crecientes la suma queda <b>por debajo</b>; al aumentar n se acerca al valor exacto.</p><figure class="code-card code-card--oscuro" id="cod-u3-15" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-15</span><span class="code-card__tit">Principal.java (clase anidada)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Principal {
+    static class Cubo extends Funcion {          // clase anidada (contenida)
+        @Override
+        public double f(double x) {
+            return x * x * x;
+        }
+    }
+
+    public static void main(String[] args) {
+        Funcion c = new Cubo();
+        System.out.println(c.riemann(0, 1, 2));
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>0.0625</pre></div></figure><h3 class="seccion-titulo">Ejemplo interactivo: la misma suma de Riemann para otra f(x)</h3><article class="tarjeta tarjeta--lab" id="ej-rie"><p>Elige la subclase (la f(x)), el intervalo y el número de rectángulos. El método <code>riemann</code> heredado no cambia; los pasos acumulan cada <span data-tex="f(a+ih)"></span>. Tus datos se guardan en este navegador.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;f&quot;:&quot;cuad&quot;,&quot;a&quot;:&quot;0&quot;,&quot;b&quot;:&quot;2&quot;,&quot;n&quot;:&quot;4&quot;}">x², n = 4</button><button type="button" class="chipx" data-carga="{&quot;f&quot;:&quot;cuad&quot;,&quot;a&quot;:&quot;0&quot;,&quot;b&quot;:&quot;2&quot;,&quot;n&quot;:&quot;20&quot;}">x², n = 20</button><button type="button" class="chipx" data-carga="{&quot;f&quot;:&quot;lin&quot;,&quot;a&quot;:&quot;0&quot;,&quot;b&quot;:&quot;1&quot;,&quot;n&quot;:&quot;4&quot;}">2x + 1</button><button type="button" class="chipx" data-carga="{&quot;f&quot;:&quot;inv&quot;,&quot;a&quot;:&quot;1&quot;,&quot;b&quot;:&quot;2&quot;,&quot;n&quot;:&quot;8&quot;}">1/x en [1, 2]</button></div><form class="lab-form" novalidate><label for="f">Subclase<select id="f" name="f"><option value="cuad">Cuadrado: x * x</option><option value="lin">anónima: 2 * x + 1</option><option value="cubo">Cubo: x * x * x</option><option value="inv">Inversa: 1 / x</option></select></label><label for="a" class="mx-ancho" style="--w:6ch">a<input id="a" name="a" type="number" value="0" autocomplete="off" spellcheck="false" step="any"></label><label for="b" class="mx-ancho" style="--w:6ch">b<input id="b" name="b" type="number" value="2" autocomplete="off" spellcheck="false" step="any"></label><label for="n" class="mx-ancho" style="--w:6ch">n<input id="n" name="n" type="number" value="4" autocomplete="off" spellcheck="false"></label><button type="submit" class="btn-lab">Calcular</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><figure class="mx-figura"><svg class="mx-fig" viewBox="0 0 640 320" role="img" aria-label="Gráfica de f(x) con los rectángulos de la suma de Riemann" id="rie-svg"></svg></figure><pre class="traza-consola" id="rie-out" aria-live="polite"></pre><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><h3 class="seccion-titulo">Interfaz y clase de implementación</h3><figure class="code-card code-card--oscuro" id="cod-u3-16" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-16</span><span class="code-card__tit">Evaluable.java y Recta.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public interface Evaluable {
+    double f(double x);                          // public y abstract implícitos
+}
+
+public class Recta implements Evaluable {        // clase de implementación
+    private double m, b;
+
+    public Recta(double m, double b) {
+        this.m = m;
+        this.b = b;
+    }
+
+    @Override
+    public double f(double x) {
+        return m * x + b;
+    }
+}</code></pre></figure><p class="mx-nota">Con <code>Evaluable r = new Recta(2, 1);</code>, la llamada <code>r.f(3)</code> devuelve <code>7.0</code>. La variable tiene el tipo de la interfaz; el objeto es de la clase que la implementa.</p><h3 class="seccion-titulo">Especializar la interpretación del IMC (extra clase del programa)</h3><p>La fórmula del IMC es común; la interpretación cambia según la población. La OMS clasifica a los adultos con puntos de corte fijos y a las personas de 5 a 19 años con la <b>puntuación z del IMC para la edad</b> (sobrepeso: más de 1 desviación estándar sobre la mediana; obesidad: más de 2; delgadez: menos de −2).</p><figure class="code-card code-card--oscuro" id="cod-u3-17" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-17</span><span class="code-card__tit">Imc.java, ImcAdulto.java e ImcAdolescente.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public abstract class Imc {
+    protected double peso, estatura;
+
+    public Imc(double peso, double estatura) {
+        this.peso = peso;
+        this.estatura = estatura;
+    }
+
+    public double calcular() {
+        return peso / (estatura * estatura);
+    }
+
+    public abstract String interpretar();
+}
+
+public class ImcAdulto extends Imc {
+    public ImcAdulto(double peso, double estatura) {
+        super(peso, estatura);
+    }
+
+    @Override
+    public String interpretar() {
+        double imc = calcular();
+        if (imc &lt; 18.5) return &quot;Bajo peso&quot;;
+        else if (imc &lt; 25) return &quot;Peso normal&quot;;
+        else if (imc &lt; 30) return &quot;Sobrepeso&quot;;
+        else return &quot;Obesidad&quot;;
+    }
+}
+
+public class ImcAdolescente extends Imc {
+    private double z;    // puntuación z del IMC para la edad (OMS, 5 a 19 años)
+
+    public ImcAdolescente(double peso, double estatura, double z) {
+        super(peso, estatura);
+        this.z = z;
+    }
+
+    @Override
+    public String interpretar() {
+        if (z &lt; -2) return &quot;Delgadez&quot;;
+        else if (z &lt;= 1) return &quot;Normal&quot;;
+        else if (z &lt;= 2) return &quot;Sobrepeso&quot;;
+        else return &quot;Obesidad&quot;;
+    }
+}</code></pre></figure><figure class="code-card code-card--oscuro" id="cod-u3-18" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-18</span><span class="code-card__tit">PruebaImc.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class PruebaImc {
+    public static void main(String[] args) {
+        Imc[] casos = { new ImcAdulto(70, 1.75), new ImcAdolescente(60, 1.65, 1.4) };
+        for (Imc c : casos) {
+            System.out.println(c.getClass().getSimpleName() + &quot;: &quot; + c.interpretar());
+        }
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>ImcAdulto: Peso normal
+ImcAdolescente: Sobrepeso</pre></div></figure><details class="intenta" id="act-comp"><summary>Actividad: Inténtalo tú mismo</summary><div class="intenta__cuerpo"><p>¿Compila o no compila?</p><div id="comp-lista"></div><button type="button" class="btn-lab" id="comp-rev">Revisar</button><p class="lab-msg" id="comp-msg" role="alert"></p></div></details></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/abstract.html" target="_blank" rel="noopener">«Abstract Methods and Classes»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/createinterface.html" target="_blank" rel="noopener">«Defining an Interface»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/nested.html" target="_blank" rel="noopener">«Nested Classes»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/anonymousclasses.html" target="_blank" rel="noopener">«Anonymous Classes»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/IandI/override.html" target="_blank" rel="noopener">«Overriding and Hiding Methods»</a>, <i>The Java Tutorials</i>.</li><li>Organización Mundial de la Salud. <a href="https://www.who.int/es/news-room/fact-sheets/detail/obesity-and-overweight" target="_blank" rel="noopener">«Obesidad y sobrepeso»</a> (nota descriptiva).</li><li>Stewart, J. (2012). <i>Cálculo de una variable: trascendentes tempranas</i> (7.ª ed.). Cengage.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +165,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/cib2-u3.js"></script>
 </body>
 </html>

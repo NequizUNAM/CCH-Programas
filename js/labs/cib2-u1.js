@@ -1,0 +1,204 @@
+/* LABORATORIOS · Cibernética y Computación II · Unidad 1 (1.1 a 1.5). Programación orientada a objetos con Java:
+   clases y objetos, UML (clase, objetos, secuencia), generación de código, colaboración y métodos. */
+(function () {
+  'use strict';
+  var X = window.MX, C = window.CIB, $ = X.$, $$ = X.$$, esc = X.esc, R = X.R, M = X.M, MD = X.MD;
+  var banco = function (gens) { X.banco('#banco-ejercicios', gens, { color: '#7B3FA0' }); };
+  var code = function (s) { return '<code>' + esc(s) + '</code>'; };
+  var num = function (s) { var v = parseFloat(String(s).replace(',', '.')); return isFinite(v) ? v : NaN; };
+  var jstr = function (s) { return '"' + String(s).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"'; };
+
+  /* ================= 1.1 ================= */
+  C.pagina('CIB2-U1-T01', function () {
+    X.ejemplo({
+      raiz: '#ej-obj', id: 'CIB2-U1-T01-obj', propuesta: { var: 'a', nombre: 'Ana', prom: '8.7' },
+      validar: function (d) { if (!/^[a-zA-Z_]\w*$/.test(d.var)) return 'El nombre de la variable debe empezar con letra y no llevar espacios.'; if (!String(d.nombre).trim()) return 'Escribe un nombre.'; var p = num(d.prom); return p >= 0 && p <= 10 ? null : 'El promedio va de 0 a 10.'; },
+      preparar: function (d) { return { v: d.var, n: String(d.nombre).trim(), p: num(d.prom), ref: '@' + (0x1b6d3586 + d.nombre.length * 4099 + Math.round(num(d.prom) * 97)).toString(16) }; },
+      resumen: function (o) { return code('Alumno ' + o.v + ' = new Alumno(' + jstr(o.n) + ', ' + C.jd(o.p) + ');') + ' → ' + o.v + '.esRegular() es <b>' + (o.p >= 6) + '</b>'; },
+      pasos: function (o) {
+        return [
+          ['1. Clase', 'La clase <code>Alumno</code> describe a todos los alumnos: atributos <code>nombre</code> y <code>promedio</code>, métodos <code>getNombre()</code> y <code>esRegular()</code>.'],
+          ['2. new reserva memoria', '<code>new Alumno(…)</code> crea un objeto nuevo con sus atributos en valores por omisión (<code>null</code> y <code>0.0</code>).'],
+          ['3. Constructor', 'Se ejecuta el constructor: <code>this.nombre = ' + esc(jstr(o.n)) + '</code>, <code>this.promedio = ' + C.jd(o.p) + '</code>.'],
+          ['4. Referencia', 'La variable <code>' + esc(o.v) + '</code> guarda la <b>referencia</b> al objeto (su identidad), no el objeto mismo.'],
+          ['5. Mensaje', code(o.v + '.esRegular()') + ' evalúa ' + code(C.jd(o.p) + ' >= 6') + ' → <b>' + (o.p >= 6) + '</b>.']
+        ];
+      },
+      dibujar: function (o, i, raiz) {
+        var svg = $('svg', raiz), cl = [{ nombre: 'Alumno', x: 20, y: 30, atributos: ['-nombre: String', '-promedio: double'], metodos: ['+Alumno(nombre: String, promedio: double)', '+getNombre(): String', '+esRegular(): boolean'] }];
+        if (i < 0 || i >= 1) cl.push({ nombre: o.v + ' : Alumno', objeto: true, x: 420, y: 40, atributos: i === 1 ? ['nombre = null', 'promedio = 0.0'] : ['nombre = "' + o.n + '"', 'promedio = ' + C.jd(o.p)] });
+        C.uml(svg, cl, cl.length > 1 ? [{ de: o.v + ' : Alumno', a: 'Alumno', tipo: 'instancia', et: '«instanceOf»' }] : []);
+      }
+    });
+    C.clasificar('#princ-lista', [
+      ['Una clase Alumno guarda solo nombre, cuenta y promedio, aunque una persona tiene muchas más características.', 'Abstracción'],
+      ['El atributo saldo es private y solo cambia con depositar() y retirar().', 'Encapsulamiento'],
+      ['Estudiante y Profesor reciben nombre y edad de la clase Persona.', 'Herencia'],
+      ['El método area() se llama igual en Circulo y en Rectangulo, pero cada uno calcula distinto.', 'Polimorfismo'],
+      ['Un control remoto ofrece botones y oculta sus circuitos internos.', 'Encapsulamiento']
+    ], ['Abstracción', 'Encapsulamiento', 'Herencia', 'Polimorfismo'], '#princ-rev', '#princ-msg');
+    var gO = function () {
+      var L = ['Alumno a = new Alumno("Ana", 9);'], objs = 1, vars = ['a'], alias = {};
+      for (var k = 0; k < 3; k++) { var v = 'bcd'[k]; if (Math.random() < 0.5) { var src = R.pick(vars); L.push('Alumno ' + v + ' = ' + src + ';'); alias[v] = alias[src] || src; } else { L.push('Alumno ' + v + ' = new Alumno("X' + k + '", 7);'); objs++; alias[v] = v; } vars.push(v); }
+      alias.a = 'a'; var p = R.pick(vars.slice(1)), q = R.pick(vars.filter(function (x) { return x !== p; })), igual = alias[p] === alias[q];
+      return { enun: '¿Cuántos objetos Alumno se crean y qué imprime <code>' + p + ' == ' + q + '</code>?' + C.pre(L.join('\n')), campos: [{ et: 'Objetos', v: objs }, { et: p + ' == ' + q + ' (true/false)', texto: [String(igual)] }], resp: [['Regla', 'Solo <code>new</code> crea objetos; asignar una variable a otra copia la <b>referencia</b> (ambas apuntan al mismo objeto).'], ['Conteo', objs + ' llamada' + (objs > 1 ? 's' : '') + ' a new.'], ['Comparación', '<code>==</code> compara referencias: ' + igual + '.']], tag: 'objetos' };
+    };
+    var gC = C.preg([
+      { p: 'Los atributos de un objeto representan su…', ok: 'estado', no: ['comportamiento', 'identidad', 'paquete'], r: 'Estado = valores de los atributos; comportamiento = métodos.' },
+      { p: 'La palabra que crea un objeto en Java es…', ok: '<code>new</code>', no: ['<code>class</code>', '<code>this</code>', '<code>create</code>'], r: '<code>new</code> reserva memoria y llama al constructor.' },
+      { p: 'La instrucción <code>package escuela;</code> indica…', ok: 'el paquete al que pertenece la clase', no: ['que se importa la clase escuela', 'el nombre del objeto', 'el método principal'], r: 'Un paquete agrupa clases relacionadas.' },
+      { p: 'Ocultar los atributos con private y ofrecer métodos públicos es…', ok: 'encapsulamiento', no: ['herencia', 'polimorfismo', 'abstracción'], r: 'Protege el estado del objeto.' },
+      { p: 'Dos objetos con los mismos datos…', ok: 'siguen siendo objetos distintos (identidad diferente)', no: ['son el mismo objeto', 'no pueden existir', 'comparten sus atributos'], r: 'La identidad no depende del estado.' }
+    ], 'conceptos');
+    banco([gO, gC]);
+  });
+
+  /* ================= 1.2 ================= */
+  C.pagina('CIB2-U1-T02', function () {
+    var VIS = { '+': 'public', '-': 'private', '#': 'protected', '~': 'paquete (sin modificador)' };
+    var partes = function (s) { return String(s || '').split(';').map(function (x) { return x.trim(); }).filter(Boolean); };
+    X.ejemplo({
+      raiz: '#ej-uml', id: 'CIB2-U1-T02-uml', propuesta: { nom: 'Libro', at: '-titulo: String; -paginas: int; -prestado: boolean', me: '+Libro(titulo: String, paginas: int); +getTitulo(): String; +prestar(): void; +estaPrestado(): boolean; +contarLibros(): int_' },
+      validar: function (d) { if (!/^[A-ZÁÉÍÓÚÑ]\w*$/.test(String(d.nom).trim())) return 'El nombre de la clase empieza con mayúscula y no lleva espacios.'; var mal = partes(d.at).concat(partes(d.me)).filter(function (x) { return !/^[+\-#~]/.test(x); }); return mal.length ? 'Cada elemento empieza con su visibilidad (+, -, # o ~): «' + mal[0] + '».' : null; },
+      preparar: function (d) { return { n: String(d.nom).trim(), at: partes(d.at), me: partes(d.me) }; },
+      resumen: function (c) { return 'Clase <b>' + esc(c.n) + '</b>: ' + c.at.length + ' atributos y ' + c.me.length + ' métodos.'; },
+      pasos: function (c) {
+        var L = [['Nombre', 'Primer compartimento: <b>' + esc(c.n) + '</b> (sustantivo en singular, con mayúscula inicial).']];
+        c.at.forEach(function (a) { var m = /^([+\-#~])\s*(\w+)\s*:\s*(.+)$/.exec(a); L.push(['Atributo', code(a) + (m ? ' → visibilidad <b>' + VIS[m[1]] + '</b>, nombre <code>' + m[2] + '</code>, tipo <code>' + esc(m[3]) + '</code>. En Java: <code>' + (m[1] === '~' ? '' : VIS[m[1]] + ' ') + esc(m[3]) + ' ' + m[2] + ';</code>' : '')]); });
+        c.me.forEach(function (a) { var st = /_$/.test(a), s = a.replace(/_$/, ''), m = /^([+\-#~])\s*(\w+)\s*\(([^)]*)\)\s*(?::\s*(.+))?$/.exec(s); L.push(['Método' + (st ? ' estático' : ''), code(s) + (m ? ' → <b>' + VIS[m[1]] + '</b>' + (st ? ', <b>static</b> (subrayado)' : '') + (m[2] === c.n ? ', es el <b>constructor</b> (mismo nombre que la clase, sin retorno)' : ', devuelve <code>' + esc(m[4] || 'void') + '</code>') : '')]); });
+        return L;
+      },
+      dibujar: function (c, i, raiz) { C.uml($('svg', raiz), [{ nombre: c.n, x: 20, y: 20, atributos: c.at, metodos: c.me }], []); }
+    });
+    C.clasificar('#vis-lista', [
+      ['<code>private String nombre;</code>', '-nombre: String'], ['<code>public int getEdad()</code>', '+getEdad(): int'], ['<code>protected double saldo;</code>', '#saldo: double'], ['<code>public static int contar()</code>', '+contar(): int (subrayado)'], ['<code>void calcular()</code>', '~calcular(): void']
+    ], ['-nombre: String', '+getEdad(): int', '#saldo: double', '+contar(): int (subrayado)', '~calcular(): void'], '#vis-rev', '#vis-msg');
+    var D = [['-', 'private'], ['+', 'public'], ['#', 'protected']], TY = ['int', 'double', 'String', 'boolean'], NM = ['edad', 'precio', 'nombre', 'activo', 'total', 'clave'];
+    var gV = function () { var v = R.pick(D), t = R.pick(TY), n = R.pick(NM), ok = v[1] + ' ' + t + ' ' + n + ';'; return X.opcion('¿Qué declaración de Java corresponde al atributo UML <code>' + esc(v[0] + n + ': ' + t) + '</code>?', code(ok), D.filter(function (x) { return x !== v; }).map(function (x) { return code(x[1] + ' ' + t + ' ' + n + ';'); }).concat([code(t + ' ' + v[1] + ' ' + n + ';')]), [['Visibilidad', '<code>' + v[0] + '</code> = ' + v[1] + '.'], ['Orden en Java', 'modificador · tipo · nombre.']], { tag: 'visibilidad' }); };
+    var gU = C.preg([
+      { p: 'En un diagrama de objetos, la identificación <code>a : Alumno</code> se escribe…', ok: 'subrayada', no: ['en cursiva', 'entre comillas', 'en mayúsculas'], r: 'Las instancias se subrayan en UML.' },
+      { p: 'Un método abstracto se representa en UML…', ok: 'en cursiva', no: ['subrayado', 'con #', 'con un rombo'], r: 'Abstracto: cursiva; estático: subrayado.' },
+      { p: '¿Qué organización publica la especificación de UML?', ok: 'Object Management Group (OMG)', no: ['Oracle', 'ISO 5807', 'IEEE 754'], r: 'UML 2.5.1 (2017) es de la OMG.' },
+      { p: 'Un atributo sin modificador en Java es visible…', ok: 'solo dentro del mismo paquete', no: ['en todas partes', 'solo en la clase', 'solo en las subclases'], r: 'En UML se indica con ~.' },
+      { p: 'El tercer compartimento de un diagrama de clase contiene…', ok: 'los métodos', no: ['los atributos', 'el nombre', 'los objetos'], r: 'Nombre · atributos · métodos.' }
+    ], 'UML');
+    banco([gV, gU]);
+  });
+
+  /* ================= 1.3 ================= */
+  C.pagina('CIB2-U1-T03', function () {
+    C.uml($('#uml-rect'), [{ nombre: 'Rectangulo', x: 20, y: 20, atributos: ['-base: double', '-altura: double'], metodos: ['+Rectangulo()', '+Rectangulo(base: double, altura: double)', '+getBase(): double', '+getAltura(): double', '+setBase(base: double): void', '+setAltura(altura: double): void', '+area(): double', '+perimetro(): double'] }], []);
+    var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
+    var card = $('#gen-card');
+    X.ejemplo({
+      raiz: '#ej-gen', id: 'CIB2-U1-T03-gen', propuesta: { nom: 'Mascota', at: 'nombre: String; edad: int; vacunada: boolean' },
+      validar: function (d) { if (!/^[A-ZÁÉÍÓÚÑ]\w*$/.test(String(d.nom).trim())) return 'El nombre de la clase empieza con mayúscula y no lleva espacios.'; var L = String(d.at).split(';').map(function (x) { return x.trim(); }).filter(Boolean); if (!L.length) return 'Escribe al menos un atributo.'; var mal = L.filter(function (x) { return !/^[a-z]\w*\s*:\s*[A-Za-z][\w<>\[\]]*$/.test(x); }); return mal.length ? 'Escribe cada atributo como nombre: Tipo (por ejemplo edad: int). Revisa «' + mal[0] + '».' : null; },
+      preparar: function (d) {
+        var n = String(d.nom).trim(), A = String(d.at).split(';').map(function (x) { return x.trim(); }).filter(Boolean).map(function (x) { var p = x.split(':'); return { n: p[0].trim(), t: p[1].trim() }; });
+        var P = [];
+        P.push(['Declaración de la clase', 'public class ' + n + ' {']);
+        P.push(['Atributos privados', A.map(function (a) { return '    private ' + a.t + ' ' + a.n + ';'; }).join('\n')]);
+        P.push(['Constructor', '\n    public ' + n + '(' + A.map(function (a) { return a.t + ' ' + a.n; }).join(', ') + ') {\n' + A.map(function (a) { return '        this.' + a.n + ' = ' + a.n + ';'; }).join('\n') + '\n    }']);
+        P.push(['Getters', A.map(function (a) { return '\n    public ' + a.t + ' ' + (a.t === 'boolean' ? 'is' : 'get') + cap(a.n) + '() {\n        return ' + a.n + ';\n    }'; }).join('\n')]);
+        P.push(['Setters', A.map(function (a) { return '\n    public void set' + cap(a.n) + '(' + a.t + ' ' + a.n + ') {\n        this.' + a.n + ' = ' + a.n + ';\n    }'; }).join('\n')]);
+        return { n: n, A: A, P: P };
+      },
+      resumen: function (g) { return 'Clase <b>' + esc(g.n) + '</b>: ' + g.A.length + ' atributos, 1 constructor, ' + g.A.length + ' getters y ' + g.A.length + ' setters.'; },
+      pasos: function (g) { var ex = { 'Declaración de la clase': 'Archivo <code>' + esc(g.n) + '.java</code>; la clase pública se llama igual que el archivo.', 'Atributos privados': 'Encapsulamiento: nadie fuera de la clase los modifica directamente.', 'Constructor': 'Mismo nombre que la clase, sin tipo de retorno; <code>this.x = x</code> copia cada parámetro al atributo.', 'Getters': 'Devuelven el valor; para <code>boolean</code> se acostumbra <code>isX()</code>.', 'Setters': '<code>void</code>; aquí se puede validar el dato antes de guardarlo.' }; return g.P.map(function (p) { return [p[0], ex[p[0]]]; }); },
+      dibujar: function (g, i) { var k = i < 0 ? g.P.length - 1 : i, src = g.P.slice(0, k + 1).map(function (p) { return p[1]; }).join('\n') + '\n}'; $('pre code', card).textContent = src; delete card.dataset.listo; C.codigo(card); }
+    });
+    var base = 4, res = $('#set-res');
+    function pinta(t) { res.innerHTML = t + '<br>Estado del objeto <code>r</code>: base = <b>' + C.jd(base) + '</b>, área = ' + C.jd(base * 2.5); }
+    $('#set-form').addEventListener('submit', function (e) { e.preventDefault(); var v = num($('#set-v').value); if (isNaN(v)) return pinta('Escribe un número.'); if (v > 0) { base = v; pinta('✔ <code>setBase(' + C.jd(v) + ')</code>: el valor es positivo y se guarda.'); } else pinta('✋ <code>setBase(' + C.jd(v) + ')</code>: el setter rechaza valores ≤ 0; el objeto no cambia.'); });
+    $('#set-dir').addEventListener('click', function () { pinta('<span class="text-danger">Error de compilación:</span> <code>error: base has private access in Rectangulo</code>. El atributo privado no se puede usar fuera de su clase.'); });
+    pinta('Objeto inicial <code>new Rectangulo(4, 2.5)</code>.');
+    var gR = function () { var b = R.int(1, 12), h = R.pick([1.5, 2, 2.5, 3, 4, 5]), q = R.pick(['area', 'perimetro']), v = q === 'area' ? b * h : 2 * (b + h); return { enun: '¿Qué imprime <code>System.out.println(new Rectangulo(' + b + ', ' + h + ').' + q + '());</code>?', campos: [{ et: 'Salida', texto: [C.jd(v)] }], resp: [['Método', q === 'area' ? MD('A=' + b + '\\cdot ' + h + '=' + v) : MD('P=2(' + b + '+' + h + ')=' + v)], ['Formato', 'El resultado es double: se imprime <code>' + C.jd(v) + '</code>.']], tag: 'objetos' }; };
+    var gS = function () { var b0 = R.int(2, 9), v = R.pick([-5, 0, 3, 7, -1]), fin = v > 0 ? v : b0; return { enun: '<code>Rectangulo r = new Rectangulo(' + b0 + ', 1); r.setBase(' + v + ');</code> ¿Qué devuelve <code>r.getBase()</code>?', campos: [{ et: 'getBase()', texto: [C.jd(fin)] }], resp: [['Setter', v > 0 ? 'El valor ' + v + ' es positivo: se guarda.' : 'El valor ' + v + ' no es positivo: el setter no cambia la base.'], ['Resultado', code(C.jd(fin))]], tag: 'setter' }; };
+    var gK = C.preg([
+      { p: 'Un constructor…', ok: 'se llama igual que la clase y no tiene tipo de retorno', no: ['devuelve void', 'se llama con nombre libre', 'solo puede haber uno por clase'], r: 'Puede sobrecargarse (varios con distintos parámetros).' },
+      { p: 'En <code>this.base = base;</code>, <code>this.base</code> es…', ok: 'el atributo del objeto', no: ['el parámetro', 'una variable local', 'un método'], r: '<code>this</code> se refiere al objeto actual.' },
+      { p: 'El getter de un atributo <code>boolean activo</code> se acostumbra llamar…', ok: '<code>isActivo()</code>', no: ['<code>getactivo()</code>', '<code>activo()</code>', '<code>setActivo()</code>'], r: 'Convención de JavaBeans.' },
+      { p: 'Si no se escribe ningún constructor, Java…', ok: 'proporciona uno por omisión sin parámetros', no: ['marca un error', 'no permite usar new', 'crea uno con todos los atributos'], r: 'El constructor por omisión deja los atributos en sus valores por defecto.' }
+    ], 'constructores');
+    banco([gR, gS, gK]);
+  });
+
+  /* ================= 1.4 ================= */
+  C.pagina('CIB2-U1-T04', function () {
+    var PART = [{ id: 'm', n: 'Tienda (main)', actor: 1 }, { id: 'c', n: 'cuaderno : Producto' }, { id: 'l', n: 'lapiz : Producto' }, { id: 't', n: 't : Ticket' }];
+    X.ejemplo({
+      raiz: '#ej-seq', id: 'CIB2-U1-T04-seq', propuesta: { nc: '2', nl: '3' },
+      validar: function (d) { return [d.nc, d.nl].every(function (x) { return /^\d+$/.test(String(x).trim()) && +x <= 20; }) ? null : 'Escribe cantidades enteras de 0 a 20.'; },
+      preparar: function (d) {
+        var nc = +d.nc, nl = +d.nl, tot = 0, art = 0, S = [];
+        var m = function (de, a, t, ret, nota) { S.push({ de: de, a: a, t: t, ret: ret, nota: nota, tot: tot, art: art }); };
+        m('m', 'c', 'new Producto("Cuaderno", 35.5)', 0, 'Se crea el objeto cuaderno con su estado.');
+        m('m', 'l', 'new Producto("Lápiz", 8)', 0, 'El entero 8 se convierte a double: precio = 8.0.');
+        m('m', 't', 'new Ticket()', 0, 'total = 0.0, articulos = 0 (valores por omisión).');
+        m('m', 't', 'agregar(cuaderno, ' + nc + ')', 0, 'Tienda envía el mensaje agregar al ticket.');
+        m('t', 'c', 'getPrecio()', 0, 'El ticket colabora: pide el precio al producto.');
+        tot += 35.5 * nc; art += nc; m('c', 't', '35.5', 1, 'total += 35.5 × ' + nc + ' → ' + C.jd(tot) + '; articulos = ' + art + '.');
+        m('m', 't', 'agregar(lapiz, ' + nl + ')', 0, 'Segundo mensaje agregar.');
+        m('t', 'l', 'getPrecio()', 0, 'Pide el precio del lápiz.');
+        tot += 8 * nl; art += nl; m('l', 't', '8.0', 1, 'total += 8.0 × ' + nl + ' → ' + C.jd(tot) + '; articulos = ' + art + '.');
+        m('m', 't', 'getArticulos()', 0, 'Tienda consulta el ticket.'); m('t', 'm', String(art), 1, 'Devuelve ' + art + '.');
+        m('m', 't', 'getTotal()', 0, 'Consulta el total.'); m('t', 'm', C.jd(tot), 1, 'Devuelve ' + C.jd(tot) + '.');
+        return { S: S, tot: tot, art: art };
+      },
+      resumen: function (r) { return 'Consola: <code>Artículos: ' + r.art + '</code> · <code>Total: ' + C.jd(r.tot) + ' pesos</code>'; },
+      pasos: function (r) { return r.S.map(function (s, k) { return [(k + 1) + '. ' + (s.ret ? 'retorno' : 'mensaje'), code(s.t) + ' — ' + esc(s.nota)]; }); },
+      dibujar: function (r, i, raiz) { C.secuencia($('svg', raiz), PART, r.S, i); var s = r.S[i < 0 ? r.S.length - 1 : i]; $('#seq-estado', raiz).innerHTML = X.htable(['Objeto t : Ticket', 'Valor'], [['total', C.jd(s.tot)], ['articulos', String(s.art)]]); }
+    });
+    C.clasificar('#mvc-lista', [
+      ['Guardar las calificaciones y calcular el promedio', 'Modelo'], ['Mostrar el promedio en una etiqueta de la ventana', 'Vista'], ['Al pulsar «Calcular», pedir el promedio al modelo y actualizar la pantalla', 'Controlador'], ['Validar que una calificación esté entre 0 y 10', 'Modelo'], ['Dibujar los botones y campos de texto', 'Vista'], ['Recibir el clic del botón «Guardar»', 'Controlador']
+    ], ['Modelo', 'Vista', 'Controlador'], '#mvc-rev', '#mvc-msg');
+    var gT = function () { var pc = R.pick([12.5, 18, 35.5, 42]), pl = R.pick([6, 8, 9.5, 15]), a = R.int(1, 6), b = R.int(1, 6), tot = pc * a + pl * b; return { enun: 'Con <code>Producto x = new Producto("X", ' + pc + ');</code> y <code>Producto y = new Producto("Y", ' + pl + ');</code> se ejecuta <code>t.agregar(x, ' + a + '); t.agregar(y, ' + b + ');</code> sobre un ticket nuevo. ¿Qué devuelven <code>t.getArticulos()</code> y <code>t.getTotal()</code>?', campos: [{ et: 'Artículos', v: a + b }, { et: 'Total', v: tot, tol: 0.001 }], resp: [['Primer agregar', M(pc + '\\times ' + a + '=' + pc * a)], ['Segundo agregar', M(pl + '\\times ' + b + '=' + pl * b)], ['Total', M(pc * a + '+' + pl * b + '=' + tot) + ' → se imprime <code>' + C.jd(tot) + '</code>']], tag: 'colaboración' }; };
+    var gQ = C.preg([
+      { p: 'En un diagrama de secuencia, el tiempo avanza…', ok: 'de arriba hacia abajo', no: ['de izquierda a derecha', 'de abajo hacia arriba', 'no se representa'], r: 'Los mensajes se ordenan verticalmente.' },
+      { p: 'La flecha punteada en un diagrama de secuencia representa…', ok: 'un mensaje de retorno', no: ['una herencia', 'un error', 'un objeto nuevo'], r: 'El valor devuelto vuelve al emisor.' },
+      { p: 'Según el principio de responsabilidad única, una clase debe tener…', ok: 'una sola razón para cambiar', no: ['un solo método', 'un solo atributo', 'un solo objeto'], r: 'Robert C. Martin, cap. 8.' },
+      { p: 'En MVC, la parte que contiene las reglas y los datos del problema es…', ok: 'el Modelo', no: ['la Vista', 'el Controlador', 'el main'], r: 'La vista presenta y el controlador coordina.' },
+      { p: '<code>t.agregar(p, 2)</code> en terminología de objetos es…', ok: 'enviar un mensaje al objeto t', no: ['crear un objeto', 'declarar una clase', 'heredar de Ticket'], r: 'Llamar a un método = enviar un mensaje.' }
+    ], 'colaboración');
+    banco([gT, gQ]);
+  });
+
+  /* ================= 1.5 ================= */
+  C.pagina('CIB2-U1-T05', function () {
+    C.uml($('#uml-rel'), [
+      { nombre: 'Ticket', x: 10, y: 10, atributos: [], metodos: ['+agregar(p: Producto, n: int)'] }, { nombre: 'Producto', x: 400, y: 10, atributos: ['-precio: double'], metodos: [] },
+      { nombre: 'Estudiante', x: 10, y: 120, atributos: [], metodos: [] }, { nombre: 'Persona', x: 330, y: 120, atributos: [], metodos: [] },
+      { nombre: 'Fijo', x: 10, y: 230, atributos: [], metodos: [] }, { nombre: 'Imprimible', estereotipo: 'interface', x: 330, y: 220, atributos: [], metodos: ['+ficha(): String'] },
+      { nombre: 'Grupo', x: 560, y: 120, atributos: ['-alumnos: ArrayList'], metodos: [] }, { nombre: 'Alumno', x: 580, y: 260, atributos: [], metodos: [] }
+    ], [{ de: 'Ticket', a: 'Producto', tipo: 'usa', et: 'uso' }, { de: 'Estudiante', a: 'Persona', tipo: 'hereda', et: 'herencia' }, { de: 'Fijo', a: 'Imprimible', tipo: 'implementa', et: 'implementación' }, { de: 'Grupo', a: 'Alumno', tipo: 'agrega', et: 'agregación' }]);
+    var RE = /^\s*((?:public|private|protected)\s+)?((?:(?:static|final|abstract|synchronized)\s+)*)([A-Za-z][\w<>\[\],]*)\s+([a-zA-Z_]\w*)\s*\(([^)]*)\)\s*;?\s*$/;
+    X.ejemplo({
+      raiz: '#ej-firma', id: 'CIB2-U1-T05-firma', propuesta: { h: 'public static double promedio(double a, double b)' },
+      validar: function (d) { var m = RE.exec(String(d.h || '')); if (!m) return 'Escribe un encabezado como: public static double promedio(double a, double b)'; var bad = m[5].trim() && m[5].split(',').some(function (p) { return !/^\s*[A-Za-z][\w<>\[\]]*\s+[a-zA-Z_]\w*\s*$/.test(p); }); return bad ? 'Cada parámetro lleva tipo y nombre: double a, String nombre…' : null; },
+      preparar: function (d) { var m = RE.exec(String(d.h)), ps = m[5].trim() ? m[5].split(',').map(function (p) { var q = p.trim().split(/\s+/); return { t: q[0], n: q[1] }; }) : []; return { acc: (m[1] || '').trim(), otros: (m[2] || '').trim(), ret: m[3], id: m[4], ps: ps, firma: m[4] + '(' + ps.map(function (p) { return p.t; }).join(', ') + ')' }; },
+      resumen: function (f) { return 'Firma: <b>' + code(f.firma) + '</b> · método de ' + (/static/.test(f.otros) ? '<b>clase</b> (static)' : '<b>instancia</b>'); },
+      pasos: function (f) {
+        return [['Modificador de acceso', f.acc ? code(f.acc) + ' → ' + { public: 'visible desde cualquier clase.', private: 'solo dentro de su clase.', protected: 'paquete y subclases.' }[f.acc] : 'Ninguno → visible solo en el paquete.'],
+          ['Otros modificadores', f.otros ? code(f.otros) + (/static/.test(f.otros) ? ' → pertenece a la clase; se llama con <code>Clase.' + esc(f.id) + '(…)</code>.' : '') : 'Ninguno → es un método de instancia; se llama con <code>objeto.' + esc(f.id) + '(…)</code>.'],
+          ['Tipo de retorno', code(f.ret) + (f.ret === 'void' ? ' → no devuelve nada.' : ' → el cuerpo debe terminar con <code>return</code> de un valor ' + esc(f.ret) + '.')],
+          ['Identificador', code(f.id) + ' (empieza con minúscula; suele ser un verbo).'],
+          ['Parámetros', f.ps.length ? f.ps.map(function (p) { return code(p.t + ' ' + p.n); }).join(', ') : 'Sin parámetros.'],
+          ['Firma', code(f.firma) + ': nombre + tipos de los parámetros. No incluye el retorno, los modificadores ni los nombres de los parámetros.']];
+      },
+      dibujar: function (f, i, raiz) { var ch = [['lex--kw', f.acc, 0], ['lex--kw', f.otros, 1], ['lex--lit', f.ret, 2], ['lex--id', f.id, 3], ['lex--op', '(' + f.ps.map(function (p) { return p.t + ' ' + p.n; }).join(', ') + ')', 4]]; $('#firma-vis', raiz).innerHTML = ch.filter(function (c) { return c[1]; }).map(function (c) { return '<span class="lex ' + c[0] + (c[2] === i || (i === 5 && (c[2] === 3 || c[2] === 4)) ? ' on' : '') + '">' + esc(c[1]) + '</span>'; }).join(''); }
+    });
+    C.clasificar('#rel-lista', [
+      ['Un método imprimir(Ticket t) recibe un ticket como parámetro.', 'Uso'], ['Un Perro es un Animal.', 'Herencia'], ['Un Grupo tiene una lista de Alumnos que existen aunque el grupo desaparezca.', 'Agregación'], ['La clase Fijo cumple el contrato de la interfaz Imprimible.', 'Implementación'], ['Un Auto es un Vehículo.', 'Herencia'], ['Una Biblioteca tiene Libros.', 'Agregación']
+    ], ['Uso', 'Herencia', 'Implementación', 'Agregación'], '#rel-rev', '#rel-msg');
+    var gC = function () { var na = R.int(1, 5), nb = R.int(0, 4), extra = R.int(0, 2); return { enun: '¿Qué imprime?' + C.pre('Contador a = new Contador();\nContador b = new Contador();\n' + (extra ? 'Contador c = new Contador();\n'.repeat(1) : '') + Array(na + 1).join('a.incrementar();\n') + Array(nb + 1).join('b.incrementar();\n') + 'System.out.println(a.getValor() + " " + b.getValor() + " " + Contador.getCreados());'), campos: [{ et: 'Salida', texto: [na + ' ' + nb + ' ' + (2 + (extra ? 1 : 0))] }], resp: [['Instancia', '<code>valor</code> es de cada objeto: a = ' + na + ', b = ' + nb + '.'], ['Clase', '<code>creados</code> es static (compartido): cuenta los constructores ejecutados = ' + (2 + (extra ? 1 : 0)) + '.']], tag: 'static' }; };
+    var H = [['public double area()', 'area()'], ['public static int sumar(int a, int b)', 'sumar(int, int)'], ['private void setNombre(String nombre)', 'setNombre(String)'], ['public boolean equals(Object o)', 'equals(Object)'], ['protected static double promedio(double[] datos)', 'promedio(double[])']];
+    var gF = function () { var h = R.pick(H), dis = H.filter(function (x) { return x !== h; }).map(function (x) { return code(x[1]); }).slice(0, 2).concat([code(h[0].replace(/^(public|private|protected)\s+/, ''))]); return X.opcion('¿Cuál es la firma del método <code>' + esc(h[0]) + '</code>?', code(h[1]), dis, [['Firma', 'Nombre + tipos de los parámetros, sin modificadores ni tipo de retorno.']], { tag: 'firma' }); };
+    var gQ = C.preg([
+      { p: '<code>Math.sqrt(2)</code> se llama con el nombre de la clase porque sqrt es…', ok: 'un método de clase (static)', no: ['un constructor', 'un método privado', 'un atributo'], r: 'Los métodos static no necesitan un objeto.' },
+      { p: 'Un método static NO puede…', ok: 'usar directamente atributos de instancia', no: ['recibir parámetros', 'devolver valores', 'ser público'], r: 'No hay un objeto «this» en un método de clase.' },
+      { p: 'Dos métodos <code>sumar(int, int)</code> y <code>sumar(double, double)</code> en la misma clase son un ejemplo de…', ok: 'sobrecarga', no: ['sobrescritura', 'herencia', 'error de compilación'], r: 'Mismo nombre, firmas distintas.' },
+      { p: 'En UML, la agregación se dibuja con…', ok: 'un rombo hueco del lado del todo', no: ['un triángulo hueco', 'una flecha punteada', 'un círculo'], r: 'Triángulo = herencia; rombo = agregación/composición.' }
+    ], 'métodos');
+    banco([gC, gF, gQ]);
+  });
+})();

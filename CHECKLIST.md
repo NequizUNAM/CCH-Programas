@@ -250,55 +250,84 @@ Ruta: [proyecto-web/pages/estadistica-2](proyecto-web/pages/estadistica-2)
 
 ### Cibernetica y Computacion I
 
-Ruta: [proyecto-web/pages/cibernetica-1](proyecto-web/pages/cibernetica-1)
+Ruta: [materias/cib1](materias/cib1)
 
 | Pagina | Estado general |
 |---|---|
-| [index.html](proyecto-web/pages/cibernetica-1/index.html) | `[x]` cards completas |
-| [u1-01-concepto-antecedentes-cibernetica.html](proyecto-web/pages/cibernetica-1/u1-01-concepto-antecedentes-cibernetica.html) | `[ ]` |
-| [u1-02-autores-fundamentales-cibernetica.html](proyecto-web/pages/cibernetica-1/u1-02-autores-fundamentales-cibernetica.html) | `[ ]` |
-| [u1-03-sistemas-componentes-clasificacion.html](proyecto-web/pages/cibernetica-1/u1-03-sistemas-componentes-clasificacion.html) | `[ ]` |
-| [u1-04-control-sistemas-retroalimentacion.html](proyecto-web/pages/cibernetica-1/u1-04-control-sistemas-retroalimentacion.html) | `[ ]` |
-| [u1-05-sustentabilidad-sistemas-socioambientales.html](proyecto-web/pages/cibernetica-1/u1-05-sustentabilidad-sistemas-socioambientales.html) | `[ ]` |
-| [u1-06-modelos-y-modelado-sistemas.html](proyecto-web/pages/cibernetica-1/u1-06-modelos-y-modelado-sistemas.html) | `[ ]` |
-| [u2-01-sistemas-numeracion-tipos-datos.html](proyecto-web/pages/cibernetica-1/u2-01-sistemas-numeracion-tipos-datos.html) | `[ ]` |
-| [u2-02-aritmetica-binaria-octal-hexadecimal.html](proyecto-web/pages/cibernetica-1/u2-02-aritmetica-binaria-octal-hexadecimal.html) | `[ ]` |
-| [u2-03-algebra-boole-simplificacion.html](proyecto-web/pages/cibernetica-1/u2-03-algebra-boole-simplificacion.html) | `[ ]` |
-| [u2-04-implementacion-circuitos-logicos.html](proyecto-web/pages/cibernetica-1/u2-04-implementacion-circuitos-logicos.html) | `[ ]` |
-| [u2-05-proposiciones-logicas-toma-decisiones.html](proyecto-web/pages/cibernetica-1/u2-05-proposiciones-logicas-toma-decisiones.html) | `[ ]` |
-| [u3-01-concepto-elementos-tipos-problemas.html](proyecto-web/pages/cibernetica-1/u3-01-concepto-elementos-tipos-problemas.html) | `[ ]` |
-| [u3-02-metodologia-algoritmos-secuenciales.html](proyecto-web/pages/cibernetica-1/u3-02-metodologia-algoritmos-secuenciales.html) | `[ ]` |
-| [u3-03-algoritmos-condicionales.html](proyecto-web/pages/cibernetica-1/u3-03-algoritmos-condicionales.html) | `[ ]` |
-| [u3-04-expresiones-operadores-logicos-aritmeticos.html](proyecto-web/pages/cibernetica-1/u3-04-expresiones-operadores-logicos-aritmeticos.html) | `[ ]` |
-| [u3-05-algoritmos-ciclicos.html](proyecto-web/pages/cibernetica-1/u3-05-algoritmos-ciclicos.html) | `[ ]` |
-| [u3-06-lenguaje-java-entorno-entrada-datos.html](proyecto-web/pages/cibernetica-1/u3-06-lenguaje-java-entorno-entrada-datos.html) | `[ ]` |
-| [u3-07-codificacion-condicionales-ciclos-java.html](proyecto-web/pages/cibernetica-1/u3-07-codificacion-condicionales-ciclos-java.html) | `[ ]` |
+| [index.html](materias/cib1/index.html) | `[x]` cards completas + sección Anexos |
+| [1.1 u1-01-cibernetica-concepto-antecedentes-y-transdisciplina.html](materias/cib1/u1-01-cibernetica-concepto-antecedentes-y-transdisciplina.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.2 u1-02-obra-de-autores-y-autoras-de-la-cibernetica.html](materias/cib1/u1-02-obra-de-autores-y-autoras-de-la-cibernetica.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.3 u1-03-sistemas-concepto-elementos-ambiente-y-clasificacion.html](materias/cib1/u1-03-sistemas-concepto-elementos-ambiente-y-clasificacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.4 u1-04-funcionamiento-y-control-de-un-sistema.html](materias/cib1/u1-04-funcionamiento-y-control-de-un-sistema.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.5 u1-05-sustentabilidad.html](materias/cib1/u1-05-sustentabilidad.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.6 u1-06-modelos-de-sistemas.html](materias/cib1/u1-06-modelos-de-sistemas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.7 u1-07-desarrollo-de-un-modelo-de-un-sistema.html](materias/cib1/u1-07-desarrollo-de-un-modelo-de-un-sistema.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.1 u2-01-sistemas-de-numeracion-y-conversiones.html](materias/cib1/u2-01-sistemas-de-numeracion-y-conversiones.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.2 u2-02-tipos-de-datos-primitivos.html](materias/cib1/u2-02-tipos-de-datos-primitivos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.3 u2-03-aritmetica-del-sistema-binario.html](materias/cib1/u2-03-aritmetica-del-sistema-binario.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.4 u2-04-operaciones-en-octal-y-hexadecimal.html](materias/cib1/u2-04-operaciones-en-octal-y-hexadecimal.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.5 u2-05-variable-booleana.html](materias/cib1/u2-05-variable-booleana.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.6 u2-06-operaciones-basicas-del-algebra-de-boole.html](materias/cib1/u2-06-operaciones-basicas-del-algebra-de-boole.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.7 u2-07-funcion-booleana-y-tablas-de-verdad.html](materias/cib1/u2-07-funcion-booleana-y-tablas-de-verdad.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.8 u2-08-modelo-de-caja-negra.html](materias/cib1/u2-08-modelo-de-caja-negra.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.9 u2-09-suma-de-productos-minterminos.html](materias/cib1/u2-09-suma-de-productos-minterminos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.10 u2-10-simplificacion-de-funciones-booleanas.html](materias/cib1/u2-10-simplificacion-de-funciones-booleanas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.11 u2-11-mapas-de-karnaugh.html](materias/cib1/u2-11-mapas-de-karnaugh.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.12 u2-12-implementacion-de-circuitos-digitales.html](materias/cib1/u2-12-implementacion-de-circuitos-digitales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.13 u2-13-construccion-o-simulacion-del-circuito-logico.html](materias/cib1/u2-13-construccion-o-simulacion-del-circuito-logico.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.14 u2-14-circuitos-complejos-a-partir-de-circuitos-simples.html](materias/cib1/u2-14-circuitos-complejos-a-partir-de-circuitos-simples.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.15 u2-15-expresiones-booleanas-y-proposiciones-logicas.html](materias/cib1/u2-15-expresiones-booleanas-y-proposiciones-logicas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.1 u3-01-el-problema-elementos-y-tipos.html](materias/cib1/u3-01-el-problema-elementos-y-tipos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.2 u3-02-etapas-de-la-metodologia-de-solucion-de-problemas.html](materias/cib1/u3-02-etapas-de-la-metodologia-de-solucion-de-problemas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.3 u3-03-algoritmo-diagrama-de-flujo-y-pseudocodigo-secuenciales.html](materias/cib1/u3-03-algoritmo-diagrama-de-flujo-y-pseudocodigo-secuenciales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.4 u3-04-expresiones-y-operadores-relacionales-y-logicos.html](materias/cib1/u3-04-expresiones-y-operadores-relacionales-y-logicos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.5 u3-05-algoritmos-para-problemas-condicionales.html](materias/cib1/u3-05-algoritmos-para-problemas-condicionales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.6 u3-06-estructuras-de-control-repetitivas-algoritmos-ciclicos.html](materias/cib1/u3-06-estructuras-de-control-repetitivas-algoritmos-ciclicos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.7 u3-07-lenguajes-de-programacion-y-lenguaje-java.html](materias/cib1/u3-07-lenguajes-de-programacion-y-lenguaje-java.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.8 u3-08-entorno-de-desarrollo-de-java.html](materias/cib1/u3-08-entorno-de-desarrollo-de-java.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.9 u3-09-expresiones-y-operadores-aritmeticos.html](materias/cib1/u3-09-expresiones-y-operadores-aritmeticos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.10 u3-10-entrada-de-datos-con-scanner.html](materias/cib1/u3-10-entrada-de-datos-con-scanner.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.11 u3-11-sentencias-condicionales-en-java.html](materias/cib1/u3-11-sentencias-condicionales-en-java.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.12 u3-12-estructuras-de-control-de-ciclo-en-java.html](materias/cib1/u3-12-estructuras-de-control-de-ciclo-en-java.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [A.1 anexo-01-circuitos-electricos.html](materias/cib1/anexo-01-circuitos-electricos.html) | `[x]` anexo complementario (no está en el programa; pendiente revisión del autor) |
+
+Laboratorios: `js/labs/motor-mat.js` + `js/labs/motor-cib.js` (códigos COD, prueba de escritorio, flujo, circuitos, UML, secuencia, ventanas Swing simuladas) + `js/labs/java-eval.js` (U3) + `js/labs/cib1-anexo-circuitos.js` + `js/labs/cib1-u{n}.js`. Generador: `php tools/cib/generar.php cib1 [U]` con `tools/cib/cib1_u{n}.php` y `tools/cib/anexo_circuitos.php`. Propuestas de diseño: `docs/diseno-interactivo-cib1.md`.
 
 ### Cibernetica y Computacion II
 
-Ruta: [proyecto-web/pages/cibernetica-2](proyecto-web/pages/cibernetica-2)
+Ruta: [materias/cib2](materias/cib2)
 
 | Pagina | Estado general |
 |---|---|
-| [index.html](proyecto-web/pages/cibernetica-2/index.html) | `[x]` cards completas |
-| [u1-01-conceptos-principios-poo.html](proyecto-web/pages/cibernetica-2/u1-01-conceptos-principios-poo.html) | `[ ]` |
-| [u1-02-modelado-uml-clases-objetos.html](proyecto-web/pages/cibernetica-2/u1-02-modelado-uml-clases-objetos.html) | `[ ]` |
-| [u1-03-implementacion-modelo-clase-java.html](proyecto-web/pages/cibernetica-2/u1-03-implementacion-modelo-clase-java.html) | `[ ]` |
-| [u1-04-arquitectura-mvc-instanciacion.html](proyecto-web/pages/cibernetica-2/u1-04-arquitectura-mvc-instanciacion.html) | `[ ]` |
-| [u1-05-metodos-clase-instancia-solucion.html](proyecto-web/pages/cibernetica-2/u1-05-metodos-clase-instancia-solucion.html) | `[ ]` |
-| [u2-01-estructuras-condicionales-java.html](proyecto-web/pages/cibernetica-2/u2-01-estructuras-condicionales-java.html) | `[ ]` |
-| [u2-02-manejo-excepciones-try-catch.html](proyecto-web/pages/cibernetica-2/u2-02-manejo-excepciones-try-catch.html) | `[ ]` |
-| [u2-03-estructuras-repetitivas-java.html](proyecto-web/pages/cibernetica-2/u2-03-estructuras-repetitivas-java.html) | `[ ]` |
-| [u2-04-arreglos-unidimensionales-bidimensionales.html](proyecto-web/pages/cibernetica-2/u2-04-arreglos-unidimensionales-bidimensionales.html) | `[ ]` |
-| [u2-05-estructuras-dinamicas-arraylist.html](proyecto-web/pages/cibernetica-2/u2-05-estructuras-dinamicas-arraylist.html) | `[ ]` |
-| [u3-01-herencia-jerarquia-objetos.html](proyecto-web/pages/cibernetica-2/u3-01-herencia-jerarquia-objetos.html) | `[ ]` |
-| [u3-02-colaboracion-de-clases.html](proyecto-web/pages/cibernetica-2/u3-02-colaboracion-de-clases.html) | `[ ]` |
-| [u3-03-polimorfismo-sobrecarga-sobreescritura.html](proyecto-web/pages/cibernetica-2/u3-03-polimorfismo-sobrecarga-sobreescritura.html) | `[ ]` |
-| [u3-04-clases-abstractas-jerarquia-uml.html](proyecto-web/pages/cibernetica-2/u3-04-clases-abstractas-jerarquia-uml.html) | `[ ]` |
-| [u4-01-interfaces-consola-formularios-mvc.html](proyecto-web/pages/cibernetica-2/u4-01-interfaces-consola-formularios-mvc.html) | `[ ]` |
-| [u4-02-jerarquia-swing-contenedores-texto.html](proyecto-web/pages/cibernetica-2/u4-02-jerarquia-swing-contenedores-texto.html) | `[ ]` |
-| [u4-03-botones-seleccion-manejo-eventos.html](proyecto-web/pages/cibernetica-2/u4-03-botones-seleccion-manejo-eventos.html) | `[ ]` |
-| [u4-04-menus-proyecto-integrador-gui.html](proyecto-web/pages/cibernetica-2/u4-04-menus-proyecto-integrador-gui.html) | `[ ]` |
+| [index.html](materias/cib2/index.html) | `[x]` cards completas |
+| [1.1 u1-01-conceptos-basicos-de-la-programacion-orientada-a-objetos.html](materias/cib2/u1-01-conceptos-basicos-de-la-programacion-orientada-a-objetos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.2 u1-02-diagramas-de-clase-y-de-objetos-uml.html](materias/cib2/u1-02-diagramas-de-clase-y-de-objetos-uml.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.3 u1-03-codificacion-del-modelo-de-clase.html](materias/cib2/u1-03-codificacion-del-modelo-de-clase.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.4 u1-04-colaboracion-de-clases-e-instanciacion.html](materias/cib2/u1-04-colaboracion-de-clases-e-instanciacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [1.5 u1-05-metodos-de-clase-y-de-instancia.html](materias/cib2/u1-05-metodos-de-clase-y-de-instancia.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.1 u2-01-estructuras-condicionales.html](materias/cib2/u2-01-estructuras-condicionales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.2 u2-02-excepciones-try-y-catch.html](materias/cib2/u2-02-excepciones-try-y-catch.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.3 u2-03-estructuras-repetitivas-for-while-y-do-while.html](materias/cib2/u2-03-estructuras-repetitivas-for-while-y-do-while.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.4 u2-04-arreglos-unidimensionales.html](materias/cib2/u2-04-arreglos-unidimensionales.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.5 u2-05-estructura-repetitiva-for-each.html](materias/cib2/u2-05-estructura-repetitiva-for-each.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.6 u2-06-arreglos-bidimensionales-concepto-y-recorrido.html](materias/cib2/u2-06-arreglos-bidimensionales-concepto-y-recorrido.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.7 u2-07-arreglos-bidimensionales-implementacion.html](materias/cib2/u2-07-arreglos-bidimensionales-implementacion.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.8 u2-08-arraylist.html](materias/cib2/u2-08-arraylist.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [2.9 u2-09-integracion-de-los-aprendizajes-previos.html](materias/cib2/u2-09-integracion-de-los-aprendizajes-previos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.1 u3-01-herencia-y-jerarquia-de-objetos.html](materias/cib2/u3-01-herencia-y-jerarquia-de-objetos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.2 u3-02-concepto-de-polimorfismo.html](materias/cib2/u3-02-concepto-de-polimorfismo.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.3 u3-03-polimorfismo-sobreescritura-y-clases-abstractas.html](materias/cib2/u3-03-polimorfismo-sobreescritura-y-clases-abstractas.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.4 u3-04-interpretacion-y-modelado-de-una-jerarquia-de-objetos.html](materias/cib2/u3-04-interpretacion-y-modelado-de-una-jerarquia-de-objetos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [3.5 u3-05-proyecto-logica-y-presentacion-en-un-formulario-swing.html](materias/cib2/u3-05-proyecto-logica-y-presentacion-en-un-formulario-swing.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.1 u4-01-interfaces-de-usuario-consola-y-formularios.html](materias/cib2/u4-01-interfaces-de-usuario-consola-y-formularios.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.2 u4-02-mecanismos-de-interaccion-consola-y-formularios.html](materias/cib2/u4-02-mecanismos-de-interaccion-consola-y-formularios.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.3 u4-03-jerarquia-de-clases-de-swing.html](materias/cib2/u4-03-jerarquia-de-clases-de-swing.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.4 u4-04-contenedores-y-captura-de-texto-jlabel-jtextfield-jtextarea.html](materias/cib2/u4-04-contenedores-y-captura-de-texto-jlabel-jtextfield-jtextarea.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.5 u4-05-acciones-con-jbutton-y-eventos.html](materias/cib2/u4-05-acciones-con-jbutton-y-eventos.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.6 u4-06-seleccion-de-datos-jcheckbox-y-jradiobutton.html](materias/cib2/u4-06-seleccion-de-datos-jcheckbox-y-jradiobutton.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+| [4.7 u4-07-menus-jmenubar-jmenu-y-jmenuitem.html](materias/cib2/u4-07-menus-jmenubar-jmenu-y-jmenuitem.html) | `[x]` 7 bloques construidos (pendiente revisión del autor) |
+
+Laboratorios: `js/labs/motor-mat.js` + `js/labs/motor-cib.js` (códigos COD, prueba de escritorio, flujo, circuitos, UML, secuencia, ventanas Swing simuladas) + `js/labs/java-eval.js` (U2) + `js/labs/cib2-u{n}.js`. Generador: `php tools/cib/generar.php cib2 [U]` con `tools/cib/cib2_u{n}.php`. Propuestas de diseño: `docs/diseno-interactivo-cib2.md`.
 
 ## Procedimiento para cambios nuevos
 

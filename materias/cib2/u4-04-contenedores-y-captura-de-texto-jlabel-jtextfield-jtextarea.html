@@ -5,13 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.4 Contenedores y captura de texto (JLabel, JTextField, JTextArea) · Cibernética y Computación II · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB2-U4-T04">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>4.4 Contenedores y captura de texto (JLabel, JTextField, JTextArea)</p>
+        <p class="tema-hero__sub" aria-label="Contenedores y componentes de texto">JFrame · JPanel · JLabel · JTextField · JTextArea</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u4-05"><b>COD-U4-05</b> FormularioDatos.java</a></li></ol></nav>
+<section class="leccion revela" id="a4" data-nav="Formularios" style="--c:#2E7D32" aria-labelledby="apr-a4"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">3</span><div><h2 class="leccion__apr" id="apr-a4" data-aprendizaje="3">Aprendizaje 3</h2><small>Coordenadas · JFrame · JPanel · JLabel · JTextField · JTextArea</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>JFrame</h3><p>Ventana principal (contenedor de nivel superior) con barra de título y bordes. Se configura con <code>setSize</code>, <code>setTitle</code>, <code>setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE)</code> y se muestra con <code>setVisible(true)</code>. Su panel de contenido usa <code>BorderLayout</code> por omisión.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/frame.html" target="_blank" rel="noopener">«How to Make Frames (Main Windows)»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>JPanel</h3><p>Subcontenedor ligero que agrupa componentes. Usa <code>FlowLayout</code> por omisión (en fila, uno tras otro); con <code>new JPanel(null)</code> no hay administrador de diseño y se usan coordenadas con <code>setBounds</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/panel.html" target="_blank" rel="noopener">«How to Use Panels»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Layout (administrador de diseño)</h3><p>Objeto que decide posición y tamaño de los componentes de un contenedor y los reacomoda si la ventana cambia de tamaño. El posicionamiento absoluto es más sencillo de entender, pero no se adapta.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/layout/using.html" target="_blank" rel="noopener">«Using Layout Managers»</a>, <i>The Java Tutorials</i>.</p></article></div><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>JLabel</h3><p>Muestra texto o una imagen <b>estáticos</b> (el usuario no lo edita). El programa lo cambia con <code>setText</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/label.html" target="_blank" rel="noopener">«How to Use Labels»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>JTextField</h3><p>Campo de <b>una línea</b> editable. <code>getText()</code> devuelve lo escrito como <code>String</code>; <code>setText</code> lo reemplaza.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/textfield.html" target="_blank" rel="noopener">«How to Use Text Fields»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>JTextArea</h3><p>Texto <b>multirrenglón</b> editable. Además de <code>getText</code>/<code>setText</code>, <code>append</code> agrega al final y <code>setLineWrap(true)</code> parte los renglones largos. Suele colocarse dentro de un <code>JScrollPane</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/textarea.html" target="_blank" rel="noopener">«How to Use Text Areas»</a>, <i>The Java Tutorials</i>.</p></article></div><figure class="code-card code-card--oscuro" id="cod-u4-05" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U4-05</span><span class="code-card__tit">FormularioDatos.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>import javax.swing.*;
+
+public class FormularioDatos extends JFrame {
+    public FormularioDatos() {
+        super(&quot;Datos del alumno&quot;);
+        JPanel panel = new JPanel(null);          // sin administrador: coordenadas
+        JLabel etNombre = new JLabel(&quot;Nombre:&quot;);
+        JTextField txtNombre = new JTextField();
+        JLabel etNotas = new JLabel(&quot;Comentarios:&quot;);
+        JTextArea areaNotas = new JTextArea(&quot;Escribe aquí...&quot;);
+        etNombre.setBounds(20, 20, 100, 25);
+        txtNombre.setBounds(130, 20, 220, 25);
+        etNotas.setBounds(20, 60, 100, 25);
+        areaNotas.setBounds(130, 60, 220, 100);
+        areaNotas.setLineWrap(true);
+        panel.add(etNombre);
+        panel.add(txtNombre);
+        panel.add(etNotas);
+        panel.add(areaNotas);
+        setContentPane(panel);
+        setSize(400, 230);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new FormularioDatos().setVisible(true));
+    }
+}</code></pre></figure><p class="mx-nota">Así se vería la ventana (simulada; puedes escribir en los campos). <code>setSize(400, 230)</code> incluye la barra de título y los bordes, por eso el área útil es un poco menor.</p><div class="vista-jf" id="fd-win" role="group" aria-label="Simulación de la ventana Datos del alumno"></div><h3 class="seccion-titulo">Ejemplo interactivo: diseña tu formulario</h3><article class="tarjeta tarjeta--lab" id="ej-form"><p>Escribe un componente por renglón: <code>Tipo x y ancho alto texto</code> con Tipo = JLabel, JTextField o JTextArea. Se genera el código y la ventana simulada de 400 × 260; los pasos agregan los componentes uno por uno. Tus datos se guardan en este navegador.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;spec&quot;:&quot;JLabel 20 20 100 25 Nombre:\nJTextField 130 20 220 25\nJLabel 20 60 100 25 Comentarios:\nJTextArea 130 60 220 100 Escribe aquí...&quot;}">Datos del alumno</button><button type="button" class="chipx" data-carga="{&quot;spec&quot;:&quot;JLabel 20 15 360 25 ¿Qué te gustó del curso?\nJTextArea 20 45 360 120\nJLabel 20 180 80 25 Grupo:\nJTextField 100 180 80 25 401&quot;}">Encuesta</button><button type="button" class="chipx" data-carga="{&quot;spec&quot;:&quot;JLabel 300 20 200 25 Muy a la derecha\nJTextField 20 240 100 40&quot;}">Fuera del panel</button></div><form class="lab-form" novalidate><label class="mx-ancho" style="--w:100%">Componentes<textarea name="spec" rows="6" spellcheck="false" class="form-control font-monospace"></textarea></label><button type="submit" class="btn-lab">Generar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="form-gen"><pre class="mini-pre" id="form-code"></pre><div id="form-win"></div></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><details class="intenta" id="act-ta"><summary>Actividad: Inténtalo tú mismo</summary><div class="intenta__cuerpo"><p>Practica los métodos de texto sobre un <code>JTextArea</code> simulado.</p><form class="lab-form" id="ta-form" novalidate><label for="ta-t" class="mx-ancho" style="--w:14ch">Texto<input id="ta-t" name="t" type="text" value="Hola" autocomplete="off" spellcheck="false" inputmode="text"></label><button type="button" class="btn-lab" data-ta="set">area.setText(texto)</button><button type="button" class="btn-lab" data-ta="append">area.append(texto)</button><button type="button" class="btn-lab btn-lab--sec" data-ta="nl">area.append("\n")</button><button type="button" class="btn-lab btn-lab--sec" data-ta="get">area.getText()</button></form><textarea class="jtext" id="ta-area" rows="4" aria-label="JTextArea simulado"></textarea><pre class="eventos" id="ta-log" aria-live="polite"></pre></div></details></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/frame.html" target="_blank" rel="noopener">«How to Make Frames (Main Windows)»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/panel.html" target="_blank" rel="noopener">«How to Use Panels»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/layout/using.html" target="_blank" rel="noopener">«Using Layout Managers»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/label.html" target="_blank" rel="noopener">«How to Use Labels»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/textfield.html" target="_blank" rel="noopener">«How to Use Text Fields»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/textarea.html" target="_blank" rel="noopener">«How to Use Text Areas»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/layout/none.html" target="_blank" rel="noopener">«Doing Without a Layout Manager (Absolute Positioning)»</a>, <i>The Java Tutorials</i>.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +68,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/cib2-u4.js"></script>
 </body>
 </html>

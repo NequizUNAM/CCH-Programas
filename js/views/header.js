@@ -55,6 +55,10 @@
           am.push({ texto: A.nombre, href: base + 'materias/' + A.carpeta + '/index.html' });
           am.push({ texto: 'Unidad ' + ub.unidad.numero, href: base + 'materias/' + A.carpeta + '/index.html#u' + ub.unidad.numero });
           am.push({ texto: ub.tema.numeracion + ' ' + ub.tema.titulo });
+        } else if (ub.anexo) {
+          am.push({ texto: A.nombre, href: base + 'materias/' + A.carpeta + '/index.html' });
+          am.push({ texto: 'Anexos', href: base + 'materias/' + A.carpeta + '/index.html#anexos' });
+          am.push({ texto: ub.anexo.numeracion + ' ' + ub.anexo.titulo });
         } else { am.push({ texto: A.nombre }); }
         migas = am;
       }

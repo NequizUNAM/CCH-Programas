@@ -26,7 +26,10 @@
       for (i = 0; i < cat.asignaturas.length; i++) if (cat.asignaturas[i].codigo === p[0]) a = cat.asignaturas[i];
       if (a && p[1]) for (j = 0; j < a.unidades.length; j++) if (a.unidades[j].codigo === p[0] + '-' + p[1]) u = a.unidades[j];
       if (u && p[2]) for (k = 0; k < u.temas.length; k++) if (u.temas[k].codigo === codigo) t = u.temas[k];
-      return { asignatura: a, unidad: u, tema: t };
+      /* anexo editorial (fuera del programa): CIB1-AX01 */
+      var x = null;
+      if (a && !u && a.anexos) for (k = 0; k < a.anexos.length; k++) if (a.anexos[k].codigo === codigo) x = a.anexos[k];
+      return { asignatura: a, unidad: u, tema: t, anexo: x };
     }
   };
 })();

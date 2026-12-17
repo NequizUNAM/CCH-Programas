@@ -5,13 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>1.5 Métodos de clase y de instancia · Cibernética y Computación II · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB2-U1-T05">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>1.5 Métodos de clase y de instancia</p>
+        <p class="tema-hero__sub" aria-label="Clase punto método, objeto punto método">Clase.metodo() · objeto.metodo()</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u1-08"><b>COD-U1-08</b> Conversor.java (método de clase)</a></li><li><a href="#cod-u1-09"><b>COD-U1-09</b> Contador.java (atributo static e instancia)</a></li><li><a href="#cod-u1-10"><b>COD-U1-10</b> PruebaMetodos.java</a></li></ol></nav>
+<section class="leccion revela" id="a7" data-nav="Métodos" style="--c:#2E7D32" aria-labelledby="apr-a7"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">7</span><div><h2 class="leccion__apr" id="apr-a7" data-aprendizaje="7">Aprendizaje 7</h2><small>Clase e instancia · componentes · firma · uso, herencia, implementación, agregación</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--2"><article class="tarjeta tarjeta--def"><h3>Método de instancia</h3><p>Opera sobre el estado de <b>un objeto</b>; se invoca con una referencia: <code>a.incrementar()</code>. Cada objeto tiene sus propios atributos de instancia.</p></article><article class="tarjeta tarjeta--def"><h3>Método de clase (static)</h3><p>Pertenece a la <b>clase</b>, no a un objeto; se invoca con el nombre de la clase: <code>Conversor.aFahrenheit(25)</code>, <code>Math.sqrt(2)</code>. No puede usar atributos de instancia. Un atributo <code>static</code> es compartido por todos los objetos.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html" target="_blank" rel="noopener">«Understanding Class Members»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Componentes de un método</h3><pre class="mini-pre">public static double promedio(double a, double b) {
+    return (a + b) / 2;
+}</pre><ul><li><b>Modificador de acceso</b> (public, private…).</li><li><b>Otros modificadores</b> (static, final, abstract).</li><li><b>Tipo de retorno</b> (void si no devuelve nada).</li><li><b>Identificador</b> (nombre, en minúscula y verbo).</li><li><b>Parámetros</b> entre paréntesis.</li><li><b>Cuerpo</b> entre llaves.</li></ul><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html" target="_blank" rel="noopener">«Defining Methods»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Declaración (encabezado) y firma</h3><p>La <b>declaración</b> es el encabezado completo. La <b>firma</b> solo incluye el <b>nombre y los tipos de los parámetros</b>: <code>promedio(double, double)</code>. Dos métodos de una clase no pueden tener la misma firma; con firmas distintas y el mismo nombre hay <b>sobrecarga</b>.</p><p class="cita">Gosling, J. <i>et al.</i> <a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html" target="_blank" rel="noopener"><i>The Java Language Specification, Java SE 21 Edition</i></a>. Oracle, 2023.</p></article></div><h3 class="seccion-titulo">Tipos de colaboración entre clases</h3><figure class="mx-figura"><svg class="mx-fig" viewBox="0 0 640 300" role="img" aria-label="Cuatro tipos de relación en UML" id="uml-rel"></svg></figure><div class="tabla-wrap"><table class="tabla-eq"><thead><tr><th scope="col">Relación</th><th scope="col">Significado</th><th scope="col">UML</th><th scope="col">Java</th></tr></thead><tbody><tr><td>Uso (dependencia)</td><td>una clase usa a otra temporalmente (parámetro o variable local)</td><td>flecha punteada abierta</td><td><code>void agregar(Producto p)</code></td></tr><tr><td>Herencia</td><td>«es un»</td><td>línea con triángulo hueco</td><td><code>class Estudiante extends Persona</code></td></tr><tr><td>Implementación</td><td>cumple el contrato de una interfaz</td><td>punteada con triángulo hueco</td><td><code>class Fijo implements Imprimible</code></td></tr><tr><td>Agregación</td><td>«tiene un»: parte que puede existir sin el todo</td><td>línea con rombo (hueco en agregación; relleno en composición)</td><td>un atributo <code>ArrayList&lt;Alumno&gt;</code> en <code>Grupo</code></td></tr></tbody></table></div><figure class="code-card code-card--oscuro" id="cod-u1-08" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U1-08</span><span class="code-card__tit">Conversor.java (método de clase)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Conversor {
+    public static double aFahrenheit(double c) {
+        return c * 9 / 5 + 32;
+    }
+}</code></pre></figure><figure class="code-card code-card--oscuro" id="cod-u1-09" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U1-09</span><span class="code-card__tit">Contador.java (atributo static e instancia)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class Contador {
+    private static int creados = 0;
+    private int valor;
+
+    public Contador() {
+        creados++;
+    }
+
+    public void incrementar() {
+        valor++;
+    }
+
+    public int getValor() { return valor; }
+
+    public static int getCreados() { return creados; }
+}</code></pre></figure><figure class="code-card code-card--oscuro" id="cod-u1-10" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U1-10</span><span class="code-card__tit">PruebaMetodos.java</span></figcaption><pre class="code-card__pre" tabindex="0"><code>public class PruebaMetodos {
+    public static void main(String[] args) {
+        System.out.println(Conversor.aFahrenheit(25));
+        Contador a = new Contador();
+        Contador b = new Contador();
+        a.incrementar();
+        a.incrementar();
+        b.incrementar();
+        System.out.println(&quot;a = &quot; + a.getValor() + &quot;, b = &quot; + b.getValor());
+        System.out.println(&quot;Creados: &quot; + Contador.getCreados());
+    }
+}</code></pre><div class="code-card__salida"><span>Salida esperada en consola</span><pre>77.0
+a = 2, b = 1
+Creados: 2</pre></div></figure><h3 class="seccion-titulo">Ejemplo interactivo: anatomía de un método</h3><article class="tarjeta tarjeta--lab" id="ej-firma"><p>Escribe el encabezado de un método. Los pasos identifican cada componente y obtienen su firma. Tus datos se guardan en este navegador.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;h&quot;:&quot;public static double promedio(double a, double b)&quot;}">promedio</button><button type="button" class="chipx" data-carga="{&quot;h&quot;:&quot;public void setNombre(String nombre)&quot;}">setNombre</button><button type="button" class="chipx" data-carga="{&quot;h&quot;:&quot;private boolean esValido(int edad, String curp)&quot;}">privado</button><button type="button" class="chipx" data-carga="{&quot;h&quot;:&quot;public static void main(String[] args)&quot;}">main</button></div><form class="lab-form" novalidate><label for="h" class="mx-ancho" style="--w:40ch">Encabezado<input id="h" name="h" type="text" value="public static double promedio(double a, double b)" autocomplete="off" spellcheck="false" inputmode="text"></label><button type="submit" class="btn-lab">Analizar</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div id="firma-vis" class="lex-tokens" aria-live="polite"></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><details class="intenta" id="act-rel"><summary>Actividad: Inténtalo tú mismo</summary><div class="intenta__cuerpo"><p>¿Qué tipo de colaboración describe cada caso?</p><div id="rel-lista"></div><button type="button" class="btn-lab" id="rel-rev">Revisar</button><p class="lab-msg" id="rel-msg" role="alert"></p></div></details></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html" target="_blank" rel="noopener">«Defining Methods»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/classvars.html" target="_blank" rel="noopener">«Understanding Class Members»</a>, <i>The Java Tutorials</i>.</li><li>Gosling, J. <i>et al.</i> <a href="https://docs.oracle.com/javase/specs/jls/se21/html/index.html" target="_blank" rel="noopener"><i>The Java Language Specification, Java SE 21 Edition</i></a>. Oracle, 2023.</li><li>Object Management Group. <a href="https://www.omg.org/spec/UML/2.5.1" target="_blank" rel="noopener"><i>Unified Modeling Language (UML), versión 2.5.1</i></a>, 2017.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +75,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/cib2-u1.js"></script>
 </body>
 </html>

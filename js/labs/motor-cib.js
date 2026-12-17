@@ -1,0 +1,616 @@
+/* MOTOR DE LABORATORIOS · Cibernética y Computación I y II (window.CIB).
+   Se apoya en js/labs/motor-mat.js (window.MX: ejemplo, banco, opcion, R, $, el…).
+   Contiene: tarjetas de código (.code-card, tema oscuro/blanco, resaltado Java, salida esperada),
+   prueba de escritorio (traza línea a línea), sistemas de numeración (escalera de divisiones,
+   valor posicional, agrupación), aritmética en columnas con acarreos/préstamos, álgebra de Boole
+   (analizador, tabla de verdad, mintérminos, Quine-McCluskey, mapas de Karnaugh), compuertas y
+   circuitos en SVG, diagramas de sistema, diagramas de flujo, UML y ventanas Swing simuladas. */
+(function () {
+  'use strict';
+  var X = window.MX, $ = X.$, $$ = X.$$, el = X.el, esc = X.esc, R = X.R;
+  var CIB = {};
+  var NS = 'http://www.w3.org/2000/svg';
+
+  /* =====================================================================
+     1. TARJETAS DE CÓDIGO (COD) — tema oscuro #1E1E1E / blanco #FFFFFF solo con clases;
+        white-space:pre y tab-size:4 se definen en CSS y no se tocan desde aquí.
+     ===================================================================== */
+  var KW = 'abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while var record true false null'.split(' ');
+  var TIPOS = /^(String|System|Scanner|Math|Integer|Double|Arrays|ArrayList|List|Object|JFrame|JPanel|JLabel|JTextField|JTextArea|JButton|JCheckBox|JRadioButton|ButtonGroup|JMenuBar|JMenu|JMenuItem|JOptionPane|ActionListener|ActionEvent|ChangeListener|ChangeEvent|SwingUtilities|Exception|InputMismatchException|NumberFormatException|ArithmeticException|ArrayIndexOutOfBoundsException|Character|Boolean|Long|Float|JComponent|Container|Component|Window|Frame|BorderLayout|FlowLayout|GridLayout|Color|Font|JScrollPane|AbstractButton|JToggleButton|JTextComponent|IllegalArgumentException|IllegalStateException|NullPointerException|RuntimeException|Throwable|Error|ItemListener|Override)$/;
+  var KWP = /^(Algoritmo|FinAlgoritmo|Proceso|FinProceso|Definir|Como|Entero|Real|Logico|Caracter|Cadena|Leer|Escribir|Si|Entonces|SiNo|FinSi|Mientras|Hacer|FinMientras|Para|Hasta|Con|Paso|FinPara|Repetir|Que|Segun|FinSegun|De|Otro|Modo|Y|O|NO|MOD|Verdadero|Falso)$/;
+  function resaltar(txt, lang) {
+    var out = '', re = /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?[fFdDlL]?\b|[A-Za-zÁÉÍÓÚáéíóúñÑ_$][\w$ÁÉÍÓÚáéíóúñÑ]*|@\w+)/g, m, last = 0;
+    while ((m = re.exec(txt))) {
+      out += esc(txt.slice(last, m.index)); var t = m[0], c = '';
+      if (t.slice(0, 2) === '//' || t.slice(0, 2) === '/*') c = 'tk-com';
+      else if (t[0] === '"' || t[0] === "'") c = 'tk-str';
+      else if (/^\d/.test(t)) c = 'tk-num';
+      else if (t[0] === '@') c = 'tk-ann';
+      else if (lang === 'pseudo' ? KWP.test(t) : KW.indexOf(t) >= 0) c = 'tk-kw';
+      else if (lang !== 'pseudo' && TIPOS.test(t)) c = 'tk-tipo';
+      out += c ? '<span class="' + c + '">' + esc(t) + '</span>' : esc(t);
+      last = re.lastIndex;
+    }
+    return out + esc(txt.slice(last));
+  }
+  function temaGuardado() { try { return localStorage.getItem('nequiz:tema-codigo'); } catch (e) { return null; } }
+  function guardarTema(t) { try { localStorage.setItem('nequiz:tema-codigo', t); } catch (e) { /* sin almacenamiento */ } }
+  function aplicarTema(card, t) { card.classList.toggle('code-card--oscuro', t !== 'claro'); card.classList.toggle('code-card--claro', t === 'claro');
+    var b = $('[data-accion="tema"]', card); if (b) { b.setAttribute('aria-pressed', t === 'claro' ? 'true' : 'false'); b.innerHTML = t === 'claro' ? '<i class="bi bi-moon-stars" aria-hidden="true"></i><span>Oscuro</span>' : '<i class="bi bi-sun" aria-hidden="true"></i><span>Blanco</span>'; } }
+  /* Prepara una tarjeta: numera líneas, resalta y agrega barra (tema / copiar). */
+  function codigo(card) {
+    if (card.dataset.listo) return; card.dataset.listo = '1';
+    var code = $('pre.code-card__pre code', card); if (!code) return;
+    var lang = card.getAttribute('data-lang') || 'java', fuente = code.textContent.replace(/\n$/, '');
+    card._fuente = fuente;
+    code.innerHTML = fuente.split('\n').map(function (l, i) { return '<span class="ln" data-l="' + (i + 1) + '">' + (resaltar(l, lang) || ' ') + '</span>'; }).join('\n');
+    var cab = $('.code-card__cab', card);
+    if (cab && !$('.code-card__acc', cab)) {
+      cab.insertAdjacentHTML('beforeend', '<span class="code-card__acc"><button type="button" class="code-btn" data-accion="tema" aria-label="Cambiar tema del código" aria-pressed="false"></button>' +
+        '<button type="button" class="code-btn" data-accion="copiar" aria-label="Copiar código"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copiar</span></button></span>');
+      $('[data-accion="tema"]', cab).addEventListener('click', function () { var t = card.classList.contains('code-card--claro') ? 'oscuro' : 'claro'; guardarTema(t); $$('.code-card').forEach(function (c) { aplicarTema(c, t); }); });
+      $('[data-accion="copiar"]', cab).addEventListener('click', function (e) {
+        var b = e.currentTarget, ok = function () { b.innerHTML = '<i class="bi bi-check2" aria-hidden="true"></i><span>Copiado</span>'; setTimeout(function () { b.innerHTML = '<i class="bi bi-clipboard" aria-hidden="true"></i><span>Copiar</span>'; }, 1500); };
+        try { navigator.clipboard.writeText(fuente).then(ok, function () {}); } catch (x) { /* sin portapapeles */ }
+      });
+    }
+    aplicarTema(card, temaGuardado() || 'oscuro');
+  }
+  function marcarLinea(card, n) { $$('.ln', card).forEach(function (s) { s.classList.toggle('ln--on', +s.dataset.l === n); }); var on = $('.ln--on', card); var pre = $('pre', card); if (on && pre) { var top = on.offsetTop - pre.clientHeight / 2; pre.scrollTop = Math.max(0, top); } }
+  CIB.codigo = codigo; CIB.marcarLinea = marcarLinea; CIB.resaltar = resaltar;
+
+  /* =====================================================================
+     2. PRUEBA DE ESCRITORIO (traza) — un programa de la página se simula en JS y produce
+        pasos {l: línea, vars: {...}, out: 'consola', nota}. Se monta con MX.ejemplo.
+     ===================================================================== */
+  function Traza() { this.pasos = []; this.v = {}; this.out = ''; this.orden = []; }
+  Traza.prototype.set = function (k, val) { if (!(k in this.v)) this.orden.push(k); this.v[k] = val; return val; };
+  Traza.prototype.print = function (s) { this.out += String(s); };
+  Traza.prototype.println = function (s) { this.out += (s === undefined ? '' : String(s)) + '\n'; };
+  Traza.prototype.l = function (linea, nota, nodo) { var o = {}; var self = this; this.orden.forEach(function (k) { o[k] = self.v[k]; }); this.pasos.push({ l: linea, vars: o, out: this.out, nota: nota || "", nodo: nodo || null }); if (this.pasos.length > 400) throw new Error('traza demasiado larga'); };
+  CIB.Traza = Traza;
+  function fmtVal(v) { if (typeof v === 'string') return '"' + v + '"'; if (typeof v === 'number' && !Number.isInteger(v)) return String(Math.round(v * 1e6) / 1e6); if (Array.isArray(v)) return '[' + v.map(fmtVal).join(', ') + ']'; return String(v); }
+  /* op: { raiz, id, propuesta, validar, programa(v) -> Traza, card: selector de la tarjeta de código, resumen? } */
+  function traza(op) {
+    var raiz = typeof op.raiz === 'string' ? $(op.raiz) : op.raiz; if (!raiz) return null;
+    var card = $(op.card || '.code-card', raiz), vars = $('.traza-vars', raiz), cons = $('.traza-consola', raiz), ult = null;
+    if (card) codigo(card);
+    function pintar(i) {
+      if (!ult) return; var p = ult.pasos[i < 0 ? 0 : i]; if (!p) return;
+      if (i < 0) { if (card) marcarLinea(card, 0); if (vars) vars.innerHTML = '<p class="mx-nota mb-0">Pulsa «Siguiente» o «Reproducir» para seguir el programa línea por línea.</p>'; if (cons) cons.textContent = ''; return; }
+      if (card) marcarLinea(card, p.l);
+      if (vars) { var ks = Object.keys(p.vars); vars.innerHTML = ks.length ? X.htable(['Variable', 'Valor'], ks.map(function (k) { return ['<code>' + esc(k) + '</code>', { v: '<code>' + esc(fmtVal(p.vars[k])) + '</code>', c: (i > 0 && ult.pasos[i - 1].vars[k] !== p.vars[k]) ? 'hl' : '' }]; }), 'tabla-eq tabla-mx traza-tabla') : '<p class="mx-nota mb-0">Aún no hay variables.</p>'; }
+      if (cons) cons.textContent = p.out;
+    }
+    return X.ejemplo({
+      raiz: raiz, id: op.id, propuesta: op.propuesta, validar: op.validar, alCambiar: false,
+      preparar: function (d) { var t; try { t = op.programa(d); } catch (e) { t = new Traza(); t.println('(La traza se detuvo: ' + e.message + ')'); t.l(1); } ult = t; return { d: d, t: t }; },
+      resumen: op.resumen ? function (v) { return op.resumen(v.d, v.t); } : function (v) { return '<span class="mx-nota">' + v.t.pasos.length + ' pasos en la prueba de escritorio.</span>'; },
+      pasos: function (v) { return v.t.pasos.map(function (p) { return ['Línea ' + p.l, esc(p.nota || '') + (p.out && p.nota.indexOf('Imprime') === 0 ? '' : '')]; }); },
+      dibujar: function (v, i) { pintar(i); if (op.alPaso) op.alPaso(ult, i, raiz); }
+    });
+  }
+  CIB.traza = traza;
+
+  /* =====================================================================
+     3. SISTEMAS DE NUMERACIÓN
+     ===================================================================== */
+  var DIG = '0123456789ABCDEF';
+  CIB.DIG = DIG;
+  CIB.nombreBase = function (b) { return { 2: 'binario', 8: 'octal', 10: 'decimal', 16: 'hexadecimal' }[b] || ('base ' + b); };
+  CIB.valido = function (s, b) { s = String(s).trim().toUpperCase(); if (!s) return false; for (var i = 0; i < s.length; i++) { var k = DIG.indexOf(s[i]); if (k < 0 || k >= b) return false; } return true; };
+  CIB.valor = function (s, b) { s = String(s).trim().toUpperCase(); var v = 0; for (var i = 0; i < s.length; i++) v = v * b + DIG.indexOf(s[i]); return v; };
+  CIB.aBase = function (n, b) { if (n === 0) return '0'; var s = ''; while (n > 0) { s = DIG[n % b] + s; n = Math.floor(n / b); } return s; };
+  /* divisiones sucesivas: [{n, q, r}] */
+  CIB.divisiones = function (n, b) { var L = []; if (n === 0) return [{ n: 0, q: 0, r: 0 }]; while (n > 0) { L.push({ n: n, q: Math.floor(n / b), r: n % b }); n = Math.floor(n / b); } return L; };
+  /* Escalera (HTML): cada renglón «n ÷ b = q, residuo r» y flecha de lectura de abajo hacia arriba */
+  CIB.escalera = function (n, b, hasta) {
+    var L = CIB.divisiones(n, b), k = hasta == null ? L.length : hasta;
+    return '<div class="escalera" role="img" aria-label="Divisiones sucesivas de ' + n + ' entre ' + b + '"><table class="escalera__t"><thead><tr><th>Dividendo</th><th>÷ ' + b + '</th><th>Cociente</th><th>Residuo</th></tr></thead><tbody>' +
+      L.map(function (d, i) { return '<tr class="' + (i < k ? 'on' : '') + '" style="--i:' + i + '"><td>' + d.n + '</td><td>÷ ' + b + '</td><td>' + d.q + '</td><td class="escalera__r">' + DIG[d.r] + (b === 16 && d.r > 9 ? ' <small>(' + d.r + ')</small>' : '') + '</td></tr>'; }).join('') +
+      '</tbody></table><div class="escalera__flecha" aria-hidden="true"><span>Se lee</span><i class="bi bi-arrow-up"></i><span>de abajo hacia arriba</span></div></div>';
+  };
+  /* Valor posicional: TeX de la expansión s_b = Σ d·b^k */
+  CIB.posicionalTex = function (s, b) {
+    s = String(s).toUpperCase(); var n = s.length, t = [], v = [];
+    for (var i = 0; i < n; i++) { var d = DIG.indexOf(s[i]), p = n - 1 - i; t.push((b === 16 && d > 9 ? '\\underset{' + s[i] + '}{' + d + '}' : d) + '\\cdot ' + b + '^{' + p + '}'); v.push(d * Math.pow(b, p)); }
+    return { tex: s + '_{' + b + '} = ' + t.join(' + ') + ' = ' + v.join(' + ') + ' = ' + CIB.valor(s, b) + '_{10}', partes: v };
+  };
+  /* Tabla de pesos con «focos» para binario */
+  CIB.tablaPesos = function (s, b) {
+    s = String(s).toUpperCase(); var n = s.length;
+    return '<div class="tabla-wrap"><table class="tabla-eq pesos"><thead><tr><th scope="row">Posición</th>' + s.split('').map(function (c, i) { return '<th>' + (n - 1 - i) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      '<tr><th scope="row">Peso</th>' + s.split('').map(function (c, i) { return '<td>' + b + '<sup>' + (n - 1 - i) + '</sup> = ' + Math.pow(b, n - 1 - i) + '</td>'; }).join('') + '</tr>' +
+      '<tr><th scope="row">Dígito</th>' + s.split('').map(function (c) { return '<td class="pesos__d' + (c !== '0' ? ' on' : '') + '">' + c + '</td>'; }).join('') + '</tr>' +
+      '<tr><th scope="row">Aporta</th>' + s.split('').map(function (c, i) { return '<td>' + DIG.indexOf(c) * Math.pow(b, n - 1 - i) + '</td>'; }).join('') + '</tr></tbody></table></div>';
+  };
+  /* Agrupación de bits de derecha a izquierda (k = 3 octal, 4 hexadecimal) */
+  CIB.grupos = function (bin, k) { bin = String(bin); while (bin.length % k) bin = '0' + bin; var g = []; for (var i = 0; i < bin.length; i += k) g.push(bin.slice(i, i + k)); return g; };
+  CIB.gruposHTML = function (bin, k) {
+    var g = CIB.grupos(bin, k), b = k === 3 ? 8 : 16;
+    return '<div class="grupos" role="img" aria-label="' + bin + ' en grupos de ' + k + ' bits">' + g.map(function (x, i) { return '<div class="grupo" style="--i:' + i + '"><code>' + x + '</code><i class="bi bi-arrow-down" aria-hidden="true"></i><b>' + DIG[parseInt(x, 2)] + '</b></div>'; }).join('') + '</div><p class="mx-nota">Se completan con ceros a la izquierda hasta tener grupos de ' + k + ' bits; cada grupo equivale a un dígito ' + CIB.nombreBase(b) + '.</p>';
+  };
+
+  /* =====================================================================
+     4. ARITMÉTICA EN COLUMNAS (base 2, 8, 16)
+     ===================================================================== */
+  function pad(s, n) { s = String(s); while (s.length < n) s = '0' + s; return s; }
+  /* suma: {res, acarreos[] por columna (de izq. a der.), pasos[]} */
+  CIB.suma = function (a, b, base) {
+    a = a.toUpperCase(); b = b.toUpperCase(); var n = Math.max(a.length, b.length); a = pad(a, n); b = pad(b, n);
+    var c = 0, res = '', acc = new Array(n + 1).fill(''), pasos = [];
+    for (var i = n - 1; i >= 0; i--) {
+      var da = DIG.indexOf(a[i]), db = DIG.indexOf(b[i]), s = da + db + c, d = s % base, nc = Math.floor(s / base);
+      pasos.push({ col: n - 1 - i, da: da, db: db, c: c, s: s, d: d, nc: nc });
+      res = DIG[d] + res; c = nc; if (c) acc[i] = String(c);
+    }
+    if (c) res = DIG[c] + res;
+    return { a: a, b: b, res: res, acarreos: acc, pasos: pasos, n: n };
+  };
+  /* resta a − b (a ≥ b): préstamos */
+  CIB.resta = function (a, b, base) {
+    a = a.toUpperCase(); b = b.toUpperCase(); var n = Math.max(a.length, b.length); a = pad(a, n); b = pad(b, n);
+    var p = 0, res = '', pres = new Array(n).fill(''), pasos = [];
+    for (var i = n - 1; i >= 0; i--) {
+      var da = DIG.indexOf(a[i]) - p, db = DIG.indexOf(b[i]), np = 0;
+      if (da < db) { da += base; np = 1; }
+      pasos.push({ col: n - 1 - i, da: DIG.indexOf(a[i]), db: db, p: p, presta: np, d: da - db, base: base });
+      res = DIG[da - db] + res; p = np; if (np && i > 0) pres[i - 1] = '1';
+    }
+    res = res.replace(/^0+(?=.)/, '');
+    return { a: a, b: b, res: res, prestamos: pres, pasos: pasos, n: n };
+  };
+  /* Tabla en columnas: filas [{et, d: string, cls}] alineadas a la derecha */
+  CIB.columnas = function (filas, ancho, op) {
+    op = op || {}; var w = ancho || Math.max.apply(null, filas.map(function (f) { return f.d.length; }));
+    return '<div class="tabla-wrap"><table class="columnas' + (op.cls ? ' ' + op.cls : '') + '" role="img" aria-label="' + esc(op.aria || 'Operación en columnas') + '"><tbody>' + filas.map(function (f) {
+      var d = f.d; while (d.length < w) d = ' ' + d;
+      return '<tr class="' + (f.cls || '') + '"><th scope="row">' + (f.et || '') + '</th>' + d.split('').map(function (c, i) { var on = op.col != null && (w - 1 - i) === op.col; return '<td class="' + (on ? 'col-on' : '') + '">' + (c === ' ' ? '' : esc(c)) + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</tbody></table></div>';
+  };
+  CIB.sumaHTML = function (S, base, col) {
+    var w = S.res.length; var acc = S.acarreos.slice(0, S.n).map(function (x) { return x || ' '; }).join('');
+    return CIB.columnas([{ et: 'Acarreo', d: acc + ' ', cls: 'fila-acc' }, { et: '', d: S.a }, { et: '+', d: S.b, cls: 'fila-op' }, { et: '=', d: S.res, cls: 'fila-res' }], Math.max(w, S.n + 1), { col: col, aria: 'Suma en base ' + base });
+  };
+  CIB.restaHTML = function (S, base, col) {
+    var pr = S.prestamos.map(function (x) { return x ? '1' : ' '; }).join('');
+    return CIB.columnas([{ et: 'Préstamo', d: pr, cls: 'fila-acc' }, { et: '', d: S.a }, { et: '−', d: S.b, cls: 'fila-op' }, { et: '=', d: pad(S.res, S.n), cls: 'fila-res' }], S.n, { col: col, aria: 'Resta en base ' + base });
+  };
+  /* multiplicación binaria: productos parciales desplazados */
+  CIB.multBin = function (a, b) {
+    var parc = [], w = a.length + b.length;
+    for (var i = b.length - 1, k = 0; i >= 0; i--, k++) parc.push((b[i] === '1' ? a : a.replace(/1/g, '0')) + new Array(k + 1).join(' '));
+    var res = CIB.aBase(parseInt(a, 2) * parseInt(b, 2), 2);
+    var filas = [{ et: '', d: a }, { et: '×', d: b, cls: 'fila-op' }].concat(parc.map(function (p, i) { return { et: i === 0 ? '' : '+', d: p, cls: i === parc.length - 1 ? 'fila-op' : '' }; })).concat([{ et: '=', d: res, cls: 'fila-res' }]);
+    return { res: res, parciales: parc, html: CIB.columnas(filas, Math.max(w, res.length), { aria: 'Multiplicación binaria' }) };
+  };
+  /* división binaria larga: pasos de «baja un bit, ¿cabe el divisor?» */
+  CIB.divBin = function (a, b) {
+    var dv = parseInt(b, 2), r = 0, q = '', pasos = [];
+    for (var i = 0; i < a.length; i++) {
+      r = r * 2 + (+a[i]); var cabe = r >= dv;
+      pasos.push({ baja: a[i], parcial: CIB.aBase(r, 2), cabe: cabe, resta: cabe ? CIB.aBase(r - dv, 2) : null });
+      q += cabe ? '1' : '0'; if (cabe) r -= dv;
+    }
+    return { q: q.replace(/^0+(?=.)/, ''), r: CIB.aBase(r, 2), pasos: pasos };
+  };
+  /* complemento a dos con n bits */
+  CIB.comp2 = function (v, n) { var m = Math.pow(2, n); return pad(CIB.aBase(((v % m) + m) % m, 2), n); };
+
+  /* =====================================================================
+     5. ÁLGEBRA DE BOOLE — analizador: NOT (¬ ! ~ y apóstrofo postfijo), AND (· * & o yuxtaposición),
+        XOR (⊕ ^), OR (+ |); variables A–Z, constantes 0 y 1, paréntesis.
+     ===================================================================== */
+  function parse(src) {
+    var s = String(src).replace(/\s+/g, '').replace(/[’`´]/g, "'"), i = 0;
+    function peek() { return s[i]; }
+    function err(m) { throw new Error(m + (i < s.length ? ' (cerca de «' + s.slice(i, i + 3) + '»)' : '')); }
+    function prim() {
+      var c = peek(), n;
+      if (c === '(') { i++; n = orE(); if (peek() !== ')') err('Falta cerrar un paréntesis'); i++; }
+      else if (c === '¬' || c === '!' || c === '~') { i++; n = { t: 'not', a: prim() }; }
+      else if (c === '0' || c === '1') { i++; n = { t: 'c', v: +c }; }
+      else if (c && /[A-Za-z]/.test(c)) { i++; n = { t: 'v', n: c.toUpperCase() }; }
+      else err(c ? 'Símbolo no válido' : 'La expresión está incompleta');
+      while (peek() === "'") { i++; n = { t: 'not', a: n }; }
+      return n;
+    }
+    function andE() { var n = prim(); for (;;) { var c = peek(); if (c === '·' || c === '*' || c === '&' || c === '.') { i++; n = { t: 'and', a: n, b: prim() }; } else if (c && (/[A-Za-z01(¬!~]/.test(c))) n = { t: 'and', a: n, b: prim() }; else return n; } }
+    function xorE() { var n = andE(); while (peek() === '⊕' || peek() === '^') { i++; n = { t: 'xor', a: n, b: andE() }; } return n; }
+    function orE() { var n = xorE(); while (peek() === '+' || peek() === '|') { i++; n = { t: 'or', a: n, b: xorE() }; } return n; }
+    if (!s) throw new Error('Escribe una expresión');
+    var r = orE(); if (i < s.length) err('Sobra un símbolo'); return r;
+  }
+  function ev(n, env) { switch (n.t) { case 'c': return n.v; case 'v': return env[n.n] ? 1 : 0; case 'not': return 1 - ev(n.a, env); case 'and': return ev(n.a, env) & ev(n.b, env); case 'or': return ev(n.a, env) | ev(n.b, env); case 'xor': return ev(n.a, env) ^ ev(n.b, env); } return 0; }
+  function vars(n, acc) { acc = acc || []; if (n.t === 'v' && acc.indexOf(n.n) < 0) acc.push(n.n); ['a', 'b'].forEach(function (k) { if (n[k]) vars(n[k], acc); }); return acc.sort(); }
+  var PREC = { or: 1, xor: 2, and: 3, not: 4, v: 5, c: 5 };
+  function btex(n, padre) {
+    var t;
+    switch (n.t) {
+      case 'c': return String(n.v); case 'v': return n.n;
+      case 'not': return '\\overline{' + btex(n.a, null) + '}';
+      case 'and': t = btex(n.a, 'and') + (n.a.t === 'c' || n.b.t === 'c' ? '\\cdot ' : '\\,') + btex(n.b, 'and'); break;
+      case 'or': t = btex(n.a, 'or') + '+' + btex(n.b, 'or'); break;
+      case 'xor': t = btex(n.a, 'xor') + '\\oplus ' + btex(n.b, 'xor'); break;
+    }
+    return padre && PREC[padre] > PREC[n.t] ? '\\left(' + t + '\\right)' : t;
+  }
+  function bstr(n, padre) {
+    var t;
+    switch (n.t) {
+      case 'c': return String(n.v); case 'v': return n.n;
+      case 'not': return (n.a.t === 'v' || n.a.t === 'c' || n.a.t === 'not') ? bstr(n.a, 'not') + "'" : '(' + bstr(n.a, null) + ")'";
+      case 'and': t = bstr(n.a, 'and') + '·' + bstr(n.b, 'and'); break;
+      case 'or': t = bstr(n.a, 'or') + ' + ' + bstr(n.b, 'or'); break;
+      case 'xor': t = bstr(n.a, 'xor') + ' ⊕ ' + bstr(n.b, 'xor'); break;
+    }
+    return padre && PREC[padre] > PREC[n.t] ? '(' + t + ')' : t;
+  }
+  /* subexpresiones (de dentro hacia fuera) para columnas intermedias */
+  function subs(n, acc) { acc = acc || []; ['a', 'b'].forEach(function (k) { if (n[k]) subs(n[k], acc); }); if (n.t !== 'v' && n.t !== 'c') { var k2 = bstr(n); if (!acc.some(function (x) { return bstr(x) === k2; })) acc.push(n); } return acc; }
+  CIB.parse = parse; CIB.ev = ev; CIB.vars = vars; CIB.btex = btex; CIB.bstr = bstr; CIB.subs = subs;
+  /* filas de la tabla de verdad (orden binario, la primera variable es el bit más significativo) */
+  CIB.filas = function (vs) { var n = vs.length, F = []; for (var m = 0; m < (1 << n); m++) { var env = {}; vs.forEach(function (v, k) { env[v] = (m >> (n - 1 - k)) & 1; }); F.push({ m: m, env: env }); } return F; };
+  /* Tabla de verdad HTML: op.sub (columnas intermedias), op.marca (fila resaltada), op.vars */
+  CIB.tablaVerdad = function (ast, op) {
+    op = op || {}; var vs = op.vars || vars(ast), F = CIB.filas(vs), S = op.sub ? subs(ast).slice(0, -1) : [];
+    var head = ['<span class="mx-nota">m</span>'].concat(vs).concat(S.map(function (s) { return X.M(btex(s)); })).concat([op.f ? op.f : X.M(btex(ast))]);
+    var rows = F.map(function (r) { var f = ev(ast, r.env); return [{ v: r.m, c: 'tv-m' }].concat(vs.map(function (v) { return { v: r.env[v], c: 'tv-' + r.env[v] }; })).concat(S.map(function (s) { var x = ev(s, r.env); return { v: x, c: 'tv-' + x + ' tv-sub' }; })).concat([{ v: f, c: 'tv-f tv-' + f + (op.marca === r.m ? ' mx-on' : '') }]); });
+    return X.htable(head, rows, 'tabla-eq tabla-mx tabla-verdad');
+  };
+  CIB.minterminos = function (ast, vs) { vs = vs || vars(ast); return CIB.filas(vs).filter(function (r) { return ev(ast, r.env); }).map(function (r) { return r.m; }); };
+  /* término producto (mintérmino) en TeX: 1 → variable, 0 → negada */
+  CIB.minTex = function (m, vs) { var n = vs.length; return vs.map(function (v, k) { return ((m >> (n - 1 - k)) & 1) ? v : '\\overline{' + v + '}'; }).join(''); };
+  CIB.sopTex = function (mins, vs) { return mins.length ? mins.map(function (m) { return CIB.minTex(m, vs); }).join(' + ') : '0'; };
+  CIB.sumaM = function (mins) { return '\\sum m(' + mins.join(',') + ')'; };
+
+  /* ---------- Quine-McCluskey (n ≤ 4): implicantes primos y cobertura mínima ---------- */
+  function bits(x) { var c = 0; while (x) { c += x & 1; x >>= 1; } return c; }
+  CIB.qm = function (n, mins, dcs) {
+    dcs = dcs || []; var todos = mins.concat(dcs), full = (1 << n) - 1;
+    if (!mins.length) return { primos: [], sol: [] };
+    if (mins.length + dcs.length === (1 << n)) return { primos: [{ v: 0, d: full }], sol: [{ v: 0, d: full }] };
+    var cur = todos.map(function (m) { return { v: m, d: 0 }; }), primos = [];
+    while (cur.length) {
+      var usado = cur.map(function () { return false; }), sig = [], vistos = {};
+      for (var i = 0; i < cur.length; i++) for (var j = i + 1; j < cur.length; j++) {
+        var a = cur[i], b = cur[j]; if (a.d !== b.d) continue; var x = a.v ^ b.v; if (bits(x) !== 1) continue;
+        usado[i] = usado[j] = true; var nv = { v: a.v & ~x, d: a.d | x }, k = nv.v + '/' + nv.d; if (!vistos[k]) { vistos[k] = 1; sig.push(nv); }
+      }
+      cur.forEach(function (c, i2) { if (!usado[i2] && !primos.some(function (p) { return p.v === c.v && p.d === c.d; })) primos.push(c); });
+      cur = sig;
+    }
+    function cubre(p, m) { return (m & ~p.d) === p.v; }
+    function lits(p) { return n - bits(p.d); }
+    /* búsqueda exhaustiva de la cobertura con menos términos y, en empate, menos literales */
+    var mejor = null, P = primos.length;
+    if (P <= 18) {
+      for (var mask = 1; mask < (1 << P); mask++) {
+        var sel = []; for (var q = 0; q < P; q++) if (mask & (1 << q)) sel.push(primos[q]);
+        if (mejor && sel.length > mejor.length) continue;
+        if (!mins.every(function (m) { return sel.some(function (p) { return cubre(p, m); }); })) continue;
+        var L = sel.reduce(function (s, p) { return s + lits(p); }, 0);
+        if (!mejor || sel.length < mejor.length || (sel.length === mejor.length && L < mejor.L)) { mejor = sel; mejor.L = L; }
+      }
+    } else mejor = primos;
+    return { primos: primos, sol: mejor || [] };
+  };
+  CIB.impTex = function (p, vs) { var n = vs.length, t = ''; vs.forEach(function (v, k) { var bit = 1 << (n - 1 - k); if (p.d & bit) return; t += (p.v & bit) ? v : '\\overline{' + v + '}'; }); return t || '1'; };
+  CIB.impStr = function (p, vs) { var n = vs.length, t = []; vs.forEach(function (v, k) { var bit = 1 << (n - 1 - k); if (p.d & bit) return; t.push((p.v & bit) ? v : v + "'"); }); return t.join('') || '1'; };
+  CIB.solTex = function (sol, vs) { return sol.length ? sol.map(function (p) { return CIB.impTex(p, vs); }).join(' + ') : '0'; };
+  CIB.cubre = function (p, m) { return (m & ~p.d) === p.v; };
+
+  /* ---------- Mapa de Karnaugh (2, 3 o 4 variables) con orden Gray ---------- */
+  var GRAY = { 1: [0, 1], 2: [0, 1, 3, 2] };
+  var GCOL = ['#C62828', '#1565C0', '#2E7D32', '#EF6C00', '#6A1B9A', '#00838F', '#AD1457', '#4E342E'];
+  CIB.GCOL = GCOL;
+  /* disposición: filas = primeras variables, columnas = últimas */
+  CIB.kmapDisp = function (n) { var fr = n === 2 ? 1 : n === 3 ? 1 : 2, fc = n - fr; return { fr: fr, fc: fc, rows: GRAY[fr], cols: GRAY[fc] }; };
+  CIB.kmapHTML = function (n, vals, vs, grupos, op) {
+    op = op || {}; var D = CIB.kmapDisp(n), rv = vs.slice(0, D.fr).join(''), cv = vs.slice(D.fr).join('');
+    var lab = function (x, k) { return pad(x.toString(2), k); };
+    var h = '<div class="tabla-wrap"><table class="kmap' + (op.editable ? ' kmap--edit' : '') + '" aria-label="Mapa de Karnaugh de ' + n + ' variables"><thead><tr><th class="kmap__esq"><span>' + rv + '</span>\\<span>' + cv + '</span></th>' + D.cols.map(function (c) { return '<th>' + lab(c, D.fc) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    D.rows.forEach(function (r) {
+      h += '<tr><th>' + lab(r, D.fr) + '</th>';
+      D.cols.forEach(function (c) {
+        var m = (r << D.fc) | c, v = vals[m], gs = (grupos || []).map(function (p, gi) { return CIB.cubre(p, m) ? gi : -1; }).filter(function (g) { return g >= 0; });
+        h += '<td class="kmap__c kmap--' + (v === 'X' ? 'x' : v) + '" data-m="' + m + '"' + (op.editable ? ' tabindex="0" role="button" aria-label="Celda m' + m + ', valor ' + v + '"' : '') + '><span class="kmap__v">' + v + '</span><small class="kmap__m">m' + m + '</small>' +
+          (gs.length ? '<span class="kmap__gs">' + gs.map(function (g) { return '<i style="--gc:' + GCOL[g % GCOL.length] + '"></i>'; }).join('') + '</span>' : '') + '</td>';
+      });
+      h += '</tr>';
+    });
+    return h + '</tbody></table></div>';
+  };
+
+  /* =====================================================================
+     6. COMPUERTAS Y CIRCUITOS (SVG)
+     ===================================================================== */
+  /* dibuja una compuerta con salida en (x, y); ancho 56, alto 40 */
+  CIB.compuerta = function (g, tipo, x, y, on) {
+    var w = 56, h = 40, x0 = x - w, y0 = y - h / 2, stroke = on ? '#1B5E20' : '#334155', fill = on ? '#E8F6EF' : '#FFFFFF', p;
+    var base = tipo.replace(/^N(?=AND|OR)/, '').replace('XNOR', 'XOR'), neg = /^(NAND|NOR|XNOR|NOT)$/.test(tipo), xs = neg ? x - 8 : x;
+    if (base === 'AND') p = 'M' + x0 + ' ' + y0 + ' H' + (xs - h / 2) + ' A' + h / 2 + ' ' + h / 2 + ' 0 0 1 ' + (xs - h / 2) + ' ' + (y0 + h) + ' H' + x0 + ' Z';
+    else if (base === 'OR' || base === 'XOR') p = 'M' + x0 + ' ' + y0 + ' Q' + (x0 + 14) + ' ' + y + ' ' + x0 + ' ' + (y0 + h) + ' Q' + (xs - 18) + ' ' + (y0 + h) + ' ' + xs + ' ' + y + ' Q' + (xs - 18) + ' ' + y0 + ' ' + x0 + ' ' + y0 + ' Z';
+    else p = 'M' + x0 + ' ' + y0 + ' L' + xs + ' ' + y + ' L' + x0 + ' ' + (y0 + h) + ' Z';
+    el('path', { d: p, fill: fill, stroke: stroke, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
+    if (base === 'XOR') el('path', { d: 'M' + (x0 - 7) + ' ' + y0 + ' Q' + (x0 + 7) + ' ' + y + ' ' + (x0 - 7) + ' ' + (y0 + h), fill: 'none', stroke: stroke, 'stroke-width': 2.5 }, g);
+    if (neg) el('circle', { cx: x - 4, cy: y, r: 4, fill: '#fff', stroke: stroke, 'stroke-width': 2.2 }, g);
+    return { x0: x0, y0: y0, w: w, h: h };
+  };
+  /* Circuito a partir del árbol de la expresión: entradas a la izquierda, salida (LED) a la derecha */
+  CIB.circuito = function (svg, ast, env, op) {
+    op = op || {}; X.clear(svg);
+    /* aplana cadenas del mismo operador (AND/OR de varias entradas) */
+    function flat(n) { if (n.t === 'xor') return { t: 'xor', h: [flat(n.a), flat(n.b)], src: n };
+      if (n.t === 'and' || n.t === 'or') { var hs = []; (function f(m) { if (m.t === n.t) { f(m.a); f(m.b); } else hs.push(flat(m)); })(n); return { t: n.t, h: hs, src: n }; } if (n.t === 'not') return { t: 'not', h: [flat(n.a)], src: n }; return { t: n.t, n: n.n, v: n.v, src: n }; }
+    var T = flat(ast), hojas = [], prof = 0;
+    (function lay(n, d) { prof = Math.max(prof, d); n.d = d; if (n.h) n.h.forEach(function (c) { lay(c, d + 1); }); else hojas.push(n); })(T, 0);
+    var GAP = 46, colW = 92, W = 90 + (prof + 1) * colW + 70, H = Math.max(120, hojas.length * GAP + 30);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    hojas.forEach(function (n, i) { n.y = 25 + i * GAP + GAP / 2 - 8; });
+    (function posY(n) { if (n.h) { n.h.forEach(posY); n.y = n.h.reduce(function (s, c) { return s + c.y; }, 0) / n.h.length; } })(T);
+    var xOf = function (d) { return W - 70 - d * colW; }, gW = el('g', {}, svg), gG = el('g', {}, svg);
+    function val(n) { return ev(n.src, env); }
+    function wire(x1, y1, x2, y2, on) { var mx = x2 - 14; el('path', { d: 'M' + x1 + ' ' + y1 + ' H' + mx + ' V' + y2 + ' H' + x2, fill: 'none', stroke: on ? '#2E7D32' : '#94A3B8', 'stroke-width': on ? 3.2 : 2.4, class: on ? 'cable cable--on' : 'cable' }, gW); }
+    (function draw(n) {
+      var x = xOf(n.d), on = val(n);
+      if (!n.h) { /* entrada */
+        var lx = 46; el('rect', { x: 8, y: n.y - 13, width: 40, height: 26, rx: 7, fill: on ? '#FFF3C4' : '#F1F5F9', stroke: on ? '#C9A227' : '#94A3B8', 'stroke-width': 2 }, gG);
+        el('text', { x: 28, y: n.y + 5, 'text-anchor': 'middle', class: 'circ-lbl', text: n.t === 'c' ? String(n.v) : n.n + '=' + on }, gG);
+        n.xo = lx + 2; return;
+      }
+      var tipo = n.t === 'not' ? 'NOT' : n.t.toUpperCase(), g = el('g', { class: 'circ-gate' }, gG);
+      var cajaH = Math.max(40, (n.h.length - 1) * 16 + 24);
+      CIB.compuerta(g, tipo, x, n.y, on);
+      if (cajaH > 40) g.setAttribute('transform', 'translate(0 ' + 0 + ')');
+      n.xo = x;
+      n.h.forEach(function (c, k) {
+        draw(c); var yin = n.h.length === 1 ? n.y : n.y - 12 + (24 * k) / (n.h.length - 1);
+        wire(c.xo, c.y, x - 56 + (tipo === 'OR' || tipo === 'XOR' ? 6 : 0), yin, val(c));
+      });
+      el('text', { x: x - 30, y: n.y - 24, 'text-anchor': 'middle', class: 'circ-tipo', text: tipo }, gG);
+    })(T);
+    var on = val(T), xr = xOf(0);
+    el('path', { d: 'M' + xr + ' ' + T.y + ' H' + (W - 38), fill: 'none', stroke: on ? '#2E7D32' : '#94A3B8', 'stroke-width': 3 }, gW);
+    el('circle', { cx: W - 24, cy: T.y, r: 14, fill: on ? '#FFD54F' : '#E2E8F0', stroke: on ? '#C9A227' : '#94A3B8', 'stroke-width': 3, class: on ? 'led led--on' : 'led' }, gG);
+    el('text', { x: W - 24, y: T.y + 34, 'text-anchor': 'middle', class: 'circ-lbl', text: (op.salida || 'F') + '=' + on }, gG);
+    return on;
+  };
+
+  /* =====================================================================
+     7. DIAGRAMAS: sistema (entrada → proceso → salida, ambiente, retroalimentación)
+     ===================================================================== */
+  CIB.sistemaSVG = function (svg, s) {
+    X.clear(svg); svg.setAttribute('viewBox', '0 0 640 300');
+    var defs = el('defs', {}, svg), mk = el('marker', { id: 'fl-' + (s.id || 'x'), viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+    el('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#475569' }, mk);
+    var M = 'url(#fl-' + (s.id || 'x') + ')';
+    el('rect', { x: 6, y: 6, width: 628, height: 288, rx: 22, fill: '#F3E8FF', stroke: '#C39BD3', 'stroke-width': 2, 'stroke-dasharray': '8 6' }, svg);
+    el('text', { x: 22, y: 30, class: 'sis-amb', text: 'Ambiente: ' + (s.ambiente || '') }, svg);
+    el('rect', { x: 230, y: 92, width: 180, height: 96, rx: 14, fill: '#fff', stroke: '#7B3FA0', 'stroke-width': 3 }, svg);
+    el('text', { x: 320, y: 125, 'text-anchor': 'middle', class: 'sis-tit', text: 'Proceso' }, svg);
+    wrap(svg, s.proceso || '', 320, 146, 24, 'sis-txt');
+    (s.entradas || []).slice(0, 3).forEach(function (t, i, a) { var y = 140 + (i - (a.length - 1) / 2) * 34; el('line', { x1: 40, y1: y, x2: 228, y2: y, stroke: '#475569', 'stroke-width': 2.5, 'marker-end': M, class: 'flujo' }, svg); el('text', { x: 44, y: y - 7, class: 'sis-txt', text: t }, svg); });
+    (s.salidas || []).slice(0, 3).forEach(function (t, i, a) { var y = 140 + (i - (a.length - 1) / 2) * 34; el('line', { x1: 412, y1: y, x2: 600, y2: y, stroke: '#475569', 'stroke-width': 2.5, 'marker-end': M, class: 'flujo' }, svg); el('text', { x: 596, y: y - 7, 'text-anchor': 'end', class: 'sis-txt', text: t }, svg); });
+    el('text', { x: 40, y: 72, class: 'sis-et', text: 'ENTRADAS' }, svg); el('text', { x: 600, y: 72, 'text-anchor': 'end', class: 'sis-et', text: 'SALIDAS' }, svg);
+    if (s.retro) {
+      el('path', { d: 'M520 160 V250 H120 V164', fill: 'none', stroke: '#C62828', 'stroke-width': 2.5, 'stroke-dasharray': '7 5', 'marker-end': M, class: 'flujo flujo--retro' }, svg);
+      el('text', { x: 320, y: 272, 'text-anchor': 'middle', class: 'sis-retro', text: 'Retroalimentación: ' + s.retro }, svg);
+    }
+  };
+  function wrap(svg, txt, x, y, max, cls) { var ws = String(txt).split(' '), ln = '', k = 0; ws.forEach(function (w) { if ((ln + ' ' + w).trim().length > max) { el('text', { x: x, y: y + k * 16, 'text-anchor': 'middle', class: cls, text: ln.trim() }, svg); k++; ln = w; } else ln += ' ' + w; }); if (ln.trim()) el('text', { x: x, y: y + k * 16, 'text-anchor': 'middle', class: cls, text: ln.trim() }, svg); }
+  CIB.wrap = wrap;
+
+  /* =====================================================================
+     8. DIAGRAMA DE FLUJO (ISO 5807 simplificado): ini, fin, pro, ent, sal, dec{si,no}, mientras{cuerpo}
+        Cada nodo puede llevar id para resaltarlo durante la prueba de escritorio.
+     ===================================================================== */
+  var FW = 170, FH = 42, FG = 26;
+  function medir(L) {
+    var w = FW, h = 0;
+    L.forEach(function (n) {
+      var m;
+      if (n.t === 'dec') { var a = medir(n.si || []), b = medir(n.no || []); m = { w: Math.max(FW, a.w + b.w + 40), h: 56 + FG + Math.max(a.h, b.h) + FG }; n._a = a; n._b = b; }
+      else if (n.t === 'mientras') { var c = medir(n.cuerpo || []); m = { w: c.w + 90, h: 56 + FG + c.h + FG + 10 }; n._c = c; }
+      else m = { w: FW, h: FH };
+      n._m = m; w = Math.max(w, m.w); h += m.h + FG;
+    });
+    return { w: w, h: Math.max(0, h - FG) };
+  }
+  function flecha(g, d, M, cls) { el('path', { d: d, fill: 'none', stroke: '#475569', 'stroke-width': 2, 'marker-end': M, class: cls || '' }, g); }
+  function caja(g, n, cx, y) {
+    var t = n.t, gg = el('g', { class: 'fl-n', 'data-id': n.id || '' }, g), x = cx - FW / 2, s = { fill: '#fff', stroke: '#7B3FA0', 'stroke-width': 2.2 };
+    if (t === 'ini' || t === 'fin') el('rect', Object.assign({ x: x + 20, y: y, width: FW - 40, height: FH, rx: FH / 2 }, s, { fill: '#F3E8FF' }), gg);
+    else if (t === 'ent' || t === 'sal') el('path', Object.assign({ d: 'M' + (x + 14) + ' ' + y + ' H' + (x + FW) + ' L' + (x + FW - 14) + ' ' + (y + FH) + ' H' + x + ' Z' }, s, { fill: t === 'ent' ? '#E8F1FA' : '#E8F6EF' }), gg);
+    else el('rect', Object.assign({ x: x, y: y, width: FW, height: FH, rx: 4 }, s), gg);
+    var txt = n.x || (t === 'ini' ? 'Inicio' : t === 'fin' ? 'Fin' : '');
+    el('text', { x: cx, y: y + FH / 2 + 5, 'text-anchor': 'middle', class: 'fl-txt', text: txt.length > 24 ? txt.slice(0, 23) + '…' : txt }, gg).appendChild(document.createElementNS(NS, 'title')).textContent = txt;
+  }
+  function rombo(g, n, cx, y) {
+    var gg = el('g', { class: 'fl-n', 'data-id': n.id || '' }, g), w = FW, h = 56;
+    el('path', { d: 'M' + cx + ' ' + y + ' L' + (cx + w / 2) + ' ' + (y + h / 2) + ' L' + cx + ' ' + (y + h) + ' L' + (cx - w / 2) + ' ' + (y + h / 2) + ' Z', fill: '#FDF6E3', stroke: '#B7791F', 'stroke-width': 2.2 }, gg);
+    var txt = n.x || ''; el('text', { x: cx, y: y + h / 2 + 5, 'text-anchor': 'middle', class: 'fl-txt', text: txt.length > 20 ? txt.slice(0, 19) + '…' : txt }, gg).appendChild(document.createElementNS(NS, 'title')).textContent = txt;
+  }
+  function dibLista(g, L, cx, y, M) {
+    L.forEach(function (n, i) {
+      if (i > 0) { flecha(g, 'M' + cx + ' ' + (y - FG) + ' V' + (y - 2), M); }
+      if (n.t === 'dec') {
+        rombo(g, n, cx, y); var a = n._a, b = n._b, xl = cx - (n._m.w / 2) + a.w / 2, xr = cx + (n._m.w / 2) - b.w / 2, yb = y + 56 + FG, yj = yb + Math.max(a.h, b.h) + FG / 2;
+        if (!(n.si || []).length) xl = cx - FW / 2 - 10; if (!(n.no || []).length) xr = cx + FW / 2 + 10;
+        el('text', { x: cx - FW / 2 - 4, y: y + 22, 'text-anchor': 'end', class: 'fl-si', text: 'Sí' }, g); el('text', { x: cx + FW / 2 + 4, y: y + 22, class: 'fl-no', text: 'No' }, g);
+        flecha(g, 'M' + (cx - FW / 2) + ' ' + (y + 28) + ' H' + xl + ' V' + (yb - 2), (n.si || []).length ? M : '');
+        flecha(g, 'M' + (cx + FW / 2) + ' ' + (y + 28) + ' H' + xr + ' V' + (yb - 2), (n.no || []).length ? M : '');
+        var ya = dibLista(g, n.si || [], xl, yb, M), yb2 = dibLista(g, n.no || [], xr, yb, M);
+        flecha(g, 'M' + xl + ' ' + ((n.si || []).length ? ya : yb - 2) + ' V' + yj + ' H' + cx);
+        flecha(g, 'M' + xr + ' ' + ((n.no || []).length ? yb2 : yb - 2) + ' V' + yj + ' H' + cx);
+        el('circle', { cx: cx, cy: yj, r: 4, fill: '#475569' }, g);
+        flecha(g, 'M' + cx + ' ' + yj + ' V' + (y + n._m.h));
+        y += n._m.h + FG;
+      } else if (n.t === 'mientras') {
+        rombo(g, n, cx, y); var yc = y + 56 + FG, c = n._c, yf = dibLista(g, n.cuerpo || [], cx, yc, M), xL = cx - c.w / 2 - 22, xR = cx + Math.max(c.w / 2, FW / 2) + 26, yfin = y + n._m.h;
+        flecha(g, 'M' + cx + ' ' + (y + 56) + ' V' + (yc - 2), M); el('text', { x: cx + 6, y: y + 56 + 16, class: 'fl-si', text: 'Sí' }, g);
+        flecha(g, 'M' + cx + ' ' + yf + ' V' + (yf + 10) + ' H' + xL + ' V' + (y + 28) + ' H' + (cx - FW / 2 - 2), M, 'fl-ciclo');
+        flecha(g, 'M' + (cx + FW / 2) + ' ' + (y + 28) + ' H' + xR + ' V' + (yfin - 6) + ' H' + cx);
+        el('text', { x: cx + FW / 2 + 4, y: y + 22, class: 'fl-no', text: 'No' }, g);
+        flecha(g, 'M' + cx + ' ' + (yfin - 6) + ' V' + yfin);
+        y = yfin + FG;
+      } else { caja(g, n, cx, y); y += FH + FG; }
+    });
+    return y - FG;
+  }
+  CIB.flujo = function (svg, L) {
+    X.clear(svg); var m = medir(L), W = m.w + 120, H = m.h + 24;
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var id = 'ff' + Math.random().toString(36).slice(2, 7), defs = el('defs', {}, svg), mk = el('marker', { id: id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, defs);
+    el('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#475569' }, mk);
+    dibLista(el('g', {}, svg), L, W / 2, 12, 'url(#' + id + ')');
+  };
+  CIB.flujoMarca = function (svg, id) { $$('.fl-n', svg).forEach(function (g) { g.classList.toggle('fl-on', !!id && g.getAttribute('data-id') === id); }); };
+
+  /* =====================================================================
+     9. UML (diagrama de clases y de objetos)
+     ===================================================================== */
+  CIB.uml = function (svg, clases, rels, op) {
+    op = op || {}; X.clear(svg);
+    var id = 'um' + Math.random().toString(36).slice(2, 7), defs = el('defs', {}, svg);
+    var tri = el('marker', { id: id + 't', viewBox: '0 0 12 12', refX: 11, refY: 6, markerWidth: 12, markerHeight: 12, orient: 'auto' }, defs); el('path', { d: 'M0 0 L12 6 L0 12 z', fill: '#fff', stroke: '#334155', 'stroke-width': 1.5 }, tri);
+    var fl = el('marker', { id: id + 'f', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto' }, defs); el('path', { d: 'M0 0 L10 5 L0 10', fill: 'none', stroke: '#334155', 'stroke-width': 1.6 }, fl);
+    var dia = el('marker', { id: id + 'd', viewBox: '0 0 14 10', refX: 1, refY: 5, markerWidth: 14, markerHeight: 10, orient: 'auto' }, defs); el('path', { d: 'M1 5 L7 1 L13 5 L7 9 z', fill: '#334155' }, dia); var dia2 = el('marker', { id: id + 'h', viewBox: '0 0 14 10', refX: 1, refY: 5, markerWidth: 14, markerHeight: 10, orient: 'auto' }, defs); el('path', { d: 'M1 5 L7 1 L13 5 L7 9 z', fill: '#fff', stroke: '#334155', 'stroke-width': 1.4 }, dia2);
+    var cajas = {}, maxX = 0, maxY = 0;
+    clases.forEach(function (c) {
+      var lines = [c.nombre].concat(c.atributos || [], c.metodos || []), w = c.w || Math.max(130, 16 + 7.3 * Math.max.apply(null, lines.map(function (l) { return l.length; }))), lh = 18;
+      var h1 = 30 + (c.estereotipo ? 14 : 0), h2 = Math.max(10, (c.atributos || []).length * lh + 8), h3 = c.objeto ? 0 : Math.max(10, (c.metodos || []).length * lh + 8), H = h1 + h2 + h3;
+      var g = el('g', { class: 'uml-c' + (c.objeto ? ' uml-o' : ''), 'data-c': c.nombre }, svg);
+      el('rect', { x: c.x, y: c.y, width: w, height: H, rx: c.objeto ? 10 : 3, fill: c.objeto ? '#E8F6EF' : '#fff', stroke: '#334155', 'stroke-width': 1.8 }, g);
+      el('rect', { x: c.x, y: c.y, width: w, height: h1, rx: c.objeto ? 10 : 3, fill: c.objeto ? '#C8EBD5' : '#F3E8FF', stroke: '#334155', 'stroke-width': 1.8 }, g);
+      if (c.estereotipo) el('text', { x: c.x + w / 2, y: c.y + 13, 'text-anchor': 'middle', class: 'uml-est', text: '«' + c.estereotipo + '»' }, g);
+      var tn = el('text', { x: c.x + w / 2, y: c.y + h1 - 10, 'text-anchor': 'middle', class: 'uml-nom' + (c.abstracta ? ' uml-abs' : ''), text: c.nombre }, g);
+      if (c.objeto) tn.setAttribute('text-decoration', 'underline');
+      (c.atributos || []).forEach(function (a, i) { el('text', { x: c.x + 8, y: c.y + h1 + 16 + i * lh, class: 'uml-txt', text: a }, g); });
+      if (!c.objeto) { el('line', { x1: c.x, y1: c.y + h1 + h2, x2: c.x + w, y2: c.y + h1 + h2, stroke: '#334155', 'stroke-width': 1.5 }, g); (c.metodos || []).forEach(function (m, i) { el('text', { x: c.x + 8, y: c.y + h1 + h2 + 16 + i * lh, class: 'uml-txt' + (/^\s*\S*\s*static|_$/.test(m) ? ' uml-static' : ''), text: m.replace(/_$/, '') }, g); }); }
+      cajas[c.nombre] = { x: c.x, y: c.y, w: w, h: H }; maxX = Math.max(maxX, c.x + w); maxY = Math.max(maxY, c.y + H);
+    });
+    (rels || []).forEach(function (r) {
+      var a = cajas[r.de], b = cajas[r.a]; if (!a || !b) return;
+      var ax = a.x + a.w / 2, ay = a.y + a.h / 2, bx = b.x + b.w / 2, by = b.y + b.h / 2, p1, p2;
+      if (Math.abs(ay - by) > Math.abs(ax - bx)) { p1 = [ax, ay < by ? a.y + a.h : a.y]; p2 = [bx, ay < by ? b.y : b.y + b.h]; } else { p1 = [ax < bx ? a.x + a.w : a.x, ay]; p2 = [ax < bx ? b.x : b.x + b.w, by]; }
+      var at = { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: '#334155', 'stroke-width': 1.8, class: 'uml-rel' };
+      if (r.tipo === 'hereda' || r.tipo === 'implementa') at['marker-end'] = 'url(#' + id + 't)';
+      if (r.tipo === 'usa' || r.tipo === 'asocia' || r.tipo === 'instancia') at['marker-end'] = 'url(#' + id + 'f)';
+      if (r.tipo === 'compone') at['marker-start'] = 'url(#' + id + 'd)'; if (r.tipo === 'agrega') at['marker-start'] = 'url(#' + id + 'h)';
+      if (r.tipo === 'usa' || r.tipo === 'implementa' || r.tipo === 'instancia') at['stroke-dasharray'] = '6 4';
+      el('line', at, svg);
+      if (r.et) el('text', { x: (p1[0] + p2[0]) / 2 + 6, y: (p1[1] + p2[1]) / 2 - 6, class: 'uml-et', text: r.et }, svg);
+    });
+    if (!op.vb) svg.setAttribute('viewBox', '0 0 ' + (maxX + 20) + ' ' + (maxY + 20));
+    return cajas;
+  };
+
+  /* =====================================================================
+     10. ARREGLOS Y MATRICES (HTML)
+     ===================================================================== */
+  CIB.arreglo = function (vals, op) {
+    op = op || {}; return '<div class="arr" role="img" aria-label="Arreglo ' + esc(op.nombre || '') + ' con ' + vals.length + ' elementos">' + (op.nombre ? '<span class="arr__n">' + esc(op.nombre) + '</span>' : '') +
+      vals.map(function (v, i) { return '<div class="arr__c' + (op.on === i ? ' on' : '') + (op.ok && op.ok.indexOf(i) >= 0 ? ' ok' : '') + '"><b>' + esc(fmtVal(v)) + '</b><small>[' + i + ']</small></div>'; }).join('') + '</div>';
+  };
+  CIB.matriz = function (m, op) {
+    op = op || {}; return '<div class="tabla-wrap"><table class="matriz" aria-label="Matriz ' + esc(op.nombre || '') + '"><thead><tr><th></th>' + m[0].map(function (c, j) { return '<th>[' + j + ']</th>'; }).join('') + '</tr></thead><tbody>' +
+      m.map(function (r, i) { return '<tr><th>[' + i + ']</th>' + r.map(function (v, j) { var on = op.f === i && op.c === j, fila = op.fila === i, col = op.col === j; return '<td class="' + (on ? 'on' : '') + (fila ? ' fila' : '') + (col ? ' colm' : '') + '">' + esc(fmtVal(v)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+  };
+  CIB.fmtVal = fmtVal;
+
+  /* =====================================================================
+     11. VENTANA SWING SIMULADA (HTML): marco tipo JFrame con barra de título, menú opcional y panel
+     ===================================================================== */
+  CIB.ventana = function (titulo, cuerpo, op) {
+    op = op || {};
+    return '<div class="jf" style="' + (op.w ? '--jw:' + op.w + 'px;' : '') + '" role="group" aria-label="Ventana simulada: ' + esc(titulo) + '"><div class="jf__barra"><span class="jf__ico" aria-hidden="true">☕</span><span class="jf__tit">' + esc(titulo) + '</span><span class="jf__btns" aria-hidden="true"><i>—</i><i>▢</i><i>✕</i></span></div>' +
+      (op.menu ? '<div class="jf__menu">' + op.menu + '</div>' : '') + '<div class="jf__panel' + (op.abs ? ' jf__panel--abs' : '') + '" ' + (op.h ? 'style="height:' + op.h + 'px"' : '') + '>' + cuerpo + '</div></div>';
+  };
+
+  /* =====================================================================
+     12. GRÁFICA DE LÍNEAS (series en el tiempo)
+     series: [{pts:[[x,y]], color, nombre, escalon?}], op: {x0,x1,y0,y1,xl,yl,ref:{y,et}, marcas:[{x,et}]}
+     ===================================================================== */
+  CIB.grafica = function (svg, series, op) {
+    X.clear(svg); var W = 640, H = +(svg.getAttribute('viewBox') || '0 0 640 300').split(' ')[3] || 300, L = 52, Rm = 14, T = 14, B = 40;
+    var x0 = op.x0, x1 = op.x1, y0 = op.y0, y1 = op.y1, sx = function (x) { return L + (x - x0) / (x1 - x0) * (W - L - Rm); }, sy = function (y) { return H - B - (y - y0) / (y1 - y0) * (H - T - B); };
+    var sxS = X.niceStep(x1 - x0) * 2, syS = X.niceStep(y1 - y0) * 2;
+    for (var gx = Math.ceil(x0 / sxS) * sxS; gx <= x1 + 1e-9; gx += sxS) { el('line', { x1: sx(gx), x2: sx(gx), y1: T, y2: H - B, class: 'mx-grid' }, svg); el('text', { x: sx(gx), y: H - B + 16, 'text-anchor': 'middle', class: 'mx-tick', text: X.fmt(gx, 2) }, svg); }
+    for (var gy = Math.ceil(y0 / syS) * syS; gy <= y1 + 1e-9; gy += syS) { el('line', { x1: L, x2: W - Rm, y1: sy(gy), y2: sy(gy), class: 'mx-grid' }, svg); el('text', { x: L - 6, y: sy(gy) + 4, 'text-anchor': 'end', class: 'mx-tick', text: X.fmt(gy, 2) }, svg); }
+    el('line', { x1: L, x2: W - Rm, y1: H - B, y2: H - B, class: 'mx-ax' }, svg); el('line', { x1: L, x2: L, y1: T, y2: H - B, class: 'mx-ax' }, svg);
+    if (op.xl) el('text', { x: W - Rm, y: H - 6, 'text-anchor': 'end', class: 'mx-lbl', text: op.xl }, svg);
+    if (op.yl) el('text', { x: L + 4, y: T + 10, class: 'mx-lbl', text: op.yl }, svg);
+    if (op.ref) { el('line', { x1: L, x2: W - Rm, y1: sy(op.ref.y), y2: sy(op.ref.y), stroke: '#C62828', 'stroke-width': 2, 'stroke-dasharray': '7 5' }, svg); el('text', { x: W - Rm - 4, y: sy(op.ref.y) - 6, 'text-anchor': 'end', class: 'mx-lbl', fill: '#C62828', text: op.ref.et }, svg); }
+    (op.marcas || []).forEach(function (m) { el('line', { x1: sx(m.x), x2: sx(m.x), y1: T, y2: H - B, stroke: '#64748B', 'stroke-width': 1.5, 'stroke-dasharray': '3 4' }, svg); el('text', { x: sx(m.x) + 4, y: T + 12, class: 'mx-tick', text: m.et }, svg); });
+    series.forEach(function (s) {
+      var d = s.pts.map(function (p, i) { return (i ? 'L' : 'M') + sx(p[0]).toFixed(1) + ' ' + sy(Math.max(y0, Math.min(y1, p[1]))).toFixed(1); }).join(' ');
+      var p = el('path', { d: d, fill: 'none', stroke: s.color, 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg); X.animatePath(p, 1200);
+    });
+    return { sx: sx, sy: sy };
+  };
+
+
+  /* =====================================================================
+     13. DIAGRAMA DE SECUENCIA (UML): participantes con línea de vida y mensajes numerados.
+         part: [{id, n}], msgs: [{de, a, t, ret}], i: mensaje resaltado (-1 = todos sin resaltar)
+     ===================================================================== */
+  CIB.secuencia = function (svg, part, msgs, i) {
+    X.clear(svg); var W = Math.max(640, part.length * 170), dx = W / part.length, H = 90 + msgs.length * 44 + 30, P = {};
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    var id = 'sq' + Math.random().toString(36).slice(2, 7), defs = el('defs', {}, svg), mk = el('marker', { id: id, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 8, markerHeight: 8, orient: 'auto' }, defs);
+    el('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#334155' }, mk);
+    part.forEach(function (p, k) {
+      var x = dx * k + dx / 2; P[p.id] = x;
+      el('line', { x1: x, y1: 56, x2: x, y2: H - 10, stroke: '#94A3B8', 'stroke-width': 2, 'stroke-dasharray': '6 5' }, svg);
+      var w = Math.min(dx - 16, Math.max(96, p.n.length * 8 + 20));
+      el('rect', { x: x - w / 2, y: 12, width: w, height: 40, rx: 8, fill: p.actor ? '#FFF4E0' : '#F3E8FF', stroke: p.actor ? '#EF6C00' : '#7B3FA0', 'stroke-width': 2 }, svg);
+      el('text', { x: x, y: 37, 'text-anchor': 'middle', class: 'uml-nom', text: p.n }, svg);
+    });
+    msgs.forEach(function (m, k) {
+      var y = 84 + k * 44, x1 = P[m.de], x2 = P[m.a], on = k === i, futuro = i >= 0 && k > i, g = el('g', { class: 'sq-m' + (on ? ' on' : '') + (futuro ? ' fut' : '') }, svg);
+      if (x1 === x2) el('path', { d: 'M' + x1 + ' ' + y + ' h40 v18 h-38', fill: 'none', stroke: on ? '#C62828' : '#334155', 'stroke-width': on ? 3 : 1.8, 'marker-end': 'url(#' + id + ')' }, g);
+      else el('line', { x1: x1, y1: y, x2: x2 + (x2 > x1 ? -3 : 3), y2: y, stroke: on ? '#C62828' : '#334155', 'stroke-width': on ? 3 : 1.8, 'stroke-dasharray': m.ret ? '6 4' : null, 'marker-end': 'url(#' + id + ')' }, g);
+      el('text', { x: x1 === x2 ? x1 + 46 : (x1 + x2) / 2, y: y - 7, 'text-anchor': x1 === x2 ? 'start' : 'middle', class: 'sq-t', text: (k + 1) + ': ' + m.t }, g);
+    });
+  };
+
+  /* ---------- utilidades varias ---------- */
+  /* número double como lo imprime Java (Double.toString) */
+  CIB.jd = function (x) {
+    if (isNaN(x)) return 'NaN'; if (x === Infinity) return 'Infinity'; if (x === -Infinity) return '-Infinity';
+    if (x === 0) return 1 / x < 0 ? '-0.0' : '0.0';
+    var a = Math.abs(x); if (a >= 1e-3 && a < 1e7) { var s = String(x); return /[.e]/.test(s) ? s : s + '.0'; }
+    var p = x.toExponential().split('e'); return (p[0].indexOf('.') < 0 ? p[0] + '.0' : p[0]) + 'E' + p[1].replace('+', '');
+  };
+  /* actividad de clasificación: items [[texto(html), correcta]], opciones [texto] */
+  CIB.clasificar = function (box, items, opciones, btn, msg, fin) {
+    box = typeof box === 'string' ? $(box) : box; var pre = box.id || 'cl';
+    box.innerHTML = items.map(function (it, k) { return '<div class="simb-fila"><span>' + it[0] + '</span><select id="' + pre + '-' + k + '" aria-label="Respuesta ' + (k + 1) + '"><option value="">Elige…</option>' + opciones.map(function (o) { return '<option>' + esc(o) + '</option>'; }).join('') + '</select>' + (it[2] ? '<small class="err-exp" hidden>' + it[2] + '</small>' : '') + '</div>'; }).join('');
+    $(btn).addEventListener('click', function () {
+      var b = 0; items.forEach(function (it, k) { var s = $('#' + pre + '-' + k), ok = s.value === it[1]; s.classList.toggle('is-ok', ok); s.classList.toggle('is-mal', !ok); if (ok) b++; var ex = s.parentNode.querySelector('.err-exp'); if (ex) ex.hidden = false; });
+      (b === items.length ? X.okMsg : X.aviso)($(msg), b + ' de ' + items.length + ' correctos.' + (b === items.length && fin ? ' ' + fin : ''));
+    });
+  };
+
+  CIB.pista = function (txt) { return '<span class="mx-nota">' + txt + '</span>'; };
+  CIB.code = function (s) { return '<code>' + esc(s) + '</code>'; };
+  CIB.pre = function (s) { return '<pre class="mini-pre">' + esc(s) + '</pre>'; };
+  /* ejercicio de texto con varias respuestas aceptadas */
+  /* reactivos de opción múltiple: lista [{p, ok, no:[...], r}] → generador que elige uno al azar */
+  CIB.preg = function (lista, tag) { var g = function () { var it = R.pick(lista); return X.opcion(it.p, it.ok, it.no, [['Explicación', it.r]], { tag: tag }); }; return g; };
+  CIB.texto = function (enun, et, acept, resp, extra) { return Object.assign({ enun: enun, campos: [{ et: et, texto: acept, ph: '' }], resp: resp }, extra || {}); };
+
+  /* Arranque: prepara todas las tarjetas de código de la página */
+  document.addEventListener('DOMContentLoaded', function () { $$('.code-card').forEach(function (c) { try { codigo(c); } catch (e) { console.error(e); } }); });
+
+  /* Registro de laboratorios por página: CIB.pagina('CIB1-U2-T01', fn) se ejecuta solo en esa página */
+  var regs = [];
+  CIB.pagina = function (codigoPag, fn) { regs.push([codigoPag, fn]); };
+  document.addEventListener('DOMContentLoaded', function () {
+    var c = document.body.dataset.codigo;
+    regs.forEach(function (r) { if (r[0] === c) { try { r[1](); } catch (e) { console.error(e); } } });
+  });
+
+  window.CIB = CIB;
+})();

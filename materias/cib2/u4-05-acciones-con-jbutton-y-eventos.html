@@ -5,13 +5,117 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>4.5 Acciones con JButton y eventos · Cibernética y Computación II · NEQUIZ</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB2-U4-T05">
   <div id="site-header"></div>
   <main id="contenido">
-    <!-- Cuerpo vacío: los bloques 2 a 6 se construyen pagina por pagina (ver checklist.json). -->
+    <header class="tema-hero" data-barras>
+      <div class="contenedor">
+        <h1 class="tema-hero__unidad" data-unidad-titulo>Unidad</h1>
+        <p class="tema-hero__tema" data-tema-titulo>4.5 Acciones con JButton y eventos</p>
+        <p class="tema-hero__sub" aria-label="Del clic al método actionPerformed">Clic → ActionEvent → actionPerformed</p>
+        <div class="tema-hero__acciones">
+          <button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button>
+          <span class="tema-hero__horas" data-unidad-horas></span>
+        </div>
+      </div>
+    </header>
+    <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
+    <div class="contenedor pagina">
+<nav class="cod-indice" aria-labelledby="cod-indice-t"><h2 id="cod-indice-t"><i class="bi bi-code-slash" aria-hidden="true"></i> Códigos de esta página</h2><ol><li><a href="#cod-u4-06"><b>COD-U4-06</b> CambiaColor.java (sugerencia del programa: cambiar el fondo del JPanel)</a></li><li><a href="#cod-u4-07"><b>COD-U4-07</b> CambiaColor.java (prueba de escritorio)</a></li><li><a href="#cod-u4-08"><b>COD-U4-08</b> Formas de registrar un ActionListener</a></li></ol></nav>
+<section class="leccion revela" id="a5" data-nav="Eventos" style="--c:#EF6C00" aria-labelledby="apr-a5"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">4</span><div><h2 class="leccion__apr" id="apr-a5" data-aprendizaje="4">Aprendizaje 4</h2><small>JButton · ActionEvent · ActionListener · addActionListener</small></div></div><div class="leccion__body"><h3 class="seccion-titulo">Conceptos y descripciones formales</h3><div class="tarjetas tarjetas--3"><article class="tarjeta tarjeta--def"><h3>Evento</h3><p>Objeto que describe algo que ocurrió en la interfaz (un clic, una tecla, un cambio de selección). Lo crea la <b>fuente</b> del evento (por ejemplo, el <code>JButton</code>). Un clic en un botón produce un <code>ActionEvent</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/events/intro.html" target="_blank" rel="noopener">«Introduction to Event Listeners»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>Escuchador (listener)</h3><p>Objeto que implementa una interfaz de escucha y se <b>registra</b> en la fuente: <code>boton.addActionListener(escuchador)</code>. Cuando ocurre el evento, la fuente llama a su método <code>actionPerformed(ActionEvent e)</code>.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/events/actionlistener.html" target="_blank" rel="noopener">«How to Write an Action Listener»</a>, <i>The Java Tutorials</i>.</p></article><article class="tarjeta tarjeta--def"><h3>JButton</h3><p>Botón que la persona usuaria presiona para pedir una acción. <code>e.getSource()</code> indica qué botón lo generó y <code>e.getActionCommand()</code> devuelve su texto, útil cuando un escuchador atiende varios botones.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/button.html" target="_blank" rel="noopener">«How to Use Buttons, Check Boxes, and Radio Buttons»</a>, <i>The Java Tutorials</i>.</p></article></div><article class="tarjeta tarjeta--alerta"><h3>El hilo de eventos</h3><p>Los eventos se atienden en el <b>hilo de despacho de eventos</b> (EDT). Por eso la ventana se crea con <code>SwingUtilities.invokeLater(…)</code> y el código de <code>actionPerformed</code> debe ser breve: mientras se ejecuta, la ventana no responde.</p><p class="cita">Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/concurrency/initial.html" target="_blank" rel="noopener">«Initial Threads»</a>, <i>The Java Tutorials</i>.</p></article><figure class="code-card code-card--oscuro" id="cod-u4-06" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U4-06</span><span class="code-card__tit">CambiaColor.java (sugerencia del programa: cambiar el fondo del JPanel)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>import java.awt.Color;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.*;
+
+public class CambiaColor extends JFrame implements ActionListener {
+    private JPanel panel = new JPanel();
+    private JButton rojo = new JButton(&quot;Rojo&quot;);
+    private JButton azul = new JButton(&quot;Azul&quot;);
+    private JLabel clics = new JLabel(&quot;Clics: 0&quot;);
+    private int n = 0;
+
+    public CambiaColor() {
+        super(&quot;Eventos&quot;);
+        rojo.addActionListener(this);
+        azul.addActionListener(this);
+        panel.add(rojo);
+        panel.add(azul);
+        panel.add(clics);
+        add(panel);
+        setSize(320, 140);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        n++;
+        clics.setText(&quot;Clics: &quot; + n);
+        if (e.getSource() == rojo) {
+            panel.setBackground(Color.RED);
+        } else {
+            panel.setBackground(Color.BLUE);
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new CambiaColor().setVisible(true));
+    }
+}</code></pre></figure><div class="vista-jf" id="cc-win" role="group" aria-label="Simulación de la ventana Eventos"></div><pre class="eventos" id="cc-log" aria-live="polite"></pre><h3 class="seccion-titulo">Ejemplo interactivo: el recorrido de cada clic</h3><article class="tarjeta tarjeta--lab" id="ej-evt"><p>Escribe una secuencia de clics (<b>R</b> = Rojo, <b>A</b> = Azul). La prueba de escritorio sigue cada clic desde el botón hasta <code>actionPerformed</code> y muestra el estado de la ventana.</p><div class="mx-chips" role="group" aria-label="Datos de ejemplo"><button type="button" class="chipx" data-carga="{&quot;s&quot;:&quot;R A R&quot;}">R A R</button><button type="button" class="chipx" data-carga="{&quot;s&quot;:&quot;A A&quot;}">A A</button><button type="button" class="chipx" data-carga="{&quot;s&quot;:&quot;R R R A&quot;}">R R R A</button></div><form class="lab-form" novalidate><label for="s" class="mx-ancho" style="--w:14ch">Clics<input id="s" name="s" type="text" value="R A R" autocomplete="off" spellcheck="false" inputmode="text"></label><button type="submit" class="btn-lab">Simular clics</button><button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form><p class="lab-msg" role="alert"></p><div class="traza"><figure class="code-card code-card--oscuro" id="cod-u4-07" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U4-07</span><span class="code-card__tit">CambiaColor.java (prueba de escritorio)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>import java.awt.Color;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.*;
+
+public class CambiaColor extends JFrame implements ActionListener {
+    private JPanel panel = new JPanel();
+    private JButton rojo = new JButton(&quot;Rojo&quot;);
+    private JButton azul = new JButton(&quot;Azul&quot;);
+    private JLabel clics = new JLabel(&quot;Clics: 0&quot;);
+    private int n = 0;
+
+    public CambiaColor() {
+        super(&quot;Eventos&quot;);
+        rojo.addActionListener(this);
+        azul.addActionListener(this);
+        panel.add(rojo);
+        panel.add(azul);
+        panel.add(clics);
+        add(panel);
+        setSize(320, 140);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        n++;
+        clics.setText(&quot;Clics: &quot; + n);
+        if (e.getSource() == rojo) {
+            panel.setBackground(Color.RED);
+        } else {
+            panel.setBackground(Color.BLUE);
+        }
+    }
+
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -&gt; new CambiaColor().setVisible(true));
+    }
+}</code></pre></figure><div class="traza-panel"><h4>Variables (memoria)</h4><div class="traza-vars"></div><h4>Consola</h4><pre class="traza-consola" aria-live="polite"></pre></div></div><div class="mx-resumen" aria-live="polite"></div><div class="pasos"></div></article><h3 class="seccion-titulo">Tres formas de escribir el escuchador</h3><figure class="code-card code-card--oscuro" id="cod-u4-08" data-lang="java"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U4-08</span><span class="code-card__tit">Formas de registrar un ActionListener</span></figcaption><pre class="code-card__pre" tabindex="0"><code>// 1) La propia ventana es el escuchador (implements ActionListener)
+rojo.addActionListener(this);
+
+// 2) Clase anónima
+rojo.addActionListener(new ActionListener() {
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        panel.setBackground(Color.RED);
+    }
+});
+
+// 3) Expresión lambda (ActionListener tiene un solo método)
+rojo.addActionListener(e -&gt; panel.setBackground(Color.RED));</code></pre></figure><details class="intenta" id="act-calc"><summary>Actividad: Inténtalo tú mismo</summary><div class="intenta__cuerpo"><p>Calculadora con un escuchador por botón. Escribe números (o texto, para provocar la excepción) y presiona una operación.</p><div class="vista-jf" id="calc-win" role="group" aria-label="Simulación de una calculadora"></div><pre class="eventos" id="calc-log" aria-live="polite"></pre></div></details></div></section><section class="leccion revela" id="ejercicios" data-nav="Ejercicios" style="--c:#880E4F" aria-labelledby="tit-ejercicios"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">✎</span><div><h2 class="leccion__tit" id="tit-ejercicios">Actividades y autoevaluación</h2><small>Tus respuestas no se guardan al recargar; usa el ícono del ojo para ver u ocultar la resolución paso a paso y «Otro ejercicio» para practicar con datos nuevos.</small></div></div><div class="leccion__body"><div id="banco-ejercicios"></div></div></section><section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Escuela Nacional Colegio de Ciencias y Humanidades, UNAM. <a href="https://dgire.unam.mx/images/planes/cch25/CIBERNETICA_COMPUTACION_I_II.pdf" target="_blank" rel="noopener"><i>Programa de Estudio. Cibernética y Computación I–II</i></a>, Primera edición, julio de 2024.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/events/intro.html" target="_blank" rel="noopener">«Introduction to Event Listeners»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/events/actionlistener.html" target="_blank" rel="noopener">«How to Write an Action Listener»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/components/button.html" target="_blank" rel="noopener">«How to Use Buttons, Check Boxes, and Radio Buttons»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/javase/tutorial/uiswing/concurrency/initial.html" target="_blank" rel="noopener">«Initial Threads»</a>, <i>The Java Tutorials</i>.</li><li>Oracle. <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.desktop/java/awt/event/ActionEvent.html" target="_blank" rel="noopener">«ActionEvent»</a>, <i>Java SE 21 API</i>.</li></ol></section>
+    </div>
   </main>
   <div id="site-footer"></div>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -25,5 +129,8 @@
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/motor-mat.js"></script>
+  <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/cib2-u4.js"></script>
 </body>
 </html>

@@ -1,0 +1,81 @@
+# Diseño interactivo · Cibernética y Computación I (Programa 2024)
+
+Propuesta de animaciones y diseños interactivos por temática. Cada propuesta parte de las **estrategias sugeridas del programa oficial** (carta descriptiva de Cibernética y Computación I) y de recursos verificables, que se citan en la sección «Fuentes» de cada página. Lo que el programa sugiere se marca con **(P)**.
+
+**Implementación:**
+
+| Parte | Archivos |
+|---|---|
+| Generador | `tools/cib/generar.php` + `tools/cib/plantilla.php` + `tools/cib/cib1_u{n}.php` |
+| Motores | `js/labs/motor-mat.js` (MX) + `js/labs/motor-cib.js` (CIB) |
+| Laboratorios | `js/labs/cib1-u{n}.js` |
+| Evaluador de expresiones Java (solo U3) | `js/labs/java-eval.js` (EVJ) |
+| Anexo de circuitos | `tools/cib/anexo_circuitos.php` + `js/labs/cib1-anexo-circuitos.js` |
+
+**Uso:** `php tools/cib/generar.php cib1 [U]` regenera las páginas de la unidad.
+
+## Convenciones de todas las propuestas
+
+- **Animación (A):** se reproduce con un botón y respeta `prefers-reduced-motion`; en ese caso muestra el estado final.
+- **Manipulable (M):** interruptores, focos, selectores o celdas que se tocan; la figura cambia al instante.
+- **Ejemplo interactivo (EJ):** propuesta inicial más los datos del alumnado, y pasos Anterior / Siguiente / Reproducir. Se guarda en `localStorage` (`nequiz:ej:{id}`).
+- **Prueba de escritorio:** variante del EJ para programas. Resalta la línea del código que se ejecuta y muestra la tabla de variables y la consola.
+- **Banco (PR):** ejercicios generados al azar; la resolución se ve con el ícono del ojo. No se guardan.
+- **Código:** cada programa es una tarjeta `COD-U{u}-{nn}`, con índice al inicio de la página.
+  - El tema oscuro o claro se cambia con clases.
+  - En la U3, la salida esperada en consola se verificó paso a paso (JLS y API).
+
+## Unidad 1. La cibernética
+
+| Temática | Animaciones e interacciones | Base |
+|---|---|---|
+| 1.1 Concepto, antecedentes y transdisciplina | (EJ) Analiza un caso con la mirada cibernética: sistema, información, control y retroalimentación. (M) Aplicaciones y las disciplinas que las estudian **(P)**. | Wiener (1948); Rosenblueth, Wiener y Bigelow (1943) |
+| 1.2 Obra de autores y autoras | (M) Línea de tiempo navegable. (EJ) Ficha de una persona. (M) Conexiones entre las obras **(P)**. | MacTutor; programa |
+| 1.3 Sistemas | (EJ) Identifica entradas, proceso, salidas, ambiente y frontera. (M) Clasificación de sistemas (abierto/cerrado, natural/artificial…) **(P)**. | Bertalanffy (1968) |
+| 1.4 Funcionamiento y control | (A) Diagrama de bloques animado de lazo abierto y lazo cerrado. (EJ) Calefactor de una habitación con retroalimentación negativa. | Åström y Murray; Ogata (2010) |
+| 1.5 Sustentabilidad | (A) Ciclos de refuerzo y de balance en un sistema socioambiental. (EJ) ¿Qué dimensión atiende una práctica? **(P)** | Informe Brundtland; ODS; Meadows (2008) |
+| 1.6 Modelos de sistemas | (EJ) Cuatro modelos del mismo tanque (verbal, gráfico, matemático y de simulación). (M) ¿Qué tipo de modelo es? | Rosenblueth y Wiener (1945) |
+| 1.7 Desarrollo de un modelo | (EJ) Modelo del tinaco con su regla de control. (M) Arma tu propio modelo **(P)**. | Rosenblueth y Wiener (1945); Åström y Murray |
+
+## Unidad 2. Representación de información en sistema binario y álgebra de Boole
+
+| Temática | Animaciones e interacciones | Base |
+|---|---|---|
+| 2.1 Numeración y conversiones | (EJ) Convertidor con divisiones sucesivas y tabla de pesos. (M) Focos (bits) que se encienden y apagan **(P)**. | All About Circuits, vol. IV, cap. 1 |
+| 2.2 Tipos de datos primitivos | (EJ) Un entero en n bits, con complemento a dos y desbordamiento. (M) Palabra → código Unicode → binario. | JLS §4.2; IEEE 754; Unicode |
+| 2.3 Aritmética binaria | (EJ) Suma, resta, multiplicación y división en columna, con acarreos y préstamos. | All About Circuits, cap. 2 |
+| 2.4 Octal y hexadecimal | (A) Reloj contador de una base. (EJ) Suma y resta en octal o hexadecimal. | All About Circuits, caps. 1 y 2 |
+| 2.5 Variable booleana | (M) Una variable con seis representaciones (interruptor, foco, nivel TTL…). (EJ) De una situación a variables booleanas **(P)**. | Boole (1854); Shannon (1938); hoja de datos SN74LS08 |
+| 2.6 Operaciones de Boole | (M) Interruptores en serie (AND) y en paralelo (OR). (EJ) Demuestra una ley con la tabla de verdad. | All About Circuits, caps. 3 y 7 |
+| 2.7 Función y tabla de verdad | (EJ) De la expresión a la tabla y al circuito. | All About Circuits, cap. 7 |
+| 2.8 Caja negra | (M) La caja negra misteriosa: deducir la función probando entradas **(P)**. (EJ) Del problema a la función. | All About Circuits, cap. 7 |
+| 2.9 Suma de productos | (EJ) De la tabla de verdad a los mintérminos. | All About Circuits, cap. 7 |
+| 2.10 Simplificación | (EJ) Simplificación paso a paso con la ley aplicada. (M) Comprobador de equivalencia. | All About Circuits, cap. 7 |
+| 2.11 Mapas de Karnaugh | (EJ) Simplifica con el mapa. (M) Celdas 0 → 1 → X con agrupación automática. | Karnaugh (1953); All About Circuits, cap. 8 |
+| 2.12 Implementación | (EJ) De la expresión a la lista de material: circuitos 74LS08, 74LS32 y 74LS04. | Hojas de datos de TI |
+| 2.13 Construcción o simulación | (M) Simulador de semisumador, sumador completo y restadores. (EJ) Guía de armado en la protoboard **(P)**. | All About Circuits, cap. 9; Tinkercad |
+| 2.14 Circuitos complejos | (EJ) Sumador y restador de 4 bits con acarreo en cascada. | All About Circuits, cap. 9; hoja de datos SN74LS283 |
+| 2.15 Expresiones y proposiciones | (EJ) Evalúa una proposición compuesta con su tabla y su equivalente en Java. | Boole (1854); PSeInt; Oracle Java Tutorials |
+
+## Unidad 3. Metodología de solución de problemas e introducción a la programación en Java
+
+| Temática | Animaciones e interacciones | Base |
+|---|---|---|
+| 3.1 El problema | (A) Diagrama entrada–proceso–salida. (M) ¿Determinista o aleatorio? **(P)** | Pólya (1945); Knuth, TAOCP §1.1 |
+| 3.2 Etapas de la metodología | (A) Etapas en orden, con su diagrama de flujo. (M) Ordena las etapas **(P)**. | Pólya (1945); Sommerville |
+| 3.3 Algoritmos secuenciales | (EJ) Prueba de escritorio del área del triángulo con el diagrama de flujo resaltado. (M) Símbolos de la norma ISO 5807. | ISO 5807:1985; PSeInt |
+| 3.4 Operadores relacionales y lógicos | (EJ) Evaluador de expresiones: árbol, reducción paso a paso y cortocircuito. Banco de retos de condiciones. | JLS §15; Oracle Java Tutorials |
+| 3.5 Algoritmos condicionales | (EJ) IMC con decisiones anidadas y diagrama de flujo. (M) Minidiagramas Si, Si-Sino y Según (Hoy No Circula) **(P)**. | OMS (IMC); Sedema |
+| 3.6 Estructuras repetitivas | (EJ) Promedio con Mientras: contador, acumulador y bandera. Para y Repetir con su traza. | PSeInt; Knuth |
+| 3.7 Lenguajes y Java | (EJ) Analizador léxico (palabras clave, identificadores, literales…). (A) Línea de tiempo de Oak a Java. (A) Compilación a bytecode y ejecución en la JVM. | Gosling y McGilton (1996); JVM Spec; TIOBE |
+| 3.8 Entorno de desarrollo | (A) JDK, JRE y JVM. (EJ) print frente a println, con traza dinámica. (M) ¿Error de compilación o de ejecución? | Manual de javac y java; Oracle Java Tutorials |
+| 3.9 Operadores aritméticos | (EJ) Evaluador con división entera, módulo, promoción a double, desbordamiento y Math. Banco de retos de fórmulas. | JLS §15.17; API Math |
+| 3.10 Scanner | (EJ) Prueba de escritorio de DatosAlumno. (M) ¿Qué método de Scanner corresponde a cada tipo? | API Scanner |
+| 3.11 Condicionales en Java | (EJ) Traza de Imc.java. (M) switch con o sin break (efecto cascada). | JLS §14.11; Oracle Java Tutorials |
+| 3.12 Ciclos en Java | (EJ) Anatomía del for. (EJ) Traza de SumaWhile; do-while con menú. | JLS §14.12–14.14 |
+
+## Anexo complementario (no forma parte del programa)
+
+| Página | Animaciones e interacciones | Base |
+|---|---|---|
+| A.1 Circuitos eléctricos básicos | (M) Analogía del agua con voltaje y resistencia ajustables. (A) Corriente directa frente a corriente alterna. (M) Ley de Ohm. (M) Código de colores de resistencias. (EJ) Resistencia para un LED. (M) Circuitos en serie y en paralelo. Reglas de seguridad y quiz. Sirve de apoyo a 2.12–2.14. | OpenStax, Física universitaria 2, cap. 9; IEC 60062:2016 |
