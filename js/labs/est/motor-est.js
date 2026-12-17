@@ -219,9 +219,11 @@
         $('#grp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setGroup(b.dataset.g, true); });
       } else if ($('#grp-bar')) $('#grp-bar').remove();
       secs.forEach((s, i) => { const nx = secs[i + 1], title = nx ? nx.querySelector('h2').textContent : null;
-        const bar = document.createElement('div'); bar.className = 'nextbar'; bar.innerHTML = `<span class="small text-muted">Sección ${i + 1} de ${secs.length}</span>${nx ? `<button class="btn btn-dark rounded-pill px-3">Siguiente: ${escH(title)} <i class="bi bi-arrow-right ms-1"></i></button>` : '<button class="btn btn-outline-dark rounded-pill px-3"><i class="bi bi-arrow-up me-1"></i>Volver al inicio</button>'}`;
+        /* SITIO: ninguna sección lleva botón «Siguiente»; solo la última conserva «Volver al inicio». */
+        const sinBoton = !!nx;
+        const bar = document.createElement('div'); bar.className = 'nextbar'; bar.innerHTML = `<span class="small text-muted">Sección ${i + 1} de ${secs.length}</span>${sinBoton ? '' : nx ? `<button class="btn btn-dark rounded-pill px-3">Siguiente: ${escH(title)} <i class="bi bi-arrow-right ms-1"></i></button>` : '<button class="btn btn-outline-dark rounded-pill px-3"><i class="bi bi-arrow-up me-1"></i>Volver al inicio</button>'}`;
         s.appendChild(bar);
-        bar.querySelector('button').addEventListener('click', () => { if (!nx) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } if (G && curGrp !== 'all' && nx.dataset.g !== curGrp) setGroup(nx.dataset.g, false); setTimeout(() => nx.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40); }); });
+        if (!sinBoton) bar.querySelector('button').addEventListener('click', () => { if (!nx) { window.scrollTo({ top: 0, behavior: 'smooth' }); return; } if (G && curGrp !== 'all' && nx.dataset.g !== curGrp) setGroup(nx.dataset.g, false); setTimeout(() => nx.scrollIntoView({ behavior: 'smooth', block: 'start' }), 40); }); });
       if (G) { let g = store.get(MOTOR.clave + '-grp'); if (!G.some(x => x[0] === g)) g = G[0][0]; const h = location.hash && $(location.hash); if (h && h.matches && h.matches('section.sec')) g = h.dataset.g; setGroup(g, false); if (h && h.matches && h.matches('section.sec')) setTimeout(() => h.scrollIntoView(), 50); }
       window.addEventListener('scroll', spy, { passive: true }); spy();
       const tt = $('#to-top'); if (tt) tt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
