@@ -6,10 +6,11 @@ Carpeta de trabajo para construir y exportar las infografías horizontales de co
 
 1. **No enlazar** esta carpeta desde `index.html`, `js/views/header.js`, `data/catalogo.json` ni ninguna página de `materias/`.
 2. Cada página de esta carpeta lleva `<meta name="robots" content="noindex, nofollow">`.
-3. Lienzo **1920×1080 (16:9)**, fondo blanco, colores y tipografía de la §9 del README principal; fórmulas con KaTeX (`\dfrac`, nunca `a/b`); claves internas (`EST1-U1-T02`) nunca visibles.
-4. Pie: «Autor: Pedro Nequiz · 2026».
-5. Exportación: PNG o PDF a 1920×1080 desde el visor de cada página.
-6. Se construyen **una por una**, solo cuando se pide.
+3. **Formato HTML**: cada infografía es una sección de **1920×1080 (16:9)** dentro de la página de su materia; fondo blanco; fórmulas con KaTeX (`\dfrac`, nunca `a/b`); claves internas (`EST1-U1-T02`) nunca visibles.
+4. **Diseño «Guía visual»** (skill `infografia-guia-visual`), plantilla C horizontal: encabezado en tarjeta blanca con ícono de la materia, píldora «MATERIA · UNIDAD n», título en mayúsculas y subtítulo «Tema n.n»; tarjetas de consulta numeradas con mapeo 1 a 1 de color (turquesa, naranja, morado, azul, rojo, verde) e ícono en cada definición; color de materia: Matemáticas #1B2A47, Estadística #3730A3, Cibernética #0F4C5C; franja de acento #4A7DC0. Detalle en `spec/sistema-diseno.json`.
+5. Pie: «Consulta rápida · Programa de Estudios 2024 · CCH Plantel Oriente · Autor: Pedro Nequiz · 2026».
+6. Exportación: PNG o PDF a 1920×1080 desde el visor de cada página.
+7. Se construyen **una por una**, solo cuando se pide.
 
 ## Estructura
 

@@ -17,7 +17,7 @@
   "asignatura": "Cibernética y Computación II",
   "codigo": "CIB2",
   "area": "Cibernética",
-  "acento": "#7B3FA0",
+  "color_materia": "#0F4C5C",
   "infografias": [
     {
       "id": "CIB2-U1-01",
@@ -28,24 +28,29 @@
       "slug_exportacion": "CIB2-U1-01-conceptos-basicos-de-la-programacion-orientada-a-objetos",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "Fundamentos de programación orientada a objetos con Java",
       "tema": "1.1",
       "titulo": "Conceptos básicos de la programación orientada a objetos",
-      "pildora": "Cibernética y Computación II · Unidad 1 · Tema 1.1",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 1",
+      "subtitulo": "Tema 1.1 · Fundamentos de programación orientada a objetos con Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Clase",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "public class Alumno { ... }",
           "definicion": "Plantilla con atributos y métodos."
         },
         {
           "n": 2,
           "concepto": "Objeto",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Alumno a = new Alumno();",
           "definicion": "Instancia con identidad, estado y comportamiento.",
           "visual": "molde y galletas"
@@ -53,23 +58,31 @@
         {
           "n": 3,
           "concepto": "Paquete",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "package escuela;",
           "definicion": "Agrupa clases relacionadas."
         },
         {
           "n": 4,
           "concepto": "Abstracción",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Conservar solo lo esencial para el problema."
         },
         {
           "n": 5,
           "concepto": "Encapsulamiento",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Atributos privados y métodos públicos.",
           "visual": "cápsula con candado"
         },
         {
           "n": 6,
           "concepto": "Herencia y polimorfismo",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Subclases que heredan; un mensaje, varias respuestas."
         }
       ],
@@ -80,8 +93,9 @@
       "texto_alternativo": "Infografía de consulta: Conceptos básicos de la programación orientada a objetos. Conceptos: Clase, Objeto, Paquete, Abstracción, Encapsulamiento, Herencia y polimorfismo.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -102,41 +116,52 @@
       "slug_exportacion": "CIB2-U1-02-diagramas-de-clase-y-de-objetos-uml",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "Fundamentos de programación orientada a objetos con Java",
       "tema": "1.2",
       "titulo": "Diagramas de clase y de objetos (UML)",
-      "pildora": "Cibernética y Computación II · Unidad 1 · Tema 1.2",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 1",
+      "subtitulo": "Tema 1.2 · Fundamentos de programación orientada a objetos con Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "UML",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Notación gráfica estándar para modelar software."
         },
         {
           "n": 2,
           "concepto": "Diagrama de clase",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Nombre, atributos y métodos en tres compartimentos.",
           "visual": "caja UML de 3 compartimentos"
         },
         {
           "n": 3,
           "concepto": "Diagrama de objetos",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "a : Alumno\\nnombre = \"Ana\"",
           "definicion": "Instancia con sus valores."
         },
         {
           "n": 4,
           "concepto": "Visibilidad",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "+ public  - private  # protected  ~ paquete",
           "definicion": "Modificadores de acceso."
         },
         {
           "n": 5,
           "concepto": "static, abstract, final",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Subrayado, cursiva y constante."
         }
       ],
@@ -147,8 +172,9 @@
       "texto_alternativo": "Infografía de consulta: Diagramas de clase y de objetos (UML). Conceptos: UML, Diagrama de clase, Diagrama de objetos, Visibilidad, static, abstract, final.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -169,42 +195,53 @@
       "slug_exportacion": "CIB2-U1-03-codificacion-del-modelo-de-clase",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "Fundamentos de programación orientada a objetos con Java",
       "tema": "1.3",
       "titulo": "Codificación del modelo de clase",
-      "pildora": "Cibernética y Computación II · Unidad 1 · Tema 1.3",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 1",
+      "subtitulo": "Tema 1.3 · Fundamentos de programación orientada a objetos con Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Atributo",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "private double base;",
           "definicion": "Modificador, tipo y nombre."
         },
         {
           "n": 2,
           "concepto": "Constructor",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "public Rectangulo(double b, double h) { ... }",
           "definicion": "Mismo nombre que la clase; sin retorno."
         },
         {
           "n": 3,
           "concepto": "Getter",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "public double getBase() { return base; }",
           "definicion": "Devuelve un atributo privado."
         },
         {
           "n": 4,
           "concepto": "Setter",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "public void setBase(double b) { ... }",
           "definicion": "Modifica y valida el atributo."
         },
         {
           "n": 5,
           "concepto": "this",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "this.base = base;",
           "definicion": "Referencia al objeto actual."
         }
@@ -216,8 +253,9 @@
       "texto_alternativo": "Infografía de consulta: Codificación del modelo de clase. Conceptos: Atributo, Constructor, Getter, Setter, this.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -238,47 +276,60 @@
       "slug_exportacion": "CIB2-U1-04-colaboracion-de-clases-e-instanciacion",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "Fundamentos de programación orientada a objetos con Java",
       "tema": "1.4",
       "titulo": "Colaboración de clases e instanciación",
-      "pildora": "Cibernética y Computación II · Unidad 1 · Tema 1.4",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 1",
+      "subtitulo": "Tema 1.4 · Fundamentos de programación orientada a objetos con Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Instanciación",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Ticket t = new Ticket();",
           "definicion": "Crea el objeto y guarda su referencia."
         },
         {
           "n": 2,
           "concepto": "Notación punto",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "t.agregar(p, 2);",
           "definicion": "Envía un mensaje al objeto."
         },
         {
           "n": 3,
           "concepto": "Colaboración",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Objetos que se envían mensajes.",
           "visual": "dos clases con flecha de mensaje"
         },
         {
           "n": 4,
           "concepto": "Responsabilidad única",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Una clase, una sola razón para cambiar."
         },
         {
           "n": 5,
           "concepto": "Diagrama de secuencia",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Líneas de vida y mensajes en orden.",
           "visual": "diagrama de secuencia mínimo"
         },
         {
           "n": 6,
           "concepto": "Modelo-Vista-Controlador",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Separa datos, presentación y control."
         }
       ],
@@ -289,8 +340,9 @@
       "texto_alternativo": "Infografía de consulta: Colaboración de clases e instanciación. Conceptos: Instanciación, Notación punto, Colaboración, Responsabilidad única, Diagrama de secuencia, Modelo-Vista-Controlador.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -311,30 +363,37 @@
       "slug_exportacion": "CIB2-U1-05-metodos-de-clase-y-de-instancia",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "Fundamentos de programación orientada a objetos con Java",
       "tema": "1.5",
       "titulo": "Métodos de clase y de instancia",
-      "pildora": "Cibernética y Computación II · Unidad 1 · Tema 1.5",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 1",
+      "subtitulo": "Tema 1.5 · Fundamentos de programación orientada a objetos con Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Método de instancia",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "a.incrementar();",
           "definicion": "Usa el estado de un objeto."
         },
         {
           "n": 2,
           "concepto": "Método de clase",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Math.sqrt(2);",
           "definicion": "static: se llama con el nombre de la clase."
         },
         {
           "n": 3,
           "concepto": "Componentes",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "public static double promedio(double a, double b)",
           "definicion": "Acceso, modificadores, retorno, nombre y parámetros.",
           "visual": "encabezado con partes rotuladas"
@@ -342,6 +401,8 @@
         {
           "n": 4,
           "concepto": "Firma",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "promedio(double, double)",
           "definicion": "Nombre y tipos de parámetros."
         }
@@ -353,8 +414,9 @@
       "texto_alternativo": "Infografía de consulta: Métodos de clase y de instancia. Conceptos: Método de instancia, Método de clase, Componentes, Firma.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -375,41 +437,52 @@
       "slug_exportacion": "CIB2-U2-01-estructuras-condicionales",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Estructuras de control de secuencia en Java",
       "tema": "2.1",
       "titulo": "Estructuras condicionales",
-      "pildora": "Cibernética y Computación II · Unidad 2 · Tema 2.1",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 2",
+      "subtitulo": "Tema 2.1 · Estructuras de control de secuencia en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "if",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "if (c) { ... }",
           "definicion": "Simple."
         },
         {
           "n": 2,
           "concepto": "if-else",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "if (c) { ... } else { ... }",
           "definicion": "Compuesta."
         },
         {
           "n": 3,
           "concepto": "Anidadas",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Una decisión dentro de otra."
         },
         {
           "n": 4,
           "concepto": "Ternario",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "String p = (n % 2 == 0) ? \"par\" : \"impar\";",
           "definicion": "Expresión que devuelve un valor."
         },
         {
           "n": 5,
           "concepto": "switch",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "switch (op) { case 1: ... break; }",
           "definicion": "Selección múltiple."
         }
@@ -421,8 +494,9 @@
       "texto_alternativo": "Infografía de consulta: Estructuras condicionales. Conceptos: if, if-else, Anidadas, Ternario, switch.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -443,23 +517,28 @@
       "slug_exportacion": "CIB2-U2-02-excepciones-try-y-catch",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Estructuras de control de secuencia en Java",
       "tema": "2.2",
       "titulo": "Excepciones: try y catch",
-      "pildora": "Cibernética y Computación II · Unidad 2 · Tema 2.2",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 2",
+      "subtitulo": "Tema 2.2 · Estructuras de control de secuencia en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Excepción",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Evento que interrumpe el flujo normal."
         },
         {
           "n": 2,
           "concepto": "try / catch",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "try { ... } catch (NumberFormatException e) { ... }",
           "definicion": "Intenta y atrapa el error.",
           "visual": "flujo try → catch"
@@ -467,17 +546,23 @@
         {
           "n": 3,
           "concepto": "finally",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Se ejecuta siempre."
         },
         {
           "n": 4,
           "concepto": "throw",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "throw new IllegalArgumentException(\"...\");",
           "definicion": "Lanza una excepción con datos inválidos."
         },
         {
           "n": 5,
           "concepto": "Tipos",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Verificadas (checked) y no verificadas (runtime)."
         }
       ],
@@ -488,8 +573,9 @@
       "texto_alternativo": "Infografía de consulta: Excepciones: try y catch. Conceptos: Excepción, try / catch, finally, throw, Tipos.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -510,30 +596,37 @@
       "slug_exportacion": "CIB2-U2-03-estructuras-repetitivas-for-while-y-do-while",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Estructuras de control de secuencia en Java",
       "tema": "2.3",
       "titulo": "Estructuras repetitivas for, while y do-while",
-      "pildora": "Cibernética y Computación II · Unidad 2 · Tema 2.3",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 2",
+      "subtitulo": "Tema 2.3 · Estructuras de control de secuencia en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "for",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "for (int i = 2; i <= n; i++)",
           "definicion": "Número de repeticiones conocido."
         },
         {
           "n": 2,
           "concepto": "while",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "while (n > 0) { n /= 10; }",
           "definicion": "Evalúa antes de repetir."
         },
         {
           "n": 3,
           "concepto": "do-while",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "do { ... } while (r != 0);",
           "definicion": "Se ejecuta al menos una vez."
         }
@@ -545,8 +638,9 @@
       "texto_alternativo": "Infografía de consulta: Estructuras repetitivas for, while y do-while. Conceptos: for, while, do-while.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -567,23 +661,28 @@
       "slug_exportacion": "CIB2-U2-04-arreglos-unidimensionales",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Estructuras de control de secuencia en Java",
       "tema": "2.4",
       "titulo": "Arreglos unidimensionales",
-      "pildora": "Cibernética y Computación II · Unidad 2 · Tema 2.4",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 2",
+      "subtitulo": "Tema 2.4 · Estructuras de control de secuencia en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Estructura de datos",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Organiza varios datos en memoria."
         },
         {
           "n": 2,
           "concepto": "Arreglo",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "int[] a = new int[4];",
           "definicion": "Tamaño fijo, mismo tipo, índices 0 a length − 1.",
           "visual": "casillas 0 1 2 3"
@@ -591,17 +690,23 @@
         {
           "n": 3,
           "concepto": "Estática y dinámica",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Tamaño fijo o variable."
         },
         {
           "n": 4,
           "concepto": "Clase Arrays",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Arrays.sort(a);  Arrays.toString(a)",
           "definicion": "Ordenar, mostrar, llenar."
         },
         {
           "n": 5,
           "concepto": "Recorrido",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "for (int i = 0; i < a.length; i++)",
           "definicion": "i <= length causa error de índice."
         }
@@ -613,8 +718,9 @@
       "texto_alternativo": "Infografía de consulta: Arreglos unidimensionales. Conceptos: Estructura de datos, Arreglo, Estática y dinámica, Clase Arrays, Recorrido.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -635,29 +741,36 @@
       "slug_exportacion": "CIB2-U2-05-estructura-repetitiva-for-each",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Estructuras de control de secuencia en Java",
       "tema": "2.5",
       "titulo": "Estructura repetitiva for-each",
-      "pildora": "Cibernética y Computación II · Unidad 2 · Tema 2.5",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 2",
+      "subtitulo": "Tema 2.5 · Estructuras de control de secuencia en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "for-each",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "for (double x : notas) { suma += x; }",
           "definicion": "Para cada x en el arreglo."
         },
         {
           "n": 2,
           "concepto": "Úsalo para",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Leer todos los elementos: sumar, contar, buscar."
         },
         {
           "n": 3,
           "concepto": "No sirve para",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Índice, modificar casillas o recorrer al revés."
         }
       ],
@@ -668,8 +781,9 @@
       "texto_alternativo": "Infografía de consulta: Estructura repetitiva for-each. Conceptos: for-each, Úsalo para, No sirve para.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -690,18 +804,21 @@
       "slug_exportacion": "CIB2-U2-06-arreglos-bidimensionales-concepto-y-recorrido",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Estructuras de control de secuencia en Java",
       "tema": "2.6",
       "titulo": "Arreglos bidimensionales: concepto y recorrido",
-      "pildora": "Cibernética y Computación II · Unidad 2 · Tema 2.6",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 2",
+      "subtitulo": "Tema 2.6 · Estructuras de control de secuencia en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Matriz",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "int[][] m = new int[3][4];",
           "definicion": "Arreglo de arreglos: filas y columnas.",
           "visual": "rejilla 3×4 con índices"
@@ -709,18 +826,24 @@
         {
           "n": 2,
           "concepto": "Acceso",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "m[f][c]",
           "definicion": "Primero fila, luego columna, desde 0."
         },
         {
           "n": 3,
           "concepto": "Tamaños",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "m.length   m[f].length",
           "definicion": "Filas y columnas de la fila f."
         },
         {
           "n": 4,
           "concepto": "Recorrido",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Dos ciclos anidados: filas y columnas."
         }
       ],
@@ -731,8 +854,9 @@
       "texto_alternativo": "Infografía de consulta: Arreglos bidimensionales: concepto y recorrido. Conceptos: Matriz, Acceso, Tamaños, Recorrido.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -753,40 +877,51 @@
       "slug_exportacion": "CIB2-U2-07-arreglos-bidimensionales-implementacion",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Estructuras de control de secuencia en Java",
       "tema": "2.7",
       "titulo": "Arreglos bidimensionales: implementación",
-      "pildora": "Cibernética y Computación II · Unidad 2 · Tema 2.7",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 2",
+      "subtitulo": "Tema 2.7 · Estructuras de control de secuencia en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Matriz como parámetro",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "static int totalFila(int[][] v, int f)",
           "definicion": "El método recibe la referencia."
         },
         {
           "n": 2,
           "concepto": "Total de fila",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Fija f y recorre c."
         },
         {
           "n": 3,
           "concepto": "Total de columna",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Fija c y recorre f."
         },
         {
           "n": 4,
           "concepto": "Diagonal",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "v[i][i]",
           "definicion": "Matriz cuadrada."
         },
         {
           "n": 5,
           "concepto": "Transpuesta",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "t[c][f] = v[f][c];",
           "definicion": ""
         }
@@ -798,8 +933,9 @@
       "texto_alternativo": "Infografía de consulta: Arreglos bidimensionales: implementación. Conceptos: Matriz como parámetro, Total de fila, Total de columna, Diagonal, Transpuesta.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -820,42 +956,53 @@
       "slug_exportacion": "CIB2-U2-08-arraylist",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Estructuras de control de secuencia en Java",
       "tema": "2.8",
       "titulo": "ArrayList",
-      "pildora": "Cibernética y Computación II · Unidad 2 · Tema 2.8",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 2",
+      "subtitulo": "Tema 2.8 · Estructuras de control de secuencia en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "ArrayList",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "ArrayList<Integer> nums = new ArrayList<>();",
           "definicion": "Lista de tamaño dinámico."
         },
         {
           "n": 2,
           "concepto": "Añadir",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "nums.add(5);",
           "definicion": ""
         },
         {
           "n": 3,
           "concepto": "Eliminar",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "nums.remove(0);",
           "definicion": ""
         },
         {
           "n": 4,
           "concepto": "Acceder",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "nums.get(i);  nums.size()",
           "definicion": ""
         },
         {
           "n": 5,
           "concepto": "Autoboxing",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "int ↔ Integer automático."
         }
       ],
@@ -866,8 +1013,9 @@
       "texto_alternativo": "Infografía de consulta: ArrayList. Conceptos: ArrayList, Añadir, Eliminar, Acceder, Autoboxing.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -888,36 +1036,45 @@
       "slug_exportacion": "CIB2-U2-09-integracion-de-los-aprendizajes-previos",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Estructuras de control de secuencia en Java",
       "tema": "2.9",
       "titulo": "Integración de los aprendizajes previos",
-      "pildora": "Cibernética y Computación II · Unidad 2 · Tema 2.9",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 2",
+      "subtitulo": "Tema 2.9 · Estructuras de control de secuencia en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Condicionales",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "if / else / switch",
           "definicion": "Decidir."
         },
         {
           "n": 2,
           "concepto": "Ciclos",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "for / while / do-while / for-each",
           "definicion": "Repetir."
         },
         {
           "n": 3,
           "concepto": "Excepciones",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "try / catch",
           "definicion": "Controlar errores."
         },
         {
           "n": 4,
           "concepto": "Estructuras",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "int[]   int[][]   ArrayList<>",
           "definicion": "Guardar colecciones de datos.",
           "visual": "mapa de bloques conectados"
@@ -930,8 +1087,9 @@
       "texto_alternativo": "Infografía de consulta: Integración de los aprendizajes previos. Conceptos: Condicionales, Ciclos, Excepciones, Estructuras.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -952,18 +1110,21 @@
       "slug_exportacion": "CIB2-U3-01-herencia-y-jerarquia-de-objetos",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Herencia y polimorfismo",
       "tema": "3.1",
       "titulo": "Herencia y jerarquía de objetos",
-      "pildora": "Cibernética y Computación II · Unidad 3 · Tema 3.1",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 3",
+      "subtitulo": "Tema 3.1 · Herencia y polimorfismo",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Herencia",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "class Estudiante extends Persona",
           "definicion": "La subclase recibe atributos y métodos.",
           "visual": "árbol Persona → Estudiante"
@@ -971,29 +1132,39 @@
         {
           "n": 2,
           "concepto": "Relación «es un»",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Un Estudiante es una Persona."
         },
         {
           "n": 3,
           "concepto": "super",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "super(nombre);",
           "definicion": "Llama al constructor de la superclase."
         },
         {
           "n": 4,
           "concepto": "this",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "this.nombre = nombre;",
           "definicion": "Objeto actual."
         },
         {
           "n": 5,
           "concepto": "Object",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "toString()  equals()",
           "definicion": "Raíz de toda la jerarquía."
         },
         {
           "n": 6,
           "concepto": "Envolventes",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Integer  Double  Boolean",
           "definicion": "Primitivos como objetos."
         }
@@ -1005,8 +1176,9 @@
       "texto_alternativo": "Infografía de consulta: Herencia y jerarquía de objetos. Conceptos: Herencia, Relación «es un», super, this, Object, Envolventes.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1027,40 +1199,51 @@
       "slug_exportacion": "CIB2-U3-02-concepto-de-polimorfismo",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Herencia y polimorfismo",
       "tema": "3.2",
       "titulo": "Concepto de polimorfismo",
-      "pildora": "Cibernética y Computación II · Unidad 3 · Tema 3.2",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 3",
+      "subtitulo": "Tema 3.2 · Herencia y polimorfismo",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Polimorfismo",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Un mensaje, comportamientos según la clase real."
         },
         {
           "n": 2,
           "concepto": "Sobrescritura",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "@Override public double getArea()",
           "definicion": "Misma firma en la subclase."
         },
         {
           "n": 3,
           "concepto": "Enlace dinámico",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Se decide al ejecutar, por el objeto real."
         },
         {
           "n": 4,
           "concepto": "Especialización",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Cada subclase redefine lo que la distingue.",
           "visual": "Figura → Círculo, Rectángulo"
         },
         {
           "n": 5,
           "concepto": "Automatización",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "for (Figura f : figuras) f.getArea();",
           "definicion": "Un ciclo sirve para cualquier figura."
         }
@@ -1072,8 +1255,9 @@
       "texto_alternativo": "Infografía de consulta: Concepto de polimorfismo. Conceptos: Polimorfismo, Sobrescritura, Enlace dinámico, Especialización, Automatización.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1094,41 +1278,52 @@
       "slug_exportacion": "CIB2-U3-03-polimorfismo-sobreescritura-y-clases-abstractas",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Herencia y polimorfismo",
       "tema": "3.3",
       "titulo": "Polimorfismo, sobreescritura y clases abstractas",
-      "pildora": "Cibernética y Computación II · Unidad 3 · Tema 3.3",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 3",
+      "subtitulo": "Tema 3.3 · Herencia y polimorfismo",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Método abstracto",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "abstract double getArea();",
           "definicion": "Sin cuerpo; las subclases lo implementan."
         },
         {
           "n": 2,
           "concepto": "Clase abstracta",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "No se instancia."
         },
         {
           "n": 3,
           "concepto": "Interfaz",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "interface Imprimible { void imprimir(); }",
           "definicion": "Contrato de métodos."
         },
         {
           "n": 4,
           "concepto": "Implementación",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "class Recibo implements Imprimible",
           "definicion": "Da cuerpo a los métodos."
         },
         {
           "n": 5,
           "concepto": "super y this",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "super.mover();  this.mover();",
           "definicion": "Versión heredada o del objeto real."
         }
@@ -1140,8 +1335,9 @@
       "texto_alternativo": "Infografía de consulta: Polimorfismo, sobreescritura y clases abstractas. Conceptos: Método abstracto, Clase abstracta, Interfaz, Implementación, super y this.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1162,39 +1358,50 @@
       "slug_exportacion": "CIB2-U3-04-interpretacion-y-modelado-de-una-jerarquia-de-objetos",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Herencia y polimorfismo",
       "tema": "3.4",
       "titulo": "Interpretación y modelado de una jerarquía de objetos",
-      "pildora": "Cibernética y Computación II · Unidad 3 · Tema 3.4",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 3",
+      "subtitulo": "Tema 3.4 · Herencia y polimorfismo",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Generalización",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Lo común sube a la superclase.",
           "visual": "jerarquía de 3 niveles"
         },
         {
           "n": 2,
           "concepto": "Especialización",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Lo particular queda en la subclase."
         },
         {
           "n": 3,
           "concepto": "Sobrecarga",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Mismo nombre, distinta firma; se elige al compilar."
         },
         {
           "n": 4,
           "concepto": "Sobrescritura",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Misma firma en subclase; se elige al ejecutar."
         },
         {
           "n": 5,
           "concepto": "instanceof",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "obj instanceof Clase",
           "definicion": "Comprueba la jerarquía."
         }
@@ -1206,8 +1413,9 @@
       "texto_alternativo": "Infografía de consulta: Interpretación y modelado de una jerarquía de objetos. Conceptos: Generalización, Especialización, Sobrecarga, Sobrescritura, instanceof.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1228,35 +1436,44 @@
       "slug_exportacion": "CIB2-U3-05-proyecto-logica-y-presentacion-en-un-formulario-swing",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Herencia y polimorfismo",
       "tema": "3.5",
       "titulo": "Proyecto: lógica y presentación en un formulario Swing",
-      "pildora": "Cibernética y Computación II · Unidad 3 · Tema 3.5",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 3",
+      "subtitulo": "Tema 3.5 · Herencia y polimorfismo",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Lógica (modelo)",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Calcula y valida; no lee ni imprime."
         },
         {
           "n": 2,
           "concepto": "Presentación (vista)",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Pide datos y muestra resultados.",
           "visual": "dos capas con flecha"
         },
         {
           "n": 3,
           "concepto": "Colaboración",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "calc.calcular(x);",
           "definicion": "La vista envía mensajes a la lógica."
         },
         {
           "n": 4,
           "concepto": "Errores",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "La lógica lanza excepciones; la vista las muestra."
         }
       ],
@@ -1267,8 +1484,9 @@
       "texto_alternativo": "Infografía de consulta: Proyecto: lógica y presentación en un formulario Swing. Conceptos: Lógica (modelo), Presentación (vista), Colaboración, Errores.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1289,35 +1507,44 @@
       "slug_exportacion": "CIB2-U4-01-interfaces-de-usuario-consola-y-formularios",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 4,
       "unidad_titulo": "Interfaz Gráfica de Usuario",
       "tema": "4.1",
       "titulo": "Interfaces de usuario: consola y formularios",
-      "pildora": "Cibernética y Computación II · Unidad 4 · Tema 4.1",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 4",
+      "subtitulo": "Tema 4.1 · Interfaz Gráfica de Usuario",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Interfaz de usuario",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Parte del programa con la que se comunica la persona."
         },
         {
           "n": 2,
           "concepto": "Consola",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Orden fijo: pregunta, lee, calcula, muestra.",
           "visual": "terminal"
         },
         {
           "n": 3,
           "concepto": "Formulario (GUI)",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Ventana con componentes; el usuario decide el orden.",
           "visual": "ventana con campos y botón"
         },
         {
           "n": 4,
           "concepto": "Diagrama de secuencia",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Usuario ⇄ programa ⇄ lógica en el tiempo."
         }
       ],
@@ -1328,8 +1555,9 @@
       "texto_alternativo": "Infografía de consulta: Interfaces de usuario: consola y formularios. Conceptos: Interfaz de usuario, Consola, Formulario (GUI), Diagrama de secuencia.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1350,30 +1578,37 @@
       "slug_exportacion": "CIB2-U4-02-mecanismos-de-interaccion-consola-y-formularios",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 4,
       "unidad_titulo": "Interfaz Gráfica de Usuario",
       "tema": "4.2",
       "titulo": "Mecanismos de interacción: consola y formularios",
-      "pildora": "Cibernética y Computación II · Unidad 4 · Tema 4.2",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 4",
+      "subtitulo": "Tema 4.2 · Interfaz Gráfica de Usuario",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Consola",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "System.out.print(...);  sc.nextInt();",
           "definicion": "Escribir y leer por cada dato."
         },
         {
           "n": 2,
           "concepto": "Formulario",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "campo.getText()",
           "definicion": "Los datos están en componentes."
         },
         {
           "n": 3,
           "concepto": "Coordenadas",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "setBounds(x, y, ancho, alto)",
           "definicion": "Origen arriba a la izquierda; y crece hacia abajo.",
           "visual": "ejes de pantalla"
@@ -1381,12 +1616,16 @@
         {
           "n": 4,
           "concepto": "Cadena a número",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Integer.parseInt(s)  Double.parseDouble(s)",
           "definicion": ""
         },
         {
           "n": 5,
           "concepto": "Número a cadena",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "String.valueOf(x)",
           "definicion": ""
         }
@@ -1398,8 +1637,9 @@
       "texto_alternativo": "Infografía de consulta: Mecanismos de interacción: consola y formularios. Conceptos: Consola, Formulario, Coordenadas, Cadena a número, Número a cadena.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1420,39 +1660,50 @@
       "slug_exportacion": "CIB2-U4-03-jerarquia-de-clases-de-swing",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 4,
       "unidad_titulo": "Interfaz Gráfica de Usuario",
       "tema": "4.3",
       "titulo": "Jerarquía de clases de Swing",
-      "pildora": "Cibernética y Computación II · Unidad 4 · Tema 4.3",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 4",
+      "subtitulo": "Tema 4.3 · Interfaz Gráfica de Usuario",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "AWT y Swing",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Swing se construye sobre AWT.",
           "visual": "árbol de clases"
         },
         {
           "n": 2,
           "concepto": "Component",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Todo lo que se dibuja y recibe eventos."
         },
         {
           "n": 3,
           "concepto": "Container",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Componente que contiene otros."
         },
         {
           "n": 4,
           "concepto": "JComponent",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Base de casi todos los componentes Swing."
         },
         {
           "n": 5,
           "concepto": "AbstractButton",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Lo que se presiona: botones, casillas, menús."
         }
       ],
@@ -1463,8 +1714,9 @@
       "texto_alternativo": "Infografía de consulta: Jerarquía de clases de Swing. Conceptos: AWT y Swing, Component, Container, JComponent, AbstractButton.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1485,46 +1737,59 @@
       "slug_exportacion": "CIB2-U4-04-contenedores-y-captura-de-texto-jlabel-jtextfield-jtextarea",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 4,
       "unidad_titulo": "Interfaz Gráfica de Usuario",
       "tema": "4.4",
       "titulo": "Contenedores y captura de texto (JLabel, JTextField, JTextArea)",
-      "pildora": "Cibernética y Computación II · Unidad 4 · Tema 4.4",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 4",
+      "subtitulo": "Tema 4.4 · Interfaz Gráfica de Usuario",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "JFrame",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "setSize(400, 300);",
           "definicion": "Ventana principal."
         },
         {
           "n": 2,
           "concepto": "JPanel",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Subcontenedor que agrupa componentes."
         },
         {
           "n": 3,
           "concepto": "Layout",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Decide posición y tamaño de los componentes."
         },
         {
           "n": 4,
           "concepto": "JLabel",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "etiqueta.setText(\"...\");",
           "definicion": "Texto no editable."
         },
         {
           "n": 5,
           "concepto": "JTextField",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "campo.getText()",
           "definicion": "Campo de una línea."
         },
         {
           "n": 6,
           "concepto": "JTextArea",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "area.append(\"...\");",
           "definicion": "Texto de varias líneas."
         }
@@ -1536,8 +1801,9 @@
       "texto_alternativo": "Infografía de consulta: Contenedores y captura de texto (JLabel, JTextField, JTextArea). Conceptos: JFrame, JPanel, Layout, JLabel, JTextField, JTextArea.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1558,23 +1824,28 @@
       "slug_exportacion": "CIB2-U4-05-acciones-con-jbutton-y-eventos",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 4,
       "unidad_titulo": "Interfaz Gráfica de Usuario",
       "tema": "4.5",
       "titulo": "Acciones con JButton y eventos",
-      "pildora": "Cibernética y Computación II · Unidad 4 · Tema 4.5",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 4",
+      "subtitulo": "Tema 4.5 · Interfaz Gráfica de Usuario",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Evento",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Objeto que describe algo que ocurrió (un clic)."
         },
         {
           "n": 2,
           "concepto": "Listener",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "boton.addActionListener(this);",
           "definicion": "Escucha y reacciona al evento.",
           "visual": "botón → evento → listener"
@@ -1582,12 +1853,16 @@
         {
           "n": 3,
           "concepto": "actionPerformed",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "public void actionPerformed(ActionEvent e)",
           "definicion": "Método que se ejecuta."
         },
         {
           "n": 4,
           "concepto": "JButton",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "e.getSource()",
           "definicion": "Botón que pide una acción."
         }
@@ -1599,8 +1874,9 @@
       "texto_alternativo": "Infografía de consulta: Acciones con JButton y eventos. Conceptos: Evento, Listener, actionPerformed, JButton.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1621,35 +1897,44 @@
       "slug_exportacion": "CIB2-U4-06-seleccion-de-datos-jcheckbox-y-jradiobutton",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 4,
       "unidad_titulo": "Interfaz Gráfica de Usuario",
       "tema": "4.6",
       "titulo": "Selección de datos: JCheckBox y JRadioButton",
-      "pildora": "Cibernética y Computación II · Unidad 4 · Tema 4.6",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 4",
+      "subtitulo": "Tema 4.6 · Interfaz Gráfica de Usuario",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "JCheckBox",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "casilla.isSelected()",
           "definicion": "Varias opciones independientes."
         },
         {
           "n": 2,
           "concepto": "JRadioButton",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Una sola opción del grupo."
         },
         {
           "n": 3,
           "concepto": "ButtonGroup",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "grupo.add(r1); grupo.add(r2);",
           "definicion": "Hace excluyentes las opciones."
         },
         {
           "n": 4,
           "concepto": "ChangeListener",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "stateChanged(ChangeEvent e)",
           "definicion": "Avisa cualquier cambio del botón."
         }
@@ -1661,8 +1946,9 @@
       "texto_alternativo": "Infografía de consulta: Selección de datos: JCheckBox y JRadioButton. Conceptos: JCheckBox, JRadioButton, ButtonGroup, ChangeListener.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1683,18 +1969,21 @@
       "slug_exportacion": "CIB2-U4-07-menus-jmenubar-jmenu-y-jmenuitem",
       "asignatura": "Cibernética y Computación II",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 4,
       "unidad_titulo": "Interfaz Gráfica de Usuario",
       "tema": "4.7",
       "titulo": "Menús: JMenuBar, JMenu y JMenuItem",
-      "pildora": "Cibernética y Computación II · Unidad 4 · Tema 4.7",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · UNIDAD 4",
+      "subtitulo": "Tema 4.7 · Interfaz Gráfica de Usuario",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "JMenuBar",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "frame.setJMenuBar(barra);",
           "definicion": "Barra de menús de la ventana.",
           "visual": "barra con menú desplegado"
@@ -1702,18 +1991,24 @@
         {
           "n": 2,
           "concepto": "JMenu",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "barra.add(menu);",
           "definicion": "Menú desplegable con título."
         },
         {
           "n": 3,
           "concepto": "JMenuItem",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "item.addActionListener(this);",
           "definicion": "Opción que genera un evento."
         },
         {
           "n": 4,
           "concepto": "Separador",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "menu.addSeparator();",
           "definicion": ""
         }
@@ -1725,8 +2020,9 @@
       "texto_alternativo": "Infografía de consulta: Menús: JMenuBar, JMenu y JMenuItem. Conceptos: JMenuBar, JMenu, JMenuItem, Separador.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,

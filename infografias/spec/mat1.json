@@ -17,7 +17,7 @@
   "asignatura": "Matemáticas I",
   "codigo": "MAT1",
   "area": "Matemáticas",
-  "acento": "#1565C0",
+  "color_materia": "#1B2A47",
   "infografias": [
     {
       "id": "MAT1-U1-01",
@@ -28,18 +28,21 @@
       "slug_exportacion": "MAT1-U1-01-significado-de-los-numeros",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 1,
       "unidad_titulo": "El significado de los números y sus operaciones básicas",
       "tema": "1.1",
       "titulo": "Significado de los números",
-      "pildora": "Matemáticas I · Unidad 1 · Tema 1.1",
+      "pildora": "MATEMÁTICAS I · UNIDAD 1",
+      "subtitulo": "Tema 1.1 · El significado de los números y sus operaciones básicas",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Naturales",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\mathbb{N}=\\{(0),1,2,3,\\dots\\}",
           "definicion": "Sirven para contar; cada uno tiene un sucesor.",
           "visual": "recta con puntos 1, 2, 3"
@@ -47,6 +50,8 @@
         {
           "n": 2,
           "concepto": "Enteros",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\mathbb{Z}=\\{\\dots,-2,-1,0,1,2,\\dots\\}",
           "definicion": "Naturales, sus opuestos y el cero.",
           "visual": "recta con negativos y positivos"
@@ -54,12 +59,16 @@
         {
           "n": 3,
           "concepto": "Racionales",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\mathbb{Q}=\\left\\{\\dfrac{p}{q}:\\ p,q\\in\\mathbb{Z},\\ q\\neq0\\right\\}",
           "definicion": "Cocientes de enteros; decimal finito o periódico."
         },
         {
           "n": 4,
           "concepto": "Irracionales",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\sqrt{2},\\ \\pi,\\ e",
           "definicion": "No son cociente de enteros; decimal infinito no periódico.",
           "visual": "diagonal de un cuadrado de lado 1"
@@ -67,6 +76,8 @@
         {
           "n": 5,
           "concepto": "Reales",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\mathbb{R}=\\mathbb{Q}\\cup\\mathbb{I}",
           "definicion": "Racionales e irracionales; cada uno es un punto de la recta.",
           "visual": "diagrama de conjuntos anidados N⊂Z⊂Q⊂R"
@@ -74,6 +85,8 @@
         {
           "n": 6,
           "concepto": "M.C.D. y m.c.m.",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\text{MCD}(12,18)=6,\\quad \\text{mcm}(12,18)=36",
           "definicion": "MCD: mayor divisor común. mcm: menor múltiplo común."
         }
@@ -85,8 +98,9 @@
       "texto_alternativo": "Infografía de consulta: Significado de los números. Conceptos: Naturales, Enteros, Racionales, Irracionales, Reales, M.C.D. y m.c.m..",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -107,18 +121,21 @@
       "slug_exportacion": "MAT1-U1-02-representaciones-de-un-numero-racional-y-conversion",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 1,
       "unidad_titulo": "El significado de los números y sus operaciones básicas",
       "tema": "1.2",
       "titulo": "Representaciones de un número racional y conversión entre sus equivalencias",
-      "pildora": "Matemáticas I · Unidad 1 · Tema 1.2",
+      "pildora": "MATEMÁTICAS I · UNIDAD 1",
+      "subtitulo": "Tema 1.2 · El significado de los números y sus operaciones básicas",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Fracción",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{a}{b},\\ b\\neq0",
           "definicion": "Parte de un todo dividido en b partes iguales.",
           "visual": "barra dividida en partes"
@@ -126,18 +143,24 @@
         {
           "n": 2,
           "concepto": "Decimal sin periodo",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{3}{4}=0.75",
           "definicion": "Sus cifras decimales terminan."
         },
         {
           "n": 3,
           "concepto": "Decimal con periodo",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{1}{3}=0.\\overline{3},\\quad \\dfrac{1}{6}=0.1\\overline{6}",
           "definicion": "Un bloque de cifras se repite sin fin."
         },
         {
           "n": 4,
           "concepto": "Porcentaje",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "0.75\\times100=75\\%",
           "definicion": "Fracción con denominador 100.",
           "visual": "cuadrícula 10×10"
@@ -145,6 +168,8 @@
         {
           "n": 5,
           "concepto": "Representación gráfica",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Área, barra o punto en la recta numérica.",
           "visual": "círculo, barra y recta con 3/4"
         }
@@ -156,8 +181,9 @@
       "texto_alternativo": "Infografía de consulta: Representaciones de un número racional y conversión entre sus equivalencias. Conceptos: Fracción, Decimal sin periodo, Decimal con periodo, Porcentaje, Representación gráfica.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -178,18 +204,21 @@
       "slug_exportacion": "MAT1-U1-03-relacion-de-orden",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 1,
       "unidad_titulo": "El significado de los números y sus operaciones básicas",
       "tema": "1.3",
       "titulo": "Relación de orden",
-      "pildora": "Matemáticas I · Unidad 1 · Tema 1.3",
+      "pildora": "MATEMÁTICAS I · UNIDAD 1",
+      "subtitulo": "Tema 1.3 · El significado de los números y sus operaciones básicas",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Orden en la recta",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a<b\\iff a\\ \\text{está a la izquierda de}\\ b",
           "definicion": "A la derecha está el mayor.",
           "visual": "recta con dos puntos"
@@ -197,24 +226,32 @@
         {
           "n": 2,
           "concepto": "Tricotomía",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a<b,\\quad a=b,\\quad a>b",
           "definicion": "Entre dos reales se cumple exactamente una."
         },
         {
           "n": 3,
           "concepto": "Misma representación",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{5}{8}>\\dfrac{3}{8}",
           "definicion": "Mismo denominador: mayor numerador, mayor fracción."
         },
         {
           "n": 4,
           "concepto": "Distinta representación",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{2}{5}=0.4<0.45",
           "definicion": "Se pasan a la misma forma y se comparan."
         },
         {
           "n": 5,
           "concepto": "Fracciones equivalentes",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{a}{b}=\\dfrac{a\\cdot c}{b\\cdot c},\\ c\\neq0",
           "definicion": "Representan el mismo número."
         }
@@ -226,8 +263,9 @@
       "texto_alternativo": "Infografía de consulta: Relación de orden. Conceptos: Orden en la recta, Tricotomía, Misma representación, Distinta representación, Fracciones equivalentes.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -248,36 +286,45 @@
       "slug_exportacion": "MAT1-U1-04-operaciones-de-suma-resta-multiplicacion-y-division",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 1,
       "unidad_titulo": "El significado de los números y sus operaciones básicas",
       "tema": "1.4",
       "titulo": "Operaciones de suma, resta, multiplicación y división",
-      "pildora": "Matemáticas I · Unidad 1 · Tema 1.4",
+      "pildora": "MATEMÁTICAS I · UNIDAD 1",
+      "subtitulo": "Tema 1.4 · El significado de los números y sus operaciones básicas",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Suma y resta",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{a}{b}\\pm\\dfrac{c}{d}=\\dfrac{ad\\pm bc}{bd}",
           "definicion": "Con denominador común se operan los numeradores."
         },
         {
           "n": 2,
           "concepto": "Multiplicación",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{a}{b}\\cdot\\dfrac{c}{d}=\\dfrac{ac}{bd}",
           "definicion": "Numerador por numerador, denominador por denominador."
         },
         {
           "n": 3,
           "concepto": "División",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{a}{b}\\div\\dfrac{c}{d}=\\dfrac{a}{b}\\cdot\\dfrac{d}{c}",
           "definicion": "Multiplicar por el recíproco del divisor."
         },
         {
           "n": 4,
           "concepto": "Jerarquía de operaciones",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "(\\,)\\ \\to\\ a^n,\\sqrt{\\ }\\ \\to\\ \\times\\div\\ \\to\\ +-",
           "definicion": "Agrupación, potencias, producto y cociente, suma y resta.",
           "visual": "escalera de 4 niveles"
@@ -290,8 +337,9 @@
       "texto_alternativo": "Infografía de consulta: Operaciones de suma, resta, multiplicación y división. Conceptos: Suma y resta, Multiplicación, División, Jerarquía de operaciones.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -312,36 +360,45 @@
       "slug_exportacion": "MAT1-U1-05-operaciones-con-potencias-exponentes-positivos-negativos",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 1,
       "unidad_titulo": "El significado de los números y sus operaciones básicas",
       "tema": "1.5",
       "titulo": "Operaciones con potencias: exponentes positivos, negativos y fraccionarios",
-      "pildora": "Matemáticas I · Unidad 1 · Tema 1.5",
+      "pildora": "MATEMÁTICAS I · UNIDAD 1",
+      "subtitulo": "Tema 1.5 · El significado de los números y sus operaciones básicas",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Potencia",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a^n=\\underbrace{a\\cdot a\\cdots a}_{n}",
           "definicion": "Producto de n factores iguales a la base."
         },
         {
           "n": 2,
           "concepto": "Leyes",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a^m a^n=a^{m+n},\\quad \\dfrac{a^m}{a^n}=a^{m-n},\\quad (a^m)^n=a^{mn}",
           "definicion": "Producto, cociente y potencia de una potencia."
         },
         {
           "n": 3,
           "concepto": "Exponente cero y negativo",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a^0=1,\\qquad a^{-n}=\\dfrac{1}{a^n},\\ a\\neq0",
           "definicion": "Se definen para que las leyes sigan valiendo."
         },
         {
           "n": 4,
           "concepto": "Exponente fraccionario",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a^{\\frac{m}{n}}=\\sqrt[n]{a^m}",
           "definicion": "El denominador del exponente es el índice de la raíz."
         }
@@ -353,8 +410,9 @@
       "texto_alternativo": "Infografía de consulta: Operaciones con potencias: exponentes positivos, negativos y fraccionarios. Conceptos: Potencia, Leyes, Exponente cero y negativo, Exponente fraccionario.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -375,43 +433,56 @@
       "slug_exportacion": "MAT1-U1-06-significado-contextual-de-las-operaciones",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 1,
       "unidad_titulo": "El significado de los números y sus operaciones básicas",
       "tema": "1.6",
       "titulo": "Significado contextual de las operaciones",
-      "pildora": "Matemáticas I · Unidad 1 · Tema 1.6",
+      "pildora": "MATEMÁTICAS I · UNIDAD 1",
+      "subtitulo": "Tema 1.6 · El significado de los números y sus operaciones básicas",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Suma",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Juntar o agregar cantidades."
         },
         {
           "n": 2,
           "concepto": "Resta",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Quitar, comparar o hallar la diferencia."
         },
         {
           "n": 3,
           "concepto": "Multiplicación",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Sumar varias veces la misma cantidad."
         },
         {
           "n": 4,
           "concepto": "División",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Repartir en partes iguales o ver cuántas veces cabe."
         },
         {
           "n": 5,
           "concepto": "Potenciación",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Multiplicar un número por sí mismo varias veces."
         },
         {
           "n": 6,
           "concepto": "Radicación",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Hallar el número que elevado a n da el valor."
         }
       ],
@@ -422,8 +493,9 @@
       "texto_alternativo": "Infografía de consulta: Significado contextual de las operaciones. Conceptos: Suma, Resta, Multiplicación, División, Potenciación, Radicación.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -444,33 +516,42 @@
       "slug_exportacion": "MAT1-U1-07-problemas-de-aplicacion",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 1,
       "unidad_titulo": "El significado de los números y sus operaciones básicas",
       "tema": "1.7",
       "titulo": "Problemas de aplicación",
-      "pildora": "Matemáticas I · Unidad 1 · Tema 1.7",
+      "pildora": "MATEMÁTICAS I · UNIDAD 1",
+      "subtitulo": "Tema 1.7 · El significado de los números y sus operaciones básicas",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "1. Comprender",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "¿Qué se pide?, ¿qué datos hay?, ¿en qué unidades?"
         },
         {
           "n": 2,
           "concepto": "2. Concebir un plan",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Elegir operaciones, dibujo o tabla que modelen la situación."
         },
         {
           "n": 3,
           "concepto": "3. Ejecutar el plan",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Hacer las operaciones con orden."
         },
         {
           "n": 4,
           "concepto": "4. Verificar",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Revisar que la respuesta tenga sentido y unidades."
         }
       ],
@@ -481,8 +562,9 @@
       "texto_alternativo": "Infografía de consulta: Problemas de aplicación. Conceptos: 1. Comprender, 2. Concebir un plan, 3. Ejecutar el plan, 4. Verificar.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -503,34 +585,43 @@
       "slug_exportacion": "MAT1-U2-01-variacion-entre-dos-magnitudes",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 2,
       "unidad_titulo": "Variación directamente proporcional y funciones lineales",
       "tema": "2.1",
       "titulo": "Variación entre dos magnitudes",
-      "pildora": "Matemáticas I · Unidad 2 · Tema 2.1",
+      "pildora": "MATEMÁTICAS I · UNIDAD 2",
+      "subtitulo": "Tema 2.1 · Variación directamente proporcional y funciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Magnitud",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Propiedad que se puede medir: tiempo, distancia, costo."
         },
         {
           "n": 2,
           "concepto": "Variable",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Magnitud que toma distintos valores en una situación."
         },
         {
           "n": 3,
           "concepto": "Variación",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Cómo cambia una magnitud cuando cambia la otra.",
           "visual": "tabla de dos columnas"
         },
         {
           "n": 4,
           "concepto": "Sentido",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Al aumentar una, la otra aumenta o disminuye.",
           "visual": "flechas ↑↑ y ↑↓"
         }
@@ -542,8 +633,9 @@
       "texto_alternativo": "Infografía de consulta: Variación entre dos magnitudes. Conceptos: Magnitud, Variable, Variación, Sentido.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -564,30 +656,37 @@
       "slug_exportacion": "MAT1-U2-02-variables-independiente-y-dependiente",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 2,
       "unidad_titulo": "Variación directamente proporcional y funciones lineales",
       "tema": "2.2",
       "titulo": "Variables independiente y dependiente",
-      "pildora": "Matemáticas I · Unidad 2 · Tema 2.2",
+      "pildora": "MATEMÁTICAS I · UNIDAD 2",
+      "subtitulo": "Tema 2.2 · Variación directamente proporcional y funciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Variable independiente",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "x",
           "definicion": "Se elige libremente; es la entrada. Eje horizontal."
         },
         {
           "n": 2,
           "concepto": "Variable dependiente",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "y=f(x)",
           "definicion": "Su valor depende de x; es la salida. Eje vertical."
         },
         {
           "n": 3,
           "concepto": "Relación",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "x\\ \\longrightarrow\\ y",
           "definicion": "A cada valor de x le corresponde un valor de y.",
           "visual": "plano con ejes x, y rotulados"
@@ -600,8 +699,9 @@
       "texto_alternativo": "Infografía de consulta: Variables independiente y dependiente. Conceptos: Variable independiente, Variable dependiente, Relación.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -622,18 +722,21 @@
       "slug_exportacion": "MAT1-U2-03-razon-de-cambio",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 2,
       "unidad_titulo": "Variación directamente proporcional y funciones lineales",
       "tema": "2.3",
       "titulo": "Razón de cambio",
-      "pildora": "Matemáticas I · Unidad 2 · Tema 2.3",
+      "pildora": "MATEMÁTICAS I · UNIDAD 2",
+      "subtitulo": "Tema 2.3 · Variación directamente proporcional y funciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Razón de cambio",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{\\Delta y}{\\Delta x}=\\dfrac{y_2-y_1}{x_2-x_1}",
           "definicion": "Cambio de y por cada unidad de cambio en x.",
           "visual": "triángulo de cambio"
@@ -641,18 +744,24 @@
         {
           "n": 2,
           "concepto": "Positiva",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{\\Delta y}{\\Delta x}>0",
           "definicion": "y aumenta cuando x aumenta."
         },
         {
           "n": 3,
           "concepto": "Negativa",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{\\Delta y}{\\Delta x}<0",
           "definicion": "y disminuye cuando x aumenta."
         },
         {
           "n": 4,
           "concepto": "Cero",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{\\Delta y}{\\Delta x}=0",
           "definicion": "y no cambia."
         }
@@ -664,8 +773,9 @@
       "texto_alternativo": "Infografía de consulta: Razón de cambio. Conceptos: Razón de cambio, Positiva, Negativa, Cero.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -686,18 +796,21 @@
       "slug_exportacion": "MAT1-U2-04-variacion-lineal-y-ax-b-variacion-directamente-proporcional",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 2,
       "unidad_titulo": "Variación directamente proporcional y funciones lineales",
       "tema": "2.4",
       "titulo": "Variación lineal y=ax+b / variación directamente proporcional",
-      "pildora": "Matemáticas I · Unidad 2 · Tema 2.4",
+      "pildora": "MATEMÁTICAS I · UNIDAD 2",
+      "subtitulo": "Tema 2.4 · Variación directamente proporcional y funciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Variación lineal",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "y=ax+b",
           "definicion": "Razón de cambio constante; su gráfica es una recta.",
           "visual": "recta"
@@ -705,18 +818,24 @@
         {
           "n": 2,
           "concepto": "Pendiente",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a=\\dfrac{\\Delta y}{\\Delta x}",
           "definicion": "Cuánto cambia y por cada unidad de x."
         },
         {
           "n": 3,
           "concepto": "Ordenada al origen",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "b=y(0)",
           "definicion": "Valor de y cuando x = 0."
         },
         {
           "n": 4,
           "concepto": "Caso b = 0",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "y=ax",
           "definicion": "Recta por el origen: variación proporcional."
         }
@@ -728,8 +847,9 @@
       "texto_alternativo": "Infografía de consulta: Variación lineal y=ax+b / variación directamente proporcional. Conceptos: Variación lineal, Pendiente, Ordenada al origen, Caso b = 0.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -750,36 +870,45 @@
       "slug_exportacion": "MAT1-U2-05-variacion-directamente-proporcional",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 2,
       "unidad_titulo": "Variación directamente proporcional y funciones lineales",
       "tema": "2.5",
       "titulo": "Variación directamente proporcional",
-      "pildora": "Matemáticas I · Unidad 2 · Tema 2.5",
+      "pildora": "MATEMÁTICAS I · UNIDAD 2",
+      "subtitulo": "Tema 2.5 · Variación directamente proporcional y funciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Proporcionalidad directa",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\dfrac{y}{x}=k\\quad\\Rightarrow\\quad y=kx",
           "definicion": "El cociente y/x es constante."
         },
         {
           "n": 2,
           "concepto": "Constante de proporcionalidad",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "k",
           "definicion": "Valor fijo del cociente y/x."
         },
         {
           "n": 3,
           "concepto": "En la tabla",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Si x se duplica, y se duplica.",
           "visual": "tabla x, y, y/x"
         },
         {
           "n": 4,
           "concepto": "En la gráfica",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Recta que pasa por el origen.",
           "visual": "recta por (0,0)"
         }
@@ -791,8 +920,9 @@
       "texto_alternativo": "Infografía de consulta: Variación directamente proporcional. Conceptos: Proporcionalidad directa, Constante de proporcionalidad, En la tabla, En la gráfica.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -813,29 +943,36 @@
       "slug_exportacion": "MAT1-U2-06-funcion-lineal",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 2,
       "unidad_titulo": "Variación directamente proporcional y funciones lineales",
       "tema": "2.6",
       "titulo": "Función lineal",
-      "pildora": "Matemáticas I · Unidad 2 · Tema 2.6",
+      "pildora": "MATEMÁTICAS I · UNIDAD 2",
+      "subtitulo": "Tema 2.6 · Variación directamente proporcional y funciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Función",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "A cada x le asigna exactamente un valor y."
         },
         {
           "n": 2,
           "concepto": "Función lineal",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "f(x)=ax+b",
           "definicion": "Razón de cambio constante a."
         },
         {
           "n": 3,
           "concepto": "Pendiente",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a=\\dfrac{y_2-y_1}{x_2-x_1}",
           "definicion": "Igual entre cualquier par de puntos.",
           "visual": "triángulos de cambio semejantes"
@@ -843,6 +980,8 @@
         {
           "n": 4,
           "concepto": "Condición inicial",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "f(0)=b",
           "definicion": "Punto (0, b) donde la recta corta el eje y."
         }
@@ -854,8 +993,9 @@
       "texto_alternativo": "Infografía de consulta: Función lineal. Conceptos: Función, Función lineal, Pendiente, Condición inicial.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -876,35 +1016,44 @@
       "slug_exportacion": "MAT1-U3-01-lenguaje-algebraico",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 3,
       "unidad_titulo": "Ecuaciones de primer grado con una incógnita",
       "tema": "3.1",
       "titulo": "Lenguaje algebraico",
-      "pildora": "Matemáticas I · Unidad 3 · Tema 3.1",
+      "pildora": "MATEMÁTICAS I · UNIDAD 3",
+      "subtitulo": "Tema 3.1 · Ecuaciones de primer grado con una incógnita",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Lenguaje algebraico",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Letras para números desconocidos o que varían."
         },
         {
           "n": 2,
           "concepto": "Expresión algebraica",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "3x+5",
           "definicion": "Combina números, letras y operaciones."
         },
         {
           "n": 3,
           "concepto": "Ecuación",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "2x+3=11",
           "definicion": "Igualdad con incógnita: la condición del problema."
         },
         {
           "n": 4,
           "concepto": "Solución",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "x=4",
           "definicion": "Valor que hace verdadera la igualdad."
         }
@@ -916,8 +1065,9 @@
       "texto_alternativo": "Infografía de consulta: Lenguaje algebraico. Conceptos: Lenguaje algebraico, Expresión algebraica, Ecuación, Solución.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -938,24 +1088,29 @@
       "slug_exportacion": "MAT1-U3-02-la-ecuacion-como-expresion-simbolica-de-un-estado",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 3,
       "unidad_titulo": "Ecuaciones de primer grado con una incógnita",
       "tema": "3.2",
       "titulo": "La ecuación como expresión simbólica de un estado específico de una función lineal",
-      "pildora": "Matemáticas I · Unidad 3 · Tema 3.2",
+      "pildora": "MATEMÁTICAS I · UNIDAD 3",
+      "subtitulo": "Tema 3.2 · Ecuaciones de primer grado con una incógnita",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Modelo lineal",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "y=ax+b",
           "definicion": "Describe un fenómeno con razón de cambio constante."
         },
         {
           "n": 2,
           "concepto": "Estado específico",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "ax+b=y_0",
           "definicion": "Pregunta: ¿qué x da el valor y₀?",
           "visual": "recta cortada por y = y₀"
@@ -963,6 +1118,8 @@
         {
           "n": 3,
           "concepto": "Solución",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "x=\\dfrac{y_0-b}{a}",
           "definicion": "Abscisa del punto donde la recta alcanza y₀."
         }
@@ -974,8 +1131,9 @@
       "texto_alternativo": "Infografía de consulta: La ecuación como expresión simbólica de un estado específico de una función lineal. Conceptos: Modelo lineal, Estado específico, Solución.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -996,23 +1154,28 @@
       "slug_exportacion": "MAT1-U3-03-resolucion-de-una-ecuacion-de-primer-grado-con-una-incognita",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 3,
       "unidad_titulo": "Ecuaciones de primer grado con una incógnita",
       "tema": "3.3",
       "titulo": "Resolución de una ecuación de primer grado con una incógnita",
-      "pildora": "Matemáticas I · Unidad 3 · Tema 3.3",
+      "pildora": "MATEMÁTICAS I · UNIDAD 3",
+      "subtitulo": "Tema 3.3 · Ecuaciones de primer grado con una incógnita",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Ecuaciones equivalentes",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Tienen las mismas soluciones."
         },
         {
           "n": 2,
           "concepto": "Propiedad aditiva",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a=b\\Rightarrow a+c=b+c",
           "definicion": "Sumar o restar lo mismo en ambos lados.",
           "visual": "balanza"
@@ -1020,12 +1183,16 @@
         {
           "n": 3,
           "concepto": "Propiedad multiplicativa",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a=b\\Rightarrow ac=bc",
           "definicion": "Multiplicar o dividir (c ≠ 0) ambos lados."
         },
         {
           "n": 4,
           "concepto": "Propiedades de los reales",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "a(b+c)=ab+ac",
           "definicion": "Conmutativa, asociativa, distributiva, neutros e inversos."
         }
@@ -1037,8 +1204,9 @@
       "texto_alternativo": "Infografía de consulta: Resolución de una ecuación de primer grado con una incógnita. Conceptos: Ecuaciones equivalentes, Propiedad aditiva, Propiedad multiplicativa, Propiedades de los reales.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1059,35 +1227,44 @@
       "slug_exportacion": "MAT1-U3-04-aplicacion-de-ecuaciones-de-primer-grado-en-la-resolucion",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 3,
       "unidad_titulo": "Ecuaciones de primer grado con una incógnita",
       "tema": "3.4",
       "titulo": "Aplicación de ecuaciones de primer grado en la resolución de problemas",
-      "pildora": "Matemáticas I · Unidad 3 · Tema 3.4",
+      "pildora": "MATEMÁTICAS I · UNIDAD 3",
+      "subtitulo": "Tema 3.4 · Ecuaciones de primer grado con una incógnita",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "1. Incógnita",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "x=\\ ?",
           "definicion": "Nombrar lo que se pregunta, con unidades."
         },
         {
           "n": 2,
           "concepto": "2. Expresar",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Escribir las demás cantidades en términos de x."
         },
         {
           "n": 3,
           "concepto": "3. Plantear",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "ax+b=c",
           "definicion": "Traducir la condición a una ecuación."
         },
         {
           "n": 4,
           "concepto": "4. Resolver y comprobar",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Despejar x y verificar en el enunciado."
         }
       ],
@@ -1098,8 +1275,9 @@
       "texto_alternativo": "Infografía de consulta: Aplicación de ecuaciones de primer grado en la resolución de problemas. Conceptos: 1. Incógnita, 2. Expresar, 3. Plantear, 4. Resolver y comprobar.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1120,30 +1298,37 @@
       "slug_exportacion": "MAT1-U4-01-soluciones-de-una-ecuacion-lineal-con-dos-incognitas",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 4,
       "unidad_titulo": "Sistemas de ecuaciones lineales",
       "tema": "4.1",
       "titulo": "Soluciones de una ecuación lineal con dos incógnitas",
-      "pildora": "Matemáticas I · Unidad 4 · Tema 4.1",
+      "pildora": "MATEMÁTICAS I · UNIDAD 4",
+      "subtitulo": "Tema 4.1 · Sistemas de ecuaciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Ecuación lineal con dos incógnitas",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "ax+by=c",
           "definicion": "Tiene una infinidad de soluciones."
         },
         {
           "n": 2,
           "concepto": "Solución",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "(x,y)",
           "definicion": "Par ordenado que hace verdadera la ecuación."
         },
         {
           "n": 3,
           "concepto": "Como función lineal",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "y=\\dfrac{c-ax}{b}",
           "definicion": "Despejada, describe una recta.",
           "visual": "recta con pares marcados"
@@ -1156,8 +1341,9 @@
       "texto_alternativo": "Infografía de consulta: Soluciones de una ecuación lineal con dos incógnitas. Conceptos: Ecuación lineal con dos incógnitas, Solución, Como función lineal.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1178,30 +1364,37 @@
       "slug_exportacion": "MAT1-U4-02-metodo-grafico",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 4,
       "unidad_titulo": "Sistemas de ecuaciones lineales",
       "tema": "4.2",
       "titulo": "Método gráfico",
-      "pildora": "Matemáticas I · Unidad 4 · Tema 4.2",
+      "pildora": "MATEMÁTICAS I · UNIDAD 4",
+      "subtitulo": "Tema 4.2 · Sistemas de ecuaciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Sistema 2×2",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\begin{cases}a_1x+b_1y=c_1\\\\a_2x+b_2y=c_2\\end{cases}",
           "definicion": "Pares (x, y) que cumplen ambas a la vez."
         },
         {
           "n": 2,
           "concepto": "Método gráfico",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Graficar las dos rectas y ubicar su cruce.",
           "visual": "dos rectas que se cortan"
         },
         {
           "n": 3,
           "concepto": "Solución",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "(x_0,y_0)",
           "definicion": "Punto de intersección; se comprueba en ambas."
         }
@@ -1213,8 +1406,9 @@
       "texto_alternativo": "Infografía de consulta: Método gráfico. Conceptos: Sistema 2×2, Método gráfico, Solución.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1235,30 +1429,37 @@
       "slug_exportacion": "MAT1-U4-03-sistemas-consistentes-e-inconsistentes",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 4,
       "unidad_titulo": "Sistemas de ecuaciones lineales",
       "tema": "4.3",
       "titulo": "Sistemas consistentes e inconsistentes",
-      "pildora": "Matemáticas I · Unidad 4 · Tema 4.3",
+      "pildora": "MATEMÁTICAS I · UNIDAD 4",
+      "subtitulo": "Tema 4.3 · Sistemas de ecuaciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Consistente determinado",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Rectas que se cortan: una solución.",
           "visual": "rectas secantes"
         },
         {
           "n": 2,
           "concepto": "Consistente indeterminado",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Rectas coincidentes: infinitas soluciones.",
           "visual": "rectas encimadas"
         },
         {
           "n": 3,
           "concepto": "Inconsistente",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Rectas paralelas: sin solución.",
           "visual": "rectas paralelas"
         }
@@ -1270,8 +1471,9 @@
       "texto_alternativo": "Infografía de consulta: Sistemas consistentes e inconsistentes. Conceptos: Consistente determinado, Consistente indeterminado, Inconsistente.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1292,35 +1494,44 @@
       "slug_exportacion": "MAT1-U4-04-sistemas-equivalentes-de-ecuaciones-lineales",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 4,
       "unidad_titulo": "Sistemas de ecuaciones lineales",
       "tema": "4.4",
       "titulo": "Sistemas equivalentes de ecuaciones lineales",
-      "pildora": "Matemáticas I · Unidad 4 · Tema 4.4",
+      "pildora": "MATEMÁTICAS I · UNIDAD 4",
+      "subtitulo": "Tema 4.4 · Sistemas de ecuaciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Sistemas equivalentes",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Tienen la misma solución."
         },
         {
           "n": 2,
           "concepto": "Multiplicar",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "kE_1,\\ k\\neq0",
           "definicion": "Una ecuación por un número distinto de cero."
         },
         {
           "n": 3,
           "concepto": "Combinar",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "E_1+kE_2",
           "definicion": "Sumar a una ecuación un múltiplo de la otra."
         },
         {
           "n": 4,
           "concepto": "Intercambiar o sustituir",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Cambiar el orden o sustituir por expresión equivalente."
         }
       ],
@@ -1331,8 +1542,9 @@
       "texto_alternativo": "Infografía de consulta: Sistemas equivalentes de ecuaciones lineales. Conceptos: Sistemas equivalentes, Multiplicar, Combinar, Intercambiar o sustituir.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1353,29 +1565,36 @@
       "slug_exportacion": "MAT1-U4-05-metodos-algebraicos-de-resolucion",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 4,
       "unidad_titulo": "Sistemas de ecuaciones lineales",
       "tema": "4.5",
       "titulo": "Métodos algebraicos de resolución",
-      "pildora": "Matemáticas I · Unidad 4 · Tema 4.5",
+      "pildora": "MATEMÁTICAS I · UNIDAD 4",
+      "subtitulo": "Tema 4.5 · Sistemas de ecuaciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Igualación",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "y=f(x),\\ y=g(x)\\ \\Rightarrow\\ f(x)=g(x)",
           "definicion": "Despejar la misma incógnita en ambas e igualar."
         },
         {
           "n": 2,
           "concepto": "Sustitución",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Despejar en una y sustituir en la otra."
         },
         {
           "n": 3,
           "concepto": "Reducción",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Coeficientes opuestos y sumar las ecuaciones."
         }
       ],
@@ -1386,8 +1605,9 @@
       "texto_alternativo": "Infografía de consulta: Métodos algebraicos de resolución. Conceptos: Igualación, Sustitución, Reducción.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1408,23 +1628,28 @@
       "slug_exportacion": "MAT1-U4-06-sistemas-de-ecuaciones-lineales-3-3",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
-      "acento": "#1565C0",
-      "pastel": "#E8F1FA",
       "unidad": 4,
       "unidad_titulo": "Sistemas de ecuaciones lineales",
       "tema": "4.6",
       "titulo": "Sistemas de ecuaciones lineales 3×3",
-      "pildora": "Matemáticas I · Unidad 4 · Tema 4.6",
+      "pildora": "MATEMÁTICAS I · UNIDAD 4",
+      "subtitulo": "Tema 4.6 · Sistemas de ecuaciones lineales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#1B2A47",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Sistema 3×3",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Tres ecuaciones lineales con tres incógnitas."
         },
         {
           "n": 2,
           "concepto": "Solución",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "(x,y,z)",
           "definicion": "Triple ordenado que cumple las tres.",
           "visual": "tres planos que se cortan en un punto"
@@ -1432,11 +1657,15 @@
         {
           "n": 3,
           "concepto": "Eliminación",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Reducir a un 2×2, resolver y sustituir."
         },
         {
           "n": 4,
           "concepto": "Comprobación",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Verificar el triple en las tres ecuaciones."
         }
       ],
@@ -1447,8 +1676,9 @@
       "texto_alternativo": "Infografía de consulta: Sistemas de ecuaciones lineales 3×3. Conceptos: Sistema 3×3, Solución, Eliminación, Comprobación.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,

@@ -17,7 +17,7 @@
   "asignatura": "Cibernética y Computación I",
   "codigo": "CIB1",
   "area": "Cibernética",
-  "acento": "#7B3FA0",
+  "color_materia": "#0F4C5C",
   "infografias": [
     {
       "id": "CIB1-U1-01",
@@ -28,34 +28,43 @@
       "slug_exportacion": "CIB1-U1-01-cibernetica-concepto-antecedentes-y-transdisciplina",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "La cibernética",
       "tema": "1.1",
       "titulo": "Cibernética: concepto, antecedentes y transdisciplina",
-      "pildora": "Cibernética y Computación I · Unidad 1 · Tema 1.1",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 1",
+      "subtitulo": "Tema 1.1 · La cibernética",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Cibernética",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Estudio del control y la comunicación en animales y máquinas (Wiener, 1948)."
         },
         {
           "n": 2,
           "concepto": "Retroalimentación",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "El sistema mide su resultado y corrige su siguiente acción.",
           "visual": "lazo con flecha de regreso"
         },
         {
           "n": 3,
           "concepto": "Antecedentes",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Rosenblueth, Wiener y Bigelow (1943): conducta con propósito."
         },
         {
           "n": 4,
           "concepto": "Transdisciplina",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Une biología, ingeniería, computación y ciencias sociales."
         }
       ],
@@ -66,8 +75,9 @@
       "texto_alternativo": "Infografía de consulta: Cibernética: concepto, antecedentes y transdisciplina. Conceptos: Cibernética, Retroalimentación, Antecedentes, Transdisciplina.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -88,44 +98,57 @@
       "slug_exportacion": "CIB1-U1-02-obra-de-autores-y-autoras-de-la-cibernetica",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "La cibernética",
       "tema": "1.2",
       "titulo": "Obra de autores y autoras de la cibernética",
-      "pildora": "Cibernética y Computación I · Unidad 1 · Tema 1.2",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 1",
+      "subtitulo": "Tema 1.2 · La cibernética",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Norbert Wiener",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Fundó la cibernética: control y comunicación.",
           "visual": "retrato lineal o icono"
         },
         {
           "n": 2,
           "concepto": "Arturo Rosenblueth",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Fisiólogo mexicano; conducta con propósito y retroalimentación."
         },
         {
           "n": 3,
           "concepto": "Claude Shannon",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Teoría matemática de la información; el bit."
         },
         {
           "n": 4,
           "concepto": "Ada Lovelace",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Primer algoritmo para una máquina (máquina analítica)."
         },
         {
           "n": 5,
           "concepto": "Alan Turing",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Máquina de Turing y fundamentos de la computación."
         },
         {
           "n": 6,
           "concepto": "Jean Bartik y Kathleen Booth",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Programación de ENIAC; primer lenguaje ensamblador."
         }
       ],
@@ -136,8 +159,9 @@
       "texto_alternativo": "Infografía de consulta: Obra de autores y autoras de la cibernética. Conceptos: Norbert Wiener, Arturo Rosenblueth, Claude Shannon, Ada Lovelace, Alan Turing, Jean Bartik y Kathleen Booth.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -158,39 +182,50 @@
       "slug_exportacion": "CIB1-U1-03-sistemas-concepto-elementos-ambiente-y-clasificacion",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "La cibernética",
       "tema": "1.3",
       "titulo": "Sistemas: concepto, elementos, ambiente y clasificación",
-      "pildora": "Cibernética y Computación I · Unidad 1 · Tema 1.3",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 1",
+      "subtitulo": "Tema 1.3 · La cibernética",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Sistema",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Complejo de elementos en interacción (Bertalanffy)."
         },
         {
           "n": 2,
           "concepto": "Elementos",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Componentes, relaciones, entradas, proceso, salidas y límite.",
           "visual": "bloque con entradas y salidas"
         },
         {
           "n": 3,
           "concepto": "Ambiente",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Lo que rodea al sistema y lo afecta."
         },
         {
           "n": 4,
           "concepto": "Naturales y artificiales",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Existen en la naturaleza o los hace el ser humano."
         },
         {
           "n": 5,
           "concepto": "Abiertos y cerrados",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Intercambian o no materia, energía o información con el ambiente."
         }
       ],
@@ -201,8 +236,9 @@
       "texto_alternativo": "Infografía de consulta: Sistemas: concepto, elementos, ambiente y clasificación. Conceptos: Sistema, Elementos, Ambiente, Naturales y artificiales, Abiertos y cerrados.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -223,24 +259,29 @@
       "slug_exportacion": "CIB1-U1-04-funcionamiento-y-control-de-un-sistema",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "La cibernética",
       "tema": "1.4",
       "titulo": "Funcionamiento y control de un sistema",
-      "pildora": "Cibernética y Computación I · Unidad 1 · Tema 1.4",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 1",
+      "subtitulo": "Tema 1.4 · La cibernética",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Lazo abierto",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "La acción no depende de la salida. Ej.: tostador.",
           "visual": "diagrama de bloques en línea"
         },
         {
           "n": 2,
           "concepto": "Lazo cerrado",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "error=\\text{referencia}-\\text{salida}",
           "definicion": "Un sensor mide la salida y se corrige el error.",
           "visual": "diagrama de bloques con lazo"
@@ -248,11 +289,15 @@
         {
           "n": 3,
           "concepto": "Retroalimentación negativa",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Se opone al error y estabiliza."
         },
         {
           "n": 4,
           "concepto": "Retroalimentación positiva",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Refuerza el cambio y lo amplifica."
         }
       ],
@@ -263,8 +308,9 @@
       "texto_alternativo": "Infografía de consulta: Funcionamiento y control de un sistema. Conceptos: Lazo abierto, Lazo cerrado, Retroalimentación negativa, Retroalimentación positiva.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -285,34 +331,43 @@
       "slug_exportacion": "CIB1-U1-05-sustentabilidad",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "La cibernética",
       "tema": "1.5",
       "titulo": "Sustentabilidad",
-      "pildora": "Cibernética y Computación I · Unidad 1 · Tema 1.5",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 1",
+      "subtitulo": "Tema 1.5 · La cibernética",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Sustentabilidad",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Satisfacer necesidades presentes sin comprometer las futuras (Brundtland, 1987)."
         },
         {
           "n": 2,
           "concepto": "Sistema socioambiental",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Sociedad y naturaleza acopladas.",
           "visual": "dos círculos interconectados"
         },
         {
           "n": 3,
           "concepto": "Consumo responsable",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Elegir y usar recursos reduciendo el impacto."
         },
         {
           "n": 4,
           "concepto": "Crisis socioambiental",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Deterioro ambiental con efectos sociales; se mitiga con prácticas."
         }
       ],
@@ -323,8 +378,9 @@
       "texto_alternativo": "Infografía de consulta: Sustentabilidad. Conceptos: Sustentabilidad, Sistema socioambiental, Consumo responsable, Crisis socioambiental.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -345,43 +401,56 @@
       "slug_exportacion": "CIB1-U1-06-modelos-de-sistemas",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "La cibernética",
       "tema": "1.6",
       "titulo": "Modelos de sistemas",
-      "pildora": "Cibernética y Computación I · Unidad 1 · Tema 1.6",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 1",
+      "subtitulo": "Tema 1.6 · La cibernética",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Modelo",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Representación simplificada de un sistema."
         },
         {
           "n": 2,
           "concepto": "Naturales y artificiales",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Según su origen."
         },
         {
           "n": 3,
           "concepto": "Analógicos y digitales",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Valores continuos o discretos."
         },
         {
           "n": 4,
           "concepto": "Matemáticos",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Ecuaciones que relacionan variables."
         },
         {
           "n": 5,
           "concepto": "Conceptuales",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Diagramas de ideas y relaciones."
         },
         {
           "n": 6,
           "concepto": "Entrada, proceso y salida",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "E\\to P\\to S",
           "definicion": "Elementos para modelar.",
           "visual": "bloque E → P → S"
@@ -394,8 +463,9 @@
       "texto_alternativo": "Infografía de consulta: Modelos de sistemas. Conceptos: Modelo, Naturales y artificiales, Analógicos y digitales, Matemáticos, Conceptuales, Entrada, proceso y salida.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -416,33 +486,42 @@
       "slug_exportacion": "CIB1-U1-07-desarrollo-de-un-modelo-de-un-sistema",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 1,
       "unidad_titulo": "La cibernética",
       "tema": "1.7",
       "titulo": "Desarrollo de un modelo de un sistema",
-      "pildora": "Cibernética y Computación I · Unidad 1 · Tema 1.7",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 1",
+      "subtitulo": "Tema 1.7 · La cibernética",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "1. Definir",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Sistema y pregunta que responde el modelo."
         },
         {
           "n": 2,
           "concepto": "2. Identificar",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Entradas, salidas, proceso, ambiente y límites."
         },
         {
           "n": 3,
           "concepto": "3. Relacionar",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Qué variable depende de cuál."
         },
         {
           "n": 4,
           "concepto": "4. Representar y validar",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Diagrama o ecuación; comparar con la realidad."
         }
       ],
@@ -453,8 +532,9 @@
       "texto_alternativo": "Infografía de consulta: Desarrollo de un modelo de un sistema. Conceptos: 1. Definir, 2. Identificar, 3. Relacionar, 4. Representar y validar.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -475,18 +555,21 @@
       "slug_exportacion": "CIB1-U2-01-sistemas-de-numeracion-y-conversiones",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.1",
       "titulo": "Sistemas de numeración y conversiones",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.1",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.1 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Sistema posicional",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "N=\\sum d_k\\,b^k",
           "definicion": "Cada posición vale una potencia de la base.",
           "visual": "tabla de pesos 2³ 2² 2¹ 2⁰"
@@ -494,24 +577,32 @@
         {
           "n": 2,
           "concepto": "Bases",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "2,\\ 8,\\ 10,\\ 16",
           "definicion": "Binario, octal, decimal y hexadecimal."
         },
         {
           "n": 3,
           "concepto": "Base b → decimal",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "1011_2=11_{10}",
           "definicion": "Suma de dígito por peso."
         },
         {
           "n": 4,
           "concepto": "Decimal → base b",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Divisiones sucesivas; residuos de abajo hacia arriba.",
           "visual": "escalera de divisiones"
         },
         {
           "n": 5,
           "concepto": "Binario ↔ octal/hex",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Grupos de 3 bits (octal) o 4 bits (hex)."
         }
       ],
@@ -522,8 +613,9 @@
       "texto_alternativo": "Infografía de consulta: Sistemas de numeración y conversiones. Conceptos: Sistema posicional, Bases, Base b → decimal, Decimal → base b, Binario ↔ octal/hex.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -544,42 +636,53 @@
       "slug_exportacion": "CIB1-U2-02-tipos-de-datos-primitivos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.2",
       "titulo": "Tipos de datos primitivos",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.2",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.2 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Bit y byte",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "1\\ \\text{byte}=8\\ \\text{bits}",
           "definicion": "Con n bits hay 2ⁿ combinaciones."
         },
         {
           "n": 2,
           "concepto": "Entero sin signo",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "0\\ \\text{a}\\ 2^n-1",
           "definicion": "Todos los bits son magnitud."
         },
         {
           "n": 3,
           "concepto": "Entero con signo",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "-2^{n-1}\\ \\text{a}\\ 2^{n-1}-1",
           "definicion": "Complemento a dos."
         },
         {
           "n": 4,
           "concepto": "Punto flotante",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Signo, exponente y mantisa (IEEE 754).",
           "visual": "32 bits divididos 1-8-23"
         },
         {
           "n": 5,
           "concepto": "Carácter y booleano",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Código numérico de un símbolo; verdadero o falso."
         }
       ],
@@ -590,8 +693,9 @@
       "texto_alternativo": "Infografía de consulta: Tipos de datos primitivos. Conceptos: Bit y byte, Entero sin signo, Entero con signo, Punto flotante, Carácter y booleano.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -612,35 +716,44 @@
       "slug_exportacion": "CIB1-U2-03-aritmetica-del-sistema-binario",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.3",
       "titulo": "Aritmética del sistema binario",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.3",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.3 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Suma",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "1+1=10_2",
           "definicion": "Si la columna da 2 o 3, se lleva 1."
         },
         {
           "n": 2,
           "concepto": "Resta",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "A-B=A+\\overline{B}+1",
           "definicion": "Con préstamos o complemento a dos."
         },
         {
           "n": 3,
           "concepto": "Multiplicación",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Productos parciales: 0 o el multiplicando desplazado."
         },
         {
           "n": 4,
           "concepto": "División",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "D=d\\cdot c+r",
           "definicion": "División larga bit a bit."
         }
@@ -652,8 +765,9 @@
       "texto_alternativo": "Infografía de consulta: Aritmética del sistema binario. Conceptos: Suma, Resta, Multiplicación, División.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -674,35 +788,44 @@
       "slug_exportacion": "CIB1-U2-04-operaciones-en-octal-y-hexadecimal",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.4",
       "titulo": "Operaciones en octal y hexadecimal",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.4",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.4 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Regla en base b",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Si la columna llega a b, se resta b y se lleva 1."
         },
         {
           "n": 2,
           "concepto": "Octal",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "7_8+1_8=10_8",
           "definicion": "Equivale a grupos de 3 bits."
         },
         {
           "n": 3,
           "concepto": "Hexadecimal",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "F_{16}+1_{16}=10_{16}",
           "definicion": "Equivale a grupos de 4 bits."
         },
         {
           "n": 4,
           "concepto": "Dígitos hex",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "A=10,\\ \\dots,\\ F=15",
           "definicion": ""
         }
@@ -714,8 +837,9 @@
       "texto_alternativo": "Infografía de consulta: Operaciones en octal y hexadecimal. Conceptos: Regla en base b, Octal, Hexadecimal, Dígitos hex.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -736,18 +860,21 @@
       "slug_exportacion": "CIB1-U2-05-variable-booleana",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.5",
       "titulo": "Variable booleana",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.5",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.5 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Variable booleana",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "A\\in\\{0,1\\}",
           "definicion": "Solo toma dos valores.",
           "visual": "interruptor 0/1"
@@ -755,17 +882,23 @@
         {
           "n": 2,
           "concepto": "Dos estados",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Mutuamente excluyentes: falso/verdadero, apagado/encendido."
         },
         {
           "n": 3,
           "concepto": "Operaciones",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\overline{A},\\ A\\cdot B,\\ A+B",
           "definicion": "NOT, AND y OR."
         },
         {
           "n": 4,
           "concepto": "Combinaciones",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "2^n",
           "definicion": "Con n variables."
         }
@@ -777,8 +910,9 @@
       "texto_alternativo": "Infografía de consulta: Variable booleana. Conceptos: Variable booleana, Dos estados, Operaciones, Combinaciones.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -799,18 +933,21 @@
       "slug_exportacion": "CIB1-U2-06-operaciones-basicas-del-algebra-de-boole",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.6",
       "titulo": "Operaciones básicas del álgebra de Boole",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.6",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.6 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "NOT",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\overline{0}=1,\\ \\overline{1}=0",
           "definicion": "Complemento.",
           "visual": "símbolo de compuerta NOT"
@@ -818,6 +955,8 @@
         {
           "n": 2,
           "concepto": "AND",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "A\\cdot B=1\\iff A=B=1",
           "definicion": "Producto lógico.",
           "visual": "símbolo de compuerta AND"
@@ -825,6 +964,8 @@
         {
           "n": 3,
           "concepto": "OR",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "A+B=0\\iff A=B=0",
           "definicion": "Suma lógica.",
           "visual": "símbolo de compuerta OR"
@@ -837,8 +978,9 @@
       "texto_alternativo": "Infografía de consulta: Operaciones básicas del álgebra de Boole. Conceptos: NOT, AND, OR.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -859,30 +1001,37 @@
       "slug_exportacion": "CIB1-U2-07-funcion-booleana-y-tablas-de-verdad",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.7",
       "titulo": "Función booleana y tablas de verdad",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.7",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.7 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Función booleana",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "F(A,B,C)",
           "definicion": "Asigna 0 o 1 a cada combinación de entradas."
         },
         {
           "n": 2,
           "concepto": "Expresión algebraica",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "F=\\overline{A}B+C",
           "definicion": "Con NOT, AND y OR."
         },
         {
           "n": 3,
           "concepto": "Tabla de verdad",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "2^n\\ \\text{filas}",
           "definicion": "Todas las combinaciones en orden binario.",
           "visual": "tabla de 3 variables"
@@ -890,6 +1039,8 @@
         {
           "n": 4,
           "concepto": "Jerarquía",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\text{NOT}\\to\\text{AND}\\to\\text{OR}",
           "definicion": "Orden para evaluar."
         }
@@ -901,8 +1052,9 @@
       "texto_alternativo": "Infografía de consulta: Función booleana y tablas de verdad. Conceptos: Función booleana, Expresión algebraica, Tabla de verdad, Jerarquía.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -923,34 +1075,43 @@
       "slug_exportacion": "CIB1-U2-08-modelo-de-caja-negra",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.8",
       "titulo": "Modelo de caja negra",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.8",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.8 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Caja negra",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Se estudia por lo que entra y sale, no por dentro.",
           "visual": "caja con flechas de entrada y salida"
         },
         {
           "n": 2,
           "concepto": "1. Entradas y salidas",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Identificarlas en el problema."
         },
         {
           "n": 3,
           "concepto": "2. Variables",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Asignar letra y significado de 0 y 1."
         },
         {
           "n": 4,
           "concepto": "3. Tabla y función",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Llenar la tabla y obtener F."
         }
       ],
@@ -961,8 +1122,9 @@
       "texto_alternativo": "Infografía de consulta: Modelo de caja negra. Conceptos: Caja negra, 1. Entradas y salidas, 2. Variables, 3. Tabla y función.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -983,29 +1145,36 @@
       "slug_exportacion": "CIB1-U2-09-suma-de-productos-minterminos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.9",
       "titulo": "Suma de productos (mintérminos)",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.9",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.9 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Mintérmino",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "m_5=A\\overline{B}C",
           "definicion": "Producto con todas las variables, normal o negada."
         },
         {
           "n": 2,
           "concepto": "Regla",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Variable 1 va normal; variable 0 va negada."
         },
         {
           "n": 3,
           "concepto": "Suma de productos",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "F=\\sum m(1,3,5)",
           "definicion": "OR de los mintérminos donde F = 1.",
           "visual": "tabla con filas F = 1 resaltadas"
@@ -1018,8 +1187,9 @@
       "texto_alternativo": "Infografía de consulta: Suma de productos (mintérminos). Conceptos: Mintérmino, Regla, Suma de productos.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1040,41 +1210,52 @@
       "slug_exportacion": "CIB1-U2-10-simplificacion-de-funciones-booleanas",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.10",
       "titulo": "Simplificación de funciones booleanas",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.10",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.10 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Simplificar",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Expresión equivalente con menos términos y literales."
         },
         {
           "n": 2,
           "concepto": "Complemento",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "X+\\overline{X}=1,\\quad X\\cdot\\overline{X}=0",
           "definicion": ""
         },
         {
           "n": 3,
           "concepto": "Idempotencia",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "X+X=X",
           "definicion": ""
         },
         {
           "n": 4,
           "concepto": "Absorción",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "X+XY=X",
           "definicion": ""
         },
         {
           "n": 5,
           "concepto": "Distributiva",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "XY+X\\overline{Y}=X(Y+\\overline{Y})=X",
           "definicion": "Sacar factor común."
         }
@@ -1086,8 +1267,9 @@
       "texto_alternativo": "Infografía de consulta: Simplificación de funciones booleanas. Conceptos: Simplificar, Complemento, Idempotencia, Absorción, Distributiva.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1108,36 +1290,45 @@
       "slug_exportacion": "CIB1-U2-11-mapas-de-karnaugh",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.11",
       "titulo": "Mapas de Karnaugh",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.11",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.11 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Mapa de Karnaugh",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Tabla de verdad en cuadrícula con código Gray.",
           "visual": "mapa 4×4 con grupos"
         },
         {
           "n": 2,
           "concepto": "Código Gray",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "00,\\ 01,\\ 11,\\ 10",
           "definicion": "Celdas vecinas difieren en un bit."
         },
         {
           "n": 3,
           "concepto": "Grupos",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "1,\\ 2,\\ 4,\\ 8,\\ 16",
           "definicion": "Rectángulos de unos, lo más grandes posible."
         },
         {
           "n": 4,
           "concepto": "Resultado",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Cada grupo es un término simplificado."
         }
       ],
@@ -1148,8 +1339,9 @@
       "texto_alternativo": "Infografía de consulta: Mapas de Karnaugh. Conceptos: Mapa de Karnaugh, Código Gray, Grupos, Resultado.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1170,39 +1362,50 @@
       "slug_exportacion": "CIB1-U2-12-implementacion-de-circuitos-digitales",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.12",
       "titulo": "Implementación de circuitos digitales",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.12",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.12 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Circuito eléctrico",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Camino cerrado de la fuente (5 V) a tierra."
         },
         {
           "n": 2,
           "concepto": "Interruptor",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Da el valor 0 o 1 de cada entrada."
         },
         {
           "n": 3,
           "concepto": "Compuerta lógica",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Circuito integrado que realiza NOT, AND u OR.",
           "visual": "chip 74LS08"
         },
         {
           "n": 4,
           "concepto": "Cables, resistencias y LEDs",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Conectan, limitan corriente y muestran la salida."
         },
         {
           "n": 5,
           "concepto": "Circuito lógico",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Compuertas conectadas que implementan F."
         }
       ],
@@ -1213,8 +1416,9 @@
       "texto_alternativo": "Infografía de consulta: Implementación de circuitos digitales. Conceptos: Circuito eléctrico, Interruptor, Compuerta lógica, Cables, resistencias y LEDs, Circuito lógico.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1235,18 +1439,21 @@
       "slug_exportacion": "CIB1-U2-13-construccion-o-simulacion-del-circuito-logico",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.13",
       "titulo": "Construcción o simulación del circuito lógico",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.13",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.13 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Semisumador",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "S=A\\oplus B,\\quad C=A\\cdot B",
           "definicion": "Suma dos bits.",
           "visual": "diagrama XOR + AND"
@@ -1254,18 +1461,24 @@
         {
           "n": 2,
           "concepto": "Sumador completo",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "S=A\\oplus B\\oplus C_{in},\\quad C_{out}=AB+C_{in}(A\\oplus B)",
           "definicion": "Suma tres bits."
         },
         {
           "n": 3,
           "concepto": "Semirrestador",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "D=A\\oplus B,\\quad B_{out}=\\overline{A}B",
           "definicion": "Resta dos bits."
         },
         {
           "n": 4,
           "concepto": "Protoboard",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Placa para armar y probar el circuito."
         }
       ],
@@ -1276,8 +1489,9 @@
       "texto_alternativo": "Infografía de consulta: Construcción o simulación del circuito lógico. Conceptos: Semisumador, Sumador completo, Semirrestador, Protoboard.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1298,34 +1512,43 @@
       "slug_exportacion": "CIB1-U2-14-circuitos-complejos-a-partir-de-circuitos-simples",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.14",
       "titulo": "Circuitos complejos a partir de circuitos simples",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.14",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.14 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Bloques",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Circuitos probados que se reutilizan."
         },
         {
           "n": 2,
           "concepto": "Sumador completo",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Dos semisumadores y una OR."
         },
         {
           "n": 3,
           "concepto": "Sumador de n bits",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "n sumadores completos en cadena.",
           "visual": "cadena de 4 sumadores"
         },
         {
           "n": 4,
           "concepto": "Restador",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "A-B=A+\\overline{B}+1",
           "definicion": "Mismo sumador con XOR de control."
         }
@@ -1337,8 +1560,9 @@
       "texto_alternativo": "Infografía de consulta: Circuitos complejos a partir de circuitos simples. Conceptos: Bloques, Sumador completo, Sumador de n bits, Restador.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1359,41 +1583,52 @@
       "slug_exportacion": "CIB1-U2-15-expresiones-booleanas-y-proposiciones-logicas",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 2,
       "unidad_titulo": "Representación de información en sistema binario y álgebra de Boole",
       "tema": "2.15",
       "titulo": "Expresiones booleanas y proposiciones lógicas",
-      "pildora": "Cibernética y Computación I · Unidad 2 · Tema 2.15",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 2",
+      "subtitulo": "Tema 2.15 · Representación de información en sistema binario y álgebra de Boole",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Proposición",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Enunciado verdadero o falso, no ambos."
         },
         {
           "n": 2,
           "concepto": "Negación",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\neg p\\ \\leftrightarrow\\ \\overline{A}",
           "definicion": ""
         },
         {
           "n": 3,
           "concepto": "Conjunción",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "p\\wedge q\\ \\leftrightarrow\\ A\\cdot B",
           "definicion": ""
         },
         {
           "n": 4,
           "concepto": "Disyunción",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "p\\vee q\\ \\leftrightarrow\\ A+B",
           "definicion": ""
         },
         {
           "n": 5,
           "concepto": "En código",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "if (edad >= 18 && credencial)",
           "definicion": "La decisión usa una expresión booleana."
         }
@@ -1405,8 +1640,9 @@
       "texto_alternativo": "Infografía de consulta: Expresiones booleanas y proposiciones lógicas. Conceptos: Proposición, Negación, Conjunción, Disyunción, En código.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1427,44 +1663,57 @@
       "slug_exportacion": "CIB1-U3-01-el-problema-elementos-y-tipos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.1",
       "titulo": "El problema: elementos y tipos",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.1",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.1 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Problema",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Estado inicial, meta y camino desconocido."
         },
         {
           "n": 2,
           "concepto": "Entrada, proceso, salida",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Datos, transformación y resultado.",
           "visual": "bloque E → P → S"
         },
         {
           "n": 3,
           "concepto": "Determinístico y probabilístico",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Resultado siempre igual o con azar."
         },
         {
           "n": 4,
           "concepto": "Secuencial",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Pasos uno tras otro."
         },
         {
           "n": 5,
           "concepto": "Condicional",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "El camino depende de una condición."
         },
         {
           "n": 6,
           "concepto": "Cíclico",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Pasos que se repiten."
         }
       ],
@@ -1475,8 +1724,9 @@
       "texto_alternativo": "Infografía de consulta: El problema: elementos y tipos. Conceptos: Problema, Entrada, proceso, salida, Determinístico y probabilístico, Secuencial, Condicional, Cíclico.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1497,43 +1747,56 @@
       "slug_exportacion": "CIB1-U3-02-etapas-de-la-metodologia-de-solucion-de-problemas",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.2",
       "titulo": "Etapas de la metodología de solución de problemas",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.2",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.2 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Planteamiento",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Qué se pide."
         },
         {
           "n": 2,
           "concepto": "Análisis",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Entradas, salidas y restricciones."
         },
         {
           "n": 3,
           "concepto": "Diseño",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Estrategia de solución."
         },
         {
           "n": 4,
           "concepto": "Algoritmo",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Pasos ordenados."
         },
         {
           "n": 5,
           "concepto": "Pseudocódigo y diagrama",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Representaciones del algoritmo."
         },
         {
           "n": 6,
           "concepto": "Prueba de escritorio",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Ejecución manual con datos conocidos.",
           "visual": "tabla de seguimiento"
         }
@@ -1545,8 +1808,9 @@
       "texto_alternativo": "Infografía de consulta: Etapas de la metodología de solución de problemas. Conceptos: Planteamiento, Análisis, Diseño, Algoritmo, Pseudocódigo y diagrama, Prueba de escritorio.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1567,34 +1831,43 @@
       "slug_exportacion": "CIB1-U3-03-algoritmo-diagrama-de-flujo-y-pseudocodigo-secuenciales",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.3",
       "titulo": "Algoritmo, diagrama de flujo y pseudocódigo (secuenciales)",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.3",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.3 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Algoritmo",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Instrucciones finitas, ordenadas y precisas."
         },
         {
           "n": 2,
           "concepto": "Propiedades",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Finitud, definición, entrada, salida y efectividad."
         },
         {
           "n": 3,
           "concepto": "Diagrama de flujo",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Símbolos normalizados unidos por flechas (ISO 5807).",
           "visual": "símbolos inicio, proceso, decisión, E/S"
         },
         {
           "n": 4,
           "concepto": "Pseudocódigo",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Leer b, h\\nA <- b*h/2\\nEscribir A",
           "definicion": "Lenguaje intermedio con palabras reservadas."
         }
@@ -1606,8 +1879,9 @@
       "texto_alternativo": "Infografía de consulta: Algoritmo, diagrama de flujo y pseudocódigo (secuenciales). Conceptos: Algoritmo, Propiedades, Diagrama de flujo, Pseudocódigo.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1628,36 +1902,45 @@
       "slug_exportacion": "CIB1-U3-04-expresiones-y-operadores-relacionales-y-logicos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.4",
       "titulo": "Expresiones y operadores relacionales y lógicos",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.4",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.4 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Relacionales",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "<  <=  >  >=  ==  !=",
           "definicion": "Comparan y dan verdadero o falso."
         },
         {
           "n": 2,
           "concepto": "Lógicos",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "!  &&  ||",
           "definicion": "NOT, AND y OR."
         },
         {
           "n": 3,
           "concepto": "Jerarquía",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "!  →  &&  →  ||",
           "definicion": "Orden de evaluación."
         },
         {
           "n": 4,
           "concepto": "Cortocircuito",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "&& y || dejan de evaluar si ya se decide."
         }
       ],
@@ -1668,8 +1951,9 @@
       "texto_alternativo": "Infografía de consulta: Expresiones y operadores relacionales y lógicos. Conceptos: Relacionales, Lógicos, Jerarquía, Cortocircuito.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1690,18 +1974,21 @@
       "slug_exportacion": "CIB1-U3-05-algoritmos-para-problemas-condicionales",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.5",
       "titulo": "Algoritmos para problemas condicionales",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.5",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.5 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Condicional simple",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Si c Entonces ... FinSi",
           "definicion": "Actúa solo si c es verdadera.",
           "visual": "rombo con una rama"
@@ -1709,6 +1996,8 @@
         {
           "n": 2,
           "concepto": "Condicional doble",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Si c Entonces ... SiNo ... FinSi",
           "definicion": "Dos caminos excluyentes.",
           "visual": "rombo con dos ramas"
@@ -1716,11 +2005,15 @@
         {
           "n": 3,
           "concepto": "Anidadas",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Decisión dentro de otra; para rangos."
         },
         {
           "n": 4,
           "concepto": "Múltiple",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Segun op Hacer ... De Otro Modo",
           "definicion": "Elige el caso que coincide."
         }
@@ -1732,8 +2025,9 @@
       "texto_alternativo": "Infografía de consulta: Algoritmos para problemas condicionales. Conceptos: Condicional simple, Condicional doble, Anidadas, Múltiple.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1754,41 +2048,52 @@
       "slug_exportacion": "CIB1-U3-06-estructuras-de-control-repetitivas-algoritmos-ciclicos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.6",
       "titulo": "Estructuras de control repetitivas (algoritmos cíclicos)",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.6",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.6 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Componentes",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Valor inicial, condición, cuerpo y modificación.",
           "visual": "ciclo con 4 partes numeradas"
         },
         {
           "n": 2,
           "concepto": "Contador",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "c\\leftarrow c+1",
           "definicion": "Aumenta una cantidad fija."
         },
         {
           "n": 3,
           "concepto": "Acumulador",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "s\\leftarrow s+x",
           "definicion": "Suma cantidades variables."
         },
         {
           "n": 4,
           "concepto": "Bandera",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Variable lógica que recuerda si algo ocurrió."
         },
         {
           "n": 5,
           "concepto": "Mientras y Para",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Repiten mientras se cumpla la condición."
         }
       ],
@@ -1799,8 +2104,9 @@
       "texto_alternativo": "Infografía de consulta: Estructuras de control repetitivas (algoritmos cíclicos). Conceptos: Componentes, Contador, Acumulador, Bandera, Mientras y Para.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1821,39 +2127,50 @@
       "slug_exportacion": "CIB1-U3-07-lenguajes-de-programacion-y-lenguaje-java",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.7",
       "titulo": "Lenguajes de programación y lenguaje Java",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.7",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.7 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Lenguaje de programación",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Notación formal con léxico y sintaxis."
         },
         {
           "n": 2,
           "concepto": "Paradigmas",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Imperativo, orientado a objetos, funcional, lógico."
         },
         {
           "n": 3,
           "concepto": "Código fuente, objeto y máquina",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Texto, traducción y binario ejecutable.",
           "visual": "Hola.java → Hola.class → JVM"
         },
         {
           "n": 4,
           "concepto": "Compilador e intérprete",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Traduce todo antes, o ejecuta línea por línea."
         },
         {
           "n": 5,
           "concepto": "Requerimientos",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Funcionales: qué hace. No funcionales: cómo."
         }
       ],
@@ -1864,8 +2181,9 @@
       "texto_alternativo": "Infografía de consulta: Lenguajes de programación y lenguaje Java. Conceptos: Lenguaje de programación, Paradigmas, Código fuente, objeto y máquina, Compilador e intérprete, Requerimientos.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1886,39 +2204,50 @@
       "slug_exportacion": "CIB1-U3-08-entorno-de-desarrollo-de-java",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.8",
       "titulo": "Entorno de desarrollo de Java",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.8",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.8 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "JDK",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Kit: compilador javac, java, bibliotecas y JVM."
         },
         {
           "n": 2,
           "concepto": "JVM",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Ejecuta el bytecode .class en cada sistema."
         },
         {
           "n": 3,
           "concepto": "IDE",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Editor, compilación y depuración juntos."
         },
         {
           "n": 4,
           "concepto": "Pasos",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "javac Hola.java  →  java Hola",
           "definicion": "Escribir, compilar y ejecutar."
         },
         {
           "n": 5,
           "concepto": "Salida",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "System.out.println(\"Hola\");",
           "definicion": "Muestra texto y salta de línea."
         }
@@ -1930,8 +2259,9 @@
       "texto_alternativo": "Infografía de consulta: Entorno de desarrollo de Java. Conceptos: JDK, JVM, IDE, Pasos, Salida.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -1952,36 +2282,45 @@
       "slug_exportacion": "CIB1-U3-09-expresiones-y-operadores-aritmeticos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.9",
       "titulo": "Expresiones y operadores aritméticos",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.9",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.9 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Asignación",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "x = x + 1;",
           "definicion": "Guarda el resultado de la derecha en la variable."
         },
         {
           "n": 2,
           "concepto": "Operadores",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "+  -  *  /  %",
           "definicion": "% da el residuo de la división."
         },
         {
           "n": 3,
           "concepto": "Jerarquía",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "( )  →  * / %  →  + -",
           "definicion": "Iguales: de izquierda a derecha."
         },
         {
           "n": 4,
           "concepto": "Clase Math",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Math.sqrt(x)  Math.pow(a,b)",
           "definicion": "Funciones aritméticas básicas."
         }
@@ -1993,8 +2332,9 @@
       "texto_alternativo": "Infografía de consulta: Expresiones y operadores aritméticos. Conceptos: Asignación, Operadores, Jerarquía, Clase Math.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -2015,42 +2355,53 @@
       "slug_exportacion": "CIB1-U3-10-entrada-de-datos-con-scanner",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.10",
       "titulo": "Entrada de datos con Scanner",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.10",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.10 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Scanner",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "Scanner sc = new Scanner(System.in);",
           "definicion": "Lee datos del teclado."
         },
         {
           "n": 2,
           "concepto": "Importar",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "import java.util.Scanner;",
           "definicion": ""
         },
         {
           "n": 3,
           "concepto": "Métodos",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "nextInt()  nextDouble()  next()  nextLine()",
           "definicion": "Leen según el tipo."
         },
         {
           "n": 4,
           "concepto": "Enteros",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "byte  short  int  long",
           "definicion": "Tipos primitivos enteros."
         },
         {
           "n": 5,
           "concepto": "Otros primitivos",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "float  double  char  boolean",
           "definicion": ""
         }
@@ -2062,8 +2413,9 @@
       "texto_alternativo": "Infografía de consulta: Entrada de datos con Scanner. Conceptos: Scanner, Importar, Métodos, Enteros, Otros primitivos.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -2084,35 +2436,44 @@
       "slug_exportacion": "CIB1-U3-11-sentencias-condicionales-en-java",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.11",
       "titulo": "Sentencias condicionales en Java",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.11",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.11 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "if",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "if (c) { ... }",
           "definicion": "Condicional simple."
         },
         {
           "n": 2,
           "concepto": "if-else",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "if (c) { ... } else { ... }",
           "definicion": "Condicional doble."
         },
         {
           "n": 3,
           "concepto": "if-else-if",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Anidadas para rangos."
         },
         {
           "n": 4,
           "concepto": "switch",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "switch (op) { case 1: ... break; default: ... }",
           "definicion": "Sin break, sigue al siguiente caso."
         }
@@ -2124,8 +2485,9 @@
       "texto_alternativo": "Infografía de consulta: Sentencias condicionales en Java. Conceptos: if, if-else, if-else-if, switch.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -2146,36 +2508,45 @@
       "slug_exportacion": "CIB1-U3-12-estructuras-de-control-de-ciclo-en-java",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
-      "acento": "#7B3FA0",
-      "pastel": "#F3E8FF",
       "unidad": 3,
       "unidad_titulo": "Metodología de solución de problemas e Introducción a la programación en Java",
       "tema": "3.12",
       "titulo": "Estructuras de control de ciclo en Java",
-      "pildora": "Cibernética y Computación I · Unidad 3 · Tema 3.12",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · UNIDAD 3",
+      "subtitulo": "Tema 3.12 · Metodología de solución de problemas e Introducción a la programación en Java",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "for",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "for (int i = 1; i <= n; i++) { ... }",
           "definicion": "Inicio, condición y actualización en una línea."
         },
         {
           "n": 2,
           "concepto": "while",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "while (c) { ... }",
           "definicion": "Evalúa antes de cada vuelta."
         },
         {
           "n": 3,
           "concepto": "do-while",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "codigo": "do { ... } while (c);",
           "definicion": "Se ejecuta al menos una vez."
         },
         {
           "n": 4,
           "concepto": "Ciclo infinito",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Ocurre si la condición nunca se vuelve falsa."
         }
       ],
@@ -2186,8 +2557,9 @@
       "texto_alternativo": "Infografía de consulta: Estructuras de control de ciclo en Java. Conceptos: for, while, do-while, Ciclo infinito.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,

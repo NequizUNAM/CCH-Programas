@@ -17,7 +17,7 @@
   "asignatura": "Estadística y Probabilidad II",
   "codigo": "EST2",
   "area": "Estadística",
-  "acento": "#1B7A3E",
+  "color_materia": "#3730A3",
   "infografias": [
     {
       "id": "EST2-U1-01",
@@ -28,24 +28,29 @@
       "slug_exportacion": "EST2-U1-01-variables-aleatorias-discretas-y-sus-distribuciones",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
-      "acento": "#1B7A3E",
-      "pastel": "#E8F6EF",
       "unidad": 1,
       "unidad_titulo": "Modelos de probabilidad y sus aplicaciones",
       "tema": "1.1",
       "titulo": "Variables aleatorias discretas y sus distribuciones de probabilidad",
-      "pildora": "Estadística y Probabilidad II · Unidad 1 · Tema 1.1",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · UNIDAD 1",
+      "subtitulo": "Tema 1.1 · Modelos de probabilidad y sus aplicaciones",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
       "layout": "3 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Variable aleatoria",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "X",
           "definicion": "Asigna un número a cada resultado."
         },
         {
           "n": 2,
           "concepto": "FDP",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "P(X=x),\\quad \\sum P(X=x)=1",
           "definicion": "Probabilidad de cada valor.",
           "visual": "barras de FDP"
@@ -53,24 +58,32 @@
         {
           "n": 3,
           "concepto": "Acumulada",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "F(x)=P(X\\le x)",
           "definicion": ""
         },
         {
           "n": 4,
           "concepto": "Esperanza",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\mu=E(X)=\\sum x\\,P(x)",
           "definicion": "Valor promedio a la larga."
         },
         {
           "n": 5,
           "concepto": "Varianza",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\sigma^2=\\sum (x-\\mu)^2P(x)",
           "definicion": ""
         },
         {
           "n": 6,
           "concepto": "Desviación estándar",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\sigma=\\sqrt{\\sigma^2}",
           "definicion": ""
         }
@@ -82,8 +95,9 @@
       "texto_alternativo": "Infografía de consulta: Variables aleatorias discretas y sus distribuciones de probabilidad. Conceptos: Variable aleatoria, FDP, Acumulada, Esperanza, Varianza, Desviación estándar.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -104,29 +118,36 @@
       "slug_exportacion": "EST2-U1-02-distribucion-binomial",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
-      "acento": "#1B7A3E",
-      "pastel": "#E8F6EF",
       "unidad": 1,
       "unidad_titulo": "Modelos de probabilidad y sus aplicaciones",
       "tema": "1.2",
       "titulo": "Distribución binomial",
-      "pildora": "Estadística y Probabilidad II · Unidad 1 · Tema 1.2",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · UNIDAD 1",
+      "subtitulo": "Tema 1.2 · Modelos de probabilidad y sus aplicaciones",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Ensayo Bernoulli",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "p+q=1",
           "definicion": "Dos resultados: éxito (p) o fracaso (q)."
         },
         {
           "n": 2,
           "concepto": "Experimento binomial",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "n ensayos independientes con la misma p."
         },
         {
           "n": 3,
           "concepto": "Función binomial",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "P(X=x)=\\binom{n}{x}p^xq^{n-x}",
           "definicion": "Probabilidad de x éxitos.",
           "visual": "barras binomiales"
@@ -134,12 +155,16 @@
         {
           "n": 4,
           "concepto": "Esperanza",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\mu=np",
           "definicion": ""
         },
         {
           "n": 5,
           "concepto": "Desviación estándar",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\sigma=\\sqrt{npq}",
           "definicion": ""
         }
@@ -151,8 +176,9 @@
       "texto_alternativo": "Infografía de consulta: Distribución binomial. Conceptos: Ensayo Bernoulli, Experimento binomial, Función binomial, Esperanza, Desviación estándar.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -173,29 +199,36 @@
       "slug_exportacion": "EST2-U1-03-variables-aleatorias-continuas-y-sus-funciones-de-densidad",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
-      "acento": "#1B7A3E",
-      "pastel": "#E8F6EF",
       "unidad": 1,
       "unidad_titulo": "Modelos de probabilidad y sus aplicaciones",
       "tema": "1.3",
       "titulo": "Variables aleatorias continuas y sus funciones de densidad",
-      "pildora": "Estadística y Probabilidad II · Unidad 1 · Tema 1.3",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · UNIDAD 1",
+      "subtitulo": "Tema 1.3 · Modelos de probabilidad y sus aplicaciones",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
       "layout": "4 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Variable continua",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Toma cualquier valor en un intervalo."
         },
         {
           "n": 2,
           "concepto": "Función de densidad",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "f(x)\\ge0,\\quad \\text{área total}=1",
           "definicion": "Curva que describe la distribución."
         },
         {
           "n": 3,
           "concepto": "Probabilidad como área",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "P(a\\le X\\le b)=\\text{área bajo }f",
           "definicion": "",
           "visual": "curva con área sombreada"
@@ -203,6 +236,8 @@
         {
           "n": 4,
           "concepto": "Un solo valor",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "P(X=a)=0",
           "definicion": "En continuas solo hay áreas."
         }
@@ -214,8 +249,9 @@
       "texto_alternativo": "Infografía de consulta: Variables aleatorias continuas y sus funciones de densidad. Conceptos: Variable continua, Función de densidad, Probabilidad como área, Un solo valor.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -236,18 +272,21 @@
       "slug_exportacion": "EST2-U1-04-distribucion-normal",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
-      "acento": "#1B7A3E",
-      "pastel": "#E8F6EF",
       "unidad": 1,
       "unidad_titulo": "Modelos de probabilidad y sus aplicaciones",
       "tema": "1.4",
       "titulo": "Distribución normal",
-      "pildora": "Estadística y Probabilidad II · Unidad 1 · Tema 1.4",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · UNIDAD 1",
+      "subtitulo": "Tema 1.4 · Modelos de probabilidad y sus aplicaciones",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Distribución normal",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "N(\\mu,\\sigma)",
           "definicion": "Campana simétrica centrada en μ.",
           "visual": "campana"
@@ -255,6 +294,8 @@
         {
           "n": 2,
           "concepto": "Regla empírica",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "68\\%,\\ 95\\%,\\ 99.7\\%",
           "definicion": "Dentro de 1, 2 y 3 σ de μ.",
           "visual": "campana con bandas"
@@ -262,18 +303,24 @@
         {
           "n": 3,
           "concepto": "Normal estándar",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "Z\\sim N(0,1)",
           "definicion": "Se consulta en la tabla Z."
         },
         {
           "n": 4,
           "concepto": "Estandarización",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "z=\\dfrac{x-\\mu}{\\sigma}",
           "definicion": "Pasa cualquier normal a la estándar."
         },
         {
           "n": 5,
           "concepto": "Aproximación a la binomial",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\mu=np,\\quad \\sigma=\\sqrt{npq}",
           "definicion": "Con n grande."
         }
@@ -285,8 +332,9 @@
       "texto_alternativo": "Infografía de consulta: Distribución normal. Conceptos: Distribución normal, Regla empírica, Normal estándar, Estandarización, Aproximación a la binomial.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -307,40 +355,51 @@
       "slug_exportacion": "EST2-U2-01-poblacion-y-muestra",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
-      "acento": "#1B7A3E",
-      "pastel": "#E8F6EF",
       "unidad": 2,
       "unidad_titulo": "Distribuciones Muestrales",
       "tema": "2.1",
       "titulo": "Población y muestra",
-      "pildora": "Estadística y Probabilidad II · Unidad 2 · Tema 2.1",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · UNIDAD 2",
+      "subtitulo": "Tema 2.1 · Distribuciones Muestrales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Parámetro",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\mu,\\ \\sigma,\\ p",
           "definicion": "Valor de la población."
         },
         {
           "n": 2,
           "concepto": "Estadístico",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\bar{x},\\ s,\\ \\hat{p}",
           "definicion": "Valor de la muestra."
         },
         {
           "n": 3,
           "concepto": "Muestreo aleatorio simple",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Toda muestra de tamaño n tiene la misma probabilidad."
         },
         {
           "n": 4,
           "concepto": "Variabilidad muestral",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Cada muestra da un estadístico distinto."
         },
         {
           "n": 5,
           "concepto": "Distribución muestral",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Valores del estadístico en todas las muestras.",
           "visual": "histograma de medias"
         }
@@ -352,8 +411,9 @@
       "texto_alternativo": "Infografía de consulta: Población y muestra. Conceptos: Parámetro, Estadístico, Muestreo aleatorio simple, Variabilidad muestral, Distribución muestral.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -374,18 +434,21 @@
       "slug_exportacion": "EST2-U2-02-las-variables-aleatorias-media-y-proporcion-muestrales",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
-      "acento": "#1B7A3E",
-      "pastel": "#E8F6EF",
       "unidad": 2,
       "unidad_titulo": "Distribuciones Muestrales",
       "tema": "2.2",
       "titulo": "Las variables aleatorias media y proporción muestrales",
-      "pildora": "Estadística y Probabilidad II · Unidad 2 · Tema 2.2",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · UNIDAD 2",
+      "subtitulo": "Tema 2.2 · Distribuciones Muestrales",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Teorema del Límite Central",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\bar{X}\\approx N\\left(\\mu,\\ \\dfrac{\\sigma}{\\sqrt{n}}\\right)",
           "definicion": "Con n grande, la media es casi normal.",
           "visual": "población sesgada → campana"
@@ -393,24 +456,32 @@
         {
           "n": 2,
           "concepto": "Error estándar de la media",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\sigma_{\\bar x}=\\dfrac{\\sigma}{\\sqrt{n}}",
           "definicion": ""
         },
         {
           "n": 3,
           "concepto": "Proporción muestral",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\hat{p}=\\dfrac{x}{n}",
           "definicion": ""
         },
         {
           "n": 4,
           "concepto": "Error estándar de la proporción",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\sigma_{\\hat p}=\\sqrt{\\dfrac{pq}{n}}",
           "definicion": ""
         },
         {
           "n": 5,
           "concepto": "Estandarizar",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "z=\\dfrac{\\bar{x}-\\mu}{\\frac{\\sigma}{\\sqrt{n}}}",
           "definicion": ""
         }
@@ -422,8 +493,9 @@
       "texto_alternativo": "Infografía de consulta: Las variables aleatorias media y proporción muestrales. Conceptos: Teorema del Límite Central, Error estándar de la media, Proporción muestral, Error estándar de la proporción, Estandarizar.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -444,28 +516,35 @@
       "slug_exportacion": "EST2-U3-01-tipos-de-inferencias-estadisticas",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
-      "acento": "#1B7A3E",
-      "pastel": "#E8F6EF",
       "unidad": 3,
       "unidad_titulo": "Inferencia Estadística",
       "tema": "3.1",
       "titulo": "Tipos de inferencias estadísticas",
-      "pildora": "Estadística y Probabilidad II · Unidad 3 · Tema 3.1",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · UNIDAD 3",
+      "subtitulo": "Tema 3.1 · Inferencia Estadística",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
       "layout": "3 columnas × 1 fila",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Inferencia estadística",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Conclusiones sobre la población con una muestra."
         },
         {
           "n": 2,
           "concepto": "Estimación",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Aproximar un parámetro: puntual o por intervalo."
         },
         {
           "n": 3,
           "concepto": "Contraste de hipótesis",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "definicion": "Decidir con datos si una afirmación se sostiene.",
           "visual": "balanza H₀ vs H₁"
         }
@@ -477,8 +556,9 @@
       "texto_alternativo": "Infografía de consulta: Tipos de inferencias estadísticas. Conceptos: Inferencia estadística, Estimación, Contraste de hipótesis.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -499,42 +579,53 @@
       "slug_exportacion": "EST2-U3-02-intervalos-de-confianza-para-la-media-y-la-proporcion",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
-      "acento": "#1B7A3E",
-      "pastel": "#E8F6EF",
       "unidad": 3,
       "unidad_titulo": "Inferencia Estadística",
       "tema": "3.2",
       "titulo": "Intervalos de confianza para la media y la proporción de la población",
-      "pildora": "Estadística y Probabilidad II · Unidad 3 · Tema 3.2",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · UNIDAD 3",
+      "subtitulo": "Tema 3.2 · Inferencia Estadística",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Estimación puntual",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\bar{x},\\ \\hat{p}",
           "definicion": "Un solo valor."
         },
         {
           "n": 2,
           "concepto": "Intervalo para μ",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\bar{x}\\pm z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt{n}}",
           "definicion": ""
         },
         {
           "n": 3,
           "concepto": "Intervalo para p",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\hat{p}\\pm z_{\\alpha/2}\\sqrt{\\dfrac{\\hat{p}\\hat{q}}{n}}",
           "definicion": ""
         },
         {
           "n": 4,
           "concepto": "Nivel de confianza",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "1-\\alpha:\\ 90\\%,\\ 95\\%,\\ 99\\%",
           "definicion": "z = 1.645, 1.96, 2.576."
         },
         {
           "n": 5,
           "concepto": "Longitud del intervalo",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "2E",
           "definicion": "Mayor confianza la alarga; mayor n la acorta.",
           "visual": "intervalos de distinta longitud"
@@ -547,8 +638,9 @@
       "texto_alternativo": "Infografía de consulta: Intervalos de confianza para la media y la proporción de la población. Conceptos: Estimación puntual, Intervalo para μ, Intervalo para p, Nivel de confianza, Longitud del intervalo.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
@@ -569,24 +661,29 @@
       "slug_exportacion": "EST2-U3-03-contraste-de-hipotesis-para-la-media-y-la-proporcion",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
-      "acento": "#1B7A3E",
-      "pastel": "#E8F6EF",
       "unidad": 3,
       "unidad_titulo": "Inferencia Estadística",
       "tema": "3.3",
       "titulo": "Contraste de hipótesis para la media y la proporción de la población",
-      "pildora": "Estadística y Probabilidad II · Unidad 3 · Tema 3.3",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · UNIDAD 3",
+      "subtitulo": "Tema 3.3 · Inferencia Estadística",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
       "layout": "fila de 3 + fila de 2 centrada",
       "tarjetas": [
         {
           "n": 1,
           "concepto": "Hipótesis",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "H_0,\\ H_1",
           "definicion": "Nula (igualdad) y alternativa."
         },
         {
           "n": 2,
           "concepto": "Tipos de prueba",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\neq,\\ <,\\ >",
           "definicion": "Bilateral, cola izquierda, cola derecha.",
           "visual": "tres campanas con colas"
@@ -594,18 +691,24 @@
         {
           "n": 3,
           "concepto": "Nivel de significancia",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\alpha",
           "definicion": "Probabilidad de rechazar H₀ siendo cierta."
         },
         {
           "n": 4,
           "concepto": "Estadístico de prueba",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "z=\\dfrac{\\bar{x}-\\mu_0}{\\frac{\\sigma}{\\sqrt{n}}},\\quad z=\\dfrac{\\hat{p}-p_0}{\\sqrt{\\dfrac{p_0q_0}{n}}}",
           "definicion": ""
         },
         {
           "n": 5,
           "concepto": "Decisión",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\text{valor }p<\\alpha\\Rightarrow\\text{rechazar }H_0",
           "definicion": "O z en la región de rechazo."
         }
@@ -617,8 +720,9 @@
       "texto_alternativo": "Infografía de consulta: Contraste de hipótesis para la media y la proporción de la población. Conceptos: Hipótesis, Tipos de prueba, Nivel de significancia, Estadístico de prueba, Decisión.",
       "checklist": {
         "Lienzo 1920×1080 sin desborde ni scroll": false,
-        "Fondo blanco y acento del área correcto": false,
-        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
         "Todas las tarjetas del JSON, en orden y numeradas": false,
         "Textos idénticos al JSON": false,
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
