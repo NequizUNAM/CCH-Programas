@@ -205,3 +205,62 @@
 #cd-tbl .cd-tag { display:inline-block; font-size:.66rem; font-weight:800; color:#fff; background:var(--c, var(--mc)); border-radius:999px; padding:0 .4rem; margin-left:.2rem; vertical-align:middle; }
 #cd-tbl tr.cd-res td { background:#fdeaea; border-top:2px solid #e03131; color:#e03131; text-align:center; }
 #cd-tbl tr.cd-res .cx { color:#e03131; }
+/* Repaso U1 (est2 1.1, punto 60) */
+.rp-card{background:#fff;border-radius:16px;border-top:5px solid var(--gc,#1c7ed6);box-shadow:0 4px 10px rgba(15,23,42,.06);padding:1rem;height:100%;min-width:0}
+.rp-sol summary{cursor:pointer;font-weight:700;color:#1c7ed6;min-height:44px;display:flex;align-items:center}
+.rp-sol .stp{margin:.4rem 0}
+.rp-sol .ntb{font-size:.85rem;max-width:100%}
+.rp-ans{background:#fdeaea;border:1px solid #f5b8b8;border-left:5px solid #e03131;color:#c92a2a;font-weight:600;border-radius:14px;padding:.55rem .8rem;margin-top:.5rem;overflow-x:auto}
+.rp-ans .ntb td,.rp-ans .ntb th{color:inherit}
+/* Valor esperado y juego justo (est2 1.1, punto 61) */
+.jj-cc{border-radius:14px;padding:.6rem .9rem;display:flex;flex-direction:column;gap:.1rem;border:1px solid;height:100%}
+.jj-cc b{font-size:1.15rem}.jj-cc span{font-size:.88rem}
+.jj-cc.ok{background:#e6f6ea;border-color:#b4e1bf;color:#1b6e2e}.jj-cc.bad{background:#fdeaea;border-color:#f5b8b8;color:#c92a2a}.jj-cc.fair{background:#e7f1fb;border-color:#b9d5f1;color:#1864ab}
+.jj-v{display:inline-block;border-radius:999px;padding:.1rem .6rem;font-weight:700;font-size:.85rem}
+.jj-v.ok{background:#e6f6ea;color:#1b6e2e}.jj-v.bad{background:#fdeaea;color:#c92a2a}.jj-v.fair{background:#e7f1fb;color:#1864ab}
+.jj-enun{background:#fff;border-radius:14px;padding:.7rem .9rem;margin-bottom:.5rem;box-shadow:0 4px 10px rgba(15,23,42,.06)}
+.jj-t{max-width:100%}.jj-t tr.jj-sum td{background:#fdeaea;color:#e03131;font-weight:700}
+#jj-prob .jj-steps{display:flex;flex-direction:column;gap:.45rem}
+.jj-stp{border-radius:14px;padding:.55rem .8rem;min-width:0;overflow-x:auto}
+.jj-stp.jj-f{--c:#7048e8;background:#efeafc}.jj-stp.jj-d{--c:#1c7ed6;background:#e7f1fb}.jj-stp.jj-c{--c:#f08c00;background:#fff4e0}.jj-stp.jj-v2{--c:#2f9e44;background:#e6f6ea}
+.jj-stp.jj-r{--c:#e03131;background:#fdeaea;border:1px solid #f5b8b8;border-left:5px solid #e03131;color:#c92a2a}
+.jj-stp.fresh{animation:jjIn .35s ease}
+@keyframes jjIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.jj-nota{background:#fff4e0;border:1px solid #fbd49c;border-radius:14px;padding:.4rem .8rem;margin-bottom:.5rem;font-size:.88rem}
+.jj-nota summary{cursor:pointer;font-weight:700;color:#b35c00;min-height:44px;display:flex;align-items:center}
+.mg-chips{display:flex;flex-wrap:wrap;gap:.25rem;min-height:30px}
+.mg-chip{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:28px;border-radius:999px;font-size:.78rem;font-weight:700;color:#fff;padding:0 .4rem}
+.mg-chip.w{background:#2f9e44}.mg-chip.l{background:#e03131}.mg-chip.x{background:#0f172a}
+.jj-kpis{display:flex;flex-wrap:wrap;gap:.4rem}
+#mg-app .form-control,#mg-app .form-select{min-height:44px}
+#mg-app .btn,#jj-app .btn{min-height:44px}
+@media (prefers-reduced-motion:reduce){.jj-stp.fresh{animation:none}}
+/* Est II 1.2 · secciones del cuaderno (punto 62): estilos que la 1.2 no trae de fdp.css */
+.c62 .ntb{width:100%;border-collapse:separate;border-spacing:0 4px;text-align:center;font-size:.9rem}
+.c62 .ntb th{font-size:.75rem;color:#fff;background:#1e293b;padding:.3rem .45rem;white-space:nowrap}
+.c62 .ntb td{background:#fff;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0;padding:.25rem .5rem;white-space:nowrap}
+.c62 .ntb tr.cur td{background:#fdeaea;color:#e03131;font-weight:700}
+.c62 .ntb .cx{font-size:1em}
+.c62 .exbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.45rem}
+.c62 .exb{display:flex;align-items:center;gap:.45rem;min-width:0;min-height:44px;text-align:left;background:#fff;border:1.5px solid #e2e8f0;border-left:5px solid #1c7ed6;border-radius:12px;padding:.35rem .55rem;color:#1e293b;box-shadow:0 4px 10px rgba(15,23,42,.06);transition:transform .18s}
+.c62 .exb:hover{transform:translateY(-2px)}.c62 .exb.on{background:#fffbe6;box-shadow:0 0 0 2px #1c7ed6}
+.c62 .exn{flex:none;background:#1c7ed6;color:#fff;border-radius:999px;min-width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+.c62 .ext{flex:1;min-width:0;font-size:.8rem;font-weight:700;line-height:1.2}
+.c62 .btn{min-height:44px}.c62 .form-range{min-height:44px}
+.est-chip{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:.3rem .85rem;min-height:44px;font-weight:700;color:#1e293b}
+.est-chip.on{background:#0f172a;border-color:#0f172a;color:#fff}
+.est-chip:focus-visible{outline:3px solid #f08c00;outline-offset:2px}
+.al-svg{max-width:300px;width:100%}.al-r{animation:alIn .5s both;animation-delay:var(--d)}.al-t{font-weight:800;font-size:15px;fill:#0f172a;animation:alIn .5s both;animation-delay:var(--d)}.al-l{font-weight:700;font-size:14px;fill:#7048e8}
+@keyframes alIn{from{opacity:0}to{opacity:1}}
+.al-col{background:#fff4e0;border-radius:10px;padding:.5rem .8rem;font-size:.95rem}
+.pa-tri{display:flex;flex-direction:column;align-items:center;gap:.3rem;overflow-x:auto;padding:.3rem 0}
+.pa-row{display:flex;align-items:center;gap:.3rem;position:relative}
+.pa-n{position:absolute;right:100%;margin-right:.6rem;font-size:.72rem;color:#64748b;white-space:nowrap}
+.pa-c{min-width:44px;height:44px;border-radius:50%;border:2px solid #b9d5f1;background:#e7f1fb;font-weight:800;color:#1864ab;font-size:.85rem;padding:0 .2rem}
+.pa-c.par{background:#fff4e0;border-color:#f08c00;color:#b35c00}.pa-c.on{background:#e03131;border-color:#e03131;color:#fff}
+.pa-anim .pa-c{animation:paIn .45s both;animation-delay:calc(var(--r)*.18s + var(--i)*.05s)}
+@keyframes paIn{from{opacity:0;transform:translateY(-10px) scale(.6)}to{opacity:1;transform:none}}
+.pa-hot{background:#fdeaea!important;color:#e03131}
+.tb-bin button{border:0;background:none;padding:.1rem .2rem;min-height:36px;font-variant-numeric:tabular-nums;font-size:.8rem;width:100%}
+.tb-bin td.tb-cruz{background:#e7f1fb}.tb-bin td.tb-on{background:#e03131;color:#fff}.tb-bin td.tb-on button{color:#fff;font-weight:800}.tb-bin th.tb-hc{background:#e03131}
+@media (prefers-reduced-motion:reduce){.pa-anim .pa-c,.al-r,.al-t{animation:none}}

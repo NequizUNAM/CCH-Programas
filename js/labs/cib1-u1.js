@@ -281,6 +281,7 @@
 
   /* ================= 1.2 Autores y autoras ================= */
   var P = {
+    babbage: { n: 'Charles Babbage', v: '1791–1871', pa: 'Inglaterra', a: 1834, o: 'Matemático e inventor. Diseñó la Máquina Diferencial (desde 1822) para calcular tablas y, desde 1834, la Máquina Analítica: una calculadora mecánica de propósito general con «almacén» (memoria) y «molino» (unidad de cálculo) que recibiría instrucciones y datos en tarjetas perforadas, tomadas del telar de Jacquard. No llegó a terminarla.', r: 'La Máquina Analítica anticipa la organización de la computadora: entrada, memoria, unidad de cálculo, control por programa y salida.', f: 'https://mathshistory.st-andrews.ac.uk/Biographies/Babbage/' },
     lovelace: { n: 'Ada Lovelace', v: '1815–1852', pa: 'Inglaterra', a: 1843, o: 'Tradujo al inglés un artículo de Luigi Menabrea sobre la Máquina Analítica de Charles Babbage y le añadió extensas «Notas». La Nota G describe paso a paso cómo la máquina calcularía los números de Bernoulli.', r: 'Se considera uno de los primeros algoritmos pensados para una máquina. Lovelace intuyó que la máquina podía manipular símbolos y no solo números.', f: 'https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/' },
     turing: { n: 'Alan Turing', v: '1912–1954', pa: 'Inglaterra', a: 1936, o: 'En «On Computable Numbers» (1936) definió la máquina de Turing, modelo matemático de cualquier cálculo mecánico. En la Segunda Guerra Mundial trabajó en Bletchley Park descifrando mensajes de Enigma; en 1950 propuso el «juego de imitación».', r: 'Su modelo es la base teórica de la computadora; participó en el Ratio Club, grupo británico de cibernética, y estudió máquinas que aprenden.', f: 'https://mathshistory.st-andrews.ac.uk/Biographies/Turing/' },
     shannon: { n: 'Claude Shannon', v: '1916–2001', pa: 'Estados Unidos', a: 1937, o: 'En su tesis de maestría del MIT (1937) mostró que el álgebra de Boole sirve para analizar y diseñar circuitos de relevadores. En 1948 publicó «A Mathematical Theory of Communication», donde mide la información en bits.', r: 'La comunicación y la información son pilares de la cibernética; participó en las conferencias Macy.', f: 'https://mathshistory.st-andrews.ac.uk/Biographies/Shannon/' },
@@ -289,7 +290,7 @@
     booth: { n: 'Kathleen Booth', v: '1922–2022', pa: 'Inglaterra', a: 1947, o: 'Con Andrew Booth construyó en el Birkbeck College las computadoras ARC, SEC y APE(X)C. En el informe «Coding for A.R.C.» (1947) describió el primer lenguaje ensamblador.', r: 'El ensamblador permite escribir instrucciones con abreviaturas en lugar de números binarios: acerca a las personas a la máquina.', f: 'https://mathshistory.st-andrews.ac.uk/Biographies/Booth_Kathleen/' },
     wiener: { n: 'Norbert Wiener', v: '1894–1964', pa: 'Estados Unidos', a: 1948, o: 'Matemático del MIT. En la Segunda Guerra Mundial trabajó con Julian Bigelow en un predictor para la artillería antiaérea, lo que lo llevó a estudiar la retroalimentación. En 1948 publicó <i>Cybernetics</i>.', r: 'Fundador de la disciplina y autor de su nombre.', f: 'https://mathshistory.st-andrews.ac.uk/Biographies/Wiener_Norbert/' }
   };
-  var ORDEN = ['lovelace', 'turing', 'shannon', 'rosenblueth', 'bartik', 'booth', 'wiener'];
+  var ORDEN = ['babbage', 'lovelace', 'turing', 'shannon', 'rosenblueth', 'bartik', 'booth', 'wiener'];
   /* Relaciones documentadas (punto 32). tipo: colab = trabajo conjunto o encuentro; cita = una obra cita o discute a la otra; par = trabajos paralelos.
      Fuentes: Rosenblueth, Wiener y Bigelow (1943); Wiener (1948), introducción de Cybernetics; Shannon (1948), nota 4; Turing (1950), sección 6.6;
      Wikipedia «Claude Shannon» (cita a Hodges, 1992). No se incluyen relaciones sin registro (p. ej., una visita de Wiener a Turing sin fecha verificable). */
@@ -317,14 +318,29 @@
     { a: 'bartik', b: 'booth', tipo: 'par', t: 'Trabajos paralelos: programar las primeras máquinas', res: 'Trabajos paralelos; no hay registro de colaboración. Ambas programaron algunas de las primeras computadoras electrónicas (ENIAC en Estados Unidos y ARC en Inglaterra) en la década de 1940.',
       cuando: [['1945–1946', 'Bartik y otras cinco mujeres programaron la ENIAC, en Filadelfia, sin manuales.'], ['1947', 'Kathleen Booth describió en «Coding for A.R.C.», en Londres, el primer lenguaje ensamblador.']],
       qa: 'Programó la ENIAC conectando cables e interruptores a partir de diagramas; después trabajó en BINAC y UNIVAC.', qb: 'Escribió instrucciones con abreviaturas en lugar de números binarios: el ensamblador.',
-      inf: 'Ninguna citó a la otra. Sus trabajos muestran que la programación nació a la vez en varios lugares y se convirtió en una profesión.', f: [['https://computerhistory.org/profile/jean-jennings-bartik/', 'Computer History Museum'], ['https://mathshistory.st-andrews.ac.uk/Biographies/Booth_Kathleen/', 'MacTutor «Kathleen Booth»']] }
+      inf: 'Ninguna citó a la otra. Sus trabajos muestran que la programación nació a la vez en varios lugares y se convirtió en una profesión.', f: [['https://computerhistory.org/profile/jean-jennings-bartik/', 'Computer History Museum'], ['https://mathshistory.st-andrews.ac.uk/Biographies/Booth_Kathleen/', 'MacTutor «Kathleen Booth»']] },
+    { a: 'babbage', b: 'lovelace', tipo: 'colab', t: 'La Máquina Analítica y sus Notas', res: 'Se conocieron en 1833. En 1843 Lovelace tradujo el artículo de Luigi Menabrea sobre la Máquina Analítica de Babbage y, en correspondencia con él, le añadió las Notas, entre ellas la Nota G.',
+      cuando: [['1833', 'Lovelace, de 17 años, conoce a Babbage y ve funcionar una parte de la Máquina Diferencial.'], ['1842', 'Menabrea publica en francés un artículo sobre la Máquina Analítica, basado en las conferencias de Babbage en Turín (1840).'], ['1843', 'Lovelace publica la traducción con siete notas (A a G); mientras las escribe intercambia cartas con Babbage.']],
+      qa: 'Diseñó la máquina: almacén, molino y lectura de tarjetas perforadas.', qb: 'Explicó cómo programarla y vio que podría manipular símbolos, no solo números.',
+      inf: 'La pareja máquina y programa anticipa la distinción entre hardware y software; en 1950 Turing discutió la «objeción de Lady Lovelace».', f: [['https://mathshistory.st-andrews.ac.uk/Biographies/Babbage/', 'MacTutor «Charles Babbage»'], ['https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/', 'MacTutor «Ada Lovelace»']] }
   ];
   var CONEX = {}; REL.forEach(function (r) { CONEX[[r.a, r.b].sort().join('|')] = r.res; });
-  var RED_N = { lovelace: [95, 95], turing: [330, 80], shannon: [600, 95], wiener: [455, 270], rosenblueth: [615, 340], bartik: [105, 300], booth: [300, 345] };
-  var RED_C = { lovelace: '#7B3FA0', turing: '#1565C0', shannon: '#00838F', wiener: '#C62828', rosenblueth: '#2E7D32', bartik: '#C2410C', booth: '#AD1457' };
-  var RED_I = { lovelace: 'bi-gear-wide-connected', turing: 'bi-infinity', shannon: 'bi-broadcast', wiener: 'bi-arrow-repeat', rosenblueth: 'bi-heart-pulse', bartik: 'bi-plug', booth: 'bi-code-square' };
-  var RED_K = { lovelace: 'Primer algoritmo para una máquina (Nota G, 1843).', turing: 'Máquina de Turing (1936) y juego de imitación (1950).', shannon: 'Álgebra de Boole en circuitos (1937) e información en bits (1948).', wiener: 'Retroalimentación y <i>Cybernetics</i> (1948).', rosenblueth: 'Conducta con propósito (1943); primer director del Cinvestav.', bartik: 'Programadora original de la ENIAC (1945–1946).', booth: 'Primer lenguaje ensamblador (1947).' };
+  var RED_N = { babbage: [225, 195], lovelace: [95, 95], turing: [330, 80], shannon: [600, 95], wiener: [455, 270], rosenblueth: [615, 340], bartik: [105, 300], booth: [300, 345] };
+  var RED_C = { babbage: '#92400E', lovelace: '#7B3FA0', turing: '#1565C0', shannon: '#00838F', wiener: '#C62828', rosenblueth: '#2E7D32', bartik: '#C2410C', booth: '#AD1457' };
+  var RED_I = { babbage: 'bi-postcard', lovelace: 'bi-gear-wide-connected', turing: 'bi-infinity', shannon: 'bi-broadcast', wiener: 'bi-arrow-repeat', rosenblueth: 'bi-heart-pulse', bartik: 'bi-plug', booth: 'bi-code-square' };
+  var RED_K = { babbage: 'Máquina Analítica programada con tarjetas perforadas (1834).', lovelace: 'Primer algoritmo para una máquina (Nota G, 1843).', turing: 'Máquina de Turing (1936) y juego de imitación (1950).', shannon: 'Álgebra de Boole en circuitos (1937) e información en bits (1948).', wiener: 'Retroalimentación y <i>Cybernetics</i> (1948).', rosenblueth: 'Conducta con propósito (1943); primer director del Cinvestav.', bartik: 'Programadora original de la ENIAC (1945–1946).', booth: 'Primer lenguaje ensamblador (1947).' };
   var RED_T = { colab: ['Trabajo conjunto o encuentro', '#1565C0'], cita: ['Una obra cita o discute a la otra', '#7B3FA0'], par: ['Trabajos paralelos, sin colaboración', '#94A3B8'] };
+  /* Conceptos y descripciones formales por persona (punto 64: antes eran tres tarjetas aparte; ahora se consultan desde la red) */
+  var RED_D = {
+    babbage: ['Máquina programable', 'Máquina que sigue una secuencia de instrucciones que recibe desde fuera. La Máquina Analítica separaba el almacén (memoria) del molino (unidad de cálculo) y leía operaciones y datos en tarjetas perforadas, como el telar de Jacquard.'],
+    lovelace: ['Algoritmo', 'Secuencia finita de instrucciones precisas que una máquina sigue paso a paso para resolver un problema. En la Nota G (1843) Lovelace describió cómo la Máquina Analítica de Charles Babbage calcularía los números de Bernoulli.'],
+    turing: ['Máquina de Turing', 'Modelo matemático que define qué significa «calcular»: una cinta dividida en casillas, un cabezal que lee y escribe símbolos y una tabla finita de reglas que indica, según el estado y el símbolo leído, qué escribir, hacia dónde moverse y a qué estado pasar (1936).'],
+    shannon: ['Información y bit', 'En 1937 mostró que el álgebra de Boole describe los circuitos de relevadores (abierto/cerrado = 0/1). En 1948 midió la información en bits: un bit es la información que se obtiene al elegir entre dos opciones igualmente probables.'],
+    rosenblueth: ['Conducta con propósito', 'Conducta dirigida a una meta que se corrige con retroalimentación negativa: el sistema compara lo que logra con lo que busca y reduce la diferencia. La explicó en 1943 con Norbert Wiener y Julian Bigelow, uniendo la fisiología y las matemáticas.'],
+    wiener: ['Retroalimentación y cibernética', 'Retroalimentación: parte de la salida de un sistema regresa a su entrada para corregir su funcionamiento. Cibernética: ciencia del control y la comunicación en el animal y en la máquina, nombre del libro que Wiener publicó en 1948 y dedicó a Rosenblueth.'],
+    bartik: ['Programación', 'Preparar la secuencia de operaciones que ejecutará una computadora. En la ENIAC (1945–1946) se programaba conectando cables y ajustando interruptores; las seis programadoras originales aprendieron a hacerlo sin manuales, a partir de diagramas.'],
+    booth: ['Lenguaje ensamblador', 'Lenguaje en el que cada instrucción de máquina se escribe con una abreviatura (mnemónico) en lugar de números binarios; un traductor la convierte después en código de máquina. Kathleen Booth lo describió en «Coding for A.R.C.» (1947).']
+  };
   function iniciales(n) { var w = n.split(' '); return w[0][0] + w[w.length - 1][0]; }
   function redLab() {
     var svg = $('#red-svg'), chips = $('#red-chips'), info = $('#red-info'); if (!svg) return;
@@ -374,24 +390,11 @@
     function verPersona(k) {
       var rs = []; REL.forEach(function (r, i) { if (r.a === k || r.b === k) rs.push(i); });
       var ks = [k]; rs.forEach(function (i) { ks.push(REL[i].a, REL[i].b); }); marca(rs, ks, k);
-      info.innerHTML = '<article class="red-det"><p class="red-det__tipo">' + P[k].v + ' · ' + P[k].pa + '</p><h4>' + P[k].n + '</h4><p>' + RED_K[k] + '</p><h5>Relaciones documentadas (' + rs.length + ')</h5><ul class="red-lista">' +
+      info.innerHTML = '<article class="red-det"><p class="red-det__tipo">' + P[k].v + ' · ' + P[k].pa + '</p><h4>' + P[k].n + '</h4><p>' + RED_K[k] + '</p><div class="red-con" style="--pc:' + RED_C[k] + '"><p class="red-con__t">Concepto clave · descripción formal</p><h5><i class="bi ' + RED_I[k] + '" aria-hidden="true"></i> ' + RED_D[k][0] + '</h5><p>' + RED_D[k][1] + '</p></div><h5>Relaciones documentadas (' + rs.length + ')</h5><ul class="red-lista">' +
         rs.map(function (i) { var r = REL[i], o = r.a === k ? r.b : r.a; return '<li><button type="button" class="btn-lab btn-lab--sec" data-ir="' + i + '">' + (i + 1) + '. Con ' + P[o].n + ': ' + RED_T[r.tipo][0].toLowerCase() + '</button></li>'; }).join('') + '</ul></article>';
     }
     info.addEventListener('click', function (e) { var b = e.target.closest('[data-ir]'); if (b) { ver(+b.dataset.ir); var c = chips.querySelector('[data-r="' + b.dataset.ir + '"]'); if (c) c.focus(); } });
     ver(0);
-    /* Tarjetas que giran */
-    var grid = $('#pc-grid'); if (!grid) return;
-    grid.innerHTML = ORDEN.map(function (k) {
-      var p = P[k], rs = REL.filter(function (r) { return r.a === k || r.b === k; });
-      return '<button type="button" class="pc-card" data-k="' + k + '" aria-pressed="false" style="--pc:' + RED_C[k] + '" aria-label="' + p.n + ': girar tarjeta">' +
-        '<span class="pc-cara pc-frente"><span class="pc-ico"><i class="bi ' + RED_I[k] + '" aria-hidden="true"></i></span><span class="pc-anio">' + p.a + '</span><span class="pc-nom">' + p.n + '</span><span class="pc-dat">' + p.v + ' · ' + p.pa + '</span><span class="pc-gira"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Girar</span></span>' +
-        '<span class="pc-cara pc-reves" aria-hidden="true"><span class="pc-nom">' + p.n + '</span><span class="pc-k">' + RED_K[k] + '</span><span class="pc-rel"><b>Relaciones:</b> ' + (rs.length ? rs.map(function (r) { return P[r.a === k ? r.b : r.a].n; }).join(', ') : 'ninguna documentada') + '</span><span class="pc-gira"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Volver</span></span></button>';
-    }).join('');
-    grid.addEventListener('click', function (e) {
-      var b = e.target.closest('.pc-card'); if (!b) return; var on = b.getAttribute('aria-pressed') !== 'true';
-      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('girada', on);
-      b.querySelector('.pc-frente').setAttribute('aria-hidden', on ? 'true' : 'false'); b.querySelector('.pc-reves').setAttribute('aria-hidden', on ? 'false' : 'true');
-    });
   }
   function ficha(k) { var p = P[k]; return '<article class="tarjeta tarjeta--def persona"><h4>' + p.n + ' <small class="text-muted">(' + p.v + ', ' + p.pa + ')</small></h4><p><b>' + p.a + '.</b> ' + p.o + '</p><p class="mb-1"><b>Relación con la cibernética:</b> ' + p.r + '</p><p class="cita mb-0"><a href="' + p.f + '" target="_blank" rel="noopener">Fuente biográfica</a></p></article>'; }
   C.pagina('CIB1-U1-T02', function () {
@@ -532,16 +535,80 @@
 
   /* ================= 1.4 Control ================= */
   function simTermo(d) {
-    var r = +d.r, Te = +d.text, a = 0.1, b = 3, A = [[0, +d.t0]], Cc = [[0, +d.t0]], ta = +d.t0, tc = +d.t0, u = 1, filas = [];
+    var r = +d.r, Te = +d.text, a = 0.1, b = 3, A = [[0, +d.t0]], Cc = [[0, +d.t0]], ta = +d.t0, tc = +d.t0, u = 1, filas = [], UA = [], UC = [], EX = [];
     for (var t = 0; t < 60; t++) {
       var ext = d.vent === 'si' && t >= 30 ? Te - 4 : Te, aa = d.vent === "si" && t >= 30 ? 0.14 : a;
       var ua = t < +d.ton ? 1 : 0; ta = ta + aa * (ext - ta) + b * ua;
       if (tc < r - 0.5) u = 1; else if (tc > r + 0.5) u = 0;
       if (t < 12) filas.push([t, X.fmt(tc, 2), X.fmt(r - tc, 2), u ? 'encender' : 'apagar']);
+      UA.push(ua); UC.push(u); EX.push(ext);
       tc = tc + aa * (ext - tc) + b * u;
       A.push([t + 1, ta]); Cc.push([t + 1, tc]);
     }
-    return { A: A, C: Cc, filas: filas, r: r };
+    return { A: A, C: Cc, filas: filas, r: r, UA: UA, UC: UC, EX: EX };
+  }
+  /* ---- 1.4 · Habitación con calefactor sincronizada con la simulación (checklist-aplicar, punto 69) ---- */
+  var CAL = { s: null, m: 0, t: null };
+  function calVis(s, lo, hi) {
+    var caja = $('#cal-vis'); if (!caja) return;
+    if (CAL.s !== s) { CAL.s = s; CAL.lo = lo; CAL.hi = hi; CAL.m = 0; calPara(); }
+    calPinta();
+  }
+  function calPara() { if (CAL.t) { clearInterval(CAL.t); CAL.t = null; } var b = $('#cal-vis [data-cal="play"]'); if (b) { b.innerHTML = '<i class="bi bi-play-fill" aria-hidden="true"></i>'; b.setAttribute('aria-label', 'Reproducir minuto a minuto'); } }
+  function calMezcla(T, r) { var k = Math.max(0, Math.min(1, (T - (r - 10)) / 12)), c1 = [191, 219, 254], c2 = [254, 215, 170]; return 'rgb(' + c1.map(function (v, i) { return Math.round(v + (c2[i] - v) * k); }).join(',') + ')'; }
+  function calCuarto(x, tit, T, on, s, m, cerrado) {
+    var r = s.r, vent = s.d.vent === 'si' && m >= 30, h = '';
+    h += '<text x="' + (x + 150) + '" y="18" text-anchor="middle" font-size="15" font-weight="800" fill="' + (cerrado ? '#2E7D32' : '#EF6C00') + '">' + tit + '</text>';
+    h += '<rect x="' + (x + 10) + '" y="28" width="280" height="200" rx="6" fill="' + calMezcla(T, r) + '" stroke="#334155" stroke-width="5"/>';
+    /* ventana */
+    h += '<rect x="' + (x + 30) + '" y="50" width="70" height="60" fill="#e0f2fe" stroke="#334155" stroke-width="3"/>';
+    if (vent) h += '<path d="M' + (x + 30) + ' 50 L' + (x + 58) + ' 62 L' + (x + 58) + ' 122 L' + (x + 30) + ' 110 Z" fill="#bae6fd" stroke="#334155" stroke-width="2"/><g class="cal-viento" stroke="#0284c7" stroke-width="3" fill="none" stroke-linecap="round"><path d="M' + (x + 66) + ' 72 q14 -6 28 0 t26 0"/><path d="M' + (x + 66) + ' 90 q14 -6 28 0 t26 0"/></g><text x="' + (x + 65) + '" y="132" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">ventana abierta</text>';
+    else h += '<line x1="' + (x + 65) + '" y1="50" x2="' + (x + 65) + '" y2="110" stroke="#334155" stroke-width="2"/>';
+    /* calefactor */
+    var hx = x + 120, col = on ? '#ef4444' : '#94a3b8';
+    h += '<rect x="' + hx + '" y="156" width="90" height="44" rx="6" fill="#f1f5f9" stroke="#334155" stroke-width="2"/>';
+    for (var i = 0; i < 5; i++) h += '<rect x="' + (hx + 8 + i * 16) + '" y="163" width="10" height="30" rx="3" fill="' + col + '"' + (on ? ' class="cal-on"' : '') + '/>';
+    if (on) h += '<g class="cal-calor" stroke="#f97316" stroke-width="3" fill="none" stroke-linecap="round"><path d="M' + (hx + 20) + ' 148 q-6 -10 0 -20 t0 -20"/><path d="M' + (hx + 45) + ' 148 q-6 -10 0 -20 t0 -20"/><path d="M' + (hx + 70) + ' 148 q-6 -10 0 -20 t0 -20"/></g>';
+    h += '<text x="' + (hx + 45) + '" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="' + (on ? '#b91c1c' : '#475569') + '">' + (on ? 'ENCENDIDO' : 'apagado') + '</text>';
+    /* termómetro */
+    var tx = x + 250, fr = Math.max(0, Math.min(1, (T - CAL.lo) / (CAL.hi - CAL.lo))), yR = 190 - 130 * Math.max(0, Math.min(1, (r - CAL.lo) / (CAL.hi - CAL.lo)));
+    h += '<rect x="' + (tx - 7) + '" y="55" width="14" height="140" rx="7" fill="#fff" stroke="#334155" stroke-width="2"/><rect x="' + (tx - 4) + '" y="' + (190 - 130 * fr) + '" width="8" height="' + (130 * fr + 5) + '" fill="#dc2626"/><circle cx="' + tx + '" cy="200" r="11" fill="#dc2626" stroke="#334155" stroke-width="2"/>';
+    h += '<line x1="' + (tx - 14) + '" y1="' + yR + '" x2="' + (tx + 14) + '" y2="' + yR + '" stroke="#7B3FA0" stroke-width="3"/><text x="' + (tx - 16) + '" y="' + (yR + 4) + '" text-anchor="end" font-size="10" font-weight="700" fill="#7B3FA0">r</text>';
+    h += '<text x="' + (x + 180) + '" y="70" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">' + X.fmt(T, 1) + ' °C</text>';
+    /* control */
+    if (cerrado) h += '<rect x="' + (x + 128) + '" y="84" width="104" height="44" rx="8" fill="#E8F6EF" stroke="#2E7D32" stroke-width="2"/><text x="' + (x + 180) + '" y="101" text-anchor="middle" font-size="11" font-weight="700" fill="#14532d">termostato</text><text x="' + (x + 180) + '" y="118" text-anchor="middle" font-size="11" fill="#14532d">e = ' + X.fmt(r - T, 1) + ' °C</text>';
+    else h += '<rect x="' + (x + 128) + '" y="84" width="104" height="44" rx="8" fill="#FFF3E0" stroke="#EF6C00" stroke-width="2"/><text x="' + (x + 180) + '" y="101" text-anchor="middle" font-size="11" font-weight="700" fill="#7c2d12">temporizador</text><text x="' + (x + 180) + '" y="118" text-anchor="middle" font-size="11" fill="#7c2d12">' + (m < +s.d.ton ? 'quedan ' + (+s.d.ton - m) + ' min' : 'terminó') + '</text>';
+    return h;
+  }
+  function calPinta() {
+    var s = CAL.s, caja = $('#cal-vis'); if (!s || !caja) return;
+    var m = CAL.m, k = Math.min(m, 59), Ta = s.A[m][1], Tc = s.C[m][1], ua = s.UA[k], uc = s.UC[k], ext = s.EX[k];
+    $('svg', caja).innerHTML = calCuarto(10, 'Lazo abierto', Ta, ua, s, m, false) + calCuarto(330, 'Lazo cerrado', Tc, uc, s, m, true) +
+      '<text x="320" y="252" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Minuto ' + m + ' de 60 · exterior ' + X.fmt(ext, 1) + ' °C · referencia r = ' + s.r + ' °C</text>';
+    $('#cal-m').value = m; $('#cal-mv').textContent = m;
+    var t = '<b>Minuto ' + m + '.</b> ';
+    t += 'Lazo abierto: ' + (ua ? 'el temporizador mantiene el calefactor encendido (' + (+s.d.ton - m) + ' min restantes), sin medir la temperatura.' : 'el calefactor está apagado porque terminó su tiempo; nadie mide, así que la habitación se enfría hacia ' + X.fmt(ext, 1) + ' °C.') + ' ';
+    t += 'Lazo cerrado: el termostato mide ' + X.fmt(Tc, 1) + ' °C; ' + (Tc < s.r - 0.5 ? 'está por debajo de r − 0.5 = ' + X.fmt(s.r - 0.5, 1) + ' °C, así que <b>enciende</b>.' : Tc > s.r + 0.5 ? 'está por encima de r + 0.5 = ' + X.fmt(s.r + 0.5, 1) + ' °C, así que <b>apaga</b>.' : 'está dentro de la banda r ± 0.5 °C, así que <b>conserva</b> el estado anterior (' + (uc ? 'encendido' : 'apagado') + ').');
+    if (s.d.vent === 'si' && m === 30) t += ' <b>Se abre la ventana:</b> entra aire más frío y la habitación pierde calor más rápido.';
+    $('.cal-txt', caja).innerHTML = t;
+    /* cursor en la gráfica (mismas escalas que CIB.grafica: L = 52, ancho útil 574, T = 14, B = 40, alto 320) */
+    var g = $('svg', $('#ej-termo')), cx = 52 + m / 60 * 574, old = $('.cal-cur', g); if (old) old.remove();
+    var sy = function (y) { return 320 - 40 - (y - CAL.lo) / (CAL.hi - CAL.lo) * (320 - 14 - 40); }, cur = el('g', { class: 'cal-cur' }, g);
+    el('line', { x1: cx, x2: cx, y1: 14, y2: 280, stroke: '#0f172a', 'stroke-width': 1.5, 'stroke-dasharray': '4 3' }, cur);
+    el('circle', { cx: cx, cy: sy(Ta), r: 5, fill: '#EF6C00', stroke: '#fff', 'stroke-width': 2 }, cur); el('circle', { cx: cx, cy: sy(Tc), r: 5, fill: '#2E7D32', stroke: '#fff', 'stroke-width': 2 }, cur);
+  }
+  function calIni() {
+    var caja = $('#cal-vis'); if (!caja) return;
+    var RMc = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    caja.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-cal]'); if (!b || !CAL.s) return; var a = b.dataset.cal;
+      if (a === 'ini') { calPara(); CAL.m = 0; } else if (a === 'fin') { calPara(); CAL.m = 60; }
+      else if (a === 'ant') { calPara(); CAL.m = Math.max(0, CAL.m - 1); } else if (a === 'sig') { calPara(); CAL.m = Math.min(60, CAL.m + 1); }
+      else if (CAL.t) { calPara(); return; }
+      else { if (CAL.m >= 60) CAL.m = 0; b.innerHTML = '<i class="bi bi-pause-fill" aria-hidden="true"></i>'; b.setAttribute('aria-label', 'Pausar'); CAL.t = setInterval(function () { CAL.m++; calPinta(); if (CAL.m >= 60) calPara(); }, RMc ? 600 : 350); }
+      calPinta();
+    });
+    $('#cal-m').addEventListener('input', function () { calPara(); CAL.m = +this.value; calPinta(); });
   }
   /* ---- 1.4 · Máquinas y luz eléctrica: lazo abierto y cerrado ---- */
   function maqLab() {
@@ -685,7 +752,7 @@
     pinta(); msgC.innerHTML = 'Enciende aparatos de la cocina, usa el apagador de la sala o mueve la luz del día.';
   }
   C.pagina('CIB1-U1-T04', function () {
-    maqLab();
+    maqLab(); calIni();
     var svg = $('#lazo-svg'), msg = $('#lazo-msg');
     function lazo(tipo) {
       X.clear(svg); var defs = el('defs', {}, svg), mk = el('marker', { id: 'lz', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs); el('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#475569' }, mk);
@@ -722,6 +789,7 @@
       dibujar: function (s, i, raiz) {
         var ys = s.A.concat(s.C).map(function (p) { return p[1]; }).concat([s.r]), lo = Math.floor(Math.min.apply(null, ys) - 1), hi = Math.ceil(Math.max.apply(null, ys) + 1);
         C.grafica($('svg', raiz), [{ pts: s.A, color: '#EF6C00' }, { pts: s.C, color: '#2E7D32' }], { x0: 0, x1: 60, y0: lo, y1: hi, xl: 't (min)', yl: 'T (°C)', ref: { y: s.r, et: 'r = ' + s.r + ' °C' }, marcas: s.d.vent === 'si' ? [{ x: 30, et: 'ventana' }] : [] });
+        calVis(s, lo, hi);
       }
     });
     var DEV = [['Tostador que funciona por tiempo', 'abierto'], ['Termostato de un calentador', 'cerrado'], ['Foco con interruptor', 'abierto'], ['Plancha con regulador de temperatura', 'cerrado'], ['Lavadora con programa de tiempo fijo', 'abierto'], ['Tinaco con flotador', 'cerrado'], ['Riego programado a las 7:00 aunque llueva', 'abierto'], ['Control de crucero de un auto', 'cerrado'], ['Regulación de la temperatura del cuerpo', 'cerrado'], ['Semáforo con tiempos fijos', 'abierto']];
@@ -785,6 +853,68 @@
     local: { e: 'demanda de alimentos', p: 'compra a productores cercanos', s: 'menos transporte de mercancías', c: 'las emisiones por transporte de larga distancia', d: { Ambiental: 'menos transporte y empaques', Social: 'fortalece a la comunidad local', Económica: 'el dinero se queda en la región' } },
     sombra: { e: 'radiación solar', p: 'sombra y evapotranspiración de las plantas', s: 'calles más frescas', c: 'el ciclo calor → aire acondicionado → emisiones', d: { Ambiental: 'reduce el efecto de isla de calor', Social: 'espacios públicos más sanos', Económica: 'menos gasto en enfriamiento' } }
   };
+  /* ---- 1.5 · Escena animada de cada elemento de la práctica (checklist-aplicar, punto 70) ---- */
+  var PR_RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function prWrap(t, n) { var w = String(t).split(' '), l = [], c = ''; w.forEach(function (p) { if ((c + ' ' + p).trim().length > n) { l.push(c.trim()); c = p; } else c += ' ' + p; }); if (c.trim()) l.push(c.trim()); return l; }
+  function prTxt(x, y, t, n, op) { op = op || {}; return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (op.fs || 11.5) + '" fill="' + (op.c || '#1e293b') + '"' + (op.b ? ' font-weight="700"' : '') + '>' + prWrap(t, n).map(function (l, i) { return '<tspan x="' + x + '" dy="' + (i ? 13 : 0) + '">' + l + '</tspan>'; }).join('') + '</text>'; }
+  function prMov(path, col, dur, n) { if (PR_RM) return ''; var h = ''; for (var i = 0; i < (n || 1); i++) h += '<circle r="4" fill="' + col + '"><animateMotion dur="' + dur + 's" begin="' + (i * dur / (n || 1)).toFixed(2) + 's" repeatCount="indefinite" path="' + path + '"/></circle>'; return h; }
+  function prAnim(attr, vals, dur) { return PR_RM ? '' : '<animate attributeName="' + attr + '" values="' + vals + '" dur="' + dur + 's" repeatCount="indefinite"/>'; }
+  var PR_ESC = {
+    transporte: [
+      function (x, y) { var h = ''; for (var i = 0; i < 6; i++) { var px = x + 30 + (i % 3) * 45, py = y + 18 + Math.floor(i / 3) * 42; h += '<circle cx="' + px + '" cy="' + py + '" r="8" fill="#fcd34d"/><rect x="' + (px - 9) + '" y="' + (py + 9) + '" width="18" height="20" rx="6" fill="#60a5fa"/>'; } return h; },
+      function (x, y) { return '<rect x="' + x + '" y="' + (y + 70) + '" width="170" height="14" fill="#94a3b8"/><g>' + prAnim('transform', '0 0;0 0', 1) + '<g transform="translate(' + (x + 10) + ',' + (y + 22) + ')"><g>' + (PR_RM ? '' : '<animateTransform attributeName="transform" type="translate" values="0 0;60 0;0 0" dur="4s" repeatCount="indefinite"/>') + '<rect width="96" height="44" rx="8" fill="#16a34a"/><rect x="8" y="8" width="18" height="14" fill="#dcfce7"/><rect x="32" y="8" width="18" height="14" fill="#dcfce7"/><rect x="56" y="8" width="18" height="14" fill="#dcfce7"/><circle cx="20" cy="46" r="7" fill="#1e293b"/><circle cx="76" cy="46" r="7" fill="#1e293b"/><text x="48" y="38" text-anchor="middle" font-size="10" fill="#fff" font-weight="700">BUS</text></g></g></g>' +
+        '<g transform="translate(' + (x + 120) + ',' + (y + 40) + ')"><circle cx="0" cy="22" r="10" fill="none" stroke="#0f172a" stroke-width="3"/><circle cx="32" cy="22" r="10" fill="none" stroke="#0f172a" stroke-width="3"/><path d="M0 22 L12 4 L28 4 L32 22 M12 4 L16 22" fill="none" stroke="#dc2626" stroke-width="3"/></g>'; },
+      function (x, y) { var h = '<text x="' + (x + 45) + '" y="' + (y + 12) + '" text-anchor="middle" font-size="10" fill="#475569">6 autos</text><text x="' + (x + 135) + '" y="' + (y + 12) + '" text-anchor="middle" font-size="10" fill="#475569">1 autobús</text>'; for (var i = 0; i < 6; i++) h += '<circle cx="' + (x + 20 + (i % 3) * 25) + '" cy="' + (y + 35 + Math.floor(i / 3) * 28) + '" r="12" fill="#9ca3af" opacity=".85">' + prAnim('r', '11;14;11', 2.4) + '</circle>'; h += '<circle cx="' + (x + 135) + '" cy="' + (y + 48) + '" r="15" fill="#9ca3af" opacity=".85">' + prAnim('r', '14;16;14', 2.4) + '</circle><text x="' + (x + 90) + '" y="' + (y + 100) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">CO₂ por persona ↓</text>'; return h; }
+    ],
+    agua: [
+      function (x, y) { var h = '<ellipse cx="' + (x + 90) + '" cy="' + (y + 16) + '" rx="60" ry="16" fill="#94a3b8"/>'; for (var i = 0; i < 6; i++) { var dx = x + 45 + i * 18; h += '<path d="M' + dx + ' ' + (y + 38) + ' q-4 8 0 12 q4 -4 0 -12z" fill="#3b82f6">' + (PR_RM ? '' : '<animateTransform attributeName="transform" type="translate" values="0 0;0 50" dur="1.2s" begin="' + (i * 0.2) + 's" repeatCount="indefinite"/>') + '</path>'; } return h + '<path d="M' + (x + 20) + ' ' + (y + 100) + ' L' + (x + 90) + ' ' + (y + 75) + ' L' + (x + 160) + ' ' + (y + 100) + 'z" fill="#b45309"/>'; },
+      function (x, y) { return '<path d="M' + (x + 10) + ' ' + (y + 20) + ' H' + (x + 60) + ' V' + (y + 40) + '" fill="none" stroke="#64748b" stroke-width="6"/><rect x="' + (x + 45) + '" y="' + (y + 40) + '" width="30" height="24" fill="#fde68a" stroke="#92400e"/><text x="' + (x + 60) + '" y="' + (y + 56) + '" text-anchor="middle" font-size="9">filtro</text><path d="M' + (x + 60) + ' ' + (y + 64) + ' V' + (y + 74) + ' H' + (x + 95) + '" fill="none" stroke="#64748b" stroke-width="6"/>' +
+        '<rect x="' + (x + 95) + '" y="' + (y + 30) + '" width="70" height="75" rx="6" fill="#fff" stroke="#0f172a" stroke-width="2"/><rect x="' + (x + 98) + '" y="' + (y + 70) + '" width="64" height="32" fill="#3b82f6" opacity=".7">' + prAnim('y', (y + 95) + ';' + (y + 45) + ';' + (y + 95), 5) + prAnim('height', '7;57;7', 5) + '</rect><text x="' + (x + 130) + '" y="' + (y + 24) + '" text-anchor="middle" font-size="10">cisterna</text>' + prMov('M' + (x + 10) + ' ' + (y + 20) + ' H' + (x + 60) + ' V' + (y + 74) + ' H' + (x + 95), '#2563eb', 2.5, 3); },
+      function (x, y) { return '<path d="M' + (x + 40) + ' ' + (y + 20) + ' h50 v14 h-30 v10" fill="none" stroke="#475569" stroke-width="8"/>' + '<path d="M' + (x + 60) + ' ' + (y + 52) + ' q-5 9 0 13 q5 -4 0 -13z" fill="#3b82f6">' + (PR_RM ? '' : '<animateTransform attributeName="transform" type="translate" values="0 0;0 30" dur="1s" repeatCount="indefinite"/>') + '</path><path d="M' + (x + 40) + ' ' + (y + 85) + ' h40 l-6 25 h-28z" fill="#93c5fd" stroke="#1e3a8a"/><path d="M' + (x + 105) + ' ' + (y + 70) + ' q15 -20 30 0 q-15 25 -30 0z" fill="#22c55e"/><text x="' + (x + 120) + '" y="' + (y + 100) + '" text-anchor="middle" font-size="10">riego, limpieza</text>'; }
+    ],
+    residuos: [
+      function (x, y) { return '<path d="M' + (x + 60) + ' ' + (y + 30) + ' q30 -25 60 0 l10 70 h-80z" fill="#334155"/><path d="M' + (x + 80) + ' ' + (y + 14) + ' l10 -8 l10 8" fill="none" stroke="#334155" stroke-width="4"/><circle cx="' + (x + 40) + '" cy="' + (y + 95) + '" r="9" fill="#a16207"/><rect x="' + (x + 140) + '" y="' + (y + 82) + '" width="14" height="20" fill="#60a5fa"/><rect x="' + (x + 20) + '" y="' + (y + 70) + '" width="16" height="10" fill="#e5e7eb" stroke="#64748b"/>'; },
+      function (x, y) { var B = [['#16a34a', 'orgánico'], ['#2563eb', 'reciclable'], ['#6b7280', 'otros']], h = ''; B.forEach(function (b, i) { var bx = x + 8 + i * 58; h += '<path d="M' + bx + ' ' + (y + 55) + ' h48 l-5 50 h-38z" fill="' + b[0] + '"/><text x="' + (bx + 24) + '" y="' + (y + 120) + '" text-anchor="middle" font-size="9.5">' + b[1] + '</text>'; if (!PR_RM) h += '<rect x="' + (bx + 18) + '" width="12" height="12" rx="2" fill="' + b[0] + '" opacity=".75"><animate attributeName="y" values="' + (y + 5) + ';' + (y + 60) + '" dur="1.6s" begin="' + (i * 0.5) + 's" repeatCount="indefinite"/></rect>'; }); return h; },
+      function (x, y) { return '<path d="M' + (x + 20) + ' ' + (y + 105) + ' q50 -60 100 0z" fill="#78350f"/><path d="M' + (x + 70) + ' ' + (y + 62) + ' v-20" stroke="#16a34a" stroke-width="4"/><path d="M' + (x + 70) + ' ' + (y + 48) + ' q-14 -10 -18 -2 q8 8 18 2z M' + (x + 70) + ' ' + (y + 48) + ' q14 -10 18 -2 q-8 8 -18 2z" fill="#22c55e">' + prAnim('opacity', '.5;1;.5', 2) + '</path><g transform="translate(' + (x + 145) + ',' + (y + 60) + ')"><g>' + (PR_RM ? '' : '<animateTransform attributeName="transform" type="rotate" values="0;360" dur="6s" repeatCount="indefinite"/>') + '<text text-anchor="middle" y="12" font-size="34" fill="#2563eb">♻</text></g></g>'; }
+    ],
+    local: [
+      function (x, y) { return '<path d="M' + (x + 50) + ' ' + (y + 50) + ' h90 l-12 50 h-66z" fill="#d97706"/><path d="M' + (x + 65) + ' ' + (y + 50) + ' q30 -40 60 0" fill="none" stroke="#92400e" stroke-width="4"/><circle cx="' + (x + 75) + '" cy="' + (y + 45) + '" r="9" fill="#ef4444"/><circle cx="' + (x + 95) + '" cy="' + (y + 42) + '" r="9" fill="#f97316"/><path d="M' + (x + 112) + ' ' + (y + 46) + ' q6 -14 12 0z" fill="#16a34a"/>'; },
+      function (x, y) { var near = 'M' + (x + 20) + ' ' + (y + 90) + ' Q' + (x + 70) + ' ' + (y + 60) + ' ' + (x + 150) + ' ' + (y + 90); return '<path d="M' + (x + 20) + ' ' + (y + 90) + ' C' + (x + 20) + ' ' + (y - 20) + ' ' + (x + 160) + ' ' + (y - 20) + ' ' + (x + 150) + ' ' + (y + 90) + '" fill="none" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6 5"/><text x="' + (x + 85) + '" y="' + (y + 22) + '" text-anchor="middle" font-size="9.5" fill="#64748b">ruta lejana</text><path d="' + near + '" fill="none" stroke="#16a34a" stroke-width="4"/>' +
+        '<rect x="' + (x + 4) + '" y="' + (y + 92) + '" width="30" height="20" fill="#86efac" stroke="#166534"/><text x="' + (x + 19) + '" y="' + (y + 124) + '" text-anchor="middle" font-size="9">granja</text><rect x="' + (x + 136) + '" y="' + (y + 92) + '" width="30" height="20" fill="#fde68a" stroke="#92400e"/><text x="' + (x + 151) + '" y="' + (y + 124) + '" text-anchor="middle" font-size="9">mercado</text>' +
+        (PR_RM ? '' : '<g><rect x="-10" y="-7" width="20" height="12" rx="2" fill="#16a34a"/><animateMotion dur="3s" repeatCount="indefinite" path="' + near + '"/></g>'); },
+      function (x, y) { return '<text x="' + (x + 6) + '" y="' + (y + 30) + '" font-size="10">lejano</text><rect x="' + (x + 50) + '" y="' + (y + 20) + '" width="120" height="14" fill="#cbd5e1"/><text x="' + (x + 6) + '" y="' + (y + 62) + '" font-size="10">local</text><rect x="' + (x + 50) + '" y="' + (y + 52) + '" width="25" height="14" fill="#16a34a">' + prAnim('width', '0;25;25', 3) + '</rect><text x="' + (x + 90) + '" y="' + (y + 95) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">km recorridos ↓</text>'; }
+    ],
+    sombra: [
+      function (x, y) { var h = '<circle cx="' + (x + 90) + '" cy="' + (y + 45) + '" r="22" fill="#facc15">' + prAnim('r', '20;24;20', 2.5) + '</circle>'; for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4; h += '<line x1="' + (x + 90 + 30 * Math.cos(a)) + '" y1="' + (y + 45 + 30 * Math.sin(a)) + '" x2="' + (x + 90 + 44 * Math.cos(a)) + '" y2="' + (y + 45 + 44 * Math.sin(a)) + '" stroke="#f59e0b" stroke-width="4" stroke-linecap="round"/>'; } return h; },
+      function (x, y) { var h = '<rect x="' + (x + 82) + '" y="' + (y + 70) + '" width="14" height="40" fill="#92400e"/><circle cx="' + (x + 89) + '" cy="' + (y + 50) + '" r="40" fill="#16a34a"/><circle cx="' + (x + 62) + '" cy="' + (y + 62) + '" r="22" fill="#22c55e"/><circle cx="' + (x + 118) + '" cy="' + (y + 60) + '" r="22" fill="#22c55e"/><ellipse cx="' + (x + 89) + '" cy="' + (y + 114) + '" rx="60" ry="6" fill="#0f172a" opacity=".25"/>';
+        for (var i = 0; i < 3; i++) h += '<circle cx="' + (x + 60 + i * 28) + '" cy="' + (y + 20) + '" r="3" fill="#60a5fa">' + prAnim('cy', (y + 25) + ';' + (y - 5), 2) + prAnim('opacity', '1;0', 2) + '</circle>'; return h + '<text x="' + (x + 150) + '" y="' + (y + 12) + '" text-anchor="end" font-size="9" fill="#2563eb">vapor de agua</text>'; },
+      function (x, y) { function term(tx, v, col, t) { return '<rect x="' + (tx - 6) + '" y="' + (y + 10) + '" width="12" height="80" rx="6" fill="#fff" stroke="#334155"/><rect x="' + (tx - 3) + '" y="' + (y + 90 - v) + '" width="6" height="' + v + '" fill="' + col + '"/><circle cx="' + tx + '" cy="' + (y + 95) + '" r="9" fill="' + col + '"/><text x="' + tx + '" y="' + (y + 120) + '" text-anchor="middle" font-size="10">' + t + '</text>'; } return term(x + 50, 70, '#dc2626', 'sin árboles') + term(x + 130, 40, '#2563eb', 'con árboles'); }
+    ]
+  };
+  function prEscena(p, i, raiz) {
+    var svg = $('svg', raiz); if (!svg) return;
+    var dims = Object.keys(p.d), act = i < 0 ? -1 : i, ult = act >= 3 + dims.length, op = function (k) { return act < 0 || ult || act === k ? 1 : 0.3; }, ESC = PR_ESC[p.k] || PR_ESC.transporte;
+    var h = '<defs><marker id="pr-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5 0 10z" fill="#475569"/></marker></defs>';
+    var T = [['Entrada', p.e, '#1c7ed6', '#e7f1fb'], ['Proceso', p.p, '#7048e8', '#efeafc'], ['Salida', p.s, '#2f9e44', '#e6f6ea']];
+    T.forEach(function (t, k) {
+      var x = 10 + k * 215;
+      h += '<g opacity="' + op(k) + '"' + (act === k ? ' class="pr-act"' : '') + '><rect x="' + x + '" y="8" width="190" height="200" rx="14" fill="' + t[3] + '" stroke="' + t[2] + '" stroke-width="' + (act === k ? 4 : 2) + '"/><text x="' + (x + 95) + '" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="' + t[2] + '">' + t[0] + '</text>' +
+        ESC[k](x + 10, 38) + prTxt(x + 95, 176, t[1], 30, { fs: 11 }) + '</g>';
+      if (k < 2) h += '<line x1="' + (x + 192) + '" y1="108" x2="' + (x + 213) + '" y2="108" stroke="#475569" stroke-width="3" marker-end="url(#pr-fl)"/>' + (act < 0 || act === k + 1 ? prMov('M' + (x + 190) + ' 108 H' + (x + 214), t[2], 1.2, 1) : '');
+    });
+    /* ciclo que interrumpe */
+    var cx = 95, cy = 280;
+    h += '<g opacity="' + op(3) + '"><rect x="10" y="222" width="250" height="112" rx="14" fill="#fff4e0" stroke="#f08c00" stroke-width="' + (act === 3 ? 4 : 2) + '"/><text x="135" y="240" text-anchor="middle" font-size="13" font-weight="800" fill="#c2410c">Ciclo que interrumpe</text>' +
+      '<circle cx="' + cx + '" cy="' + cy + '" r="30" fill="none" stroke="#dc2626" stroke-width="4" stroke-dasharray="150 40"' + (PR_RM ? '' : ' class="pr-giro" style="transform-origin:' + cx + 'px ' + cy + 'px"') + '/><text x="' + cx + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="13" font-weight="800" fill="#dc2626">R</text>' +
+      '<g transform="translate(' + (cx + 22) + ',' + (cy - 30) + ')"><text font-size="20" fill="#0f172a">✂</text></g>' + prTxt(195, 262, 'Debilita ' + p.c, 20, { fs: 10.5 }) + '</g>';
+    /* dimensiones */
+    var DI = { Ambiental: ['#2f9e44', '#e6f6ea', '🌿'], Social: ['#1c7ed6', '#e7f1fb', '👥'], 'Económica': ['#f08c00', '#fff4e0', '💰'] };
+    dims.forEach(function (k, j) {
+      var x = 272 + j * 120, d = DI[k] || ['#475569', '#f1f5f9', '•'], on = act === 4 + j;
+      h += '<g opacity="' + op(4 + j) + '"><rect x="' + x + '" y="222" width="112" height="112" rx="14" fill="' + d[1] + '" stroke="' + d[0] + '" stroke-width="' + (on ? 4 : 2) + '"/><text x="' + (x + 56) + '" y="252" text-anchor="middle" font-size="22">' + d[2] + (on && !PR_RM ? '<animate attributeName="font-size" values="20;26;20" dur="1.2s" repeatCount="indefinite"/>' : '') + '</text><text x="' + (x + 56) + '" y="272" text-anchor="middle" font-size="12" font-weight="800" fill="' + d[0] + '">' + k + '</text>' + prTxt(x + 56, 290, p.d[k], 19, { fs: 10 }) + '</g>';
+    });
+    svg.innerHTML = h;
+  }
   C.pagina('CIB1-U1-T05', function () {
     var svg = $('#ciclo-svg'), msg = $('#ciclo-msg'), actual = 'R', paso = 0;
     var N = function (k) { return CLD.V[k][0]; }, mueve = function (k, d) { return CLD.V[k][d > 0 ? 1 : 2]; };
@@ -806,7 +936,8 @@
     X.ejemplo({
       raiz: '#ej-practica', id: 'CIB1-U1-T05-practica', propuesta: { pr: 'transporte' },
       preparar: function (d) { var p = PRACT[d.pr] || PRACT.transporte; p.k = d.pr; return p; },
-      pasos: function (p) { return [['Entrada', esc(p.e) + '.'], ['Proceso', esc(p.p) + '.'], ['Salida', esc(p.s) + '.'], ['Ciclo que interrumpe', 'Debilita ' + esc(p.c) + '.']].concat(Object.keys(p.d).map(function (k) { return ['Dimensión ' + k.toLowerCase(), esc(p.d[k]) + '.']; })); }
+      pasos: function (p) { return [['Entrada', esc(p.e) + '.'], ['Proceso', esc(p.p) + '.'], ['Salida', esc(p.s) + '.'], ['Ciclo que interrumpe', 'Debilita ' + esc(p.c) + '.']].concat(Object.keys(p.d).map(function (k) { return ['Dimensión ' + k.toLowerCase(), esc(p.d[k]) + '.']; })); },
+      dibujar: function (p, i, raiz) { prEscena(p, i, raiz); }
     });
     var gDim = function () { var k = R.pick(Object.keys(PRACT)), p = PRACT[k], dim = R.pick(Object.keys(p.d)); return X.opcion('La práctica «' + esc(p.p) + '» ' + esc(p.d[dim]) + '. ¿Qué dimensión de la sustentabilidad atiende esa consecuencia?', dim, ['Ambiental', 'Social', 'Económica'], [['Dimensiones', 'Ambiental: medio ambiente · Social: bienestar de las personas · Económica: sistemas de producción y costos.']], { tag: 'dimensiones' }); };
     var gCic = C.preg([

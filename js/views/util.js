@@ -23,9 +23,11 @@
   /* Pasos: <div class="pasos"><ol><li class="paso">…</li></ol> + botones [data-paso="prev|next|play"] */
   function Pasos(raiz, opciones) {
     this.raiz = raiz; this.op = opciones || {}; this.i = -1; this.timer = null;
+    /* op.ctl: contenedor de los botones fuera de la caja de pasos; op.pausar: el botón de reproducir alterna con pausa (Cib II, checklist-aplicar, punto 71) */
+    this.ctl = this.op.ctl || raiz;
     this.items = function () { return raiz.querySelectorAll('.paso'); };
     var self = this;
-    raiz.querySelectorAll('[data-paso]').forEach(function (b) {
+    this.ctl.querySelectorAll('[data-paso]').forEach(function (b) {
       b.addEventListener('click', function () {
         var a = b.getAttribute('data-paso');
         if (a === 'prev') self.ir(self.i - 1);
@@ -43,20 +45,28 @@
       li.classList.toggle('actual', k === n);
       li.setAttribute('aria-hidden', k <= n ? 'false' : 'true');
     });
-    var c = this.raiz.querySelector('.pasos__contador');
+    var c = this.ctl.querySelector('.pasos__contador') || this.raiz.querySelector('.pasos__contador');
     if (c) c.textContent = n < 0 ? 'Listo para comenzar' : 'Paso ' + (n + 1) + ' de ' + t;
-    var p = this.raiz.querySelector('[data-paso="prev"]'), s = this.raiz.querySelector('[data-paso="next"]');
+    var p = this.ctl.querySelector('[data-paso="prev"]'), s = this.ctl.querySelector('[data-paso="next"]');
     if (p) p.disabled = n < 0; if (s) s.disabled = n >= t - 1;
     if (this.op.alPaso) this.op.alPaso(n);
   };
   Pasos.prototype.reiniciar = function () { this.detener(); this.ir(-1); };
-  Pasos.prototype.detener = function () { clearTimeout(this.timer); this.timer = null; };
+  Pasos.prototype.detener = function () { clearTimeout(this.timer); this.timer = null; this.icono(false); };
+  Pasos.prototype.icono = function (on) {
+    var b = this.ctl.querySelector('[data-paso="play"][data-ico]'); if (!b) return;
+    b.innerHTML = '<i class="bi ' + (on ? 'bi-pause-fill' : 'bi-play-fill') + '" aria-hidden="true"></i>';
+    b.setAttribute('aria-label', on ? 'Pausar los pasos' : 'Reproducir los pasos'); b.title = on ? 'Pausar' : 'Reproducir'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  };
   Pasos.prototype.reproducir = function () {
-    var self = this; this.detener();
+    var self = this, seguir = this.op.pausar;
+    if (seguir && this.timer) { this.detener(); return; }
+    this.detener();
     if (reduce) { this.ir(this.total() - 1); return; }
-    this.ir(-1);
+    if (!seguir || this.i >= this.total() - 1) this.ir(-1);
+    this.icono(true);
     (function sig() {
-      if (self.i >= self.total() - 1) return;
+      if (self.i >= self.total() - 1) { self.timer = null; self.icono(false); return; }
       self.ir(self.i + 1);
       self.timer = setTimeout(sig, self.op.pausa ? self.op.pausa(self.i) : 1600);
     })();

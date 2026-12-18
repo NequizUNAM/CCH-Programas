@@ -260,9 +260,21 @@
   function ejemplo(op) {
     var raiz = typeof op.raiz === 'string' ? $(op.raiz) : op.raiz; if (!raiz) return null;
     var form = $('form', raiz), msg = $('.lab-msg', raiz), caja = $('.pasos', raiz), res = $('.mx-resumen', raiz), v = null;
+    /* Cib II (checklist-aplicar, punto 71): controles de pasos como iconos de reproductor en la misma fila que el botón principal y «Restablecer propuesta» */
+    var ctl = null;
+    if (caja && form && !$('ol', caja) && /^CIB2/.test(document.body.getAttribute('data-codigo') || '')) {
+      caja.innerHTML = '<div class="pasos__barra pasos__barra--min"><span class="pasos__contador" aria-live="polite"></span></div><ol></ol>';
+      var acc = document.createElement('div'), sub = $('button[type="submit"]', form), rst = $('[data-accion="restablecer"]', form); acc.className = 'lab-acc';
+      if (sub) acc.appendChild(sub); if (rst) acc.appendChild(rst);
+      ctl = document.createElement('div'); ctl.className = 'lab-media'; ctl.setAttribute('role', 'group'); ctl.setAttribute('aria-label', 'Controles de los pasos');
+      ctl.innerHTML = '<button type="button" class="btn-lab btn-lab--sec btn-ico" data-paso="prev" aria-label="Paso anterior" title="Paso anterior"><i class="bi bi-skip-start-fill" aria-hidden="true"></i></button>' +
+        '<button type="button" class="btn-lab btn-ico" data-paso="play" data-ico="1" aria-label="Reproducir los pasos" title="Reproducir" aria-pressed="false"><i class="bi bi-play-fill" aria-hidden="true"></i></button>' +
+        '<button type="button" class="btn-lab btn-lab--sec btn-ico" data-paso="next" aria-label="Paso siguiente" title="Paso siguiente"><i class="bi bi-skip-end-fill" aria-hidden="true"></i></button>';
+      acc.appendChild(ctl); form.appendChild(acc);
+    }
     if (caja && !$('ol', caja)) caja.innerHTML = '<div class="pasos__barra"><button type="button" class="btn-lab btn-lab--sec" data-paso="prev">◀ Anterior</button><button type="button" class="btn-lab" data-paso="next">Siguiente ▶</button><button type="button" class="btn-lab btn-lab--sec" data-paso="play">⏵ Reproducir</button><span class="pasos__contador" aria-live="polite"></span></div><ol></ol>';
     var ol = caja ? $('ol', caja) : null;
-    var pasos = caja ? new Util.Pasos(caja, { alPaso: function (i) { if (op.dibujar && v) op.dibujar(v, i, raiz); } }) : null;
+    var pasos = caja ? new Util.Pasos(caja, { ctl: ctl, pausar: !!ctl, alPaso: function (i) { if (op.dibujar && v) op.dibujar(v, i, raiz); } }) : null;
     var campos = function () { return $$('[name]', form); };
     function poner(d) { campos().forEach(function (c) { if (d[c.name] !== undefined) { if (c.type === 'checkbox') c.checked = !!d[c.name]; else c.value = d[c.name]; } }); }
     function leer() { var d = {}; campos().forEach(function (c) { d[c.name] = c.type === 'checkbox' ? c.checked : c.value; }); return d; }

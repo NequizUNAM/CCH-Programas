@@ -77,7 +77,7 @@
     if (card) codigo(card);
     function pintar(i) {
       if (!ult) return; var p = ult.pasos[i < 0 ? 0 : i]; if (!p) return;
-      if (i < 0) { if (card) marcarLinea(card, 0); if (vars) vars.innerHTML = '<p class="mx-nota mb-0">Pulsa «Siguiente» o «Reproducir» para seguir el programa línea por línea.</p>'; if (cons) cons.textContent = ''; return; }
+      if (i < 0) { if (card) marcarLinea(card, 0); if (vars) vars.innerHTML = '<p class="mx-nota mb-0">Pulsa «Siguiente» (<i class="bi bi-skip-end-fill" aria-hidden="true"></i>) o «Reproducir» (<i class="bi bi-play-fill" aria-hidden="true"></i>) para seguir el programa línea por línea.</p>'; if (cons) cons.textContent = ''; return; }
       if (card) marcarLinea(card, p.l);
       if (vars) { var ks = Object.keys(p.vars); vars.innerHTML = ks.length ? X.htable(['Variable', 'Valor'], ks.map(function (k) { return ['<code>' + esc(k) + '</code>', { v: '<code>' + esc(fmtVal(p.vars[k])) + '</code>', c: (i > 0 && ult.pasos[i - 1].vars[k] !== p.vars[k]) ? 'hl' : '' }]; }), 'tabla-eq tabla-mx traza-tabla') : '<p class="mx-nota mb-0">Aún no hay variables.</p>'; }
       if (cons) cons.textContent = p.out;

@@ -282,12 +282,133 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         asks: ['Construir la FDP', 'Media μ', 'σ'],
         interp: m => `$\\mu=${decT(m.E, 2)}$ años: coincide con la edad promedio de <b>todo el grupo</b> $\\frac{5\\cdot 17+4\\cdot 19+21}{10}=18.2$. Es una propiedad útil: el promedio de una muestra aleatoria sin reemplazo tiene como media la <b>media poblacional</b>. Nota que X = 19 junta dos casos: (17, 21) y (19, 19).`, sym: null }
     );
-    const ORDER = ['mon', 'dad', 'rat', 'ber', 'cer', 'maq', 'dro', 'caj', 'san', 'mo4', 'fab', 'doc', 'mnd', 'est', 'jue', 'med1', 'med2'];
-    EXS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)); EXS.forEach((e, i) => { e.num = i + 1; e.grp = i < 14 ? 'Hoja de ejercicios' : 'Extras'; });
+    /* ===================== Ejemplos del Cuaderno Estadística 2 (checklist-aplicar, punto 60) =====================
+       Enunciados del cuaderno con sus correcciones (ver «Notas de revisión»). Cuando el cuaderno solo pide los valores
+       de X, la probabilidad se elige con los botones y se dice que es un supuesto. */
+    const nX = s => +s[0], cnt = k => s => s.filter(c => c === k).length;
+    const uno = (pairs) => () => pairs.map(([x, p, c]) => ({ s: String(x), t: 'x = ' + x, n: 'x = ' + x, p, c }));
+    EXS.push(
+      { id: 'tet', cuad: true, ico: '🔺', tit: 'Tetraedro lanzado dos veces', lv: 1, kind: 'grid', grid: { n: 4, rowL: '1.er lanzamiento', colL: '2.º lanzamiento',
+          t1: 'El tetraedro tiene 4 caras numeradas del 1 al 4. Al lanzarlo dos veces hay $4\\cdot 4=16$ pares $(a,b)$; con un tetraedro equilibrado son <b>igualmente probables</b>: $P(a,b)=\\frac{1}{16}$.',
+          rule: 'X = a + b', t2: 'Cada color es un valor de la suma: las celdas con la misma suma forman una diagonal. La suma 5 es la más larga (4 celdas).' },
+        xf: s => s[0] + s[1],
+        exp: 'Lanzar <b>dos veces un tetraedro</b> con caras 1, 2, 3 y 4. Hay $4\\cdot 4=16$ pares igualmente probables.',
+        enun: `Un <span class="hl hl-e">tetraedro con sus caras numeradas del 1 al 4 se lanza dos veces</span>. Sea <span class="hl hl-v">X la variable aleatoria que asocia la suma de los números</span>.<br><span class="small text-muted">a) ¿Qué valores puede tomar X? b) Construye la FDP. c) Calcula E(X) y σ. (Cuaderno, Ejemplo 1; para la FDP se supone un tetraedro equilibrado.)</span>`,
+        va: 'X = a + b, la suma de los dos lanzamientos. Recorrido: {2, 3, 4, 5, 6, 7, 8}.',
+        rule: 'X = a + b',
+        asks: ['Valores de X (recorrido)', 'Construir la FDP', 'E(X) y σ'],
+        interp: m => `La suma esperada es <b>${decT(m.E, 2)}</b> (el doble de 2.5, el promedio de una cara). La FDP es simétrica alrededor de 5: $P(X=x)=\\frac{4-|x-5|}{16}$.`,
+        sym: x => `\\frac{4-|${x}-5|}{16}=\\frac{${4 - Math.abs(x - 5)}}{16}` },
+      { id: 'exa', cuad: true, ico: '📝', tit: 'Examen de 3 preguntas (+5 / −2)', lv: 2, kind: 'tree', L: 3, par: { p: F(1, 2) }, parLab: 'Supuesto: probabilidad de contestar bien p =', parOpts: [F(1, 4), F(1, 3), F(1, 2), F(2, 3), F(3, 4)],
+        opts: ex => [{ s: 'g', n: 'Contesta bien (+5)', p: ex.par.p, c: OK }, { s: 'p', n: 'Contesta mal (−2)', p: fsub(F(1), ex.par.p), c: BAD }],
+        xf: s => 5 * s.filter(c => c === 'g').length - 2 * s.filter(c => c === 'p').length,
+        exp: 'Contestar <b>3 preguntas</b>: cada una bien (g, +5 puntos) o mal (p, −2 puntos). Hay $2^3=8$ resultados.',
+        enun: `En un examen un estudiante <b>gana 5 puntos</b> por cada pregunta bien contestada y <b>pierde 2 puntos</b> si no la contesta correctamente. <span class="hl hl-e">El examen tiene 3 preguntas</span> y <span class="hl hl-v">X representa el número de puntos que puede ganar o perder</span>.<br><span class="small text-muted">I) Espacio muestral. II) Asignación de X a cada resultado. III) Recorrido. (Cuaderno, Ejemplo 2.) Para construir además la FDP se <b>supone</b> que cada pregunta se contesta bien con probabilidad p, de forma independiente; cámbiala con los botones.</span>`,
+        va: 'X = 5·(buenas) − 2·(malas). Recorrido: {15, 8, 1, −6}.',
+        rule: 'ggg → 15 · dos g → 8 · una g → 1 · ppp → −6',
+        asks: ['Espacio muestral y asignación', 'Recorrido de X', 'FDP (con el supuesto p)', 'E(X)'],
+        interp: m => `El recorrido no depende de p: siempre es {15, 8, 1, −6}. Con $p=${ftx(m.ex.par.p)}$ se esperan <b>${decT(m.E, 2)}</b> puntos: $E(X)=3\\,(5p-2q)=${ftx(m.E)}$.`,
+        sym: null },
+      { id: 'hue', cuad: true, ico: '🥚', tit: 'Canasta con dos huevos', lv: 1, kind: 'tree', L: 2, par: { p: F(1, 2) }, parLab: 'Supuesto: probabilidad de que un huevo sea rojo p =', parOpts: [F(1, 4), F(1, 3), F(1, 2), F(2, 3), F(3, 4)],
+        opts: ex => [{ s: 'r', n: 'Rojo', p: ex.par.p, c: BAD }, { s: 'b', n: 'Blanco', p: fsub(F(1), ex.par.p), c: '#868e96' }],
+        xf: cnt('r'),
+        exp: 'Revisar <b>dos huevos</b>, uno tras otro: cada uno es rojo (r) o blanco (b). Hay $2^2=4$ resultados.',
+        enun: `Una canasta contiene <span class="hl hl-e">dos huevos de gallina</span> que pueden ser blancos o rojos. Se revisan los huevos, uno tras otro. Sea <span class="hl hl-v">X = número de huevos rojos en la canasta</span>.<br><span class="small text-muted">I) Espacio muestral. II) Asignación. III) Recorrido. (Cuaderno, Ejemplo 3.) Para la FDP se <b>supone</b> que cada huevo es rojo con probabilidad p, independientemente.</span>`,
+        va: 'X = número de huevos rojos. Recorrido: {0, 1, 2}.',
+        rule: 'X = número de «r»',
+        asks: ['Espacio muestral', 'Recorrido de X', 'FDP (con el supuesto p)'],
+        interp: m => `S = {rr, rb, br, bb} y X toma los valores 0, 1 y 2. Con $p=${ftx(m.ex.par.p)}$ es una binomial $B(2,p)$: $E(X)=2p=${ftx(m.E)}$.`,
+        sym: (x, m) => { const p = m.ex.par.p, q = fsub(F(1), p); return `\\binom{2}{${x}}\\left(${ftx(p)}\\right)^{${x}}\\left(${ftx(q)}\\right)^{${2 - x}}`; } },
+      { id: 'def', cuad: true, ico: '🔩', tit: 'Tres artículos: número de defectuosos', lv: 1, kind: 'tree', L: 3, par: { p: F(1, 10) }, parLab: 'Supuesto: probabilidad de que un artículo sea defectuoso p =', parOpts: [F(1, 20), F(1, 10), F(1, 5), F(1, 4), F(1, 2)],
+        opts: ex => [{ s: 'f', n: 'Funciona (f)', p: fsub(F(1), ex.par.p), c: OK }, { s: 'd', n: 'Defectuoso (d)', p: ex.par.p, c: BAD }],
+        xf: cnt('d'),
+        exp: 'Escoger <b>3 artículos</b> de un proceso de manufactura: cada uno funciona (f) o es defectuoso (d). Hay $2^3=8$ resultados.',
+        enun: `Se escogen <span class="hl hl-e">3 artículos de un proceso de manufactura</span> y se desea saber el número de artículos defectuosos. Sea <span class="hl hl-v">X el número de artículos defectuosos</span>. ¿Qué valores puede tomar X?<br><span class="small text-muted">(Cuaderno, p. 12. El cuaderno dice {1, 2, 3}; el resultado fff da X = 0, así que el recorrido es {0, 1, 2, 3}.) Para la FDP se <b>supone</b> una probabilidad p de defecto por artículo.</span>`,
+        va: 'X = número de «d». Recorrido: {0, 1, 2, 3}.',
+        rule: 'X = número de «d»',
+        asks: ['Recorrido de X', 'FDP (con el supuesto p)', 'E(X)'],
+        interp: m => `Ojo: <b>X = 0 es posible</b> (fff); con $p=${ftx(m.ex.par.p)}$ es incluso el valor más probable: $P(X=0)=${ftx(m.rows[0].p)}\\approx ${decT(m.rows[0].p, 4)}$.`,
+        sym: (x, m) => { const p = m.ex.par.p, q = fsub(F(1), p); return `\\binom{3}{${x}}\\left(${ftx(p)}\\right)^{${x}}\\left(${ftx(q)}\\right)^{${3 - x}}`; } },
+      { id: 'pro', cuad: true, ico: '✖️', tit: 'Dos dados: el producto', lv: 2, kind: 'grid', grid: { n: 6, rowL: '1.er dado', colL: '2.º dado',
+          t1: 'Dos dados justos: $6\\cdot 6=36$ pares $(a,b)$ <b>igualmente probables</b>, cada uno con $P=\\frac{1}{36}$.',
+          rule: 'X = a · b', t2: 'Cada color es un valor del producto. Hay 18 productos distintos; 6 y 12 son los que más se repiten (4 celdas cada uno).' },
+        xf: s => s[0] * s[1],
+        exp: 'Lanzar <b>dos dados justos</b> y multiplicar los números. Hay 36 pares igualmente probables.',
+        enun: `Se lanza un <span class="hl hl-e">par de dados</span>. Sea <span class="hl hl-v">X la variable aleatoria que asocia el producto de los números</span>. Calcula la media de la FDP.<br><span class="small text-muted">(Cuaderno, Ejemplo 5 a). En la tabla del cuaderno, (2,5) y (2,6) valen 10 y 12, y P(36) = 1/36.)</span>`,
+        va: 'X = a · b (de 1 a 36, 18 valores distintos).',
+        rule: 'X = a · b',
+        asks: ['Construir la FDP', 'Media μ = E(X)', 'σ'],
+        interp: m => `$\\mu=${ftx(m.E)}=${decT(m.E, 2)}$: el producto de las medias, $3.5\\cdot 3.5=12.25$, porque los dados son independientes.`,
+        sym: null },
+      { id: 'com', cuad: true, ico: '💡', tit: 'Tres componentes electrónicos (+10 / −4)', lv: 2, kind: 'tree', L: 3,
+        opts: () => [{ s: 'F', n: 'Funciona (+$10)', p: F(7, 10), c: OK }, { s: 'D', n: 'Falla (−$4)', p: F(3, 10), c: BAD }],
+        xf: s => 10 * s.filter(c => c === 'F').length - 4 * s.filter(c => c === 'D').length,
+        exp: 'Revisar <b>3 componentes</b> independientes: cada uno funciona (F, 0.7) o falla (D, 0.3). Hay $2^3=8$ resultados.',
+        enun: `Una empresa fabrica componentes electrónicos. Se revisan <span class="hl hl-e">3 componentes seleccionados independientemente</span>. P(F) = 0.7 de que funcione y P(D) = 0.3 de que falle. Si funciona, la empresa gana <span class="cx">$10</span>; si falla, pierde <span class="cx">$4</span>. Sea <span class="hl hl-v">X la ganancia total con los 3 componentes</span>.<br><span class="small text-muted">a)–i) Árbol, espacio muestral, FDP, Σp = 1, acumulada, E(X), σ² y σ, gráficas. (Cuaderno, Ejemplo extra; se usan las probabilidades exactas 0.343, 0.441, 0.189 y 0.027.)</span>`,
+        va: 'X = 10·(funcionan) − 4·(fallan). Recorrido: {30, 16, 2, −12}.',
+        rule: 'FFF → 30 · dos F → 16 · una F → 2 · DDD → −12',
+        asks: ['Construir la FDP', 'FDP acumulada', 'E(X)', 'σ² y σ'],
+        interp: m => `La ganancia esperada es <b>$${decT(m.E, 2)}</b> por lote de 3, con $\\sigma^2=${decT(m.V, 2)}$ y $\\sigma\\approx ${dec(m.sd, 2)}$. Si se redondean las probabilidades a 2 decimales (0.34, 0.44…) los resultados cambian un poco; por eso se usan exactas.`,
+        sym: null },
+      { id: 'kk', cuad: true, ico: '🔑', tit: 'Encontrar la constante k', lv: 2, kind: 'tree', L: 1,
+        opts: uno([[1, F(2, 7), BLU], [3, F(4, 7), ORG], [5, F(1, 7), PUR]]),
+        xf: nX,
+        exp: 'La FDP tiene <b>tres valores</b>: f(1) = k, f(3) = 2k y f(5) = 0.5k. Como las probabilidades suman 1: $k+2k+0.5k=3.5k=1$, así que $k=\\frac{1}{3.5}=\\frac{2}{7}$.',
+        enun: `Encuentra el valor de <span class="hl hl-e">k</span> para que la tabla represente una distribución de probabilidad de la VAD X: <b>f(1) = k</b>, <b>f(3) = 2k</b>, <b>f(5) = 0.5k</b>. Después grafica la FDP con segmentos verticales.<br><span class="small text-muted">(Cuaderno, Ejemplo 8. La gráfica correcta va en x = 1, 3, 5 con alturas 2/7, 4/7 y 1/7.)</span>`,
+        va: 'X ∈ {1, 3, 5} con f(1) = 2/7, f(3) = 4/7, f(5) = 1/7.',
+        rule: 'k = 2/7: f(1) = k, f(3) = 2k, f(5) = 0.5k',
+        asks: ['Encontrar k', 'FDP y su gráfica', 'E(X)'],
+        interp: m => `$3.5k=1\\Rightarrow k=\\frac{2}{7}$: $f(1)=\\frac{2}{7}$, $f(3)=\\frac{4}{7}$, $f(5)=\\frac{1}{7}$ y suman 1. Entonces $E(X)=${ftx(m.E)}\\approx ${decT(m.E, 2)}$.`,
+        sym: null },
+      { id: 'gat', cuad: true, ico: '🐱', tit: 'Gatitos vendidos en un día', lv: 1, kind: 'tree', L: 1,
+        opts: uno([[0, F(1, 2), BLU], [1, F(3, 10), ORG], [2, F(1, 5), PUR]]),
+        xf: nX,
+        exp: 'Se conoce la FDP del número de gatitos vendidos en un día: f(0) = 0.5, f(1) = 0.3 y f(2) = 0.2.',
+        enun: `Sea <span class="hl hl-v">X = número de gatitos vendidos en un día</span>, con <b>f(0) = 0.5</b>, <b>f(1) = 0.3</b> y <b>f(2) = 0.2</b>. Encuentra la función de distribución <b>acumulada</b> F(x).<br><span class="small text-muted">a) ¿Probabilidad de vender a lo más 1 gatito? b) ¿Probabilidad de vender exactamente 1? (Cuaderno, Ejemplo 9: la acumulada se escribe F(x), con mayúscula.)</span>`,
+        va: 'X ∈ {0, 1, 2}.',
+        rule: 'F(x) = P(X ≤ x)',
+        asks: ['FDP acumulada F(x)', 'a) P(X ≤ 1) = F(1)', 'b) P(X = 1) = f(1)'],
+        interp: () => `a) $F(1)=P(X\\le 1)=0.5+0.3=0.8$. b) $f(1)=P(X=1)=0.3$. La acumulada es escalonada: 0 si x &lt; 0; 0.5 si 0 ≤ x &lt; 1; 0.8 si 1 ≤ x &lt; 2; 1 si x ≥ 2.`,
+        sym: null },
+      { id: 'cr4', cuad: true, ico: '📦', tit: 'Caja: 8 buenos y 4 malos, con reemplazo', lv: 2, kind: 'tree', L: 2,
+        opts: () => [{ s: 'B', n: 'Buenas condiciones', p: F(2, 3), c: OK }, { s: 'M', n: 'Malas condiciones', p: F(1, 3), c: BAD }],
+        xf: cnt('M'),
+        exp: 'Extraer <b>2 productos con reemplazamiento</b> de una caja con 8 buenos y 4 malos: en cada extracción $P(M)=\\frac{4}{12}=\\frac{1}{3}$.',
+        enun: `Una caja contiene <b>8 productos en buenas condiciones y 4 en malas condiciones</b>. Se <span class="hl hl-e">extraen dos productos al azar con reemplazamiento</span>. Sea <span class="hl hl-v">X el número de productos en malas condiciones</span>. Calcula la desviación estándar de la FDP.<br><span class="small text-muted">(Cuaderno, Ejemplo 4.0: 4/9 es la varianza; σ = 2/3.)</span>`,
+        va: 'X = número de productos en malas condiciones (0, 1 o 2).',
+        rule: 'X = número de «M»',
+        asks: ['Construir la FDP', 'E(X)', 'σ² y σ'],
+        interp: m => `$\\mu=${ftx(m.E)}$, $\\sigma^2=${ftx(m.V)}$ y $\\sigma=\\sqrt{\\frac{4}{9}}=\\frac{2}{3}\\approx ${dec(m.sd, 4)}$. Es binomial $B(2,\\frac{1}{3})$: $\\sigma^2=npq=2\\cdot\\frac{1}{3}\\cdot\\frac{2}{3}$.`,
+        sym: (x) => `\\binom{2}{${x}}\\left(\\frac{1}{3}\\right)^{${x}}\\left(\\frac{2}{3}\\right)^{${2 - x}}` },
+      { id: 'rp2', cuad: true, ico: '📘', tit: 'Repaso 2: completar f(2) y calcular μ, σ', lv: 1, kind: 'tree', L: 1,
+        opts: uno([[0, F(1, 4), BLU], [1, F(1, 2), ORG], [2, F(1, 4), PUR]]),
+        xf: nX,
+        exp: 'La tabla da f(0) = 0.25 y f(1) = 0.50; falta f(2). Como las probabilidades suman 1: f(2) = 1 − 0.25 − 0.50 = 0.25.',
+        enun: `Calcula la media, la varianza y la desviación estándar de X con <b>f(0) = 0.25</b>, <b>f(1) = 0.50</b> y f(2) sin dato.<br><span class="small text-muted">(Cuaderno, Repaso de la Unidad 1, ejercicio 2: σ = √0.5 ≈ 0.7071, no 0.7.)</span>`,
+        va: 'X ∈ {0, 1, 2} con f(2) = 0.25.',
+        rule: 'f(2) = 1 − 0.25 − 0.50',
+        asks: ['Completar f(2)', 'μ, σ² y σ'],
+        interp: m => `$\\mu=${ftx(m.E)}$, $\\sigma^2=${ftx(m.V)}=0.5$ y $\\sigma=\\sqrt{0.5}\\approx ${dec(m.sd, 4)}$.`,
+        sym: null },
+      { id: 'rp3', cuad: true, ico: '📘', tit: 'Repaso 3: encontrar P₃ y X₃', lv: 3, kind: 'tree', L: 1,
+        opts: uno([[-2, F(1, 2), BLU], [0, F(1, 4), ORG], [8, F(3, 16), PUR], [12, F(1, 16), BAD]]),
+        xf: nX,
+        exp: 'Se conocen f(−2) = 1/2, f(0) = 1/4 y f(12) = 1/16, y <b>E(X) = 5/4</b>. Faltan $P_3$ y $X_3$.',
+        enun: `X tiene los valores −2, 0, <b>X₃</b> y 12 con probabilidades 1/2, 1/4, <b>P₃</b> y 1/16. Si <b>E(X) = 5/4</b>, encuentra P₃ y X₃.<br><span class="small text-muted">(Cuaderno, Repaso de la Unidad 1, ejercicio 3; el dato E(X) = 5/4 se agrega al enunciado porque la solución lo usa.)</span>`,
+        va: 'P₃ = 3/16 y X₃ = 8.',
+        rule: 'Σp = 1 da P₃; E(X) = 5/4 da X₃',
+        asks: ['P₃ con Σp = 1', 'X₃ con E(X) = 5/4', 'Comprobar E(X)'],
+        interp: m => `$\\frac{1}{2}+\\frac{1}{4}+P_3+\\frac{1}{16}=1\\Rightarrow P_3=\\frac{3}{16}$. Luego $-2\\cdot\\frac{1}{2}+X_3\\cdot\\frac{3}{16}+12\\cdot\\frac{1}{16}=\\frac{5}{4}\\Rightarrow \\frac{3}{16}X_3=\\frac{24}{16}\\Rightarrow X_3=8$. Comprobación: $E(X)=${ftx(m.E)}$.`,
+        sym: null }
+    );
+    const ORDER = ['mon', 'dad', 'rat', 'ber', 'cer', 'maq', 'dro', 'caj', 'san', 'mo4', 'fab', 'doc', 'mnd', 'est', 'jue', 'med1', 'med2', 'tet', 'exa', 'hue', 'def', 'pro', 'com', 'kk', 'gat', 'cr4', 'rp2', 'rp3'];
+    EXS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)); EXS.forEach((e, i) => { e.num = i + 1; e.grp = e.cuad ? 'Ejemplos del cuaderno' : (i < 14 ? 'Hoja de ejercicios' : 'Extras'); });
     EXS.find(e => e.id === 'dad').grid = { n: 6, rowL: '1.er dado', colL: '2.º dado', t1: 'Un dado tiene 6 caras, así que el experimento tiene $6\\cdot 6=36$ pares $(a,b)$ <b>igualmente probables</b>: $P(a,b)=\\frac{1}{6}\\cdot\\frac{1}{6}=\\frac{1}{36}$. (Con 36 hojas, un árbol sería enorme: se usa una <b>cuadrícula</b>.)', rule: 'X = máx(a, b)', t2: 'Cada color es un valor de X. Toca un color o una celda: las celdas con el mismo máximo forman una <b>escuadra</b> (L) con $2x-1$ celdas.' };
     EXS.forEach(e => { if (!e.br) e.br = (pre, ex) => e.opts(ex || e); });
     const PQ = { mon: [['ge', 4], ['le', 2]], dad: [['le', 3], ['ge', 5]], rat: [['ge', 2], ['le', 1]], ber: [['le', 0], ['ge', 1]], jue: [['ge', 5], ['le', -1]], cer: [['le', 2], ['ge', 2]], med1: [['ge', 2], ['eq', 0]], med2: [['ge', 800], ['le', 500]],
-      maq: [['ge', 2], ['eq', 3]], dro: [['ge', 2], ['le', 1]], caj: [['le', 5], ['ge', 15]], san: [['ge', 2], ['le', 1]], mo4: [['le', 2], ['ge', 3]], fab: [['eq', 0], ['ge', 1]], doc: [['ge', 3], ['le', 2]], mnd: [['ge', 15], ['le', 10]], est: [['ge', 19], ['le', 18]] };
+      maq: [['ge', 2], ['eq', 3]], dro: [['ge', 2], ['le', 1]], caj: [['le', 5], ['ge', 15]], san: [['ge', 2], ['le', 1]], mo4: [['le', 2], ['ge', 3]], fab: [['eq', 0], ['ge', 1]], doc: [['ge', 3], ['le', 2]], mnd: [['ge', 15], ['le', 10]], est: [['ge', 19], ['le', 18]],
+      tet: [['le', 4], ['ge', 7]], exa: [['ge', 8], ['le', 1]], hue: [['ge', 1], ['eq', 2]], def: [['ge', 1], ['eq', 0]], pro: [['ge', 20], ['le', 6]], com: [['ge', 16], ['le', 2]],
+      kk: [['le', 3], ['ge', 3]], gat: [['le', 1], ['eq', 1]], cr4: [['ge', 1], ['eq', 0]], rp2: [['ge', 1], ['le', 0]], rp3: [['ge', 8], ['le', 0]] };
     EXS.forEach(e => { e.pq = PQ[e.id]; });
 
     function outcomesOf(ex) {
@@ -513,7 +634,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       const boton = (e, i) => `<button type="button" class="exb lv${e.lv}${S.ex === i ? ' on' : ''}" data-a="ex" data-v="${i}" data-scroll="1" aria-pressed="${S.ex === i}" title="${e.tit} · ${NV[e.lv]}"><span class="exn">${e.num}</span><span class="exi" aria-hidden="true">${e.ico}</span><span class="ext">${e.tit}</span><span class="visually-hidden">, nivel ${NV[e.lv]}</span></button>`;
       const grupos = []; EXS.forEach((e, i) => { let g = grupos[grupos.length - 1]; if (!g || g.n !== e.grp) grupos.push(g = { n: e.grp, b: [] }); g.b.push(boton(e, i)); });
       const ley = `<span class="exley">${[1, 2, 3].map(l => `<span class="lv${l}">${NV[l]}</span>`).join('')}</span>`;
-      $('#ex-cards').innerHTML = grupos.map((g, k) => `<div class="col-12"><div class="exg"><i class="bi ${g.n === 'Extras' ? 'bi-stars' : 'bi-journal-check'} me-1"></i>${g.n} <span>${g.n === 'Extras' ? '(15–17: más ejemplos, incluidos de medicina)' : '(1–14, en orden de dificultad creciente de los temas)'}</span>${k ? '' : ley}</div>
+      $('#ex-cards').innerHTML = grupos.map((g, k) => `<div class="col-12"><div class="exg"><i class="bi ${g.n === 'Extras' ? 'bi-stars' : g.n === 'Ejemplos del cuaderno' ? 'bi-book' : 'bi-journal-check'} me-1"></i>${g.n} <span>${g.n === 'Extras' ? '(15–17: más ejemplos, incluidos de medicina)' : g.n === 'Ejemplos del cuaderno' ? '(18–28: ejemplos y repaso de la Unidad 1 del Cuaderno de Estadística 2, ya corregidos)' : '(1–14, en orden de dificultad creciente de los temas)'}</span>${k ? '' : ley}</div>
         <div class="exbs" role="group" aria-label="${g.n}">${g.b.join('')}</div></div>`).join('');
     }
     RENDERS.push(exCards, labR);
@@ -682,7 +803,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       $('#va-tabs').innerHTML = base.id === 'mon' ? `<span class="small fw-bold me-1 align-self-center">Mismo experimento, otra regla:</span><button class="${VA.k < 0 ? 'on' : ''}" style="--c:${CX}" data-a="vaTab" data-v="-1">Regla del ejercicio (ganancia)</button>` + VAS.map((t, i) => `<button class="${VA.k === i ? 'on' : ''}" style="--c:${CX}" data-a="vaTab" data-v="${i}">${t.t}</button>`).join('') : '';
       const tall = m.outs.length > 10 ? ' tall' : '';
       $('#va-body').innerHTML = `${exBar()}
-        <div class="va-ej" style="--c:${['', '#2f9e44', '#f08c00', '#e03131'][base.lv]}"><div class="va-ejh"><span class="va-ico" aria-hidden="true">${base.ico}</span><div><div class="va-ejt">${base.grp === 'Extras' ? 'Ejercicio extra' : 'Ejercicio'} ${base.num}${base.grp === 'Extras' ? '' : ' de la hoja'} · ${base.tit}</div><div class="small text-muted">${base.grp} · ${['', 'Básico', 'Intermedio', 'Avanzado'][base.lv]}</div></div>
+        <div class="va-ej" style="--c:${['', '#2f9e44', '#f08c00', '#e03131'][base.lv]}"><div class="va-ejh"><span class="va-ico" aria-hidden="true">${base.ico}</span><div><div class="va-ejt">${base.cuad ? 'Ejemplo del cuaderno' : `${base.grp === 'Extras' ? 'Ejercicio extra' : 'Ejercicio'} ${base.num}${base.grp === 'Extras' ? '' : ' de la hoja'}`} · ${base.tit}</div><div class="small text-muted">${base.grp} · ${['', 'Básico', 'Intermedio', 'Avanzado'][base.lv]}</div></div>
           <button type="button" class="btn btn-sm btn-dark rounded-pill ms-auto" data-a="vaLab"><i class="bi bi-list-ol me-1"></i>Ver su paso a paso</button></div>
           <div class="enun mt-2" data-st="3">${base.enun}</div></div>
         <div class="va-def"><span class="va-tag">V.A.</span> ${alt ? alt.d : base.va}<span class="va-rule"><i class="bi bi-arrow-right-circle-fill me-1"></i>Regla: ${alt ? alt.d.replace(/^X = /, '') : base.rule}</span></div>
