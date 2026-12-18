@@ -640,6 +640,114 @@
     });
   };
 
+  /* =====================================================================
+     RETOS «Inténtalo tú mismo» (checklist-aplicar, punto 56).
+     PHP: reto($id, $intro, $items) escribe <div class="reto" data-reto="[…]">. Cada elemento es
+     { p, ok, no:[…], r } (opción múltiple fija) o { g:'nombre' } (generado y resuelto por código: botón «Otro»).
+     Retroalimentación inmediata y conteo de aciertos; nada se guarda.
+     ===================================================================== */
+  function nrm(v, tipo) {
+    v = String(v == null ? '' : v).trim().toUpperCase().replace(/\s+/g, '');
+    if (tipo === 'base') return v.replace(/^0+(?=.)/, '');
+    if (tipo === 'int') return v.replace(/^\+/, '').replace(/^(-?)0+(?=\d)/, '$1');
+    if (tipo === 'vf') return /^(V|VERDADERO|1|T|TRUE)$/.test(v) ? 'V' : /^(F|FALSO|0|FALSE)$/.test(v) ? 'F' : v;
+    if (tipo === 'lista') { var L = v.replace(/^M\(|\)$/g, '').split(/[,;]/).filter(function (x) { return x !== ''; }).map(Number); if (L.some(isNaN)) return v; return L.filter(function (x, i) { return L.indexOf(x) === i; }).sort(function (a, b) { return a - b; }).join(','); }
+    return v;
+  }
+  function tablaTV(vs, f) { return X.htable(vs.concat(['Salida']), CIB.filas(vs).map(function (r) { return vs.map(function (v) { return r.env[v]; }).concat([f(r.env)]); }), 'tabla-eq tabla-mx tabla-verdad'); }
+  var EXPR3 = ["A·B + C'", "A' + B·C", "(A + B)·C", "A·B' + B·C'", "A ⊕ B + C", "(A + C')·B", "A'·B' + C"];
+  var GATES = { AND: function (a, b) { return a & b; }, OR: function (a, b) { return a | b; }, XOR: function (a, b) { return a ^ b; }, NAND: function (a, b) { return 1 - (a & b); }, NOR: function (a, b) { return 1 - (a | b); } };
+  /* simplificaciones: [expresión, forma simplificada, distractores, ley]; se comprueban con la tabla de verdad al generarse */
+  var SIMP = [["A·B + A·B'", 'A', ['B', 'A·B', '1'], 'factor común A·(B + B′) = A·1 = A'], ['A + A·B', 'A', ['A·B', 'B', 'A + B'], 'absorción: A + A·B = A·(1 + B) = A'], ["A + A'·B", 'A + B', ['A·B', 'B', "A'·B"], 'A + A′·B = (A + A′)·(A + B) = A + B'], ['A·(A + B)', 'A', ['A·B', 'A + B', 'B'], 'absorción: A·A + A·B = A + A·B = A'], ["(A + B)·(A + B')", 'A', ['B', 'A·B', '0'], 'A + B·B′ = A + 0 = A'], ["A·B·C + A·B·C'", 'A·B', ['A·C', 'C', 'A·B·C'], 'A·B·(C + C′) = A·B'], ["A'·B' + A'·B", "A'", ['B', "A'·B", '1'], 'A′·(B′ + B) = A′']];
+  var PROP = [['p ∧ q', function (p, q) { return p && q; }], ['p ∨ q', function (p, q) { return p || q; }], ['¬p ∨ q', function (p, q) { return !p || q; }], ['p → q', function (p, q) { return !p || q; }], ['p ↔ q', function (p, q) { return p === q; }], ['p ∧ ¬q', function (p, q) { return p && !q; }], ['¬(p ∨ q)', function (p, q) { return !(p || q); }]];
+  var VF = function (b) { return b ? 'V' : 'F'; };
+  function binAl(n) { return CIB.aBase(n, 2); }
+  function pr(e) { return String(e).replace(/'/g, '′'); } /* apóstrofo del analizador → símbolo prima al mostrar */
+  var GEN = {
+    binSuma: function () { var a = R.int(5, 45), b = R.int(5, 45); return { p: 'Suma en binario: <b class="mono">' + binAl(a) + ' + ' + binAl(b) + '</b>', a: binAl(a + b), n: 'base', r: binAl(a) + '₂ = ' + a + ' y ' + binAl(b) + '₂ = ' + b + '; ' + a + ' + ' + b + ' = ' + (a + b) + ' = <b>' + binAl(a + b) + '₂</b>.' }; },
+    binResta: function () { var a = R.int(20, 60), b = R.int(3, a - 1); return { p: 'Resta en binario: <b class="mono">' + binAl(a) + ' − ' + binAl(b) + '</b>', a: binAl(a - b), n: 'base', r: a + ' − ' + b + ' = ' + (a - b) + ' = <b>' + binAl(a - b) + '₂</b>.' }; },
+    binMult: function () { var a = R.int(3, 7), b = R.int(2, 7); return { p: 'Multiplica en binario: <b class="mono">' + binAl(a) + ' × ' + binAl(b) + '</b>', a: binAl(a * b), n: 'base', r: a + ' × ' + b + ' = ' + (a * b) + ' = <b>' + binAl(a * b) + '₂</b>.' }; },
+    octSuma: function () { var a = R.int(20, 400), b = R.int(20, 400), f = function (x) { return CIB.aBase(x, 8); }; return { p: 'Suma en octal: <b class="mono">' + f(a) + '₈ + ' + f(b) + '₈</b>', a: f(a + b), n: 'base', r: f(a) + '₈ = ' + a + ', ' + f(b) + '₈ = ' + b + '; suma ' + (a + b) + ' = <b>' + f(a + b) + '₈</b>.' }; },
+    hexSuma: function () { var a = R.int(30, 3000), b = R.int(30, 3000), f = function (x) { return CIB.aBase(x, 16); }; return { p: 'Suma en hexadecimal: <b class="mono">' + f(a) + '₁₆ + ' + f(b) + '₁₆</b>', a: f(a + b), n: 'base', r: f(a) + '₁₆ = ' + a + ', ' + f(b) + '₁₆ = ' + b + '; suma ' + (a + b) + ' = <b>' + f(a + b) + '₁₆</b>.' }; },
+    hexResta: function () { var a = R.int(300, 4000), b = R.int(20, a - 1), f = function (x) { return CIB.aBase(x, 16); }; return { p: 'Resta en hexadecimal: <b class="mono">' + f(a) + '₁₆ − ' + f(b) + '₁₆</b>', a: f(a - b), n: 'base', r: a + ' − ' + b + ' = ' + (a - b) + ' = <b>' + f(a - b) + '₁₆</b>.' }; },
+    bool1: function () {
+      var A = R.int(0, 1), B = R.int(0, 1), k = R.pick([["A · B", A & B], ["A + B", A | B], ["A'", 1 - A], ["(A + B)'", 1 - (A | B)], ["A · B'", A & (1 - B)], ["A' + B", (1 - A) | B]]);
+      return { p: 'Si <b>A = ' + A + '</b> y <b>B = ' + B + '</b>, ¿cuánto vale <b class="mono">' + pr(k[0]) + '</b>?', a: String(k[1]), n: 'int', r: 'Sustituye y aplica NOT (′) primero, luego AND (·) y al final OR (+): ' + pr(k[0]).replace(/A/g, A).replace(/B/g, B) + ' = <b>' + k[1] + '</b>.' };
+    },
+    nfilas: function () { var n = R.int(2, 6); return { p: '¿Cuántas filas tiene la tabla de verdad de una función con <b>' + n + '</b> variables?', a: String(1 << n), n: 'int', r: 'Cada variable vale 0 o 1: 2<sup>' + n + '</sup> = <b>' + (1 << n) + '</b> combinaciones.' }; },
+    fila: function () {
+      var e = R.pick(EXPR3), t = CIB.parse(e), m = R.int(0, 7), env = { A: (m >> 2) & 1, B: (m >> 1) & 1, C: m & 1 }, v = CIB.ev(t, env);
+      return { p: 'Para <b class="mono">f = ' + e + '</b>, ¿cuánto vale f en la fila <b>A = ' + env.A + ', B = ' + env.B + ', C = ' + env.C + '</b>?', a: String(v), n: 'int', r: 'Sustituye: ' + pr(e).replace(/A/g, env.A).replace(/B/g, env.B).replace(/C/g, env.C) + ' = <b>' + v + '</b>.' };
+    },
+    cajaNegra: function () {
+      var nom = R.pick(Object.keys(GATES)), f = GATES[nom];
+      return { p: 'Una caja negra con entradas A y B produce esta tabla. ¿Qué compuerta hay dentro?' + tablaTV(['A', 'B'], function (env) { return f(env.A, env.B); }), ok: nom, no: Object.keys(GATES).filter(function (k) { return k !== nom; }).slice(0, 3), r: 'Solo la compuerta <b>' + nom + '</b> produce exactamente esas cuatro salidas.' };
+    },
+    mins: function () {
+      var e = R.pick(EXPR3), t = CIB.parse(e), m = CIB.minterminos(t, ['A', 'B', 'C']);
+      return { p: 'Escribe los mintérminos (filas donde f = 1, separados por comas) de <b class="mono">f(A, B, C) = ' + pr(e) + '</b>.', a: m.join(','), n: 'lista', ph: 'p. ej. 1,3,5', r: 'Evaluando las 8 filas, f = 1 en m(<b>' + m.join(', ') + '</b>).' };
+    },
+    simp: function () {
+      var s = R.pick(SIMP), vs = ['A', 'B', 'C'], eq = function (x, y) { var a = CIB.parse(x), b = CIB.parse(y); return CIB.filas(vs).every(function (r) { return CIB.ev(a, r.env) === CIB.ev(b, r.env); }); };
+      if (!eq(s[0], s[1]) || s[2].some(function (d) { return eq(s[0], d); })) throw new Error('Simplificación mal planteada: ' + s[0]);
+      return { p: '¿A qué expresión se simplifica <b class="mono">' + pr(s[0]) + '</b>?', ok: pr(s[1]), no: s[2].map(pr), r: s[3] + '. Se comprueba con la tabla de verdad: ambas expresiones coinciden en todas las filas.' };
+    },
+    circ: function () {
+      var e = R.pick(["A·B + C", "(A + B)'·C", "A ⊕ B", "(A·B)' + C'", "A·(B + C)"]), t = CIB.parse(e), env = { A: R.int(0, 1), B: R.int(0, 1), C: R.int(0, 1) }, v = CIB.ev(t, env);
+      return { p: 'Un circuito realiza <b class="mono">' + pr(e) + '</b>. Con los interruptores en <b>A = ' + env.A + ', B = ' + env.B + ', C = ' + env.C + '</b>, ¿el LED de salida enciende (1) o no (0)?', a: String(v), n: 'int', r: 'Sustituye: ' + pr(e).replace(/A/g, env.A).replace(/B/g, env.B).replace(/C/g, env.C) + ' = <b>' + v + '</b> (' + (v ? 'enciende' : 'apagado') + ').' };
+    },
+    sumador: function () {
+      var A = R.int(0, 1), B = R.int(0, 1), Ci = R.int(0, 1), s = A ^ B ^ Ci, c = (A & B) | (Ci & (A ^ B)), q = R.pick(['S', 'Cout']);
+      return { p: 'Un <b>sumador completo</b> recibe A = ' + A + ', B = ' + B + ', C<sub>in</sub> = ' + Ci + '. ¿Cuánto vale <b>' + (q === 'S' ? 'la suma S' : 'el acarreo C<sub>out</sub>') + '</b>?', a: String(q === 'S' ? s : c), n: 'int', r: 'S = A ⊕ B ⊕ C<sub>in</sub> = ' + s + ' y C<sub>out</sub> = A·B + C<sub>in</sub>·(A ⊕ B) = ' + c + ' (en decimal, ' + A + ' + ' + B + ' + ' + Ci + ' = ' + (A + B + Ci) + ' = ' + c + '' + s + '₂, es decir, C<sub>out</sub> = ' + c + ' y S = ' + s + ').' };
+    },
+    prop: function () {
+      var p = !!R.int(0, 1), q = !!R.int(0, 1), k = R.pick(PROP), v = k[1](p, q);
+      return { p: 'Si <b>p es ' + (p ? 'verdadera' : 'falsa') + '</b> y <b>q es ' + (q ? 'verdadera' : 'falsa') + '</b>, ¿la proposición <b>' + k[0] + '</b> es V o F?', a: VF(v), n: 'vf', ph: 'V o F', r: 'Con p = ' + VF(p) + ' y q = ' + VF(q) + ': ' + k[0] + ' = <b>' + VF(v) + '</b>.' };
+    },
+    forSuma: function () {
+      var a = R.int(1, 5), b = a + R.int(4, 12), s = R.pick([1, 2, 3]), suma = 0, n = 0; for (var i = a; i <= b; i += s) { suma += i; n++; }
+      return { p: '¿Qué imprime este código?' + CIB.pre('int suma = 0;\nfor (int i = ' + a + '; i <= ' + b + '; i += ' + s + ') {\n    suma += i;\n}\nSystem.out.println(suma);'), a: String(suma), n: 'int', r: 'El ciclo se repite ' + n + ' veces con i = ' + (function () { var L = []; for (var i = a; i <= b; i += s) L.push(i); return L.join(', '); })() + '; la suma es <b>' + suma + '</b>.' };
+    },
+    veces: function () {
+      var t = R.pick(['for', 'while', 'do']), a = R.int(0, 12), b = R.int(0, 12), n = 0, x, cod;
+      if (t === 'for') { for (x = a; x < b; x++) n++; cod = 'for (int i = ' + a + '; i < ' + b + '; i++) {\n    System.out.println(i);\n}'; }
+      else if (t === 'while') { x = a; while (x < b) { n++; x += 2; } cod = 'int i = ' + a + ';\nwhile (i < ' + b + ') {\n    System.out.println(i);\n    i += 2;\n}'; }
+      else { x = a; do { n++; x += 3; } while (x < b); cod = 'int i = ' + a + ';\ndo {\n    System.out.println(i);\n    i += 3;\n} while (i < ' + b + ');'; }
+      return { p: '¿Cuántas líneas imprime este código?' + CIB.pre(cod), a: String(n), n: 'int', r: (t === 'do' ? '<code>do-while</code> evalúa la condición al final: el cuerpo se ejecuta al menos una vez. ' : 'La condición se evalúa antes de cada vuelta; si es falsa desde el inicio, no se ejecuta ninguna. ') + 'Imprime <b>' + n + '</b> líneas.' };
+    }
+  };
+  CIB.GEN_RETO = GEN;
+  function retoItem(box, it, k, sc) {
+    var d = it.g ? GEN[it.g]() : it, id = box.id + '-r' + k, cont = box.querySelector('[data-k="' + k + '"]');
+    var h = '<p class="reto__p"><b>' + (k + 1) + '.</b> ' + d.p + '</p>';
+    if (d.ok !== undefined) h += '<div class="mx-opciones" role="group" aria-label="Opciones de la pregunta ' + (k + 1) + '">' + R.shuffle([d.ok].concat(d.no)).map(function (o) { return '<button type="button" class="chipx mx-op" data-v="' + esc(o) + '">' + o + '</button>'; }).join('') + '</div>';
+    else h += '<form class="reto__f" novalidate><label class="form-label" for="' + id + '">Tu respuesta</label><div class="reto__fila"><input class="form-control mono" id="' + id + '" autocomplete="off" spellcheck="false" placeholder="' + (d.ph || '') + '"><button type="submit" class="btn-lab">Comprobar</button></div></form>';
+    h += '<p class="lab-msg reto__msg" aria-live="polite"></p>' + (it.g ? '<button type="button" class="btn-lab btn-lab--sec reto__otro">Otro</button>' : '');
+    cont.innerHTML = h; sc[k] = false; cont._d = d;
+  }
+  CIB.reto = function (box) {
+    var L; try { L = JSON.parse(box.dataset.reto); } catch (e) { return; }
+    var sc = [], cuenta = document.createElement('p'); cuenta.className = 'reto__cuenta'; cuenta.setAttribute('aria-live', 'polite');
+    box.innerHTML = L.map(function (x, k) { return '<div class="reto__it" data-k="' + k + '"></div>'; }).join('');
+    box.appendChild(cuenta);
+    var pinta = function () { var n = sc.filter(Boolean).length; cuenta.innerHTML = 'Aciertos: <b>' + n + '</b> de ' + L.length + (n === L.length ? ' · ¡Muy bien!' : ''); };
+    L.forEach(function (it, k) { retoItem(box, it, k, sc); });
+    var dar = function (cont, ok, d) { var k = +cont.dataset.k, m = cont.querySelector('.reto__msg'); sc[k] = ok; cont.classList.toggle('reto--ok', ok); cont.classList.toggle('reto--mal', !ok);
+      m.innerHTML = (ok ? '<b>¡Correcto!</b> ' : '<b>Aún no.</b> ') + (ok || d.ok !== undefined || cont._int > 1 ? d.r : 'Revisa tu procedimiento e inténtalo otra vez; al segundo intento verás la solución.'); pinta(); };
+    box.addEventListener('click', function (e) {
+      var o = e.target.closest('.mx-op'), cont = e.target.closest('.reto__it'); if (!cont) return;
+      if (o) { $$('.mx-op', cont).forEach(function (x) { x.classList.remove('ok', 'mal'); x.setAttribute('aria-pressed', 'false'); }); var ok = o.dataset.v === String(cont._d.ok); o.classList.add(ok ? 'ok' : 'mal'); o.setAttribute('aria-pressed', 'true'); dar(cont, ok, cont._d); return; }
+      if (e.target.closest('.reto__otro')) { var k = +cont.dataset.k; cont.classList.remove('reto--ok', 'reto--mal'); cont._int = 0; retoItem(box, L[k], k, sc); pinta(); var f = cont.querySelector('input, .mx-op'); if (f) f.focus(); }
+    });
+    box.addEventListener('submit', function (e) {
+      e.preventDefault(); var cont = e.target.closest('.reto__it'), d = cont._d, inp = cont.querySelector('input');
+      if (!inp.value.trim()) { cont.querySelector('.reto__msg').textContent = 'Escribe una respuesta.'; inp.focus(); return; }
+      cont._int = (cont._int || 0) + 1; dar(cont, nrm(inp.value, d.n) === nrm(d.a, d.n), d);
+    });
+    pinta();
+  };
+  document.addEventListener('DOMContentLoaded', function () { $$('.reto[data-reto]').forEach(CIB.reto); });
+
   /* Actividades «Inténtalo tú mismo» (README §9.3): botón con aria-expanded que muestra u oculta su contenido */
   document.addEventListener('click', function (e) {
     var amp = e.target.closest && e.target.closest('.fig-ampliar');

@@ -1201,3 +1201,29 @@ label>input[type=checkbox],label>input[type=radio]{width:20px;height:20px;flex:0
 /* Áreas táctiles de 44 px en deslizadores y selectores de los laboratorios (checklist-aplicar, punto 52) */
 main input[type=range]{min-height:44px;cursor:pointer}
 main .tarjeta--lab .form-select,main .tarjeta--lab select{min-height:44px}
+/* Anexo de circuitos: controles con área táctil de 44 px (checklist-aplicar, punto 52) */
+.anexo-circ .btn,.anexo-circ select,.anexo-circ input[type=number],.anexo-circ input[type=text]{min-height:44px}
+.anexo-circ .dot{position:relative}
+.anexo-circ .dot::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+.anexo-circ .swatch{position:relative}
+.anexo-circ .swatch::after{content:"";position:absolute;inset:-8px;border-radius:50%}
+/* 1.2 · Botones de persona de la red (checklist-aplicar, punto 55) */
+.red-sub{margin:.75rem 0 .35rem;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#475569}
+.red-pchip{display:inline-flex;align-items:center;gap:.45rem;min-height:44px}
+.red-pchip i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-style:normal;font-size:.72rem;font-weight:800;flex:none}
+.red-pchip{border-left-color:var(--pc)}
+.red-pchip i{background:var(--pc)}
+.red-chip.on{background:#0f172a;color:#fff;border-color:#0f172a;border-left-color:var(--pc,#1565C0)}
+.red-chip--cita.on{border-left-color:#7B3FA0}.red-chip--par.on{border-left-color:#94A3B8}
+/* Retos «Inténtalo tú mismo» verificables (checklist-aplicar, punto 56) */
+.reto{display:grid;gap:.75rem;margin-top:.5rem}
+.reto__it{min-width:0;background:#fff;border:1px solid #e2e8f0;border-left:5px solid #94A3B8;border-radius:14px;padding:.75rem 1rem}
+.reto__it.reto--ok{border-left-color:#1B7A3E}
+.reto__it.reto--mal{border-left-color:#C62828}
+.reto__p{margin:0 0 .25rem}
+.reto__p .tabla-mx,.reto__p .mini-pre{margin:.5rem 0}
+.reto__fila{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.reto__fila .form-control{max-width:16rem;min-height:44px;flex:1 1 10rem}
+.reto__otro{margin-top:.5rem}
+.reto__cuenta{margin:.25rem 0 0;font-weight:700}
+.reto__cuenta b{color:#C62828}

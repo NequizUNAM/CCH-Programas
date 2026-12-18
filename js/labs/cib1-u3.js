@@ -438,10 +438,10 @@
   C.pagina('CIB1-U3-T07', function () {
     lineaLenguajes();
     var KW = 'abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while'.split(' ');
-    var CAT = { kw: ['Palabra reservada', 'tiene un significado fijo en el lenguaje (JLS §3.9).'], id: ['Identificador', 'nombre que elige quien programa (variable, clase, método).'], lit: ['Literal', 'valor escrito directamente: número, texto, caracter, true/false o null.'], op: ['Operador', 'indica una operación.'], sep: ['Separador', 'agrupa o separa partes del código: ( ) { } [ ] ; , .'], com: ['Comentario', 'texto para personas; el compilador lo ignora.'] };
+    var CAT = { kw: ['Palabra reservada', 'tiene un significado fijo en el lenguaje (JLS §3.9).'], id: ['Identificador', 'nombre que elige quien programa (variable, clase, método).'], lit: ['Literal', 'valor escrito directamente: número, texto, carácter, true/false o null.'], op: ['Operador', 'indica una operación.'], sep: ['Separador', 'agrupa o separa partes del código: ( ) { } [ ] ; , .'], com: ['Comentario', 'texto para personas; el compilador lo ignora.'] };
     function lex(s) {
       var re = /\s*(\/\/.*|\/\*[\s\S]*?\*\/|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)'|\d+(?:\.\d+)?[fFdDlL]?|[A-Za-zÁÉÍÓÚáéíóúñÑ_$][\w$ÁÉÍÓÚáéíóúñÑ]*|>>>=|<<=|>>=|>>>|&&|\|\||\+\+|--|[+\-*\/%&|^!=<>]=?|::|->|[?:~]|[(){}\[\];,.@])/y, T = [], m, i = 0;
-      while (i < s.length) { if (/^\s*$/.test(s.slice(i))) break; re.lastIndex = i; m = re.exec(s); if (!m) return { err: 'Caracter no reconocido: «' + s.slice(i).trim()[0] + '»' }; i = re.lastIndex; var t = m[1], k;
+      while (i < s.length) { if (/^\s*$/.test(s.slice(i))) break; re.lastIndex = i; m = re.exec(s); if (!m) return { err: 'Carácter no reconocido: «' + s.slice(i).trim()[0] + '»' }; i = re.lastIndex; var t = m[1], k;
         if (/^\/[\/*]/.test(t)) k = 'com'; else if (/^["'\d]/.test(t) || t === 'true' || t === 'false' || t === 'null') k = 'lit'; else if (/^[A-Za-zÁÉÍÓÚáéíóúñÑ_$]/.test(t)) k = KW.indexOf(t) >= 0 ? 'kw' : 'id'; else if (/^[(){}\[\];,.@]$|^::$/.test(t)) k = 'sep'; else k = 'op';
         T.push({ t: t, k: k }); }
       return { T: T };
@@ -589,7 +589,7 @@
     var gM = C.preg([
       { p: 'Para leer un número con decimales se usa…', ok: '<code>sc.nextDouble()</code>', no: ['<code>sc.nextInt()</code>', '<code>sc.nextChar()</code>', '<code>sc.readDouble()</code>'], r: 'nextDouble devuelve double.' },
       { p: 'Para leer el nombre completo «Ana López» (con espacio) se usa…', ok: '<code>sc.nextLine()</code>', no: ['<code>sc.next()</code>', '<code>sc.nextString()</code>', '<code>sc.nextChar()</code>'], r: 'next() lee solo hasta el espacio; nextLine() lee el resto de la línea.' },
-      { p: 'Para leer un caracter se escribe…', ok: '<code>sc.next().charAt(0)</code>', no: ['<code>sc.nextChar()</code>', '<code>sc.nextLine(0)</code>', '<code>sc.char()</code>'], r: 'Scanner no tiene nextChar.' },
+      { p: 'Para leer un carácter se escribe…', ok: '<code>sc.next().charAt(0)</code>', no: ['<code>sc.nextChar()</code>', '<code>sc.nextLine(0)</code>', '<code>sc.char()</code>'], r: 'Scanner no tiene nextChar.' },
       { p: '¿Qué instrucción va antes de la clase para poder usar Scanner?', ok: '<code>import java.util.Scanner;</code>', no: ['<code>import Scanner;</code>', '<code>include java.util.Scanner</code>', '<code>using Scanner;</code>'], r: 'Scanner está en el paquete java.util.' },
       { p: 'Si se teclea <code>hola</code> cuando el programa espera <code>nextInt()</code>…', ok: 'se lanza <code>InputMismatchException</code>', no: ['se guarda 0', 'se guarda «hola»', 'el compilador marca error'], r: 'Es un error en tiempo de ejecución (excepción).' },
       { p: '¿Cuál es el valor máximo de un <code>byte</code>?', ok: '127', no: ['255', '128', '32 767'], r: '8 bits con signo: −128 a 127.' }

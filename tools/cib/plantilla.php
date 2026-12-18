@@ -58,6 +58,10 @@ function ejemplo($id, $titulo, $intro, $campos, $figura = '', $antes = '', $desp
 function actividad($id, $cuerpo, $txt = 'Actividad: Inténtalo tú mismo') {
   return "<section class=\"intenta\" id=\"$id\"><h3 class=\"intenta__h\"><button type=\"button\" class=\"intenta__btn\" aria-expanded=\"false\" aria-controls=\"$id-cuerpo\">$txt</button></h3><div class=\"intenta__cuerpo\" id=\"$id-cuerpo\" hidden>$cuerpo</div></section>";
 }
+/* Reto verificable dentro de una actividad (checklist-aplicar, punto 56): $items = [['p'=>…,'ok'=>…,'no'=>[…],'r'=>…] | ['g'=>'generador']] (motor-cib.js, CIB.reto) */
+function reto($id, $intro, $items) {
+  return actividad($id, "<p>$intro</p><div class=\"reto\" id=\"$id-reto\" data-reto=\"" . h(json_encode($items, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) . '"></div>');
+}
 function explora($id, $titulo, $cuerpo) { return st($titulo) . "<article class=\"tarjeta tarjeta--lab\" id=\"$id\">$cuerpo</article>"; }
 function svg($aria, $vb = '0 0 640 320', $cls = 'mx-fig', $extra = '') { return "<svg class=\"$cls\" viewBox=\"$vb\" role=\"img\" aria-label=\"" . h($aria) . "\"$extra></svg>"; }
 function leccion($id, $nav, $color, $num, $cuerpo, $apr = null, $tit = null, $small = '') {

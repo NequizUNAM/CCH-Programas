@@ -11,6 +11,7 @@ Propuesta de animaciones y diseños interactivos por temática. Cada propuesta p
 | Laboratorios | `js/labs/cib1-u{n}.js` |
 | Evaluador de expresiones Java (solo U3) | `js/labs/java-eval.js` (EVJ) |
 | Anexo de circuitos | `tools/cib/anexo_circuitos.php` + `js/labs/cib1-anexo-circuitos.js` |
+| Retos «Inténtalo tú mismo» | `tools/cib/retos.php` (preguntas y generadores por temática) + `CIB.reto` en `js/labs/motor-cib.js`; `generar.php` los inserta al final de la última lección de las temáticas que no tenían actividad. Los ejercicios generados se resuelven con código y cambian con «Otro». |
 
 **Uso:** `php tools/cib/generar.php cib1 [U]` regenera las páginas de la unidad.
 
@@ -30,7 +31,7 @@ Propuesta de animaciones y diseños interactivos por temática. Cada propuesta p
 | Temática | Animaciones e interacciones | Base |
 |---|---|---|
 | 1.1 Concepto, antecedentes y transdisciplina | (M) Línea de tiempo interactiva de antecedentes (c. 270 a. C.–1948): 4 épocas de color, ilustración SVG animada por hito, teclado, botones, Recorrer y barra; tabla plegada como alternativa. (EJ) Analiza un caso con la mirada cibernética: sistema, información, control y retroalimentación. (M) Aplicaciones y las disciplinas que las estudian **(P)**. | Wiener (1948); Rosenblueth, Wiener y Bigelow (1943) |
-| 1.2 Obra de autores y autoras | (M) Línea de tiempo navegable. (M) Red de relaciones SVG: 7 personas y 6 relaciones documentadas (trabajo conjunto, cita o trabajos paralelos), operable con teclado; panel con cuándo, qué hizo cada quien, influencia y fuentes. (M) Tarjetas de precursores que giran (fundido con movimiento reducido). (EJ) Ficha de una persona. (M) Conexiones entre las obras **(P)**. | MacTutor; Wiener (1948); Shannon (1948); Turing (1950); Hodges (1992) |
+| 1.2 Obra de autores y autoras | (M) Línea de tiempo navegable. (M) Red de relaciones SVG: 7 personas y 6 relaciones documentadas (trabajo conjunto, cita o trabajos paralelos), operable con teclado y con botones de persona y de relación de 44 px (alternativa táctil en móvil); panel con cuándo, qué hizo cada quien, influencia y fuentes. (M) Tarjetas de precursores que giran (fundido con movimiento reducido). (EJ) Ficha de una persona. (M) Conexiones entre las obras **(P)**. | MacTutor; Wiener (1948); Shannon (1948); Turing (1950); Hodges (1992) |
 | 1.3 Sistemas | (EJ) Identifica entradas, proceso, salidas, ambiente y frontera. (M) Clasificación de sistemas (abierto/cerrado, natural/artificial…) **(P)**. | Bertalanffy (1968) |
 | 1.4 Funcionamiento y control | (A) Diagrama de bloques animado de lazo abierto y lazo cerrado. (M) Máquinas cotidianas: expendedora con y sin sensor de caída; instalación de casa a 127 V con interruptor de 15 A, apagador y fotocelda. (EJ) Calefactor de una habitación con retroalimentación negativa. | Åström y Murray; Ogata (2010) |
 | 1.5 Sustentabilidad | (A) Diagrama de ciclos causales (CLD) paso a paso: un ciclo de refuerzo y dos de balance, con signos, retrasos y regla de paridad. (EJ) ¿Qué dimensión atiende una práctica? **(P)** | Informe Brundtland; ODS; Meadows (2008) |

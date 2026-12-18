@@ -57,7 +57,7 @@ return [
       tarjetas([
         tarjeta('def', 'Bit, byte y representación en memoria', '<p>Un <b>bit</b> es un dígito binario. Un <b>byte</b> son 8 bits. Con ' . tex('n') . ' bits se forman ' . tex('2^n') . ' combinaciones distintas. Un <b>tipo de dato primitivo</b> fija cuántos bits ocupa un valor y cómo se interpretan.</p>'),
         tarjeta('def', 'Enteros sin signo y con signo', '<p><b>Sin signo:</b> todos los bits son magnitud; rango ' . tex('0') . ' a ' . tex('2^n-1') . '.</p><p class="mb-0"><b>Con signo:</b> se usa el <b>complemento a dos</b>: el bit más significativo vale ' . tex('-2^{n-1}') . '. Para obtener ' . tex('-x') . ': se invierten los bits de ' . tex('x') . ' y se suma 1.</p>', $aac('chpt-2/negative-binary-numbers/', 'Negative Binary Numbers')),
-        tarjeta('def', 'Punto flotante, caracteres y booleanos', '<p><b>Punto flotante</b> (IEEE 754): signo, exponente y mantisa; <code>float</code> usa 32 bits (precisión simple, unos 7 dígitos decimales) y <code>double</code> 64 bits (precisión doble, unos 15 a 16 dígitos). No son exactos: <code>0.1</code> no tiene representación binaria finita.</p><p class="mb-0"><b>Caracter</b> (<code>char</code>): código Unicode de 16 bits, de <code>\'\\u0000\'</code> a <code>\'\\uffff\'</code>; la «A» es 65. <b>Booleano</b> (<code>boolean</code>): solo <code>true</code> o <code>false</code>.</p>', $fIEEE . ' ' . $fUni),
+        tarjeta('def', 'Punto flotante, caracteres y booleanos', '<p><b>Punto flotante</b> (IEEE 754): signo, exponente y mantisa; <code>float</code> usa 32 bits (precisión simple, unos 7 dígitos decimales) y <code>double</code> 64 bits (precisión doble, unos 15 a 16 dígitos). No son exactos: <code>0.1</code> no tiene representación binaria finita.</p><p class="mb-0"><b>Carácter</b> (<code>char</code>): código Unicode de 16 bits, de <code>\'\\u0000\'</code> a <code>\'\\uffff\'</code>; la «A» es 65. <b>Booleano</b> (<code>boolean</code>): solo <code>true</code> o <code>false</code>.</p>', $fIEEE . ' ' . $fUni),
       ], 3) .
       st('Tipos primitivos de Java') .
       tabla(['Tipo', 'Bits', 'Tipo de dato', 'Rango o valores'], [
@@ -67,7 +67,7 @@ return [
         ['<code>long</code>', '64', 'entero con signo', tex('-2^{63}') . ' a ' . tex('2^{63}-1')],
         ['<code>float</code>', '32', 'punto flotante (IEEE 754 simple)', 'aprox. ±3.4 × 10<sup>38</sup>'],
         ['<code>double</code>', '64', 'punto flotante (IEEE 754 doble)', 'aprox. ±1.8 × 10<sup>308</sup>'],
-        ['<code>char</code>', '16', 'caracter Unicode (entero sin signo)', '0 a 65 535'],
+        ['<code>char</code>', '16', 'carácter Unicode (entero sin signo)', '0 a 65 535'],
         ['<code>boolean</code>', '—', 'lógico', '<code>true</code>, <code>false</code>'],
       ]) . '<p class="cita">' . $fTypes . ' Java no tiene enteros sin signo como tipos primitivos (salvo <code>char</code>).</p>' .
       codigo(2, 'Rangos.java — límites de los tipos enteros', 'public class Rangos {
@@ -89,7 +89,7 @@ char \'A\' = 65
       ejemplo('ej-c2', 'Ejemplo interactivo: un entero en n bits', 'Escribe un entero y el número de bits. Los pasos obtienen su representación sin signo o en complemento a dos e indican si cabe (desbordamiento). Tus datos se guardan.',
         [campo('x', 'Entero', '-75', 'number'), campo('n', 'Bits', [['8', '8 (byte)'], ['16', '16 (short)'], ['4', '4']], 'select'), campo('modo', 'Representación', [['con', 'Con signo (complemento a 2)'], ['sin', 'Sin signo']], 'select')],
         '<div id="c2-fig"></div>', '', '', null, 'Representar') .
-      actividad('act-char', '<p>Escribe una palabra: verás el código Unicode (decimal) de cada caracter y su binario de 8 bits (letras básicas sin acento).</p><label class="lab-form d-block">Palabra <input id="char-in" type="text" value="CCH" maxlength="12" autocomplete="off" spellcheck="false"></label><div id="char-out" aria-live="polite"></div>');
+      actividad('act-char', '<p>Escribe una palabra: verás el código Unicode (decimal) de cada carácter y su binario de 8 bits (letras básicas sin acento).</p><label class="lab-form d-block">Palabra <input id="char-in" type="text" value="CCH" maxlength="12" autocomplete="off" spellcheck="false"></label><div id="char-out" aria-live="polite"></div>');
     return leccion('a1', '1. Tipos de datos', $C2, '1', $a, 1, null, 'Enteros con y sin signo · Punto flotante · Caracteres · Booleanos · Rango y precisión') .
       ejercicios() . fuentes([F('prog'), $fTypes, $aac('chpt-2/negative-binary-numbers/', 'Negative Binary Numbers'), $fIEEE, $fUni, F('jls'), F('nequiz')]);
   },

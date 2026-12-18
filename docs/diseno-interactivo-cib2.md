@@ -9,6 +9,7 @@ Propuesta de animaciones y diseños interactivos por temática. Cada propuesta p
 | Generador | `tools/cib/generar.php` + `tools/cib/plantilla.php` + `tools/cib/cib2_u{n}.php` |
 | Motores | `js/labs/motor-mat.js` (MX) + `js/labs/motor-cib.js` (CIB) |
 | Laboratorios | `js/labs/cib2-u{n}.js` |
+| Retos «Inténtalo tú mismo» | `tools/cib/retos.php` (preguntas y generadores por temática) + `CIB.reto` en `js/labs/motor-cib.js`; `generar.php` los inserta al final de la última lección de las temáticas que no tenían actividad. Los ejercicios generados se resuelven con código y cambian con «Otro». |
 | Evaluador de expresiones Java (solo U2) | `js/labs/java-eval.js` |
 
 **Uso:** `php tools/cib/generar.php cib2 [U]`.

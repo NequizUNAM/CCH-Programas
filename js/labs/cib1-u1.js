@@ -352,7 +352,14 @@
     });
     chips.innerHTML = REL.map(function (r, i) { return '<button type="button" class="chipx red-chip red-chip--' + r.tipo + '" data-r="' + i + '" aria-pressed="false"><b>' + (i + 1) + '</b> ' + P[r.a].n.split(' ').pop() + ' ↔ ' + P[r.b].n.split(' ').pop() + '</button>'; }).join('');
     chips.addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (b) ver(+b.dataset.r, false); });
-    function marca(rs, ks) {
+    /* Botones de persona: alternativa táctil de 44 px a los nodos del SVG (checklist-aplicar, punto 55) */
+    var pers = $('#red-pers');
+    if (pers) {
+      pers.innerHTML = ORDEN.map(function (k) { return '<button type="button" class="chipx red-chip red-pchip" style="--pc:' + RED_C[k] + '" data-p="' + k + '" aria-pressed="false"><i aria-hidden="true">' + iniciales(P[k].n) + '</i>' + P[k].n + '</button>'; }).join('');
+      pers.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) verPersona(b.dataset.p); });
+    }
+    function marca(rs, ks, kp) {
+      if (pers) $$('[data-p]', pers).forEach(function (b) { var on = b.dataset.p === kp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       lin.forEach(function (g, i) { var on = rs.indexOf(i) >= 0; g.classList.toggle('on', on); g.classList.toggle('tenue', rs.length > 0 && !on); });
       Object.keys(nod).forEach(function (k) { nod[k].classList.toggle('on', ks.indexOf(k) >= 0); nod[k].classList.toggle('tenue', ks.length > 0 && ks.indexOf(k) < 0); });
       $$('[data-r]', chips).forEach(function (b) { var on = rs.length === 1 && rs[0] === +b.dataset.r; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -366,7 +373,7 @@
     }
     function verPersona(k) {
       var rs = []; REL.forEach(function (r, i) { if (r.a === k || r.b === k) rs.push(i); });
-      var ks = [k]; rs.forEach(function (i) { ks.push(REL[i].a, REL[i].b); }); marca(rs, ks);
+      var ks = [k]; rs.forEach(function (i) { ks.push(REL[i].a, REL[i].b); }); marca(rs, ks, k);
       info.innerHTML = '<article class="red-det"><p class="red-det__tipo">' + P[k].v + ' · ' + P[k].pa + '</p><h4>' + P[k].n + '</h4><p>' + RED_K[k] + '</p><h5>Relaciones documentadas (' + rs.length + ')</h5><ul class="red-lista">' +
         rs.map(function (i) { var r = REL[i], o = r.a === k ? r.b : r.a; return '<li><button type="button" class="btn-lab btn-lab--sec" data-ir="' + i + '">' + (i + 1) + '. Con ' + P[o].n + ': ' + RED_T[r.tipo][0].toLowerCase() + '</button></li>'; }).join('') + '</ul></article>';
     }
