@@ -13,6 +13,12 @@ function tex($t, $display = false, $cls = '') {
   $c = $cls ? " class=\"$cls\"" : '';
   return $display ? "<div$c data-tex=\"" . h($t) . "\" data-display></div>" : "<span$c data-tex=\"" . h($t) . "\"></span>";
 }
+/* Material de consulta: tema-view.js lo convierte en un botón de la barra de secciones (pegajosa, bajo el header) que abre un modal */
+function consulta($id, $titulo, $icono, $cuerpo, $corto = '') { return "<template class=\"consulta\" data-id=\"$id\" data-titulo=\"" . h($titulo) . "\" data-corto=\"" . h($corto ?: $titulo) . "\" data-icono=\"$icono\">$cuerpo</template>"; }
+/* Encabezado de conceptos con subtema opcional (README §11.0) */
+/* Botón para ver un diagrama en grande (modal); motor-cib.js clona el SVG de su figura */
+function ampliar() { return '<button type="button" class="btn-lab btn-lab--sec fig-ampliar" aria-haspopup="dialog"><i class="bi bi-arrows-fullscreen" aria-hidden="true"></i> Ampliar diagrama</button>'; }
+function conceptos($sub = '') { return st('Conceptos y descripciones formales') . ($sub ? "<p class=\"subtema\">$sub</p>" : ''); }
 function st($t, $id = '') { $i = $id ? " id=\"$id\"" : ''; return "<h3 class=\"seccion-titulo\"$i>$t</h3>"; }
 function tarjeta($tipo, $hh, $cuerpo, $cita = '') {
   $c = $cita ? "<p class=\"cita\">$cita</p>" : '';
@@ -39,14 +45,18 @@ function chips($lista) {
 }
 /* Ejemplo interactivo (EJ): propuesta + datos propios (localStorage) + pasos Anterior/Siguiente/Reproducir/Restablecer */
 function ejemplo($id, $titulo, $intro, $campos, $figura = '', $antes = '', $despues = '', $ch = null, $boton = 'Resolver') {
-  return st($titulo) . "<article class=\"tarjeta tarjeta--lab\" id=\"$id\"><p>$intro</p>$antes" . ($ch ? chips($ch) : '') .
+  /* Ejemplos con figura alta o ancha revisados para escritorio (checklist-aplicar, punto 48): la figura pasa a la columna izquierda */
+  static $DOS = ['ej-jver', 'ej-carac', 'ej-eval', 'ej-obj', 'ej-org', 'ej-objuml', 'ej-uml', 'ej-seq', 'ej-estr', 'ej-estat', 'ej-cap', 'ej-rie', 'ej-jer', 'ej-capas', 'ej-dos', 'ej-coord', 'ej-radio'];
+  if ($figura !== '' && in_array($id, $DOS, true) && strpos($figura, 'lab-dos__fig') === false) $figura = '<div class="lab-dos__fig">' . $figura . (strpos($figura, '<svg') !== false ? ampliar() : '') . '</div>';
+  $dos = strpos($figura, 'lab-dos__fig') !== false ? ' lab-dos' : ''; /* diagrama a la izquierda y pasos a la derecha en escritorio */
+  return st($titulo) . "<article class=\"tarjeta tarjeta--lab$dos\" id=\"$id\"><p>$intro</p>$antes" . ($ch ? chips($ch) : '') .
     '<form class="lab-form" novalidate>' . implode('', $campos) . "<button type=\"submit\" class=\"btn-lab\">$boton</button>" .
     '<button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form>' .
     "<p class=\"lab-msg\" role=\"alert\"></p>$figura<div class=\"mx-resumen\" aria-live=\"polite\"></div>$despues<div class=\"pasos\"></div></article>";
 }
 /* Actividad plegable «Inténtalo tú mismo» (laboratorio libre) */
 function actividad($id, $cuerpo, $txt = 'Actividad: Inténtalo tú mismo') {
-  return "<details class=\"intenta\" id=\"$id\"><summary>$txt</summary><div class=\"intenta__cuerpo\">$cuerpo</div></details>";
+  return "<section class=\"intenta\" id=\"$id\"><h3 class=\"intenta__h\"><button type=\"button\" class=\"intenta__btn\" aria-expanded=\"false\" aria-controls=\"$id-cuerpo\">$txt</button></h3><div class=\"intenta__cuerpo\" id=\"$id-cuerpo\" hidden>$cuerpo</div></section>";
 }
 function explora($id, $titulo, $cuerpo) { return st($titulo) . "<article class=\"tarjeta tarjeta--lab\" id=\"$id\">$cuerpo</article>"; }
 function svg($aria, $vb = '0 0 640 320', $cls = 'mx-fig', $extra = '') { return "<svg class=\"$cls\" viewBox=\"$vb\" role=\"img\" aria-label=\"" . h($aria) . "\"$extra></svg>"; }
@@ -97,7 +107,9 @@ function indice_codigo() {
 }
 /* Prueba de escritorio: tarjeta de código + variables + consola, dentro de un EJ */
 function traza($id, $titulo, $intro, $campos, $card, $ch = null, $boton = 'Ejecutar prueba de escritorio', $extra = '') {
-  $fig = '<div class="traza">' . $card . '<div class="traza-panel"><h4>Variables (memoria)</h4><div class="traza-vars"></div><h4>Consola</h4><pre class="traza-consola" aria-live="polite"></pre></div></div>' . $extra;
+  $fig = '<div class="traza">' . $card . '<div class="traza-panel"><h4>Variables (memoria)</h4><div class="traza-vars"></div><h4>Consola</h4><pre class="traza-consola" aria-live="polite"></pre></div></div>';
+  /* con diagrama de flujo: el diagrama va en la columna izquierda y la prueba de escritorio con sus pasos en la derecha */
+  $fig = strpos($extra, 'flujo-fig') !== false ? '<div class="lab-dos__fig">' . $extra . '</div><div class="lab-dos__der">' . $fig . '</div>' : $fig . $extra;
   return ejemplo($id, $titulo, $intro, $campos, $fig, '', '', $ch, $boton);
 }
 

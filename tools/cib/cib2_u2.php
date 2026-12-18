@@ -457,12 +457,24 @@ return [
     $a4 = st('Conceptos y descripciones formales') . tarjetas([
         tarjeta('def', 'Estructura de datos', '<p>Forma de <b>organizar</b> varios datos en memoria para usarlos de manera eficiente: arreglos, listas, pilas, colas, árboles… Cada una define cómo se guardan los elementos y qué operaciones son rápidas (acceder, insertar, buscar).</p>', $fKnuth),
         tarjeta('ctx', 'Estructuras de datos en Java', '<p>Java ofrece <b>arreglos</b> como parte del lenguaje y, en el paquete <code>java.util</code>, colecciones como <code>ArrayList</code>, <code>LinkedList</code> o <code>HashMap</code> (Collections Framework).</p>', $tut('collections/intro/index.html', 'Introduction to Collections')),
-      ]);
-    $a5 = st('Estructura de datos estática') . tarjetas([
+      ]) .
+      ejemplo('ej-estr', 'Ejemplo interactivo: cómo organiza los datos cada estructura', 'Elige una estructura. Los pasos muestran cómo guarda los elementos en memoria, qué operación es rápida, cuál es costosa y cómo se declara en Java. Tu elección se guarda en este navegador.',
+        [campo('e', 'Estructura', [['arr','Arreglo'],
+  ['al','ArrayList'],
+  ['ll','LinkedList'],
+  ['hm','HashMap']], 'select')],
+        '<figure class="mx-figura">' . svg('Dibujo de la estructura de datos elegida', '0 0 640 200') . '</figure>', '', '', null, 'Explorar');
+    $a5 = conceptos('Estructura de datos estática') . tarjetas([
         tarjeta('def', 'Estática', '<p>Su <b>tamaño se fija al crearla</b> y no cambia durante la ejecución. Un arreglo de Java es estático: <code>new double[5]</code> siempre tendrá 5 casillas (<code>length</code>).</p>', $tut('java/nutsandbolts/arrays.html', 'Arrays')),
         tarjeta('def', 'Dinámica', '<p>Crece o se reduce mientras el programa se ejecuta (por ejemplo <code>ArrayList</code>, temática 2.8).</p>'),
-      ]);
-    $a6 = st('Arreglos unidimensionales') . tarjetas([
+      ]) .
+      ejemplo('ej-estat', 'Ejemplo interactivo: ¿estática o dinámica?', 'Elige una situación. Los pasos deciden si conviene un arreglo (tamaño fijo) o un ArrayList (tamaño variable) y muestran qué pasa cuando llega un elemento más. Tu elección se guarda en este navegador.',
+        [campo('s', 'Situación', [['dias','Los 7 días de la semana'],
+  ['cal','5 calificaciones de un alumno'],
+  ['asis','Asistentes a una feria (no se sabe cuántos]'],
+  ['carrito','Carrito de compras']], 'select')],
+        '<figure class="mx-figura">' . svg('Casillas de la estructura elegida', '0 0 640 170') . '</figure>', '', '', null, 'Decidir');
+    $a6 = conceptos('Arreglos unidimensionales') . tarjetas([
         tarjeta('def', 'Concepto y declaración', '<p>Un <b>arreglo</b> es un objeto que guarda un número fijo de valores <b>del mismo tipo</b> en casillas consecutivas, numeradas desde el <b>índice 0</b> hasta <code>length - 1</code>.</p>' . lista(['<code>int[] a = new int[4];</code> → 4 ceros.', '<code>double[] cal = {8.5, 6.0, 9.5};</code> → con valores iniciales.', 'Acceso: <code>cal[0]</code>; tamaño: <code>cal.length</code>.', 'Valores por omisión: 0, 0.0, <code>false</code>, <code>null</code>.'])),
         tarjeta('def', 'Clase Arrays', tabla(['Método', 'Hace'], [['<code>Arrays.toString(a)</code>', 'texto <code>[1, 2, 3]</code>'], ['<code>Arrays.sort(a)</code>', 'ordena ascendentemente'], ['<code>Arrays.fill(a, v)</code>', 'llena con v'], ['<code>Arrays.copyOf(a, n)</code>', 'copia con n casillas'], ['<code>Arrays.equals(a, b)</code>', 'compara contenido']]), $api('java/util/Arrays.html', 'Arrays')),
         tarjeta('def', 'Recorrido', '<p>Visitar cada casilla con un ciclo: <code>for (int i = 0; i &lt; a.length; i++)</code>. Usar <code>i &lt;= a.length</code> provoca <code>ArrayIndexOutOfBoundsException</code> en la última vuelta.</p>'),
@@ -542,8 +554,16 @@ return [
     $a10 = st('Conceptos y descripciones formales') . tarjetas([
         tarjeta('def', 'Estructuras dinámicas', '<p>Su tamaño <b>cambia durante la ejecución</b>: se agregan y eliminan elementos sin declarar un tamaño fijo. Internamente, <code>ArrayList</code> usa un arreglo que se reemplaza por uno más grande cuando se llena.</p>', $api('java/util/ArrayList.html', 'ArrayList')),
         tarjeta('def', 'Arreglo frente a ArrayList', tabla(['', 'Arreglo', 'ArrayList'], [['Tamaño', 'fijo (<code>length</code>)', 'variable (<code>size()</code>)'], ['Tipos', 'primitivos u objetos', 'solo objetos (<code>Integer</code>, <code>Double</code>…)'], ['Acceso', '<code>a[i]</code>', '<code>lista.get(i)</code>'], ['Insertar en medio', 'manual', '<code>add(i, x)</code> recorre los demás']])),
-      ]);
-    $a11 = st('Uso de ArrayList') .
+      ]) .
+      ejemplo('ej-cap', 'Ejemplo interactivo: el ArrayList crece solo', 'Elige cuántos elementos agregar. Los pasos siguen la política de crecimiento de OpenJDK: capacidad inicial 10 y, al llenarse, un arreglo nuevo 50 % más grande al que se copian los elementos. Tu elección se guarda en este navegador.',
+        [campo('n', 'Elementos que se agregan', [['5','5 elementos'],
+  ['10','10 elementos'],
+  ['11','11 elementos'],
+  ['16','16 elementos'],
+  ['23','23 elementos'],
+  ['34','34 elementos']], 'select')],
+        '<figure class="mx-figura">' . svg('Capacidad y tamaño del ArrayList', '0 0 640 200') . '</figure>', '', '', null, 'Agregar');
+    $a11 = conceptos('Uso de ArrayList') .
       tabla(['Método', 'Hace', 'Ejemplo'], [['<code>add(x)</code>', 'agrega al final', '<code>l.add("Ana")</code>'], ['<code>add(i, x)</code>', 'inserta en la posición i', '<code>l.add(1, "Iván")</code>'], ['<code>get(i)</code>', 'devuelve el elemento i', '<code>l.get(0)</code>'], ['<code>set(i, x)</code>', 'reemplaza el elemento i', '<code>l.set(0, "Andrea")</code>'], ['<code>remove(i)</code> / <code>remove(x)</code>', 'elimina por posición / por valor', '<code>l.remove("Luis")</code>'], ['<code>size()</code>', 'número de elementos', '<code>l.size()</code>'], ['<code>contains(x)</code> / <code>indexOf(x)</code>', '¿está? / ¿en qué posición? (−1 si no)', '<code>l.contains("Ana")</code>'], ['<code>clear()</code> / <code>isEmpty()</code>', 'vacía / ¿está vacía?', '']]) .
       tarjetas([
         tarjeta('def', 'Declaración con tipo genérico', '<p><code>ArrayList&lt;Integer&gt; nums = new ArrayList&lt;&gt;();</code>. Entre <code>&lt; &gt;</code> va el tipo de los elementos (una clase). Java convierte automáticamente <code>int</code> ↔ <code>Integer</code> (<i>autoboxing</i>).</p>', $tut('java/data/autoboxing.html', 'Autoboxing and Unboxing')),
@@ -564,7 +584,7 @@ return [
 'CIB2-U2-T09' => [
   'sub' => 'Clases + ArrayList + arreglos + do-while + switch + try-catch', 'sub_aria' => 'Integración de clases, ArrayList, arreglos, ciclos, switch y excepciones',
   'cuerpo' => function () use ($C5, $tut, $api, $jPAlumno, $jPGrupo, $jPReg, $salReg) {
-    $a = st('Proyecto integrador: registro de calificaciones de un grupo') .
+    $a = conceptos('Proyecto integrador: registro de calificaciones de un grupo') .
       '<p>El proyecto reúne lo visto en la unidad. Se sigue la metodología de solución de problemas de Cibernética I.</p>' .
       '<ol class="etapas"><li><b>Planteamiento</b><span>Registrar alumnos con tres calificaciones, informar cuántos aprueban (promedio ≥ 6) y quién tiene el mejor promedio.</span></li><li><b>Análisis</b><span>Entradas: nombre y tres calificaciones por alumno; salidas: aprobados y mejor promedio; restricciones: opciones válidas del menú.</span></li><li><b>Diseño (clases)</b><span><code>Alumno</code> (datos y promedio), <code>Grupo</code> (lista de alumnos y reportes), <code>Registro</code> (menú: presentación).</span></li><li><b>Codificación</b><span>Arreglo <code>double[3]</code>, <code>ArrayList&lt;Alumno&gt;</code>, for, for-each, do-while, switch, if y try-catch.</span></li><li><b>Pruebas</b><span>Sesión de prueba con datos válidos, una opción inválida y un texto donde se espera un número.</span></li></ol>' .
       '<figure class="mx-figura">' . svg('Diagrama de clases del proyecto', '0 0 640 280', 'mx-fig', ' id="uml-proy"') . '</figure>' .

@@ -344,4 +344,54 @@
     ], 'diseño');
     banco([gP, gQ]);
   });
+  /* ===== Ejemplos agregados (README §11.0): 2.4 A4 y A5, 2.8 A10 ===== */
+  C.pagina('CIB2-U2-T04', function () {
+    var celda = function (x, y, w, txt, st) { st = st || {}; return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="40" rx="5" fill="' + (st.f || '#fff') + '" stroke="' + (st.s || '#1565C0') + '" stroke-width="2"' + (st.d ? ' stroke-dasharray="5 4"' : '') + '/><text x="' + (x + w / 2) + '" y="' + (y + 25) + '" text-anchor="middle" font-size="14" font-weight="700" fill="' + (st.t || '#1e293b') + '">' + esc(txt) + '</text>'; };
+    var idx = function (x, y, w, t) { return '<text x="' + (x + w / 2) + '" y="' + (y + 58) + '" text-anchor="middle" font-size="11" fill="#64748b">' + t + '</text>'; };
+    var E = {
+      arr: { n: 'Arreglo', pasos: [['Organización en memoria', 'Casillas <b>contiguas</b> del mismo tipo; su número se fija al crearlo.'], ['Operación rápida', 'Leer o escribir <code>a[i]</code>: se llega directo a la casilla por su índice.'], ['Operación costosa', 'Cambiar el tamaño: hay que crear otro arreglo y copiar (<code>Arrays.copyOf</code>); insertar en medio obliga a recorrer los demás.'], ['Declaración en Java', C.pre('int[] a = new int[5];\na[2] = 5;')], ['Úsalo cuando…', 'Conoces de antemano cuántos datos hay (7 días, 12 meses, 5 calificaciones).']],
+        fig: function () { var o = ''; [8, 3, 5, 9, 1].forEach(function (v, k) { o += celda(150 + k * 66, 60, 60, v) + idx(150 + k * 66, 60, 60, 'a[' + k + ']'); }); return o + '<text x="320" y="40" text-anchor="middle" font-size="13" fill="#1565C0" font-weight="700">5 casillas contiguas · length = 5</text>'; } },
+      al: { n: 'ArrayList', pasos: [['Organización en memoria', 'Un arreglo interno con espacio de sobra (capacidad); <code>size()</code> cuenta solo las casillas usadas.'], ['Operación rápida', '<code>get(i)</code> y <code>set(i, x)</code>; <code>add(x)</code> al final también, salvo cuando debe crecer.'], ['Operación costosa', '<code>add(i, x)</code> o <code>remove(i)</code> en medio: recorre los elementos siguientes.'], ['Declaración en Java', C.pre('ArrayList<Integer> l = new ArrayList<>();\nl.add(8); l.add(3);')], ['Úsalo cuando…', 'No sabes cuántos datos habrá y casi siempre agregas al final.']],
+        fig: function () { var o = ''; for (var k = 0; k < 8; k++) o += celda(100 + k * 56, 60, 50, k < 5 ? [8, 3, 5, 9, 1][k] : '', k < 5 ? {} : { d: 1, s: '#94a3b8' }) + idx(100 + k * 56, 60, 50, k); return o + '<text x="320" y="40" text-anchor="middle" font-size="13" fill="#1565C0" font-weight="700">size() = 5 · capacidad = 8 (espacio libre punteado)</text>'; } },
+      ll: { n: 'LinkedList', pasos: [['Organización en memoria', 'Lista <b>doblemente enlazada</b>: cada nodo guarda su dato y referencias al nodo anterior y al siguiente; los nodos pueden estar dispersos en memoria.'], ['Operación rápida', 'Agregar o quitar en los extremos: <code>addFirst</code>, <code>addLast</code>, <code>removeFirst</code>.'], ['Operación costosa', '<code>get(i)</code>: recorre nodo por nodo desde el extremo más cercano.'], ['Declaración en Java', C.pre('LinkedList<String> fila = new LinkedList<>();\nfila.addLast("Ana");\nfila.removeFirst();')], ['Úsala cuando…', 'Modelas una fila (cola) o una pila donde se entra y sale por los extremos.']],
+        fig: function () { var o = '<defs><marker id="ll-f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#475569"/></marker></defs>'; ['Ana', 'Luis', 'Sofía', 'Iván'].forEach(function (v, k) { var x = 60 + k * 140; o += celda(x, 60, 80, v, { f: '#eef6ff' }); if (k < 3) o += '<path d="M' + (x + 84) + ' 72 H' + (x + 136) + '" stroke="#475569" stroke-width="2" marker-end="url(#ll-f)"/><path d="M' + (x + 136) + ' 88 H' + (x + 84) + '" stroke="#475569" stroke-width="2" marker-end="url(#ll-f)"/>'; }); return o + '<text x="320" y="40" text-anchor="middle" font-size="13" fill="#1565C0" font-weight="700">nodos enlazados en los dos sentidos</text><text x="100" y="130" text-anchor="middle" font-size="11" fill="#64748b">primero</text><text x="520" y="130" text-anchor="middle" font-size="11" fill="#64748b">último</text>'; } },
+      hm: { n: 'HashMap', pasos: [['Organización en memoria', 'Una tabla de casillas (cubetas) con pares <b>clave → valor</b>; la casilla se calcula con el <code>hashCode()</code> de la clave.'], ['Operación rápida', '<code>get(clave)</code> y <code>put(clave, valor)</code>: tiempo promedio constante si las claves se dispersan bien (documentación de la API).'], ['Operación costosa', 'Buscar por valor (<code>containsValue</code>) recorre todo; además, no conserva el orden de inserción.'], ['Declaración en Java', C.pre('HashMap<String, Integer> cal = new HashMap<>();\ncal.put("Ana", 9);\nint x = cal.get("Ana");   // 9')], ['Úsalo cuando…', 'Buscas datos por una clave (número de cuenta, nombre de usuario).']],
+        fig: function () { var o = '', E2 = { 1: 'Ana → 9', 3: 'Luis → 7', 4: 'Sofía → 10' }; for (var c = 0; c < 6; c++) o += celda(70 + c * 86, 70, 80, E2[c] || '', E2[c] ? { f: '#fff7e6', s: '#EF6C00' } : { d: 1, s: '#94a3b8' }) + idx(70 + c * 86, 70, 80, 'cubeta ' + c); return o + '<text x="320" y="45" text-anchor="middle" font-size="13" fill="#EF6C00" font-weight="700">la cubeta depende del hashCode() de la clave</text>'; } }
+    };
+    C.ejDatos({ raiz: '#ej-estr', id: 'CIB2-U2-T04-estr', campo: 'e', propuesta: 'arr', datos: E, dibujar: function (v, i, raiz) { $('svg', raiz).innerHTML = v.fig(); } });
+    var S = function (n, tam, ele, dec, extra, k, fijo) { return { n: n, k: k, fijo: fijo, pasos: [['Situación', n + '.'], ['¿Se conoce el tamaño al crearla?', tam], ['Elección', ele], ['Declaración', C.pre(dec)], ['Llega un elemento más', extra]] }; };
+    var D = {
+      dias: S('Los 7 días de la semana', 'Sí: siempre son 7.', '<b>Arreglo</b> (estructura estática).', 'String[] dias = new String[7];', 'No existe un octavo día: aquí el tamaño fijo es una ventaja.', 7, 1),
+      cal: S('5 calificaciones de un alumno', 'Sí: el curso tiene 5 evaluaciones.', '<b>Arreglo</b> (estructura estática).', 'double[] cal = new double[5];', '<code>cal[5] = 9;</code> lanza <code>ArrayIndexOutOfBoundsException</code>; habría que crear otro arreglo con <code>Arrays.copyOf(cal, 6)</code>.', 5, 1),
+      asis: S('Asistentes a una feria', 'No: no se sabe cuántas personas llegarán.', '<b>ArrayList</b> (estructura dinámica).', 'ArrayList<String> asistentes = new ArrayList<>();', '<code>asistentes.add("Nueva persona");</code>: la lista crece sola.', 4, 0),
+      carrito: S('Carrito de compras', 'No: se agregan y se quitan productos.', '<b>ArrayList</b> (estructura dinámica).', 'ArrayList<String> carrito = new ArrayList<>();\ncarrito.add("pan");\ncarrito.remove("pan");', '<code>carrito.add("leche");</code>: crece; con <code>remove</code> se reduce.', 3, 0)
+    };
+    C.ejDatos({ raiz: '#ej-estat', id: 'CIB2-U2-T04-estat', campo: 's', propuesta: 'cal', datos: D, dibujar: function (v, i, raiz) {
+      var o = '', n = v.k, w = Math.min(64, 520 / (n + 1)), x0 = 320 - (n + 1) * (w + 6) / 2, ult = i < 0 || i === 4;
+      for (var k = 0; k < n; k++) o += celda(x0 + k * (w + 6), 50, w, k, v.fijo ? {} : { s: '#2E7D32', f: '#eef8ef' });
+      if (ult) o += celda(x0 + n * (w + 6), 50, w, v.fijo ? '✗' : '+1', v.fijo ? { s: '#C62828', f: '#fdecea', t: '#C62828', d: 1 } : { s: '#2E7D32', f: '#d3f0d6', t: '#2E7D32' });
+      o += '<text x="320" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="' + (v.fijo ? '#1565C0' : '#2E7D32') + '">' + (v.fijo ? 'Arreglo: ' + n + ' casillas fijas' : 'ArrayList: crece según se necesita') + '</text>';
+      o += '<text x="320" y="125" text-anchor="middle" font-size="12" fill="#64748b">' + (ult ? (v.fijo ? 'el elemento extra no cabe' : 'el elemento extra se agrega al final') : 'los números son los índices') + '</text>';
+      $('svg', raiz).innerHTML = o; } });
+  });
+  C.pagina('CIB2-U2-T08', function () {
+    function simula(n) {
+      var cap = 0, size = 0, cop = 0, pasos = [['Lista vacía', '<code>new ArrayList&lt;&gt;()</code> empieza sin casillas reservadas (capacidad 0 en OpenJDK).']], est = [{ cap: 0, size: 0 }];
+      for (var k = 1; k <= n; k++) {
+        if (size === cap) { var nueva = cap === 0 ? 10 : cap + (cap >> 1); pasos.push([cap === 0 ? 'Primer add: reserva 10' : 'Se llena: ' + cap + ' → ' + nueva, cap === 0 ? 'Al agregar el primer elemento se crea un arreglo de 10 casillas.' : 'Para agregar el elemento ' + k + ' no hay espacio: se crea un arreglo de ' + cap + ' + ' + (cap >> 1) + ' = <b>' + nueva + '</b> casillas y se copian los ' + size + ' elementos.']); cop += size; cap = nueva; est.push({ cap: cap, size: k }); }
+        size = k;
+      }
+      est[est.length - 1].size = size;
+      pasos.push(['Resultado', '<code>size()</code> = <b>' + size + '</b> · capacidad = <b>' + cap + '</b> · elementos copiados en total: <b>' + cop + '</b>. La política exacta de crecimiento no la fija la especificación; estos números son los de OpenJDK.']); est.push({ cap: cap, size: size });
+      return { pasos: pasos, est: est, n: n };
+    }
+    var D = {}; ['5', '10', '11', '16', '23', '34'].forEach(function (k) { D[k] = simula(+k); D[k].res = '<b>' + k + ' elementos</b> · capacidad final ' + D[k].est[D[k].est.length - 1].cap; });
+    C.ejDatos({ raiz: '#ej-cap', id: 'CIB2-U2-T08-cap', campo: 'n', propuesta: '11', datos: D, dibujar: function (v, i, raiz) {
+      var e = v.est[i < 0 ? v.est.length - 1 : Math.min(i, v.est.length - 1)], o = '', cw = Math.min(40, 600 / Math.max(e.cap, 1)), x0 = 320 - e.cap * cw / 2;
+      for (var k = 0; k < e.cap; k++) o += '<rect x="' + (x0 + k * cw + 1) + '" y="70" width="' + (cw - 2) + '" height="40" rx="3" fill="' + (k < e.size ? '#7B3FA0' : '#fff') + '" stroke="' + (k < e.size ? '#5B2C83' : '#94a3b8') + '"' + (k < e.size ? '' : ' stroke-dasharray="3 3"') + '/>';
+      if (!e.cap) o += '<text x="320" y="95" text-anchor="middle" font-size="13" fill="#94a3b8">(sin casillas)</text>';
+      o += '<text x="320" y="40" text-anchor="middle" font-size="14" font-weight="700" fill="#5B2C83">size() = ' + e.size + ' · capacidad = ' + e.cap + '</text><text x="320" y="140" text-anchor="middle" font-size="12" fill="#64748b">morado: ocupadas · punteado: reservadas sin usar</text>';
+      $('svg', raiz).innerHTML = o; } });
+  });
+
 })();

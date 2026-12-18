@@ -201,4 +201,66 @@
     ], 'métodos');
     banco([gC, gF, gQ]);
   });
+  /* ===== Ejemplos agregados (README §11.0): 1.1 A2 y 1.2 A3 ===== */
+  C.pagina('CIB2-U1-T01', function () {
+    var P = function (n, L) { return { n: n, pasos: L.map(function (x) { return [x[0], x[1] + (x[2] ? C.pre(x[2]) : '')]; }) }; };
+    C.ejDatos({ raiz: '#ej-org', id: 'CIB2-U1-T01-org', campo: 'p', propuesta: 'alumno', color: '#1565C0', datos: {
+      alumno: P('Alumno y Principal', [
+        ['Paquete', 'Ambas clases están en el paquete escuela; es la primera línea de cada archivo.', 'package escuela;'],
+        ['Importaciones', 'No hacen falta: String pertenece a java.lang, que se importa automáticamente.'],
+        ['Declaración de la clase', 'Va en el archivo Alumno.java, con el mismo nombre que la clase pública.', 'public class Alumno { … }'],
+        ['Atributos', 'Privados (encapsulamiento).', 'private String nombre;\nprivate double promedio;'],
+        ['Constructor', 'Mismo nombre que la clase y sin tipo de retorno.', 'public Alumno(String nombre, double promedio) {\n    this.nombre = nombre;\n    this.promedio = promedio;\n}'],
+        ['Métodos', 'Comportamiento del objeto.', 'public String getNombre() { return nombre; }\npublic boolean esRegular() { return promedio >= 6; }'],
+        ['Clase principal (main)', 'Otra clase crea los objetos y les envía mensajes.', 'Alumno a = new Alumno("Ana", 8.7);\nSystem.out.println(a.getNombre() + " regular: " + a.esRegular());']]),
+      saludo: P('Saludo con Scanner', [
+        ['Paquete', 'Sin línea package: la clase queda en el paquete por omisión (sin nombre).'],
+        ['Importaciones', 'Scanner está en java.util, así que se importa.', 'import java.util.Scanner;'],
+        ['Declaración de la clase', 'Archivo Saludo.java.', 'public class Saludo { … }'],
+        ['Atributos', 'Ninguno: el programa solo usa variables locales dentro de main.'],
+        ['Constructor', 'No se escribe; Java agrega el constructor por omisión (sin parámetros).'],
+        ['Métodos', 'Solo main.'],
+        ['Clase principal (main)', 'La misma clase tiene main: lee un nombre y saluda.', 'Scanner sc = new Scanner(System.in);\nString n = sc.nextLine();\nSystem.out.println("Hola, " + n);']]),
+      cuenta: P('CuentaBancaria en el paquete banco', [
+        ['Paquete', 'El archivo va en la carpeta banco/.', 'package banco;'],
+        ['Importaciones', 'Ninguna: solo usa String y double.'],
+        ['Declaración de la clase', 'Archivo banco/CuentaBancaria.java.', 'public class CuentaBancaria { … }'],
+        ['Atributos', 'Privados: nadie cambia el saldo sin pasar por un método.', 'private String titular;\nprivate double saldo;'],
+        ['Constructor', 'El saldo inicia en 0 (valor por omisión de double).', 'public CuentaBancaria(String titular) {\n    this.titular = titular;\n}'],
+        ['Métodos', 'depositar valida el monto antes de cambiar el saldo.', 'public void depositar(double m) {\n    if (m > 0) saldo += m;\n}\npublic double getSaldo() { return saldo; }'],
+        ['Clase principal (main)', 'Una clase Banco del mismo paquete la usa; se muestra 500.0.', 'CuentaBancaria c = new CuentaBancaria("Ana");\nc.depositar(500);\nSystem.out.println(c.getSaldo());']])
+    } });
+  });
+  C.pagina('CIB2-U1-T02', function () {
+    var D = {
+      alumno: { n: 'a : Alumno', cls: 'Alumno', at: ['-nombre: String', '-promedio: double'], me: ['+Alumno(nombre: String, promedio: double)', '+esRegular(): boolean'], obj: 'a : Alumno', val: ['nombre = "Ana"', 'promedio = 8.7'], java: 'Alumno a = new Alumno("Ana", 8.7);' },
+      libro: { n: 'l : Libro', cls: 'Libro', at: ['-titulo: String', '-paginas: int', '-prestado: boolean'], me: ['+Libro(titulo: String, paginas: int)', '+prestar(): void'], obj: 'l : Libro', val: ['titulo = "Cálculo"', 'paginas = 320', 'prestado = false'], java: 'Libro l = new Libro("Cálculo", 320);' },
+      celular: { n: 'c : Celular', cls: 'Celular', at: ['-marca: String', '-bateria: int', '#encendido: boolean'], me: ['+Celular(marca: String, bateria: int)', '+encender(): void'], obj: 'c : Celular', val: ['marca = "Nova"', 'bateria = 80', 'encendido = true'], java: 'Celular c = new Celular("Nova", 80);\nc.encender();' }
+    };
+    Object.keys(D).forEach(function (k) { var d = D[k]; d.pasos = [
+      ['Diagrama de clase', 'Tres compartimentos: nombre <b>' + d.cls + '</b>, atributos con visibilidad y tipo, y métodos.'],
+      ['Identificación del objeto', '<u>' + esc(d.obj) + '</u>: nombre del objeto, dos puntos y su clase, <b>subrayado</b>.'],
+      ['Datos (atributo = valor)', 'El objeto muestra el valor actual de cada atributo: ' + d.val.map(function (x) { return '<code>' + esc(x) + '</code>'; }).join(', ') + '.'],
+      ['¿Y los métodos?', 'No se dibujan en el objeto: son los de su clase y todos sus objetos los comparten.'],
+      ['Código Java', 'Así se crea ese objeto:' + C.pre(d.java)]]; });
+    C.ejDatos({ raiz: '#ej-objuml', id: 'CIB2-U1-T02-objuml', campo: 'o', propuesta: 'alumno', datos: D, dibujar: function (d, i, raiz) {
+      var svg = $('svg', raiz), on = function (k) { return i === k || i < 0; }, col = '#7B3FA0', o = '', y;
+      var caja = function (x, w, filas, hl) { var h = 30 + filas.reduce(function (s, f) { return s + f.length * 18 + 10; }, 0), yy = 20, r = '<rect x="' + x + '" y="20" width="' + w + '" height="' + h + '" rx="6" fill="#fff" stroke="' + (hl ? col : '#475569') + '" stroke-width="' + (hl ? 3 : 2) + '"/>'; return { h: h, svg: r }; };
+      // clase
+      var hc = 30 + (d.at.length + d.me.length) * 18 + 20;
+      o += '<rect x="20" y="20" width="290" height="' + hc + '" rx="6" fill="' + (on(0) || on(3) ? '#f5effa' : '#fff') + '" stroke="' + (on(0) ? col : '#475569') + '" stroke-width="' + (on(0) ? 3 : 2) + '"/>';
+      o += '<text x="165" y="40" text-anchor="middle" font-weight="800" font-size="14" fill="#1e293b">' + d.cls + '</text><line x1="20" y1="50" x2="310" y2="50" stroke="#475569"/>';
+      y = 68; d.at.forEach(function (a) { o += '<text x="30" y="' + y + '" font-size="12.5" font-family="Consolas,monospace" fill="#1e293b">' + esc(a) + '</text>'; y += 18; });
+      o += '<line x1="20" y1="' + (y - 8) + '" x2="310" y2="' + (y - 8) + '" stroke="#475569"/>'; y += 8;
+      d.me.forEach(function (m) { o += '<text x="30" y="' + y + '" font-size="12" font-family="Consolas,monospace" fill="' + (i === 3 ? col : '#1e293b') + '" font-weight="' + (i === 3 ? 700 : 400) + '">' + esc(m) + '</text>'; y += 18; });
+      // objeto
+      var ho = 50 + d.val.length * 18;
+      o += '<rect x="410" y="40" width="210" height="' + ho + '" rx="6" fill="' + (on(1) || on(2) ? '#eef6ff' : '#fff') + '" stroke="' + (on(1) || on(2) ? '#1565C0' : '#94a3b8') + '" stroke-width="' + (on(1) || on(2) ? 3 : 2) + '"' + (i >= 0 && i < 1 ? ' stroke-dasharray="5 4"' : '') + '/>';
+      o += '<text x="515" y="60" text-anchor="middle" font-weight="800" font-size="14" text-decoration="underline" fill="' + (on(1) ? '#1565C0' : '#1e293b') + '">' + esc(d.obj) + '</text><line x1="410" y1="70" x2="620" y2="70" stroke="#94a3b8"/>';
+      y = 88; d.val.forEach(function (v) { o += '<text x="420" y="' + y + '" font-size="12.5" font-family="Consolas,monospace" fill="' + (on(2) ? '#1565C0' : '#64748b') + '">' + esc(v) + '</text>'; y += 18; });
+      o += '<path d="M410 ' + (40 + ho / 2) + ' H314" stroke="#64748b" stroke-dasharray="6 4" stroke-width="2" fill="none"/><text x="360" y="' + (24 + ho / 2) + '" text-anchor="middle" font-size="11" fill="#64748b">instancia</text><text x="360" y="' + (56 + ho / 2) + '" text-anchor="middle" font-size="11" fill="#64748b">de</text>';
+      if (on(4)) o += '<text x="515" y="' + (70 + ho) + '" text-anchor="middle" font-size="12" font-family="Consolas,monospace" fill="#2E7D32" font-weight="700">' + esc(d.java.split('\n')[0]) + '</text>';
+      svg.setAttribute('viewBox', '0 0 640 ' + Math.max(hc + 40, ho + 100)); svg.innerHTML = o; } });
+  });
+
 })();

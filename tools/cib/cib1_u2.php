@@ -12,6 +12,15 @@ $fIEEE = 'IEEE. ' . enlace('https://standards.ieee.org/ieee/754/6210/', '<i>IEEE
 $fUni = 'The Unicode Consortium. ' . enlace('https://www.unicode.org/charts/PDF/U0000.pdf', '<i>C0 Controls and Basic Latin</i> (tabla de códigos U+0000–U+007F)') . '.';
 $fTink = 'Autodesk. ' . enlace('https://www.tinkercad.com/circuits', '<i>Tinkercad Circuits</i>') . ' (simulador gratuito en línea).';
 
+/* Tabla de conversiones 0–15 en modal de consulta (2.4). Colores por base: binario azul, octal turquesa, decimal gris oscuro, hexadecimal morado */
+$consConv = function () {
+  $filas = '';
+  for ($n = 0; $n <= 15; $n++) $filas .= '<tr><td class="b10">' . $n . '</td><td class="b2">' . str_pad(decbin($n), 4, '0', STR_PAD_LEFT) . '</td><td class="b8">' . decoct($n) . '</td><td class="b16">' . strtoupper(dechex($n)) . '</td></tr>';
+  return consulta('conv', 'Tabla de conversiones', 'bi-table',
+    '<p>Equivalencias de 0 a 15. Pasa el puntero (o toca) una fila para resaltarla.</p>' .
+    '<div class="tabla-wrap"><table class="tabla-eq tabla-conv"><thead><tr><th scope="col" class="b10">Decimal</th><th scope="col" class="b2">Binario (4 bits)</th><th scope="col" class="b8">Octal</th><th scope="col" class="b16">Hexadecimal</th></tr></thead><tbody>' . $filas . '</tbody></table></div>' .
+    '<ul class="mb-0"><li><b class="b8">Octal ↔ binario:</b> cada dígito octal equivale a <b>3 bits</b> (8 = 2<sup>3</sup>).</li><li><b class="b16">Hexadecimal ↔ binario:</b> cada dígito hexadecimal equivale a <b>4 bits</b> (16 = 2<sup>4</sup>).</li><li>Para convertir, agrupa los bits desde la derecha y completa con ceros a la izquierda.</li></ul>');
+};
 /* figura de compuerta para los catálogos (la dibuja motor-cib) */
 $gate = function ($t) { return '<svg class="mx-fig gate-mini" viewBox="0 0 120 70" role="img" aria-label="Símbolo de la compuerta ' . $t . '" data-gate="' . $t . '"></svg>'; };
 
@@ -109,8 +118,8 @@ char \'A\' = 65
 /* ===================== 2.4 ===================== */
 'CIB1-U2-T04' => [
   'sub' => '7₈ + 1₈ = 10₈ · F₁₆ + 1₁₆ = 10₁₆', 'sub_aria' => 'Siete más uno en octal es uno cero; F más uno en hexadecimal es uno cero',
-  'cuerpo' => function () use ($C3, $aac) {
-    $a = '<div class="setdef">' . tex('\\text{si } d_a+d_b+c \\ge b:\\quad \\text{escribe } (d_a+d_b+c)-b,\\ \\text{lleva } 1', true) . '</div>' .
+  'cuerpo' => function () use ($C3, $aac, $consConv) {
+    $a = $consConv() . '<div class="setdef">' . tex('\\text{si } d_a+d_b+c \\ge b:\\quad \\text{escribe } (d_a+d_b+c)-b,\\ \\text{lleva } 1', true) . '</div>' .
       st('Conceptos y descripciones formales') .
       tarjetas([
         tarjeta('def', 'La misma regla en cualquier base', '<p>En toda base ' . tex('b') . ', al sumar una columna: si el resultado es menor que ' . tex('b') . ' se escribe tal cual; si llega a ' . tex('b') . ' o más, se escribe el resultado menos ' . tex('b') . ' y se lleva 1. En la resta, el préstamo vale ' . tex('b') . ' (8 en octal, 16 en hexadecimal).</p>', $aac('chpt-1/octal-and-hexadecimal-numeration/', 'Octal and Hexadecimal Numeration')),
@@ -141,6 +150,7 @@ char \'A\' = 65
       tabla(['Disciplina', 'Valor 0', 'Valor 1'], [['Lógica', 'Falso (F)', 'Verdadero (V)'], ['Interruptor', 'Abierto (no pasa corriente)', 'Cerrado (pasa corriente)'], ['LED', 'Apagado', 'Encendido'], ['Electrónica TTL (entrada)', 'Nivel bajo: 0 V a 0.8 V', 'Nivel alto: 2 V a 5 V'], ['Java', '<code>false</code>', '<code>true</code>'], ['PSeInt', '<code>Falso</code>', '<code>Verdadero</code>']]) .
       '<p class="cita">Niveles TTL: ' . $fTI('sn74ls08', 'SN74LS08') . ' (' . tex('V_{IL}\\le 0.8\\text{ V}') . ', ' . tex('V_{IH}\\ge 2\\text{ V}') . ').</p>' .
       explora('lab-rep', 'Una variable, seis representaciones', '<p>Cambia el valor de la variable y observa cómo se ve en cada disciplina. En el <i>Megaprocessor</i> (una computadora gigante construida con transistores y LED en el Reino Unido) se puede ver cada bit como un LED encendido o apagado.</p><div class="entradas-bool"><button type="button" class="sw" id="rep-sw" aria-pressed="false">A = 0</button></div>' . svg('Representaciones del valor de A', '0 0 640 230', 'mx-fig', ' id="rep-svg"')) .
+      explora('lab-circ-a', 'Circuito: la corriente sigue el valor de A', '<p>El mismo bit controla un circuito real: con <b>A = 0</b> el interruptor está abierto y no circula corriente; con <b>A = 1</b> se cierra, la corriente fluye y el foco enciende. Este botón y el de arriba cambian la misma variable.</p><div class="entradas-bool"><button type="button" class="sw" id="circ-sw" aria-pressed="false">A = 0</button></div>' . svg('Circuito con pila, interruptor A y foco', '0 0 640 260', 'mx-fig', ' id="circ-svg"') . '<p class="lab-msg" id="circ-msg" aria-live="polite"></p>') .
       ejemplo('ej-vb', 'Ejemplo interactivo: de una situación a variables booleanas', 'Elige una situación. Los pasos identifican las variables booleanas, qué significa 0 y 1 en cada una y cuántas combinaciones hay. Tu elección se guarda.',
         [campo('s', 'Situación', [['alarma', 'Alarma de una casa'], ['riego', 'Riego automático'], ['puerta', 'Puerta automática de una tienda'], ['voto', 'Una persona puede votar']], 'select')], '', '', '', null, 'Identificar variables');
     return leccion('a4', '4. Variable booleana', $C1, '4', $a, 4, null, 'Características · Representaciones en distintas disciplinas') .
@@ -161,7 +171,9 @@ char \'A\' = 65
         tarjeta('ctx', 'Interruptores: serie y paralelo', '<p>Shannon mostró que dos interruptores <b>en serie</b> se comportan como <b>AND</b> (el foco enciende solo si ambos están cerrados) y <b>en paralelo</b> como <b>OR</b> (basta uno cerrado).</p>', $fShannon),
       ]) .
       explora('lab-serie', 'Interruptores en serie y en paralelo', '<p>Toca los interruptores A y B.</p><div class="entradas-bool"><button type="button" class="sw" data-sw="A" aria-pressed="false">A = 0</button><button type="button" class="sw" data-sw="B" aria-pressed="false">B = 0</button></div>' . svg('Circuito con interruptores en serie (AND) y en paralelo (OR)', '0 0 640 220', 'mx-fig', ' id="serie-svg"')) .
-      st('Catálogo de compuertas (toca las entradas de cada símbolo)') . $cat .
+      consulta('tv', 'Tablas de verdad', 'bi-grid-3x3', '<p>Salida de cada compuerta para todas las combinaciones de las entradas A y B (NOT usa solo A).</p><div class="tabla-wrap"><table class="tabla-eq tabla-conv tabla-tv"><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">NOT A<br>' . tex('\\overline{A}') . '</th><th scope="col">AND<br>' . tex('A\\cdot B') . '</th><th scope="col">OR<br>' . tex('A+B') . '</th><th scope="col">NAND<br>' . tex('\\overline{A\\cdot B}') . '</th><th scope="col">NOR<br>' . tex('\\overline{A+B}') . '</th><th scope="col">XOR<br>' . tex('A\\oplus B') . '</th><th scope="col">XNOR<br>' . tex('\\overline{A\\oplus B}') . '</th></tr></thead><tbody><tr><td>0</td><td>0</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-1">1</td></tr><tr><td>0</td><td>1</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-0">0</td></tr><tr><td>1</td><td>0</td><td class="tv-0">0</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-0">0</td></tr><tr><td>1</td><td>1</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-0">0</td><td class="tv-0">0</td><td class="tv-1">1</td></tr></tbody></table></div><p class="mx-nota mb-0">Los 1 se marcan en verde. AND y OR son duales; NAND, NOR y XNOR son las negaciones de AND, OR y XOR.</p>') .
+      st('Catálogo de compuertas (toca las entradas de cada símbolo)') .
+      '<p class="mb-2"><button type="button" class="btn-lab btn-lab--sec" id="gate-reset"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reiniciar compuertas</button> <span class="mx-nota">Cada toque avanza a la siguiente combinación; el botón regresa todas a la primera (entradas en 0).</span></p>' . $cat .
       st('Postulados y teoremas del álgebra de Boole') .
       tabla(['Ley', 'Forma con OR', 'Forma con AND (dual)'], [
         ['Identidad', tex('A+0=A'), tex('A\\cdot 1=A')], ['Elemento nulo', tex('A+1=1'), tex('A\\cdot 0=0')], ['Complemento', tex('A+\\overline{A}=1'), tex('A\\cdot\\overline{A}=0')],
@@ -188,7 +200,7 @@ char \'A\' = 65
         tarjeta('ctx', 'Cómo escribir expresiones en esta página', lista(['NOT: apóstrofo <code>A\'</code> o <code>!A</code>', 'AND: <code>A·B</code>, <code>A*B</code> o <code>AB</code>', 'OR: <code>A+B</code>', 'XOR: <code>A^B</code>', 'Paréntesis: <code>(A+B)\'</code>'])),
       ], 3) .
       ejemplo('ej-tv', 'Ejemplo interactivo: de la expresión a la tabla y al circuito', 'Escribe una expresión. Los pasos calculan las columnas intermedias de la tabla de verdad y dibujan el circuito. Después usa los interruptores para probarlo. Tu expresión se guarda.',
-        [campo('f', 'F =', "A'B + AC'", 'text', ['ancho' => '22ch'])], '<div id="tv-fig"></div><div class="entradas-bool" id="tv-sw"></div>' . svg('Circuito de la expresión', '0 0 640 260', 'mx-fig', ' id="tv-circ"'), '', '',
+        [campo('f', 'F =', "A'B + AC'", 'text', ['ancho' => '22ch'])], '<div id="tv-fig"></div><div class="entradas-bool" id="tv-sw"></div>' . svg('Circuito de la expresión', '0 0 640 260', 'mx-fig', ' id="tv-circ"'), consulta('ayuda-f', 'Ayuda: cómo escribir una expresión', 'bi-question-circle', '<p>Escribe la función con letras y operadores del teclado. Los espacios no importan. Se admiten <b>hasta 4 variables</b> (16 filas).</p>' . tabla(['Para', 'Escribe', 'Ejemplo', 'Se lee'], [['Variable', 'una letra de A a Z (las minúsculas se convierten en mayúsculas)', '<code>A</code>, <code>b</code>', 'A, B'], ['NOT (negación)', 'apóstrofo <b>después</b> de la variable o del paréntesis; también <code>!</code>, <code>~</code> o <code>¬</code> <b>antes</b>', '<code>A\'</code>, <code>(A+B)\'</code>, <code>!A</code>', tex('\\overline{A}') . ', ' . tex('\\overline{A+B}')], ['AND (producto)', 'escribe las letras juntas o usa <code>·</code> <code>*</code> <code>&amp;</code> <code>.</code>', '<code>AB</code>, <code>A*B</code>', tex('A\\cdot B')], ['OR (suma)', '<code>+</code> o <code>|</code>', '<code>A+B</code>', tex('A+B')], ['XOR', '<code>^</code> o <code>⊕</code>', '<code>A^B</code>', tex('A\\oplus B')], ['Constantes', '<code>0</code> y <code>1</code>', '<code>A+1</code>', tex('A+1')], ['Agrupar', 'paréntesis', '<code>(A+B)C</code>', tex('(A+B)\\cdot C')]]) . '<p><b>Orden de las operaciones:</b> primero NOT, luego AND, después XOR y al final OR. Así, <code>A+BC</code> significa ' . tex('A+(B\\cdot C)') . '; si quieres sumar primero, escribe <code>(A+B)C</code>.</p>' . '<p class="mb-1"><b>Expresiones válidas:</b> <code>A\'B + AC\'</code> · <code>(A+B)C</code> · <code>(AB)\'</code> · <code>A^B^C</code> · <code>!A + B</code></p>' . tabla(['Si escribes', 'La página responde', 'Corrígelo así'], [['<code>A+</code>', 'La expresión está incompleta', 'agrega lo que falta: <code>A+B</code>'], ['<code>(A+B</code>', 'Falta cerrar un paréntesis', '<code>(A+B)</code>'], ['<code>A=B</code>', 'Sobra un símbolo (cerca de «=B»)', 'el signo = no es un operador; escribe solo el lado derecho de F'], ['<code>A2</code>', 'Sobra un símbolo (cerca de «2»)', 'solo se admiten las constantes 0 y 1'], ['<code>A..B</code>', 'Símbolo no válido (cerca de «.B»)', 'un solo operador: <code>A.B</code>'], ['<code>ABCDE</code>', 'Usa a lo más 4 variables', 'quita variables']]), 'Ayuda para escribir') . '<p class="mb-2"><button type="button" class="btn-lab btn-lab--sec" data-bs-toggle="modal" data-bs-target="#cons-ayuda-f" aria-haspopup="dialog"><i class="bi bi-question-circle" aria-hidden="true"></i> ¿Cómo escribo la expresión?</button></p>', '',
         [["A'B + AC'", ['f' => "A'B + AC'"]], ['(A+B)·C', ['f' => '(A+B)C']], ["(AB)'", ['f' => "(AB)'"]], ['A ⊕ B ⊕ C', ['f' => 'A^B^C']]], 'Construir tabla');
     return leccion('a4', '4. Función booleana', $C2, '4', $a, 4, null, 'Concepto · Expresión algebraica · Tabla de verdad') .
       ejercicios() . fuentes([F('prog'), $aac('chpt-7/converting-truth-tables-boolean-expressions/', 'Converting Truth Tables into Boolean Expressions'), $aac('chpt-7/boolean-arithmetic/', 'Boolean Arithmetic'), F('nequiz')]);
@@ -198,19 +210,35 @@ char \'A\' = 65
 /* ===================== 2.8 ===================== */
 'CIB1-U2-T08' => [
   'sub' => 'Entradas → ▇ → Salida', 'sub_aria' => 'Entradas, caja negra y salida',
-  'cuerpo' => function () use ($C1, $aac) {
-    $a = st('Conceptos y descripciones formales') .
+  'cuerpo' => function () use ($C1, $aac, $fTI) {
+    /* Modal de consulta: hojas de datos de los CI de compuertas (pines verificados en TI) */
+    $chips = [['00', 'NAND'], ['02', 'NOR'], ['04', 'NOT'], ['08', 'AND'], ['32', 'OR'], ['86', 'XOR']];
+    $ds = consulta('ds', 'Datasheets: compuertas en circuitos integrados', 'bi-cpu',
+      '<p>Una caja negra digital se construye con <b>circuitos integrados</b> (CI). Cada CI de la familia TTL 74LS trae varias compuertas iguales en un encapsulado <b>DIP de 14 pines</b>, vistos desde arriba con la muesca hacia arriba: los pines se cuentan del 1 al 7 bajando por la izquierda y del 8 al 14 subiendo por la derecha.</p>' .
+      '<div class="ds-chips" role="group" aria-label="Elige el circuito integrado">' . implode('', array_map(function ($c) { return '<button type="button" class="btn-lab btn-lab--sec ds-chip" data-ds="' . $c[0] . '" aria-pressed="false">74LS' . $c[0] . ' · ' . $c[1] . '</button>'; }, $chips)) . '</div>' .
+      '<p class="mx-nota">Toca un pin de <b>entrada</b> (A o B) en el dibujo, o su botón debajo, para cambiarlo entre 0 y 1; las salidas (Y) se calculan solas. Verde = 1 (alto), gris = 0 (bajo).</p>' .
+      svg('Vista superior del circuito integrado con sus pines y compuertas internas', '0 0 640 410', 'mx-fig ds-svg', ' id="ds-svg"') . '<div class="entradas-bool" id="ds-sw" role="group" aria-label="Entradas del circuito integrado"></div>' .
+      '<p class="lab-msg" id="ds-info" aria-live="polite"></p>' .
+      tabla(['Dato', 'Valor (SN74LS)', 'Qué significa'], [
+        ['Alimentación ' . tex('V_{CC}'), 'pin 14 · 5 V nominal (4.75 a 5.25 V)', 'fuera de ese rango el fabricante no garantiza el funcionamiento'],
+        ['Tierra GND', 'pin 7', 'referencia de 0 V; se conecta al negativo de la fuente'],
+        ['Entrada en alto ' . tex('V_{IH}'), 'mínimo 2 V', 'el CI lo lee como 1'],
+        ['Entrada en bajo ' . tex('V_{IL}'), 'máximo 0.8 V', 'el CI lo lee como 0'],
+      ]) .
+      '<p class="cita">Distribución de pines tomada de las hojas de datos de Texas Instruments: ' . $fTI('sn74ls00', 'SN74LS00') . ' ' . $fTI('sn74ls02', 'SN74LS02') . ' ' . $fTI('sn74ls04', 'SN74LS04') . ' ' . $fTI('sn74ls08', 'SN74LS08') . ' ' . $fTI('sn74ls32', 'SN74LS32') . ' ' . $fTI('sn74ls86a', 'SN74LS86A') . '</p>', 'Datasheets');
+    $a = $ds . st('Conceptos y descripciones formales') .
       tarjetas([
         tarjeta('def', 'Modelo de caja negra', '<p>Se estudia un sistema solo por su <b>comportamiento</b>: qué salida produce para cada entrada, sin conocer (todavía) su interior. En un sistema digital, ese comportamiento se registra en una <b>tabla de verdad</b> y de ella se obtiene la <b>función booleana</b>.</p>'),
         tarjeta('def', 'Metodología de solución', '<ol class="mb-0"><li>Leer el problema e identificar <b>entradas</b> y <b>salidas</b>.</li><li>Asignar una <b>variable booleana</b> a cada una y decir qué significa 0 y 1.</li><li>Llenar la <b>tabla de verdad</b> con todas las combinaciones.</li><li>Obtener la <b>función</b> (suma de productos) y <b>simplificarla</b>.</li><li>Dibujar el <b>circuito</b> y comprobarlo.</li></ol>'),
         tarjeta('ctx', 'Funciones equivalentes', '<p class="mb-0">Dos expresiones son <b>equivalentes</b> si tienen la misma tabla de verdad. La reducción busca la expresión equivalente con menos compuertas: el circuito es más barato y sencillo.</p>', $aac('chpt-7/boolean-algebraic-identities/', 'Boolean Algebraic Identities')),
       ], 3) .
+      '<p class="mb-3"><button type="button" class="btn-lab btn-lab--sec" data-bs-toggle="modal" data-bs-target="#cons-ds" aria-haspopup="dialog"><i class="bi bi-cpu" aria-hidden="true"></i> ¿Qué hay dentro de un chip? Ver datasheets</button></p>' .
       explora('lab-caja', 'La caja negra misteriosa', '<p>Hay una función escondida. Cambia las entradas, observa la salida y completa la tabla. Cuando creas saber cuál es, escribe la expresión y compruébala.</p><div class="entradas-bool" id="caja-sw"></div>' . svg('Caja negra con sus entradas y su salida', '0 0 640 220', 'mx-fig', ' id="caja-svg"') . '<div id="caja-tabla"></div><form class="lab-form" id="caja-form" novalidate><label for="caja-f">Tu expresión F =<input id="caja-f" type="text" autocomplete="off" spellcheck="false" placeholder="por ejemplo AB + C"></label><button type="submit" class="btn-lab">Comprobar</button><button type="button" class="btn-lab btn-lab--sec" id="caja-nueva">Otra caja</button></form><p class="lab-msg" id="caja-msg" role="alert"></p>') .
       ejemplo('ej-cn', 'Ejemplo interactivo: del problema a la función', 'Elige un problema. Los pasos aplican la metodología de caja negra hasta obtener la función y su simplificación. Tu elección se guarda.',
         [campo('p', 'Problema', [['alarma', 'Alarma: suena si está armada y (puerta abierta o movimiento)'], ['votacion', 'Votación de 3 jueces: se aprueba con mayoría'], ['lampara', 'Lámpara solar: enciende si es de noche y la batería tiene carga'], ['bomba', 'Bomba de agua: funciona si la cisterna tiene agua y el tinaco no está lleno']], 'select')],
         '<div id="cn-fig"></div>', '', '', null, 'Resolver');
     return leccion('a5', '5. Caja negra', $C1, '5', $a, 5, null, 'Metodología de solución de problemas') .
-      ejercicios() . fuentes([F('prog'), $aac('chpt-7/converting-truth-tables-boolean-expressions/', 'Converting Truth Tables into Boolean Expressions'), $aac('chpt-7/boolean-algebraic-identities/', 'Boolean Algebraic Identities'), F('nequiz')]);
+      ejercicios() . fuentes([F('prog'), $aac('chpt-7/converting-truth-tables-boolean-expressions/', 'Converting Truth Tables into Boolean Expressions'), $aac('chpt-7/boolean-algebraic-identities/', 'Boolean Algebraic Identities'), $fTI('sn74ls00', 'SN74LS00 (distribución de pines DIP-14)'), F('nequiz')]);
   },
 ],
 

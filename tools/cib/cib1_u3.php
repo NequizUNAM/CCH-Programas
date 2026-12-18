@@ -327,7 +327,7 @@ public class Menu {
 }
 J;
 
-$flujoFig = function ($id, $aria) { return '<figure class="mx-figura flujo-fig"><figcaption>Diagrama de flujo (se resalta el símbolo que se ejecuta)</figcaption>' . svg($aria, '0 0 400 600', 'mx-fig fl-svg', " id=\"$id\"") . '</figure>'; };
+$flujoFig = function ($id, $aria) { return '<figure class="mx-figura flujo-fig"><figcaption>Diagrama de flujo (se resalta el símbolo que se ejecuta)</figcaption>' . svg($aria, '0 0 400 600', 'mx-fig fl-svg', " id=\"$id\"") . ampliar() . '</figure>'; };
 
 return [
 
@@ -338,7 +338,13 @@ return [
     $a1 = st('Conceptos y descripciones formales') . tarjetas([
         tarjeta('def', '¿Qué es un problema?', '<p>Un <b>problema</b> es una situación en la que se conoce un <b>estado inicial</b> (lo que se tiene), se desea alcanzar un <b>estado final</b> o meta (lo que se quiere obtener) y el camino entre ambos <b>no es evidente</b>: hay que encontrarlo mediante un proceso de razonamiento.</p><p class="mb-0">Pólya distingue la <b>incógnita</b> (lo que se busca), los <b>datos</b> (lo que se conoce) y la <b>condición</b> que los relaciona.</p>', $fPolya),
         tarjeta('ctx', 'Problemas que resuelve una computadora', '<p>En computación interesan los problemas cuya solución puede describirse como una secuencia finita de instrucciones precisas (un algoritmo) que una máquina ejecuta: calcular, clasificar, buscar, decidir o repetir.</p><p class="mb-0">No todo problema cotidiano es «computable» tal como se plantea: primero hay que <b>delimitarlo</b> y expresar con claridad sus datos y su resultado.</p>', F('portal1')),
-      ]);
+      ]) .
+      ejemplo('ej-prob', 'Ejemplo interactivo: del estado inicial a la meta', 'Elige una situación. Los pasos la analizan como problema: datos (estado inicial), incógnita (meta), condiciones y camino de solución. Tu elección se guarda en este navegador.',
+        [campo('p', 'Situación', [['pasto','Pasto para un terreno de 12 m × 8 m'],
+  ['cambio','Cambio de un billete de 200 pesos por una compra de 135 pesos'],
+  ['promedio','¿Mi promedio alcanza 8?'],
+  ['ruta','Llegar de casa al plantel a tiempo']], 'select', ['fid' => 'ej-prob-p'])],
+        '<figure class="mx-figura">' . svg('Mapa de los pasos del ejemplo', '0 0 640 260') . '</figure>', '', '', null, 'Analizar');
     $a2 = '<div class="setdef">' . tex('\\text{Entrada}\\;\\longrightarrow\\;\\text{Proceso}\\;\\longrightarrow\\;\\text{Salida}', true) . '</div>' .
       st('Conceptos y descripciones formales') . tarjetas([
         tarjeta('def', 'Entrada', '<p>Datos, insumos o causas que el problema recibe y que son necesarios para resolverlo. Ejemplo: la base y la altura de un triángulo.</p>'),
@@ -346,18 +352,33 @@ return [
         tarjeta('def', 'Salida', '<p>Efectos, productos o resultados que se obtienen. Ejemplo: el área del triángulo.</p>'),
       ], 3) .
       '<p>El <b>diagrama EPS</b> (Entrada–Proceso–Salida) organiza estos elementos; es la misma idea del enfoque de sistemas de la Unidad 1.</p>' .
+      tarjetas([
+        tarjeta('def', 'La computadora como sistema EPS', '<p>En 1945, John von Neumann describió, en el <i>Primer borrador de un informe sobre el EDVAC</i>, una computadora formada por <b>unidad de entrada</b>, <b>memoria</b>, <b>unidad de control</b>, <b>unidad aritmético-lógica</b> (ALU) y <b>unidad de salida</b>. La memoria guarda tanto los <b>datos</b> como las <b>instrucciones</b> del programa (programa almacenado).</p>', enlace('https://es.wikipedia.org/wiki/Arquitectura_de_Von_Neumann', 'Wikipedia: Arquitectura de Von Neumann')),
+        tarjeta('ctx', 'Dónde queda cada parte del EPS', lista(['<b>E</b>ntrada: teclado, sensores, archivos.', '<b>P</b>roceso: la unidad de control trae cada instrucción de la memoria y ordena a la ALU calcular o comparar; los resultados vuelven a la memoria.', '<b>S</b>alida: pantalla, impresora, bocina.'])),
+      ]) .
+      ejemplo('ej-vn', 'Ejemplo interactivo: un programa dentro de la computadora', 'Elige un problema y avanza paso a paso: verás viajar los datos de la entrada a la memoria, de la memoria a la unidad de control y a la ALU, y de regreso hasta la salida. Tu elección se guarda en este navegador.',
+        [campo('p', 'Problema', [['area', 'Área de un triángulo (b = 6, h = 4)'], ['aprueba', '¿Aprueba? (calificación 7.5)'], ['ventas', 'Total de 3 ventas (120, 85 y 240)']], 'select', ['fid' => 'ej-vn-p'])],
+        '<figure class="mx-figura">' . svg('Computadora de Von Neumann: entrada, memoria, unidad de control, ALU y salida', '0 0 720 390', 'mx-fig vn-svg') . ampliar() . '</figure>', '', '', null, 'Ejecutar') .
       ejemplo('ej-eps', 'Ejemplo interactivo: diagrama EPS de un problema', 'Elige un problema. Los pasos identifican sus entradas, su proceso, su salida y su tipo. Tu elección se guarda en este navegador.',
-        [campo('p', 'Problema', [['area', 'Área de un terreno rectangular'], ['aprueba', '¿Aprueba el alumno?'], ['ventas', 'Total de ventas del mes'], ['dado', 'Juego de dados'], ['lluvia', '¿Lloverá mañana?'], ['pasaje', 'Cobro de pasaje con descuento']], 'select')],
+        [campo('p', 'Problema', [['area', 'Área de un terreno rectangular'], ['aprueba', '¿Aprueba el alumno?'], ['ventas', 'Total de ventas del mes'], ['dado', 'Juego de dados'], ['lluvia', '¿Lloverá mañana?'], ['pasaje', 'Cobro de pasaje con descuento']], 'select', ['fid' => 'ej-eps-p'])],
         '<figure class="mx-figura">' . svg('Diagrama entrada, proceso y salida del problema elegido', '0 0 640 300') . '</figure>', '', '', null, 'Analizar');
     $a3 = st('Conceptos y descripciones formales') . tarjetas([
         tarjeta('def', 'Según la certeza del resultado', lista(['<b>Determinístico:</b> con las mismas entradas siempre se obtiene la misma salida (calcular un área, convertir unidades).', '<b>Probabilístico</b> (o estocástico): interviene el azar o la incertidumbre; con las mismas entradas la salida puede variar y se describe con probabilidades (lanzar un dado, pronóstico del clima).'])),
         tarjeta('def', 'Según la estructura de la solución', lista(['<b>Secuencial:</b> los pasos se ejecutan uno tras otro, sin decisiones (área de un triángulo).', '<b>Condicional:</b> el camino depende de que se cumpla una condición (aprobar si la calificación es ≥ 6).', '<b>Cíclico</b> (repetitivo): un grupo de pasos se repite mientras se cumpla una condición o un número de veces (sumar las calificaciones de un grupo).'])),
       ]) .
+      ejemplo('ej-tipo', 'Ejemplo interactivo: clasifica un problema', 'Elige un problema. Los pasos responden tres preguntas: ¿con las mismas entradas sale siempre lo mismo?, ¿hay decisiones?, ¿hay pasos que se repiten? Tu elección se guarda en este navegador.',
+        [campo('p', 'Problema', [['iva','Calcular el IVA de un precio'],
+  ['clientes','Estimar los clientes de mañana'],
+  ['boleto','Precio del boleto según la edad'],
+  ['promedio','Promedio de las 40 calificaciones de un grupo'],
+  ['moneda','Simular el lanzamiento de una moneda'],
+  ['clave','Pedir la contraseña hasta que sea correcta']], 'select', ['fid' => 'ej-tipo-p'])],
+        '<figure class="mx-figura">' . svg('Mapa de los pasos del ejemplo', '0 0 640 260') . '</figure>', '', '', null, 'Clasificar') .
       actividad('act-azar', '<p>Ejecuta cada proceso cinco veces con la misma entrada. ¿Cuál da siempre el mismo resultado?</p><div class="tarjetas tarjetas--2"><div class="tarjeta"><h4>Determinístico</h4><p>Área de un rectángulo de 4 × 3</p><button type="button" class="btn-lab" data-azar="det">Ejecutar 5 veces</button><div class="mx-resumen" id="azar-det" aria-live="polite"></div></div><div class="tarjeta"><h4>Probabilístico</h4><p>Lanzar un dado de 6 caras</p><button type="button" class="btn-lab" data-azar="pro">Ejecutar 5 veces</button><div class="mx-resumen" id="azar-pro" aria-live="polite"></div></div></div>');
     return leccion('a1', '1. Problema', $C1, '1', $a1, 1, null, 'Estado inicial · meta · camino') .
       leccion('a2', '2. Elementos', $C2, '2', $a2, 2, null, 'Entrada · Proceso · Salida') .
       leccion('a3', '3. Tipos', $C3, '3', $a3, 3, null, 'Determinísticos · probabilísticos · secuenciales · condicionales · cíclicos') .
-      ejercicios() . fuentes([F('prog'), $fPolya, F('portal1')]);
+      ejercicios() . fuentes([F('prog'), $fPolya, 'von Neumann, J. (1945). ' . enlace('https://web.mit.edu/sts.035/www/PDFs/edvac.pdf', '<i>First Draft of a Report on the EDVAC</i>') . '. Moore School of Electrical Engineering, University of Pennsylvania.', 'Wikipedia. ' . enlace('https://es.wikipedia.org/wiki/Arquitectura_de_Von_Neumann', 'Arquitectura de Von Neumann') . '.', F('portal1')]);
   },
 ],
 
@@ -374,7 +395,7 @@ return [
       ]) .
       ejemplo('ej-metodo', 'Ejemplo interactivo: la metodología paso a paso', 'Elige un problema. Cada paso corresponde a una etapa y muestra lo que se produce en ella. Tu elección se guarda en este navegador.',
         [campo('p', 'Problema', [['tri', 'Área de un triángulo'], ['prom', 'Promedio de tres calificaciones'], ['temp', 'Grados Celsius a Fahrenheit']], 'select')],
-        '<div class="etapas-mini" id="etapas-mini" aria-hidden="true"></div><figure class="mx-figura flujo-fig">' . svg('Diagrama de flujo del algoritmo', '0 0 400 500', 'mx-fig fl-svg', ' id="fl-metodo"') . '</figure>', '', '', null, 'Aplicar la metodología') .
+        '<div class="lab-dos__fig"><div class="etapas-mini" id="etapas-mini" aria-hidden="true"></div><figure class="mx-figura flujo-fig">' . svg('Diagrama de flujo del algoritmo', '0 0 400 500', 'mx-fig fl-svg', ' id="fl-metodo"') . ampliar() . '</figure></div>', '', '', null, 'Aplicar la metodología') .
       actividad('act-orden', '<p>Toca las etapas en el orden correcto.</p><div class="mx-chips" id="orden-chips" role="group" aria-label="Etapas desordenadas"></div><ol class="orden-res" id="orden-res"></ol><p class="lab-msg" id="orden-msg" role="alert"></p><button type="button" class="btn-lab btn-lab--sec" id="orden-otra">Revolver de nuevo</button>');
     return leccion('a4', 'Metodología', $C2, '4', $a, 4, null, '6 etapas · prueba de escritorio') .
       ejercicios() . fuentes([F('prog'), $fPolya, $fKnuth, F('pseint'), F('portal1')]);
@@ -398,12 +419,18 @@ return [
         ['<span class="sim sim--dec" aria-hidden="true"></span>', 'Decisión', 'Condición con dos salidas (Sí / No)', '<code>Si … Entonces</code>'],
         ['<span class="sim sim--fl" aria-hidden="true"></span>', 'Línea de flujo', 'Orden de ejecución', '(orden de las líneas)'],
       ]) .
-      '<p class="mx-nota">ISO 5807 usa el paralelogramo para cualquier dato de entrada o salida; algunos libros y programas usan además un símbolo de «documento» o «pantalla» para la salida.</p>';
-    $a6 = st('De algoritmo a diagrama y a pseudocódigo') .
+      '<p class="mx-nota">ISO 5807 usa el paralelogramo para cualquier dato de entrada o salida; algunos libros y programas usan además un símbolo de «documento» o «pantalla» para la salida.</p>' .
+      ejemplo('ej-tres', 'Ejemplo interactivo: un problema, tres representaciones', 'Elige un problema. Los pasos escriben su algoritmo, revisan las propiedades de Knuth, dibujan el diagrama de flujo, lo traducen a pseudocódigo y lo prueban con datos. Tu elección se guarda en este navegador.',
+        [campo('p', 'Problema', [['cf','Convertir °C a °F'],
+  ['prom','Promedio de tres calificaciones'],
+  ['iva','Precio con IVA (16 %]']], 'select')],
+        '<div class="lab-dos__fig">' . $flujoFig('fl-tres', 'Diagrama de flujo del problema elegido') . '</div>', '', '', null, 'Representar');
+    $a6 = conceptos('De algoritmo a diagrama y a pseudocódigo') .
       tarjetas([
         tarjeta('ej', 'Algoritmo (lenguaje natural)', '<ol class="mb-0"><li>Inicio.</li><li>Pedir y leer la base.</li><li>Pedir y leer la altura.</li><li>Calcular área = base × altura ÷ 2.</li><li>Mostrar el área.</li><li>Fin.</li></ol>'),
         tarjeta('ej', 'Reglas de transformación', lista(['Cada paso «leer» → paralelogramo con <code>Leer</code>.', 'Cada cálculo → rectángulo con la asignación <code>&lt;-</code>.', 'Cada «mostrar» → paralelogramo con <code>Escribir</code>.', 'Las variables se declaran con <code>Definir … Como Real/Entero</code>.'])),
       ]) .
+      '<p class="cita">Fuentes: ' . $fISO . ' ' . $fKnuth . '</p>' .
       codigo(3, 'AreaTriangulo.psc (problema secuencial)', $psArea, "Base:\n> 6\nAltura:\n> 4\nÁrea = 12", 'pseudo') .
       traza('ej-tri', 'Ejemplo interactivo: prueba de escritorio con diagrama', 'Escribe los datos de entrada. La prueba de escritorio recorre el pseudocódigo línea por línea, resalta el símbolo del diagrama y muestra la memoria y la consola.',
         [campo('base', 'base', '6', 'number', ['step' => 'any', 'ancho' => '8ch']), campo('altura', 'altura', '4', 'number', ['step' => 'any', 'ancho' => '8ch'])],
@@ -432,8 +459,96 @@ return [
         '<div class="ev-linea" aria-live="polite"></div><figure class="mx-figura">' . svg('Árbol de la expresión en orden de evaluación', '0 0 640 300', 'mx-fig ev-arbol') . '</figure>', '', '',
         [['¿Puede votar?', ['e' => 'edad >= 18 && credencial', 'vars' => 'edad=17, credencial=true']], ['Adolescente', ['e' => 'edad >= 13 && edad <= 19', 'vars' => 'edad=15']], ['Con NO', ['e' => '!(x > 5) || y == 3', 'vars' => 'x=8, y=3']], ['Cortocircuito', ['e' => 'n != 0 && 10 / n > 2', 'vars' => 'n=0']]], 'Evaluar') .
       actividad('act-cond', '<p>Escribe en Java la condición que se pide. Se prueba con varios valores y se compara con la respuesta correcta.</p><div id="cond-reto"></div><form class="lab-form" id="cond-form" novalidate><label for="cond-in">Tu expresión<input id="cond-in" autocomplete="off" spellcheck="false" class="mx-ancho" style="--w:28ch"></label><button type="submit" class="btn-lab">Probar</button><button type="button" class="btn-lab btn-lab--sec" id="cond-otro">Otro reto</button></form><p class="lab-msg" id="cond-msg" role="alert"></p><div id="cond-tabla"></div>');
+    $excel = leccion('excel', 'Ejercicio en Excel', '#1D6F42', '▦', '<p><b>Problema.</b> Un profesor registra en Excel la calificación final, el porcentaje de asistencia y si cada alumno entregó el proyecto. Con <b>operadores relacionales</b> (<code>&gt;=</code>, <code>&lt;</code>, <code>=</code>, <code>&lt;&gt;</code>) y las funciones <b>lógicas</b> <code>Y</code>, <code>O</code>, <code>NO</code> y <code>SI</code>, calcula para cada alumno:</p>' . lista(['<b>E · ¿Aprueba?</b> Verdadero si la calificación es al menos 6 <b>y</b> la asistencia es al menos 80 %.', '<b>F · ¿Tiene extraordinario?</b> Verdadero si <b>no</b> aprueba <b>y</b> su asistencia es al menos 50 %.', '<b>G · ¿Mención?</b> Verdadero si la calificación es al menos 9, <b>o</b> si es al menos 8.5 <b>y</b> entregó el proyecto.', '<b>H · Estado:</b> «Aprobado», «Extraordinario» o «Recursa».']) . '<p class="mb-1">Captura estos datos a partir de la celda A1 (la fila 1 lleva los encabezados):</p>' . tabla(['Fila', 'A · Alumno', 'B · Calificación', 'C · Asistencia (%)', 'D · Proyecto'], array (
+  0 => 
+  array (
+    0 => '<b>2</b>',
+    1 => 'Ana',
+    2 => '9.2',
+    3 => 95,
+    4 => 'SI',
+  ),
+  1 => 
+  array (
+    0 => '<b>3</b>',
+    1 => 'Luis',
+    2 => '5.5',
+    3 => 90,
+    4 => 'SI',
+  ),
+  2 => 
+  array (
+    0 => '<b>4</b>',
+    1 => 'Sofía',
+    2 => '8.7',
+    3 => 85,
+    4 => 'SI',
+  ),
+  3 => 
+  array (
+    0 => '<b>5</b>',
+    1 => 'Iván',
+    2 => '7.0',
+    3 => 40,
+    4 => 'NO',
+  ),
+  4 => 
+  array (
+    0 => '<b>6</b>',
+    1 => 'Mar',
+    2 => '8.6',
+    3 => 82,
+    4 => 'NO',
+  ),
+)) . actividad('excel-pasos', '<ol class="mb-0"><li>Escribe en E1 a H1 los encabezados: <code>Aprueba</code>, <code>Extraordinario</code>, <code>Mención</code>, <code>Estado</code>.</li><li>En <b>E2</b> escribe <code>=Y(B2&gt;=6, C2&gt;=80)</code>. <code>Y</code> devuelve VERDADERO solo si las dos comparaciones son verdaderas.</li><li>En <b>F2</b> escribe <code>=Y(NO(E2), C2&gt;=50)</code>. <code>NO</code> invierte el valor de E2.</li><li>En <b>G2</b> escribe <code>=O(B2&gt;=9, Y(B2&gt;=8.5, D2="SI"))</code>. <code>O</code> devuelve VERDADERO si al menos una condición lo es; el texto se compara entre comillas.</li><li>En <b>H2</b> escribe <code>=SI(E2, "Aprobado", SI(F2, "Extraordinario", "Recursa"))</code>: un <code>SI</code> anidado elige entre tres textos.</li><li>Selecciona E2:H2 y arrastra el controlador de relleno (el cuadrito de la esquina) hasta la fila 6: Excel ajusta las referencias (B3, C3…).</li><li>Opcional: <i>Inicio → Formato condicional → Resaltar reglas de celdas → Es igual a…</i> «Recursa» en rojo.</li></ol><p class="mx-nota mb-0">Si tu Excel usa coma decimal (configuración de España), separa los argumentos con punto y coma: <code>=Y(B2&gt;=6; C2&gt;=80)</code>. En inglés las funciones se llaman AND, OR, NOT e IF.</p>', 'Ejercicio: Inténtalo tú mismo · pasos en Excel') . actividad('excel-sol', '<p>Resultados que debe mostrar tu hoja:</p>' . tabla(['Fila', 'Alumno', 'E · Aprueba', 'F · Extraordinario', 'G · Mención', 'H · Estado'], array (
+  0 => 
+  array (
+    0 => '<b>2</b>',
+    1 => 'Ana',
+    2 => 'VERDADERO',
+    3 => 'FALSO',
+    4 => 'VERDADERO',
+    5 => '<b>Aprobado</b>',
+  ),
+  1 => 
+  array (
+    0 => '<b>3</b>',
+    1 => 'Luis',
+    2 => 'FALSO',
+    3 => 'VERDADERO',
+    4 => 'FALSO',
+    5 => '<b>Extraordinario</b>',
+  ),
+  2 => 
+  array (
+    0 => '<b>4</b>',
+    1 => 'Sofía',
+    2 => 'VERDADERO',
+    3 => 'FALSO',
+    4 => 'VERDADERO',
+    5 => '<b>Aprobado</b>',
+  ),
+  3 => 
+  array (
+    0 => '<b>5</b>',
+    1 => 'Iván',
+    2 => 'FALSO',
+    3 => 'FALSO',
+    4 => 'FALSO',
+    5 => '<b>Recursa</b>',
+  ),
+  4 => 
+  array (
+    0 => '<b>6</b>',
+    1 => 'Mar',
+    2 => 'VERDADERO',
+    3 => 'FALSO',
+    4 => 'FALSO',
+    5 => '<b>Aprobado</b>',
+  ),
+)) . '<p class="mb-1"><b>Por qué:</b> Sofía tiene 8.7 (menos de 9) pero entregó el proyecto, así que la segunda parte del <code>O</code> es verdadera. Iván tiene 7, pero con 40 % de asistencia no aprueba y tampoco alcanza el 50 % para el extraordinario. Mar tiene 8.6 sin proyecto: no obtiene mención.</p>' . tabla(['Excel', 'PSeInt', 'Java'], [['<code>Y(p, q)</code>', '<code>p Y q</code>', '<code>p &amp;&amp; q</code>'], ['<code>O(p, q)</code>', '<code>p O q</code>', '<code>p || q</code>'], ['<code>NO(p)</code>', '<code>NO p</code>', '<code>!p</code>'], ['<code>&lt;&gt;</code>', '<code>&lt;&gt;</code>', '<code>!=</code>'], ['<code>=</code> (comparar)', '<code>=</code>', '<code>==</code>']]), 'Ver la solución'), null, 'Ejercicio propuesto: operadores relacionales y lógicos en Excel', 'Relacionales · Y · O · NO · SI');
     return leccion('a7', 'Operadores', $C1, '7', $a, 7, null, 'Relacionales · lógicos · jerarquía · evaluación') .
-      ejercicios() . fuentes([F('prog'), $tut('java/nutsandbolts/operators.html', 'Operators'), $tut('java/nutsandbolts/op2.html', 'Equality, Relational, and Conditional Operators'), F('jls'), F('pseint')]);
+      ejercicios() . $excel . fuentes([F('prog'), $tut('java/nutsandbolts/operators.html', 'Operators'), 'Microsoft. ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-y-5f19b2e8-e1df-4408-897a-ce285a19e9d9', '«Función Y»') . ', ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-o-7d17ad14-8700-4281-b308-00b131e22af0', '«Función O»') . ', ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-no-9cfc6011-a054-40c7-a140-cd4ba2d87d77', '«Función NO»') . ' y ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-si-69aed7c9-4e8a-4755-a9bc-aa8bbff73be2', '«Función SI»') . ', Soporte técnico de Microsoft.', $tut('java/nutsandbolts/op2.html', 'Equality, Relational, and Conditional Operators'), F('jls'), F('pseint')]);
   },
 ],
 
@@ -507,13 +622,26 @@ return [
         tarjeta('def', 'Requerimientos funcionales y no funcionales', '<p><b>Funcionales:</b> lo que el sistema debe <b>hacer</b> («calcular el promedio de un grupo»). <b>No funcionales:</b> restricciones o cualidades de <b>cómo</b> lo hace: rendimiento, seguridad, portabilidad, facilidad de uso («responder en menos de un segundo», «funcionar en Windows y Linux»).</p>', $fSomm),
         tarjeta('ctx', 'Lenguajes más utilizados', '<p>Su popularidad se mide con índices públicos que se actualizan periódicamente, como el índice TIOBE (búsquedas en la web) o la encuesta anual de Stack Overflow. En los años recientes aparecen en los primeros lugares Python, C, C++, Java, C# y JavaScript; consulta las fuentes para ver la clasificación vigente.</p>', $fTiobe),
       ]) .
+      st('Línea del tiempo de los lenguajes de programación') .
+      '<p>Toca un lenguaje para conocer su historia y ver su programa «Hola mundo» ejecutándose en una consola simulada. Las insignias son marcas tipográficas propias de esta página (no son los logotipos oficiales).</p>' .
+      '<div class="lgt" id="lgt"><div class="lgt__fondo" aria-hidden="true"><i></i><i></i><i></i><i></i></div><ol class="lgt__riel" id="lgt-riel" aria-label="Lenguajes de programación en orden cronológico"></ol></div>' .
+      '<p class="cita">Fechas: ' . enlace('https://es.wikipedia.org/wiki/Anexo:Cronolog%C3%ADa_de_los_lenguajes_de_programaci%C3%B3n', 'Wikipedia: Cronología de los lenguajes de programación') . ' y ' . enlace('https://en.wikipedia.org/wiki/History_of_programming_languages', '«History of programming languages»') . '; programas: ' . enlace('https://en.wikipedia.org/wiki/%22Hello,_World!%22_program', '«"Hello, World!" program»') . '.</p>' .
       ejemplo('ej-lex', 'Ejemplo interactivo: análisis léxico de una línea de Java', 'Escribe una línea de código. El primer paso de un compilador la separa en <i>tokens</i> y clasifica cada uno según la especificación del lenguaje (JLS, capítulo 3).',
         [campo('l', 'Línea de Java', 'int total = precio * 2 + 15;', 'text', ['ancho' => '32ch'])], '<div id="lex-tokens" class="lex-tokens" aria-live="polite"></div>', '', '',
         [['Declaración', ['l' => 'int total = precio * 2 + 15;']], ['Impresión', ['l' => 'System.out.println("Hola");']], ['Condición', ['l' => 'if (edad >= 18 && credencial) votar = true;']]], 'Analizar');
-    $a11 = st('Historia de Java') .
+    $a11 = conceptos('Historia de Java') .
       '<div class="ltiempo" id="ltiempo" role="group" aria-label="Momentos de la historia de Java"></div><div id="hito" class="mx-resumen" aria-live="polite"></div>' .
-      tarjeta('ctx', null, '<p>Java nació en <b>Sun Microsystems</b> dentro del «Green Project» (1991), cuyo equipo encabezaba <b>James Gosling</b>. El lenguaje se llamó primero <b>Oak</b> y cambió a <b>Java</b> porque el nombre ya estaba registrado. Sun lo presentó públicamente en mayo de 1995 y liberó el <b>JDK 1.0</b> en enero de 1996. Oracle adquirió Sun en 2010 y desde entonces mantiene Java; el desarrollo del JDK es abierto en el proyecto OpenJDK.</p>', $fHist);
-    $a12 = st('Características (libro blanco de Java, 1996)') .
+      tarjeta('ctx', null, '<p>Java nació en <b>Sun Microsystems</b> dentro del «Green Project» (1991), cuyo equipo encabezaba <b>James Gosling</b>. El lenguaje se llamó primero <b>Oak</b> y cambió a <b>Java</b> porque el nombre ya estaba registrado. Sun lo presentó públicamente en mayo de 1995 y liberó el <b>JDK 1.0</b> en enero de 1996. Oracle adquirió Sun en 2010 y desde entonces mantiene Java; el desarrollo del JDK es abierto en el proyecto OpenJDK.</p>', $fHist) .
+      '<p class="cita">Fuente: ' . $fHist . '</p>' .
+      ejemplo('ej-jver', 'Ejemplo interactivo: Java en el tiempo', 'Elige una versión de Java. Los pasos muestran cuándo apareció, su novedad principal, un ejemplo de código y por qué importa. Tu elección se guarda en este navegador.',
+        [campo('v', 'Versión', [['j10','JDK 1.0 (1996]'],
+  ['j5','J2SE 5.0 (2004]'],
+  ['j8','Java SE 8 (2014]'],
+  ['j11','Java SE 11 (2018, LTS]'],
+  ['j17','Java SE 17 (2021, LTS]'],
+  ['j21','Java SE 21 (2023, LTS]']], 'select')],
+        '<figure class="mx-figura">' . svg('Línea de versiones de Java con la elegida resaltada', '0 0 640 170') . '</figure>', '', '', null, 'Mostrar');
+    $a12 = conceptos('Características (libro blanco de Java, 1996)') .
       '<p>Gosling y McGilton describieron Java como un lenguaje <i>simple, orientado a objetos y familiar; robusto y seguro; de arquitectura neutral y portable; de alto rendimiento; interpretado, con hilos (multitarea) y dinámico</i>. El programa de la asignatura destaca las siguientes:</p>' .
       '<div class="gate-cat" id="carac">' . implode('', array_map(function ($c) { return '<article class="gate-card carac" tabindex="0"><h4>' . $c[0] . '</h4><p>' . $c[1] . '</p></article>'; }, [
         ['Arquitectura neutral', 'El compilador genera <i>bytecode</i>, un formato que no depende del procesador; cualquier máquina con JVM lo ejecuta («escribe una vez, ejecuta en cualquier lugar»).'],
@@ -524,7 +652,16 @@ return [
         ['Distribuido', 'Incluye bibliotecas para trabajar en red (URL, sockets) como si fueran archivos locales.'],
       ])) . '</div>' .
       st('Tipos de aplicaciones') . lista(['<b>De consola:</b> leen y escriben texto (esta unidad).', '<b>De escritorio con interfaz gráfica:</b> Swing o JavaFX (Cibernética II, Unidad 4).', '<b>Web y de servidor:</b> servicios y aplicaciones empresariales.', '<b>Móviles:</b> Android usa Java (y Kotlin) para sus aplicaciones.', '<b>Embebidas:</b> tarjetas inteligentes y dispositivos.']) .
-      explora('lab-jvm', 'Animación: de Hola.java a cualquier computadora', '<p>Pulsa los botones para seguir el camino del programa.</p><div class="mx-chips" role="group" aria-label="Etapas"><button type="button" class="chipx" data-jvm="0">1. Escribir</button><button type="button" class="chipx" data-jvm="1">2. Compilar (javac)</button><button type="button" class="chipx" data-jvm="2">3. Ejecutar (java)</button></div>' . svg('Camino de Hola.java a bytecode y a tres sistemas operativos', '0 0 640 260', 'mx-fig', ' id="jvm-svg"') . '<p class="mx-resumen" id="jvm-txt" aria-live="polite"></p>');
+      explora('lab-jvm', 'Animación: de Hola.java a cualquier computadora', '<p>Pulsa los botones para seguir el camino del programa.</p><div class="mx-chips" role="group" aria-label="Etapas"><button type="button" class="chipx" data-jvm="0">1. Escribir</button><button type="button" class="chipx" data-jvm="1">2. Compilar (javac)</button><button type="button" class="chipx" data-jvm="2">3. Ejecutar (java)</button></div>' . svg('Camino de Hola.java a bytecode y a tres sistemas operativos', '0 0 640 260', 'mx-fig', ' id="jvm-svg"') . '<p class="mx-resumen" id="jvm-txt" aria-live="polite"></p>') .
+      '<p class="cita">Fuente: ' . $fWP . '</p>' .
+      ejemplo('ej-carac', 'Ejemplo interactivo: ¿qué característica de Java se aplica?', 'Elige una situación. Los pasos muestran el código, identifican la característica del libro blanco y explican por qué. Tu elección se guarda en este navegador.',
+        [campo('s', 'Situación', [['neutral','El mismo Hola.class corre en Windows y en Linux'],
+  ['robusto','Asignar un texto a una variable int'],
+  ['biblio','Leer un número del teclado y sacar su raíz'],
+  ['objetos','Crear dos alumnos con nombre y promedio'],
+  ['interp','La JVM ejecuta el bytecode'],
+  ['distrib','Leer una página web desde un programa']], 'select')],
+        '<figure class="mx-figura">' . svg('Mapa de los pasos del ejemplo', '0 0 640 260') . '</figure>', '', '', null, 'Identificar');
     return leccion('a10', '10. Lenguajes', $C1, '10', $a10, 10, null, 'Léxico · sintaxis · fuente · objeto · máquina · compilador · intérprete') .
       leccion('a11', '11. Historia', $C2, '11', $a11, 11, null, 'Green Project · Oak · Sun · Oracle') .
       leccion('a12', '12. Características', $C4, '12', $a12, 12, null, 'Arquitectura neutral · objetos · bibliotecas · interpretado · robusto · distribuido') .

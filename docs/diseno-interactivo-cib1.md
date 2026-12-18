@@ -29,13 +29,13 @@ Propuesta de animaciones y diseños interactivos por temática. Cada propuesta p
 
 | Temática | Animaciones e interacciones | Base |
 |---|---|---|
-| 1.1 Concepto, antecedentes y transdisciplina | (EJ) Analiza un caso con la mirada cibernética: sistema, información, control y retroalimentación. (M) Aplicaciones y las disciplinas que las estudian **(P)**. | Wiener (1948); Rosenblueth, Wiener y Bigelow (1943) |
-| 1.2 Obra de autores y autoras | (M) Línea de tiempo navegable. (EJ) Ficha de una persona. (M) Conexiones entre las obras **(P)**. | MacTutor; programa |
+| 1.1 Concepto, antecedentes y transdisciplina | (M) Línea de tiempo interactiva de antecedentes (c. 270 a. C.–1948): 4 épocas de color, ilustración SVG animada por hito, teclado, botones, Recorrer y barra; tabla plegada como alternativa. (EJ) Analiza un caso con la mirada cibernética: sistema, información, control y retroalimentación. (M) Aplicaciones y las disciplinas que las estudian **(P)**. | Wiener (1948); Rosenblueth, Wiener y Bigelow (1943) |
+| 1.2 Obra de autores y autoras | (M) Línea de tiempo navegable. (M) Red de relaciones SVG: 7 personas y 6 relaciones documentadas (trabajo conjunto, cita o trabajos paralelos), operable con teclado; panel con cuándo, qué hizo cada quien, influencia y fuentes. (M) Tarjetas de precursores que giran (fundido con movimiento reducido). (EJ) Ficha de una persona. (M) Conexiones entre las obras **(P)**. | MacTutor; Wiener (1948); Shannon (1948); Turing (1950); Hodges (1992) |
 | 1.3 Sistemas | (EJ) Identifica entradas, proceso, salidas, ambiente y frontera. (M) Clasificación de sistemas (abierto/cerrado, natural/artificial…) **(P)**. | Bertalanffy (1968) |
-| 1.4 Funcionamiento y control | (A) Diagrama de bloques animado de lazo abierto y lazo cerrado. (EJ) Calefactor de una habitación con retroalimentación negativa. | Åström y Murray; Ogata (2010) |
-| 1.5 Sustentabilidad | (A) Ciclos de refuerzo y de balance en un sistema socioambiental. (EJ) ¿Qué dimensión atiende una práctica? **(P)** | Informe Brundtland; ODS; Meadows (2008) |
-| 1.6 Modelos de sistemas | (EJ) Cuatro modelos del mismo tanque (verbal, gráfico, matemático y de simulación). (M) ¿Qué tipo de modelo es? | Rosenblueth y Wiener (1945) |
-| 1.7 Desarrollo de un modelo | (EJ) Modelo del tinaco con su regla de control. (M) Arma tu propio modelo **(P)**. | Rosenblueth y Wiener (1945); Åström y Murray |
+| 1.4 Funcionamiento y control | (A) Diagrama de bloques animado de lazo abierto y lazo cerrado. (M) Máquinas cotidianas: expendedora con y sin sensor de caída; instalación de casa a 127 V con interruptor de 15 A, apagador y fotocelda. (EJ) Calefactor de una habitación con retroalimentación negativa. | Åström y Murray; Ogata (2010) |
+| 1.5 Sustentabilidad | (A) Diagrama de ciclos causales (CLD) paso a paso: un ciclo de refuerzo y dos de balance, con signos, retrasos y regla de paridad. (EJ) ¿Qué dimensión atiende una práctica? **(P)** | Informe Brundtland; ODS; Meadows (2008) |
+| 1.6 Modelos de sistemas | (M) Seis tarjetas con SVG animado por tipo de modelo (natural, artificial, analógico, digital, matemático y conceptual). (EJ) Cuatro modelos del mismo tanque (verbal, gráfico, matemático y de simulación). (M) ¿Qué tipo de modelo es? | Rosenblueth y Wiener (1945) |
+| 1.7 Desarrollo de un modelo | (M) Simulador del tinaco con flotador, consumo, vaciado y falla del flotador. (EJ) Modelo del tinaco con su regla de control. (M) Arma tu propio modelo **(P)**. | Rosenblueth y Wiener (1945); Åström y Murray |
 
 ## Unidad 2. Representación de información en sistema binario y álgebra de Boole
 
@@ -48,7 +48,7 @@ Propuesta de animaciones y diseños interactivos por temática. Cada propuesta p
 | 2.5 Variable booleana | (M) Una variable con seis representaciones (interruptor, foco, nivel TTL…). (EJ) De una situación a variables booleanas **(P)**. | Boole (1854); Shannon (1938); hoja de datos SN74LS08 |
 | 2.6 Operaciones de Boole | (M) Interruptores en serie (AND) y en paralelo (OR). (EJ) Demuestra una ley con la tabla de verdad. | All About Circuits, caps. 3 y 7 |
 | 2.7 Función y tabla de verdad | (EJ) De la expresión a la tabla y al circuito. | All About Circuits, cap. 7 |
-| 2.8 Caja negra | (M) La caja negra misteriosa: deducir la función probando entradas **(P)**. (EJ) Del problema a la función. | All About Circuits, cap. 7 |
+| 2.8 Caja negra | (M) Datasheets: compuertas 7400, 7402, 7404, 7408, 7432 y 7486 con distribución de terminales e interruptores. (M) La caja negra misteriosa: deducir la función probando entradas **(P)**. (EJ) Del problema a la función. | All About Circuits, cap. 7 |
 | 2.9 Suma de productos | (EJ) De la tabla de verdad a los mintérminos. | All About Circuits, cap. 7 |
 | 2.10 Simplificación | (EJ) Simplificación paso a paso con la ley aplicada. (M) Comprobador de equivalencia. | All About Circuits, cap. 7 |
 | 2.11 Mapas de Karnaugh | (EJ) Simplifica con el mapa. (M) Celdas 0 → 1 → X con agrupación automática. | Karnaugh (1953); All About Circuits, cap. 8 |
@@ -61,13 +61,13 @@ Propuesta de animaciones y diseños interactivos por temática. Cada propuesta p
 
 | Temática | Animaciones e interacciones | Base |
 |---|---|---|
-| 3.1 El problema | (A) Diagrama entrada–proceso–salida. (M) ¿Determinista o aleatorio? **(P)** | Pólya (1945); Knuth, TAOCP §1.1 |
+| 3.1 El problema | (EJ) La computadora como sistema EPS: arquitectura de von Neumann animada con tres programas. (EJ) Del estado inicial a la meta: datos, incógnita, condición y camino (A1). (EJ) Clasifica un problema: determinístico o probabilístico; secuencial, condicional o cíclico (A3). (A) Diagrama entrada–proceso–salida. (M) ¿Determinista o aleatorio? **(P)** | Pólya (1945); Knuth, TAOCP §1.1 |
 | 3.2 Etapas de la metodología | (A) Etapas en orden, con su diagrama de flujo. (M) Ordena las etapas **(P)**. | Pólya (1945); Sommerville |
-| 3.3 Algoritmos secuenciales | (EJ) Prueba de escritorio del área del triángulo con el diagrama de flujo resaltado. (M) Símbolos de la norma ISO 5807. | ISO 5807:1985; PSeInt |
+| 3.3 Algoritmos secuenciales | (EJ) Un problema en tres representaciones: algoritmo, propiedades de Knuth, diagrama de flujo, pseudocódigo y prueba (A5). (EJ) Prueba de escritorio del área del triángulo con el diagrama de flujo resaltado. (M) Símbolos de la norma ISO 5807. | ISO 5807:1985; PSeInt |
 | 3.4 Operadores relacionales y lógicos | (EJ) Evaluador de expresiones: árbol, reducción paso a paso y cortocircuito. Banco de retos de condiciones. | JLS §15; Oracle Java Tutorials |
 | 3.5 Algoritmos condicionales | (EJ) IMC con decisiones anidadas y diagrama de flujo. (M) Minidiagramas Si, Si-Sino y Según (Hoy No Circula) **(P)**. | OMS (IMC); Sedema |
 | 3.6 Estructuras repetitivas | (EJ) Promedio con Mientras: contador, acumulador y bandera. Para y Repetir con su traza. | PSeInt; Knuth |
-| 3.7 Lenguajes y Java | (EJ) Analizador léxico (palabras clave, identificadores, literales…). (A) Línea de tiempo de Oak a Java. (A) Compilación a bytecode y ejecución en la JVM. | Gosling y McGilton (1996); JVM Spec; TIOBE |
+| 3.7 Lenguajes y Java | (M) Línea del tiempo de 10 lenguajes con consola simulada (Hola mundo, comandos y salida). (EJ) Analizador léxico (palabras clave, identificadores, literales…). (EJ) Java en el tiempo: versiones 1.0, 5, 8, 11, 17 y 21 con su novedad y un ejemplo de código (A11). (EJ) ¿Qué característica del libro blanco se aplica? (A12). (A) Línea de tiempo de Oak a Java. (A) Compilación a bytecode y ejecución en la JVM. | Gosling y McGilton (1996); JVM Spec; TIOBE |
 | 3.8 Entorno de desarrollo | (A) JDK, JRE y JVM. (EJ) print frente a println, con traza dinámica. (M) ¿Error de compilación o de ejecución? | Manual de javac y java; Oracle Java Tutorials |
 | 3.9 Operadores aritméticos | (EJ) Evaluador con división entera, módulo, promoción a double, desbordamiento y Math. Banco de retos de fórmulas. | JLS §15.17; API Math |
 | 3.10 Scanner | (EJ) Prueba de escritorio de DatosAlumno. (M) ¿Qué método de Scanner corresponde a cada tipo? | API Scanner |

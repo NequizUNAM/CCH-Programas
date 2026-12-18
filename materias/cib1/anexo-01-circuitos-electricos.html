@@ -53,10 +53,10 @@
                 </div>
                 <div class="tip-box s-amp mt-3" id="w-msg"></div>
 
-                <h5 class="fw-bold mt-4"><i class="bi bi-signpost-2-fill text-primary me-1"></i>Recorrido paso a paso</h5>
+                <h3 class="h5 fw-bold mt-4"><i class="bi bi-signpost-2-fill text-primary me-1"></i>Recorrido paso a paso</h3>
                 <div id="water-stepper" class="mb-4"></div>
 
-                <h5 class="fw-bold"><i class="bi bi-arrow-left-right text-primary me-1"></i>Tabla de equivalencias</h5>
+                <h3 class="h5 fw-bold"><i class="bi bi-arrow-left-right text-primary me-1"></i>Tabla de equivalencias</h3>
                 <div class="table-responsive panel p-0">
                   <table class="table table-hover mb-0 text-center align-middle eq-table">
                     <thead class="table-dark"><tr><th>En el agua</th><th>En electricidad</th><th>Unidad</th><th>Se mide con</th></tr></thead>
@@ -84,7 +84,7 @@
                     <div class="card concept-card">
                       <div class="card-body">
                         <div class="big t-volt">V</div>
-                        <h4 class="fw-bold mt-2">Voltaje</h4>
+                        <h3 class="h4 fw-bold mt-2">Voltaje</h3>
                         <span class="badge b-volt mb-2">Unidad: Volt (V)</span>
                         <p class="small mb-2">Es la “fuerza” que empuja a los electrones por el circuito. También se llama <em>tensión</em> o <em>diferencia de potencial</em>.</p>
                         <p class="small mb-2"><i class="bi bi-droplet-half me-1"></i><strong>Agua:</strong> la altura del tanque.</p>
@@ -97,7 +97,7 @@
                     <div class="card concept-card">
                       <div class="card-body">
                         <div class="big t-amp">I</div>
-                        <h4 class="fw-bold mt-2">Corriente</h4>
+                        <h3 class="h4 fw-bold mt-2">Corriente</h3>
                         <span class="badge b-amp mb-2">Unidad: Ampere (A)</span>
                         <p class="small mb-2">Es la cantidad de carga eléctrica que pasa por un punto cada segundo. Se usa <strong>I</strong> por “intensidad”.</p>
                         <p class="small mb-2"><i class="bi bi-droplet-half me-1"></i><strong>Agua:</strong> el caudal del tubo.</p>
@@ -110,7 +110,7 @@
                     <div class="card concept-card">
                       <div class="card-body">
                         <div class="big t-res">R</div>
-                        <h4 class="fw-bold mt-2">Resistencia</h4>
+                        <h3 class="h4 fw-bold mt-2">Resistencia</h3>
                         <span class="badge b-res mb-2">Unidad: Ohm (Ω)</span>
                         <p class="small mb-2">Es la oposición que un material pone al paso de la corriente. Más resistencia, menos corriente.</p>
                         <p class="small mb-2"><i class="bi bi-droplet-half me-1"></i><strong>Agua:</strong> un tubo más angosto.</p>
@@ -121,7 +121,7 @@
                   </div>
                 </div>
 
-                <h5 class="fw-bold"><i class="bi bi-rulers text-warning me-1"></i>Prefijos y convertidor</h5>
+                <h3 class="h5 fw-bold"><i class="bi bi-rulers text-warning me-1"></i>Prefijos y convertidor</h3>
                 <p class="small text-muted">En electrónica casi nunca se usan números enormes: se usan prefijos. Escribe un valor y mira sus equivalencias.</p>
                 <div class="row g-3 align-items-end">
                   <div class="col-sm-5"><label class="form-label fw-semibold" for="uc-val">Valor</label><input type="number" step="any" class="form-control form-control-lg mono" id="uc-val" value="4.7"></div>
@@ -146,7 +146,7 @@
                 <div class="row g-3 mb-3">
                   <div class="col-md-6">
                     <div class="panel h-100">
-                      <h5 class="fw-bold t-amp"><i class="bi bi-battery-full me-1"></i>CD / DC — Corriente directa <span class="badge b-amp ms-1 mono">⎓</span></h5>
+                      <h3 class="h5 fw-bold t-amp"><i class="bi bi-battery-full me-1"></i>CD / DC — Corriente directa <span class="badge b-amp ms-1 mono">⎓</span></h3>
                       <div class="canvas-wrap mb-2"><canvas id="dc-loop"></canvas></div>
                       <div class="canvas-wrap mb-2"><canvas id="dc-wave"></canvas></div>
                       <ul class="small mb-0">
@@ -159,7 +159,7 @@
                   </div>
                   <div class="col-md-6">
                     <div class="panel h-100">
-                      <h5 class="fw-bold t-res"><i class="bi bi-plug-fill me-1"></i>CA / AC — Corriente alterna <span class="badge b-res ms-1 mono">~</span></h5>
+                      <h3 class="h5 fw-bold t-res"><i class="bi bi-plug-fill me-1"></i>CA / AC — Corriente alterna <span class="badge b-res ms-1 mono">~</span></h3>
                       <div class="canvas-wrap mb-2"><canvas id="ac-loop"></canvas></div>
                       <div class="canvas-wrap mb-2"><canvas id="ac-wave"></canvas></div>
                       <ul class="small mb-0">
@@ -177,7 +177,7 @@
                   <div class="col-md-4"><div class="tip-box s-watt"><i class="bi bi-arrow-repeat me-1"></i>Sentido ahora: <strong id="ac-dir" class="mono">→</strong></div></div>
                 </div>
 
-                <h5 class="fw-bold"><i class="bi bi-calculator text-primary me-1"></i>Calculadora de CA: valor eficaz y valor pico</h5>
+                <h3 class="h5 fw-bold"><i class="bi bi-calculator text-primary me-1"></i>Calculadora de CA: valor eficaz y valor pico</h3>
                 <p class="small text-muted">Cuando dices “127 V” en el contacto, hablas del valor <strong>eficaz (RMS)</strong>. La onda en realidad sube más alto: su <strong>pico</strong> es RMS × √2.</p>
                 <div class="row g-3 align-items-end">
                   <div class="col-sm-4"><label class="form-label fw-semibold" for="ac-val">Valor</label><input type="number" step="any" class="form-control mono" id="ac-val" value="127"></div>
@@ -205,7 +205,7 @@
                 <div class="row g-4 align-items-start">
                   <div class="col-lg-5">
                     <div class="panel text-center">
-                      <h6 class="fw-bold"><i class="bi bi-hand-index-thumb me-1"></i>Triángulo de Ohm: toca lo que quieres calcular</h6>
+                      <h3 class="h6 fw-bold"><i class="bi bi-hand-index-thumb me-1"></i>Triángulo de Ohm: toca lo que quieres calcular</h3>
                       <svg id="ohm-tri" viewBox="0 0 300 180" style="width:100%;max-width:320px">
                         <g class="tri-zone" data-v="V"><polygon points="150,10 220,90 80,90" fill="#f08c00"/><text x="150" y="76" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">V</text></g>
                         <g class="tri-zone" data-v="I"><polygon points="80,90 150,90 150,170 10,170" fill="#1c7ed6"/><text x="82" y="152" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">I</text></g>
@@ -234,7 +234,7 @@
                 </div>
                 <div class="row g-3 mt-1">
                   <div class="col-lg-6"><div id="ohm-result"></div></div>
-                  <div class="col-lg-6"><div class="panel"><h6 class="fw-bold mb-1"><i class="bi bi-graph-up me-1"></i>Gráfica V – I</h6><div class="canvas-wrap shadow-none"><canvas id="ohm-chart"></canvas></div><small class="text-muted">Con R fija, la corriente crece en línea recta con el voltaje. La pendiente es 1/R.</small></div></div>
+                  <div class="col-lg-6"><div class="panel"><h3 class="h6 fw-bold mb-1"><i class="bi bi-graph-up me-1"></i>Gráfica V – I</h3><div class="canvas-wrap shadow-none"><canvas id="ohm-chart"></canvas></div><small class="text-muted">Con R fija, la corriente crece en línea recta con el voltaje. La pendiente es 1/R.</small></div></div>
                 </div>
               </div>
             </div>
@@ -258,7 +258,7 @@
                   <div class="col-lg-6"><div class="panel" id="rc-rows"></div></div>
                 </div>
                 <div class="panel mt-3">
-                  <h6 class="fw-bold"><i class="bi bi-arrow-repeat me-1"></i>Al revés: del valor a los colores</h6>
+                  <h3 class="h6 fw-bold"><i class="bi bi-arrow-repeat me-1"></i>Al revés: del valor a los colores</h3>
                   <div class="input-group" style="max-width:420px">
                     <input type="text" class="form-control mono" id="rc-rev" placeholder="Ej.: 4.7k, 330, 1M" aria-label="Valor en ohms" value="4.7k">
                     <button class="btn btn-dark" id="rc-rev-btn"><i class="bi bi-palette me-1"></i>Mostrar colores</button>
@@ -283,7 +283,7 @@
                 <p>Un <strong>LED</strong> (diodo emisor de luz) solo deja pasar la corriente en <strong>un sentido</strong> y no limita la corriente por sí mismo. Por eso siempre va con una <strong>resistencia en serie</strong>; si no, pasa demasiada corriente y se quema. Aplicamos aquí la Ley de Ohm:</p>
                 <div class="rule-card s-watt text-center mb-3"><span class="fs-4 mono">R = (V<sub>fuente</sub> − V<sub>LED</sub>) ÷ I<sub>LED</sub></span><br><small>V<sub>LED</sub> (o V<sub>f</sub>) es la caída de voltaje típica del LED según su color.</small></div>
 
-                <h5 class="fw-bold"><i class="bi bi-signpost-2-fill text-success me-1"></i>Cómo conectarlo, paso a paso</h5>
+                <h3 class="h5 fw-bold"><i class="bi bi-signpost-2-fill text-success me-1"></i>Cómo conectarlo, paso a paso</h3>
                 <div id="led-stepper" class="mb-3"></div>
 
                 <div class="row g-3">
@@ -311,7 +311,7 @@
                 </div>
                 <div class="row g-3 mt-1">
                   <div class="col-md-6">
-                    <div class="panel h-100"><h6 class="fw-bold"><i class="bi bi-compass me-1"></i>¿Cómo sé cuál pata es cuál?</h6>
+                    <div class="panel h-100"><h3 class="h6 fw-bold"><i class="bi bi-compass me-1"></i>¿Cómo sé cuál pata es cuál?</h3>
                       <div class="d-flex align-items-center gap-3 flex-wrap">
                         <svg viewBox="0 0 120 150" style="width:110px">
                           <path d="M30,70 V40 a30,30 0 0 1 60,0 V70 Z" fill="#ffc9c9" stroke="#e03131" stroke-width="3"/>
@@ -330,7 +330,7 @@
                       </div></div>
                   </div>
                   <div class="col-md-6">
-                    <div class="panel h-100"><h6 class="fw-bold"><i class="bi bi-shield-check me-1"></i>Reglas de oro</h6>
+                    <div class="panel h-100"><h3 class="h6 fw-bold"><i class="bi bi-shield-check me-1"></i>Reglas de oro</h3>
                       <ul class="small mb-0 ps-3">
                         <li>Siempre una resistencia <strong>en serie</strong> con el LED.</li>
                         <li>Usa el valor comercial <u>igual o mayor</u> al calculado (más seguro).</li>
@@ -391,9 +391,9 @@
                 <p>Los esquemas son el “mapa” de un circuito. Pasa el cursor (o toca) cada símbolo para ver qué es.</p>
                 <div class="row g-3 mb-4" id="symbols"></div>
                 <div class="row g-3">
-                  <div class="col-md-6"><div class="tip-box s-res h-100"><h6 class="fw-bold"><i class="bi bi-exclamation-triangle-fill me-1"></i>Seguridad primero</h6>
+                  <div class="col-md-6"><div class="tip-box s-res h-100"><h3 class="h6 fw-bold"><i class="bi bi-exclamation-triangle-fill me-1"></i>Seguridad primero</h3>
                     <ul class="small mb-0 ps-3"><li>Practica con pilas, USB o fuentes de 12 V o menos.</li><li>Nunca abras ni manipules el contacto de 127 V sin supervisión.</li><li>Apaga y desconecta antes de cambiar el circuito.</li><li>Las resistencias pueden calentarse: revisa su potencia (vatios).</li></ul></div></div>
-                  <div class="col-md-6"><div class="tip-box s-amp h-100"><h6 class="fw-bold"><i class="bi bi-stars me-1"></i>Datos curiosos</h6>
+                  <div class="col-md-6"><div class="tip-box s-amp h-100"><h3 class="h6 fw-bold"><i class="bi bi-stars me-1"></i>Datos curiosos</h3>
                     <ul class="small mb-0 ps-3"><li>El Volt se llama así por Alessandro Volta, inventor de la pila.</li><li>El Ampere honra a André-Marie Ampère y el Ohm a Georg Ohm.</li><li>La corriente “convencional” se dibuja de + a −, aunque los electrones van de − a +.</li><li>Una pila AA nueva tiene unos 1.5 V, pero con carga baja cae por debajo de 1.2 V.</li></ul></div></div>
                 </div>
               </div>

@@ -604,6 +604,66 @@
   /* Arranque: prepara todas las tarjetas de código de la página */
   document.addEventListener('DOMContentLoaded', function () { $$('.code-card').forEach(function (c) { try { codigo(c); } catch (e) { console.error(e); } }); });
 
+  /* Mapa de pasos en SVG: un nodo por paso; el actual se resalta, los anteriores quedan hechos.
+     i < 0 muestra el recorrido completo. pasos = [[título, html], …] */
+  CIB.mapaPasos = function (svg, pasos, i, color, ops) {
+    if (!svg) return; ops = ops || {}; color = color || '#7B3FA0';
+    var n = pasos.length, porFila = ops.porFila || (n <= 4 ? n : Math.ceil(n / 2)), filas = Math.ceil(n / porFila);
+    var W = 640, bw = Math.min(150, (W - 40 - (porFila - 1) * 26) / porFila), bh = 74, gx = (W - porFila * bw) / (porFila + 1), H = 30 + filas * (bh + 46);
+    var corta = function (t, m) { var p = String(t).replace(/<[^>]+>/g, '').split(' '), L = [''], k = 0; p.forEach(function (w) { if ((L[k] + ' ' + w).trim().length > m && L[k]) { L[++k] = w; } else L[k] = (L[k] + ' ' + w).trim(); }); return L.slice(0, 3); };
+    var pos = function (k) { var f = Math.floor(k / porFila), c = k % porFila; if (f % 2) c = porFila - 1 - c; return { x: gx + c * (bw + gx), y: 24 + f * (bh + 46), f: f }; };
+    var o = '<defs><marker id="mp-fl-' + (ops.id || 'x') + '" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#64748b"/></marker></defs>';
+    for (var k = 0; k < n - 1; k++) {
+      var a = pos(k), b = pos(k + 1), d;
+      if (a.f === b.f) d = a.x < b.x ? 'M' + (a.x + bw) + ' ' + (a.y + bh / 2) + ' H' + (b.x - 4) : 'M' + a.x + ' ' + (a.y + bh / 2) + ' H' + (b.x + bw + 4);
+      else d = 'M' + (a.x + bw / 2) + ' ' + (a.y + bh) + ' V' + (b.y - 4);
+      o += '<path d="' + d + '" stroke="#64748b" stroke-width="2.5" fill="none" marker-end="url(#mp-fl-' + (ops.id || 'x') + ')"/>';
+    }
+    pasos.forEach(function (p, k) {
+      var q = pos(k), act = k === i, hecho = i < 0 || k < i, L = corta(p[0], Math.max(12, Math.floor(bw / 8.2)));
+      o += '<g class="mp-nodo' + (act ? ' mp-nodo--on' : '') + '"><rect x="' + q.x + '" y="' + q.y + '" width="' + bw + '" height="' + bh + '" rx="12" fill="' + (act ? color : hecho ? '#fff' : '#f8fafc') + '" stroke="' + (act || hecho ? color : '#cbd5e1') + '" stroke-width="' + (act ? 3 : 2) + '"' + (act || hecho ? '' : ' stroke-dasharray="5 4"') + '/>' +
+        '<circle cx="' + (q.x + 16) + '" cy="' + (q.y + 16) + '" r="11" fill="' + (act ? '#fff' : hecho ? color : '#cbd5e1') + '"/><text x="' + (q.x + 16) + '" y="' + (q.y + 20) + '" text-anchor="middle" font-size="12" font-weight="800" fill="' + (act ? color : '#fff') + '">' + (k + 1) + '</text>' +
+        L.map(function (t, j) { return '<text x="' + (q.x + bw / 2 + 8) + '" y="' + (q.y + bh / 2 + 4 + (j - (L.length - 1) / 2) * 15) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="' + (act ? '#fff' : hecho ? '#1e293b' : '#94a3b8') + '">' + esc(t) + '</text>'; }).join('') + '</g>';
+    });
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = o;
+  };
+  /* Ejemplo interactivo guiado por datos: un select (campo) elige una entrada de D; cada entrada trae
+     { n: nombre, res?: resumen html, pasos: [[título, html], …] }. dibujar opcional; por defecto, mapa de pasos. */
+  CIB.ejDatos = function (op) {
+    var campo = op.campo || 'k', pr = {}; pr[campo] = op.propuesta;
+    return X.ejemplo({
+      raiz: op.raiz, id: op.id, propuesta: pr,
+      preparar: function (d) { var v = op.datos[d[campo]] || op.datos[op.propuesta]; v._k = d[campo] in op.datos ? d[campo] : op.propuesta; return v; },
+      resumen: function (v) { return v.res || '<b>' + v.n + '</b>'; },
+      pasos: function (v) { return v.pasos; },
+      dibujar: function (v, i, raiz) { if (op.dibujar) op.dibujar(v, i, raiz); else CIB.mapaPasos($('svg', raiz), v.pasos, i, op.color, { id: op.id }); }
+    });
+  };
+
+  /* Actividades «Inténtalo tú mismo» (README §9.3): botón con aria-expanded que muestra u oculta su contenido */
+  document.addEventListener('click', function (e) {
+    var amp = e.target.closest && e.target.closest('.fig-ampliar');
+    if (amp) {
+      var cont = amp.closest('figure, .lab-dos__fig'), svg = cont && cont.querySelector('svg'); if (!svg || !window.bootstrap) return;
+      var m = document.getElementById('modal-fig');
+      if (!m) { m = document.createElement('div'); m.className = 'modal fade modal-fig'; m.id = 'modal-fig'; m.tabIndex = -1; m.setAttribute('aria-labelledby', 'modal-fig-t'); m.setAttribute('aria-hidden', 'true');
+        m.innerHTML = '<div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="modal-fig-t">Diagrama ampliado</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"></div></div></div>';
+        document.body.appendChild(m); }
+      var cap = cont.querySelector('figcaption'), c = svg.cloneNode(true); c.removeAttribute('id'); [].forEach.call(c.querySelectorAll('[id]'), function (x) { x.setAttribute('id', x.id + '-amp'); });
+      [].forEach.call(c.querySelectorAll('[marker-end]'), function (x) { x.setAttribute('marker-end', x.getAttribute('marker-end').replace(/\)$/, '-amp)')); });
+      m.querySelector('#modal-fig-t').textContent = (cap ? cap.textContent : 'Diagrama') + ' · ampliado';
+      var b = m.querySelector('.modal-body'); b.innerHTML = ''; b.appendChild(c);
+      window.bootstrap.Modal.getOrCreateInstance(m).show(); return;
+    }
+    var tr = e.target.closest && e.target.closest('.tabla-conv tbody tr');
+    if (tr) { [].forEach.call(tr.parentNode.children, function (x) { x.classList.toggle('on', x === tr && !tr.classList.contains('on')); }); return; }
+    var b = e.target.closest && e.target.closest('.intenta__btn'); if (!b) return;
+    var cu = document.getElementById(b.getAttribute('aria-controls')); if (!cu) return;
+    var abrir = b.getAttribute('aria-expanded') !== 'true';
+    b.setAttribute('aria-expanded', abrir ? 'true' : 'false'); cu.hidden = !abrir;
+    var s = b.closest('.intenta'); if (s) s.classList.toggle('abierta', abrir);
+  });
+
   /* Registro de laboratorios por página: CIB.pagina('CIB1-U2-T01', fn) se ejecuta solo en esa página */
   var regs = [];
   CIB.pagina = function (codigoPag, fn) { regs.push([codigoPag, fn]); };

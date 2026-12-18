@@ -47,12 +47,14 @@ $lec = preg_replace_callback('#<section class="lesson mb-5" id="s(\d)" data-titl
   return '<section class="lesson mb-5" id="s' . $q[1] . '" data-nav="' . $q[1] . '. ' . $cortos[$q[1]] . '" data-title="' . $q[2] . '"';
 }, $lec);
 
+/* Encabezados sin saltos de nivel (checklist-aplicar, punto 53): h4, h5 y h6 bajo un h2 pasan a h3 y conservan su tamaño con la clase h4, h5 o h6 */
+function nivelH($t) { $t = preg_replace_callback('#<h([456])(\s+class="([^"]*)")?([^>]*)>#', function ($m) { return '<h3 class="h' . $m[1] . ($m[3] !== '' ? ' ' . $m[3] : '') . '"' . $m[4] . '>'; }, $t); return preg_replace('#</h[456]>#', '</h3>', $t); }
 /* ---------- JS ---------- */
 $p = strrpos($h, '<script>'); $q = strrpos($h, '</script>');
 $js = substr($h, $p + 8, $q - $p - 8);
 $js = preg_replace('#function buildNav\(\) \{.*?\n    \}\n#s', "function buildNav() { /* la barra de secciones la arma js/views/tema-view.js */ }\n", $js, 1, $n1);
 $js = "/* LABORATORIOS · CIB1-AX01 (Anexo: Circuitos eléctricos básicos).\n   Lógica tomada de la página del Aula circuitos.html (simuladores en canvas/SVG, calculadoras y quiz).\n   Generado por tools/cib/anexo_circuitos.php; la navegación lateral se sustituye por la barra del sitio. */\n(function () {\n" . $js . "\n})();\n";
-file_put_contents("$R/js/labs/cib1-anexo-circuitos.js", $js);
+file_put_contents("$R/js/labs/cib1-anexo-circuitos.js", nivelH($js));
 echo "buildNav reemplazado: $n1\n";
 
 $fuentes = [
@@ -112,5 +114,5 @@ $fhtml
 </html>
 
 HTML;
-file_put_contents("$R/materias/cib1/anexo-01-circuitos-electricos.html", $page);
+file_put_contents("$R/materias/cib1/anexo-01-circuitos-electricos.html", nivelH($page));
 echo "ok\n";

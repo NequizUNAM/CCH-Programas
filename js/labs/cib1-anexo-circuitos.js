@@ -118,7 +118,7 @@
           <div class="d-flex flex-wrap gap-2 mb-2 align-items-center">
             ${steps.map((s, k) => `<button class="dot ${k === i ? 'active' : ''} ${seen.has(k) ? 'seen' : ''}" data-k="${k}" aria-label="Paso ${k + 1}">${k + 1}</button>`).join('')}
           </div>
-          <div class="step-card"><h6 class="fw-bold mb-1"><i class="bi ${steps[i].icon || 'bi-arrow-right-circle-fill'} me-1"></i>${steps[i].t}</h6><div class="small">${steps[i].d}</div></div>
+          <div class="step-card"><h3 class="h6 fw-bold mb-1"><i class="bi ${steps[i].icon || 'bi-arrow-right-circle-fill'} me-1"></i>${steps[i].t}</h3><div class="small">${steps[i].d}</div></div>
           <div class="d-flex justify-content-between mt-2">
             <button class="btn btn-sm btn-outline-dark" data-nav="-1" ${i === 0 ? 'disabled' : ''}><i class="bi bi-chevron-left"></i> Anterior</button>
             <button class="btn btn-sm btn-dark" data-nav="1" ${i === steps.length - 1 ? 'disabled' : ''}>Siguiente <i class="bi bi-chevron-right"></i></button>
@@ -580,12 +580,12 @@
       else m = anyBroken ? '<i class="bi bi-check-circle-fill me-1"></i><strong>Los demás siguen encendidos:</strong> cada rama tiene su propio camino. Por eso la instalación de tu casa es en paralelo.' : `<i class="bi bi-info-circle me-1"></i>Resistencia total: <strong>${eng(c.Req, 'Ω')}</strong> (siempre menor que la menor de las R). Cada rama recibe los ${V} V completos.`;
       $('#sp-msg').innerHTML = m;
       $('#sp-rules').innerHTML = sp.mode === 'serie' ? `
-        <div class="col-md-4"><div class="rule-card s-res"><h6 class="fw-bold">Resistencia total</h6><div class="mono">R<sub>T</sub> = R1 + R2 + R3</div><small>Se suman.</small></div></div>
-        <div class="col-md-4"><div class="rule-card s-amp"><h6 class="fw-bold">Corriente</h6><div class="mono">I<sub>T</sub> = I1 = I2 = I3</div><small>Es la misma en todos.</small></div></div>
-        <div class="col-md-4"><div class="rule-card s-volt"><h6 class="fw-bold">Voltaje</h6><div class="mono">V = V1 + V2 + V3</div><small>Se reparte entre los elementos.</small></div></div>` : `
-        <div class="col-md-4"><div class="rule-card s-res"><h6 class="fw-bold">Resistencia total</h6><div class="mono">1/R<sub>T</sub> = 1/R1 + 1/R2 + 1/R3</div><small>Se suman los inversos: R<sub>T</sub> baja.</small></div></div>
-        <div class="col-md-4"><div class="rule-card s-amp"><h6 class="fw-bold">Corriente</h6><div class="mono">I<sub>T</sub> = I1 + I2 + I3</div><small>Se reparte entre las ramas.</small></div></div>
-        <div class="col-md-4"><div class="rule-card s-volt"><h6 class="fw-bold">Voltaje</h6><div class="mono">V = V1 = V2 = V3</div><small>Es el mismo en todas las ramas.</small></div></div>`;
+        <div class="col-md-4"><div class="rule-card s-res"><h3 class="h6 fw-bold">Resistencia total</h3><div class="mono">R<sub>T</sub> = R1 + R2 + R3</div><small>Se suman.</small></div></div>
+        <div class="col-md-4"><div class="rule-card s-amp"><h3 class="h6 fw-bold">Corriente</h3><div class="mono">I<sub>T</sub> = I1 = I2 = I3</div><small>Es la misma en todos.</small></div></div>
+        <div class="col-md-4"><div class="rule-card s-volt"><h3 class="h6 fw-bold">Voltaje</h3><div class="mono">V = V1 + V2 + V3</div><small>Se reparte entre los elementos.</small></div></div>` : `
+        <div class="col-md-4"><div class="rule-card s-res"><h3 class="h6 fw-bold">Resistencia total</h3><div class="mono">1/R<sub>T</sub> = 1/R1 + 1/R2 + 1/R3</div><small>Se suman los inversos: R<sub>T</sub> baja.</small></div></div>
+        <div class="col-md-4"><div class="rule-card s-amp"><h3 class="h6 fw-bold">Corriente</h3><div class="mono">I<sub>T</sub> = I1 + I2 + I3</div><small>Se reparte entre las ramas.</small></div></div>
+        <div class="col-md-4"><div class="rule-card s-volt"><h3 class="h6 fw-bold">Voltaje</h3><div class="mono">V = V1 = V2 = V3</div><small>Es el mismo en todas las ramas.</small></div></div>`;
     }
 
     /* ================== 8. SÍMBOLOS ================== */
@@ -632,7 +632,7 @@
       quiz.order = shuffle(q.o.map((t, k) => k));
       box.innerHTML = `<div class="d-flex justify-content-between small fw-semibold mb-2"><span>Pregunta ${quiz.i + 1} de ${QUIZ.length}</span><span><i class="bi bi-star-fill text-warning"></i> ${quiz.score}</span></div>
         <div class="progress mb-3"><div class="progress-bar bg-warning" style="width:${quiz.i / QUIZ.length * 100}%"></div></div>
-        <h5 class="fw-bold mb-3">${q.q}</h5>
+        <h3 class="h5 fw-bold mb-3">${q.q}</h3>
         <div class="d-grid gap-2" id="quiz-opts">${quiz.order.map(k => `<button class="btn btn-light border quiz-opt py-2" data-k="${k}">${q.o[k]}</button>`).join('')}</div>
         <div id="quiz-fb" class="mt-3" aria-live="polite"></div>`;
       $$('#quiz-opts .quiz-opt').forEach(b => b.addEventListener('click', () => {

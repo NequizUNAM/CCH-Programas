@@ -188,11 +188,17 @@ return [
         [campo('var', 'Variable', 'a', 'text', ['ancho' => '6ch']), campo('nombre', 'nombre', 'Ana', 'text', ['ancho' => '12ch']), campo('prom', 'promedio', '8.7', 'number', ['step' => 'any', 'ancho' => '8ch'])],
         '<figure class="mx-figura">' . svg('Diagrama de la clase Alumno y del objeto creado', '0 0 640 260') . '</figure>', '', '', [['Ana, 8.7', ['var' => 'a', 'nombre' => 'Ana', 'prom' => '8.7']], ['Luis, 5.4', ['var' => 'b', 'nombre' => 'Luis', 'prom' => '5.4']]], 'Instanciar') .
       actividad('act-princ', '<p>¿Qué principio se aplica en cada situación? Elige y revisa.</p><div id="princ-lista"></div><button type="button" class="btn-lab" id="princ-rev">Revisar</button><p class="lab-msg" id="princ-msg" role="alert"></p>');
-    $a2 = st('Organización de un programa en Java') .
+    $a2 = conceptos('Organización de un programa en Java') .
       '<ol class="etapas"><li><b>Paquete</b><span><code>package escuela;</code> (opcional, primera línea).</span></li><li><b>Importaciones</b><span><code>import java.util.Scanner;</code> para usar clases de otros paquetes.</span></li><li><b>Declaración de la clase</b><span><code>public class Alumno { … }</code> en el archivo <code>Alumno.java</code>.</span></li><li><b>Atributos</b><span>Variables de instancia, normalmente <code>private</code>.</span></li><li><b>Constructores</b><span>Inicializan el objeto; se llaman igual que la clase.</span></li><li><b>Métodos</b><span>Comportamiento: getters, setters y operaciones.</span></li><li><b>Clase principal</b><span>Otra clase con <code>main</code> crea los objetos y les envía mensajes.</span></li></ol>' .
       codigo(1, 'Alumno.java (la clase)', $jAlumno) .
       codigo(1, 'Principal.java (crea y usa objetos)', $jPrincipal, "Ana regular: true\nLuis regular: false\nfalse") .
-      '<p class="mx-nota">La última línea es <code>false</code>: <code>a</code> y <code>b</code> son objetos distintos (identidades diferentes). <code>==</code> compara referencias, no contenidos.</p>';
+      '<p class="mx-nota">La última línea es <code>false</code>: <code>a</code> y <code>b</code> son objetos distintos (identidades diferentes). <code>==</code> compara referencias, no contenidos.</p>' .
+      '<p class="cita">Fuente: ' . F('jls') . '</p>' .
+      ejemplo('ej-org', 'Ejemplo interactivo: las partes de un programa', 'Elige un programa. Cada paso señala una parte de su organización (paquete, importaciones, clase, atributos, constructor, métodos y main) y muestra el código que le corresponde. Tu elección se guarda en este navegador.',
+        [campo('p', 'Programa', [['alumno','Alumno y Principal (objetos]'],
+  ['saludo','Saludo con Scanner'],
+  ['cuenta','CuentaBancaria en el paquete banco']], 'select')],
+        '<figure class="mx-figura">' . svg('Mapa de los pasos del ejemplo', '0 0 640 260') . '</figure>', '', '', null, 'Recorrer');
     return leccion('a1', '1. Conceptos', $C1, '1', $a1, 1, null, 'Paquete · clase · objeto · principios') .
       leccion('a2', '2. Organización', $C2, '2', $a2, 2, null, 'package · import · class · atributos · constructores · métodos · main') .
       ejercicios() . fuentes([F('prog'), $tut('java/concepts/', 'Object-Oriented Programming Concepts'), $fBooch, F('jls')]);
@@ -207,9 +213,14 @@ return [
         tarjeta('def', 'UML', '<p>El <b>Lenguaje Unificado de Modelado</b> es una notación gráfica estándar (Object Management Group, versión 2.5.1) para especificar y documentar sistemas de software.</p>', F('uml')),
         tarjeta('def', 'Diagrama de clase', '<p>Rectángulo con tres compartimentos: <b>nombre</b> de la clase; <b>atributos</b> <code>visibilidad nombre: Tipo</code>; <b>métodos</b> <code>visibilidad nombre(parámetros): TipoRetorno</code>. Lo <b>estático</b> se subraya y lo <b>abstracto</b> va en cursiva.</p>'),
         tarjeta('def', 'Diagrama de objetos', '<p>Muestra instancias en un momento dado: <b>identificación</b> subrayada <code>a : Alumno</code> y los <b>datos</b> con su valor <code>nombre = "Ana"</code>. Los métodos no se repiten: son los de su clase.</p>'),
-      ], 3);
-    $a4 = st('Modificadores de acceso (visibilidad)') .
-      tabla(['UML', 'Java', 'Accesible desde…'], [['<code>+</code>', '<code>public</code>', 'cualquier clase'], ['<code>#</code>', '<code>protected</code>', 'el mismo paquete y las subclases'], ['<code>~</code>', '(sin modificador)', 'solo el mismo paquete'], ['<code>-</code>', '<code>private</code>', 'solo la propia clase']]) .
+      ], 3) .
+      ejemplo('ej-objuml', 'Ejemplo interactivo: de la clase al diagrama de objetos', 'Elige un objeto. Los pasos dibujan su clase y su diagrama de objeto según UML 2.5.1: identificación subrayada, datos con su valor y el código Java que lo crea. Tu elección se guarda en este navegador.',
+        [campo('o', 'Objeto', [['alumno','a : Alumno'],
+  ['libro','l : Libro'],
+  ['celular','c : Celular']], 'select')],
+        '<figure class="mx-figura">' . svg('Diagrama de clase y diagrama de objeto del ejemplo', '0 0 640 260') . '</figure>', '', '', null, 'Dibujar');
+    $a4 = conceptos('Modificadores de acceso (visibilidad)') .
+      tabla(['UML', 'Java', 'Accesible desde…'], [['<code>+</code>', '<code>public</code>', 'cualquier clase'], ['<code>#</code>', '<code>protected</code>', 'el mismo paquete y las subclases'], ['<code>~</code>', '(sin modificador)', 'solo el mismo paquete'], ['<code>-</code>', '<code>private</code>', 'solo la propia clase']]) . '<p class="cita">Fuente: ' . $tut('java/javaOO/accesscontrol.html', 'Controlling Access to Members of a Class') . ' ' . F('uml') . '</p>' .
       tarjetas([
         tarjeta('def', 'Otros modificadores', lista(['<code>static</code>: pertenece a la clase, no a cada objeto (subrayado en UML).', '<code>abstract</code>: método sin cuerpo que las subclases deben implementar (cursiva en UML).', '<code>final</code>: atributo que no cambia (constante) o método que no se puede sobrescribir.']), $tut('java/javaOO/accesscontrol.html', 'Controlling Access to Members of a Class')),
         tarjeta('ctx', 'Regla práctica', '<p>Atributos <b>privados</b> y métodos <b>públicos</b>: así se aplica el encapsulamiento. Los métodos auxiliares que solo usa la clase también pueden ser privados.</p>'),

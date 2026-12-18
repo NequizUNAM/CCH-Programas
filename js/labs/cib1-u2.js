@@ -205,7 +205,7 @@
       if (carry) { var t = el('text', { x: 400, y: 60, class: 'sis-retro', text: '¡Dio la vuelta: lleva 1 a la izquierda!' }, svg); t.classList.add('persona'); }
     }
     function mas(k) { var antes = Math.floor(val / base); val = (val + k) % (base * base); reloj(Math.floor(val / base) !== antes); }
-    $$('[data-base]').forEach(function (b) { b.addEventListener('click', function () { $$('[data-base]').forEach(function (x) { x.classList.toggle('on', x === b); }); base = +b.dataset.base; val = 0; reloj(false); }); });
+    $$('#lab-reloj [data-base]').forEach(function (b) { b.addEventListener('click', function () { $$('#lab-reloj [data-base]').forEach(function (x) { x.classList.toggle('on', x === b); }); base = +b.dataset.base; val = 0; reloj(false); }); });
     $('#reloj-mas').addEventListener('click', function () { mas(1); }); $('#reloj-mas5').addEventListener('click', function () { mas(5); }); $('#reloj-cero').addEventListener('click', function () { val = 0; reloj(false); });
     reloj(false);
     X.ejemplo({
@@ -242,8 +242,29 @@
         el('text', { x: x, y: 205, 'text-anchor': 'middle', style: 'font:900 18px Consolas,monospace', fill: '#3B1A57', text: 'A = ' + A }, svg);
       });
     }
-    sw.addEventListener('click', function () { A ^= 1; sw.classList.toggle('on', !!A); sw.setAttribute('aria-pressed', A ? 'true' : 'false'); sw.textContent = 'A = ' + A; rep(); });
-    rep();
+    var csvg = $('#circ-svg'), csw = $('#circ-sw');
+    function circ() {
+      if (!csvg) return;
+      var on = !!A, w = on ? '#2E7D32' : '#94A3B8', lazo = 'M80 92 V50 H254 M326 50 H520 V102 M520 158 V214 H80 V170', o = '';
+      o += '<path d="' + lazo + '" fill="none" stroke="' + w + '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>';
+      if (on) o += '<path class="cir-flujo" d="M80 92 V50 H520 V102 M520 158 V214 H80 V170" fill="none" stroke="#B9F6CA" stroke-width="3" stroke-linecap="round"/>';
+      o += '<line x1="80" y1="92" x2="80" y2="110" stroke="' + w + '" stroke-width="6"/><line x1="80" y1="156" x2="80" y2="170" stroke="' + w + '" stroke-width="6"/>' +
+        '<line x1="54" y1="110" x2="106" y2="110" stroke="#C62828" stroke-width="3"/><line x1="66" y1="122" x2="94" y2="122" stroke="#334155" stroke-width="8"/><line x1="54" y1="142" x2="106" y2="142" stroke="#C62828" stroke-width="3"/><line x1="66" y1="156" x2="94" y2="156" stroke="#334155" stroke-width="8"/>' +
+        '<text x="114" y="116" font-size="16" font-weight="800" fill="#C62828">+</text><text x="114" y="162" font-size="18" font-weight="800" fill="#334155">−</text><text x="44" y="132" text-anchor="end" font-size="12" font-weight="700" fill="#334155">Pila</text><text x="44" y="147" text-anchor="end" font-size="12" font-weight="700" fill="#334155">5 V</text>';
+      o += '<circle cx="258" cy="50" r="6" fill="#334155"/><circle cx="322" cy="50" r="6" fill="#334155"/><line x1="258" y1="50" x2="' + (on ? 320 : 310) + '" y2="' + (on ? 50 : 14) + '" stroke="#334155" stroke-width="6" stroke-linecap="round" class="cir-palanca"/>' +
+        '<text x="290" y="84" text-anchor="middle" font-size="13" font-weight="800" fill="' + (on ? '#2E7D32' : '#C62828') + '">Interruptor A = ' + A + '</text>';
+      if (on) for (var k = 0; k < 8; k++) { var an = k * Math.PI / 4; o += '<line class="cir-rayo" x1="' + (520 + 34 * Math.cos(an)).toFixed(1) + '" y1="' + (130 + 34 * Math.sin(an)).toFixed(1) + '" x2="' + (520 + 46 * Math.cos(an)).toFixed(1) + '" y2="' + (130 + 46 * Math.sin(an)).toFixed(1) + '" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>'; }
+      o += '<circle cx="520" cy="130" r="28" fill="' + (on ? '#FFD54F' : '#E2E8F0') + '" stroke="' + (on ? '#C9A227' : '#94A3B8') + '" stroke-width="4" class="' + (on ? 'led led--on' : 'led') + '"/><path d="M506 140 Q513 118 520 140 Q527 118 534 140" fill="none" stroke="' + (on ? '#B45309' : '#64748b') + '" stroke-width="2.5"/>' +
+        '<text x="580" y="134" font-size="12" font-weight="700" fill="#334155">Foco</text>';
+      o += '<text x="300" y="150" text-anchor="middle" font-size="15" font-weight="800" fill="' + (on ? '#2E7D32' : '#C62828') + '">' + (on ? 'Circuito cerrado: circula corriente' : 'Circuito abierto: no circula corriente') + '</text>' +
+        '<text x="300" y="174" text-anchor="middle" font-size="12.5" fill="#475569">' + (on ? 'el foco enciende (1 lógico, cerca de 5 V)' : 'el foco está apagado (0 lógico, 0 V)') + '</text>';
+      csvg.innerHTML = o;
+      var m = $('#circ-msg'); if (m) m.textContent = on ? 'A = 1: el interruptor está cerrado y la corriente recorre todo el circuito.' : 'A = 0: el interruptor está abierto; el circuito se interrumpe y no hay corriente.';
+    }
+    function ponA(v) { A = v; [sw, csw].forEach(function (b) { if (!b) return; b.classList.toggle('on', !!A); b.setAttribute('aria-pressed', A ? 'true' : 'false'); b.textContent = 'A = ' + A; }); rep(); circ(); }
+    if (csw) csw.addEventListener('click', function () { ponA(A ^ 1); });
+    sw.addEventListener('click', function () { ponA(A ^ 1); });
+    rep(); circ();
     X.ejemplo({
       raiz: '#ej-vb', id: 'CIB1-U2-T05-vb', propuesta: { s: 'alarma' },
       preparar: function (d) { return SIT[d.s] || SIT.alarma; },
@@ -277,6 +298,7 @@
     }
     $$('#lab-serie [data-sw]').forEach(function (b) { b.addEventListener('click', function () { var v = b.dataset.sw; env[v] ^= 1; b.classList.toggle('on', !!env[v]); b.setAttribute('aria-pressed', env[v] ? 'true' : 'false'); b.textContent = v + ' = ' + env[v]; serie(); }); });
     serie();
+    var reinicios = [];
     $$('#gate-cat .gate-card').forEach(function (card) {
       var g = card.dataset.g, ast = C.parse(GATES[g]), vs = g === 'NOT' ? ['A'] : ['A', 'B'], k = 0, s = $('svg', card);
       function pinta() {
@@ -287,10 +309,12 @@
         $('.gate-tv', card).innerHTML = C.tablaVerdad(ast, { vars: vs, marca: k, f: 'F' }); Util.tex(card);
       }
       card.setAttribute('tabindex', '0'); card.setAttribute('role', 'button'); card.setAttribute('aria-label', 'Compuerta ' + g + ': toca para cambiar las entradas');
+      reinicios.push(function () { k = 0; pinta(); });
       card.addEventListener('click', function () { k = (k + 1) % (1 << vs.length); pinta(); });
       card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); k = (k + 1) % (1 << vs.length); pinta(); } });
       pinta();
     });
+    var rg = $('#gate-reset'); if (rg) rg.addEventListener('click', function () { reinicios.forEach(function (f) { f(); }); });
     X.ejemplo({
       raiz: '#ej-ley', id: 'CIB1-U2-T06-ley', propuesta: { ley: 'dm1' },
       preparar: function (d) { var l = LEYES[d.ley] || LEYES.dm1, a = C.parse(l[1]), b = C.parse(l[2]), vs = C.vars(a).concat(C.vars(b)).filter(function (v, i, A) { return A.indexOf(v) === i; }).sort(); return { l: l, a: a, b: b, vs: vs }; },
@@ -492,7 +516,7 @@
         var c = v.k.c, uso = { and: 0, or: 0, xor: 0, not: 0 }, con = v.k.lista.map(function (g) { var t = g[0], i = uso[t]++, por = t === 'not' ? 6 : 4, chip = Math.floor(i / por) + 1, pt = (t === 'not' ? PATAS1 : PATAS2)[i % por]; return CI[t] + ' #' + chip + ', compuerta ' + (i % por + 1) + ': ' + (t === 'not' ? 'entrada pata ' + pt[0] + ' (' + esc(g[1]) + ') → salida pata ' + pt[1] : 'entradas patas ' + pt[0] + ' y ' + pt[1] + ' (' + esc(g[1]) + ') → salida pata ' + pt[2]); });
         return [['Función', MD('F=' + C.btex(v.ast)) + 'Entradas: ' + v.vs.join(', ') + ' (un interruptor con resistencia a tierra para cada una).'],
           ['Compuertas de 2 entradas', 'AND: ' + c.and + ' · OR: ' + c.or + ' · XOR: ' + c.xor + ' · NOT: ' + c.not + '. Un producto de k variables usa k − 1 compuertas AND de 2 entradas.'],
-          ['Circuitos integrados', Object.keys(c).filter(function (t) { return c[t]; }).map(function (t) { var por = t === 'not' ? 6 : 4; return CI[t] + ': ' + M('\\lceil ' + c[t] + '/' + por + '\\rceil=' + Math.ceil(c[t] / por)); }).join(' · ') || '—'],
+          ['Circuitos integrados', Object.keys(c).filter(function (t) { return c[t]; }).map(function (t) { var por = t === 'not' ? 6 : 4; return CI[t] + ': ' + M('\\left\\lceil\\dfrac{' + c[t] + '}{' + por + '}\\right\\rceil=' + Math.ceil(c[t] / por)); }).join(' · ') || '—'],
           ['Conexiones sugeridas', con.length ? '<ul class="mb-0">' + con.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' : '—'],
           ['Alimentación y salida', 'Pata 14 de cada CI a +5 V y pata 7 a tierra. La salida final va a una resistencia de 220 Ω y a un LED hacia tierra.'],
           ['Prueba', 'Recorre las ' + Math.pow(2, v.vs.length) + ' combinaciones con los interruptores y compara el LED con la tabla de verdad.']];
@@ -606,4 +630,70 @@
     var gR = function () { var e = R.int(12, 25), c = R.int(0, 1); return X.opcion('Con <code>edad = ' + e + '</code> y <code>credencial = ' + (c ? 'true' : 'false') + '</code>, ¿qué vale <code>edad &gt;= 18 &amp;&amp; credencial</code>?', (e >= 18 && c) ? '<code>true</code>' : '<code>false</code>', ['<code>true</code>', '<code>false</code>'], [['Evaluación', '<code>edad &gt;= 18</code> es ' + (e >= 18) + '; ' + (e >= 18) + ' && ' + !!c + ' = ' + (e >= 18 && !!c)]], { tag: 'decisión' }); };
     banco([gE, gT, gR]);
   });
+
+  /* ---------- 2.8 · Modal «Datasheets»: vista superior de CI 74LS (DIP-14) ----------
+     Pines verificados en las hojas de datos de Texas Instruments (SN74LS00/02/04/08/32/86A).
+     Cada compuerta: [entradas…, salida]. */
+  var DS = {
+    '00': { f: 'NAND', n: 'cuatro compuertas NAND de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [10, 9, 8], [13, 12, 11]] },
+    '02': { f: 'NOR', n: 'cuatro compuertas NOR de 2 entradas', g: [[2, 3, 1], [5, 6, 4], [8, 9, 10], [11, 12, 13]] },
+    '04': { f: 'NOT', n: 'seis inversores (NOT)', g: [[1, 2], [3, 4], [5, 6], [9, 8], [11, 10], [13, 12]] },
+    '08': { f: 'AND', n: 'cuatro compuertas AND de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]] },
+    '32': { f: 'OR', n: 'cuatro compuertas OR de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]] },
+    '86': { f: 'XOR', n: 'cuatro compuertas XOR de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]] }
+  };
+  var dsChip = '00', dsNiv = {};
+  var dsOp = function (f, a, b) { return f === 'NOT' ? 1 - a : f === 'AND' ? a & b : f === 'OR' ? a | b : f === 'NAND' ? 1 - (a & b) : f === 'NOR' ? 1 - (a | b) : a ^ b; };
+  var dsY = function (p) { return p <= 7 ? 62 + (p - 1) * 46 : 62 + (14 - p) * 46; };
+  function dsNombres(c) { var nm = { 7: 'GND', 14: 'VCC' }; c.g.forEach(function (g, i) { var k = i + 1; if (g.length === 2) { nm[g[0]] = k + 'A'; nm[g[1]] = k + 'Y'; } else { nm[g[0]] = k + 'A'; nm[g[1]] = k + 'B'; nm[g[2]] = k + 'Y'; } }); return nm; }
+  function dsDibuja() {
+    var svg = document.getElementById('ds-svg'); if (!svg) return;
+    var c = DS[dsChip], nm = dsNombres(c), on = '#2E7D32', off = '#94A3B8', L = 190, Rx = 450;
+    X.clear(svg);
+    $$('.ds-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ds === dsChip ? 'true' : 'false'); b.classList.toggle('activo', b.dataset.ds === dsChip); });
+    var gB = el('g', {}, svg), gW = el('g', {}, svg), gG = el('g', {}, svg), gP = el('g', {}, svg), sal = {};
+    c.g.forEach(function (g) { var ins = g.slice(0, g.length - 1); sal[g[g.length - 1]] = dsOp(c.f, dsNiv[ins[0]] || 0, dsNiv[ins[1]] || 0); });
+    el('rect', { x: L, y: 28, width: Rx - L, height: 350, rx: 10, fill: '#334155', stroke: '#0F172A', 'stroke-width': 2 }, gB);
+    el('path', { d: 'M' + (320 - 18) + ' 28 A18 18 0 0 0 ' + (320 + 18) + ' 28', fill: '#F8FAFC', stroke: '#0F172A', 'stroke-width': 2 }, gB);
+    el('circle', { cx: L + 18, cy: 46, r: 5, fill: '#94A3B8' }, gB);
+    el('text', { x: 320, y: 362, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#CBD5E1', text: 'SN74LS' + dsChip }, gB);
+    el('text', { x: 320, y: 400, 'text-anchor': 'middle', 'font-size': 14, fill: '#334155', text: 'Vista superior · ' + c.n }, gB);
+    /* compuertas: las del lado izquierdo miran a la derecha; las del derecho, en espejo */
+    c.g.forEach(function (g) {
+      var ins = g.slice(0, g.length - 1), o = g[g.length - 1], izq = o <= 7, yc = ins.map(dsY).reduce(function (s, y) { return s + y; }, 0) / ins.length, yo = dsY(o), v = sal[o];
+      var gx = 96, sx = izq ? 1 : -1, ox = izq ? L : Rx, X0 = function (d) { return ox + sx * d; };
+      var gg = el('g', { transform: izq ? 'translate(' + L + ' 0)' : 'translate(' + Rx + ' 0) scale(-1 1)' }, gG);
+      C.compuerta(gg, c.f, gx, yc, !!v);
+      ins.forEach(function (p, j) { var yi = ins.length === 1 ? yc : yc + (j ? 10 : -10), lv = dsNiv[p] || 0; el('path', { d: 'M' + X0(0) + ' ' + dsY(p) + ' H' + X0(gx - 72) + ' V' + yi + ' H' + X0(gx - 56), fill: 'none', stroke: lv ? on : off, 'stroke-width': lv ? 3 : 2.2 }, gW); });
+      el('path', { d: 'M' + X0(gx) + ' ' + yc + ' H' + X0(gx + 22) + ' V' + yo + ' H' + X0(0), fill: 'none', stroke: v ? on : off, 'stroke-width': v ? 3 : 2.2 }, gW);
+    });
+    el('path', { d: 'M' + Rx + ' ' + dsY(14) + ' H' + (Rx - 26), stroke: '#EF9A9A', 'stroke-width': 2.4 }, gW);
+    el('path', { d: 'M' + L + ' ' + dsY(7) + ' H' + (L + 26), stroke: '#CBD5E1', 'stroke-width': 2.4 }, gW);
+    for (var p = 1; p <= 14; p++) (function (p) {
+      var izq = p <= 7, y = dsY(p), n = nm[p], ent = /[AB]$/.test(n), sv = /Y$/.test(n), lv = ent ? (dsNiv[p] || 0) : sv ? sal[p] : null;
+      var px = izq ? L - 34 : Rx, col = n === 'VCC' ? '#C62828' : n === 'GND' ? '#0F172A' : lv ? on : '#E2E8F0';
+      var g = el('g', ent ? { class: 'ds-pin', role: 'button', tabindex: 0, 'data-pin': p, 'aria-pressed': lv ? 'true' : 'false', 'aria-label': 'Pin ' + p + ', entrada ' + n + ', vale ' + lv + '. Activa para cambiar' } : { 'aria-hidden': 'true' }, gP);
+      if (ent) el('rect', { x: izq ? 0 : Rx, y: y - 22, width: L, height: 44, fill: 'transparent' }, g);
+      el('rect', { x: px, y: y - 9, width: 34, height: 18, rx: 3, fill: col, stroke: '#475569', 'stroke-width': 1.2 }, g);
+      el('text', { x: izq ? L - 17 : Rx + 17, y: y + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: lv || n === 'VCC' || n === 'GND' ? '#fff' : '#0F172A', text: String(p) }, g);
+      el('text', { x: izq ? L - 42 : Rx + 42, y: y + 5, 'text-anchor': izq ? 'end' : 'start', 'font-size': 15, 'font-weight': 700, fill: ent ? '#1565C0' : sv ? (lv ? on : '#475569') : col, text: n + (lv === null ? '' : ' = ' + lv) }, g);
+    })(p);
+    var lista = c.g.map(function (g, i) {
+      var k = i + 1, ins = g.slice(0, g.length - 1), o = g[g.length - 1], A = '\\mathrm{' + k + 'A}', B = '\\mathrm{' + k + 'B}';
+      var ex = c.f === 'NOT' ? '\\overline{' + A + '}' : { AND: A + '\\cdot ' + B, OR: A + '+' + B, NAND: '\\overline{' + A + '\\cdot ' + B + '}', NOR: '\\overline{' + A + '+' + B + '}', XOR: A + '\\oplus ' + B }[c.f];
+      return '<span class="text-nowrap">' + M('\\mathrm{' + k + 'Y}=' + ex + '=' + sal[o]) + ' <small>(pines ' + ins.join(', ') + ' → ' + o + ')</small></span>';
+    });
+    var sw = document.getElementById('ds-sw');
+    if (sw) sw.innerHTML = Object.keys(nm).filter(function (p) { return /[AB]$/.test(nm[p]); }).sort(function (a, b) { return nm[a] < nm[b] ? -1 : 1; }).map(function (p) { var lv = dsNiv[p] || 0; return '<button type="button" class="sw' + (lv ? ' on' : '') + '" data-dspin="' + p + '" aria-pressed="' + (lv ? 'true' : 'false') + '">' + nm[p] + ' (pin ' + p + ') = ' + lv + '</button>'; }).join('');
+    var info = document.getElementById('ds-info'); if (info) { info.innerHTML = '<b>SN74LS' + dsChip + ':</b> ' + lista.join(' · ') + '<br>Alimentación: VCC en el pin 14 y GND en el pin 7.'; if (window.Util) Util.tex(info); }
+  }
+  function dsPin(p) { dsNiv[p] = dsNiv[p] ? 0 : 1; dsDibuja(); var b = document.querySelector('#ds-svg [data-pin="' + p + '"]'); if (b) b.focus(); }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest) return;
+    var b = e.target.closest('.ds-chip'); if (b) { dsChip = b.dataset.ds; dsNiv = {}; dsDibuja(); return; }
+    var p = e.target.closest('#ds-svg .ds-pin'); if (p) dsPin(+p.dataset.pin);
+    var s = e.target.closest('#ds-sw [data-dspin]'); if (s) { var k = s.dataset.dspin; dsNiv[k] = dsNiv[k] ? 0 : 1; dsDibuja(); var n = document.querySelector('#ds-sw [data-dspin="' + k + '"]'); if (n) n.focus(); }
+  });
+  document.addEventListener('keydown', function (e) { var p = e.target.closest && e.target.closest('#ds-svg .ds-pin'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dsPin(+p.dataset.pin); } });
+  document.addEventListener('shown.bs.modal', function (e) { if (e.target && e.target.id === 'cons-ds') dsDibuja(); });
 })();

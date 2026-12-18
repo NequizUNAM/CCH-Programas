@@ -57,6 +57,18 @@
         nav.innerHTML = '<div class="contenedor">' + secs.map(function (s) {
           return '<a href="#' + s.id + '"' + (s.style.getPropertyValue('--c') ? ' style="--c:' + s.style.getPropertyValue('--c') + '"' : '') + '>' + Util.esc(s.getAttribute('data-nav')) + '</a>';
         }).join('') + '</div>';
+        /* Material de consulta (<template class="consulta">): botón al final de la barra y modal de Bootstrap */
+        [].slice.call(document.querySelectorAll('template.consulta')).forEach(function (t) {
+          var id = 'cons-' + t.getAttribute('data-id'), tit = t.getAttribute('data-titulo') || 'Consulta', ico = t.getAttribute('data-icono') || 'bi-journal-text';
+          var b = document.createElement('button'); b.type = 'button'; b.className = 'sec-nav__btn';
+          b.setAttribute('data-bs-toggle', 'modal'); b.setAttribute('data-bs-target', '#' + id); b.setAttribute('aria-haspopup', 'dialog');
+          b.innerHTML = '<i class="bi ' + ico + '" aria-hidden="true"></i> ' + Util.esc(t.getAttribute('data-corto') || tit); b.title = tit;
+          nav.querySelector('.contenedor').appendChild(b);
+          var m = document.createElement('div'); m.className = 'modal fade modal-consulta'; m.id = id; m.tabIndex = -1; m.setAttribute('aria-labelledby', id + '-t'); m.setAttribute('aria-hidden', 'true');
+          m.innerHTML = '<div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="' + id + '-t"><i class="bi ' + ico + '" aria-hidden="true"></i> ' + Util.esc(tit) + '</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"></div></div></div>';
+          m.querySelector('.modal-body').appendChild(t.content.cloneNode(true));
+          document.body.appendChild(m); Util.tex(m); t.parentNode.removeChild(t);
+        });
         var links = [].slice.call(nav.querySelectorAll('a'));
         if ('IntersectionObserver' in window) {
           var io = new IntersectionObserver(function (es) {

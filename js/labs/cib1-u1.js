@@ -13,6 +13,208 @@
     piloto: { n: 'Piloto automático de un avión', ctl: 'el rumbo y la altitud', sen: 'giroscopios, GPS y altímetro', cmp: 'la computadora de vuelo compara con la ruta programada', act: 'mueve alerones, timón y elevadores', info: 'señales digitales', amb: 'la atmósfera y el viento', disc: ['Ingeniería', 'Computación', 'Matemáticas'] },
     glucosa: { n: 'Glucosa en la sangre', ctl: 'la concentración de glucosa en la sangre', sen: 'las células del páncreas', cmp: 'el páncreas detecta si la glucosa está alta o baja', act: 'libera insulina (la baja) o glucagón (la sube)', info: 'hormonas que viajan en la sangre', amb: 'la alimentación y la actividad física', disc: ['Medicina', 'Biología', 'Fisiología'] }
   };
+  /* ---- 1.1 · Escenas ad hoc del ciclo medir → comunicar → comparar → corregir ---- */
+  var CS_ROL = ['var', 'sen', 'com', 'cmp', 'act'], CS_COL = { sen: '#1565C0', com: '#00838F', cmp: '#7B3FA0', act: '#C62828', var: '#EF6C00' };
+  function casoSVG(svg, k, c, i) {
+    X.clear(svg);
+    var E = function (t, a, p) { return el(t, a, p || svg); }, fix = i >= 4, act = function (r) { return i >= 5 || CS_ROL[i] === r; };
+    var G = function (r) { return E('g', { class: 'cs-g' + (act(r) ? ' cs-on' : '') + (i >= 0 && !act(r) ? ' cs-off' : ''), style: '--cc:' + CS_COL[r] }); };
+    var tag = function (g, n, x, y, r) { E('circle', { cx: x, cy: y, r: 11, fill: CS_COL[r], stroke: '#fff', 'stroke-width': 2 }, g); E('text', { x: x, y: y + 4.5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#fff', text: String(n) }, g); };
+    var lbl = function (g, x, y, t, col, anc) { E('text', { x: x, y: y, 'text-anchor': anc || 'middle', 'font-size': 11.5, 'font-weight': 700, fill: col || '#0F172A', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke', text: t }, g); };
+    var g;
+    if (k === 'termostato') {
+      E('rect', { x: 0, y: 0, width: 425, height: 300, fill: '#DCEEFF' });
+      for (var s = 0; s < 9; s++) E('text', { x: 12 + (s * 47) % 410, y: 20 + (s * 29) % 40, 'font-size': 13, fill: '#90A4AE', text: '❄' });
+      E('path', { d: 'M20 95 L212 30 L405 95 Z', fill: '#8D6E63' });
+      E('rect', { x: 35, y: 95, width: 355, height: 190, fill: fix ? '#FFE9D6' : '#E3F0FB', stroke: '#5D4037', 'stroke-width': 4 });
+      lbl(svg, 212, 296, 'exterior frío (ambiente)', '#37474F');
+      g = G('var'); E('rect', { x: 150, y: 110, width: 130, height: 30, rx: 8, fill: '#fff', stroke: CS_COL.var, 'stroke-width': 2 }, g); lbl(g, 215, 130, 'Cuarto: ' + (fix ? '22 °C' : '18 °C'), CS_COL.var);
+      g = G('sen'); E('rect', { x: 60, y: 150, width: 46, height: 58, rx: 8, fill: '#ECEFF1', stroke: '#455A64', 'stroke-width': 2 }, g); E('rect', { x: 66, y: 158, width: 34, height: 20, rx: 3, fill: '#0F172A' }, g); E('text', { x: 83, y: 173, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#A5D6A7', text: fix ? '22°' : '18°' }, g); E('circle', { cx: 83, cy: 194, r: 7, fill: '#B0BEC5' }, g); tag(g, 1, 58, 150, 'sen'); lbl(g, 83, 224, 'termostato');
+      g = G('cmp'); E('rect', { x: 112, y: 152, width: 108, height: 44, rx: 10, fill: '#F3E8FA', stroke: CS_COL.cmp, 'stroke-width': 2 }, g); lbl(g, 166, 170, fix ? '22 = 22 → listo' : '18 < 22 deseado', CS_COL.cmp); lbl(g, 166, 188, fix ? 'error 0' : 'error = 4 °C', CS_COL.cmp); tag(g, 3, 220, 152, 'cmp');
+      g = G('com'); E('path', { d: 'M83 208 V262 H270', fill: 'none', stroke: CS_COL.com, 'stroke-width': 3, 'stroke-dasharray': '7 5', class: act('com') ? 'cir-flujo' : '' }, g); tag(g, 2, 160, 262, 'com'); lbl(g, 200, 254, 'señal eléctrica', CS_COL.com);
+      g = G('act'); E('rect', { x: 270, y: 215, width: 100, height: 56, rx: 6, fill: '#CFD8DC', stroke: '#546E7A', 'stroke-width': 2 }, g); for (var r = 0; r < 6; r++) E('rect', { x: 278 + r * 15, y: 221, width: 9, height: 44, rx: 3, fill: fix ? '#FF8A65' : '#ECEFF1' }, g);
+      if (fix) for (var w = 0; w < 3; w++) E('path', { d: 'M' + (290 + w * 28) + ' 208 q-6 -10 0 -20 t0 -20', fill: 'none', stroke: '#E64A19', 'stroke-width': 2.5, class: 'tm-sube', style: 'animation-delay:' + w * .4 + 's' }, g);
+      tag(g, 4, 372, 215, 'act'); lbl(g, 320, 285, 'calefacción');
+    } else if (k === 'cuerpo') {
+      E('rect', { x: 0, y: 0, width: 425, height: 300, fill: '#FFF8E1' });
+      var sol = E('g', { transform: 'translate(380 40)' }); E('circle', { r: 20, fill: '#FDD835' }, sol); lbl(svg, 380, 82, 'día caluroso', '#E65100');
+      E('path', { d: 'M180 115 q-50 10 -70 80 l20 6 q12 -40 40 -52 l-6 140 h28 l8 -80 l8 80 h28 l-6 -140 q28 12 40 52 l20 -6 q-20 -70 -70 -80 Z', fill: '#FFCC80', stroke: '#E65100', 'stroke-width': 2 });
+      E('circle', { cx: 200, cy: 78, r: 32, fill: '#FFCC80', stroke: '#E65100', 'stroke-width': 2 });
+      g = G('var'); E('rect', { x: 300, y: 120, width: 18, height: 110, rx: 9, fill: '#fff', stroke: '#90A4AE', 'stroke-width': 2 }, g); E('rect', { x: 304, y: fix ? 150 : 136, width: 10, height: fix ? 76 : 90, fill: '#E53935' }, g); E('circle', { cx: 309, cy: 236, r: 12, fill: '#E53935' }, g); lbl(g, 345, 140, fix ? '37 °C' : '37.8 °C', CS_COL.var, 'start'); lbl(g, 345, 158, 'temperatura', CS_COL.var, 'start'); lbl(g, 345, 172, 'corporal', CS_COL.var, 'start');
+      g = G('sen'); [[120, 190], [128, 175], [272, 175], [282, 190]].forEach(function (p) { E('circle', { cx: p[0], cy: p[1], r: 5, fill: CS_COL.sen }, g); }); tag(g, 1, 96, 168, 'sen'); lbl(g, 70, 215, 'termorreceptores', CS_COL.sen); lbl(g, 70, 229, 'de la piel', CS_COL.sen);
+      g = G('com'); E('path', { d: 'M128 175 Q150 120 196 84 M272 175 Q250 120 204 84', fill: 'none', stroke: CS_COL.com, 'stroke-width': 2.5, 'stroke-dasharray': '6 4', class: act('com') ? 'cir-flujo' : '' }, g); tag(g, 2, 150, 118, 'com'); lbl(g, 95, 128, 'nervios', CS_COL.com);
+      g = G('cmp'); E('circle', { cx: 200, cy: 76, r: 11, fill: '#CE93D8', stroke: CS_COL.cmp, 'stroke-width': 2.5 }, g); tag(g, 3, 226, 50, 'cmp'); lbl(g, 200, 32, 'hipotálamo: ¿37 °C?', CS_COL.cmp);
+      g = G('act'); if (fix) for (var d = 0; d < 5; d++) E('path', { d: 'M' + [178, 222, 118, 284, 200][d] + ' ' + [98, 98, 200, 200, 150][d] + ' q-4 8 0 10 q4 -2 0 -10', fill: '#29B6F6', class: 'tm-cae', style: 'animation-delay:' + d * .25 + 's' }, g);
+      E('path', { d: 'M150 250 h100', stroke: fix ? '#E53935' : '#EF9A9A', 'stroke-width': fix ? 8 : 4, 'stroke-linecap': 'round' }, g); tag(g, 4, 262, 250, 'act'); lbl(g, 200, 275, fix ? 'sudor y vasos dilatados' : 'sudoración / vasos sanguíneos', CS_COL.act);
+    } else if (k === 'auto') {
+      E('rect', { x: 0, y: 0, width: 425, height: 300, fill: '#A5D6A7' });
+      E('rect', { x: 0, y: 90, width: 425, height: 150, fill: '#546E7A' }); E('path', { d: 'M0 96 H425 M0 234 H425', stroke: '#fff', 'stroke-width': 3 });
+      g = G('var'); E('path', { d: 'M0 165 H425', stroke: '#FDD835', 'stroke-width': 3, 'stroke-dasharray': '18 12' }, g); lbl(g, 400, 158, 'centro del carril', '#F57F17', 'end');
+      var cy = fix ? 165 : 200; if (!fix) { E('path', { d: 'M240 165 V200', stroke: CS_COL.var, 'stroke-width': 2.5 }, g); lbl(g, 248, 188, 'desviación', CS_COL.var, 'start'); }
+      E('polygon', { points: (210) + ',' + (cy - 8) + ' 330,' + (cy - 45) + ' 330,' + (cy + 45) + ' 210,' + (cy + 8), fill: '#FFF59D', opacity: act('sen') ? .7 : .3 });
+      E('rect', { x: 140, y: cy - 18, width: 74, height: 36, rx: 9, fill: '#1565C0', stroke: '#0D47A1', 'stroke-width': 2, transform: fix ? '' : 'rotate(-8 177 ' + cy + ')' }); E('rect', { x: 180, y: cy - 14, width: 20, height: 28, rx: 4, fill: '#90CAF9' });
+      var gh = E('g', { transform: 'translate(62 42)' }); E('circle', { r: 26, fill: '#FFCC80', stroke: '#E65100', 'stroke-width': 2 }, gh); lbl(svg, 62, 84, 'persona', '#4E342E');
+      g = G('sen'); E('ellipse', { cx: 74, cy: 40, rx: 7, ry: 5, fill: '#fff', stroke: CS_COL.sen, 'stroke-width': 2 }, g); E('circle', { cx: 76, cy: 40, r: 2.5, fill: CS_COL.sen }, g); tag(g, 1, 100, 26, 'sen'); lbl(g, 140, 30, 'ojos', CS_COL.sen);
+      g = G('cmp'); E('ellipse', { cx: 56, cy: 30, rx: 12, ry: 8, fill: '#CE93D8', stroke: CS_COL.cmp, 'stroke-width': 2 }, g); tag(g, 3, 30, 18, 'cmp'); lbl(g, 150, 60, '¿estoy en el centro?', CS_COL.cmp);
+      g = G('com'); E('path', { d: 'M70 40 Q64 36 60 32', stroke: CS_COL.com, 'stroke-width': 3, fill: 'none' }, g); E('path', { d: 'M50 64 Q44 200 70 250', stroke: CS_COL.com, 'stroke-width': 2.5, 'stroke-dasharray': '6 4', fill: 'none', class: act('com') ? 'cir-flujo' : '' }, g); tag(g, 2, 30, 150, 'com'); lbl(g, 34, 132, 'nervios', CS_COL.com, 'start');
+      g = G('act'); var vol = E('g', { transform: 'translate(100 262) rotate(' + (fix ? -25 : 0) + ')' }, g); E('circle', { r: 26, fill: 'none', stroke: '#263238', 'stroke-width': 6 }, vol); E('path', { d: 'M-26 0 H26 M0 0 V26', stroke: '#263238', 'stroke-width': 4 }, vol); tag(g, 4, 136, 248, 'act'); lbl(g, 190, 278, 'manos en el volante', CS_COL.act);
+    } else if (k === 'piloto') {
+      E('rect', { x: 0, y: 0, width: 425, height: 300, fill: '#BBDEFB' });
+      for (var v = 0; v < 3; v++) E('path', { d: 'M' + (10 + v * 12) + ' ' + (190 + v * 22) + ' q20 -14 40 0 t40 0', fill: 'none', stroke: '#90A4AE', 'stroke-width': 2.5 }); lbl(svg, 60, 272, 'viento (perturbación)', '#455A64');
+      g = G('var'); E('path', { d: 'M0 130 H425', stroke: CS_COL.var, 'stroke-width': 2.5, 'stroke-dasharray': '10 6' }, g); lbl(g, 415, fix ? 172 : 122, 'ruta programada (altitud)', CS_COL.var, 'end');
+      var py = fix ? 130 : 168, pl = E('g', { transform: 'translate(0 ' + (py - 150) + ')' });
+      E('path', { d: 'M110 150 Q120 135 150 135 H300 Q330 138 340 150 Q330 162 300 164 H150 Q120 164 110 150 Z', fill: '#ECEFF1', stroke: '#455A64', 'stroke-width': 2 }, pl);
+      E('path', { d: 'M200 150 L240 196 H260 L238 150 Z', fill: '#B0BEC5', stroke: '#455A64' }, pl); E('path', { d: 'M120 140 L104 108 H120 L140 138 Z', fill: '#B0BEC5', stroke: '#455A64' }, pl);
+      for (var wv = 0; wv < 5; wv++) E('circle', { cx: 170 + wv * 22, cy: 146, r: 4, fill: '#64B5F6' }, pl);
+      var clase = function (r) { return 'cs-g' + (act(r) ? ' cs-on' : '') + (i >= 0 && !act(r) ? ' cs-off' : ''); };
+      var gc = E('g', { class: clase('cmp'), style: '--cc:' + CS_COL.cmp }, pl); E('rect', { x: 268, y: 140, width: 44, height: 20, rx: 4, fill: '#F3E8FA', stroke: CS_COL.cmp, 'stroke-width': 2 }, gc); E('text', { x: 290, y: 154, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: CS_COL.cmp, text: 'CPU' }, gc); tag(gc, 3, 318, 132, 'cmp');
+      var ga = E('g', { class: clase('act'), style: '--cc:' + CS_COL.act }, pl); E('rect', { x: 96, y: 146, width: 22, height: 7, rx: 3, fill: CS_COL.act, transform: 'rotate(' + (fix ? 0 : -18) + ' 116 150)' }, ga); tag(ga, 4, 92, 172, 'act');
+      g = G('sen'); E('rect', { x: 345, y: 18, width: 30, height: 18, fill: '#90A4AE', stroke: '#455A64' }, g); E('path', { d: 'M335 27 H345 M375 27 H385', stroke: '#1E88E5', 'stroke-width': 6 }, g); tag(g, 1, 395, 46, 'sen'); lbl(g, 360, 60, 'GPS', CS_COL.sen);
+      g = G('com'); E('path', { d: 'M355 40 L300 ' + (py - 12), stroke: CS_COL.com, 'stroke-width': 2.5, 'stroke-dasharray': '6 4', class: act('com') ? 'cir-flujo' : '' }, g); E('path', { d: 'M270 ' + py + ' H120', stroke: CS_COL.com, 'stroke-width': 2, 'stroke-dasharray': '4 4', opacity: .8, class: act('com') ? 'cir-flujo' : '' }, g); tag(g, 2, 330, 80, 'com'); lbl(g, 300, 104, 'señales digitales', CS_COL.com);
+      lbl(svg, 220, 250, fix ? 'el elevador regresó el avión a la ruta' : 'el viento bajó el avión: altímetro y giroscopio lo miden', '#263238');
+    } else {
+      E('rect', { x: 0, y: 0, width: 425, height: 300, fill: '#FFF5F5' });
+      g = G('var'); E('rect', { x: 15, y: 175, width: 395, height: 80, rx: 40, fill: '#FFCDD2', stroke: '#C62828', 'stroke-width': 3 }, g);
+      for (var e = 0; e < 7; e++) E('ellipse', { cx: 50 + e * 55, cy: 215 + (e % 2 ? 14 : -14), rx: 15, ry: 9, fill: '#E53935' }, g);
+      var nG = fix ? 4 : 10; for (var h = 0; h < nG; h++) { var hx = 40 + (h * 37) % 360, hy = 200 + (h * 23) % 40; E('polygon', { points: [0, 1, 2, 3, 4, 5].map(function (q) { var a = Math.PI / 3 * q; return (hx + 7 * Math.cos(a)).toFixed(1) + ',' + (hy + 7 * Math.sin(a)).toFixed(1); }).join(' '), fill: '#FDD835', stroke: '#F57F17' }, g); }
+      lbl(g, 212, 286, fix ? 'glucosa normal en la sangre' : 'glucosa alta (después de comer)', CS_COL.var);
+      E('path', { d: 'M40 70 Q60 30 120 45 Q170 55 200 40 Q230 30 235 60 Q238 90 190 92 Q140 96 100 110 Q50 120 40 70 Z', fill: '#F8BBD0', stroke: '#AD1457', 'stroke-width': 2 }); lbl(svg, 135, 22, 'páncreas', '#AD1457');
+      g = G('sen'); [[90, 72], [120, 66], [150, 70], [180, 64]].forEach(function (p) { E('circle', { cx: p[0], cy: p[1], r: 6, fill: CS_COL.sen }, g); }); tag(g, 1, 64, 58, 'sen'); lbl(g, 135, 92, 'células beta', CS_COL.sen);
+      g = G('cmp'); E('rect', { x: 245, y: 20, width: 150, height: 40, rx: 10, fill: '#F3E8FA', stroke: CS_COL.cmp, 'stroke-width': 2 }, g); lbl(g, 320, 37, fix ? 'glucosa normal' : '¿glucosa alta? → sí', CS_COL.cmp); lbl(g, 320, 52, fix ? 'deja de liberar insulina' : 'liberar insulina', CS_COL.cmp); tag(g, 3, 398, 20, 'cmp');
+      g = G('com'); E('path', { d: 'M150 100 C150 140 200 150 210 185', fill: 'none', stroke: CS_COL.com, 'stroke-width': 3, 'stroke-dasharray': '6 5', class: act('com') ? 'cir-flujo' : '' }, g); for (var n = 0; n < 3; n++) E('path', { d: 'M' + (158 + n * 18) + ' ' + (125 + n * 18) + ' l0 -8 m0 8 l-6 6 m6 -6 l6 6', stroke: '#1E88E5', 'stroke-width': 2.5, fill: 'none' }, g); tag(g, 2, 128, 140, 'com'); lbl(g, 80, 160, 'insulina (hormona)', CS_COL.com);
+      g = G('act'); E('circle', { cx: 330, cy: 120, r: 36, fill: '#FFE0B2', stroke: '#E65100', 'stroke-width': 2 }, g); E('circle', { cx: 330, cy: 120, r: 9, fill: '#8D6E63' }, g);
+      if (fix) for (var t = 0; t < 3; t++) E('path', { d: 'M' + (300 + t * 30) + ' 178 V160', stroke: '#F57F17', 'stroke-width': 3, 'marker-end': '', class: 'cir-flujo' }, g);
+      tag(g, 4, 372, 92, 'act'); lbl(g, 330, 168, 'células del músculo e hígado', CS_COL.act); lbl(g, 330, 75, fix ? 'absorben glucosa' : '', CS_COL.act);
+    }
+    /* anillo de retroalimentación */
+    var N = [['Medir', 530, 72, 'sen'], ['Comunicar', 596, 150, 'com'], ['Comparar', 530, 228, 'cmp'], ['Corregir', 464, 150, 'act']], cx = 530, cy0 = 150;
+    E('circle', { cx: cx, cy: cy0, r: 70, fill: 'none', stroke: '#CBD5E1', 'stroke-width': 3, 'stroke-dasharray': '6 6', class: i >= 0 ? 'cs-anillo' : '' });
+    N.forEach(function (n, j) { var on = act(n[3]); E('rect', { x: n[1] - 38, y: n[2] - 15, width: 76, height: 30, rx: 15, fill: on ? CS_COL[n[3]] : '#fff', stroke: CS_COL[n[3]], 'stroke-width': 2 }); E('text', { x: n[1], y: n[2] + 4.5, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': 700, fill: on ? '#fff' : CS_COL[n[3]], text: (j + 1) + '. ' + n[0] }); });
+    E('text', { x: cx, y: cy0 + 10, 'text-anchor': 'middle', 'font-size': 30, fill: '#94A3B8', text: '↻' }); E('text', { x: cx, y: 262, 'text-anchor': 'middle', 'font-size': 11, fill: '#475569', text: 'retroalimentación negativa' });
+    E('text', { x: cx, y: 282, 'text-anchor': 'middle', 'font-size': 11.5, 'font-weight': i >= 5 ? 800 : 400, fill: i >= 5 ? '#7B3FA0' : '#64748B', text: c.disc.join(' · ') });
+  }
+  /* Línea de tiempo interactiva de antecedentes (1.1) */
+  var ERAS = {
+    ant: ['Antigüedad', '#00838F'], ind: ['Revolución industrial', '#EF6C00'],
+    xix: ['Siglo XIX: teoría', '#1565C0'], xx: ['Siglo XX: nace la cibernética', '#7B3FA0']
+  };
+  var HITOS = [
+    { a: 'c. 270 a. C.', e: 'ant', g: 'clepsidra', t: 'Ctesibio de Alejandría: la clepsidra con flotador',
+      d: 'En los relojes de agua griegos, una <b>válvula de flotador</b> mantenía constante el nivel del depósito; así el agua salía con caudal uniforme y el nivel del vaso receptor marcaba las horas.',
+      r: 'Es el primer dispositivo artificial de <b>retroalimentación</b> que se conoce: el flotador <i>mide</i> el nivel y él mismo <i>corrige</i> la entrada de agua.',
+      f: ['https://en.wikipedia.org/wiki/Feedback', '«Feedback», Wikipedia (con base en O. Mayr, 1970)'] },
+    { a: '1788', e: 'ind', g: 'watt', t: 'Regulador centrífugo de James Watt',
+      d: 'Dos esferas giran con el eje de la máquina de vapor. Si la máquina se acelera, la fuerza centrífuga las separa, sube el collar y una palanca <b>cierra la válvula de vapor</b>; si se frena, la abre.',
+      r: 'Primer regulador automático de uso industrial: la máquina corrige su propia velocidad sin intervención humana.',
+      f: ['https://es.wikipedia.org/wiki/Regulador_centr%C3%ADfugo', '«Regulador centrífugo», Wikipedia'] },
+    { a: '1834', e: 'xix', g: 'ampere', t: 'Ampère y la palabra <i>cybernétique</i>',
+      d: 'André-Marie Ampère, en su <i>Essai sur la philosophie des sciences</i>, clasifica las ciencias y llama <i>cybernétique</i> al «arte de gobernar».',
+      r: 'La palabra viene del griego κυβερνήτης, «timonel». Wiener retomaría la misma raíz en 1948.',
+      f: ['https://es.wikipedia.org/wiki/Cibern%C3%A9tica', '«Cibernética», Wikipedia'] },
+    { a: '1868', e: 'xix', g: 'maxwell', t: 'Maxwell publica «On Governors»',
+      d: 'James Clerk Maxwell analiza con ecuaciones diferenciales cuándo un regulador es <b>estable</b> (las oscilaciones se apagan) y cuándo es inestable (crecen).',
+      r: 'Primer análisis matemático de la estabilidad de un sistema con retroalimentación: nace la teoría del control.',
+      f: ['https://royalsocietypublishing.org/doi/10.1098/rspl.1867.0055', 'Maxwell (1868), Proc. Royal Society'] },
+    { a: '1943', e: 'xx', g: 'proposito', t: 'Rosenblueth, Wiener y Bigelow: «Behavior, Purpose and Teleology»',
+      d: 'Clasifican la conducta de animales y máquinas. La <b>conducta con propósito</b> se dirige a una meta y se corrige con señales que vienen de esa meta.',
+      r: 'Unen fisiología e ingeniería con una sola idea: la <b>retroalimentación negativa</b>.',
+      f: ['https://www.jstor.org/stable/184878', 'Philosophy of Science, 10(1), 1943'] },
+    { a: '1946–1953', e: 'xx', g: 'macy', t: 'Conferencias Macy (Nueva York)',
+      d: 'Reuniones periódicas donde matemáticos, ingenieros, fisiólogos, psicólogos y antropólogos discuten la retroalimentación y la comunicación.',
+      r: 'Son el primer espacio <b>transdisciplinario</b> de la cibernética: el mismo concepto sirve a todas las disciplinas.',
+      f: ['https://es.wikipedia.org/wiki/Conferencias_Macy', '«Conferencias Macy», Wikipedia'] },
+    { a: '1948', e: 'xx', g: 'wiener', t: 'Wiener publica <i>Cybernetics</i>; Shannon, la teoría de la comunicación',
+      d: 'Norbert Wiener publica <i>Cybernetics: Or Control and Communication in the Animal and the Machine</i>. Claude Shannon publica «A Mathematical Theory of Communication» con el esquema fuente → canal → destino.',
+      r: 'Nace la cibernética como disciplina y se formaliza la <b>medida de la información</b>.',
+      f: ['https://es.wikipedia.org/wiki/Teor%C3%ADa_de_la_informaci%C3%B3n', '«Teoría de la información», Wikipedia'] }
+  ];
+  function ltaSVG(k, col) {
+    var T = function (x, y, s, o) { return '<text x="' + x + '" y="' + y + '" text-anchor="' + ((o && o.a) || 'middle') + '" font-size="' + ((o && o.s) || 12) + '" font-weight="' + ((o && o.w) || 600) + '" fill="' + ((o && o.c) || '#1e293b') + '">' + s + '</text>'; };
+    var g = {
+      clepsidra: '<rect x="20" y="22" width="70" height="10" rx="3" fill="#94a3b8"/><g class="lta-gota"><circle cx="84" cy="44" r="4" fill="#38bdf8"/><circle cx="84" cy="58" r="3" fill="#38bdf8"/></g>' +
+        '<rect x="60" y="66" width="90" height="100" rx="6" fill="#e0f2fe" stroke="' + col + '" stroke-width="3"/><rect x="63" y="92" width="84" height="71" fill="#7dd3fc"/>' +
+        '<g class="lta-flota"><rect x="88" y="84" width="34" height="14" rx="5" fill="#f59e0b" stroke="#b45309"/><line x1="105" y1="84" x2="105" y2="60" stroke="#b45309" stroke-width="3"/></g>' +
+        '<path d="M150 150 H200 V168" fill="none" stroke="#94a3b8" stroke-width="5"/><g class="lta-gota lta-gota--2"><circle cx="200" cy="176" r="3.5" fill="#38bdf8"/></g>' +
+        '<rect x="170" y="182" width="72" height="0" fill="none"/><rect x="172" y="110" width="70" height="98" rx="6" fill="#f8fafc" stroke="' + col + '" stroke-width="3"/>' +
+        '<rect class="lta-sube" x="175" y="140" width="64" height="65" fill="#7dd3fc"/>' +
+        [0, 1, 2, 3].map(function (i) { return '<line x1="242" y1="' + (196 - i * 22) + '" x2="252" y2="' + (196 - i * 22) + '" stroke="#475569" stroke-width="2"/>' + T(268, 200 - i * 22, (i + 1) + ' h', { s: 10, a: 'start' }); }).join('') +
+        T(105, 186, 'nivel constante', { s: 11, c: col }) + T(290, 64, 'el flotador', { s: 11 }) + T(290, 78, 'abre o cierra', { s: 11 }) + T(290, 92, 'la entrada', { s: 11 }) + '<path d="M250 70 L126 90" stroke="#475569" stroke-dasharray="4 3" fill="none"/>',
+      watt: '<line x1="180" y1="20" x2="180" y2="200" stroke="#475569" stroke-width="6"/><circle cx="180" cy="40" r="7" fill="#475569"/>' +
+        '<g class="lta-gira"><line x1="180" y1="40" x2="128" y2="112" stroke="#334155" stroke-width="4"/><line x1="180" y1="40" x2="232" y2="112" stroke="#334155" stroke-width="4"/>' +
+        '<circle cx="128" cy="112" r="17" fill="' + col + '"/><circle cx="232" cy="112" r="17" fill="' + col + '"/><line x1="150" y1="82" x2="180" y2="140" stroke="#64748b" stroke-width="3"/><line x1="210" y1="82" x2="180" y2="140" stroke="#64748b" stroke-width="3"/></g>' +
+        '<rect class="lta-collar" x="166" y="134" width="28" height="14" rx="3" fill="#1e293b"/><path d="M194 141 H270 V176" fill="none" stroke="#1e293b" stroke-width="4"/>' +
+        '<rect x="252" y="176" width="40" height="26" rx="4" fill="#fde68a" stroke="#b45309" stroke-width="2"/>' + T(272, 216, 'válvula de vapor', { s: 11 }) +
+        T(70, 60, 'más rápido →', { s: 11 }) + T(70, 74, 'las esferas', { s: 11 }) + T(70, 88, 'se separan', { s: 11 }) + T(310, 120, 'cierra', { s: 11, c: col }) + T(310, 134, 'el vapor', { s: 11, c: col }),
+      ampere: '<path d="M40 40 Q120 24 180 44 V196 Q120 176 40 192 Z" fill="#fff" stroke="' + col + '" stroke-width="3"/><path d="M320 40 Q240 24 180 44 V196 Q240 176 320 192 Z" fill="#fff" stroke="' + col + '" stroke-width="3"/>' +
+        T(110, 70, 'Essai sur la', { s: 11, w: 400 }) + T(110, 85, 'philosophie', { s: 11, w: 400 }) + T(110, 100, 'des sciences', { s: 11, w: 400 }) + T(110, 126, '1834', { s: 16, c: col, w: 800 }) +
+        '<g class="lta-escribe">' + T(250, 80, 'cybernétique', { s: 17, c: col, w: 800 }) + '</g>' + T(250, 102, '«arte de gobernar»', { s: 11 }) +
+        '<g class="lta-timon" transform="translate(250 150)"><circle r="24" fill="none" stroke="#92400e" stroke-width="5"/><circle r="6" fill="#92400e"/>' +
+        [0, 45, 90, 135].map(function (a) { return '<line x1="-32" y1="0" x2="32" y2="0" stroke="#92400e" stroke-width="4" transform="rotate(' + a + ')"/>'; }).join('') + '</g>' + T(110, 160, 'κυβερνήτης', { s: 14, c: '#92400e' }) + T(110, 176, '= timonel', { s: 11 }),
+      maxwell: (function () {
+        var p1 = '', p2 = '';
+        for (var x = 0; x <= 260; x += 4) { p1 += (x ? 'L' : 'M') + (60 + x) + ' ' + (110 - 55 * Math.exp(-x / 70) * Math.cos(x / 11)).toFixed(1) + ' '; p2 += (x ? 'L' : 'M') + (60 + x) + ' ' + (110 - 12 * Math.exp(x / 120) * Math.cos(x / 11)).toFixed(1) + ' '; }
+        return '<line x1="60" y1="110" x2="330" y2="110" stroke="#94a3b8" stroke-dasharray="4 3"/><line x1="60" y1="30" x2="60" y2="200" stroke="#475569" stroke-width="2"/>' +
+          '<path class="lta-traza lta-traza--mal" d="' + p2 + '" fill="none" stroke="#e03131" stroke-width="2" opacity=".55"/><path class="lta-traza" d="' + p1 + '" fill="none" stroke="' + col + '" stroke-width="3.5"/>' +
+          T(66, 26, 'velocidad', { s: 11, a: 'start' }) + T(330, 126, 'tiempo', { s: 11, a: 'end' }) + T(250, 60, 'estable: se apaga', { s: 12, c: col }) + T(250, 200, 'inestable: crece', { s: 12, c: '#e03131' }) + T(200, 218, '«On Governors», 1868', { s: 11, w: 700 });
+      })(),
+      proposito: '<rect x="20" y="20" width="80" height="34" rx="17" fill="#e6f6ea" stroke="#2f9e44" stroke-width="2"/>' + T(60, 42, 'Animal', { s: 12 }) + '<rect x="260" y="20" width="80" height="34" rx="17" fill="#e7f1fb" stroke="#1c7ed6" stroke-width="2"/>' + T(300, 42, 'Máquina', { s: 12 }) +
+        '<path d="M100 37 H140 M260 37 H220" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 3"/>' +
+        '<rect x="140" y="22" width="80" height="30" rx="8" fill="' + col + '"/>' + T(180, 42, 'Meta', { s: 13, c: '#fff' }) +
+        '<rect x="250" y="100" width="90" height="34" rx="8" fill="#fff" stroke="' + col + '" stroke-width="2.5"/>' + T(295, 122, 'Acción', { s: 12 }) +
+        '<rect x="140" y="170" width="80" height="34" rx="8" fill="#fff" stroke="' + col + '" stroke-width="2.5"/>' + T(180, 192, 'Efecto', { s: 12 }) +
+        '<rect x="20" y="100" width="90" height="34" rx="8" fill="#fdeaea" stroke="#e03131" stroke-width="2.5"/>' + T(65, 122, 'Error', { s: 12, c: '#e03131' }) +
+        '<path id="lta-lazo" class="lta-traza" d="M220 37 Q295 40 295 100 M295 134 Q295 187 220 187 M140 187 Q65 187 65 134 M65 100 Q65 40 140 37" fill="none" stroke="' + col + '" stroke-width="3" marker-end="url(#lta-fl)"/>' +
+        '<circle class="lta-punto" r="6" fill="#f59e0b"/>' + T(180, 120, 'retroalimentación', { s: 12, c: col }) + T(180, 136, 'negativa', { s: 12, c: col }),
+      macy: '<ellipse cx="180" cy="118" rx="96" ry="50" fill="#f1e9f7" stroke="' + col + '" stroke-width="3"/>' + T(180, 114, 'retroalimentación', { s: 12, c: col }) + T(180, 130, 'y comunicación', { s: 12, c: col }) +
+        [['Matemática', '#1c7ed6'], ['Ingeniería', '#EF6C00'], ['Fisiología', '#2f9e44'], ['Psicología', '#e03131'], ['Antropología', '#7048e8']].map(function (d, i) {
+          var an = -Math.PI / 2 + i * 2 * Math.PI / 5, x = 180 + 136 * Math.cos(an), y = 118 + 82 * Math.sin(an);
+          return '<g class="lta-silla" style="animation-delay:' + (i * 120) + 'ms"><circle cx="' + x.toFixed(0) + '" cy="' + y.toFixed(0) + '" r="15" fill="' + d[1] + '"/>' + T(x.toFixed(0), (y + (y > 118 ? 32 : -21)).toFixed(0), d[0], { s: 13 }) + '</g>';
+        }).join(''),
+      wiener: '<rect x="20" y="24" width="96" height="128" rx="6" fill="' + col + '"/><rect x="28" y="24" width="6" height="128" fill="#5B2C83"/>' + T(72, 70, 'CYBER-', { s: 12, c: '#fff', w: 800 }) + T(72, 86, 'NETICS', { s: 12, c: '#fff', w: 800 }) + T(72, 128, 'N. Wiener', { s: 10, c: '#f1e9f7' }) + T(72, 142, '1948', { s: 11, c: '#fff', w: 800 }) +
+        [['Fuente', 140], ['Canal', 216], ['Destino', 292]].map(function (b) { return '<rect x="' + (b[1] - 32) + '" y="66" width="64" height="32" rx="7" fill="#fff" stroke="#1c7ed6" stroke-width="2"/>' + T(b[1], 87, b[0], { s: 11 }); }).join('') +
+        '<path d="M172 82 H184 M248 82 H260" stroke="#1c7ed6" stroke-width="2.5" marker-end="url(#lta-fl2)"/><g class="lta-ruido">' + T(216, 124, 'ruido', { s: 11, c: '#e03131' }) + '<path d="M196 112 l6 -6 l6 6 l6 -6 l6 6 l6 -6 l6 6" fill="none" stroke="#e03131" stroke-width="2"/></g>' +
+        '<g class="lta-msj"><rect x="114" y="74" width="16" height="16" rx="3" fill="#f59e0b"/></g>' + T(216, 40, 'Shannon (1948)', { s: 12, w: 700 }) + T(216, 176, 'información medida en bits', { s: 11 }) + T(216, 196, 'control + comunicación', { s: 12, c: col })
+    };
+    return '<svg class="mx-fig lta__fig" viewBox="0 0 360 225" role="img" aria-label="Ilustración: ' + esc(HITOS.filter(function (h) { return h.g === k; })[0].t.replace(/<[^>]+>/g, '')) + '">' +
+      '<defs><marker id="lta-fl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="' + col + '"/></marker><marker id="lta-fl2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#1c7ed6"/></marker></defs>' + g[k] + '</svg>';
+  }
+  C.pagina('CIB1-U1-T01', function () {
+    var pista = $('#lta-pista'); if (!pista) return;
+    var det = $('#lta-det'), rango = $('#lta-rango'), bPlay = $('#lta-play'), eras = $('#lta-eras'), act = 0, timer = null;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    eras.innerHTML = Object.keys(ERAS).map(function (k) { return '<button type="button" class="lta__era" data-e="' + k + '" style="--ec:' + ERAS[k][1] + '"><i aria-hidden="true"></i>' + ERAS[k][0] + '</button>'; }).join('');
+    pista.innerHTML = '<div class="lta__riel">' + HITOS.map(function (h, i) { return '<button type="button" class="lta__hito" data-i="' + i + '" style="--ec:' + ERAS[h.e][1] + '" aria-pressed="false" aria-label="' + h.a + ': ' + esc(h.t.replace(/<[^>]+>/g, '')) + '"><span class="lta__punto" aria-hidden="true"></span><span class="lta__anio">' + h.a + '</span><span class="lta__mini">' + h.t.replace(/<[^>]+>/g, '').split(':')[0] + '</span></button>'; }).join('') + '</div>';
+    rango.max = HITOS.length - 1;
+    function ir(i, foco) {
+      act = (i + HITOS.length) % HITOS.length; var h = HITOS[act], col = ERAS[h.e][1];
+      $$('.lta__hito', pista).forEach(function (b, j) { b.classList.toggle('on', j === act); b.classList.toggle('pasado', j < act); b.setAttribute('aria-pressed', j === act ? 'true' : 'false'); });
+      $$('.lta__era', eras).forEach(function (b) { b.classList.toggle('on', b.dataset.e === h.e); });
+      $('.lta__riel', pista).style.setProperty('--avance', HITOS.length > 1 ? act / (HITOS.length - 1) : 0);
+      rango.value = act; rango.setAttribute('aria-valuetext', h.a);
+      det.style.setProperty('--ec', col);
+      det.innerHTML = '<article class="lta__card"><div class="lta__visual">' + ltaSVG(h.g, col) + '</div><div class="lta__texto"><p class="lta__epoca">' + ERAS[h.e][0] + ' · hito ' + (act + 1) + ' de ' + HITOS.length + '</p><h4><span>' + h.a + '</span> ' + h.t + '</h4><p>' + h.d + '</p><p class="lta__rel"><b>Relación con la cibernética:</b> ' + h.r + '</p><p class="cita mb-0">Fuente: <a href="' + h.f[0] + '" target="_blank" rel="noopener">' + h.f[1] + '</a></p></div></article>';
+      var lazo = $('#lta-lazo', det), pto = $('.lta-punto', det);
+      if (lazo && pto && !reduce) { pto.innerHTML = '<animateMotion dur="4s" repeatCount="indefinite"><mpath href="#lta-lazo"/></animateMotion>'; } else if (pto) { pto.setAttribute('cx', 220); pto.setAttribute('cy', 37); }
+      var b = $$('.lta__hito', pista)[act]; if (b) { try { b.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'center' }); } catch (e) { /* navegadores antiguos */ } if (foco) b.focus(); }
+    }
+    function parar() { if (timer) { clearInterval(timer); timer = null; } bPlay.setAttribute('aria-pressed', 'false'); bPlay.innerHTML = '<i class="bi bi-play-fill" aria-hidden="true"></i> Recorrer'; }
+    pista.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (b) { parar(); ir(+b.dataset.i); } });
+    pista.addEventListener('keydown', function (e) {
+      var m = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (m) { e.preventDefault(); parar(); ir(act + m, true); } else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); parar(); ir(e.key === 'Home' ? 0 : HITOS.length - 1, true); }
+    });
+    eras.addEventListener('click', function (e) { var b = e.target.closest('[data-e]'); if (!b) return; parar(); for (var i = 0; i < HITOS.length; i++) if (HITOS[i].e === b.dataset.e) { ir(i); break; } });
+    $('#lta-ant').addEventListener('click', function () { parar(); ir(act - 1); });
+    $('#lta-sig').addEventListener('click', function () { parar(); ir(act + 1); });
+    rango.addEventListener('input', function () { parar(); ir(+rango.value); });
+    bPlay.addEventListener('click', function () {
+      if (timer) { parar(); return; }
+      bPlay.setAttribute('aria-pressed', 'true'); bPlay.innerHTML = '<i class="bi bi-pause-fill" aria-hidden="true"></i> Pausa';
+      if (act === HITOS.length - 1) ir(0);
+      timer = setInterval(function () { if (act >= HITOS.length - 1) { parar(); return; } ir(act + 1); }, 4500);
+    });
+    ir(0);
+  });
   C.pagina('CIB1-U1-T01', function () {
     X.ejemplo({
       raiz: '#ej-caso', id: 'CIB1-U1-T01-caso', propuesta: { caso: 'termostato' },
@@ -28,9 +230,7 @@
           ['Transdisciplina', 'Lo estudian ' + c.disc.join(', ') + '… y el mismo ciclo «medir → comparar → corregir» sirve para todas: por eso la cibernética es <b>transdisciplinaria</b>.']
         ];
       },
-      dibujar: function (c, i, raiz) {
-        C.sistemaSVG($('svg', raiz), { id: 'caso', ambiente: c.amb, entradas: ['valor deseado', 'medición'], proceso: c.cmp.replace(/^el |^la |^los |^las /, ''), salidas: ['acción correctiva'], retro: 'se mide de nuevo' });
-      }
+      dibujar: function (c, i, raiz) { casoSVG($('svg', raiz), Object.keys(CASOS).filter(function (k) { return CASOS[k] === c; })[0], c, i); }
     });
     /* explorador de disciplinas */
     var DISC = ['Matemáticas', 'Ingeniería', 'Computación', 'Física', 'Biología', 'Medicina', 'Psicología', 'Sociología', 'Economía'];
@@ -90,15 +290,109 @@
     wiener: { n: 'Norbert Wiener', v: '1894–1964', pa: 'Estados Unidos', a: 1948, o: 'Matemático del MIT. En la Segunda Guerra Mundial trabajó con Julian Bigelow en un predictor para la artillería antiaérea, lo que lo llevó a estudiar la retroalimentación. En 1948 publicó <i>Cybernetics</i>.', r: 'Fundador de la disciplina y autor de su nombre.', f: 'https://mathshistory.st-andrews.ac.uk/Biographies/Wiener_Norbert/' }
   };
   var ORDEN = ['lovelace', 'turing', 'shannon', 'rosenblueth', 'bartik', 'booth', 'wiener'];
-  var CONEX = { 'rosenblueth|wiener': 'Coautores de «Behavior, Purpose and Teleology» (1943); Wiener dedicó <i>Cybernetics</i> a Rosenblueth.', 'shannon|wiener': 'Ambos publicaron en 1948 obras sobre información y comunicación y coincidieron en las conferencias Macy.',
-    'lovelace|turing': 'En «Computing Machinery and Intelligence» (1950) Turing discute la «objeción de Lady Lovelace»: que una máquina solo hace lo que se le ordena.', 'shannon|turing': 'Se conocieron en los Laboratorios Bell en 1943, durante la guerra, y conversaron sobre máquinas que piensan.',
-    'bartik|booth': 'Ambas programaron algunas de las primeras computadoras electrónicas (ENIAC y ARC) en la década de 1940.' };
+  /* Relaciones documentadas (punto 32). tipo: colab = trabajo conjunto o encuentro; cita = una obra cita o discute a la otra; par = trabajos paralelos.
+     Fuentes: Rosenblueth, Wiener y Bigelow (1943); Wiener (1948), introducción de Cybernetics; Shannon (1948), nota 4; Turing (1950), sección 6.6;
+     Wikipedia «Claude Shannon» (cita a Hodges, 1992). No se incluyen relaciones sin registro (p. ej., una visita de Wiener a Turing sin fecha verificable). */
+  var REL = [
+    { a: 'rosenblueth', b: 'wiener', tipo: 'colab', t: 'Fundadores de la cibernética', res: 'Coautores de «Behavior, Purpose and Teleology» (1943); en 1945 investigaron juntos en el Instituto Nacional de Cardiología y Wiener le dedicó <i>Cybernetics</i> (1948).',
+      cuando: [['1942', 'Rosenblueth expuso en Nueva York, en una reunión de la Fundación Josiah Macy, las ideas del artículo que preparaba con Wiener y Bigelow.'], ['1943', 'Publicaron con Julian Bigelow «Behavior, Purpose and Teleology»: la conducta con propósito se explica con retroalimentación negativa.'], ['1945', 'Wiener pasó unas diez semanas en México, invitado por Rosenblueth, en el Instituto Nacional de Cardiología; presentaron resultados en la reunión de la Sociedad Matemática Mexicana en Guadalajara.'], ['1948', 'Wiener publicó <i>Cybernetics</i>, dedicado «a Arturo Rosenblueth, por muchos años mi compañero en la ciencia».']],
+      qa: 'Aportó la fisiología: experimentos con músculo cardiaco y tejido nervioso, y la pregunta de cómo un organismo corrige su conducta.', qb: 'Aportó las matemáticas: modelos de conducción en medios y de redes aleatorias de fibras, que explicaban el aleteo y la fibrilación del corazón.',
+      inf: 'De esta colaboración nace la cibernética como ciencia del control y la comunicación en el animal y en la máquina. Wiener cuenta que el método estadístico de sus redes cardiacas fue extendido después a redes de neuronas por Walter Pitts.', f: [['https://www.jstor.org/stable/184878', 'Rosenblueth, Wiener y Bigelow (1943)'], ['https://archive.org/details/norbert-wiener-cybernetics', 'Wiener (1948), introducción']] },
+    { a: 'shannon', b: 'wiener', tipo: 'cita', t: 'Dos teorías de la información en 1948', res: 'En 1948 ambos publicaron una medida de la información y se reconocieron mutuamente: Shannon reconoció que la teoría de la comunicación debe mucho a Wiener; Wiener lo nombra en <i>Cybernetics</i>.',
+      cuando: [['1937', 'Shannon aplicó el álgebra de Boole a circuitos de conmutación en su tesis del MIT; Wiener la menciona en <i>Cybernetics</i>.'], ['1948', 'Shannon publicó «A Mathematical Theory of Communication»; en la nota 4 reconoce que la teoría de la comunicación debe a Wiener buena parte de su filosofía y su teoría básicas.'], ['1948', 'Wiener escribió que la idea de medir la información surgió al mismo tiempo con R. A. Fisher, con Shannon y con él mismo.']],
+      qa: 'Estudió cómo codificar y transmitir mensajes: midió la información en bits y la capacidad de un canal con ruido.', qb: 'Estudió el ruido y el filtrado de mensajes (predicción y filtrado de señales) desde la estadística.',
+      inf: 'La información se volvió una magnitud medible y un pilar de la cibernética; ambos participaron en las conferencias Macy, donde se discutían estas ideas.', f: [['https://doi.org/10.1002/j.1538-7305.1948.tb01338.x', 'Shannon (1948), nota 4'], ['https://archive.org/details/norbert-wiener-cybernetics', 'Wiener (1948), introducción'], ['https://en.wikipedia.org/wiki/Macy_conferences', 'Conferencias Macy']] },
+    { a: 'shannon', b: 'turing', tipo: 'colab', t: 'Un encuentro en los Laboratorios Bell', res: 'A principios de 1943 coincidieron durante unos dos meses en los Laboratorios Bell; Turing le mostró a Shannon su artículo de 1936 sobre la máquina universal.',
+      cuando: [['1936', 'Turing publicó «On Computable Numbers», donde define la máquina de Turing.'], ['1943', 'Turing visitó los Laboratorios Bell, en Estados Unidos, por un proyecto de cifrado de voz de la guerra. A la hora del té conversaba con Shannon sobre máquinas que piensan.']],
+      qa: 'Compartió su visión de la información y de los circuitos lógicos; las ideas de Turing complementaban las suyas.', qb: 'Explicó su modelo de máquina universal: una máquina que puede imitar a cualquier otra si recibe la descripción adecuada.',
+      inf: 'Ambos siguieron pensando en máquinas que razonan: Shannon describió en 1950 cómo programar una computadora para jugar ajedrez y en 1956 coorganizó el taller de Dartmouth, origen de la inteligencia artificial.', f: [['https://en.wikipedia.org/wiki/Claude_Shannon', 'Wikipedia «Claude Shannon» (cita a Hodges, 1992)']] },
+    { a: 'lovelace', b: 'turing', tipo: 'cita', t: 'Un diálogo a través de un siglo', res: 'En «Computing Machinery and Intelligence» (1950) Turing discute la «objeción de Lady Lovelace»: que una máquina solo hace lo que se le ordena.',
+      cuando: [['1843', 'En sus Notas sobre la Máquina Analítica, Lovelace escribió que la máquina no pretende originar nada: solo hace lo que sabemos ordenarle.'], ['1950', 'Turing dedicó una sección de su artículo a esa «objeción de Lady Lovelace» y respondió que las máquinas pueden sorprendernos.']],
+      qa: 'Describió un algoritmo para una máquina (la Nota G) y reflexionó sobre sus límites: la máquina sigue instrucciones.', qb: 'Propuso el «juego de imitación» y sostuvo que una máquina que aprende podría producir resultados que su programador no previó.',
+      inf: 'No se conocieron: Lovelace murió en 1852. Su pregunta sobre la creatividad de las máquinas sigue presente en los debates actuales sobre inteligencia artificial.', f: [['https://doi.org/10.1093/mind/LIX.236.433', 'Turing (1950), sección 6.6'], ['https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence', 'Wikipedia «Computing Machinery and Intelligence»']] },
+    { a: 'turing', b: 'wiener', tipo: 'cita', t: 'La máquina de Turing en <i>Cybernetics</i>', res: 'En <i>Cybernetics</i> (1948) Wiener cita el artículo de Turing de 1936 y lo llama quizá el primero en estudiar las posibilidades lógicas de la máquina como experimento intelectual.',
+      cuando: [['1936', 'Turing definió su máquina abstracta en «On Computable Numbers».'], ['1948', 'Wiener lo cita en la introducción de <i>Cybernetics</i> y menciona que Turing dirige el programa de computadoras del National Physical Laboratory, en Teddington.']],
+      qa: 'Dio el modelo matemático de cualquier cálculo mecánico y diseñó computadoras reales después de la guerra.', qb: 'Conectó las máquinas de calcular con el estudio del sistema nervioso, que es uno de los temas de la cibernética.',
+      inf: 'La obra de Turing quedó incorporada a la cibernética desde su libro fundador; en Gran Bretaña Turing participó en el Ratio Club, grupo dedicado a estas ideas.', f: [['https://archive.org/details/norbert-wiener-cybernetics', 'Wiener (1948), introducción'], ['https://doi.org/10.1112/plms/s2-42.1.230', 'Turing (1936)']] },
+    { a: 'bartik', b: 'booth', tipo: 'par', t: 'Trabajos paralelos: programar las primeras máquinas', res: 'Trabajos paralelos; no hay registro de colaboración. Ambas programaron algunas de las primeras computadoras electrónicas (ENIAC en Estados Unidos y ARC en Inglaterra) en la década de 1940.',
+      cuando: [['1945–1946', 'Bartik y otras cinco mujeres programaron la ENIAC, en Filadelfia, sin manuales.'], ['1947', 'Kathleen Booth describió en «Coding for A.R.C.», en Londres, el primer lenguaje ensamblador.']],
+      qa: 'Programó la ENIAC conectando cables e interruptores a partir de diagramas; después trabajó en BINAC y UNIVAC.', qb: 'Escribió instrucciones con abreviaturas en lugar de números binarios: el ensamblador.',
+      inf: 'Ninguna citó a la otra. Sus trabajos muestran que la programación nació a la vez en varios lugares y se convirtió en una profesión.', f: [['https://computerhistory.org/profile/jean-jennings-bartik/', 'Computer History Museum'], ['https://mathshistory.st-andrews.ac.uk/Biographies/Booth_Kathleen/', 'MacTutor «Kathleen Booth»']] }
+  ];
+  var CONEX = {}; REL.forEach(function (r) { CONEX[[r.a, r.b].sort().join('|')] = r.res; });
+  var RED_N = { lovelace: [95, 95], turing: [330, 80], shannon: [600, 95], wiener: [455, 270], rosenblueth: [615, 340], bartik: [105, 300], booth: [300, 345] };
+  var RED_C = { lovelace: '#7B3FA0', turing: '#1565C0', shannon: '#00838F', wiener: '#C62828', rosenblueth: '#2E7D32', bartik: '#C2410C', booth: '#AD1457' };
+  var RED_I = { lovelace: 'bi-gear-wide-connected', turing: 'bi-infinity', shannon: 'bi-broadcast', wiener: 'bi-arrow-repeat', rosenblueth: 'bi-heart-pulse', bartik: 'bi-plug', booth: 'bi-code-square' };
+  var RED_K = { lovelace: 'Primer algoritmo para una máquina (Nota G, 1843).', turing: 'Máquina de Turing (1936) y juego de imitación (1950).', shannon: 'Álgebra de Boole en circuitos (1937) e información en bits (1948).', wiener: 'Retroalimentación y <i>Cybernetics</i> (1948).', rosenblueth: 'Conducta con propósito (1943); primer director del Cinvestav.', bartik: 'Programadora original de la ENIAC (1945–1946).', booth: 'Primer lenguaje ensamblador (1947).' };
+  var RED_T = { colab: ['Trabajo conjunto o encuentro', '#1565C0'], cita: ['Una obra cita o discute a la otra', '#7B3FA0'], par: ['Trabajos paralelos, sin colaboración', '#94A3B8'] };
+  function iniciales(n) { var w = n.split(' '); return w[0][0] + w[w.length - 1][0]; }
+  function redLab() {
+    var svg = $('#red-svg'), chips = $('#red-chips'), info = $('#red-info'); if (!svg) return;
+    var gL = el('g', { class: 'red-lineas' }, svg), gN = el('g', { class: 'red-nodos' }, svg), lin = [], nod = {};
+    REL.forEach(function (r, i) {
+      var A = RED_N[r.a], B = RED_N[r.b], col = RED_T[r.tipo][1], mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2;
+      var g = el('g', { class: 'red-l red-l--' + r.tipo, tabindex: 0, role: 'button', 'aria-label': 'Relación ' + P[r.a].n + ' y ' + P[r.b].n + ': ' + RED_T[r.tipo][0] }, gL);
+      el('line', { x1: A[0], y1: A[1], x2: B[0], y2: B[1], class: 'red-l__hit' }, g);
+      el('line', { x1: A[0], y1: A[1], x2: B[0], y2: B[1], stroke: col, class: 'red-l__v' }, g);
+      el('circle', { cx: mx, cy: my, r: 13, fill: '#fff', stroke: col, 'stroke-width': 2 }, g);
+      el('text', { x: mx, y: my + 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 800, fill: col, text: String(i + 1) }, g);
+      g.addEventListener('click', function () { ver(i, true); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ver(i, true); } });
+      lin.push(g);
+    });
+    ORDEN.forEach(function (k) {
+      var p = RED_N[k], g = el('g', { class: 'red-n', tabindex: 0, role: 'button', 'aria-label': P[k].n + ', ' + P[k].a + '. Ver sus relaciones' }, gN);
+      el('circle', { cx: p[0], cy: p[1], r: 34, fill: RED_C[k], class: 'red-n__c' }, g);
+      el('text', { x: p[0], y: p[1] + 7, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800, fill: '#fff', text: iniciales(P[k].n) }, g);
+      el('text', { x: p[0], y: p[1] + 56, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#0f172a', class: 'red-n__t', text: P[k].n }, g);
+      el('text', { x: p[0], y: p[1] + 75, 'text-anchor': 'middle', 'font-size': 14, fill: '#475569', class: 'red-n__t', text: P[k].a + ' · ' + P[k].pa }, g);
+      g.addEventListener('click', function () { verPersona(k); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); verPersona(k); } });
+      nod[k] = g;
+    });
+    chips.innerHTML = REL.map(function (r, i) { return '<button type="button" class="chipx red-chip red-chip--' + r.tipo + '" data-r="' + i + '" aria-pressed="false"><b>' + (i + 1) + '</b> ' + P[r.a].n.split(' ').pop() + ' ↔ ' + P[r.b].n.split(' ').pop() + '</button>'; }).join('');
+    chips.addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (b) ver(+b.dataset.r, false); });
+    function marca(rs, ks) {
+      lin.forEach(function (g, i) { var on = rs.indexOf(i) >= 0; g.classList.toggle('on', on); g.classList.toggle('tenue', rs.length > 0 && !on); });
+      Object.keys(nod).forEach(function (k) { nod[k].classList.toggle('on', ks.indexOf(k) >= 0); nod[k].classList.toggle('tenue', ks.length > 0 && ks.indexOf(k) < 0); });
+      $$('[data-r]', chips).forEach(function (b) { var on = rs.length === 1 && rs[0] === +b.dataset.r; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    }
+    function ver(i) {
+      var r = REL[i], ti = RED_T[r.tipo]; marca([i], [r.a, r.b]);
+      info.innerHTML = '<article class="red-det red-det--' + r.tipo + '"><p class="red-det__tipo">' + ti[0] + '</p><h4>' + (i + 1) + '. ' + r.t + '</h4><p>' + r.res + '</p>' +
+        '<h5>¿Cuándo?</h5><ol class="red-cuando">' + r.cuando.map(function (c) { return '<li><b>' + c[0] + '</b> ' + c[1] + '</li>'; }).join('') + '</ol>' +
+        '<div class="red-quien"><div style="--pc:' + RED_C[r.a] + '"><h5>' + P[r.a].n + '</h5><p>' + r.qa + '</p></div><div style="--pc:' + RED_C[r.b] + '"><h5>' + P[r.b].n + '</h5><p>' + r.qb + '</p></div></div>' +
+        '<h5>Influencia posterior</h5><p>' + r.inf + '</p><p class="cita mb-0">Fuentes: ' + r.f.map(function (s) { return '<a href="' + s[0] + '" target="_blank" rel="noopener">' + s[1] + '</a>'; }).join(' · ') + '</p></article>';
+    }
+    function verPersona(k) {
+      var rs = []; REL.forEach(function (r, i) { if (r.a === k || r.b === k) rs.push(i); });
+      var ks = [k]; rs.forEach(function (i) { ks.push(REL[i].a, REL[i].b); }); marca(rs, ks);
+      info.innerHTML = '<article class="red-det"><p class="red-det__tipo">' + P[k].v + ' · ' + P[k].pa + '</p><h4>' + P[k].n + '</h4><p>' + RED_K[k] + '</p><h5>Relaciones documentadas (' + rs.length + ')</h5><ul class="red-lista">' +
+        rs.map(function (i) { var r = REL[i], o = r.a === k ? r.b : r.a; return '<li><button type="button" class="btn-lab btn-lab--sec" data-ir="' + i + '">' + (i + 1) + '. Con ' + P[o].n + ': ' + RED_T[r.tipo][0].toLowerCase() + '</button></li>'; }).join('') + '</ul></article>';
+    }
+    info.addEventListener('click', function (e) { var b = e.target.closest('[data-ir]'); if (b) { ver(+b.dataset.ir); var c = chips.querySelector('[data-r="' + b.dataset.ir + '"]'); if (c) c.focus(); } });
+    ver(0);
+    /* Tarjetas que giran */
+    var grid = $('#pc-grid'); if (!grid) return;
+    grid.innerHTML = ORDEN.map(function (k) {
+      var p = P[k], rs = REL.filter(function (r) { return r.a === k || r.b === k; });
+      return '<button type="button" class="pc-card" data-k="' + k + '" aria-pressed="false" style="--pc:' + RED_C[k] + '" aria-label="' + p.n + ': girar tarjeta">' +
+        '<span class="pc-cara pc-frente"><span class="pc-ico"><i class="bi ' + RED_I[k] + '" aria-hidden="true"></i></span><span class="pc-anio">' + p.a + '</span><span class="pc-nom">' + p.n + '</span><span class="pc-dat">' + p.v + ' · ' + p.pa + '</span><span class="pc-gira"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Girar</span></span>' +
+        '<span class="pc-cara pc-reves" aria-hidden="true"><span class="pc-nom">' + p.n + '</span><span class="pc-k">' + RED_K[k] + '</span><span class="pc-rel"><b>Relaciones:</b> ' + (rs.length ? rs.map(function (r) { return P[r.a === k ? r.b : r.a].n; }).join(', ') : 'ninguna documentada') + '</span><span class="pc-gira"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Volver</span></span></button>';
+    }).join('');
+    grid.addEventListener('click', function (e) {
+      var b = e.target.closest('.pc-card'); if (!b) return; var on = b.getAttribute('aria-pressed') !== 'true';
+      b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.classList.toggle('girada', on);
+      b.querySelector('.pc-frente').setAttribute('aria-hidden', on ? 'true' : 'false'); b.querySelector('.pc-reves').setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+  }
   function ficha(k) { var p = P[k]; return '<article class="tarjeta tarjeta--def persona"><h4>' + p.n + ' <small class="text-muted">(' + p.v + ', ' + p.pa + ')</small></h4><p><b>' + p.a + '.</b> ' + p.o + '</p><p class="mb-1"><b>Relación con la cibernética:</b> ' + p.r + '</p><p class="cita mb-0"><a href="' + p.f + '" target="_blank" rel="noopener">Fuente biográfica</a></p></article>'; }
   C.pagina('CIB1-U1-T02', function () {
     var lt = $('#ltiempo'), pe = $('#persona');
     lt.innerHTML = ORDEN.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="false"><span>' + P[k].a + '</span>' + P[k].n + '</button>'; }).join('');
     lt.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; $$('button', lt).forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); pe.innerHTML = ficha(b.dataset.k); });
     lt.querySelector('button').click();
+    redLab();
     X.ejemplo({
       raiz: '#ej-autor', id: 'CIB1-U1-T02-autor', propuesta: { quien: 'rosenblueth' },
       preparar: function (d) { return P[d.quien] || P.wiener; },
@@ -127,6 +421,73 @@
     banco([quien, cuando, g3]);
   });
 
+  /* ---- 1.3 · Diagrama del sistema con íconos según lo que se escribe ---- */
+  var SIS_IC = [
+    [/sol|luz|solar/, 'sol'], [/agua|lluvia|riego/, 'agua'], [/co2|co₂|di[oó]xido|carbono/, 'co2'], [/ox[ií]geno|o2|o₂|aire/, 'o2'],
+    [/energ|el[eé]ctric|corriente|bater/, 'rayo'], [/dato|teclado|mouse|rat[oó]n|informaci/, 'teclado'], [/pantalla|imagen|monitor|video/, 'monitor'],
+    [/calor|temperatura|fr[ií]o/, 'calor'], [/glucosa|az[uú]car|alimento|comida|nutrient/, 'glucosa'], [/egresad|graduad|titulad/, 'birrete'],
+    [/conocimiento|idea|aprendizaje/, 'foco'], [/libro|recurso|material|papel/, 'libro'], [/estudiante|alumn|docente|maestr|profesor|persona|usuari|famili|comunidad|gente|trabajador|cliente/, 'personas'],
+    [/dinero|pago|peso|venta|costo/, 'dinero'], [/suelo|tierra/, 'suelo'], [/basura|residuo|desecho/, 'basura'], [/sonido|m[uú]sica|ruido|voz/, 'sonido']
+  ];
+  var sisNorm = function (t) { return String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); };
+  function sisIcono(t) { var s = sisNorm(t); for (var k = 0; k < SIS_IC.length; k++) if (SIS_IC[k][0].test(s) || SIS_IC[k][0].test(String(t).toLowerCase())) return SIS_IC[k][1]; return null; }
+  function sisDibIcono(E, g, tipo, x, y, letra) {
+    var p = function (d, f, s, w) { return E('path', { d: d, fill: f || 'none', stroke: s || 'none', 'stroke-width': w || 2 }, g); };
+    switch (tipo) {
+      case 'sol': E('circle', { cx: x, cy: y, r: 9, fill: '#FDD835' }, g); for (var a = 0; a < 8; a++) { var an = a * Math.PI / 4; p('M' + (x + 12 * Math.cos(an)) + ' ' + (y + 12 * Math.sin(an)) + ' L' + (x + 17 * Math.cos(an)) + ' ' + (y + 17 * Math.sin(an)), null, '#F9A825', 2.5); } break;
+      case 'agua': p('M' + x + ' ' + (y - 14) + ' Q' + (x + 13) + ' ' + (y + 2) + ' ' + x + ' ' + (y + 12) + ' Q' + (x - 13) + ' ' + (y + 2) + ' ' + x + ' ' + (y - 14) + ' Z', '#29B6F6', '#0277BD', 1.5); break;
+      case 'co2': case 'o2': [[-8, 2, 9], [4, -4, 10], [10, 5, 8]].forEach(function (c) { E('circle', { cx: x + c[0], cy: y + c[1], r: c[2], fill: tipo === 'co2' ? '#CFD8DC' : '#E1F5FE', stroke: tipo === 'co2' ? '#607D8B' : '#4FC3F7' }, g); }); E('text', { x: x + 1, y: y + 6, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 800, fill: '#263238', text: tipo === 'co2' ? 'CO₂' : 'O₂' }, g); break;
+      case 'rayo': p('M' + (x + 3) + ' ' + (y - 15) + ' L' + (x - 8) + ' ' + (y + 2) + ' H' + x + ' L' + (x - 4) + ' ' + (y + 15) + ' L' + (x + 9) + ' ' + (y - 3) + ' H' + (x + 1) + ' Z', '#FDD835', '#F57F17', 1.5); break;
+      case 'teclado': E('rect', { x: x - 16, y: y - 9, width: 32, height: 18, rx: 3, fill: '#ECEFF1', stroke: '#455A64' }, g); for (var r = 0; r < 2; r++) for (var c = 0; c < 4; c++) E('rect', { x: x - 13 + c * 7, y: y - 6 + r * 7, width: 5, height: 4, fill: '#90A4AE' }, g); break;
+      case 'monitor': E('rect', { x: x - 16, y: y - 13, width: 32, height: 21, rx: 2, fill: '#1E293B' }, g); E('rect', { x: x - 13, y: y - 10, width: 26, height: 15, fill: '#64B5F6' }, g); p('M' + (x - 7) + ' ' + (y + 14) + ' H' + (x + 7) + ' M' + x + ' ' + (y + 8) + ' V' + (y + 14), null, '#455A64', 2.5); break;
+      case 'calor': for (var w = -1; w <= 1; w++) p('M' + (x + w * 8) + ' ' + (y + 12) + ' q-4 -6 0 -12 t0 -12', null, '#E64A19', 2.5); break;
+      case 'glucosa': E('polygon', { points: [0, 1, 2, 3, 4, 5].map(function (q) { var a = Math.PI / 3 * q; return (x + 12 * Math.cos(a)).toFixed(1) + ',' + (y + 12 * Math.sin(a)).toFixed(1); }).join(' '), fill: '#FFF59D', stroke: '#F57F17', 'stroke-width': 2 }, g); break;
+      case 'birrete': p('M' + (x - 16) + ' ' + (y - 3) + ' L' + x + ' ' + (y - 11) + ' L' + (x + 16) + ' ' + (y - 3) + ' L' + x + ' ' + (y + 5) + ' Z', '#263238'); p('M' + (x - 9) + ' ' + (y + 1) + ' V' + (y + 9) + ' Q' + x + ' ' + (y + 14) + ' ' + (x + 9) + ' ' + (y + 9) + ' V' + (y + 1), '#37474F'); p('M' + (x + 14) + ' ' + (y - 2) + ' V' + (y + 9), null, '#F9A825', 2); break;
+      case 'foco': E('circle', { cx: x, cy: y - 4, r: 10, fill: '#FFF59D', stroke: '#F9A825', 'stroke-width': 2 }, g); E('rect', { x: x - 5, y: y + 6, width: 10, height: 7, rx: 2, fill: '#90A4AE' }, g); break;
+      case 'libro': E('rect', { x: x - 15, y: y - 11, width: 14, height: 22, fill: '#5C6BC0' }, g); E('rect', { x: x + 1, y: y - 11, width: 14, height: 22, fill: '#7986CB' }, g); break;
+      case 'personas': [[-7, '#7B3FA0'], [7, '#1565C0']].forEach(function (q) { E('circle', { cx: x + q[0], cy: y - 7, r: 5, fill: q[1] }, g); p('M' + (x + q[0] - 8) + ' ' + (y + 12) + ' Q' + (x + q[0]) + ' ' + (y - 6) + ' ' + (x + q[0] + 8) + ' ' + (y + 12) + ' Z', q[1]); }); break;
+      case 'dinero': E('rect', { x: x - 16, y: y - 9, width: 32, height: 18, rx: 3, fill: '#A5D6A7', stroke: '#2E7D32' }, g); E('circle', { cx: x, cy: y, r: 5, fill: 'none', stroke: '#2E7D32', 'stroke-width': 2 }, g); break;
+      case 'suelo': E('rect', { x: x - 16, y: y - 4, width: 32, height: 14, fill: '#8D6E63' }, g); p('M' + (x - 16) + ' ' + (y - 4) + ' H' + (x + 16), null, '#66BB6A', 4); break;
+      case 'basura': E('rect', { x: x - 10, y: y - 8, width: 20, height: 20, rx: 2, fill: '#78909C' }, g); E('rect', { x: x - 13, y: y - 12, width: 26, height: 4, fill: '#546E7A' }, g); break;
+      case 'sonido': p('M' + (x - 12) + ' ' + (y - 5) + ' H' + (x - 6) + ' L' + x + ' ' + (y - 11) + ' V' + (y + 11) + ' L' + (x - 6) + ' ' + (y + 5) + ' H' + (x - 12) + ' Z', '#546E7A'); p('M' + (x + 5) + ' ' + (y - 6) + ' Q' + (x + 10) + ' ' + y + ' ' + (x + 5) + ' ' + (y + 6), null, '#546E7A', 2); break;
+      default: E('rect', { x: x - 14, y: y - 14, width: 28, height: 28, rx: 8, fill: '#E2E8F0', stroke: '#64748B' }, g); E('text', { x: x, y: y + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#334155', text: (letra || '?').charAt(0).toUpperCase() }, g);
+    }
+  }
+  function sisProcIcono(E, g, t, x, y, gira) {
+    var s = sisNorm(t);
+    if (/fotosintesis|hoja|planta|crec/.test(s)) { E('path', { d: 'M' + (x - 26) + ' ' + (y + 20) + ' Q' + (x - 30) + ' ' + (y - 28) + ' ' + (x + 24) + ' ' + (y - 24) + ' Q' + (x + 26) + ' ' + (y + 26) + ' ' + (x - 26) + ' ' + (y + 20) + ' Z', fill: '#66BB6A', stroke: '#2E7D32', 'stroke-width': 2 }, g); E('path', { d: 'M' + (x - 24) + ' ' + (y + 18) + ' L' + (x + 18) + ' ' + (y - 18), stroke: '#1B5E20', 'stroke-width': 2 }, g); return; }
+    if (/cpu|procesa|comput|calcul|program/.test(s)) { E('rect', { x: x - 22, y: y - 22, width: 44, height: 44, rx: 4, fill: '#37474F' }, g); E('rect', { x: x - 12, y: y - 12, width: 24, height: 24, fill: '#90A4AE' }, g); for (var k = -1; k <= 1; k++) ['M' + (x - 30) + ' ' + (y + k * 12) + ' h8', 'M' + (x + 22) + ' ' + (y + k * 12) + ' h8', 'M' + (x + k * 12) + ' ' + (y - 30) + ' v8', 'M' + (x + k * 12) + ' ' + (y + 22) + ' v8'].forEach(function (d) { E('path', { d: d, stroke: '#B0BEC5', 'stroke-width': 3 }, g); }); return; }
+    if (/ensenanza|aprendiz|clase|educa/.test(s)) { E('rect', { x: x - 30, y: y - 22, width: 60, height: 38, rx: 3, fill: '#2E7D32', stroke: '#6D4C41', 'stroke-width': 4 }, g); E('text', { x: x, y: y + 2, 'text-anchor': 'middle', 'font-size': 12, fill: '#fff', 'font-family': 'Comic Sans MS,cursive', text: 'a+b' }, g); return; }
+    var en = E('g', { class: gira ? 'tm-gira' : '', transform: 'translate(' + x + ' ' + y + ')' }, g);
+    for (var a = 0; a < 8; a++) E('rect', { x: -5, y: -28, width: 10, height: 12, rx: 2, fill: '#78909C', transform: 'rotate(' + a * 45 + ')' }, en);
+    E('circle', { r: 19, fill: '#90A4AE' }, en); E('circle', { r: 7, fill: '#ECEFF1' }, en);
+  }
+  function sisSVG(svg, d, i, partes) {
+    X.clear(svg);
+    var E = function (t, a, p) { return el(t, a, p || svg); }, ent = partes(d.ent).slice(0, 4), sal = partes(d.sal).slice(0, 4);
+    var paso = ['lim', 'ent', 'pro', 'sal', 'amb', 'ret', 'cla'][i] || 'todo', on = function (k) { return paso === 'todo' || paso === k || paso === 'cla'; }, cls = function (k) { return i >= 0 && !on(k) ? 'cs-off' : (i >= 0 && paso === k ? 'cs-on' : ''); };
+    var defs = E('defs', {}), mk = el('marker', { id: 'sis2-ar', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs); el('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#475569' }, mk);
+    var gA = E('g', { class: cls('amb'), style: '--cc:#00838F' }); E('rect', { x: 4, y: 4, width: 632, height: 292, rx: 18, fill: '#E0F2F1', stroke: '#00838F', 'stroke-width': paso === 'amb' ? 3 : 1.5, 'stroke-dasharray': '2 0' }, gA);
+    var ia = sisIcono(d.amb || ''); if (ia) sisDibIcono(E, gA, ia, 30, 28);
+    E('text', { x: ia ? 52 : 20, y: 32, 'font-size': 12.5, 'font-weight': 700, fill: '#00695C', text: 'Ambiente: ' + (d.amb || '—') }, gA);
+    var gL = E('g', { class: cls('lim'), style: '--cc:#7B3FA0' }); E('rect', { x: 200, y: 48, width: 240, height: 188, rx: 22, fill: '#fff', stroke: '#7B3FA0', 'stroke-width': paso === 'lim' ? 4 : 2.5, 'stroke-dasharray': '10 6', class: paso === 'lim' ? 'cir-flujo' : '' }, gL);
+    E('text', { x: 320, y: 70, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#4A148C', text: 'Sistema: ' + d.nombre }, gL);
+    var gP = E('g', { class: cls('pro'), style: '--cc:#7B3FA0' }); sisProcIcono(E, gP, d.pro, 320, 138, paso === 'pro' || paso === 'todo'); C.wrap(gP, 'Proceso: ' + d.pro, 320, 186, 30, 'sis-txt');
+    function lado(L, izq, k, col) {
+      var g = E('g', { class: cls(k), style: '--cc:' + col }), n = L.length || 1;
+      L.forEach(function (t, j) {
+        var y = 150 + (j - (n - 1) / 2) * 52, x = izq ? 40 : 600, tipo = sisIcono(t);
+        E('rect', { x: izq ? 12 : 456, y: y - 22, width: 172, height: 44, rx: 12, fill: '#fff', stroke: col, 'stroke-width': 2 }, g);
+        sisDibIcono(E, g, tipo, izq ? 36 : 480, y, t);
+        C.wrap(g, t, izq ? 112 : 556, y + (t.length > 16 ? -3 : 4), 16, 'sis-txt');
+        E('path', { d: izq ? 'M184 ' + y + ' C200 ' + y + ' 210 ' + 138 + ' 280 138' : 'M360 138 C430 138 440 ' + y + ' 456 ' + y, fill: 'none', stroke: col, 'stroke-width': 2.5, 'marker-end': 'url(#sis2-ar)', class: (paso === k || paso === 'todo') ? 'cir-flujo' : '' }, g);
+      });
+      E('text', { x: izq ? 98 : 542, y: 284, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 800, fill: col, text: izq ? 'Entradas' : 'Salidas' }, g);
+    }
+    lado(ent, true, 'ent', '#1565C0'); lado(sal, false, 'sal', '#EF6C00');
+    if (d.ret) { var gR = E('g', { class: cls('ret'), style: '--cc:#C62828' }); E('path', { d: 'M440 214 C430 305 220 305 210 217', fill: 'none', stroke: '#C62828', 'stroke-width': 2.5, 'stroke-dasharray': '7 5', 'marker-end': 'url(#sis2-ar)', class: paso === 'ret' || paso === 'todo' ? 'cir-flujo' : '' }, gR); var tr = 'Retroalimentación: ' + d.ret; E('text', { x: 320, y: 274, 'text-anchor': 'middle', 'font-size': 12.5, 'font-weight': 700, fill: '#B71C1C', stroke: '#fff', 'stroke-width': 5, 'paint-order': 'stroke', text: tr.length > 72 ? tr.slice(0, 71) + '…' : tr }, gR); }
+    if (paso === 'cla' || paso === 'todo') { E('rect', { x: 452, y: 14, width: 176, height: 26, rx: 13, fill: d.ori === 'natural' ? '#2E7D32' : '#455A64' }); E('text', { x: 540, y: 31, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#fff', text: (d.ori === 'natural' ? 'Natural' : 'Artificial') + ' · ' + (d.rel === 'cerrado' ? 'cerrado' : 'abierto') }); }
+  }
   /* ================= 1.3 Sistemas ================= */
   C.pagina('CIB1-U1-T03', function () {
     var partes = function (s) { return String(s || '').split(',').map(function (x) { return x.trim(); }).filter(Boolean); };
@@ -140,7 +501,7 @@
           ['Ambiente', esc(d.amb || '—') + '.'], ['Retroalimentación', d.ret ? esc(d.ret) + '.' : 'No se declaró retroalimentación.'],
           ['Clasificación', 'Por su origen es <b>' + d.ori + '</b>; por su relación con el ambiente es <b>' + d.rel + '</b>' + (d.rel === 'cerrado' && e.length > 1 ? '. Revisa: declaraste varias entradas, lo que indica un sistema abierto.' : '.')]];
       },
-      dibujar: function (d, i, raiz) { C.sistemaSVG($('svg', raiz), { id: 'sis', ambiente: d.amb, entradas: partes(d.ent), proceso: d.pro, salidas: partes(d.sal), retro: d.ret }); }
+      dibujar: function (d, i, raiz) { sisSVG($('svg', raiz), d, i, partes); }
     });
     var LS = [['Un bosque', 'natural', 'abierto'], ['Una célula', 'natural', 'abierto'], ['Un refrigerador', 'artificial', 'abierto'], ['Una computadora', 'artificial', 'abierto'], ['Un termo bien sellado (aproximación)', 'artificial', 'cerrado'], ['Un lago', 'natural', 'abierto'], ['Una escuela', 'artificial', 'abierto'], ['El universo (no tiene ambiente exterior)', 'natural', 'cerrado']];
     var box = $('#clasif');
@@ -175,7 +536,149 @@
     }
     return { A: A, C: Cc, filas: filas, r: r };
   }
+  /* ---- 1.4 · Máquinas y luz eléctrica: lazo abierto y cerrado ---- */
+  function maqLab() {
+    if (!$('#lab-maq')) return;
+    var T = Util.reduceMotion ? 250 : 750;
+    $$('[data-maq]').forEach(function (b) { b.addEventListener('click', function () { $$('[data-maq]').forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); $('#maq-' + x.dataset.maq).hidden = !on; }); }); });
+    var fila = function (tabla, k) { $$('tr[data-fila]', tabla).forEach(function (r) { r.classList.toggle('on', r.dataset.fila === k); }); };
+    /* ===== Máquina expendedora ===== */
+    var sv = $('#vend-svg'), modo = 'abierto', ocupado = false, E = function (t, a, p) { return el(t, a, p || sv); };
+    X.clear(sv);
+    E('rect', { x: 110, y: 12, width: 420, height: 376, rx: 16, fill: '#5D4037', stroke: '#3E2723', 'stroke-width': 3 });
+    E('rect', { x: 130, y: 32, width: 285, height: 250, rx: 8, fill: '#E3F2FD', stroke: '#90A4AE', 'stroke-width': 2 });
+    var filas = ['A', 'B', 'C'], cols = [1, 2], prodCol = { A: ['#8D6E63', '#D84315'], B: ['#6D4C41', '#4E342E'], C: ['#AD1457', '#F9A825'] }, prod = null, motor = null, espiral = null;
+    filas.forEach(function (fr, i) {
+      var y = 100 + i * 75;
+      E('rect', { x: 132, y: y, width: 281, height: 6, fill: '#B0BEC5' });
+      cols.forEach(function (c, j) {
+        var x0 = 145 + j * 138, g = E('g', {});
+        var es = E('g', { class: 'vend-espiral' }, g);
+        for (var k = 0; k < 5; k++) E('ellipse', { cx: x0 + 12 + k * 24, cy: y - 22, rx: 9, ry: 20, fill: 'none', stroke: '#78909C', 'stroke-width': 2.2 }, es);
+        var p = E('g', { class: 'vend-prod' }, g);
+        E('rect', { x: x0 + 34, y: y - 36, width: 58, height: 32, rx: 4, fill: prodCol[fr][j], stroke: '#3E2723' }, p);
+        E('text', { x: x0 + 63, y: y - 15, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#fff', text: 'choco' }, p);
+        E('text', { x: x0 + 63, y: y + 20, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#37474F', text: fr + c }, g);
+        if (fr === 'B' && c === 2) { prod = p; espiral = es; motor = E('g', { class: 'vend-motor', transform: 'translate(' + (x0 + 128) + ' ' + (y - 22) + ')' }); E('circle', { r: 9, fill: '#546E7A' }, motor); for (var d = 0; d < 6; d++) E('rect', { x: -2, y: -13, width: 4, height: 6, fill: '#546E7A', transform: 'rotate(' + d * 60 + ')' }, motor); E('circle', { r: 3, fill: '#CFD8DC' }, motor); }
+      });
+    });
+    /* bandeja de entrega y sensor infrarrojo */
+    E('rect', { x: 130, y: 300, width: 285, height: 72, rx: 8, fill: '#263238' });
+    E('text', { x: 272, y: 366, 'text-anchor': 'middle', 'font-size': 12, fill: '#B0BEC5', text: 'bandeja de entrega' });
+    var emisor = E('rect', { x: 132, y: 284, width: 14, height: 12, rx: 2, fill: '#C62828' }), recep = E('rect', { x: 399, y: 284, width: 14, height: 12, rx: 2, fill: '#C62828' });
+    var haz = E('path', { d: 'M146 290 H399', stroke: '#EF5350', 'stroke-width': 2.5, 'stroke-dasharray': '6 4' });
+    var hazT = E('text', { x: 272, y: 318, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#C62828', text: '' });
+    /* panel: pantalla, teclado, ranura y devolución */
+    E('rect', { x: 428, y: 32, width: 88, height: 46, rx: 6, fill: '#0F172A' });
+    var pant = E('text', { x: 472, y: 60, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#A5D6A7', 'font-family': 'Consolas,monospace', text: 'Elige' });
+    for (var r = 0; r < 4; r++) for (var c2 = 0; c2 < 3; c2++) E('rect', { x: 436 + c2 * 26, y: 92 + r * 22, width: 20, height: 16, rx: 3, fill: '#CFD8DC' });
+    E('rect', { x: 452, y: 196, width: 40, height: 8, rx: 4, fill: '#212121' }); E('text', { x: 472, y: 220, 'text-anchor': 'middle', 'font-size': 10, fill: '#D7CCC8', text: 'monedas' });
+    E('rect', { x: 440, y: 318, width: 64, height: 34, rx: 6, fill: '#212121' }); E('text', { x: 472, y: 368, 'text-anchor': 'middle', 'font-size': 10, fill: '#D7CCC8', text: 'devolución' });
+    var moneda = E('circle', { cx: 472, cy: 200, r: 9, fill: '#FFD54F', stroke: '#F57F17', 'stroke-width': 2, class: 'vend-moneda', opacity: 0 });
+    var msgV = $('#vend-msg');
+    function ponModo(m) { modo = m; $$('[data-modo]').forEach(function (b) { var on = b.dataset.modo === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); var cs = m === 'cerrado'; [emisor, recep].forEach(function (x) { x.setAttribute('fill', cs ? '#C62828' : '#90A4AE'); }); haz.style.display = cs ? '' : 'none'; hazT.textContent = cs ? 'sensor infrarrojo de caída' : 'sin sensor'; hazT.setAttribute('fill', cs ? '#FF8A80' : '#90A4AE'); fila($('#maq-vend'), m); reinicia(); }
+    function reinicia() { prod.style.transform = ''; prod.style.opacity = 1; moneda.setAttribute('opacity', 0); moneda.style.transform = ''; pant.textContent = 'Elige'; sv.classList.remove('vend-gira'); haz.setAttribute('stroke', '#EF5350'); }
+    $$('[data-modo]').forEach(function (b) { b.addEventListener('click', function () { if (!ocupado) ponModo(b.dataset.modo); }); });
+    var espera = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+    $('#vend-comprar').addEventListener('click', function () {
+      if (ocupado) return; ocupado = true; reinicia(); var pert = +$('#vend-pert').value, cerr = modo === 'cerrado', intento = 0, cae = false, log = [];
+      var btn = $('#vend-comprar'); btn.disabled = true;
+      moneda.setAttribute('opacity', 1); moneda.style.transform = 'translateY(-30px)';
+      espera(10).then(function () { moneda.style.transform = 'translateY(0)'; pant.textContent = '15 ✓ B2'; return espera(T); })
+        .then(function vuelta() {
+          intento++; moneda.setAttribute('opacity', 0); pant.textContent = 'Girando ' + intento; sv.classList.add('vend-gira');
+          cae = pert === 0 || (pert === 1 && intento >= 2);
+          prod.style.transform = 'translate(0px, 0px) rotate(' + (cae ? 0 : 0) + 'deg)';
+          return espera(T).then(function () {
+            sv.classList.remove('vend-gira');
+            if (cae) { prod.style.transform = 'translate(-10px, 170px) rotate(-8deg)'; return espera(T * 0.6).then(function () { if (cerr) { haz.setAttribute('stroke', '#FFEB3B'); pant.textContent = 'Entregado ✓'; log.push('El haz infrarrojo se interrumpió: <b>caída detectada</b>.'); } else pant.textContent = 'Gracias'; }); }
+            prod.style.transform = 'translate(6px, 6px) rotate(16deg)';
+            if (!cerr) { pant.textContent = 'Gracias'; return; }
+            log.push('Vuelta ' + intento + ': el sensor <b>no</b> detectó caída (error = se esperaba un producto y no cayó).');
+            if (intento < 3) { pant.textContent = 'Reintento…'; return espera(T).then(vuelta); }
+            pant.textContent = 'Devolviendo'; moneda.setAttribute('opacity', 1); moneda.style.transform = 'translateY(128px)'; log.push('Tras 3 vueltas sin caída, <b>corrige</b> devolviendo los 15 pesos.');
+          });
+        })
+        .then(function () {
+          var t;
+          if (!cerr) t = cae ? '<b>Lazo abierto:</b> el chocolate cayó, pero la máquina no lo comprobó; solo dio la vuelta programada.' : '<b>Lazo abierto:</b> el chocolate se atoró y la máquina dice «Gracias». No mide la salida, así que no se entera del error ni lo corrige: perdiste 15 pesos.';
+          else t = '<b>Lazo cerrado:</b> ' + log.join(' ') + (cae && intento > 1 ? ' La vuelta extra corrigió la perturbación.' : '');
+          msgV.innerHTML = t; ocupado = false; btn.disabled = false;
+        });
+    });
+    ponModo('abierto'); msgV.innerHTML = 'Elige el tipo de máquina y una perturbación; luego paga y pide el chocolate B2.';
+    /* ===== Red eléctrica de la casa ===== */
+    var cs = $('#casa-svg'), F = function (t, a, p) { return el(t, a, p || cs); }, V = 127, IN = 15;
+    var AP = [['refri', 'Refrigerador', 200, 1], ['micro', 'Microondas', 1200, 0], ['licua', 'Licuadora', 400, 0], ['plancha', 'Plancha', 1000, 0], ['horno', 'Horno eléctrico', 1500, 0]];
+    var on = {}, disparado = false, apag = false, luz = 70, tSob = null;
+    AP.forEach(function (a) { on[a[0]] = !!a[3]; });
+    $('#casa-ap').innerHTML = AP.map(function (a) { return '<button type="button" class="sw' + (on[a[0]] ? ' on' : '') + '" data-ap="' + a[0] + '" aria-pressed="' + (on[a[0]] ? 'true' : 'false') + '">' + a[1] + ' ' + a[2] + ' W</button>'; }).join('');
+    X.clear(cs);
+    var cielo = F('rect', { x: 0, y: 0, width: 640, height: 400, fill: '#BBDEFB' });
+    var astro = F('circle', { cx: 85, cy: 40, r: 18, fill: '#FDD835' });
+    F('rect', { x: 0, y: 380, width: 640, height: 20, fill: '#8D6E63' });
+    F('path', { d: 'M100 130 L330 30 L560 130 Z', fill: '#B71C1C', stroke: '#7F0000', 'stroke-width': 2 });
+    F('rect', { x: 110, y: 130, width: 440, height: 250, fill: '#FFF8E1', stroke: '#6D4C41', 'stroke-width': 3 });
+    F('path', { d: 'M290 130 V380 M110 250 H290', stroke: '#BCAAA4', 'stroke-width': 3 });
+    F('text', { x: 200, y: 150, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#6D4C41', text: 'Sala' });
+    F('text', { x: 420, y: 150, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#6D4C41', text: 'Cocina (circuito de 15 A)' });
+    /* acometida, medidor y centro de carga */
+    F('path', { d: 'M20 60 L60 200', stroke: '#212121', 'stroke-width': 2 }); F('rect', { x: 44, y: 196, width: 40, height: 50, rx: 18, fill: '#ECEFF1', stroke: '#455A64', 'stroke-width': 2 }); F('text', { x: 64, y: 226, 'text-anchor': 'middle', 'font-size': 10, fill: '#263238', text: 'kWh' }); var medT = F('text', { x: 64, y: 262, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, text: 'medidor' });
+    F('path', { d: 'M84 221 H122', stroke: '#424242', 'stroke-width': 3 });
+    F('rect', { x: 122, y: 262, width: 86, height: 108, rx: 6, fill: '#CFD8DC', stroke: '#455A64', 'stroke-width': 2 });
+    F('text', { x: 165, y: 278, 'text-anchor': 'middle', 'font-size': 10, 'font-weight': 700, fill: '#263238', text: 'centro de carga' });
+    F('rect', { x: 132, y: 286, width: 30, height: 44, rx: 4, fill: '#fff', stroke: '#455A64' }); F('text', { x: 147, y: 344, 'text-anchor': 'middle', 'font-size': 9, fill: '#263238', text: 'sala' });
+    F('rect', { x: 142, y: 290, width: 10, height: 16, fill: '#2E7D32' });
+    F('rect', { x: 168, y: 286, width: 30, height: 44, rx: 4, fill: '#fff', stroke: '#455A64' }); F('text', { x: 183, y: 344, 'text-anchor': 'middle', 'font-size': 9, fill: '#263238', text: 'cocina 15 A' });
+    var palanca = F('rect', { x: 178, y: 290, width: 10, height: 16, fill: '#2E7D32' });
+    F('path', { d: 'M122 221 V262', stroke: '#424242', 'stroke-width': 3 });
+    var barra = F('rect', { x: 132, y: 352, width: 0, height: 9, fill: '#2E7D32' }); F('rect', { x: 132, y: 352, width: 66, height: 9, fill: 'none', stroke: '#455A64' });
+    var lecI = F('text', { x: 165, y: 392, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#0F172A', text: '' });
+    /* cables */
+    var wCoc = F('path', { d: 'M198 296 H300 V360 H540', stroke: '#90A4AE', 'stroke-width': 3, fill: 'none' });
+    var wSala = F('path', { d: 'M162 296 V240 H200 V170', stroke: '#90A4AE', 'stroke-width': 3, fill: 'none' });
+    var wPat = F('path', { d: 'M150 286 V136 H600 V146', stroke: '#90A4AE', 'stroke-width': 3, fill: 'none' });
+    /* sala: foco y apagador */
+    var halo = F('circle', { cx: 200, cy: 185, r: 36, fill: '#FFF59D', opacity: 0 }), foco = F('circle', { cx: 200, cy: 185, r: 11, fill: '#ECEFF1', stroke: '#616161', 'stroke-width': 1.5 });
+    F('rect', { x: 236, y: 196, width: 18, height: 28, rx: 3, fill: '#fff', stroke: '#616161' }); var tecla = F('rect', { x: 241, y: 200, width: 8, height: 10, fill: '#616161' });
+    F('text', { x: 245, y: 238, 'text-anchor': 'middle', 'font-size': 10, fill: '#37474F', text: 'apagador' });
+    /* patio: lámpara con fotocelda */
+    F('rect', { x: 597, y: 146, width: 6, height: 234, fill: '#455A64' }); var haloP = F('path', { d: 'M600 156 L570 300 H630 Z', fill: '#FFF59D', opacity: 0 }); var lamp = F('rect', { x: 588, y: 140, width: 24, height: 14, rx: 4, fill: '#ECEFF1', stroke: '#455A64' });
+    F('circle', { cx: 600, cy: 134, r: 5, fill: '#7E57C2' });
+    var exts = [F('text', { x: 600, y: 120, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, text: 'fotocelda' }), F('text', { x: 600, y: 330, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, text: 'patio' })];
+    /* cocina: aparatos */
+    var cajas = {};
+    AP.forEach(function (a, i) { var x = 305 + (i % 3) * 82, y = 170 + Math.floor(i / 3) * 84; F('path', { d: 'M' + (x + 36) + ' ' + (y + 62) + ' V360', stroke: '#B0BEC5', 'stroke-width': 2 }); cajas[a[0]] = F('rect', { x: x, y: y, width: 72, height: 62, rx: 8, fill: '#ECEFF1', stroke: '#607D8B', 'stroke-width': 2 }); F('text', { x: x + 36, y: y + 26, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#263238', text: a[1].replace(' eléctrico', '') }); F('text', { x: x + 36, y: y + 44, 'text-anchor': 'middle', 'font-size': 10.5, fill: '#455A64', text: a[2] + ' W' }); });
+    var msgC = $('#casa-msg');
+    function corriente() { return AP.reduce(function (s, a) { return s + (on[a[0]] ? a[2] : 0); }, 0) / V; }
+    function pinta() {
+      var I = disparado ? 0 : corriente(), Ireal = corriente(), noche = luz < 30, enc = function (p, c) { p.setAttribute('stroke', c ? '#F9A825' : '#90A4AE'); p.classList.toggle('cir-flujo', !!c); };
+      cielo.setAttribute('fill', 'hsl(210,' + (40 + luz * 0.4) + '%,' + (18 + luz * 0.62) + '%)'); astro.setAttribute('fill', luz < 30 ? '#ECEFF1' : '#FDD835'); astro.setAttribute('cy', 40 + (100 - luz) * 0.5);
+      exts.concat([medT]).forEach(function (t) { t.setAttribute('fill', luz < 50 ? '#FFFFFF' : '#1E293B'); });
+      AP.forEach(function (a) { cajas[a[0]].setAttribute('fill', on[a[0]] && !disparado ? '#FFF59D' : '#ECEFF1'); cajas[a[0]].setAttribute('stroke', on[a[0]] ? (disparado ? '#C62828' : '#F9A825') : '#607D8B'); });
+      enc(wCoc, I > 0); enc(wSala, apag); enc(wPat, noche);
+      halo.setAttribute('opacity', apag ? .8 : 0); foco.setAttribute('fill', apag ? '#FFEB3B' : '#ECEFF1'); tecla.setAttribute('y', apag ? 200 : 210);
+      haloP.setAttribute('opacity', noche ? .75 : 0); lamp.setAttribute('fill', noche ? '#FFEB3B' : '#ECEFF1');
+      palanca.setAttribute('y', disparado ? 310 : 290); palanca.setAttribute('fill', disparado ? '#C62828' : '#2E7D32');
+      barra.setAttribute('width', Math.min(66, 66 * Ireal / IN / 1.5)); barra.setAttribute('fill', Ireal > IN ? '#C62828' : Ireal > 0.8 * IN ? '#F9A825' : '#2E7D32');
+      lecI.textContent = disparado ? 'cocina: 0 A (disparado)' : 'I = ' + Ireal.toFixed(1) + ' A / 15 A';
+      $$('[data-ap]').forEach(function (b) { var o = on[b.dataset.ap]; b.classList.toggle('on', o); b.setAttribute('aria-pressed', o ? 'true' : 'false'); });
+      $('#casa-apag').classList.toggle('on', apag); $('#casa-apag').setAttribute('aria-pressed', apag ? 'true' : 'false');
+    }
+    function revisa() {
+      clearTimeout(tSob); var I = corriente();
+      if (disparado) return;
+      if (I > IN) { msgC.innerHTML = '<b>Sobrecarga:</b> ' + I.toFixed(1) + ' A &gt; 15 A. El interruptor termomagnético <b>mide</b> la corriente y la <b>compara</b> con 15 A; su bimetal se calienta…'; fila($('#maq-casa'), 'term');
+        tSob = setTimeout(function () { disparado = true; pinta(); msgC.innerHTML = '<b>¡Se botó el interruptor!</b> Midió ' + I.toFixed(1) + ' A, mayor que 15 A, y <b>corrigió</b> abriendo el circuito de la cocina: protege los cables de sobrecalentarse. Apaga aparatos y súbelo de nuevo.'; }, Util.reduceMotion ? 300 : 1500); }
+    }
+    $('#casa-ap').addEventListener('click', function (e) { var b = e.target.closest('[data-ap]'); if (!b) return; on[b.dataset.ap] = !on[b.dataset.ap]; var I = corriente(); msgC.innerHTML = 'Corriente del circuito de la cocina: ' + M('I=\\dfrac{P}{V}=\\dfrac{' + Math.round(I * V) + '\\text{ W}}{127\\text{ V}}\\approx ' + I.toFixed(1) + '\\text{ A}') + (disparado ? ' (el interruptor está abajo: no llega corriente).' : '.'); Util.tex(msgC); fila($('#maq-casa'), 'term'); pinta(); revisa(); });
+    $('#casa-reset').addEventListener('click', function () { disparado = false; pinta(); msgC.innerHTML = 'Subiste el interruptor. ' + (corriente() > IN ? 'Pero la carga sigue siendo mayor que 15 A…' : 'La carga es de ' + corriente().toFixed(1) + ' A: dentro del límite.'); revisa(); });
+    $('#casa-apag').addEventListener('click', function () { apag = !apag; pinta(); fila($('#maq-casa'), 'apag'); msgC.innerHTML = '<b>Lazo abierto:</b> el foco ' + (apag ? 'enciende' : 'se apaga') + ' porque tú lo ordenaste. El apagador no mide si ya hay luz' + (luz >= 30 && apag ? ': ahora mismo es de día y el foco gasta energía sin necesidad.' : '.'); });
+    $('#casa-luz').addEventListener('input', function (e) { var ant = luz < 30; luz = +e.target.value; $('#casa-luz-v').textContent = luz; pinta(); fila($('#maq-casa'), 'foto'); msgC.innerHTML = '<b>Lazo cerrado:</b> la fotocelda mide ' + luz + ' % de luz y lo compara con el umbral de 30 %: la lámpara del patio está ' + (luz < 30 ? '<b>encendida</b>' : '<b>apagada</b>') + '.' + ((luz < 30) !== ant ? ' ¡Cambió sola, sin que nadie la tocara!' : ''); });
+    pinta(); msgC.innerHTML = 'Enciende aparatos de la cocina, usa el apagador de la sala o mueve la luz del día.';
+  }
   C.pagina('CIB1-U1-T04', function () {
+    maqLab();
     var svg = $('#lazo-svg'), msg = $('#lazo-msg');
     function lazo(tipo) {
       X.clear(svg); var defs = el('defs', {}, svg), mk = el('marker', { id: 'lz', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs); el('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#475569' }, mk);
@@ -227,10 +730,47 @@
   });
 
   /* ================= 1.5 Sustentabilidad ================= */
-  var CICLOS = {
-    R: { n: ['Temperatura ambiente', 'Uso de aire acondicionado', 'Consumo de electricidad', 'Emisiones de CO₂ (si la electricidad viene de combustibles fósiles)', 'Calentamiento'], s: ['+', '+', '+', '+', '+'], t: 'Ciclo de <b>refuerzo</b>: más calor → más aire acondicionado → más electricidad → más emisiones → más calentamiento. Cada cambio empuja en el mismo sentido.' },
-    B: { n: ['Residuos generados', 'Basura visible e inundaciones', 'Conciencia y separación de residuos', 'Reciclaje y compostaje'], s: ['+', '+', '+', '−'], t: 'Ciclo de <b>balance</b>: más residuos → problemas visibles → más conciencia → más reciclaje, que <b>reduce</b> los residuos. El signo − cierra el ciclo y lo estabiliza.' }
+  /* Diagrama de ciclos causales (Sterman, 2000, cap. 5): polaridad +/−, ciclos R y B, retraso || */
+  var CLD = {
+    N: { T: [380, 52, 'Temperatura'], AC: [615, 150, 'Uso de aire acondicionado'], P: [660, 285, 'Gasto en el recibo de luz'], E: [500, 385, 'Consumo de electricidad'], G: [250, 385, 'Emisiones de gases de efecto invernadero'], C: [115, 200, 'Conciencia del riesgo climático'], M: [340, 250, 'Medidas de mitigación (ahorro, energía limpia)'] },
+    A: { 'T-AC': ['+', 540, 70], 'AC-E': ['+', 590, 300], 'E-G': ['+', 375, 432], 'G-T': ['+', 228, 170, 1], 'T-C': ['+', 160, 70], 'C-M': ['+', 220, 268], 'M-G': ['−', 330, 330], 'E-P': ['+', 640, 385], 'P-AC': ['−', 700, 210] },
+    L: { R: { n: ['T', 'AC', 'E', 'G'], c: '#C62828', x: 470, y: 262, t: 'refuerzo' }, B1: { n: ['T', 'C', 'M', 'G'], c: '#2E7D32', x: 205, y: 300, t: 'balance' }, B2: { n: ['AC', 'E', 'P'], c: '#1565C0', x: 588, y: 262, t: 'balance' } },
+    V: { T: ['la temperatura', 'sube', 'baja'], AC: ['el uso de aire acondicionado', 'aumenta', 'disminuye'], P: ['el gasto en el recibo de luz', 'aumenta', 'disminuye'], E: ['el consumo de electricidad', 'aumenta', 'disminuye'], G: ['las emisiones de gases de efecto invernadero', 'aumentan', 'disminuyen'], C: ['la conciencia del riesgo climático', 'aumenta', 'disminuye'], M: ['las medidas de mitigación', 'aumentan', 'disminuyen'] },
+    POR: { 'T-AC': 'con más calor se enciende más el aire acondicionado', 'AC-E': 'los equipos consumen energía eléctrica', 'E-G': 'si la electricidad se genera con combustibles fósiles, se emite más CO₂', 'G-T': 'más gases de efecto invernadero retienen más calor; el efecto tarda años (retraso ||)', 'T-C': 'las olas de calor hacen visible el problema', 'C-M': 'la población y los gobiernos adoptan ahorro y energía limpia', 'M-G': 'las medidas reducen las emisiones: sentido opuesto', 'E-P': 'se paga por la energía consumida', 'P-AC': 'un recibo alto lleva a las familias a usar menos el aire acondicionado: sentido opuesto' }
   };
+  function cldBez(a, c, b, t) { var u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; }
+  function cldDentro(p, n) { return Math.abs(p[0] - n[0]) < 92 && Math.abs(p[1] - n[1]) < 30; }
+  function cldDibuja(svg, k, paso) {
+    X.clear(svg);
+    var lp = CLD.L[k], defs = el('defs', {}, svg), sid = svg.id || 'cld';
+    [['g', '#94A3B8'], ['on', lp.c]].forEach(function (m) { var mk = el('marker', { id: sid + '-ar-' + m[0], viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs); el('path', { d: 'M0 0 L10 5 L0 10 z', fill: m[1] }, mk); });
+    var aristas = lp.n.map(function (n, i) { return n + '-' + lp.n[(i + 1) % lp.n.length]; });
+    var dir = {}; dir[lp.n[0]] = 1;
+    for (var j = 0; j < Math.min(paso, aristas.length); j++) { var ar = aristas[j].split('-'), sg = CLD.A[aristas[j]][0] === '+' ? 1 : -1, nd = dir[ar[0]] * sg; if (j === aristas.length - 1) dir.__fin = nd; else dir[ar[1]] = nd; }
+    var gA = el('g', {}, svg), gN = el('g', {}, svg), gP = el('g', {}, svg);
+    Object.keys(CLD.A).forEach(function (key) {
+      var a = CLD.A[key], ns = key.split('-'), A = CLD.N[ns[0]], B = CLD.N[ns[1]], c = [a[1], a[2]], pts = [];
+      for (var i = 0; i <= 80; i++) { var p = cldBez(A, c, B, i / 80); if (!cldDentro(p, A) && !cldDentro(p, B)) pts.push(p); }
+      var d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L'), idx = aristas.indexOf(key), en = idx >= 0, hecho = en && idx < paso, act = en && idx === paso - 1;
+      el('path', { d: d, fill: 'none', stroke: en ? lp.c : '#CBD5E1', 'stroke-width': act ? 4.5 : en ? 3 : 2, opacity: en ? (hecho || paso === 0 ? 1 : .55) : 1, 'marker-end': 'url(#' + sid + '-ar-' + (en ? 'on' : 'g') + ')' }, gA);
+      var iq = Math.floor(pts.length * 0.78), q = pts[iq], q2 = pts[iq - 2] || q, dx = q[0] - q2[0], dy = q[1] - q2[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L;
+      el('circle', { cx: q[0] + nx * 14, cy: q[1] + ny * 14, r: 11, fill: '#fff', stroke: a[0] === '+' ? '#1565C0' : '#C62828', 'stroke-width': 1.5 }, gA);
+      el('text', { x: q[0] + nx * 14, y: q[1] + ny * 14 + 5.5, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: a[0] === '+' ? '#1565C0' : '#C62828', text: a[0] }, gA);
+      if (a[3]) { var im = Math.floor(pts.length / 2), m = pts[im], m2 = pts[im + 1], ex = m2[0] - m[0], ey = m2[1] - m[1], LL = Math.hypot(ex, ey) || 1; ex /= LL; ey /= LL; [-4, 4].forEach(function (o) { el('path', { d: 'M' + (m[0] + ex * o - ey * 9) + ' ' + (m[1] + ey * o + ex * 9) + ' L' + (m[0] + ex * o + ey * 9) + ' ' + (m[1] + ey * o - ex * 9), stroke: '#0F172A', 'stroke-width': 2.5 }, gA); }); }
+      if (en && !Util.reduceMotion) { var bola = el('circle', { r: 5, fill: lp.c }, gP); el('animateMotion', { dur: '1.6s', repeatCount: 'indefinite', begin: (idx * 0.4) + 's', path: d }, bola); }
+    });
+    Object.keys(CLD.N).forEach(function (k2) {
+      var n = CLD.N[k2], en = lp.n.indexOf(k2) >= 0, dv = dir[k2];
+      el('rect', { x: n[0] - 86, y: n[1] - 25, width: 172, height: 50, rx: 12, fill: en ? '#fff' : '#F8FAFC', stroke: en ? lp.c : '#CBD5E1', 'stroke-width': en ? 2.5 : 1.5 }, gN);
+      C.wrap(gN, n[2], n[0], n[1] - (n[2].length > 24 ? 4 : -5), 24, 'sis-txt');
+      if (dv && paso > 0) { el('rect', { x: n[0] + 62, y: n[1] - 38, width: 30, height: 26, rx: 13, fill: dv > 0 ? '#FDEAEA' : '#E3F0FB', stroke: dv > 0 ? '#C62828' : '#1565C0' }, gN); el('text', { x: n[0] + 77, y: n[1] - 19, 'text-anchor': 'middle', 'font-size': 16, 'font-weight': 800, fill: dv > 0 ? '#C62828' : '#1565C0', text: dv > 0 ? '↑' : '↓' }, gN); }
+      if (k2 === lp.n[0] && dir.__fin) { var f = dir.__fin; el('rect', { x: n[0] - 12, y: n[1] - 40, width: 70, height: 28, rx: 14, fill: f > 0 ? '#C62828' : '#1565C0' }, gN); el('text', { x: n[0] + 23, y: n[1] - 21, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: '#fff', text: 'vuelta ' + (f > 0 ? '↑' : '↓') }, gN); }
+    });
+    var x = lp.x, y = lp.y, r = 22;
+    el('path', { d: 'M' + (x + r) + ' ' + y + ' A' + r + ' ' + r + ' 0 1 1 ' + (x + r * Math.cos(-0.9)).toFixed(1) + ' ' + (y + r * Math.sin(-0.9)).toFixed(1), fill: 'none', stroke: lp.c, 'stroke-width': 2.5, 'marker-end': 'url(#' + sid + '-ar-on)' }, svg);
+    el('text', { x: x, y: y + 6, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 800, fill: lp.c, text: k }, svg);
+    return { dir: dir, aristas: aristas };
+  }
   var PRACT = {
     transporte: { e: 'personas que necesitan moverse', p: 'traslado en transporte colectivo o bicicleta', s: 'menos emisiones por persona', c: 'el ciclo de refuerzo de emisiones y calentamiento', d: { Ambiental: 'reduce emisiones y contaminación del aire', Social: 'mejora la salud y el acceso a la ciudad', Económica: 'ahorra en combustible y mantenimiento' } },
     agua: { e: 'lluvia', p: 'captación, filtrado y almacenamiento', s: 'agua para usos domésticos', c: 'la sobreexplotación de acuíferos', d: { Ambiental: 'disminuye la extracción de agua subterránea', Social: 'mejora el acceso al agua', Económica: 'reduce el pago por agua' } },
@@ -239,22 +779,23 @@
     sombra: { e: 'radiación solar', p: 'sombra y evapotranspiración de las plantas', s: 'calles más frescas', c: 'el ciclo calor → aire acondicionado → emisiones', d: { Ambiental: 'reduce el efecto de isla de calor', Social: 'espacios públicos más sanos', Económica: 'menos gasto en enfriamiento' } }
   };
   C.pagina('CIB1-U1-T05', function () {
-    var svg = $('#ciclo-svg'), msg = $('#ciclo-msg');
-    function ciclo(k, paso) {
-      var c = CICLOS[k], n = c.n.length, cx = 320, cy = 180, r = 128; X.clear(svg);
-      var defs = el('defs', {}, svg), mk = el('marker', { id: 'cy', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto' }, defs); el('path', { d: 'M0 0 L10 5 L0 10 z', fill: '#475569' }, mk);
-      var P = c.n.map(function (t, i) { var a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + r * 1.45 * Math.cos(a), cy + r * Math.sin(a)]; });
-      P.forEach(function (p, i) { var q = P[(i + 1) % n], on = paso == null || i < paso; var mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = mx - cx, dy = my - cy, L = Math.hypot(dx, dy) || 1;
-        var path = el('path', { d: 'M' + p[0] + ' ' + p[1] + ' Q' + (mx + dx / L * 40) + ' ' + (my + dy / L * 40) + ' ' + q[0] + ' ' + q[1], fill: 'none', stroke: on ? (c.s[i] === '−' ? '#2E7D32' : '#C62828') : '#CBD5E1', 'stroke-width': 2.5, 'marker-end': 'url(#cy)' }, svg);
-        el('text', { x: mx + dx / L * 34, y: my + dy / L * 34 + 5, 'text-anchor': 'middle', class: 'sis-tit', fill: c.s[i] === '−' ? '#2E7D32' : '#C62828', text: c.s[i] }, svg); });
-      P.forEach(function (p, i) { var on = paso == null || i <= paso; el('rect', { x: p[0] - 92, y: p[1] - 20, width: 184, height: 40, rx: 12, fill: on ? '#fff' : '#F1F5F9', stroke: on ? '#7B3FA0' : '#CBD5E1', 'stroke-width': 2 }, svg); C.wrap(svg, c.n[i].replace(/ \(.*\)/, ''), p[0], p[1] - (c.n[i].replace(/ \(.*\)/, '').length > 22 ? 3 : -4), 22, 'sis-txt'); });
-      el('text', { x: cx, y: cy + 8, 'text-anchor': 'middle', class: 'sis-tit', fill: k === 'R' ? '#C62828' : '#2E7D32', text: k }, svg);
-      msg.innerHTML = c.t;
+    var svg = $('#ciclo-svg'), msg = $('#ciclo-msg'), actual = 'R', paso = 0;
+    var N = function (k) { return CLD.V[k][0]; }, mueve = function (k, d) { return CLD.V[k][d > 0 ? 1 : 2]; };
+    function ciclo() {
+      var r = cldDibuja(svg, actual, paso), lp = CLD.L[actual], ar = r.aristas, k0 = lp.n[0];
+      if (paso === 0) msg.innerHTML = '<b>Ciclo ' + actual + ' (' + lp.t + ').</b> Supón que ' + N(k0) + ' ' + mueve(k0, 1) + '. Pulsa «Siguiente eslabón» para seguir el efecto por cada flecha.';
+      else {
+        var key = ar[paso - 1], ps = key.split('-'), sg = CLD.A[key][0], d1 = paso === ar.length ? r.dir.__fin : r.dir[ps[1]], d0 = r.dir[ps[0]];
+        var t = 'Paso ' + paso + ' de ' + ar.length + ': como ' + N(ps[0]) + ' ' + mueve(ps[0], d0) + ', ' + N(ps[1]) + ' ' + mueve(ps[1], d1) + ' (signo <b>' + sg + '</b>: ' + CLD.POR[key] + ').';
+        if (paso === ar.length) { var neg = ar.filter(function (q) { return CLD.A[q][0] === '−'; }).length; t += '<br><b>El ciclo se cierra:</b> el cambio inicial ' + (d1 > 0 ? 'se <b>refuerza</b>' : 'se <b>contrarresta</b>') + '. Tiene ' + neg + ' signo' + (neg === 1 ? '' : 's') + ' −: número ' + (neg % 2 ? 'impar → ciclo de <b>balance (B)</b>' : 'par → ciclo de <b>refuerzo (R)</b>') + '.'; }
+        msg.innerHTML = t;
+      }
+      $('#ciclo-sig').disabled = paso >= ar.length;
     }
-    var timer = null, actual = 'R';
-    function anima(k) { clearTimeout(timer); actual = k; if (Util.reduceMotion) return ciclo(k); var i = 0; (function f() { ciclo(k, i); if (i++ < CICLOS[k].n.length) timer = setTimeout(f, 900); else ciclo(k); })(); }
-    $$('[data-ciclo]').forEach(function (b) { b.addEventListener('click', function () { $$('[data-ciclo]').forEach(function (x) { x.classList.toggle('on', x === b); }); anima(b.dataset.ciclo); }); });
-    ciclo('R');
+    $$('[data-ciclo]').forEach(function (b) { b.setAttribute('aria-pressed', b.classList.contains('on') ? 'true' : 'false'); b.addEventListener('click', function () { $$('[data-ciclo]').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); actual = b.dataset.ciclo; paso = 0; ciclo(); }); });
+    $('#ciclo-sig').addEventListener('click', function () { paso++; ciclo(); });
+    $('#ciclo-rein').addEventListener('click', function () { paso = 0; ciclo(); });
+    ciclo();
     X.ejemplo({
       raiz: '#ej-practica', id: 'CIB1-U1-T05-practica', propuesta: { pr: 'transporte' },
       preparar: function (d) { var p = PRACT[d.pr] || PRACT.transporte; p.k = d.pr; return p; },
@@ -283,7 +824,119 @@
     el('path', { d: 'M150 10 V' + y0, stroke: '#1565C0', 'stroke-width': 6, class: 'flujo' }, svg);
     el('text', { x: 150, y: y0 + h + 24, 'text-anchor': 'middle', class: 'sis-txt', text: 't = ' + X.fmt(t, 2) + ' min · V = ' + X.fmt(V, 1) + ' L' }, svg);
   }
+  /* ---- 1.6 · Galería animada de tipos de modelos ---- */
+  function tiposLab() {
+    if (!$('#lab-tipos')) return;
+    var S = function (k) { return $('#tm-' + k); }, nota = function (k, h) { $('#tm-' + k + '-n').innerHTML = h; };
+    function rango(k, et, min, max, step, val, uni, fn) {
+      var c = $('#tm-' + k + '-c'), id = 'tm-' + k + '-r';
+      c.innerHTML = '<label for="' + id + '">' + et + ': <b id="' + id + '-v">' + val + '</b> ' + uni + '<input id="' + id + '" type="range" class="form-range" min="' + min + '" max="' + max + '" step="' + step + '" value="' + val + '"></label>';
+      var r = $('#' + id); r.addEventListener('input', function () { $('#' + id + '-v').textContent = r.value; fn(+r.value); }); fn(val);
+    }
+    /* 1. Natural: ciclo del agua */
+    (function () {
+      var sv = S('nat');
+      rango('nat', 'Calor del Sol', 1, 5, 1, 3, '', function (q) {
+        X.clear(sv); var E = function (t, a, p) { return el(t, a, p || sv); };
+        E('rect', { x: 0, y: 0, width: 300, height: 200, fill: '#E1F5FE' });
+        var sol = E('g', { class: 'tm-gira', transform: 'translate(40 38)' }); for (var i = 0; i < 8; i++) E('rect', { x: -2, y: -30, width: 4, height: 9, rx: 2, fill: '#F9A825', transform: 'rotate(' + i * 45 + ')' }, sol); E('circle', { r: 15 + q, fill: '#FDD835' }, sol);
+        E('path', { d: 'M150 200 L225 85 L300 160 V200 Z', fill: '#81C784', stroke: '#388E3C' });
+        E('path', { d: 'M226 100 C215 135 190 150 160 176', fill: 'none', stroke: '#29B6F6', 'stroke-width': 4, class: 'cir-flujo' });
+        E('rect', { x: 0, y: 160, width: 170, height: 40, fill: '#0288D1' });
+        for (var w = 0; w <= q; w++) E('path', { d: 'M' + (20 + w * 26) + ' 155 q-6 -12 0 -24 t0 -24', fill: 'none', stroke: '#90A4AE', 'stroke-width': 2, 'stroke-linecap': 'round', class: 'tm-sube', style: 'animation-delay:' + (w * 0.35) + 's;animation-duration:' + (3.2 - q * 0.4) + 's' });
+        var nube = E('g', { transform: 'translate(185 42) scale(' + (0.7 + q * 0.1) + ')' }); [[-22, 4, 16], [0, -6, 20], [22, 4, 16], [0, 8, 18]].forEach(function (c) { E('circle', { cx: c[0], cy: c[1], r: c[2], fill: '#ECEFF1', stroke: '#B0BEC5' }, nube); });
+        for (var d = 0; d < q * 3; d++) E('path', { d: 'M' + (160 + (d * 11) % 60) + ' 70 v8', stroke: '#0277BD', 'stroke-width': 2, 'stroke-linecap': 'round', class: 'tm-cae', style: 'animation-delay:' + ((d * 0.23) % 1) + 's' });
+        [['evaporación', 30, 100], ['condensación', 190, 22], ['precipitación', 228, 100], ['escurrimiento', 205, 190]].forEach(function (t) { E('text', { x: t[1], y: t[2], 'font-size': 10, 'font-weight': 700, fill: '#01579B', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke', text: t[0] }); });
+        nota('nat', 'Más calor → más evaporación → nubes más grandes → más lluvia. El modelo <b>simplifica</b>: omite la infiltración, la transpiración de las plantas y el hielo.');
+      });
+    })();
+    /* 2. Artificial: maqueta de puente */
+    (function () {
+      var sv = S('art');
+      rango('art', 'Carga sobre el puente', 0, 40, 5, 10, 't', function (c) {
+        X.clear(sv); var E = function (t, a, p) { return el(t, a, p || sv); }, dl = c * 0.75, mal = c > 30;
+        E('rect', { x: 0, y: 0, width: 300, height: 200, fill: '#FFF8E1' });
+        E('path', { d: 'M0 200 V130 H55 L95 190 H205 L245 130 H300 V200 Z', fill: '#A1887F' }); E('rect', { x: 95, y: 178, width: 110, height: 22, fill: '#4FC3F7' });
+        E('path', { d: 'M30 110 Q150 ' + (110 + 2 * dl) + ' 270 110', fill: 'none', stroke: mal ? '#C62828' : c > 20 ? '#F9A825' : '#455A64', 'stroke-width': 9, 'stroke-linecap': 'round' });
+        E('rect', { x: 52, y: 114, width: 10, height: 18, fill: '#6D4C41' }); E('rect', { x: 238, y: 114, width: 10, height: 18, fill: '#6D4C41' });
+        var y = 110 + dl - 6; E('rect', { x: 128, y: y - 22, width: 44, height: 22, rx: 3, fill: '#1565C0' }); E('rect', { x: 160, y: y - 30, width: 14, height: 14, rx: 2, fill: '#0D47A1' });
+        [136, 164].forEach(function (x) { E('circle', { cx: x, cy: y + 1, r: 5, fill: '#212121' }); });
+        E('text', { x: 150, y: y - 36, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 700, fill: '#0F172A', text: c + ' t' });
+        E('text', { x: 150, y: 24, 'text-anchor': 'middle', 'font-size': 11, fill: '#5D4037', text: 'maqueta a escala 1:100 (deformación exagerada)' });
+        if (mal) E('text', { x: 150, y: 165, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#C62828', text: '¡supera la carga de diseño!' });
+        nota('art', 'Con la maqueta se prueba el diseño <b>antes</b> de construir: se ve cómo se deforma con la carga. Carga de diseño de este ejemplo: 30 t.');
+      });
+    })();
+    /* 3. Analógico: termómetro */
+    (function () {
+      var sv = S('ana'), E = function (t, a, p) { return el(t, a, p || sv); }; X.clear(sv);
+      E('rect', { x: 0, y: 0, width: 300, height: 200, fill: '#FFF5F5' });
+      E('rect', { x: 140, y: 14, width: 20, height: 160, rx: 10, fill: '#fff', stroke: '#90A4AE', 'stroke-width': 2 });
+      var col = E('rect', { x: 145, y: 20, width: 10, height: 156, fill: '#E53935', class: 'tm-col' }); E('circle', { cx: 150, cy: 178, r: 15, fill: '#E53935', stroke: '#90A4AE', 'stroke-width': 2 });
+      for (var t = -10; t <= 50; t += 10) { var y = 160 - (t + 10) * 2.3; E('path', { d: 'M162 ' + y + ' h10', stroke: '#455A64', 'stroke-width': 1.5 }); E('text', { x: 178, y: y + 4, 'font-size': 11, fill: '#37474F', text: t + ' °C' }); }
+      var lec = E('text', { x: 70, y: 100, 'text-anchor': 'middle', 'font-size': 22, 'font-weight': 800, fill: '#C62828', text: '' });
+      rango('ana', 'Temperatura del aire', -10, 50, 0.5, 22, '°C', function (v) { var y = 160 - (v + 10) * 2.3; col.style.transform = 'scaleY(' + ((176 - y) / 156).toFixed(3) + ')'; lec.textContent = v.toFixed(1) + ' °C'; nota('ana', 'La <b>altura</b> del líquido es <b>análoga</b> a la temperatura: cambia de forma <b>continua</b> y puede tomar cualquier valor intermedio.'); });
+    })();
+    /* 4. Digital: muestreo y valores discretos */
+    (function () {
+      var sv = S('dig');
+      rango('dig', 'Muestras por segundo', 2, 16, 2, 4, '', function (m) {
+        X.clear(sv); var E = function (t, a, p) { return el(t, a, p || sv); }, f = function (x) { return 4 + 3.6 * Math.sin(2 * Math.PI * x / 2); }, Y = function (v) { return 170 - v * 17; }, X0 = 30, W = 250;
+        E('rect', { x: 0, y: 0, width: 300, height: 200, fill: '#F3F8FE' });
+        E('path', { d: 'M' + X0 + ' 170 H285 M' + X0 + ' 170 V18', stroke: '#455A64', 'stroke-width': 1.5 });
+        for (var k = 0; k <= 8; k += 2) E('text', { x: X0 - 6, y: Y(k) + 4, 'text-anchor': 'end', 'font-size': 10, fill: '#455A64', text: String(k) });
+        var dC = ''; for (var i = 0; i <= 100; i++) { var x = i / 100 * 2; dC += (i ? ' L' : 'M') + (X0 + x / 2 * W).toFixed(1) + ' ' + Y(f(x)).toFixed(1); }
+        E('path', { d: dC, fill: 'none', stroke: '#B0BEC5', 'stroke-width': 2.5 });
+        var n = m * 2, esc = '', prev = null;
+        for (var j = 0; j <= n; j++) { var xs = j / m, v = Math.round(f(xs)), px = X0 + xs / 2 * W; esc += (prev === null ? 'M' + px + ' ' + Y(v) : ' H' + px + ' V' + Y(v)); prev = v;
+          E('path', { d: 'M' + px + ' 170 V' + Y(v), stroke: '#90CAF9', 'stroke-width': 1.5 }); E('circle', { cx: px, cy: Y(v), r: 3.5, fill: '#1565C0' });
+          if (m <= 4) E('text', { x: px, y: Y(v) - 7, 'text-anchor': 'middle', 'font-size': 9, 'font-weight': 700, fill: '#0D47A1', text: String(v) }); }
+        E('path', { d: esc + ' H' + (X0 + W), fill: 'none', stroke: '#1565C0', 'stroke-width': 2 });
+        E('rect', { x: X0, y: 18, width: 2, height: 152, fill: '#F9A825', class: 'tm-barre' });
+        E('text', { x: 285, y: 186, 'text-anchor': 'end', 'font-size': 10, fill: '#455A64', text: 'tiempo (2 s)' });
+        nota('dig', 'La computadora guarda solo <b>números enteros</b> tomados ' + m + ' veces por segundo (puntos azules). Con más muestras, la escalera se parece más a la señal continua (gris).');
+      });
+    })();
+    /* 5. Matemático: V(t) = V0 + Q t */
+    (function () {
+      var sv = S('mat'), V0 = 40, Q = 15, t = 0, pt, lin, txt;
+      var Xp = function (tt) { return 36 + tt * 25; }, Yp = function (v) { return 170 - v * 0.75; };
+      function base() {
+        X.clear(sv); var E = function (a, b, p) { return el(a, b, p || sv); };
+        E('rect', { x: 0, y: 0, width: 300, height: 200, fill: '#F8F5FC' });
+        E('path', { d: 'M36 170 H290 M36 170 V14', stroke: '#455A64', 'stroke-width': 1.5 });
+        for (var k = 0; k <= 10; k += 2) E('text', { x: Xp(k), y: 184, 'text-anchor': 'middle', 'font-size': 10, fill: '#455A64', text: String(k) });
+        for (var v = 0; v <= 200; v += 50) E('text', { x: 30, y: Yp(v) + 4, 'text-anchor': 'end', 'font-size': 10, fill: '#455A64', text: String(v) });
+        E('text', { x: 290, y: 196, 'text-anchor': 'end', 'font-size': 10, fill: '#455A64', text: 't (min)' }); E('text', { x: 40, y: 12, 'font-size': 10, fill: '#455A64', text: 'V (L)' });
+        var tf = Math.min(10, (200 - V0) / Q); lin = E('path', { d: 'M' + Xp(0) + ' ' + Yp(V0) + ' L' + Xp(tf) + ' ' + Yp(V0 + Q * tf), stroke: '#7B3FA0', 'stroke-width': 3 });
+        pt = E('circle', { r: 6, fill: '#C62828', stroke: '#fff', 'stroke-width': 2 }); txt = E('text', { x: 160, y: 30, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: '#4A148C', text: '' });
+        mueve();
+      }
+      function mueve() { var tf = Math.min(10, (200 - V0) / Q), tt = Math.min(t, tf), v = V0 + Q * tt; pt.setAttribute('cx', Xp(tt)); pt.setAttribute('cy', Yp(v)); txt.textContent = 't = ' + tt.toFixed(1) + ' min → V = ' + V0 + ' + ' + Q + '·' + tt.toFixed(1) + ' = ' + v.toFixed(1) + ' L'; }
+      rango('mat', 'Caudal Q', 5, 20, 1, 15, 'L/min', function (q) { Q = q; base(); nota('mat', 'La ecuación ' + M('V(t)=V_0+Q\\,t') + ' predice el volumen en cualquier instante. Con ' + M('V_0=40') + ' L, la pendiente de la recta es el caudal Q.'); Util.tex($('#tm-mat-n')); });
+      if (Util.reduceMotion) { t = 4; mueve(); } else setInterval(function () { if (!document.hidden) { t = t >= 10.5 ? 0 : t + 0.1; mueve(); } }, 120);
+    })();
+    /* 6. Conceptual: fotosíntesis como sistema E-P-S */
+    (function () {
+      var sv = S('con'), fase = -1, NOM = ['Entradas', 'Proceso', 'Salidas'], TX = ['La planta recibe <b>luz solar</b>, <b>agua</b> (por la raíz) y <b>dióxido de carbono</b> (por las hojas).', 'En los <b>cloroplastos</b>, la energía de la luz transforma el agua y el CO₂ (fotosíntesis).', 'Se producen <b>glucosa</b> (alimento de la planta) y <b>oxígeno</b>, que se libera al aire.'];
+      function dib() {
+        X.clear(sv); var E = function (t, a, p) { return el(t, a, p || sv); }, col = ['#1565C0', '#2E7D32', '#EF6C00'], on = function (i) { return fase === -1 || fase === i; };
+        E('rect', { x: 0, y: 0, width: 300, height: 200, fill: '#F1F8E9' });
+        var ent = [['Luz solar', 40], ['Agua (H₂O)', 100], ['CO₂', 160]], sal = [['Glucosa', 70], ['Oxígeno (O₂)', 130]];
+        ent.forEach(function (e) { E('rect', { x: 6, y: e[1] - 16, width: 80, height: 32, rx: 8, fill: on(0) ? '#E3F0FB' : '#fff', stroke: col[0], 'stroke-width': on(0) ? 2.5 : 1 }); E('text', { x: 46, y: e[1] + 4, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#0D47A1', text: e[0] }); E('path', { d: 'M86 ' + e[1] + ' L112 100', stroke: col[0], 'stroke-width': 2, fill: 'none', class: on(0) ? 'cir-flujo' : '' }); });
+        E('rect', { x: 112, y: 64, width: 78, height: 72, rx: 10, fill: on(1) ? '#E8F5E9' : '#fff', stroke: col[1], 'stroke-width': on(1) ? 3 : 1 });
+        E('text', { x: 151, y: 96, 'text-anchor': 'middle', 'font-size': 11, 'font-weight': 800, fill: '#1B5E20', text: 'Fotosíntesis' }); E('text', { x: 151, y: 112, 'text-anchor': 'middle', 'font-size': 9.5, fill: '#2E7D32', text: '(cloroplastos)' });
+        sal.forEach(function (s) { E('path', { d: 'M190 100 L214 ' + s[1], stroke: col[2], 'stroke-width': 2, fill: 'none', class: on(2) ? 'cir-flujo' : '' }); E('rect', { x: 214, y: s[1] - 16, width: 80, height: 32, rx: 8, fill: on(2) ? '#FFF3E0' : '#fff', stroke: col[2], 'stroke-width': on(2) ? 2.5 : 1 }); E('text', { x: 254, y: s[1] + 4, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: '#E65100', text: s[0] }); });
+        ['E', 'P', 'S'].forEach(function (l, i) { E('text', { x: [46, 151, 254][i], y: 192, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 800, fill: col[i], text: l + ' · ' + NOM[i] }); });
+        nota('con', fase < 0 ? 'Un modelo <b>conceptual</b> muestra ideas y relaciones, sin números. Pulsa el botón para recorrerlo.' : '<b>' + NOM[fase] + ':</b> ' + TX[fase]);
+      }
+      $('#tm-con-c').innerHTML = '<button type="button" class="btn-lab" id="tm-con-b">Recorrer: entradas</button>';
+      $('#tm-con-b').addEventListener('click', function () { fase = fase >= 2 ? -1 : fase + 1; this.textContent = fase === 2 ? 'Ver todo' : 'Recorrer: ' + NOM[fase + 1].toLowerCase(); dib(); });
+      dib();
+    })();
+  }
   C.pagina('CIB1-U1-T06', function () {
+    tiposLab();
     X.ejemplo({
       raiz: '#ej-tanque', id: 'CIB1-U1-T06-tanque', propuesta: { q: '15', v0: '40', cap: '200' },
       validar: function (d) { var q = +d.q, v0 = +d.v0, c = +d.cap; if (!(q > 0) || !(c > 0) || !(v0 >= 0)) return 'Escribe un caudal positivo, una capacidad positiva y un volumen inicial no negativo.'; if (v0 >= c) return 'El volumen inicial debe ser menor que la capacidad.'; return null; },
@@ -321,7 +974,102 @@
     for (var t = 1; t <= 120; t++) { var ab = n < lim; if (ab) abiertos++; n = Math.max(0, Math.min(cap, n + (ab ? ent : 0) - con)); if (!ab && tCorte === null) tCorte = t - 1; pts.push([t, n]); }
     return { pts: pts, lim: lim, cap: cap, tCorte: tCorte, abiertos: abiertos, d: d };
   }
+  /* Tinaco en corte con flotador: simulación continua (nivel, válvula proporcional, consumo, falla, rebosadero) */
+  function tinacoLab() {
+    var svg = $('#tq-svg'); if (!svg) return;
+    var CAP = 1100, QMAX = 20, HC = 0.9, BANDA = 0.08, HREB = 0.96, Y0 = 362, HT = 278, XI = 214, XD = 506, PX = 282, PY = 104, BR = 150;
+    var st = { h: 300 / CAP, con: 8, falla: false, corre: !Util.reduceMotion, t: 0 }, ns = 'http://www.w3.org/2000/svg';
+    var E = function (tag, a, p) { return el(tag, a, p || svg); };
+    X.clear(svg);
+    var defs = E('defs', {});
+    defs.innerHTML = '<linearGradient id="tq-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FC3F7"/><stop offset="1" stop-color="#0277BD"/></linearGradient>' +
+      '<linearGradient id="tq-pared" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#37474F"/><stop offset=".5" stop-color="#607D8B"/><stop offset="1" stop-color="#37474F"/></linearGradient>' +
+      '<radialGradient id="tq-bola" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#FFF59D"/><stop offset="1" stop-color="#F9A825"/></radialGradient>' +
+      '<clipPath id="tq-clip"><rect id="tq-clip-r" x="' + XI + '" y="0" width="' + (XD - XI) + '" height="' + Y0 + '"/></clipPath>';
+    /* tuberías (fondo) */
+    E('path', { d: 'M20 ' + PY + ' H' + (XI - 4), stroke: '#78909C', 'stroke-width': 16, fill: 'none' });
+    var fIn = E('path', { d: 'M20 ' + PY + ' H' + (XI + 30), stroke: '#81D4FA', 'stroke-width': 7, fill: 'none', class: 'tq-flujo' });
+    E('path', { d: 'M' + (XD + 4) + ' 346 H640 V392', stroke: '#78909C', 'stroke-width': 16, fill: 'none', 'stroke-linejoin': 'round' });
+    var fOut = E('path', { d: 'M' + XD + ' 346 H640 V392', stroke: '#81D4FA', 'stroke-width': 7, fill: 'none', class: 'tq-flujo', 'stroke-linejoin': 'round' });
+    E('path', { d: 'M' + (XD + 4) + ' ' + (Y0 - HREB * HT) + ' H600', stroke: '#90A4AE', 'stroke-width': 12, fill: 'none' });
+    var fReb = E('path', { d: 'M' + XD + ' ' + (Y0 - HREB * HT) + ' H600 V' + (Y0 - HREB * HT + 40), stroke: '#81D4FA', 'stroke-width': 5, fill: 'none', class: 'tq-flujo' });
+    /* llave de la casa y gotas */
+    E('rect', { x: 624, y: 388, width: 32, height: 14, rx: 3, fill: '#546E7A' }); E('rect', { x: 634, y: 376, width: 12, height: 12, fill: '#546E7A' }); E('rect', { x: 626, y: 370, width: 28, height: 7, rx: 3, fill: '#D32F2F' });
+    var gotas = E('g', {}); [0, 1, 2].forEach(function (k) { E('circle', { cx: 640, cy: 408, r: 3.2, fill: '#29B6F6', class: 'tq-gota', style: 'animation-delay:' + (k * 0.27) + 's' }, gotas); });
+    /* cuerpo del tinaco: paredes, interior, marcas */
+    E('rect', { x: XI - 14, y: 70, width: XD - XI + 28, height: Y0 - 70 + 14, rx: 24, fill: 'url(#tq-pared)' });
+    E('rect', { x: XI, y: 82, width: XD - XI, height: Y0 - 82, rx: 12, fill: '#ECEFF1' });
+    E('path', { d: 'M' + (XI - 20) + ' 72 Q360 40 ' + (XD + 20) + ' 72 Z', fill: '#263238' });
+    E('rect', { x: 340, y: 46, width: 40, height: 10, rx: 4, fill: '#455A64' });
+    /* agua */
+    var gA = E('g', { 'clip-path': 'url(#tq-clip)' });
+    var agua = E('rect', { x: XI, y: 200, width: XD - XI, height: 200, fill: 'url(#tq-agua)' }, gA);
+    var gOla = E('g', {}, gA), ola = '';
+    for (var x = XI - 120; x <= XD + 120; x += 60) ola += (x === XI - 120 ? 'M' + x + ' 0' : '') + ' q15 -7 30 0 t30 0';
+    E('path', { d: ola + ' V14 H' + (XI - 120) + ' Z', fill: '#4FC3F7', class: 'tq-ola' }, gOla);
+    E('path', { d: ola.replace(/q15 -7/g, 'q15 -4'), fill: 'none', stroke: '#E1F5FE', 'stroke-width': 2, opacity: .8, class: 'tq-ola tq-ola--2' }, gOla);
+    var gB = E('g', {}, gA);
+    [[250, 0], [300, 1.1], [345, .5], [395, 1.8], [440, .8], [470, 2.3], [325, 2.7], [420, 1.4]].forEach(function (b) { E('circle', { cx: b[0], cy: Y0 - 8, r: 2.5 + (b[0] % 3), fill: 'none', stroke: '#E1F5FE', 'stroke-width': 1.5, class: 'tq-burb', style: 'animation-delay:' + b[1] + 's' }, gB); });
+    /* marcas de nivel */
+    [0.25, 0.5, 0.75, HC].forEach(function (f) { var y = Y0 - f * HT; E('path', { d: 'M' + (XD - 26) + ' ' + y + ' H' + XD, stroke: f === HC ? '#C62828' : '#90A4AE', 'stroke-width': 2, 'stroke-dasharray': f === HC ? '4 3' : '' }); E('text', { x: XD - 30, y: y + 4, 'text-anchor': 'end', 'font-size': 12, 'font-weight': 700, fill: f === HC ? '#C62828' : '#0F172A', stroke: '#fff', 'stroke-width': 3, 'paint-order': 'stroke', text: f === HC ? 'cierre 90 %' : (f * 100) + ' %' }); });
+    /* chorro, válvula, brazo y flotador */
+    var chorro = E('path', { d: '', stroke: '#4FC3F7', fill: 'none', 'stroke-linecap': 'round', class: 'tq-chorro' });
+    var salp = E('g', {});
+    E('rect', { x: XI - 2, y: PY - 10, width: 52, height: 20, rx: 4, fill: '#B0BEC5', stroke: '#455A64', 'stroke-width': 1.5 });
+    var vast = E('rect', { x: XI + 34, y: PY - 14, width: 8, height: 12, fill: '#455A64' });
+    E('rect', { x: XI + 46, y: PY - 7, width: 18, height: 14, rx: 2, fill: '#90A4AE', stroke: '#455A64' });
+    var brazo = E('line', { x1: PX, y1: PY, x2: PX + BR, y2: PY, stroke: '#37474F', 'stroke-width': 5, 'stroke-linecap': 'round' });
+    E('circle', { cx: PX, cy: PY, r: 6, fill: '#263238' });
+    var bola = E('circle', { cx: PX + BR, cy: PY, r: 20, fill: 'url(#tq-bola)', stroke: '#E65100', 'stroke-width': 1.5 });
+    /* etiquetas con líneas guía */
+    var gL = E('g', {}), lineas = {};
+    function etq(k, tx, ty, ax, ay, t, der) { lineas[k] = E('path', { d: '', stroke: '#334155', 'stroke-width': 1.2, fill: 'none', 'stroke-dasharray': '3 2' }, gL); E('text', { x: tx, y: ty, 'text-anchor': der ? 'start' : 'end', 'font-size': 13, 'font-weight': 700, fill: '#0F172A', text: t }, gL); lineas[k].tx = tx + (der ? -4 : 4); lineas[k].ty = ty - 4; lineas[k].fija = [ax, ay]; }
+    etq('red', 150, 84, 80, PY - 8, 'Entrada: red de agua');
+    etq('val', 150, 150, XI + 30, PY + 10, 'Válvula');
+    etq('cho', 150, 220, 0, 0, 'Chorro de llenado');
+    etq('tap', 560, 40, 380, 52, 'Tapa', true);
+    etq('reb', 610, 84, 600, Y0 - HREB * HT - 6, 'Rebosadero', true);
+    etq('bra', 560, 140, 0, 0, 'Brazo (palanca)', true);
+    etq('flo', 560, 180, 0, 0, 'Flotador', true);
+    etq('niv', 560, 240, 0, 0, 'Nivel del agua', true);
+    etq('sal', 560, 330, 600, 346, 'Salida a la casa', true);
+    function guia(k, x, y) { var l = lineas[k]; l.setAttribute('d', 'M' + l.tx + ' ' + l.ty + ' L' + x + ' ' + y); }
+    Object.keys(lineas).forEach(function (k) { if (lineas[k].fija[0]) guia(k, lineas[k].fija[0], lineas[k].fija[1]); });
+    var datos = $('#tq-datos'), conI = $('#tq-con'), play = $('#tq-play');
+    function pinta() {
+      var yw = Y0 - st.h * HT, yb = Math.min(yw, PY + BR * Math.sin(Math.PI / 3)), sin = Math.max(-0.6, Math.min(Math.sin(Math.PI / 3), (yb - PY) / BR));
+      if (st.falla) sin = Math.sin(Math.PI / 3);
+      var bx = PX + BR * Math.cos(Math.asin(sin)), by = PY + BR * sin, u = st.u;
+      agua.setAttribute('y', yw); agua.setAttribute('height', Y0 - yw + 20); gOla.setAttribute('transform', 'translate(0 ' + (yw - 4) + ')'); $('#tq-clip-r', svg).setAttribute('height', Y0 - 0);
+      gB.style.display = st.h > 0.08 ? '' : 'none'; gB.style.setProperty('--sube', -Math.max(10, Y0 - yw - 16) + 'px');
+      brazo.setAttribute('x2', bx); brazo.setAttribute('y2', by); bola.setAttribute('cx', bx); bola.setAttribute('cy', by - (st.falla ? 0 : 6));
+      vast.setAttribute('y', PY - 14 - 8 * u);
+      chorro.setAttribute('d', u > 0.02 ? 'M' + (XI + 55) + ' ' + (PY + 7) + ' Q' + (XI + 62) + ' ' + ((PY + yw) / 2) + ' ' + (XI + 64) + ' ' + (yw - 2) : '');
+      chorro.setAttribute('stroke-width', 2 + 8 * u);
+      fIn.style.opacity = u > 0.02 ? 1 : 0; fOut.style.opacity = st.con > 0 && st.h > 0 ? 1 : 0; gotas.style.display = st.con > 0 && st.h > 0 ? '' : 'none';
+      fReb.style.opacity = st.reb > 0 ? 1 : 0;
+      guia('cho', XI + 60, Math.min(yw - 10, PY + 60)); guia('bra', (PX + bx) / 2, (PY + by) / 2); guia('flo', bx + 18, by - 6); guia('niv', XD - 40, yw + 3);
+      var L = st.h * CAP;
+      datos.innerHTML = '<span class="grupo-chip">Nivel: <b>' + Math.round(st.h * 100) + ' %</b> (' + Math.round(L) + ' L)</span> <span class="grupo-chip">Válvula: <b>' + (u > 0.98 ? 'abierta' : u < 0.02 ? 'cerrada' : 'abierta ' + Math.round(u * 100) + ' %') + '</b></span> <span class="grupo-chip">Entra: <b>' + (QMAX * u).toFixed(1) + '</b> L/min</span> <span class="grupo-chip">Sale a la casa: <b>' + (st.h > 0 ? st.con : 0) + '</b> L/min</span>' + (st.reb > 0 ? ' <span class="grupo-chip" style="background:#FDEAEA;color:#C62828">Se tira por el rebosadero: <b>' + st.reb.toFixed(1) + '</b> L/min</span>' : '') + (st.falla ? ' <span class="grupo-chip" style="background:#FDEAEA;color:#C62828">Sin retroalimentación: el flotador no puede cerrar</span>' : '');
+    }
+    function paso(min) {
+      st.u = st.falla ? 1 : Math.max(0, Math.min(1, (HC - st.h) / BANDA));
+      var q = QMAX * st.u - (st.h > 0 ? st.con : 0), h = st.h + q * min / CAP; st.reb = 0;
+      if (h > HREB) { st.reb = (h - HREB) * CAP / min; h = HREB; }
+      st.h = Math.max(0, h);
+    }
+    var visible = true;
+    function bucle() { if (st.corre && visible) { for (var k = 0; k < 4; k++) paso(0.05); pinta(); } }
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; }).observe(svg);
+    conI.addEventListener('input', function () { st.con = +conI.value; $('#tq-con-v').textContent = conI.value; paso(0); pinta(); });
+    function ponPlay() { play.innerHTML = st.corre ? '<i class="bi bi-pause-fill" aria-hidden="true"></i> Pausa' : '<i class="bi bi-play-fill" aria-hidden="true"></i> Continuar'; svg.classList.toggle('tq-quieto', !st.corre); }
+    play.addEventListener('click', function () { st.corre = !st.corre; ponPlay(); });
+    $('#tq-vaciar').addEventListener('click', function () { st.h = 0.15; paso(0); pinta(); });
+    $('#tq-falla').addEventListener('change', function (e) { st.falla = e.target.checked; paso(0); pinta(); });
+    paso(0); pinta(); ponPlay(); setInterval(bucle, 100);
+  }
   C.pagina('CIB1-U1-T07', function () {
+    tinacoLab();
     X.ejemplo({
       raiz: '#ej-tinaco', id: 'CIB1-U1-T07-tinaco', propuesta: { cap: '1100', ini: '300', ent: '20', con: '8', corte: '90' },
       validar: function (d) { if (!['cap', 'ini', 'ent', 'con', 'corte'].every(function (k) { return d[k] !== '' && isFinite(+d[k]) && +d[k] >= 0; })) return 'Escribe números no negativos en todas las casillas.'; if (+d.ini > +d.cap) return 'El nivel inicial no puede superar la capacidad.'; if (+d.ent <= 0) return 'La entrada debe ser positiva.'; if (+d.corte < 10 || +d.corte > 100) return 'El corte debe estar entre 10 y 100 %.'; return null; },

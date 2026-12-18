@@ -60,6 +60,88 @@
       pasos: function (p) { return [['Entradas', p.ent.map(esc).join(', ') + '.'], ['Proceso', esc(p.pro) + '.'], ['Salida', p.sal.map(esc).join(', ') + '.'], ['¿Determinístico o probabilístico?', p.det ? '<b>Determinístico:</b> con los mismos datos siempre da el mismo resultado.' : '<b>Probabilístico:</b> interviene el azar o la incertidumbre; el resultado puede variar.'], ['Estructura de la solución', '<b>' + esc(p.est) + '</b>. ' + esc(p.por)]]; },
       dibujar: function (p, i, raiz) { C.sistemaSVG($('svg', raiz), { id: 'eps', ambiente: p.amb, entradas: p.ent, proceso: p.pro, salidas: p.sal }); }
     });
+
+    /* ----- Computadora de Von Neumann (1945): entrada, memoria, unidad de control, ALU y salida ----- */
+    var VN = {
+      area: { n: 'Área de un triángulo', ins: ['MULT b,h → t', 'DIV t,2 → A', 'MOSTRAR A'], dat: ['b', 'h', 't', 'A'], st: [
+        { u: 'E', bus: 'EM', tok: '6, 4', set: { b: 6, h: 4 }, t: ['Entrada', 'La persona escribe la base b = 6 y la altura h = 4. La <b>unidad de entrada</b> (teclado) los lleva a la <b>memoria</b>.'] },
+        { u: 'M', pc: 0, t: ['Programa almacenado', 'La memoria guarda también las <b>instrucciones</b> del programa: multiplicar, dividir y mostrar. Datos e instrucciones viven en la misma memoria.'] },
+        { u: 'UC', bus: 'MU', tok: 'MULT', pc: 1, ir: 0, t: ['La unidad de control busca', 'La <b>unidad de control</b> trae la instrucción 0 (MULT b,h → t) desde la memoria y la interpreta: hay que multiplicar b por h.'] },
+        { u: 'ALU', bus: 'MA', tok: '6, 4', ir: 0, alu: '6 × 4 = 24', t: ['La ALU calcula', 'Por orden de la unidad de control, los datos 6 y 4 viajan a la <b>ALU</b>, que hace la operación: 6 × 4 = 24.'] },
+        { u: 'M', bus: 'AM', tok: '24', ir: 0, set: { t: 24 }, alu: '6 × 4 = 24', t: ['Se guarda el resultado parcial', 'El 24 regresa a la memoria y se guarda en t.'] },
+        { u: 'ALU', bus: 'MA', tok: '24, 2', pc: 2, ir: 1, alu: '24 ÷ 2 = 12', t: ['Siguiente instrucción', 'La unidad de control trae DIV t,2 → A; la ALU divide 24 ÷ 2 = 12.'] },
+        { u: 'M', bus: 'AM', tok: '12', ir: 1, set: { A: 12 }, alu: '24 ÷ 2 = 12', t: ['Se guarda el área', 'El 12 se guarda en A.'] },
+        { u: 'S', bus: 'MS', tok: '12', pc: 3, ir: 2, scr: 'A = 12', t: ['Salida', 'La instrucción MOSTRAR A envía el dato a la <b>unidad de salida</b> (pantalla): <b>A = 12</b>. Entrada (b, h) → Proceso (CPU y memoria) → Salida (A).'] }] },
+      aprueba: { n: '¿Aprueba el alumno?', ins: ['CMP cal ≥ 6', 'SI V: MOSTRAR «Aprobado»', 'SI F: MOSTRAR «No aprobado»'], dat: ['cal'], st: [
+        { u: 'E', bus: 'EM', tok: '7.5', set: { cal: 7.5 }, t: ['Entrada', 'Se teclea la calificación final 7.5; la unidad de entrada la guarda en la memoria como cal.'] },
+        { u: 'M', pc: 0, t: ['Programa almacenado', 'En la memoria están las instrucciones: comparar y, según el resultado, mostrar un mensaje u otro.'] },
+        { u: 'UC', bus: 'MU', tok: 'CMP', pc: 1, ir: 0, t: ['La unidad de control busca', 'La unidad de control trae la instrucción CMP cal ≥ 6: hay que <b>comparar</b>.'] },
+        { u: 'ALU', bus: 'MA', tok: '7.5, 6', ir: 0, alu: '7.5 ≥ 6 → V', t: ['La ALU compara', 'La ALU no solo calcula: también <b>compara</b>. 7.5 ≥ 6 es verdadero (V).'] },
+        { u: 'UC', bus: 'AU', tok: 'V', pc: 2, ir: 1, alu: '7.5 ≥ 6 → V', t: ['La unidad de control decide', 'La ALU avisa que la condición es verdadera; la unidad de control salta a la instrucción «Aprobado» y omite la otra. Por eso el problema es <b>condicional</b>.'] },
+        { u: 'S', bus: 'MS', tok: 'Aprobado', ir: 1, scr: 'Aprobado', t: ['Salida', 'La pantalla muestra <b>Aprobado</b>. Si la calificación fuera 5, la ALU daría F y la salida sería «No aprobado».'] }] },
+      ventas: { n: 'Total de 3 ventas', ins: ['SUMAR v1,v2 → T', 'SUMAR T,v3 → T', 'MOSTRAR T'], dat: ['v1', 'v2', 'v3', 'T'], st: [
+        { u: 'E', bus: 'EM', tok: '120, 85, 240', set: { v1: 120, v2: 85, v3: 240 }, t: ['Entrada', 'Se capturan las tres ventas: 120, 85 y 240. Quedan en la memoria como v1, v2 y v3.'] },
+        { u: 'M', pc: 0, t: ['Programa almacenado', 'Las instrucciones también están en la memoria: sumar, volver a sumar y mostrar.'] },
+        { u: 'UC', bus: 'MU', tok: 'SUMAR', pc: 1, ir: 0, t: ['La unidad de control busca', 'Trae la instrucción SUMAR v1,v2 → T.'] },
+        { u: 'ALU', bus: 'MA', tok: '120, 85', ir: 0, alu: '120 + 85 = 205', t: ['La ALU suma', 'La ALU calcula 120 + 85 = 205.'] },
+        { u: 'M', bus: 'AM', tok: '205', ir: 0, set: { T: 205 }, alu: '120 + 85 = 205', t: ['Se guarda el acumulado', 'El 205 se guarda en T (el total acumulado).'] },
+        { u: 'UC', bus: 'MU', tok: 'SUMAR', pc: 2, ir: 1, alu: '120 + 85 = 205', t: ['Se repite la suma', 'La unidad de control trae SUMAR T,v3 → T: el mismo paso «sumar una venta al total» se <b>repite</b> (estructura cíclica).'] },
+        { u: 'ALU', bus: 'MA', tok: '205, 240', ir: 1, alu: '205 + 240 = 445', t: ['La ALU suma otra vez', '205 + 240 = 445.'] },
+        { u: 'M', bus: 'AM', tok: '445', ir: 1, set: { T: 445 }, alu: '205 + 240 = 445', t: ['Se actualiza el total', 'T ahora vale 445.'] },
+        { u: 'S', bus: 'MS', tok: '445', pc: 3, ir: 2, scr: 'Total = 445', t: ['Salida', 'MOSTRAR T: la pantalla muestra <b>Total = 445</b>.'] }] }
+    };
+    var VC = { E: '#1565C0', M: '#00838F', UC: '#7B3FA0', ALU: '#EF6C00', S: '#2E7D32' };
+    var VBUS = { EM: 'M140 205 H158 V320 H175', MS: 'M545 320 H562 V190 H580', MU: 'M262 222 V170', MA: 'M420 222 V170', AM: 'M492 170 V222', AU: 'M378 140 H347' };
+    var VBC = { EM: 'E', MS: 'S', MU: 'UC', MA: 'ALU', AM: 'M', AU: 'UC' };
+    function vnSVG(svg, p, i) {
+      X.clear(svg);
+      var s = i >= 0 ? p.st[i] : {}, mem = {}, txt = function (x, y, t, o) { o = o || {}; return el('text', Object.assign({ x: x, y: y, 'text-anchor': 'middle', 'font-size': 13, fill: '#0F172A', text: t }, o), svg); };
+      var pc = 0; for (var k = 0; k <= i; k++) { Object.assign(mem, p.st[k].set || {}); if (p.st[k].pc != null) pc = p.st[k].pc; }
+      var caja = function (u, x, y, w, h, tit, fondo) { var on = s.u === u; el('rect', { x: x, y: y, width: w, height: h, rx: 12, fill: on ? fondo : '#FFFFFF', stroke: VC[u], 'stroke-width': on ? 4 : 2 }, svg); txt(x + w / 2, y + 20, tit, { 'font-weight': 700, fill: VC[u] }); };
+      /* bandas E · P · S */
+      [[20, 140, 'E · Entrada', VC.E], [175, 545, 'P · Proceso (CPU + memoria)', VC.UC], [580, 700, 'S · Salida', VC.S]].forEach(function (b) { el('rect', { x: b[0], y: 0, width: b[1] - b[0], height: 4, fill: b[3] }, svg); });
+      txt(80, 120, 'E', { 'font-size': 30, 'font-weight': 800, fill: VC.E, opacity: .35 }); txt(640, 120, 'S', { 'font-size': 30, 'font-weight': 800, fill: VC.S, opacity: .35 });
+      /* buses */
+      Object.keys(VBUS).forEach(function (b) { el('path', { d: VBUS[b], fill: 'none', stroke: s.bus === b ? VC[VBC[b]] : '#CBD5E1', 'stroke-width': s.bus === b ? 7 : 5, 'stroke-linecap': 'round', opacity: s.bus === b ? 1 : .8 }, svg); });
+      /* CPU */
+      el('rect', { x: 175, y: 14, width: 370, height: 160, rx: 14, fill: '#F8F5FC', stroke: '#94A3B8', 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }, svg);
+      txt(360, 30, 'CPU (procesador) · P', { 'font-size': 12, fill: '#475569', 'font-weight': 700 });
+      caja('UC', 188, 40, 160, 126, 'Unidad de control', '#F3E8FA');
+      txt(268, 82, 'Instrucción actual:', { 'font-size': 12, fill: '#475569' });
+      txt(268, 104, s.ir >= 0 ? p.ins[s.ir] : '—', { 'font-size': 12.5, 'font-weight': 700, 'font-family': 'Consolas,monospace' });
+      txt(268, 140, 'Siguiente instrucción: ' + pc, { 'font-size': 12, fill: '#475569' });
+      caja('ALU', 378, 40, 155, 126, 'ALU', '#FFF1E0');
+      el('path', { d: 'M410 64 H500 L486 100 H466 L455 88 L444 100 H424 Z', fill: s.u === 'ALU' ? '#FFE0B2' : '#F8FAFC', stroke: VC.ALU, 'stroke-width': 1.5 }, svg);
+      txt(455.5, 82, '+ − × ÷ ≥', { 'font-size': 11, fill: VC.ALU });
+      txt(455.5, 128, s.alu || 'calcula y compara', { 'font-size': s.alu ? 15 : 12, 'font-weight': s.alu ? 800 : 400, fill: s.alu ? '#C62828' : '#64748B' });
+      txt(363, 128, '⇄', { 'font-size': 14, fill: '#94A3B8' });
+      /* memoria */
+      caja('M', 175, 222, 370, 160, 'Memoria (programa y datos)', '#E0F4F6');
+      p.ins.forEach(function (t, j) { var x = 187 + j * 117, on = s.ir === j; el('rect', { x: x, y: 252, width: 111, height: 50, rx: 6, fill: on ? '#EDE7F6' : '#F8FAFC', stroke: on ? VC.UC : '#CBD5E1', 'stroke-width': on ? 2.5 : 1 }, svg); txt(x + 8, 266, String(j), { 'font-size': 10, fill: '#64748B', 'text-anchor': 'start' }); txt(x + 55.5, 288, t, { 'font-size': t.length > 16 ? 9.5 : 11, 'font-family': 'Consolas,monospace', 'font-weight': 700, fill: '#4A148C' }); });
+      p.dat.forEach(function (d, j) { var x = 187 + j * 88, nuevo = s.set && d in s.set; el('rect', { x: x, y: 312, width: 82, height: 54, rx: 6, fill: nuevo ? '#FFF3C4' : '#F8FAFC', stroke: nuevo ? '#C9A227' : '#CBD5E1', 'stroke-width': nuevo ? 2.5 : 1 }, svg); txt(x + 41, 330, d, { 'font-size': 12, fill: '#00838F', 'font-weight': 700 }); txt(x + 41, 354, d in mem ? String(mem[d]) : '·', { 'font-size': 15, 'font-weight': 800, 'font-family': 'Consolas,monospace' }); });
+      /* entrada: teclado */
+      caja('E', 20, 140, 120, 130, 'Entrada', '#E3F0FB');
+      el('rect', { x: 32, y: 196, width: 96, height: 44, rx: 6, fill: '#F1F5F9', stroke: '#475569' }, svg);
+      for (var f = 0; f < 3; f++) for (var c = 0; c < 6; c++) el('rect', { x: 37 + c * 15, y: 200 + f * 12, width: 12, height: 9, rx: 2, fill: s.u === 'E' && (f + c) % 3 === 0 ? '#90CAF9' : '#CBD5E1' }, svg);
+      txt(80, 260, 'teclado', { 'font-size': 11, fill: '#475569' });
+      /* salida: monitor */
+      caja('S', 580, 140, 120, 130, 'Salida', '#E6F4EA');
+      el('rect', { x: 592, y: 170, width: 96, height: 60, rx: 5, fill: '#0F172A' }, svg);
+      txt(640, 206, s.scr || '_', { 'font-size': s.scr && s.scr.length > 8 ? 12 : 15, 'font-weight': 800, fill: '#A5D6A7', 'font-family': 'Consolas,monospace' });
+      el('rect', { x: 628, y: 232, width: 24, height: 8, fill: '#475569' }, svg); el('rect', { x: 614, y: 240, width: 52, height: 6, rx: 3, fill: '#475569' }, svg);
+      txt(640, 262, 'pantalla', { 'font-size': 11, fill: '#475569' });
+      /* ficha de datos que viaja por el bus activo */
+      if (s.bus) {
+        var col = VC[VBC[s.bus]], w = Math.max(34, s.tok.length * 8 + 14), g = el('g', {}, svg);
+        el('rect', { x: -w / 2, y: -12, width: w, height: 24, rx: 12, fill: col, stroke: '#fff', 'stroke-width': 2 }, g);
+        el('text', { x: 0, y: 5, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 800, fill: '#fff', text: s.tok }, g);
+        if (Util.reduceMotion) { var pa = el('path', { d: VBUS[s.bus], fill: 'none' }, svg), q = pa.getPointAtLength(pa.getTotalLength()); g.setAttribute('transform', 'translate(' + q.x + ' ' + q.y + ')'); pa.remove(); }
+        else el('animateMotion', { dur: '1.8s', repeatCount: 'indefinite', path: VBUS[s.bus], calcMode: 'linear' }, g);
+      }
+    }
+    C.ejDatos({ raiz: '#ej-vn', id: 'CIB1-U3-T01-vn', campo: 'p', propuesta: 'area', color: '#7B3FA0',
+      datos: Object.keys(VN).reduce(function (o, k) { var p = VN[k]; p.pasos = p.st.map(function (s) { return s.t; }); o[k] = p; return o; }, {}),
+      dibujar: function (p, i, raiz) { vnSVG($('svg', raiz), p, i); } });
     $$('[data-azar]').forEach(function (b) {
       b.addEventListener('click', function () {
         var det = b.dataset.azar === 'det', L = [];
@@ -310,8 +392,51 @@
     banco([gN, gS, gC]);
   });
 
+  /* ---- 3.7 · Línea del tiempo de lenguajes con modal: historia + «Hola mundo» en consola simulada ---- */
+  var LG = [
+    { n: 'FORTRAN', a: '1957', s: 'F', c: '#5C6BC0', h: '<b>FORmula TRANslation.</b> Lo creó en IBM un equipo encabezado por <b>John Backus</b>; su compilador, liberado en 1957, fue de los primeros lenguajes de alto nivel de uso amplio. Se sigue usando en cálculo científico y de ingeniería.', f: 'hola.f', k: '      PROGRAM HOLA\n      PRINT *, \'Hola mundo\'\n      END', cmd: ['gfortran hola.f -o hola', './hola'], o: ' Hola mundo', p: 'imperativo, compilado' },
+    { n: 'COBOL', a: '1959', s: 'CB', c: '#00838F', h: '<b>COmmon Business-Oriented Language.</b> Lo diseñó en 1959 el comité CODASYL, con gran influencia del trabajo de <b>Grace Hopper</b> (FLOW-MATIC). Se pensó para aplicaciones administrativas y todavía opera en bancos y gobiernos.', f: 'hola.cob', k: '       IDENTIFICATION DIVISION.\n       PROGRAM-ID. HOLA.\n       PROCEDURE DIVISION.\n           DISPLAY \'Hola mundo\'.\n           STOP RUN.', cmd: ['cobc -x hola.cob', './hola'], o: 'Hola mundo', p: 'imperativo, compilado' },
+    { n: 'BASIC', a: '1964', s: 'B', c: '#2E7D32', h: '<b>Beginner\'s All-purpose Symbolic Instruction Code.</b> Lo crearon <b>John G. Kemeny</b> y <b>Thomas E. Kurtz</b> en Dartmouth College para que estudiantes de cualquier carrera pudieran programar. Fue muy popular en las microcomputadoras de los años 80.', f: '(intérprete)', k: '10 PRINT "HOLA MUNDO"\n20 END', cmd: ['RUN'], o: 'HOLA MUNDO', p: 'imperativo, interpretado' },
+    { n: 'Pascal', a: '1970', s: 'Pa', c: '#6D4C41', h: 'Lo diseñó <b>Niklaus Wirth</b> para enseñar <b>programación estructurada</b>; lleva el nombre del matemático Blaise Pascal. Se usó mucho en escuelas y universidades.', f: 'hola.pas', k: "program Hola;\nbegin\n  writeln('Hola mundo')\nend.", cmd: ['fpc hola.pas', './hola'], o: 'Hola mundo', p: 'imperativo estructurado, compilado' },
+    { n: 'C', a: '1972', s: 'C', c: '#1565C0', h: 'Lo creó <b>Dennis Ritchie</b> en los Laboratorios Bell; con él se reescribió el sistema operativo <b>Unix</b>. Su sintaxis influyó en C++, Java, C#, JavaScript y muchos otros.', f: 'hola.c', k: '#include <stdio.h>\n\nint main(void) {\n    printf("Hola mundo\\n");\n    return 0;\n}', cmd: ['gcc hola.c -o hola', './hola'], o: 'Hola mundo', p: 'imperativo, compilado' },
+    { n: 'C++', a: '1983', s: 'C++', c: '#0D47A1', h: '<b>Bjarne Stroustrup</b> (Laboratorios Bell) agregó clases al lenguaje C («C with Classes», 1979); en 1983 tomó el nombre C++ y en 1985 salió su primera versión comercial. Se usa en videojuegos, navegadores y sistemas de alto rendimiento.', f: 'hola.cpp', k: '#include <iostream>\n\nint main() {\n    std::cout << "Hola mundo" << std::endl;\n    return 0;\n}', cmd: ['g++ hola.cpp -o hola', './hola'], o: 'Hola mundo', p: 'multiparadigma (orientado a objetos), compilado' },
+    { n: 'Python', a: '1991', s: 'Py', c: '#F9A825', h: '<b>Guido van Rossum</b> publicó la primera versión en 1991. Su sintaxis legible, con sangría obligatoria, lo volvió popular en educación, ciencia de datos y automatización.', f: 'hola.py', k: 'print("Hola mundo")', cmd: ['python hola.py'], o: 'Hola mundo', p: 'multiparadigma, interpretado' },
+    { n: 'Java', a: '1995', s: 'J', c: '#C62828', h: 'Sun Microsystems (equipo de <b>James Gosling</b>) lo presentó en 1995 con la idea «escribe una vez, ejecútalo en cualquier lugar»: se compila a <i>bytecode</i> y la máquina virtual (JVM) lo ejecuta. Es el lenguaje de esta unidad.', f: 'Hola.java', k: 'public class Hola {\n    public static void main(String[] args) {\n        System.out.println("Hola mundo");\n    }\n}', cmd: ['javac Hola.java', 'java Hola'], o: 'Hola mundo', p: 'orientado a objetos, compilado a bytecode' },
+    { n: 'JavaScript', a: '1995', s: 'JS', c: '#EF6C00', h: '<b>Brendan Eich</b> lo creó en Netscape en 1995 para dar interactividad a las páginas web. A pesar del nombre, no es Java. Hoy funciona en todos los navegadores y también en servidores (Node.js).', f: 'hola.js', k: 'console.log("Hola mundo");', cmd: ['node hola.js'], o: 'Hola mundo', p: 'multiparadigma, interpretado (con compilación JIT)' },
+    { n: 'C#', a: '2000', s: 'C#', c: '#7B3FA0', h: 'Microsoft lo presentó en 2000 junto con la plataforma <b>.NET</b>; su diseño lo dirigió <b>Anders Hejlsberg</b>. Se parece a Java y se usa en aplicaciones de escritorio, web y videojuegos.', f: 'Program.cs', k: 'using System;\n\nclass Hola {\n    static void Main() {\n        Console.WriteLine("Hola mundo");\n    }\n}', cmd: ['dotnet run'], o: 'Hola mundo', p: 'orientado a objetos, compilado a código intermedio' }
+  ];
+  function lineaLenguajes() {
+    var riel = $('#lgt-riel'); if (!riel) return;
+    riel.innerHTML = LG.map(function (l, i) { return '<li><button type="button" class="lgt__it" data-lg="' + i + '" aria-haspopup="dialog" style="--lc:' + l.c + '"><span class="lgt__ins" aria-hidden="true">' + esc(l.s) + '</span><span class="lgt__a">' + l.a + '</span><span class="lgt__n">' + esc(l.n) + '</span></button></li>'; }).join('');
+    var m = document.createElement('div'); m.className = 'modal fade lgt-modal'; m.id = 'lgt-modal'; m.tabIndex = -1; m.setAttribute('aria-labelledby', 'lgt-t'); m.setAttribute('aria-hidden', 'true');
+    m.innerHTML = '<div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h2 class="modal-title fs-5" id="lgt-t"></h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><p id="lgt-h"></p><p class="mx-nota" id="lgt-p"></p><div class="lgt-dos"><div><p class="lgt-arch" id="lgt-f"></p><pre class="lgt-code"><code id="lgt-k"></code></pre></div><div><p class="lgt-arch">Consola (simulación)</p><div class="lgt-cons" id="lgt-c" role="log" aria-live="polite"></div><div class="lgt-bt"><button type="button" class="btn-lab" id="lgt-run"><i class="bi bi-play-fill" aria-hidden="true"></i> Ejecutar</button><button type="button" class="btn-lab btn-lab--sec" id="lgt-clr"><i class="bi bi-eraser" aria-hidden="true"></i> Limpiar</button></div></div></div></div></div></div>';
+    document.body.appendChild(m);
+    var actual = 0, timers = [];
+    function limpia() { timers.forEach(clearTimeout); timers = []; $('#lgt-c').innerHTML = '<span class="lgt-cur">▌</span>'; $('#lgt-run').disabled = false; }
+    function abre(i) {
+      var l = LG[i]; actual = i; $('#lgt-t').innerHTML = '<span class="lgt__ins lgt__ins--sm" style="--lc:' + l.c + '" aria-hidden="true">' + esc(l.s) + '</span> ' + esc(l.n) + ' · ' + l.a;
+      $('#lgt-h').innerHTML = l.h; $('#lgt-p').innerHTML = '<b>Tipo:</b> ' + l.p + '.'; $('#lgt-f').textContent = 'Archivo: ' + l.f; $('#lgt-k').textContent = l.k; limpia();
+      window.bootstrap.Modal.getOrCreateInstance(m).show();
+    }
+    function ejecuta() {
+      limpia(); $('#lgt-run').disabled = true; var l = LG[actual], c = $('#lgt-c'), cur = c.querySelector('.lgt-cur'), t = 0, rap = Util.reduceMotion;
+      var pon = function (html, cls) { var s = document.createElement('span'); s.className = cls || ''; s.innerHTML = html; c.insertBefore(s, cur); return s; };
+      l.cmd.forEach(function (cmd) {
+        timers.push(setTimeout(function () { pon('&gt; ', 'lgt-pr'); }, t));
+        var sp; timers.push(setTimeout(function () { sp = pon('', 'lgt-cmd'); }, t + 1));
+        cmd.split('').forEach(function (ch, j) { timers.push(setTimeout(function () { sp.textContent += ch; }, t + 2 + (rap ? 0 : j * 45))); });
+        t += 2 + (rap ? 0 : cmd.length * 45 + 350);
+        timers.push(setTimeout(function () { pon('\n'); }, t)); t += rap ? 1 : 250;
+      });
+      timers.push(setTimeout(function () { pon(esc(l.o) + '\n', 'lgt-out'); pon('&gt; ', 'lgt-pr'); $('#lgt-run').disabled = false; }, t + (rap ? 0 : 300)));
+    }
+    riel.addEventListener('click', function (e) { var b = e.target.closest('[data-lg]'); if (b) abre(+b.dataset.lg); });
+    $('#lgt-run').addEventListener('click', ejecuta); $('#lgt-clr').addEventListener('click', limpia);
+    m.addEventListener('shown.bs.modal', ejecuta); m.addEventListener('hidden.bs.modal', function () { timers.forEach(clearTimeout); var b = riel.querySelector('[data-lg="' + actual + '"]'); if (b) b.focus(); });
+  }
   /* ================= 3.7 Lenguajes y Java ================= */
   C.pagina('CIB1-U3-T07', function () {
+    lineaLenguajes();
     var KW = 'abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for goto if implements import instanceof int interface long native new package private protected public return short static strictfp super switch synchronized this throw throws transient try void volatile while'.split(' ');
     var CAT = { kw: ['Palabra reservada', 'tiene un significado fijo en el lenguaje (JLS §3.9).'], id: ['Identificador', 'nombre que elige quien programa (variable, clase, método).'], lit: ['Literal', 'valor escrito directamente: número, texto, caracter, true/false o null.'], op: ['Operador', 'indica una operación.'], sep: ['Separador', 'agrupa o separa partes del código: ( ) { } [ ] ; , .'], com: ['Comentario', 'texto para personas; el compilador lo ignora.'] };
     function lex(s) {
@@ -471,7 +596,7 @@
     ], 'Scanner');
     var RG = [['byte', -128, 127], ['short', -32768, 32767], ['int', -2147483648, 2147483647]];
     var gR = function () { var v = R.pick([R.int(0, 127), R.int(128, 32767), R.int(32768, 2000000), -R.int(1, 128), -R.int(129, 32768)]), t = RG.filter(function (r) { return v >= r[1] && v <= r[2]; })[0][0]; return X.opcion('¿Cuál es el tipo entero más pequeño que puede guardar ' + v + '?', '<code>' + t + '</code>', ['byte', 'short', 'int', 'long'].filter(function (x) { return x !== t; }).map(function (x) { return '<code>' + x + '</code>'; }), [['Rangos', 'byte: −128 a 127 · short: −32 768 a 32 767 · int: −2 147 483 648 a 2 147 483 647']], { tag: 'tipos' }); };
-    var gA = function () { var b = R.int(2, 15), h = R.int(2, 15); return { enun: 'Se ejecuta <code>AreaTriangulo</code> y se teclean ' + b + ' y ' + h + '. ¿Qué muestra la última línea?', campos: [{ et: 'Salida', texto: ['Área = ' + J.jd(b * h / 2)] }], resp: [['Cálculo', M(b + '\\cdot ' + h + '/2=' + (b * h / 2))], ['Formato', 'area es double: se imprime ' + J.jd(b * h / 2) + ' (con punto decimal).']], tag: 'salida' }; };
+    var gA = function () { var b = R.int(2, 15), h = R.int(2, 15); return { enun: 'Se ejecuta <code>AreaTriangulo</code> y se teclean ' + b + ' y ' + h + '. ¿Qué muestra la última línea?', campos: [{ et: 'Salida', texto: ['Área = ' + J.jd(b * h / 2)] }], resp: [['Cálculo', M('\\dfrac{' + b + '\\cdot ' + h + '}{2}=' + (b * h / 2))], ['Formato', 'area es double: se imprime ' + J.jd(b * h / 2) + ' (con punto decimal).']], tag: 'salida' }; };
     banco([gM, gR, gA]);
   });
 
@@ -568,4 +693,97 @@
     ], 'ciclos');
     banco([gF, gW, gD]);
   });
+  /* ===== Ejemplos agregados (README §11.0): 3.1 A1 y A3, 3.3 A5, 3.7 A11 y A12 ===== */
+  C.pagina('CIB1-U3-T01', function () {
+    C.ejDatos({ raiz: '#ej-prob', id: 'CIB1-U3-T01-prob', campo: 'p', propuesta: 'pasto', color: '#7B3FA0', datos: {
+      pasto: { n: 'Pasto para un terreno', pasos: [
+        ['Situación', 'Se quiere sembrar pasto en un terreno rectangular de 12 m de largo y 8 m de ancho. El pasto se vende por metro cuadrado.'],
+        ['Estado inicial (datos)', 'Se conocen el largo (12 m) y el ancho (8 m).'],
+        ['Meta (incógnita)', 'Saber cuántos metros cuadrados de pasto hay que comprar.'],
+        ['Condición', 'El área de un rectángulo es largo × ancho y el pasto se compra en m².'],
+        ['Camino de solución', 'Multiplicar: 12 × 8 = <b>96 m²</b>.'],
+        ['¿Lo resuelve una computadora?', 'Sí: basta una secuencia finita de instrucciones precisas (leer el largo, leer el ancho, multiplicar y mostrar).']] },
+      cambio: { n: 'Cambio de un billete', pasos: [
+        ['Situación', 'Una persona paga con un billete de 200 pesos una compra de 135 pesos.'],
+        ['Estado inicial (datos)', 'Se conocen lo que se paga (200) y lo que cuesta la compra (135).'],
+        ['Meta (incógnita)', 'Cuánto cambio entregar y con qué billetes o monedas.'],
+        ['Condición', 'El cambio es lo pagado menos el precio, y debe darse con las piezas disponibles.'],
+        ['Camino de solución', '200 − 135 = <b>65 pesos</b>: un billete de 50, una moneda de 10 y una de 5.'],
+        ['¿Lo resuelve una computadora?', 'Sí: una caja registradora resta y elige piezas de mayor a menor valor.']] },
+      promedio: { n: '¿Mi promedio alcanza 8?', pasos: [
+        ['Situación', 'Un alumno tiene 7, 9 y 8.5 en tres exámenes y quiere saber si su promedio llega a 8.'],
+        ['Estado inicial (datos)', 'Las tres calificaciones: 7, 9 y 8.5.'],
+        ['Meta (incógnita)', 'Saber si el promedio es mayor o igual que 8.'],
+        ['Condición', 'Promedio = suma de las calificaciones entre el número de calificaciones.'],
+        ['Camino de solución', M('\\dfrac{7+9+8.5}{3}=\\dfrac{24.5}{3}\\approx 8.17') + '; como 8.17 ≥ 8, <b>sí alcanza</b>.'],
+        ['¿Lo resuelve una computadora?', 'Sí: sumar, dividir y comparar son instrucciones precisas.']] },
+      ruta: { n: 'Llegar al plantel a tiempo', pasos: [
+        ['Situación', 'Una alumna sale de su casa a las 6:10 y debe entrar al plantel antes de las 7:00.'],
+        ['Estado inicial (datos)', 'Hora de salida 6:10; camina 10 min a la parada y el transporte tarda 35 min.'],
+        ['Meta (incógnita)', 'Saber si llega antes de las 7:00.'],
+        ['Condición', 'Hora de llegada = salida + tiempo caminando + tiempo en transporte.'],
+        ['Camino de solución', '6:10 + 10 min + 35 min = <b>6:55</b>: llega a tiempo, con 5 minutos de margen.'],
+        ['¿Lo resuelve una computadora?', 'Sí, como una aplicación de mapas; pero el tráfico cambia, así que el resultado real tiene incertidumbre.']] }
+    } });
+    var T = function (n, det, dec, rep, cl) { return { n: n, pasos: [['El problema', n + '.'], ['¿Mismas entradas, misma salida?', det], ['¿Hay decisiones?', dec], ['¿Hay pasos que se repiten?', rep], ['Clasificación', cl]] }; };
+    C.ejDatos({ raiz: '#ej-tipo', id: 'CIB1-U3-T01-tipo', campo: 'p', propuesta: 'iva', color: '#00838F', datos: {
+      iva: T('Calcular el IVA de un precio', 'Sí: con el mismo precio siempre sale el mismo IVA (precio × 0.16).', 'No.', 'No.', '<b>Determinístico y secuencial.</b>'),
+      clientes: T('Estimar los clientes de mañana', 'No: la llegada de clientes tiene incertidumbre; solo se estima.', 'No necesariamente.', 'Sí, si se estima con el promedio de días anteriores: «sumar un día» se repite.', '<b>Probabilístico y cíclico.</b>'),
+      boleto: T('Precio del boleto según la edad', 'Sí: con la misma edad siempre sale el mismo precio.', 'Sí: ¿la persona es menor de edad?', 'No.', '<b>Determinístico y condicional.</b>'),
+      promedio: T('Promedio de las 40 calificaciones de un grupo', 'Sí: con las mismas 40 calificaciones sale el mismo promedio.', 'No.', 'Sí: «leer una calificación y sumarla» se repite 40 veces.', '<b>Determinístico y cíclico.</b>'),
+      moneda: T('Simular el lanzamiento de una moneda', 'No: el resultado (águila o sol) depende del azar.', 'No.', 'No (un solo lanzamiento).', '<b>Probabilístico y secuencial.</b>'),
+      clave: T('Pedir la contraseña hasta que sea correcta', 'Sí: con los mismos intentos el programa responde igual.', 'Sí: ¿la contraseña es correcta?', 'Sí: se vuelve a pedir mientras sea incorrecta.', '<b>Determinístico, condicional y cíclico.</b>')
+    } });
+  });
+  C.pagina('CIB1-U3-T03', function () {
+    var ps = function (s) { return C.pre(s); };
+    var D = {
+      cf: { n: 'Convertir °C a °F', fl: [{ t: 'ini' }, { t: 'sal', x: 'Escribir "Grados Celsius:"' }, { t: 'ent', x: 'Leer c' }, { t: 'pro', x: 'f <- 9/5*c + 32' }, { t: 'sal', x: 'Escribir f' }, { t: 'fin' }], pasos: [
+        ['Algoritmo', '<ol class="mb-0"><li>Inicio.</li><li>Pedir y leer los grados Celsius (c).</li><li>Calcular ' + M('f=\\dfrac{9}{5}c+32') + '.</li><li>Mostrar f.</li><li>Fin.</li></ol>'],
+        ['Propiedades de Knuth', 'Finito (5 pasos), definido (cada paso tiene un solo significado), con una entrada (c), una salida (f) y efectivo (solo aritmética).'],
+        ['Diagrama de flujo', 'Terminal → paralelogramo (pedir y leer c) → rectángulo (cálculo) → paralelogramo (mostrar f) → terminal.'],
+        ['Pseudocódigo (PSeInt)', ps('Algoritmo CelsiusAFahrenheit\n\tDefinir c, f Como Real\n\tEscribir "Grados Celsius:"\n\tLeer c\n\tf <- 9/5 * c + 32\n\tEscribir "Fahrenheit: ", f\nFinAlgoritmo')],
+        ['Prueba con datos', 'c = 25 → f = 77; c = 100 → f = 212 (punto de ebullición del agua): resultados conocidos, el algoritmo es correcto.']] },
+      prom: { n: 'Promedio de tres calificaciones', fl: [{ t: 'ini' }, { t: 'ent', x: 'Leer a, b, c' }, { t: 'pro', x: 'p <- (a + b + c)/3' }, { t: 'sal', x: 'Escribir p' }, { t: 'fin' }], pasos: [
+        ['Algoritmo', '<ol class="mb-0"><li>Inicio.</li><li>Leer las tres calificaciones a, b y c.</li><li>Calcular ' + M('p=\\dfrac{a+b+c}{3}') + '.</li><li>Mostrar p.</li><li>Fin.</li></ol>'],
+        ['Propiedades de Knuth', 'Finito (5 pasos), definido, con tres entradas, una salida y efectivo.'],
+        ['Diagrama de flujo', 'Terminal → paralelogramo (leer a, b, c) → rectángulo (promedio) → paralelogramo (mostrar) → terminal.'],
+        ['Pseudocódigo (PSeInt)', ps('Algoritmo Promedio\n\tDefinir a, b, c, p Como Real\n\tLeer a, b, c\n\tp <- (a + b + c) / 3\n\tEscribir "Promedio: ", p\nFinAlgoritmo')],
+        ['Prueba con datos', '7, 9 y 8.5 → ' + M('p=\\dfrac{24.5}{3}\\approx 8.17') + '; 10, 10 y 10 → p = 10.']] },
+      iva: { n: 'Precio con IVA', fl: [{ t: 'ini' }, { t: 'ent', x: 'Leer precio' }, { t: 'pro', x: 'total <- precio*1.16' }, { t: 'sal', x: 'Escribir total' }, { t: 'fin' }], pasos: [
+        ['Algoritmo', '<ol class="mb-0"><li>Inicio.</li><li>Leer el precio sin IVA.</li><li>Calcular total = precio × 1.16 (precio más 16 %).</li><li>Mostrar total.</li><li>Fin.</li></ol>'],
+        ['Propiedades de Knuth', 'Finito, definido, con una entrada (precio), una salida (total) y efectivo.'],
+        ['Diagrama de flujo', 'Terminal → paralelogramo (leer precio) → rectángulo (total) → paralelogramo (mostrar) → terminal.'],
+        ['Pseudocódigo (PSeInt)', ps('Algoritmo PrecioConIVA\n\tDefinir precio, total Como Real\n\tLeer precio\n\ttotal <- precio * 1.16\n\tEscribir "Total: ", total\nFinAlgoritmo')],
+        ['Prueba con datos', 'precio = 250 → total = 290; precio = 99.5 → total = 115.42.']] }
+    };
+    C.ejDatos({ raiz: '#ej-tres', id: 'CIB1-U3-T03-tres', campo: 'p', propuesta: 'cf', datos: D,
+      dibujar: function (v, i, raiz) { var svg = $('svg', raiz); C.flujo(svg, v.fl); svg.classList.toggle('fl-tenue', i >= 0 && i < 2); } });
+  });
+  C.pagina('CIB1-U3-T07', function () {
+    var V = [['j10', '1.0', '1996'], ['j5', '5.0', '2004'], ['j8', '8', '2014'], ['j11', '11', '2018'], ['j17', '17', '2021'], ['j21', '21', '2023']];
+    var D = {
+      j10: { n: 'JDK 1.0', pasos: [['Fecha', 'Enero de 1996: Sun publica el primer kit de desarrollo de Java.'], ['Novedad principal', 'El lenguaje, la JVM, el bytecode y las bibliotecas iniciales (AWT para ventanas, applets para el navegador).'], ['Ejemplo de código', C.pre('public class Hola {\n    public static void main(String[] args) {\n        System.out.println("Hola, mundo");\n    }\n}')], ['Por qué importa', '«Escribe una vez, ejecuta en cualquier lugar»: el mismo .class corre en cualquier sistema con JVM.']] },
+      j5: { n: 'J2SE 5.0', pasos: [['Fecha', 'Septiembre de 2004.'], ['Novedad principal', 'Genéricos, ciclo for mejorado, autoboxing, enum, argumentos variables y anotaciones.'], ['Ejemplo de código', C.pre('ArrayList<String> nombres = new ArrayList<String>();\nnombres.add("Ana");\nfor (String n : nombres) {\n    System.out.println(n);\n}')], ['Por qué importa', 'Las colecciones indican el tipo de sus elementos y el compilador lo verifica (Cibernética II, temática 2.8).']] },
+      j8: { n: 'Java SE 8', pasos: [['Fecha', 'Marzo de 2014.'], ['Novedad principal', 'Expresiones lambda, streams y la nueva API de fechas (java.time).'], ['Ejemplo de código', C.pre('List<Integer> xs = Arrays.asList(3, 8, 5);\nxs.forEach(x -> System.out.println(x * 2));')], ['Por qué importa', 'Agrega un estilo funcional; las lambdas se usan, por ejemplo, para atender botones en Swing (Cibernética II, Unidad 4).']] },
+      j11: { n: 'Java SE 11', pasos: [['Fecha', 'Septiembre de 2018: versión de soporte extendido (LTS).'], ['Novedad principal', 'Ejecutar un archivo fuente sin compilarlo antes (java Hola.java) y cliente HTTP estándar; var (desde Java 10) se admite en parámetros de lambdas.'], ['Ejemplo de código', C.pre('// sin javac previo:\n//   java Hola.java\nvar saludo = "Hola";   // el tipo String se infiere\nSystem.out.println(saludo);')], ['Por qué importa', 'Primera LTS con el ritmo de una versión nueva cada seis meses.']] },
+      j17: { n: 'Java SE 17', pasos: [['Fecha', 'Septiembre de 2021: versión LTS.'], ['Novedad principal', 'Clases selladas; es la primera LTS con records (Java 16) y bloques de texto (Java 15).'], ['Ejemplo de código', C.pre('record Punto(int x, int y) { }\n\nPunto p = new Punto(3, 4);\nSystem.out.println(p);   // Punto[x=3, y=4]')], ['Por qué importa', 'Un record crea en una línea una clase con atributos, constructor, getters, equals y toString.']] },
+      j21: { n: 'Java SE 21', pasos: [['Fecha', 'Septiembre de 2023: versión LTS (la usada como referencia en estas páginas).'], ['Novedad principal', 'Hilos virtuales, coincidencia de patrones en switch y patrones de record.'], ['Ejemplo de código', C.pre('Object o = 42;\nString s = switch (o) {\n    case Integer i -> "entero " + i;\n    case String t  -> "texto " + t;\n    default        -> "otro";\n};')], ['Por qué importa', 'Programas concurrentes más sencillos y decisiones por tipo más legibles.']] }
+    };
+    C.ejDatos({ raiz: '#ej-jver', id: 'CIB1-U3-T07-jver', campo: 'v', propuesta: 'j21', datos: D, dibujar: function (v, i, raiz) {
+      var svg = $('svg', raiz), o = '<line x1="50" y1="80" x2="590" y2="80" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>';
+      V.forEach(function (x, k) { var cx = 50 + k * 108, on = x[0] === v._k; o += '<g class="' + (on ? 'jv-on' : '') + '"><circle cx="' + cx + '" cy="80" r="' + (on ? 22 : 14) + '" fill="' + (on ? '#1565C0' : '#fff') + '" stroke="#1565C0" stroke-width="4"/><text x="' + cx + '" y="' + (on ? 86 : 85) + '" text-anchor="middle" font-size="' + (on ? 15 : 12) + '" font-weight="800" fill="' + (on ? '#fff' : '#1565C0') + '">' + x[1] + '</text><text x="' + cx + '" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">' + x[2] + '</text></g>'; });
+      o += '<text x="320" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#1565C0">' + esc(v.n) + (i >= 0 ? ' · ' + esc(v.pasos[i][0]) : '') + '</text>';
+      svg.innerHTML = o; } });
+    var S = function (n, cod, car, por) { return { n: n, pasos: [['Situación', n + '.'], ['Código', C.pre(cod)], ['Característica', '<b>' + car + '</b>'], ['Por qué', por]] }; };
+    C.ejDatos({ raiz: '#ej-carac', id: 'CIB1-U3-T07-carac', campo: 's', propuesta: 'neutral', color: '#2E7D32', datos: {
+      neutral: S('El mismo Hola.class corre en Windows y en Linux', 'javac Hola.java      → genera Hola.class (bytecode)\njava Hola            → en Windows\njava Hola            → en Linux o macOS', 'Arquitectura neutral y portable', 'El compilador no genera código de un procesador, sino bytecode; cada sistema tiene su propia JVM que lo ejecuta.'),
+      robusto: S('Asignar un texto a una variable int', 'int edad = "quince";\n// error: incompatible types:\n// String cannot be converted to int', 'Robusto', 'La verificación estricta de tipos detecta el error al compilar, antes de que el programa se ejecute.'),
+      biblio: S('Leer un número del teclado y sacar su raíz', 'Scanner sc = new Scanner(System.in);\ndouble x = sc.nextDouble();\nSystem.out.println(Math.sqrt(x));', 'Amplio conjunto de bibliotecas', 'Scanner y Math ya vienen en la API estándar: no hay que programar la lectura ni la raíz cuadrada.'),
+      objetos: S('Crear dos alumnos con nombre y promedio', 'Alumno a = new Alumno("Ana", 8.7);\nAlumno b = new Alumno("Luis", 5.4);\nSystem.out.println(a.esRegular());', 'Orientado a objetos', 'El programa se organiza en clases (Alumno) y objetos (a, b) que reciben mensajes (esRegular).'),
+      interp: S('La JVM ejecuta el bytecode', 'java Hola\n// la JVM interpreta el bytecode y compila\n// a código máquina las partes que más se usan (JIT)', 'Interpretado (con compilación JIT)', 'El bytecode se interpreta; la compilación «justo a tiempo» le da buen rendimiento.'),
+      distrib: S('Leer una página web desde un programa', 'var in = URI.create("https://www.unam.mx")\n             .toURL().openStream();\n// se lee como si fuera un archivo', 'Distribuido', 'Las bibliotecas de red permiten abrir un recurso de internet casi igual que un archivo local.')
+    } });
+  });
+
 })();

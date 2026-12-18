@@ -283,6 +283,11 @@
       "fecha": "2026-12-17",
       "descripcion": "Cibernética y Computación II completa: 26 temáticas (U1 POO y UML, U2 estructuras de control y datos, U3 herencia y polimorfismo, U4 interfaz gráfica Swing). Consola en U1-U3 con salida esperada verificada; javax.swing solo en U4, con ventanas simuladas y registro de eventos. Fuentes: programa oficial, JLS, API y Java Tutorials de Oracle, UML 2.5.1, Booch, Krasner y Pope, OMS. Diseño en docs/diseno-interactivo-cib2.md.",
       "aplicado": false
+    },
+    {
+      "fecha": "2026-12-17",
+      "descripcion": "Se aplicó checklist-aplicar.json a Cibernética I y II: (5) encabezado «Conceptos y descripciones formales» y ejemplo interactivo en 16 aprendizajes que no los tenían (11 EJ nuevos con CIB.ejDatos y CIB.mapaPasos en motor-cib.js); (10) actividades «Inténtalo tú mismo» con botón aria-expanded/aria-controls en lugar de <details>; (17) fracciones apiladas en 2.12 y 3.10; (24) áreas táctiles de 44 px (código, Swing simulado, menú, navbar, anexo); verificación: 0 errores de consola, sin desborde a 390/1280 px en 63 páginas.",
+      "aplicado": false
     }
   ],
   "paginas": [
@@ -4649,6 +4654,11 @@
         {
           "fecha": "2026-12-17",
           "descripcion": "Contenido completo: conceptos con fuente, ejemplo interactivo paso a paso guardado en localStorage, SVG animado, actividad «Inténtalo tú mismo» y banco de ejercicios (tools/cib/cib1_u1.php + js/labs/cib1-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
+          "aplicado": false
+        },
+        {
+          "fecha": "2026-12-17",
+          "descripcion": "Antecedentes: línea de tiempo interactiva (#lab-ant) con 7 hitos en 4 épocas de color, ilustración SVG animada por hito, navegación con clic, teclado, botones, Recorrer y barra; la tabla queda plegada como alternativa. Punto 31 de checklist-aplicar.json.",
           "aplicado": false
         }
       ]
