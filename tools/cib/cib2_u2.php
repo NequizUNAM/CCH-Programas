@@ -379,6 +379,101 @@ public class Registro {
 J;
 $salReg = "1. Inscribir  2. Reporte  0. Salir\nOpción: 1\nNombre: Ana\nCalificación 1: 9\nCalificación 2: 8\nCalificación 3: 10\n1. Inscribir  2. Reporte  0. Salir\nOpción: 1\nNombre: Luis\nCalificación 1: 5\nCalificación 2: 6\nCalificación 3: 4\n1. Inscribir  2. Reporte  0. Salir\nOpción: 2\nAprobados: 1 de 2\nMejor promedio: Ana\n1. Inscribir  2. Reporte  0. Salir\nOpción: x\nEscribe un número.\n1. Inscribir  2. Reporte  0. Salir\nOpción: 0\nHasta luego.";
 
+/* Trazas para la Ventana IDE (punto 76); la línea se busca por su texto */
+$trClas = [
+  [1, 'public static void main', 'Inicia <code>main</code>.', [], null],
+  [1, 'Clasificador c = new', 'Se crea el objeto con el constructor por omisión.', [], null],
+  [0, 'return (n % 2 == 0)', '<code>paridad(7)</code>: 7 % 2 = 1; 1 == 0 es false → "impar".', ['n' => '7'], null],
+  [1, 'c.paridad(7)', 'Se imprime lo que devolvió.', [], 'impar'],
+  [0, 'if (c >= 9)', '<code>calificacion(8.5)</code>: ¿8.5 &gt;= 9? false.', ['c' => '8.5'], null],
+  [0, '} else if (c >= 8)', '¿8.5 &gt;= 8? true.', ['c' => '8.5'], null],
+  [0, 'return "B";', 'Devuelve "B" y sale del método: ya no revisa los demás casos.', ['c' => '8.5'], null],
+  [1, 'c.calificacion(8.5)', 'Se imprime.', [], 'B'],
+  [0, 'switch (d)', '<code>diaSemana(3)</code>: se busca el <code>case 3</code>.', ['d' => '3'], null],
+  [0, 'case 3: return', 'Coincide: <code>return</code> sale del switch y del método.', ['d' => '3'], null],
+  [1, 'c.diaSemana(3)', 'Se imprime.', [], 'miércoles'],
+  [0, 'switch (d)', '<code>diaSemana(7)</code>: ningún case vale 7.', ['d' => '7'], null],
+  [0, 'default: return', 'Se ejecuta <code>default</code>.', ['d' => '7'], null],
+  [1, 'c.diaSemana(7)', 'Se imprime y termina el programa.', [], 'fin de semana'],
+];
+$trCuenta = [
+  [1, 'public static void main', 'Inicia <code>main</code>.', [], null],
+  [1, 'Cuenta c = new', 'El saldo empieza en 0.0 (valor por omisión).', ['c.saldo' => '0.0'], null],
+  [1, 'c.depositar(500);', 'Se depositan 500.', ['c.saldo' => '0.0'], null],
+  [0, 'if (monto <= 0)', '¿500.0 &lt;= 0? false: no se lanza nada.', ['monto' => '500.0', 'saldo' => '0.0'], null],
+  [0, 'saldo += monto;', 'saldo = 0.0 + 500.0 = 500.0.', ['monto' => '500.0', 'saldo' => '500.0'], null],
+  [1, 'c.retirar(800);', 'Dentro del <code>try</code>: se intenta retirar 800.', ['c.saldo' => '500.0'], null],
+  [0, 'if (monto <= 0)@2', '¿800.0 &lt;= 0? false.', ['monto' => '800.0', 'saldo' => '500.0'], null],
+  [0, 'if (monto > saldo)', '¿800.0 &gt; 500.0? true.', ['monto' => '800.0', 'saldo' => '500.0'], null],
+  [0, 'throw new IllegalStateException', '<code>throw</code> lanza la excepción: el método se interrumpe y el saldo no cambia.', ['saldo' => '500.0'], null],
+  [1, 'catch (IllegalStateException e)', 'La excepción coincide con este <code>catch</code>.', ['e.getMessage()' => '"Saldo insuficiente"'], null],
+  [1, 'System.out.println("Error: " + e.getMessage());', 'Se imprime el mensaje.', ['e.getMessage()' => '"Saldo insuficiente"'], 'Error: Saldo insuficiente'],
+  [1, 'int a = 10, b = 0;', 'Segundo bloque <code>try</code>.', ['a' => '10', 'b' => '0'], null],
+  [1, 'System.out.println(a / b);', 'División entera entre 0: la JVM lanza <code>ArithmeticException</code> y no se imprime nada aquí.', ['a' => '10', 'b' => '0'], null],
+  [1, 'catch (ArithmeticException e)', 'La atrapa el segundo <code>catch</code>.', ['e.getMessage()' => '"/ by zero"'], null],
+  [1, 'System.out.println("Error: " + e.getMessage());@2', 'Se imprime su mensaje.', ['e.getMessage()' => '"/ by zero"'], 'Error: / by zero'],
+  [1, '"Saldo: "', 'El retiro fallido no cambió el saldo.', ['c.saldo' => '500.0'], 'Saldo: 500.0'],
+];
+$trSeries = [
+  [1, 'public static void main', 'Inicia <code>main</code>.', [], null],
+  [1, 's.factorial(5)', 'Se llama a <code>factorial(5)</code>.', [], null],
+  [0, 'long f = 1;', 'f empieza en 1.', ['n' => '5', 'f' => '1'], null],
+  [0, 'f *= i;', 'i = 2: f = 1 × 2 = 2.', ['i' => '2', 'f' => '2'], null],
+  [0, 'f *= i;', 'i = 3: f = 2 × 3 = 6.', ['i' => '3', 'f' => '6'], null],
+  [0, 'f *= i;', 'i = 4: f = 6 × 4 = 24.', ['i' => '4', 'f' => '24'], null],
+  [0, 'f *= i;', 'i = 5: f = 24 × 5 = 120. Luego i = 6 y la condición 6 &lt;= 5 es false.', ['i' => '5', 'f' => '120'], null],
+  [0, 'return f;', 'Devuelve 120.', ['f' => '120'], null],
+  [1, 's.factorial(5)', 'Se imprime.', [], '120'],
+  [1, 's.factorial(20)', 'El mismo ciclo con n = 20 da 20! = 2 432 902 008 176 640 000 (cabe en <code>long</code>).', ['f' => '2432902008176640000'], '2432902008176640000'],
+  [1, 's.sumaDigitos(2026)', 'Se llama a <code>sumaDigitos(2026)</code>.', [], null],
+  [0, 's += n % 10;', 'n = 2026: s = 0 + 6 = 6; luego n = 202.', ['n' => '202', 's' => '6'], null],
+  [0, 's += n % 10;', 'n = 202: s = 6 + 2 = 8; luego n = 20.', ['n' => '20', 's' => '8'], null],
+  [0, 's += n % 10;', 'n = 20: s = 8 + 0 = 8; luego n = 2.', ['n' => '2', 's' => '8'], null],
+  [0, 's += n % 10;', 'n = 2: s = 8 + 2 = 10; luego n = 0 y el while termina.', ['n' => '0', 's' => '10'], null],
+  [1, 's.sumaDigitos(2026)', 'Se imprime.', [], '10'],
+  [1, 's.mcd(48, 18)', 'Se llama a <code>mcd(48, 18)</code>.', ['a' => '48', 'b' => '18'], null],
+  [0, 'r = a % b;', '48 % 18 = 12; a = 18, b = 12. ¿r != 0? sí: repite.', ['r' => '12', 'a' => '18', 'b' => '12'], null],
+  [0, 'r = a % b;', '18 % 12 = 6; a = 12, b = 6. ¿r != 0? sí: repite.', ['r' => '6', 'a' => '12', 'b' => '6'], null],
+  [0, 'r = a % b;', '12 % 6 = 0; a = 6, b = 0. ¿r != 0? no: sale del do-while.', ['r' => '0', 'a' => '6', 'b' => '0'], null],
+  [0, 'return a;', 'Devuelve 6.', ['a' => '6'], null],
+  [1, 's.mcd(48, 18)', 'Se imprime.', [], '6'],
+];
+$trReg = [
+  [2, 'public static void main', 'Inicia <code>main</code>.', [], null],
+  [2, 'Scanner sc = new', 'Se prepara la lectura del teclado.', [], null],
+  [2, 'Grupo g = new Grupo();', 'El grupo empieza con su ArrayList vacío.', ['g.tamano()' => '0'], null],
+  [2, 'int op = -1;', 'op empieza en -1.', ['op' => '-1'], null],
+  [2, 'System.out.println("1. Inscribir', 'Se muestra el menú.', ['op' => '-1'], '1. Inscribir  2. Reporte  0. Salir'],
+  [2, 'op = sc.nextInt();', 'Se teclea 1.', ['op' => '1'], 'Opción: 1'],
+  [2, 'case 1:', 'Opción 1: inscribir.', ['op' => '1'], null],
+  [2, 'String nombre = sc.next();', 'Se lee el nombre.', ['nombre' => '"Ana"'], 'Nombre: Ana'],
+  [2, 'cal[i] = sc.nextDouble();', 'El <code>for</code> lee tres calificaciones.', ['nombre' => '"Ana"', 'cal' => '{9.0, 8.0, 10.0}'], "Calificación 1: 9\nCalificación 2: 8\nCalificación 3: 10"],
+  [2, 'g.inscribir(new Alumno', 'Se crea el Alumno y se le pasa al grupo.', ['nombre' => '"Ana"', 'cal' => '{9.0, 8.0, 10.0}'], null],
+  [0, 'this.calificaciones = calificaciones;', 'El constructor guarda nombre y arreglo.', ['this.nombre' => '"Ana"', 'this.calificaciones' => '{9.0, 8.0, 10.0}'], null],
+  [1, 'alumnos.add(a);', 'El grupo lo agrega a su lista.', ['alumnos.size()' => '1'], null],
+  [2, '} while (op != 0);', 'op = 1 ≠ 0: se repite el menú.', ['op' => '1'], null],
+  [2, 'System.out.println("1. Inscribir', 'Menú otra vez.', ['op' => '1'], '1. Inscribir  2. Reporte  0. Salir'],
+  [2, 'cal[i] = sc.nextDouble();', 'Mismo camino: se inscribe a Luis con 5, 6 y 4.', ['nombre' => '"Luis"', 'cal' => '{5.0, 6.0, 4.0}'], "Opción: 1\nNombre: Luis\nCalificación 1: 5\nCalificación 2: 6\nCalificación 3: 4"],
+  [1, 'alumnos.add(a);', 'Ahora hay 2 alumnos.', ['alumnos.size()' => '2'], null],
+  [2, 'System.out.println("1. Inscribir', 'Menú.', ['op' => '1'], '1. Inscribir  2. Reporte  0. Salir'],
+  [2, 'case 2:', 'Se teclea 2: reporte.', ['op' => '2'], 'Opción: 2'],
+  [0, 'return suma / calificaciones.length;', '<code>promedio()</code> con for-each: Ana (9 + 8 + 10) / 3 = 9.0; Luis (5 + 6 + 4) / 3 = 5.0.', ['Ana' => '9.0', 'Luis' => '5.0'], null],
+  [1, 'if (a.promedio() >= 6) n++;', '<code>aprobados()</code>: Ana 9.0 ≥ 6 sí; Luis 5.0 ≥ 6 no → 1.', ['n' => '1'], null],
+  [2, '"Aprobados: "', 'Se imprime el reporte.', ['g.aprobados()' => '1', 'g.tamano()' => '2'], 'Aprobados: 1 de 2'],
+  [1, 'if (a.promedio() > m.promedio()) m = a;', '<code>mejor()</code>: empieza con Ana (9.0); Luis (5.0) no es mayor.', ['m' => 'Ana'], null],
+  [2, '"Mejor promedio: "', 'Se imprime el nombre del mejor.', ['g.mejor()' => 'Ana'], 'Mejor promedio: Ana'],
+  [2, 'System.out.println("1. Inscribir', 'Menú.', ['op' => '2'], '1. Inscribir  2. Reporte  0. Salir'],
+  [2, 'op = sc.nextInt();', 'Se teclea «x»: <code>nextInt()</code> lanza <code>InputMismatchException</code>; op conserva 2.', ['op' => '2'], 'Opción: x'],
+  [2, 'catch (InputMismatchException e)', 'El <code>catch</code> atiende la excepción.', ['op' => '2'], null],
+  [2, 'System.out.println("Escribe un número.");', 'Aviso para la persona usuaria.', ['op' => '2'], 'Escribe un número.'],
+  [2, 'sc.next();', 'Descarta la «x» para no repetir el error.', ['op' => '2'], null],
+  [2, '} while (op != 0);', 'op = 2 ≠ 0: otra vuelta.', ['op' => '2'], null],
+  [2, 'System.out.println("1. Inscribir', 'Menú.', ['op' => '2'], '1. Inscribir  2. Reporte  0. Salir'],
+  [2, 'case 0:', 'Se teclea 0.', ['op' => '0'], 'Opción: 0'],
+  [2, 'System.out.println("Hasta luego.");', 'Mensaje de despedida.', ['op' => '0'], 'Hasta luego.'],
+  [2, '} while (op != 0);', 'op = 0: termina el ciclo y el programa.', ['op' => '0'], null],
+];
+
 $arrFig = '<div class="arr-vis" aria-live="polite"></div>';
 
 return [
@@ -386,16 +481,15 @@ return [
 /* ===================== 2.1 ===================== */
 'CIB2-U2-T01' => [
   'sub' => 'condición ? valor1 : valor2', 'sub_aria' => 'condición, signo de interrogación, valor 1, dos puntos, valor 2',
-  'cuerpo' => function () use ($C1, $tut, $jClas, $jPruebaClas) {
+  'cuerpo' => function () use ($C1, $tut, $jClas, $jPruebaClas, $trClas) {
     $a = st('Conceptos y descripciones formales') .
-      tabla(['Estructura', 'Sintaxis', 'Cuándo usarla'], [['Simple', '<code>if (c) { … }</code>', 'hacer algo solo si se cumple c'], ['Compuesta', '<code>if (c) { … } else { … }</code>', 'dos caminos excluyentes'], ['Anidada', '<code>if (c1) { … } else if (c2) { … } else { … }</code>', 'rangos o varias condiciones'], ['Operador ternario', '<code>v = c ? a : b;</code>', 'elegir entre dos <b>valores</b> en una expresión'], ['Múltiple', '<code>switch (x) { case …: … break; default: … }</code>', 'valores exactos (int, char, String, enum)']]) .
+      '<p class="cnd-lead">Elige una estructura en la fila de botones. Arriba escribes los datos <b>como los leería Scanner</b> (solo se aceptan datos válidos para el tipo declarado); a la izquierda ves solo la sintaxis y a la derecha la salida. Las líneas que se ejecutan se iluminan.</p><div class="cnd" id="cnd-lab"><div class="cnd-tabs" role="tablist" aria-label="Estructuras condicionales y comparaciones"></div><div class="cnd-panel" id="cnd-panel" role="tabpanel"><h4 class="cnd-tit"></h4><p class="cnd-desc"></p><div class="cnd-in"></div><div class="cnd-dos"><div class="cnd-izq"><span class="cnd-lbl"><i class="bi bi-code-slash" aria-hidden="true"></i> Sintaxis</span><ol class="cnd-cod"></ol></div><div class="cnd-der"><span class="cnd-lbl"><i class="bi bi-terminal" aria-hidden="true"></i> Salida</span><pre class="cnd-out" aria-live="polite"></pre><p class="cnd-exp" aria-live="polite"></p></div></div></div></div>' .
       tarjetas([
         tarjeta('def', 'Operador ternario', '<p><code>condición ? expr1 : expr2</code> vale <code>expr1</code> si la condición es verdadera y <code>expr2</code> si es falsa. Es una <b>expresión</b> (produce un valor), no una sentencia: <code>String p = (n % 2 == 0) ? "par" : "impar";</code></p>', $tut('java/nutsandbolts/op2.html', 'Equality, Relational, and Conditional Operators')),
         tarjeta('def', 'Condicionales dentro de métodos', '<p>En POO las decisiones viven dentro de los métodos de una clase. Un <code>return</code> dentro de un <code>if</code> termina el método en ese punto; por eso en <code>calificacion</code> no hace falta <code>break</code> ni variables extra.</p>', $tut('java/nutsandbolts/if.html', 'The if-then and if-then-else Statements')),
         tarjeta('ctx', 'switch con flecha (Java 14 en adelante)', '<p>Desde Java 14 existe la forma <code>case 1 -&gt; "lunes";</code> que no «cae» al siguiente caso y puede usarse como expresión. En el curso se usa la forma clásica con <code>break</code> o <code>return</code>, compatible con cualquier versión.</p>', $tut('java/nutsandbolts/switch.html', 'The switch Statement')),
       ], 3) .
-      codigo(2, 'Clasificador.java', $jClas) .
-      codigo(2, 'PruebaClasificador.java', $jPruebaClas, "impar\nB\nmiércoles\nfin de semana") .
+      ide(2, 'Clasificador y su prueba', [['Clasificador.java', $jClas], ['PruebaClasificador.java (main)', $jPruebaClas]], "impar\nB\nmiércoles\nfin de semana", $trClas) .
       traza('ej-clas', 'Ejemplo interactivo: ¿qué devuelve cada método?', 'Escribe los argumentos. La prueba de escritorio llama a los tres métodos y resalta las líneas que se ejecutan; observa que el <code>return</code> termina el método.',
         [campo('n', 'paridad(n)', '7', 'number', ['ancho' => '8ch']), campo('c', 'calificacion(c)', '8.5', 'number', ['step' => 'any', 'ancho' => '8ch']), campo('d', 'diaSemana(d)', '3', 'number', ['ancho' => '8ch'])],
         codigo(2, 'Clasificador.java (prueba de escritorio)', $jClas), [['7, 8.5, 3', ['n' => '7', 'c' => '8.5', 'd' => '3']], ['10, 5.9, 6', ['n' => '10', 'c' => '5.9', 'd' => '6']], ['-3, 9, 1', ['n' => '-3', 'c' => '9', 'd' => '1']]]) .
@@ -408,7 +502,7 @@ return [
 /* ===================== 2.2 ===================== */
 'CIB2-U2-T02' => [
   'sub' => 'try { … } catch (Excepción e) { … } finally { … }', 'sub_aria' => 'try, catch y finally',
-  'cuerpo' => function () use ($C5, $tut, $api, $jEdad, $jCuenta, $jPruebaCuenta) {
+  'cuerpo' => function () use ($C5, $tut, $api, $jEdad, $jCuenta, $jPruebaCuenta, $trCuenta) {
     $a = st('Conceptos y descripciones formales') . tarjetas([
         tarjeta('def', 'Excepción', '<p>Evento que ocurre durante la ejecución e <b>interrumpe el flujo normal</b> del programa (dividir un entero entre cero, un índice fuera del arreglo, un dato con formato equivocado). Java crea un <b>objeto</b> excepción y lo «lanza»; si nadie lo atrapa, el programa termina con un mensaje de error.</p>', $tut('essential/exceptions/definition.html', 'What Is an Exception?')),
         tarjeta('def', 'try, catch y finally', lista(['<code>try</code>: bloque con el código que puede fallar.', '<code>catch (Tipo e)</code>: atrapa las excepciones de ese tipo (o subclases) y las maneja.', '<code>finally</code>: se ejecuta <b>siempre</b>, haya o no excepción (cerrar archivos, mensajes finales).']), $tut('essential/exceptions/handling.html', 'Catching and Handling Exceptions')),
@@ -421,8 +515,7 @@ return [
       codigo(2, 'LeerEdad.java (try-catch-finally)', $jEdad, "Edad: dieciséis\nEso no es un número entero.\nFin de la lectura.") .
       traza('ej-edad', 'Ejemplo interactivo: el camino de una excepción', 'Escribe lo que teclearía la persona usuaria. Si no es un entero, <code>nextInt()</code> lanza una excepción y la ejecución salta al <code>catch</code>; el <code>finally</code> se ejecuta en ambos casos.',
         [campo('x', 'Se teclea', '16', 'text', ['ancho' => '12ch'])], codigo(2, 'LeerEdad.java (prueba de escritorio)', $jEdad), [['16', ['x' => '16']], ['dieciséis', ['x' => 'dieciséis']], ['16.5', ['x' => '16.5']], ['-2', ['x' => '-2']]], 'Ejecutar') .
-      codigo(2, 'Cuenta.java (throw)', $jCuenta) .
-      codigo(2, 'PruebaCuenta.java', $jPruebaCuenta, "Error: Saldo insuficiente\nError: / by zero\nSaldo: 500.0") .
+      ide(2, 'Cuenta: throw, try y catch', [['Cuenta.java (throw)', $jCuenta], ['PruebaCuenta.java (main)', $jPruebaCuenta]], "Error: Saldo insuficiente\nError: / by zero\nSaldo: 500.0", $trCuenta) .
       actividad('act-exc', '<p>¿Qué excepción lanza cada instrucción?</p><div id="exc-lista"></div><button type="button" class="btn-lab" id="exc-rev">Revisar</button><p class="lab-msg" id="exc-msg" role="alert"></p>');
     return leccion('a2', 'Excepciones', $C5, '2', $a, 2, null, 'try · catch · finally · throw · tipos') .
       ejercicios() . fuentes([F('prog'), $tut('essential/exceptions/', 'Lesson: Exceptions'), $tut('essential/exceptions/throwing.html', 'How to Throw Exceptions'), $tut('essential/exceptions/runtime.html', 'Unchecked Exceptions — The Controversy'), $api('java/lang/Throwable.html', 'Throwable'), F('jls')]);
@@ -432,15 +525,14 @@ return [
 /* ===================== 2.3 ===================== */
 'CIB2-U2-T03' => [
   'sub' => 'for · while · do-while dentro de métodos', 'sub_aria' => 'for, while y do while dentro de métodos',
-  'cuerpo' => function () use ($C3, $tut, $fKnuth, $jSeries, $jPruebaSeries) {
+  'cuerpo' => function () use ($C3, $tut, $fKnuth, $jSeries, $jPruebaSeries, $trSeries) {
     $a = st('Conceptos y descripciones formales') . tarjetas([
         tarjeta('def', 'for', '<p>Cuando se conoce el número de repeticiones: <code>for (int i = 2; i &lt;= n; i++)</code>. Ejemplo: factorial ' . tex('n!=1\\cdot 2\\cdots n') . '.</p>', $tut('java/nutsandbolts/for.html', 'The for Statement')),
         tarjeta('def', 'while', '<p>Cuando la repetición depende de una condición que se evalúa <b>antes</b>: separar los dígitos de un número mientras sea mayor que 0 (<code>n % 10</code> da el último dígito y <code>n /= 10</code> lo quita).</p>', $tut('java/nutsandbolts/while.html', 'The while and do-while Statements')),
         tarjeta('def', 'do-while', '<p>El cuerpo se ejecuta <b>al menos una vez</b>. El algoritmo de Euclides para el máximo común divisor repite «dividir y quedarse con el residuo» hasta que el residuo es 0.</p>', $fKnuth),
       ], 3) .
       '<div class="setdef">' . tex('\\text{mcd}(a,b)=\\text{mcd}(b,\\;a \\bmod b),\\qquad \\text{mcd}(a,0)=a', true) . '</div>' .
-      codigo(2, 'Series.java (tres métodos con ciclos)', $jSeries) .
-      codigo(2, 'PruebaSeries.java', $jPruebaSeries, "120\n2432902008176640000\n10\n6") .
+      ide(2, 'Series: for, while y do-while', [['Series.java (tres métodos con ciclos)', $jSeries], ['PruebaSeries.java (main)', $jPruebaSeries]], "120\n2432902008176640000\n10\n6", $trSeries) .
       '<p class="mx-nota"><code>factorial</code> devuelve <code>long</code> porque ' . tex('20!') . ' no cabe en un <code>int</code> (máximo 2 147 483 647); ' . tex('21!') . ' ya no cabe ni en <code>long</code>.</p>' .
       traza('ej-series', 'Ejemplo interactivo: prueba de escritorio de los métodos', 'Elige el método y sus argumentos. Observa la variable de control y el acumulador vuelta por vuelta.',
         [campo('m', 'Método', [['mcd', 'mcd(a, b) · do-while'], ['fact', 'factorial(n) · for'], ['dig', 'sumaDigitos(n) · while']], 'select'), campo('n', 'n', '5', 'number', ['ancho' => '8ch']), campo('a', 'a', '48', 'number', ['ancho' => '8ch']), campo('b', 'b', '18', 'number', ['ancho' => '8ch'])],
@@ -583,14 +675,13 @@ return [
 /* ===================== 2.9 ===================== */
 'CIB2-U2-T09' => [
   'sub' => 'Clases + ArrayList + arreglos + do-while + switch + try-catch', 'sub_aria' => 'Integración de clases, ArrayList, arreglos, ciclos, switch y excepciones',
-  'cuerpo' => function () use ($C5, $tut, $api, $jPAlumno, $jPGrupo, $jPReg, $salReg) {
+  'cuerpo' => function () use ($C5, $tut, $api, $jPAlumno, $jPGrupo, $jPReg, $salReg, $trReg) {
     $a = conceptos('Proyecto integrador: registro de calificaciones de un grupo') .
       '<p>El proyecto reúne lo visto en la unidad. Se sigue la metodología de solución de problemas de Cibernética I.</p>' .
       '<ol class="etapas"><li><b>Planteamiento</b><span>Registrar alumnos con tres calificaciones, informar cuántos aprueban (promedio ≥ 6) y quién tiene el mejor promedio.</span></li><li><b>Análisis</b><span>Entradas: nombre y tres calificaciones por alumno; salidas: aprobados y mejor promedio; restricciones: opciones válidas del menú.</span></li><li><b>Diseño (clases)</b><span><code>Alumno</code> (datos y promedio), <code>Grupo</code> (lista de alumnos y reportes), <code>Registro</code> (menú: presentación).</span></li><li><b>Codificación</b><span>Arreglo <code>double[3]</code>, <code>ArrayList&lt;Alumno&gt;</code>, for, for-each, do-while, switch, if y try-catch.</span></li><li><b>Pruebas</b><span>Sesión de prueba con datos válidos, una opción inválida y un texto donde se espera un número.</span></li></ol>' .
       '<figure class="mx-figura">' . svg('Diagrama de clases del proyecto', '0 0 640 280', 'mx-fig', ' id="uml-proy"') . '</figure>' .
       tabla(['Aprendizaje de la unidad', 'Dónde aparece'], [['Condicionales (2.1)', '<code>switch (op)</code>, <code>if (g.tamano() == 0)</code>'], ['Excepciones (2.2)', '<code>try … catch (InputMismatchException e)</code>'], ['Ciclos (2.3)', '<code>do … while (op != 0)</code>, <code>for</code> de las calificaciones'], ['Arreglos (2.4)', '<code>double[] cal = new double[3]</code>'], ['for-each (2.5)', 'promedio, aprobados y mejor'], ['ArrayList (2.8)', '<code>ArrayList&lt;Alumno&gt; alumnos</code>']]) .
-      codigo(2, 'Alumno.java', $jPAlumno) . codigo(2, 'Grupo.java', $jPGrupo) .
-      codigo(2, 'Registro.java (menú en consola)', $jPReg, $salReg) .
+      ide(2, 'Proyecto: registro de un grupo', [['Alumno.java', $jPAlumno], ['Grupo.java', $jPGrupo], ['Registro.java (main, menú en consola)', $jPReg]], $salReg, $trReg) .
       '<p class="mx-nota">En la sesión de prueba se tecleó: <code>1 Ana 9 8 10 · 1 Luis 5 6 4 · 2 · x · 0</code>. Ante «x», <code>nextInt()</code> lanza la excepción, el <code>catch</code> la atiende y <code>sc.next()</code> descarta el texto para no repetir el error.</p>' .
       ejemplo('ej-proy', 'Ejemplo interactivo: ejecuta el proyecto con tus datos', 'Escribe lo que teclearías, separado por espacios (opción, nombre, tres calificaciones…). El simulador sigue el código de <code>Registro</code> y muestra la consola. Tus datos se guardan en este navegador.',
         [campo('in', 'Entrada', '1 Ana 9 8 10 1 Luis 5 6 4 2 x 0', 'text', ['ancho' => '40ch'])], '<pre class="traza-consola" id="proy-out" aria-live="polite"></pre>', '', '',

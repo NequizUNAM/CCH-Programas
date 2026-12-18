@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.1 Variables aleatorias discretas y continuas (VAD y VAC): función, dominio y rango · Estadística y Probabilidad II · NEQUIZ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/est-aula.css?v=c801270f" rel="stylesheet">
+  <link href="../../css/est/fdp.css?v=d5578554" rel="stylesheet">
+  <link href="../../css/est/extras.css?v=f3a3f935" rel="stylesheet">
+  <link href="../../css/est/anexos.css?v=0e55f1e2" rel="stylesheet">
+</head>
+<body class="est-aula" data-base="../../" data-codigo="EST2-AX01">
+  <div id="site-header"></div>
+  <main id="contenido" class="anx">
+    <header class="hero-header text-center mb-0"><span class="sym" style="left:6%;top:18%;font-size:4rem">🥚</span><span class="sym" style="left:20%;bottom:6%;font-size:3.2rem;animation-delay:1s">f: A → B</span><span class="sym" style="right:8%;top:14%;font-size:4rem;animation-delay:2s">📏</span><span class="sym" style="right:22%;bottom:8%;font-size:3.2rem;animation-delay:3s">R<sub>X</sub></span><div class="container">
+      <div class="est-unidad">Anexo complementario · Estadística y Probabilidad II</div>
+      <h1 class="display-5 fw-bold"><i class="bi bi-diagram-2-fill text-info me-2" aria-hidden="true"></i>A.1 Variables aleatorias discretas y continuas (VAD y VAC)</h1>
+      <p class="lead mb-1">Función · dominio · regla de correspondencia · codominio · rango · espacio muestral</p>
+      <p class="mb-3 text-light opacity-75">De la función de matemáticas a la variable aleatoria</p>
+      <div class="hero-btns d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-info rounded-pill px-4 fw-semibold mb-1" href="#a1"><i class="bi bi-play-fill me-1"></i>Empezar</a><a class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" href="#a5"><i class="bi bi-egg-fill me-1"></i>Los huevos</a><a class="btn btn-light rounded-pill px-4 fw-semibold mb-1" href="anexo-02-funcion-de-distribucion-de-probabilidad.html"><i class="bi bi-arrow-right-circle me-1"></i>Anexo A.2: FDP</a></div>
+    </div></header>
+
+    <div class="ctl" id="ctl"><div class="container"><nav class="sec-nav" id="sec-nav" aria-label="Secciones de este anexo"></nav></div></div>
+
+    <div class="container mt-4 mb-5" id="content">
+      <div class="anx-por"><b>¿Por qué este anexo?</b> Es un repaso de apoyo para las temáticas <a href="u1-01-variables-aleatorias-discretas-y-sus-distribuciones.html">1.1</a> y <a href="u1-03-variables-aleatorias-continuas-y-sus-funciones-de-densidad.html">1.3</a>: antes de calcular probabilidades conviene recordar qué es una <b>función</b>, porque una <b>variable aleatoria es una función</b> cuyo dominio es el espacio muestral.</div>
+
+      <section class="sec" id="a1" data-s="VAD y VAC"><div class="sec-h"><span class="num">1</span><h2>Variable aleatoria discreta (VAD) y continua (VAC)</h2></div>
+        <div class="anx-def"><b class="t">Variable aleatoria (V.A.).</b> Regla (función) que asigna un <b>número real</b> a cada resultado de un experimento aleatorio. Se escribe con mayúscula (X, Y) y sus valores con minúscula (x).</div>
+        <div class="row g-3">
+          <div class="col-lg-6"><div class="anx-card"><h3 style="color:#1864ab"><i class="bi bi-123 me-1" aria-hidden="true"></i>VAD · discreta: <u>se cuenta</u></h3>
+            <p class="small mb-1">Toma valores <b>aislados</b> que se pueden enumerar (0, 1, 2, …), en cantidad finita o infinita numerable. Entre dos valores seguidos no hay otro posible.</p>
+            <div class="anx-chips" id="vd-chips" role="group" aria-label="Ejemplos de VAD"></div><div id="vd-fig"></div></div></div>
+          <div class="col-lg-6"><div class="anx-card"><h3 style="color:#2b8a3e"><i class="bi bi-rulers me-1" aria-hidden="true"></i>VAC · continua: <u>se mide</u></h3>
+            <p class="small mb-1">Puede tomar <b>cualquier valor</b> de un intervalo de números reales: estatura, tiempo, peso, temperatura. Entre dos valores siempre hay otro.</p>
+            <div class="anx-ctl"><label for="vc-r">Estatura:</label><input type="range" id="vc-r" min="1.4" max="2" step="0.001" value="1.734"><output class="anx-out" id="vc-out" for="vc-r"></output><button type="button" class="anx-btn" id="vc-zoom"><i class="bi bi-zoom-in me-1" aria-hidden="true"></i>Acercar</button></div>
+            <div id="vc-fig"></div><p class="small mb-0" id="vc-zoom-t" aria-live="polite"></p></div></div>
+        </div>
+        <h3 class="h6 fw-bold mt-3">¿VAD o VAC? Clasifica cada variable</h3>
+        <div class="anx-quiz" id="vq"></div>
+      </section>
+
+      <section class="sec" id="a2" data-s="¿Qué es una función?"><div class="sec-h"><span class="num">2</span><h2>¿Qué es una función? Hijos y madres biológicas</h2></div>
+        <div class="anx-def"><b class="t">Función de A en B.</b> Regla que asigna a <b>cada</b> elemento del conjunto A <b>exactamente un</b> elemento del conjunto B. Varios elementos de A pueden compartir la misma imagen, pero ninguno puede quedarse sin imagen ni tener dos.</div>
+        <p>Una madre biológica puede tener muchos hijos, pero un hijo no puede tener muchas madres biológicas. Cambia el sentido de la relación y observa cuál es función.</p>
+        <div class="anx-chips" id="fn-dir" role="group" aria-label="Sentido de la relación"><button type="button" data-d="hm" style="--c:#1c7ed6">Hijo → su madre biológica</button><button type="button" data-d="mh" style="--c:#e03131">Madre → sus hijos</button></div>
+        <div class="row g-3 align-items-center"><div class="col-lg-7"><div id="fn-fig"></div></div><div class="col-lg-5"><div id="fn-veredicto" aria-live="polite"></div></div></div>
+      </section>
+
+      <section class="sec" id="a3" data-s="Conjunto A, regla y B"><div class="sec-h"><span class="num">3</span><h2>Conjunto A, regla de correspondencia y conjunto B</h2></div>
+        <div class="row g-2 mb-2">
+          <div class="col-md-3"><div class="anx-tip h-100"><b>Conjunto A · dominio</b><br>Los valores de entrada.</div></div>
+          <div class="col-md-3"><div class="anx-def h-100 m-0"><b>Regla de correspondencia</b><br>Qué se hace con cada entrada: f(x).</div></div>
+          <div class="col-md-3"><div class="anx-por h-100 m-0"><b>Conjunto B · codominio</b><br>Donde pueden caer los resultados.</div></div>
+          <div class="col-md-3"><div class="anx-no h-100 m-0" style="background:#fff;border-left-color:#c2410c;border-color:#fbd49c"><b>Rango (imagen)</b><br>Los elementos de B a los que sí llega una flecha.</div></div>
+        </div>
+        <div class="anx-chips" id="ar-reglas" role="group" aria-label="Regla de correspondencia"><button type="button" data-k="x2" class="on" style="--c:#7048e8">f(x) = x²</button><button type="button" data-k="x2b" style="--c:#7048e8">f(x) = x + 2</button><button type="button" data-k="abs" style="--c:#7048e8">f(x) = |x|</button></div>
+        <div id="ar-fig"></div><div id="ar-res" aria-live="polite"></div><div id="ar-pasos"></div>
+      </section>
+
+      <section class="sec" id="a4" data-s="Dominio y rango en el plano"><div class="sec-h"><span class="num">4</span><h2>Dominio y rango en el plano cartesiano</h2></div>
+        <p>El <b>dominio</b> es la «sombra» de la gráfica sobre el eje <b>x</b>; el <b>rango</b>, su sombra sobre el eje <b>y</b>. Presiona «Animar» y sigue el punto: proyecta la gráfica sobre los dos ejes.</p>
+        <div class="anx-chips" id="pl-chips" role="group" aria-label="Función"></div>
+        <div class="anx-ctl"><button type="button" class="anx-btn anx-btn--p" id="pl-anim"><i class="bi bi-play-fill me-1" aria-hidden="true"></i>Animar</button></div>
+        <div class="row g-3"><div class="col-lg-8"><div id="pl-fig"></div></div><div class="col-lg-4"><div id="pl-res" aria-live="polite"></div><div class="anx-tip small mt-2">Los corchetes [ ] indican que el extremo <b>sí</b> pertenece (se repasa en el <a href="anexo-02-funcion-de-distribucion-de-probabilidad.html#b5">anexo A.2</a>). En la VAD el dominio y el rango son conjuntos de puntos aislados, por eso se escriben con llaves { }.</div></div></div>
+      </section>
+
+      <section class="sec" id="a5" data-s="Los huevos de la canasta"><div class="sec-h"><span class="num">5</span><h2>Ejercicio recordatorio: dos huevos en la canasta</h2></div>
+        <p>Una canasta contiene dos huevos de gallina; cada uno puede ser <b>blanco (B)</b> o <b>rojo (R)</b>. Se revisan uno tras otro. Avanza paso a paso.</p>
+        <div class="row g-3"><div class="col-lg-8"><div id="hv-fig"></div></div><div class="col-lg-4"><div id="hv-sets" aria-live="polite"></div></div></div>
+        <div id="hv-pasos"></div>
+        <h3 class="h6 fw-bold mt-3">Prueba tú: elige un resultado de S</h3>
+        <div class="anx-chips" id="hv-prueba" role="group" aria-label="Resultados del espacio muestral"></div><p id="hv-x" aria-live="polite"></p>
+        <div class="anx-tip small">El dominio de X es el espacio muestral S (resultados, que no son números) y su rango R<sub>X</sub> = {0, 1, 2} son números. Para hablar de probabilidades hace falta saber cómo de probable es cada color; eso se trabaja con la FDP en el <a href="anexo-02-funcion-de-distribucion-de-probabilidad.html">anexo A.2</a>.</div>
+      </section>
+    </div>
+  <div class="container"><section class="est-fuentes" id="fuentes" aria-labelledby="fuentes-t"><h2 id="fuentes-t"><i class="bi bi-bookmarks-fill text-warning me-2"></i>Fuentes</h2><ol>
+    <li>Escuela Nacional Colegio de Ciencias y Humanidades (2024). <i>Programa de Estudio de Estadística y Probabilidad I y II</i>. UNAM.</li>
+    <li>Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). <i>Probabilidad y estadística para ingeniería y ciencias</i> (9.ª ed.). Pearson. Capítulo 3: variables aleatorias discretas y continuas.</li>
+    <li>Stewart, J., Redlin, L. y Watson, S. (2012). <i>Precálculo: matemáticas para el cálculo</i> (6.ª ed.). Cengage Learning. Capítulo 2: funciones, dominio y rango.</li>
+  </ol></section></div>
+  <button class="to-top" id="to-top" aria-label="Subir"><i class="bi bi-arrow-up"></i></button>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/model/data.js"></script>
+  <script src="../../js/views/header.js"></script>
+  <script src="../../js/views/footer.js"></script>
+  <script src="../../js/views/util.js"></script>
+  <script src="../../js/views/asignatura-view.js"></script>
+  <script src="../../js/views/tema-view.js"></script>
+  <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/est/anexos.js?v=40df61f7"></script>
+</body>
+</html>

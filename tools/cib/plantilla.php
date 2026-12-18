@@ -116,6 +116,42 @@ function indice_codigo() {
   foreach ($L as $c) $o .= "<li><a href=\"#{$c[1]}\"><b>{$c[0]}</b> " . h($c[2]) . '</a></li>';
   return $o . '</ol></nav>';
 }
+/* REGLA «Ventana IDE» (punto 75): un programa formado por varias clases se presenta en UNA ventana
+   con pestañas (Bootstrap nav-tabs), barra de IDE (▶ ejecutar verde, ↺ reiniciar, 🐞 depurar paso a paso)
+   y consola. $archivos = [[nombre, código], …]; cada archivo conserva su clave COD-Ux-nn en el índice.
+   $traza = [[archivo(índice), línea, nota, [vars], salida], …] para el modo depurar. */
+$GLOBALS['IDE_N'] = 0;
+function ide($u, $titulo, $archivos, $salida = null, $traza = null, $lang = 'java', $op = []) {
+  $GLOBALS['IDE_N']++; $n = $GLOBALS['IDE_N']; $asig = $GLOBALS['ASIG_ACTUAL'];
+  $tabs = ''; $panes = ''; $ids = [];
+  foreach ($archivos as $i => $a) {
+    $k = "$asig-$u"; $GLOBALS['COD']['cont'][$k] = ($GLOBALS['COD']['cont'][$k] ?? 0) + 1;
+    $nn = sprintf('%02d', $GLOBALS['COD']['cont'][$k]); $clave = "COD-U$u-$nn"; $id = strtolower("cod-u$u-$nn"); $ids[] = $id;
+    $GLOBALS['COD']['pagina'][] = [$clave, $id, $a[0]];
+    $act = $i === ($op['activa'] ?? 0); $code = rtrim(str_replace("\r\n", "\n", $a[1]));
+    $ico = $lang === 'java' ? 'bi-filetype-java' : 'bi-file-earmark-code';
+    $tabs .= '<li class="nav-item" role="presentation"><button class="nav-link' . ($act ? ' active' : '') . '" id="t-' . $id . '" data-bs-toggle="tab" data-bs-target="#' . $id . '" type="button" role="tab" aria-controls="' . $id . '" aria-selected="' . ($act ? 'true' : 'false') . '" data-i="' . $i . '"><i class="bi ' . $ico . '" aria-hidden="true"></i> ' . h($a[0]) . ' <small>' . $clave . '</small></button></li>';
+    $panes .= '<div class="tab-pane' . ($act ? ' show active' : '') . '" id="' . $id . '" role="tabpanel" aria-labelledby="t-' . $id . '" tabindex="0"><div class="code-card code-card--oscuro ide__card" data-lang="' . $lang . '"><pre class="code-card__pre" tabindex="-1"><code>' . h($code) . '</code></pre></div></div>';
+  }
+  $dbg = $traza ? '<button type="button" class="ide-btn ide-btn--dbg" data-ide="debug" aria-pressed="false" aria-label="Depurar paso a paso" title="Depurar paso a paso"><i class="bi bi-bug-fill" aria-hidden="true"></i></button><button type="button" class="ide-btn" data-ide="step" aria-label="Siguiente paso de la depuración" title="Siguiente paso" hidden><i class="bi bi-skip-end-fill" aria-hidden="true"></i></button>' : '';
+  /* la línea de cada paso puede darse como texto: se busca en el archivo ("texto@2" = 2.ª aparición) */
+  if ($traza) foreach ($traza as &$t) if (is_string($t[1])) {
+    $q = $t[1]; $k = 1; if (preg_match('/^(.*)@(\d+)$/s', $q, $m)) { $q = $m[1]; $k = (int)$m[2]; }
+    $L = explode("\n", str_replace("\r\n", "\n", $archivos[$t[0]][1])); $c = 0; $ln = 0;
+    foreach ($L as $i => $x) if (strpos($x, $q) !== false && ++$c === $k) { $ln = $i + 1; break; }
+    if (!$ln) { fwrite(STDERR, "ide(): no se encontró «$q» en {$archivos[$t[0]][0]}\n"); exit(1); }
+    $t[1] = $ln;
+  }
+  unset($t);
+  $data = json_encode(['salida' => $salida === null ? '' : rtrim($salida), 'traza' => $traza ?: [], 'archivos' => array_map(fn($a) => $a[0], $archivos)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG);
+  return '<figure class="ide" id="ide-' . $n . '"><figcaption class="ide__cab"><span class="ide__tit"><span class="ide__dots" aria-hidden="true"><i></i><i></i><i></i></span><i class="bi bi-window-stack" aria-hidden="true"></i> ' . h($titulo) . '</span>' .
+    '<span class="ide__tool" role="toolbar" aria-label="Controles del IDE: ' . h($titulo) . '"><button type="button" class="ide-btn ide-btn--run" data-ide="run"' . ($salida === null ? ' disabled aria-label="Ejecutar: no disponible, estos archivos no tienen main" title="Sin main: se usan desde otro programa"' : ' aria-label="Ejecutar el programa" title="Ejecutar"') . '><i class="bi bi-play-fill" aria-hidden="true"></i></button><button type="button" class="ide-btn" data-ide="reset" aria-label="Reiniciar" title="Reiniciar"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button>' . $dbg .
+    '<button type="button" class="ide-btn" data-ide="copiar" aria-label="Copiar el archivo de la pestaña activa" title="Copiar"><i class="bi bi-clipboard" aria-hidden="true"></i></button></span></figcaption>' .
+    '<ul class="nav nav-tabs ide__tabs" role="tablist">' . $tabs . '</ul><div class="tab-content ide__panes">' . $panes . '</div>' .
+    '<div class="ide__bajo"><div class="ide__vars" hidden><span class="ide__lbl"><i class="bi bi-memory" aria-hidden="true"></i> Variables</span><div class="ide__vlist" aria-live="polite"></div><p class="ide__nota" aria-live="polite"></p></div>' .
+    '<div class="ide__cons"><span class="ide__lbl"><i class="bi bi-terminal" aria-hidden="true"></i> Consola</span><pre class="ide__out" aria-live="polite">' . ($salida === null ? 'Estos archivos no tienen main: se usan desde otro programa.' : '') . '</pre></div></div>' .
+    '<script type="application/json" class="ide-data">' . $data . '</script></figure>';
+}
 /* Prueba de escritorio: tarjeta de código + variables + consola, dentro de un EJ */
 function traza($id, $titulo, $intro, $campos, $card, $ch = null, $boton = 'Ejecutar prueba de escritorio', $extra = '') {
   $fig = '<div class="traza">' . $card . '<div class="traza-panel"><h4>Variables (memoria)</h4><div class="traza-vars"></div><h4>Consola</h4><pre class="traza-consola" aria-live="polite"></pre></div></div>';

@@ -63,19 +63,33 @@
      2. PRUEBA DE ESCRITORIO (traza) — un programa de la página se simula en JS y produce
         pasos {l: línea, vars: {...}, out: 'consola', nota}. Se monta con MX.ejemplo.
      ===================================================================== */
-  function Traza() { this.pasos = []; this.v = {}; this.out = ''; this.orden = []; }
-  Traza.prototype.set = function (k, val) { if (!(k in this.v)) this.orden.push(k); this.v[k] = val; return val; };
+  function Traza() { this.pasos = []; this.v = {}; this.out = ''; this.orden = []; this._asig = []; }
+  Traza.prototype.set = function (k, val) { if (!(k in this.v)) this.orden.push(k); this.v[k] = val; this._asig.push(k); return val; };
   Traza.prototype.print = function (s) { this.out += String(s); };
   Traza.prototype.println = function (s) { this.out += (s === undefined ? '' : String(s)) + '\n'; };
-  Traza.prototype.l = function (linea, nota, nodo) { var o = {}; var self = this; this.orden.forEach(function (k) { o[k] = self.v[k]; }); this.pasos.push({ l: linea, vars: o, out: this.out, nota: nota || "", nodo: nodo || null }); if (this.pasos.length > 400) throw new Error('traza demasiado larga'); };
+  Traza.prototype.l = function (linea, nota, nodo) { var o = {}; var self = this; this.orden.forEach(function (k) { o[k] = self.v[k]; }); this.pasos.push({ l: linea, vars: o, out: this.out, nota: nota || "", nodo: nodo || null, asig: this._asig }); this._asig = []; if (this.pasos.length > 400) throw new Error('traza demasiado larga'); };
   CIB.Traza = Traza;
+  function vbVal(v) { return typeof v === 'string' && (v === '—' || /^-?\d+$/.test(v)) ? v : fmtVal(v); }
   function fmtVal(v) { if (typeof v === 'string') return '"' + v + '"'; if (typeof v === 'number' && !Number.isInteger(v)) return String(Math.round(v * 1e6) / 1e6); if (Array.isArray(v)) return '[' + v.map(fmtVal).join(', ') + ']'; return String(v); }
   /* op: { raiz, id, propuesta, validar, programa(v) -> Traza, card: selector de la tarjeta de código, resumen? } */
   function traza(op) {
     var raiz = typeof op.raiz === 'string' ? $(op.raiz) : op.raiz; if (!raiz) return null;
     var card = $(op.card || '.code-card', raiz), vars = $('.traza-vars', raiz), cons = $('.traza-consola', raiz), ult = null;
     if (card) codigo(card);
+    var vb = null;
+    if (op.bloques) { var tz = $('.traza', raiz); vb = document.createElement('div'); vb.className = 'vb'; vb.innerHTML = '<span class="vb__t"><i class="bi bi-boxes" aria-hidden="true"></i> Variables como cajas: se ilumina la que recibe un valor; el número es el orden de la asignación</span><div class="vb__fila" aria-live="polite"></div>'; if (tz) tz.parentNode.insertBefore(vb, tz); }
+    function bloques(i) {
+      if (!vb) return; var fila = $('.vb__fila', vb);
+      if (!ult || i < 0) { fila.innerHTML = '<span class="vb__vac">Las cajas aparecen cuando se declaran las variables.</span>'; return; }
+      var p = ult.pasos[i], n = 0, num = {}, prev = i > 0 ? ult.pasos[i - 1].vars : {};
+      for (var j = 0; j <= i; j++) (ult.pasos[j].asig || []).forEach(function (k) { n++; num[k] = n; });
+      var ahora = p.asig || [], viejo = fila.dataset.paso;
+      fila.innerHTML = Object.keys(p.vars).map(function (k) { var on = ahora.indexOf(k) >= 0, antes = (k in prev) && prev[k] !== p.vars[k] ? vbVal(prev[k]) : null;
+        return '<div class="vb__c' + (on ? ' on' : '') + '"><span class="vb__n"><code>' + esc(k) + '</code></span><b class="vb__v">' + esc(vbVal(p.vars[k])) + '</b>' + (on && antes !== null ? '<s class="vb__a" aria-label="valor anterior">' + esc(antes) + '</s>' : '') + (num[k] ? '<span class="vb__o" title="Orden de asignación" aria-label="asignación número ' + num[k] + '">' + num[k] + '</span>' : '') + '</div>'; }).join('');
+      fila.dataset.paso = i;
+    }
     function pintar(i) {
+      bloques(i);
       if (!ult) return; var p = ult.pasos[i < 0 ? 0 : i]; if (!p) return;
       if (i < 0) { if (card) marcarLinea(card, 0); if (vars) vars.innerHTML = '<p class="mx-nota mb-0">Pulsa «Siguiente» (<i class="bi bi-skip-end-fill" aria-hidden="true"></i>) o «Reproducir» (<i class="bi bi-play-fill" aria-hidden="true"></i>) para seguir el programa línea por línea.</p>'; if (cons) cons.textContent = ''; return; }
       if (card) marcarLinea(card, p.l);
@@ -486,8 +500,11 @@
       if (c.estereotipo) el('text', { x: c.x + w / 2, y: c.y + 13, 'text-anchor': 'middle', class: 'uml-est', text: '«' + c.estereotipo + '»' }, g);
       var tn = el('text', { x: c.x + w / 2, y: c.y + h1 - 10, 'text-anchor': 'middle', class: 'uml-nom' + (c.abstracta ? ' uml-abs' : ''), text: c.nombre }, g);
       if (c.objeto) tn.setAttribute('text-decoration', 'underline');
-      (c.atributos || []).forEach(function (a, i) { el('text', { x: c.x + 8, y: c.y + h1 + 16 + i * lh, class: 'uml-txt', text: a }, g); });
-      if (!c.objeto) { el('line', { x1: c.x, y1: c.y + h1 + h2, x2: c.x + w, y2: c.y + h1 + h2, stroke: '#334155', 'stroke-width': 1.5 }, g); (c.metodos || []).forEach(function (m, i) { el('text', { x: c.x + 8, y: c.y + h1 + h2 + 16 + i * lh, class: 'uml-txt' + (/^\s*\S*\s*static|_$/.test(m) ? ' uml-static' : ''), text: m.replace(/_$/, '') }, g); }); }
+      tn.setAttribute('data-pop', c.objeto ? 'obj' : c.abstracta ? 'clsabs' : 'cls');
+      el('rect', { x: c.x, y: c.y + h1, width: w, height: h2, fill: 'transparent', class: 'uml-zona', 'data-pop': c.objeto ? 'zobj' : 'zat' }, g);
+      if (!c.objeto) el('rect', { x: c.x, y: c.y + h1 + h2, width: w, height: h3, fill: 'transparent', class: 'uml-zona', 'data-pop': 'zme' }, g);
+      (c.atributos || []).forEach(function (a, i) { umlLinea(el('text', { x: c.x + 8, y: c.y + h1 + 16 + i * lh, class: 'uml-txt' }, g), a, c.objeto ? 'v' : 'a', c.nombre); });
+      if (!c.objeto) { el('line', { x1: c.x, y1: c.y + h1 + h2, x2: c.x + w, y2: c.y + h1 + h2, stroke: '#334155', 'stroke-width': 1.5 }, g); (c.metodos || []).forEach(function (m, i) { var st = /^\s*\S*\s*static|_$/.test(m); umlLinea(el('text', { x: c.x + 8, y: c.y + h1 + h2 + 16 + i * lh, class: 'uml-txt' + (st ? ' uml-static' : '') }, g), m.replace(/_$/, ''), 'm', c.nombre, st); }); }
       cajas[c.nombre] = { x: c.x, y: c.y, w: w, h: H }; maxX = Math.max(maxX, c.x + w); maxY = Math.max(maxY, c.y + H);
     });
     (rels || []).forEach(function (r) {
@@ -499,12 +516,96 @@
       if (r.tipo === 'usa' || r.tipo === 'asocia' || r.tipo === 'instancia') at['marker-end'] = 'url(#' + id + 'f)';
       if (r.tipo === 'compone') at['marker-start'] = 'url(#' + id + 'd)'; if (r.tipo === 'agrega') at['marker-start'] = 'url(#' + id + 'h)';
       if (r.tipo === 'usa' || r.tipo === 'implementa' || r.tipo === 'instancia') at['stroke-dasharray'] = '6 4';
-      el('line', at, svg);
+      at['data-pop'] = 'r-' + r.tipo; el('line', at, svg); el('line', { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], stroke: 'transparent', 'stroke-width': 14, class: 'uml-hit', 'data-pop': 'r-' + r.tipo }, svg);
       if (r.et) el('text', { x: (p1[0] + p2[0]) / 2 + 6, y: (p1[1] + p2[1]) / 2 - 6, class: 'uml-et', text: r.et }, svg);
     });
     if (!op.vb) svg.setAttribute('viewBox', '0 0 ' + (maxX + 20) + ' ' + (maxY + 20));
+    if (op.pop !== false) umlPops(svg);
     return cajas;
   };
+
+  /* Popovers del diagrama UML (punto 72, REGLA «Diagrama UML con popovers»): cada símbolo,
+     nombre, parámetro y tipo es un tspan con data-pop; al pasar el cursor, enfocar o tocar
+     se explica qué significa. */
+  var UML_VIS = { '+': ['+ público (public)', 'Se puede usar desde cualquier otra clase.'], '-': ['− privado (private)', 'Solo se usa dentro de la propia clase: es el encapsulamiento.'], '#': ['# protegido (protected)', 'Lo usan la clase, sus subclases y las clases del mismo paquete.'], '~': ['~ de paquete (sin modificador)', 'Lo usan solo las clases del mismo paquete.'] };
+  var UML_POP = {
+    cls: ['Nombre de la clase', 'Compartimento superior. Sustantivo en singular que empieza con mayúscula (Rectangulo, Alumno). En Java: <code>public class Nombre</code>.'],
+    clsabs: ['Clase abstracta (nombre en cursiva)', 'No se pueden crear objetos de ella con <code>new</code>; sirve como molde para sus subclases. En Java: <code>abstract class</code>.'],
+    obj: ['Objeto (nombre subrayado)', '<code>objeto : Clase</code>: una instancia concreta creada con <code>new</code>. En UML los objetos se subrayan.'],
+    zat: ['Compartimento de atributos', 'Los datos que guarda cada objeto, con el formato <code>visibilidad nombre: Tipo</code>.'],
+    zme: ['Compartimento de métodos', 'Lo que la clase sabe hacer, con el formato <code>visibilidad nombre(parámetros): TipoDeRetorno</code>.'],
+    zobj: ['Valores del objeto', 'El estado de esta instancia: cada atributo con el valor que tiene en este momento.'],
+    'r-hereda': ['Herencia (generalización)', 'Línea continua con triángulo hueco que apunta a la superclase. Se lee «es un». En Java: <code>extends</code>.'],
+    'r-implementa': ['Implementación (realización)', 'Línea punteada con triángulo hueco hacia la interfaz. En Java: <code>implements</code>.'],
+    'r-usa': ['Uso (dependencia)', 'Flecha punteada abierta: una clase usa a otra temporalmente, por ejemplo como parámetro.'],
+    'r-asocia': ['Asociación', 'Línea continua: una clase conoce a otra y la guarda como atributo.'],
+    'r-instancia': ['Instancia de', 'Flecha punteada del objeto a su clase: el objeto fue creado con <code>new Clase(…)</code>.'],
+    'r-compone': ['Composición', 'Rombo relleno del lado del todo: las partes no existen sin el todo.'],
+    'r-agrega': ['Agregación', 'Rombo hueco del lado del todo: las partes pueden existir sin el todo.']
+  };
+  function umlTs(t, txt, k, d) { var s = el('tspan', { 'data-pop': k, text: txt }, t); if (d) s.setAttribute('data-pd', d); return s; }
+  function umlLinea(t, s, tipo, clase, st) {
+    var m = /^\s*([+\-#~])?\s*(.*)$/.exec(s), vis = m[1], r = m[2], q;
+    if (vis) umlTs(t, vis === '-' ? '−' : vis, 'vis', vis);
+    if (tipo === 'v' && (q = /^(\w+)\s*=\s*(.*)$/.exec(r))) { umlTs(t, q[1], 'an', q[1]); umlTs(t, ' = ', 'igual'); umlTs(t, q[2], 'val', q[2]); return; }
+    if (tipo === 'm' && (q = /^(?:static\s+)?([\wÁÉÍÓÚáéíóúñÑ]+)\s*\(([^)]*)\)\s*(?::\s*(.+))?$/.exec(r))) {
+      var n = q[1], k = n === clase ? 'ctor' : /^(get|is)[A-Z]/.test(n) ? 'get' : /^set[A-Z]/.test(n) ? 'set' : n === 'main' ? 'main' : 'met';
+      umlTs(t, n, k, n + (st ? '|s' : '')); umlTs(t, '(', 'par', q[2]);
+      if (q[2].trim()) q[2].split(',').forEach(function (p, i) { if (i) umlTs(t, ', ', 'par', q[2]); umlTs(t, p.trim(), 'p1', p.trim()); });
+      umlTs(t, ')', 'par', q[2]); if (q[3]) { umlTs(t, ': ', 'ret', q[3]); umlTs(t, q[3], 'ret', q[3]); }
+      return;
+    }
+    if ((q = /^([\wÁÉÍÓÚáéíóúñÑ]+)\s*:\s*(.+)$/.exec(r))) { umlTs(t, q[1], tipo === 'm' ? 'met' : 'an', q[1]); umlTs(t, ': ', 'tipo', q[2]); umlTs(t, q[2], 'tipo', q[2]); return; }
+    umlTs(t, r, tipo === 'm' ? 'met' : 'an', r);
+  }
+  function umlTexto(k, d) {
+    var c = function (x) { return '<code>' + esc(x) + '</code>'; }, tp = function (x) { return { 'int': 'número entero', 'double': 'número con decimales', 'float': 'número con decimales', 'boolean': 'verdadero o falso', 'String': 'texto', 'char': 'un carácter', 'void': 'no devuelve nada', 'long': 'entero grande' }[String(x).replace(/\[\]$/, '')] || 'objeto de la clase ' + x; };
+    if (k === 'vis') return UML_VIS[d];
+    if (UML_POP[k]) return UML_POP[k];
+    if (k === 'an') return ['Atributo ' + c(d), 'Dato que guarda cada objeto. En Java se declara dentro de la clase: modificador · tipo · nombre.'];
+    if (k === 'tipo') return ['Tipo ' + c(d), 'Clase de dato que se guarda: ' + tp(d) + '. En UML va después de los dos puntos; en Java va antes del nombre.'];
+    if (k === 'val') return ['Valor actual ' + c(d), 'Lo que vale el atributo en este objeto en este momento.'];
+    if (k === 'igual') return ['Asignación del valor', 'En el diagrama de objetos cada atributo muestra su valor con =.'];
+    var n = String(d).split('|')[0], st = /\|s$/.test(d) ? ' Está <b>subrayado</b>: es <code>static</code> (método de clase).' : '';
+    if (k === 'ctor') return ['Constructor ' + c(n + '(…)'), 'Mismo nombre que la clase y sin tipo de retorno. Se ejecuta con <code>new</code> para inicializar el objeto.'];
+    if (k === 'get') return ['Getter ' + c(n + '()'), 'Método de acceso: <b>devuelve</b> el valor de un atributo privado sin dejar que lo cambien.' + st];
+    if (k === 'set') return ['Setter ' + c(n + '(…)'), 'Método modificador: <b>recibe</b> un valor nuevo, lo puede validar y lo guarda en el atributo privado.' + st];
+    if (k === 'main') return ['Método ' + c('main'), 'Punto de entrada del programa: es lo primero que se ejecuta.' + st];
+    if (k === 'met') return ['Método ' + c(n), 'Operación que la clase sabe hacer.' + st];
+    if (k === 'par') return d.trim() ? ['Parámetros ( … )', 'Datos que recibe el método, cada uno como ' + c('nombre: Tipo') + ', separados por comas.'] : ['Paréntesis vacíos ( )', 'El método no recibe parámetros.'];
+    if (k === 'p1') { var p = d.split(':'); return ['Parámetro ' + c(p[0].trim()), 'Dato que entra al método' + (p[1] ? ', de tipo ' + c(p[1].trim()) + ' (' + tp(p[1].trim()) + ')' : '') + '.']; }
+    if (k === 'ret') return ['Tipo de retorno ' + c(d), d === 'void' ? 'void: el método hace algo pero no devuelve ningún valor.' : 'El método devuelve un valor de este tipo: ' + tp(d) + '.'];
+    return null;
+  }
+  var umlPop = null, umlFijo = null;
+  function umlMuestra(t, x, y) {
+    var k = t.getAttribute('data-pop'), inf = umlTexto(k, t.getAttribute('data-pd') || '');
+    if (!inf) return;
+    if (!umlPop) { umlPop = document.createElement('div'); umlPop.className = 'uml-pop'; umlPop.id = 'uml-pop'; umlPop.setAttribute('role', 'tooltip'); document.body.appendChild(umlPop); }
+    umlPop.innerHTML = '<b>' + inf[0] + '</b><span>' + inf[1] + '</span>'; umlPop.classList.add('on');
+    var svg = t.ownerSVGElement || t; $$('.uml-hl', svg).forEach(function (e) { e.classList.remove('uml-hl'); });
+    var grupo = k === 'par' || k === 'ret' || k === 'tipo' ? [].filter.call(t.parentNode.children, function (e) { return e.getAttribute('data-pop') === k; }) : [t];
+    grupo.forEach(function (e) { e.classList.add('uml-hl'); });
+    var b = t.getBoundingClientRect(), W = umlPop.offsetWidth, H = umlPop.offsetHeight, px = x == null ? b.left + b.width / 2 : x, py = b.top;
+    var L = Math.max(8, Math.min(window.innerWidth - W - 8, px - W / 2)), T = py - H - 10; if (T < 8) T = b.bottom + 10;
+    umlPop.style.left = (L + window.scrollX) + 'px'; umlPop.style.top = (T + window.scrollY) + 'px';
+  }
+  function umlOculta() { if (umlPop) umlPop.classList.remove('on'); $$('.uml-hl').forEach(function (e) { e.classList.remove('uml-hl'); }); umlFijo = null; }
+  function umlPops(svg) {
+    svg.classList.add('uml-pops'); if (svg.getAttribute('role') === 'img') svg.setAttribute('role', 'group');
+    $$('text.uml-txt, text.uml-nom', svg).forEach(function (t) { t.setAttribute('tabindex', '0'); t.setAttribute('aria-describedby', 'uml-pop'); t.setAttribute('aria-label', t.textContent); });
+    if (svg.dataset.pops) return; svg.dataset.pops = '1';
+    var obj = function (e) { var t = e.target; return t && t.closest ? t.closest('[data-pop]') : null; };
+    svg.addEventListener('mouseover', function (e) { var t = obj(e); if (t && !umlFijo) umlMuestra(t); });
+    svg.addEventListener('mouseleave', function () { if (!umlFijo) umlOculta(); });
+    svg.addEventListener('click', function (e) { var t = obj(e); if (t) { umlFijo = t; umlMuestra(t); e.stopPropagation(); } });
+    svg.addEventListener('focusin', function (e) { var t = e.target, s = t.querySelector && t.querySelector('[data-pop]:not([data-pop="vis"])'); umlMuestra(t.classList.contains('uml-nom') ? t : (s || t)); });
+    svg.addEventListener('focusout', umlOculta);
+    if (!umlPops.doc) { umlPops.doc = 1; document.addEventListener('click', function () { if (umlFijo) umlOculta(); }); document.addEventListener('keydown', function (e) { if (e.key === 'Escape') umlOculta(); }); window.addEventListener('scroll', function () { if (!umlFijo) umlOculta(); }, { passive: true }); }
+    var fig = svg.closest('figure');
+    if (fig && !fig.querySelector('.uml-ayuda')) { var p = document.createElement('figcaption'); p.className = 'uml-ayuda'; p.innerHTML = '<i class="bi bi-hand-index" aria-hidden="true"></i> Pasa el cursor, toca o recorre con <kbd>Tab</kbd> cada elemento del diagrama (− + # · nombres · parámetros · tipos · flechas) para ver qué significa.'; fig.appendChild(p); }
+  }
+
 
   /* =====================================================================
      10. ARREGLOS Y MATRICES (HTML)
@@ -518,6 +619,172 @@
       m.map(function (r, i) { return '<tr><th>[' + i + ']</th>' + r.map(function (v, j) { var on = op.f === i && op.c === j, fila = op.fila === i, col = op.col === j; return '<td class="' + (on ? 'on' : '') + (fila ? ' fila' : '') + (col ? ' colm' : '') + '">' + esc(fmtVal(v)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
   };
   CIB.fmtVal = fmtVal;
+
+  /* =====================================================================
+     REGLA «Casillero» (puntos 81 a 83): animación de arreglos. Cada casilla es una caja con su índice;
+     un número nuevo cae y «llena» la caja, un popover compara el valor anterior con el nuevo, el
+     puntero i recorre las casillas y un sonido corto marca cada paso (se puede silenciar).
+     ===================================================================== */
+  var SND = { ctx: null };
+  function sonOn() { try { return localStorage.getItem('cib-sonido') !== '0'; } catch (e) { return true; } }
+  CIB.sonido = function (tipo) {
+    if (!sonOn()) return;
+    var ua = navigator.userActivation; if (ua && !ua.hasBeenActive) return; /* solo tras un clic o tecla */
+    try {
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      SND.ctx = SND.ctx || new A(); var c = SND.ctx; if (c.state === 'suspended') c.resume();
+      var o = c.createOscillator(), g = c.createGain(), t = c.currentTime, f = { paso: 520, llena: 780, ok: 990, error: 180, crea: 660 }[tipo] || 520;
+      o.type = tipo === 'error' ? 'sawtooth' : 'sine'; o.frequency.setValueAtTime(f, t); if (tipo === 'llena') o.frequency.exponentialRampToValueAtTime(f * 1.5, t + .09);
+      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(tipo === 'error' ? .05 : .07, t + .01); g.gain.exponentialRampToValueAtTime(.0001, t + (tipo === 'error' ? .3 : .13));
+      o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .32);
+    } catch (e) { /* sin audio */ }
+  };
+  CIB.sonidoBoton = function () {
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'cas-son';
+    var pinta = function () { var on = sonOn(); b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.setAttribute('aria-label', on ? 'Sonido de paso activado: pulsa para silenciar' : 'Sonido de paso silenciado: pulsa para activarlo'); b.title = on ? 'Silenciar' : 'Activar sonido'; b.innerHTML = '<i class="bi ' + (on ? 'bi-volume-up-fill' : 'bi-volume-mute-fill') + '" aria-hidden="true"></i>'; };
+    b.addEventListener('click', function () { try { localStorage.setItem('cib-sonido', sonOn() ? '0' : '1'); } catch (e) { /* sin almacenamiento */ } $$('.cas-son').forEach(function (x) { x.dispatchEvent(new Event('cas-son')); }); if (sonOn()) CIB.sonido('ok'); });
+    b.addEventListener('cas-son', pinta); pinta(); return b;
+  };
+  function rmCas() { return (window.Util && Util.reduceMotion) || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  /* cont: elemento; op: { nombre, titulo, acc: [{n, v}] acumuladores, boton: función para «Avanzar» } */
+  CIB.casillero = function (cont, op) {
+    op = op || {}; var self = { vals: [], ptr: null }, F = op.fmt || fmtVal, LEN = op.len || "length";
+    cont.innerHTML = '<div class="cas"><div class="cas__cab"><span class="cas__tit"><code>' + esc(op.nombre || 'a') + '</code>' + (op.titulo ? ' ' + op.titulo : '') + '</span><span class="cas__len"></span><span class="cas__acc-btn"></span></div><div class="cas__fila" role="list" aria-label="Casillas del arreglo ' + esc(op.nombre || 'a') + '"></div><div class="cas__accs"></div><p class="cas__msg" aria-live="polite"></p></div>';
+    var fila = $('.cas__fila', cont), len = $('.cas__len', cont), accs = $('.cas__accs', cont), msg = $('.cas__msg', cont), ab = $('.cas__acc-btn', cont);
+    if (op.avanzar) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-lab cas-av'; b.innerHTML = '<i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i> Avanzar'; b.setAttribute('aria-label', 'Avanzar un paso en el recorrido'); b.addEventListener('click', op.avanzar); ab.appendChild(b); self.btnAv = b; }
+    ab.appendChild(CIB.sonidoBoton());
+    function celda(v, i, cls) { return '<div class="cas__c ' + (cls || '') + '" role="listitem" data-i="' + i + '" aria-label="' + esc((op.nombre || 'a') + '[' + i + '] = ' + F(v)) + '"><span class="cas__agua" aria-hidden="true"></span><b class="cas__v">' + esc(v === undefined ? '' : F(v)) + '</b><span class="cas__i">[' + i + ']</span></div>'; }
+    function pinta(cls) { fila.innerHTML = self.vals.map(function (v, i) { return celda(v, i, cls ? cls(i) : ''); }).join(''); len.textContent = LEN + ' = ' + self.vals.length; }
+    self.msg = function (h) { msg.innerHTML = h || ''; };
+    /* crea las casillas (una por una si anima) con sus valores iniciales */
+    self.crear = function (vals, anima, desde) {
+      self.vals = vals.slice(); self.ptr = null; pinta(function () { return anima && !rmCas() ? 'cas--nace' : ''; });
+      if (anima && !rmCas()) $$('.cas__c', fila).forEach(function (c, i) { c.style.animationDelay = (i * 110) + 'ms'; setTimeout(function () { CIB.sonido('crea'); }, i * 110); });
+      else if (anima) CIB.sonido('crea');
+    };
+    /* el número cae y llena la casilla i; popover con antes → ahora */
+    self.llenar = function (i, v, anima, etq) {
+      var antes = self.vals[i]; self.vals[i] = v; var c = fila.children[i]; if (!c) return;
+      $('.cas__v', c).textContent = F(v); c.setAttribute('aria-label', (op.nombre || 'a') + '[' + i + '] = ' + F(v));
+      c.classList.remove('cas--llena'); void c.offsetWidth; c.classList.add('cas--llena', 'cas--on');
+      popover(c, (etq || ((op.nombre || 'a') + '[' + i + ']')) + ': <s>' + esc(antes === undefined ? '—' : F(antes)) + '</s> → <b>' + esc(F(v)) + '</b>');
+      if (anima) CIB.sonido('llena');
+    };
+    /* el puntero i visita la casilla */
+    self.visitar = function (i, anima) {
+      $$('.cas__c', fila).forEach(function (c, k) { c.classList.toggle('cas--on', k === i); c.classList.toggle('cas--hecha', i != null && k < i); });
+      self.ptr = i; if (i != null && i >= 0 && i < self.vals.length && anima) CIB.sonido('paso');
+    };
+    self.fuera = function (i) { var g = document.createElement('div'); g.className = 'cas__c cas--fuera'; g.innerHTML = '<b class="cas__v">✗</b><span class="cas__i">[' + i + ']</span>'; fila.appendChild(g); CIB.sonido('error'); };
+    self.agregar = function (v, anima) { self.vals.push(v); fila.insertAdjacentHTML('beforeend', celda(v, self.vals.length - 1, anima && !rmCas() ? 'cas--nace cas--on' : 'cas--on')); len.textContent = LEN + ' = ' + self.vals.length; if (anima) CIB.sonido('llena'); };
+    /* acumuladores (suma, m…) como cajas aparte */
+    self.acc = function (n, v, anima) {
+      var c = $('[data-acc="' + n + '"]', accs);
+      if (!c) { accs.insertAdjacentHTML('beforeend', '<div class="cas__c cas__c--acc" data-acc="' + esc(n) + '"><span class="cas__agua" aria-hidden="true"></span><b class="cas__v"></b><span class="cas__i">' + esc(n) + '</span></div>'); c = $('[data-acc="' + n + '"]', accs); c.dataset.v = ''; }
+      var antes = c.dataset.v, nuevo = F(v); $('.cas__v', c).textContent = nuevo;
+      if (antes !== '' && antes !== nuevo) { c.classList.remove('cas--llena'); void c.offsetWidth; c.classList.add('cas--llena'); popover(c, esc(n) + ': <s>' + esc(antes) + '</s> → <b>' + esc(nuevo) + '</b>'); if (anima) CIB.sonido('llena'); }
+      c.dataset.v = nuevo;
+    };
+    self.limpiaAcc = function () { accs.innerHTML = ''; };
+    function popover(c, h) { $$('.cas__pop', cont).forEach(function (p) { p.remove(); }); var p = document.createElement('span'); p.className = 'cas__pop'; p.setAttribute('role', 'status'); p.innerHTML = h; c.appendChild(p); }
+    self.quitaPop = function () { $$('.cas__pop', cont).forEach(function (p) { p.remove(); }); };
+    return self;
+  };
+
+  /* Casillero de matriz (punto 83): filas y columnas con encabezados [f] y [c], banda de fila o columna,
+     casilla actual, casillas ya visitadas, llenado con popover y acumuladores. op: { nombre, titulo, avanzar } */
+  CIB.casMatriz = function (cont, op) {
+    op = op || {}; var self = { m: [] }, F = op.fmt || fmtVal, N = op.nombre || 'm';
+    cont.innerHTML = '<div class="cas cas--mat"><div class="cas__cab"><span class="cas__tit"><code>' + esc(N) + '</code>' + (op.titulo ? ' ' + op.titulo : '') + '</span><span class="cas__len"></span><span class="cas__acc-btn"></span></div><div class="casm" role="grid"></div><div class="cas__accs"></div><p class="cas__msg" aria-live="polite"></p></div>';
+    var g = $('.casm', cont), len = $('.cas__len', cont), accs = $('.cas__accs', cont), msg = $('.cas__msg', cont), ab = $('.cas__acc-btn', cont);
+    g.setAttribute('aria-label', 'Casillas de la matriz ' + N);
+    if (op.avanzar) { var b = document.createElement('button'); b.type = 'button'; b.className = 'btn-lab cas-av'; b.innerHTML = '<i class="bi bi-arrow-right-circle-fill" aria-hidden="true"></i> Avanzar'; b.setAttribute('aria-label', 'Avanzar un paso'); b.addEventListener('click', op.avanzar); ab.appendChild(b); self.btnAv = b; }
+    if (op.sonido !== false) ab.appendChild(CIB.sonidoBoton());
+    function cel(f, c) { return $('[data-f="' + f + '"][data-c="' + c + '"]', g); }
+    self.msg = function (h) { msg.innerHTML = h || ''; };
+    self.crear = function (m, anima) {
+      self.m = m.map(function (r) { return r.slice(); }); var Fs = m.length, Cs = Fs ? m[0].length : 0, h = '<span class="casm__h casm__esq" aria-hidden="true"></span>';
+      g.style.setProperty('--cols', Cs);
+      for (var c = 0; c < Cs; c++) h += '<span class="casm__h casm__hc" data-hc="' + c + '" aria-hidden="true">[' + c + ']</span>';
+      m.forEach(function (r, f) {
+        h += '<span class="casm__h casm__hf" data-hf="' + f + '" aria-hidden="true">[' + f + ']</span>';
+        r.forEach(function (v, c) { h += '<div class="cas__c' + (anima && !rmCas() ? ' cas--nace' : '') + '" role="gridcell" data-f="' + f + '" data-c="' + c + '" style="animation-delay:' + ((f * Cs + c) * 60) + 'ms" aria-label="' + esc(N + '[' + f + '][' + c + '] = ' + F(v)) + '"><span class="cas__agua" aria-hidden="true"></span><b class="cas__v">' + esc(v === undefined ? '' : F(v)) + '</b></div>'; });
+      });
+      g.innerHTML = h; len.textContent = N + '.length = ' + Fs + ' · ' + N + '[0].length = ' + Cs;
+      if (anima) CIB.sonido('crea');
+    };
+    /* o: { f, c, fila, col, hechas: [[f, c]…], marca: [[f, c]…] } */
+    self.marcar = function (o, anima) {
+      o = o || {}; var H = {}, K = {};
+      (o.hechas || []).forEach(function (p) { H[p[0] + ',' + p[1]] = 1; }); (o.marca || []).forEach(function (p) { K[p[0] + ',' + p[1]] = 1; });
+      $$('.cas__c', g).forEach(function (x) {
+        var f = +x.dataset.f, c = +x.dataset.c, k = f + ',' + c;
+        x.classList.toggle('cas--on', f === o.f && c === o.c); x.classList.toggle('cas--hecha', !!H[k] && !(f === o.f && c === o.c));
+        x.classList.toggle('cas--banda', (o.fila != null && f === o.fila) || (o.col != null && c === o.col)); x.classList.toggle('cas--marca', !!K[k]);
+      });
+      $$('.casm__hf', g).forEach(function (x) { x.classList.toggle('on', +x.dataset.hf === (o.fila != null ? o.fila : o.f)); });
+      $$('.casm__hc', g).forEach(function (x) { x.classList.toggle('on', +x.dataset.hc === (o.col != null ? o.col : o.c)); });
+      if (anima && (o.f != null || o.fila != null || o.col != null)) CIB.sonido('paso');
+    };
+    self.llenar = function (f, c, v, anima) {
+      var x = cel(f, c); if (!x) return; var antes = self.m[f][c]; self.m[f][c] = v;
+      $('.cas__v', x).textContent = F(v); x.setAttribute('aria-label', N + '[' + f + '][' + c + '] = ' + F(v));
+      x.classList.remove('cas--llena'); void x.offsetWidth; x.classList.add('cas--llena');
+      if (anima) { pop(x, N + '[' + f + '][' + c + ']: <s>' + esc(antes === undefined || antes === '·' ? '—' : F(antes)) + '</s> → <b>' + esc(F(v)) + '</b>'); CIB.sonido('llena'); }
+    };
+    /* acumulador: popH = texto del popover (opcional) */
+    self.acc = function (n, v, anima, popH) {
+      var c = $('[data-acc="' + n + '"]', accs);
+      if (!c) { accs.insertAdjacentHTML('beforeend', '<div class="cas__c cas__c--acc" data-acc="' + esc(n) + '"><span class="cas__agua" aria-hidden="true"></span><b class="cas__v"></b><span class="cas__i">' + esc(n) + '</span></div>'); c = $('[data-acc="' + n + '"]', accs); c.dataset.v = ''; }
+      var antes = c.dataset.v, nuevo = F(v); $('.cas__v', c).textContent = nuevo; c.dataset.v = nuevo;
+      if (anima && (popH || (antes !== '' && antes !== nuevo))) { c.classList.remove('cas--llena'); void c.offsetWidth; c.classList.add('cas--llena'); pop(c, popH || esc(n) + ': <s>' + esc(antes) + '</s> → <b>' + esc(nuevo) + '</b>'); CIB.sonido('llena'); }
+    };
+    self.limpiaAcc = function () { accs.innerHTML = ''; };
+    function pop(c, h) { self.quitaPop(); var p = document.createElement('span'); p.className = 'cas__pop'; p.setAttribute('role', 'status'); p.innerHTML = h; c.appendChild(p); }
+    self.quitaPop = function () { $$('.cas__pop', cont).forEach(function (p) { p.remove(); }); };
+    return self;
+  };
+
+  /* =====================================================================
+     REGLA «Laboratorio de parámetros» (puntos 86 y 87): lista desplegable para elegir el método o componente,
+     un control por argumento (deslizador, texto o lista) que redibuja en tiempo real, el código con los
+     argumentos actualizándose y, debajo, la descripción de cada argumento. Al enfocar o pasar sobre un
+     argumento se iluminan a la vez su control, su valor en el código, su descripción y su guía en el dibujo.
+     op: { titulo, items: { clave: { t, args: [{ n, tipo:'r'|'t'|'s', min, max, paso, v, ops, d }], nota } },
+           dibujar(clave, vals, vista), codigo(clave, vals) → HTML con <span class="lp-a" data-a="n"> }
+     ===================================================================== */
+  CIB.labParam = function (raiz, op) {
+    raiz = typeof raiz === 'string' ? $(raiz) : raiz; if (!raiz) return null;
+    var K = Object.keys(op.items), uid = raiz.id || ('lp' + Math.random().toString(36).slice(2, 7)), cur = null, vals = {};
+    var box = document.createElement('div'); box.className = 'lp';
+    box.innerHTML = '<div class="lp__top"><label class="lp__eleg">' + esc(op.etiqueta || 'Elige') + ' <select class="lp__sel">' + K.map(function (k) { return '<option value="' + k + '">' + esc(op.items[k].t) + '</option>'; }).join('') + '</select></label><button type="button" class="btn-lab btn-lab--sec lp__rei"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Valores iniciales</button></div>' +
+      '<div class="lp__dos"><div class="lp__vista" aria-live="off"></div><div class="lp__args" role="group" aria-label="Argumentos"></div></div>' +
+      '<div class="lp__codw"><span class="lp__codt">Código (se actualiza en vivo)</span><pre class="lp__cod" aria-live="polite"></pre></div><p class="lp__nota mx-nota"></p><dl class="lp__desc"></dl>';
+    raiz.appendChild(box);
+    var sel = $('.lp__sel', box), args = $('.lp__args', box), vista = $('.lp__vista', box), cod = $('.lp__cod', box), desc = $('.lp__desc', box), nota = $('.lp__nota', box);
+    function marca(n) { $$('[data-a]', box).forEach(function (e) { e.classList.toggle('on', !!n && (' ' + e.getAttribute('data-a') + ' ').indexOf(' ' + n + ' ') >= 0); }); }
+    function pinta() { var it = op.items[cur]; op.dibujar(cur, vals, vista); cod.innerHTML = op.codigo(cur, vals); $$('.lp__out', args).forEach(function (o) { o.textContent = vals[o.dataset.n]; }); nota.innerHTML = it.nota ? (typeof it.nota === 'function' ? it.nota(vals) : it.nota) : ''; var a = box.dataset.act; if (a) marca(a); }
+    function arma(k) {
+      if (!op.items[k]) k = K[0]; cur = k; sel.value = k; var it = op.items[k]; vals = {}; it.args.forEach(function (a) { vals[a.n] = a.v; });
+      args.innerHTML = it.args.map(function (a, j) {
+        var id = uid + '-' + k + '-' + j, ctl;
+        if (a.tipo === 's') ctl = '<select id="' + id + '" data-n="' + a.n + '">' + a.ops.map(function (o) { return '<option value="' + esc(o[0]) + '"' + (o[0] === a.v ? ' selected' : '') + '>' + esc(o[1] || o[0]) + '</option>'; }).join('') + '</select>';
+        else if (a.tipo === 't') ctl = '<input id="' + id + '" type="text" data-n="' + a.n + '" value="' + esc(a.v) + '" maxlength="' + (a.max || 30) + '" autocomplete="off" spellcheck="false">';
+        else ctl = '<input id="' + id + '" type="range" data-n="' + a.n + '" min="' + a.min + '" max="' + a.max + '" step="' + (a.paso || 1) + '" value="' + a.v + '"><output class="lp__out" data-n="' + a.n + '" for="' + id + '">' + a.v + '</output>';
+        return '<div class="lp__arg" data-a="' + a.n + '"><label for="' + id + '"><code>' + esc(a.n) + '</code>' + (a.tipoJ ? ' <small>' + esc(a.tipoJ) + '</small>' : '') + '</label>' + ctl + '</div>';
+      }).join('');
+      desc.innerHTML = it.args.map(function (a) { return '<div class="lp__d" data-a="' + a.n + '"><dt><code>' + esc(a.n) + '</code>' + (a.tipoJ ? ' <small>' + esc(a.tipoJ) + '</small>' : '') + '</dt><dd>' + a.d + '</dd></div>'; }).join('');
+      box.dataset.act = ''; pinta();
+    }
+    args.addEventListener('input', function (e) { var n = e.target.dataset.n; if (!n) return; var a = op.items[cur].args.filter(function (x) { return x.n === n; })[0]; vals[n] = a.tipo === 'r' || !a.tipo ? +e.target.value : e.target.value; box.dataset.act = n; pinta(); });
+    args.addEventListener('change', function (e) { var n = e.target.dataset.n; if (n && e.target.tagName === 'SELECT') { vals[n] = e.target.value; box.dataset.act = n; pinta(); } });
+    function enfoca(e) { var a = e.target.closest('[data-a]'); if (!a || !box.contains(a)) return; box.dataset.act = a.getAttribute('data-a').split(' ')[0]; marca(box.dataset.act); }
+    args.addEventListener('focusin', enfoca); box.addEventListener('mouseover', function (e) { if (e.target.closest('.lp__args,.lp__desc,.lp__cod')) enfoca(e); });
+    sel.addEventListener('change', function () { arma(sel.value); });
+    $('.lp__rei', box).addEventListener('click', function () { arma(cur); });
+    arma(K[0]);
+    return { elegir: function (k) { sel.value = k; arma(k); }, vals: function () { return vals; }, poner: function (n, v) { vals[n] = v; var c = $('[data-n="' + n + '"]', args); if (c) c.value = v; box.dataset.act = n; pinta(); } };
+  };
 
   /* =====================================================================
      11. VENTANA SWING SIMULADA (HTML): marco tipo JFrame con barra de título, menú opcional y panel
@@ -602,6 +869,60 @@
   CIB.texto = function (enun, et, acept, resp, extra) { return Object.assign({ enun: enun, campos: [{ et: et, texto: acept, ph: '' }], resp: resp }, extra || {}); };
 
   /* Arranque: prepara todas las tarjetas de código de la página */
+
+  /* =====================================================================
+     REGLA «Ventana IDE» (punto 75): varias clases de un programa en una sola ventana con pestañas,
+     ▶ ejecutar, ↺ reiniciar, 🐞 depurar paso a paso, variables y consola.
+     ===================================================================== */
+  function ideTab(fig, i) {
+    var b = $$('.ide__tabs .nav-link', fig)[i]; if (!b) return;
+    if (window.bootstrap && bootstrap.Tab) bootstrap.Tab.getOrCreateInstance(b).show();
+    else { $$('.ide__tabs .nav-link', fig).forEach(function (x, j) { x.classList.toggle('active', j === i); x.setAttribute('aria-selected', j === i); }); $$('.tab-pane', fig).forEach(function (p, j) { p.classList.toggle('active', j === i); p.classList.toggle('show', j === i); }); }
+  }
+  function ideInit(fig) {
+    if (fig.dataset.listo) return; fig.dataset.listo = '1';
+    var D = {}; try { D = JSON.parse($('.ide-data', fig).textContent); } catch (e) { /* sin datos */ }
+    var T = D.traza || [], out = $('.ide__out', fig), vars = $('.ide__vars', fig), vl = $('.ide__vlist', fig), nota = $('.ide__nota', fig);
+    var bRun = $('[data-ide="run"]', fig), bDbg = $('[data-ide="debug"]', fig), bStep = $('[data-ide="step"]', fig), timers = [], paso = -1;
+    var cards = $$('.ide__card', fig), rm = function () { return (window.Util && Util.reduceMotion) || matchMedia('(prefers-reduced-motion: reduce)').matches; };
+    var principal = (D.archivos || []).filter(function (a) { return /main/i.test(a); })[0] || (D.archivos || [])[0] || '';
+    function alto() { timers.forEach(clearTimeout); timers = []; fig.classList.remove('ide--corre'); }
+    function lineas(n) { cards.forEach(function (c) { marcarLinea(c, -1); }); if (n) marcarLinea(cards[n[0]], n[1]); }
+    function depura(on) {
+      fig.classList.toggle('ide--dbg', on); if (bDbg) bDbg.setAttribute('aria-pressed', on); if (bStep) { bStep.hidden = !on; bStep.disabled = false; }
+      vars.hidden = !on; paso = -1; if (!on) { lineas(null); vl.innerHTML = ''; nota.textContent = ''; }
+    }
+    function reinicia() { alto(); depura(false); out.textContent = bRun.disabled ? 'Estos archivos no tienen main: se usan desde otro programa.' : ''; ideTab(fig, 0); }
+    function verVars(v) { var k = Object.keys(v || {}); vl.innerHTML = k.length ? k.map(function (n) { return '<span class="ide__var"><code>' + esc(n) + '</code> = <b>' + esc(String(v[n])) + '</b></span>'; }).join('') : '<span class="ide__var ide__var--vac">(sin variables todavía)</span>'; }
+    function siguiente() {
+      if (paso >= T.length - 1) return; paso++; var s = T[paso];
+      ideTab(fig, s[0]); lineas([s[0], s[1]]); verVars(s[3]); nota.innerHTML = '<b>Paso ' + (paso + 1) + ' de ' + T.length + '</b> · ' + esc(D.archivos[s[0]]) + ', línea ' + s[1] + ': ' + s[2];
+      if (s[4]) out.textContent += s[4] + '\n';
+      if (paso === T.length - 1) { nota.innerHTML += ' <b>Fin de la depuración.</b>'; if (bStep) bStep.disabled = true; }
+    }
+    bRun.addEventListener('click', function () {
+      alto(); depura(false); fig.classList.add('ide--corre'); out.textContent = '$ java ' + principal.replace(/\.java.*$/, '').replace(/\s.*$/, '') + '\n';
+      var L = String(D.salida || '').split('\n'), t = rm() ? 0 : 450;
+      L.forEach(function (l, i) { timers.push(setTimeout(function () { out.textContent += l + '\n'; }, t * (i + 1))); });
+      timers.push(setTimeout(function () { out.textContent += '\nProceso terminado (código de salida 0)'; fig.classList.remove('ide--corre'); }, t * (L.length + 1)));
+    });
+    $('[data-ide="reset"]', fig).addEventListener('click', reinicia);
+    if (bDbg) bDbg.addEventListener('click', function () { var on = !fig.classList.contains('ide--dbg'); alto(); out.textContent = on ? '🐞 Depurando ' + principal + ' paso a paso\n' : ''; depura(on); if (on) siguiente(); });
+    if (bStep) bStep.addEventListener('click', siguiente);
+    $('[data-ide="copiar"]', fig).addEventListener('click', function (e) {
+      var b = e.currentTarget, c = $('.tab-pane.active .ide__card', fig); if (!c) return;
+      try { navigator.clipboard.writeText(c._fuente || $('code', c).textContent).then(function () { b.innerHTML = '<i class="bi bi-check2" aria-hidden="true"></i>'; setTimeout(function () { b.innerHTML = '<i class="bi bi-clipboard" aria-hidden="true"></i>'; }, 1500); }, function () {}); } catch (x) { /* sin portapapeles */ }
+    });
+  }
+  CIB.ide = ideInit;
+  document.addEventListener('DOMContentLoaded', function () {
+    $$('.ide').forEach(function (f) { try { ideInit(f); } catch (e) { console.error(e); } });
+    var abre = function (h) { var p = h && h.length > 1 ? document.getElementById(h.slice(1)) : null, fig = p && p.closest('.ide'); if (fig && p.classList.contains('tab-pane')) { ideTab(fig, $$('.tab-pane', fig).indexOf(p)); return fig; } };
+    document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[href^="#cod-"]'); if (!a) return; var fig = abre(a.getAttribute('href')); if (fig) { e.preventDefault(); fig.scrollIntoView({ behavior: rm0() ? 'auto' : 'smooth', block: 'start' }); } });
+    if (location.hash) abre(location.hash);
+  });
+  function rm0() { return matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
   document.addEventListener('DOMContentLoaded', function () { $$('.code-card').forEach(function (c) { try { codigo(c); } catch (e) { console.error(e); } }); });
 
   /* Mapa de pasos en SVG: un nodo por paso; el actual se resalta, los anteriores quedan hechos.

@@ -107,6 +107,49 @@
       pasos: function (g) { var ex = { 'Declaración de la clase': 'Archivo <code>' + esc(g.n) + '.java</code>; la clase pública se llama igual que el archivo.', 'Atributos privados': 'Encapsulamiento: nadie fuera de la clase los modifica directamente.', 'Constructor': 'Mismo nombre que la clase, sin tipo de retorno; <code>this.x = x</code> copia cada parámetro al atributo.', 'Getters': 'Devuelven el valor; para <code>boolean</code> se acostumbra <code>isX()</code>.', 'Setters': '<code>void</code>; aquí se puede validar el dato antes de guardarlo.' }; return g.P.map(function (p) { return [p[0], ex[p[0]]]; }); },
       dibujar: function (g, i) { var k = i < 0 ? g.P.length - 1 : i, src = g.P.slice(0, k + 1).map(function (p) { return p[1]; }).join('\n') + '\n}'; $('pre code', card).textContent = src; delete card.dataset.listo; C.codigo(card); }
     });
+    /* Punto 73 · get y set en acción: navegador ↔ IDE con dos líneas de flujo */
+    (function () {
+      var lab = $('#gs-lab'); if (!lab) return;
+      var COD = ['public class Rectangulo {', '    private double base = 4;', '', '    public void setBase(double base) {', '        if (base > 0) {', '            this.base = base;', '        }', '    }', '', '    public double getBase() {', '        return base;', '    }', '}'];
+      var ol = $('#gs-cod'); ol.innerHTML = COD.map(function (l) { return '<li><code>' + (C.resaltar ? C.resaltar(l, 'java') : esc(l)) + '</code></li>'; }).join('');
+      var lis = $$('li', ol), base = 4, ocupado = false, msg = $('#gs-msg'), pant = $('#gs-pant'), p1 = $('#gs-p1'), p2 = $('#gs-p2'), bEl = $('#gs-base');
+      var rm = function () { return (window.Util && Util.reduceMotion) || matchMedia('(prefers-reduced-motion: reduce)').matches; };
+      function linea(ix) { lis.forEach(function (li, i) { li.classList.toggle('on', ix.indexOf(i) >= 0); }); }
+      function espera(ms) { return new Promise(function (r) { setTimeout(r, rm() ? 0 : ms); }); }
+      function viaja(p, txt, cls, dir) {
+        p.textContent = txt; p.className = 'gs-pkt on ' + (cls || '');
+        if (rm() || !p.animate) return espera(0);
+        var vert = getComputedStyle(lab).getPropertyValue('--gs-vert').trim() === '1', prop = vert ? 'top' : 'left', a = dir > 0 ? ['0%', '100%'] : ['100%', '0%'];
+        var k1 = {}, k2 = {}; k1[prop] = a[0]; k2[prop] = a[1];
+        return new Promise(function (r) { var hecho = false, fin = function () { if (!hecho) { hecho = true; r(); } }, an = p.animate([k1, k2], { duration: 1100, easing: 'ease-in-out', fill: 'forwards' }); an.onfinish = fin; setTimeout(fin, 1250); });
+      }
+      function limpia() { [p1, p2].forEach(function (p) { if (p.getAnimations) p.getAnimations().forEach(function (a) { a.cancel(); }); p.className = 'gs-pkt'; }); }
+      function guardado(ok) { bEl.textContent = C.jd(base); var o = $('.gs-obj', lab); o.classList.remove('gs-ok', 'gs-no'); void o.offsetWidth; o.classList.add(ok ? 'gs-ok' : 'gs-no'); }
+      function bloquea(b) { ocupado = b; $('#gs-set').disabled = $('#gs-get').disabled = b; }
+      $('#gs-set').addEventListener('click', function () {
+        if (ocupado) return; var v = parseFloat(String($('#gs-v').value).replace(',', '.'));
+        if (isNaN(v)) { msg.innerHTML = 'Escribe un número: <code>setBase</code> recibe un <code>double</code>.'; return; }
+        bloquea(true); limpia(); linea([]);
+        msg.innerHTML = '1) El navegador <b>envía</b> el valor ' + C.jd(v) + ' por la línea de arriba…';
+        viaja(p1, C.jd(v), 'env', 1).then(function () { linea([3]); msg.innerHTML = '2) Llega al programa: se ejecuta <code>r.setBase(' + C.jd(v) + ')</code>.'; return espera(1000); })
+          .then(function () { linea([4]); msg.innerHTML = '3) El setter <b>valida</b>: ¿' + C.jd(v) + ' &gt; 0? ' + (v > 0 ? '<b>Sí</b>.' : '<b>No</b>.'); return espera(1100); })
+          .then(function () {
+            if (v > 0) { linea([5]); base = v; guardado(true); msg.innerHTML = '4) <code>this.base = base;</code> guarda ' + C.jd(v) + ' en el atributo <b>privado</b>.'; }
+            else { linea([6]); guardado(false); msg.innerHTML = '4) El valor no pasa la validación: el atributo <b>no cambia</b> (sigue en ' + C.jd(base) + ').'; }
+            return espera(1000);
+          })
+          .then(function () { msg.innerHTML = '5) El programa responde por la línea de abajo (<b>recepción</b>).'; return viaja(p2, v > 0 ? '✔ guardado' : '✋ rechazado', v > 0 ? 'ok' : 'no', -1); })
+          .then(function () { pant.innerHTML = v > 0 ? '✔ Se guardó la base <b>' + C.jd(v) + '</b>.' : '✋ El programa rechazó <b>' + C.jd(v) + '</b>: la base debe ser mayor que 0.'; msg.innerHTML = '<b>set</b> = enviar y modificar. El navegador nunca toca <code>base</code> directamente: pasa por el setter, que decide si el dato es válido. Eso es el <b>encapsulamiento</b>.'; bloquea(false); });
+      });
+      $('#gs-get').addEventListener('click', function () {
+        if (ocupado) return; bloquea(true); limpia(); linea([]);
+        msg.innerHTML = '1) El navegador <b>pide</b> el dato: envía la solicitud <code>getBase()</code>.';
+        viaja(p1, 'getBase()', 'pide', 1).then(function () { linea([9]); msg.innerHTML = '2) Se ejecuta <code>r.getBase()</code>.'; return espera(900); })
+          .then(function () { linea([10]); msg.innerHTML = '3) <code>return base;</code> lee el atributo privado: vale ' + C.jd(base) + '.'; return espera(1000); })
+          .then(function () { msg.innerHTML = '4) El valor viaja de regreso por la línea de abajo (<b>recepción</b>).'; return viaja(p2, C.jd(base), 'ok', -1); })
+          .then(function () { pant.innerHTML = 'Base guardada: <b>' + C.jd(base) + '</b>'; msg.innerHTML = '<b>get</b> = recibir y consultar. Devuelve el valor; el objeto no cambia.'; bloquea(false); });
+      });
+    })();
     var base = 4, res = $('#set-res');
     function pinta(t) { res.innerHTML = t + '<br>Estado del objeto <code>r</code>: base = <b>' + C.jd(base) + '</b>, área = ' + C.jd(base * 2.5); }
     $('#set-form').addEventListener('submit', function (e) { e.preventDefault(); var v = num($('#set-v').value); if (isNaN(v)) return pinta('Escribe un número.'); if (v > 0) { base = v; pinta('✔ <code>setBase(' + C.jd(v) + ')</code>: el valor es positivo y se guarda.'); } else pinta('✋ <code>setBase(' + C.jd(v) + ')</code>: el setter rechaza valores ≤ 0; el objeto no cambia.'); });
@@ -125,6 +168,28 @@
 
   /* ================= 1.4 ================= */
   C.pagina('CIB2-U1-T04', function () {
+    /* Punto 74 · estructurada vs POO: simular un cambio y árbol MVC que abre pestañas del IDE */
+    (function () {
+      var lab = $('#ep-lab'); if (!lab) return;
+      var msg = $('#ep-msg'), t = [], rmv = function () { return (window.Util && Util.reduceMotion) || matchMedia('(prefers-reduced-motion: reduce)').matches; };
+      function limpia() { t.forEach(clearTimeout); t = []; $$('[data-ep]', lab).forEach(function (e) { e.classList.remove('ep-mal', 'ep-bien'); }); }
+      $('#ep-cambio').addEventListener('click', function () {
+        limpia(); var d = rmv() ? 0 : 380, malo = ['g', '2', '3', '4'];
+        msg.innerHTML = 'Cambio: <b>el precio ahora se guarda con IVA incluido</b>.';
+        malo.forEach(function (k, i) { t.push(setTimeout(function () { $('[data-ep="' + k + '"]', lab).classList.add('ep-mal'); }, d * (i + 1))); });
+        t.push(setTimeout(function () { $('[data-ep="p"]', lab).classList.add('ep-mal'); $('[data-ep="t"]', lab).classList.add('ep-bien'); $('[data-ep="m"]', lab).classList.add('ep-bien'); $('[data-ep="1"]', lab).classList.add('ep-bien'); }, d * 5));
+        t.push(setTimeout(function () { msg.innerHTML = '<b>Estructurada:</b> el dato global <code>precio</code> lo usan <code>calcularTotal</code>, <code>aplicarDescuento</code> e <code>imprimirTicket</code>: el cambio baja <b>en cascada</b> y hay que revisar 3 funciones más los datos. <b>POO:</b> solo cambia la clase <code>Producto</code> (su <code>getPrecio()</code>); Ticket y Tienda siguen pidiendo el precio igual que antes.'; }, d * 5 + 50));
+      });
+      $('#ep-rei').addEventListener('click', function () { limpia(); msg.textContent = 'Pulsa el botón y observa cuántas partes de cada programa hay que revisar cuando cambia la forma de guardar el precio.'; });
+      var fig = $('.ep-ide .ide');
+      $$('.ep-a').forEach(function (b) {
+        b.addEventListener('click', function () {
+          $$('.ep-a').forEach(function (x) { x.classList.toggle('on', x === b); });
+          var tab = $$('.ide__tabs .nav-link', fig)[+b.dataset.tab]; if (tab) { if (window.bootstrap && bootstrap.Tab) bootstrap.Tab.getOrCreateInstance(tab).show(); else tab.click(); }
+        });
+      });
+      $$('.ide__tabs .nav-link', fig).forEach(function (tab, i) { tab.addEventListener('shown.bs.tab', function () { $$('.ep-a').forEach(function (x) { x.classList.toggle('on', +x.dataset.tab === i); }); }); });
+    })();
     var PART = [{ id: 'm', n: 'Tienda (main)', actor: 1 }, { id: 'c', n: 'cuaderno : Producto' }, { id: 'l', n: 'lapiz : Producto' }, { id: 't', n: 't : Ticket' }];
     X.ejemplo({
       raiz: '#ej-seq', id: 'CIB2-U1-T04-seq', propuesta: { nc: '2', nl: '3' },

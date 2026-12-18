@@ -30,6 +30,71 @@
 
   /* ================= 4.1 ================= */
   C.pagina('CIB2-U4-T01', function () {
+    /* Punto 86 · Laboratorio de figuras de Graphics (firmas de java.awt.Graphics, Java SE 21) */
+    (function () {
+      var COL = [['RED', 'Color.RED', '#FF0000'], ['BLUE', 'Color.BLUE', '#0000FF'], ['GREEN', 'Color.GREEN', '#00FF00'], ['ORANGE', 'Color.ORANGE', '#FFC800'], ['MAGENTA', 'Color.MAGENTA', '#FF00FF'], ['BLACK', 'Color.BLACK', '#000000']];
+      var HEX = {}; COL.forEach(function (c) { HEX[c[0]] = c[2]; });
+      var cC = { n: 'color', tipo: 's', v: 'RED', tipoJ: 'Color', ops: COL.map(function (c) { return [c[0], c[1]]; }), d: 'Argumento de <code>g.setColor(Color c)</code>: el color actual. Todas las figuras que se dibujen después usan este color, hasta el siguiente <code>setColor</code>. Constantes de <code>java.awt.Color</code> (por ejemplo, <code>Color.ORANGE</code> = RGB 255, 200, 0).' };
+      var dX = function (q) { return 'Coordenada <b>x</b> de la esquina superior izquierda ' + q + ': píxeles desde el borde <b>izquierdo</b> del panel.'; };
+      var dY = function (q) { return 'Coordenada <b>y</b> de la esquina superior izquierda ' + q + ': píxeles desde el borde <b>superior</b> del panel (en Swing, y crece hacia abajo).'; };
+      var dW = 'Ancho en píxeles. El borde derecho queda en <code>x + width</code>.', dH = 'Alto en píxeles. El borde inferior queda en <code>y + height</code>.';
+      var caja = function (q, w, h) { return [{ n: 'x', min: 0, max: 380, v: 60, tipoJ: 'int', d: dX(q) }, { n: 'y', min: 0, max: 240, v: 50, tipoJ: 'int', d: dY(q) }, { n: 'width', min: 0, max: 380, v: w, tipoJ: 'int', d: dW }, { n: 'height', min: 0, max: 240, v: h, tipoJ: 'int', d: dH }]; };
+      var arcW = { n: 'arcWidth', min: 0, max: 200, v: 40, tipoJ: 'int', d: 'Diámetro <b>horizontal</b> del arco de cada esquina (no el radio). Con 0 la esquina queda recta.' };
+      var arcH = { n: 'arcHeight', min: 0, max: 200, v: 40, tipoJ: 'int', d: 'Diámetro <b>vertical</b> del arco de cada esquina.' };
+      var aS = { n: 'startAngle', min: -360, max: 360, v: 0, tipoJ: 'int', d: 'Ángulo inicial en <b>grados</b>. 0° está a la derecha (las 3 en punto); los ángulos positivos giran en sentido <b>antihorario</b>.' };
+      var aA = { n: 'arcAngle', min: -360, max: 360, v: 90, tipoJ: 'int', d: 'Extensión del arco en grados, medida desde <code>startAngle</code>: positiva = antihorario, negativa = horario. Con 360 se dibuja el óvalo completo.' };
+      var I = {
+        drawLine: { t: 'drawLine: línea', args: [{ n: 'x1', min: 0, max: 400, v: 40, tipoJ: 'int', d: 'Coordenada x del <b>primer</b> extremo.' }, { n: 'y1', min: 0, max: 260, v: 40, tipoJ: 'int', d: 'Coordenada y del primer extremo (desde arriba).' }, { n: 'x2', min: 0, max: 400, v: 320, tipoJ: 'int', d: 'Coordenada x del <b>segundo</b> extremo.' }, { n: 'y2', min: 0, max: 260, v: 200, tipoJ: 'int', d: 'Coordenada y del segundo extremo.' }, cC], nota: 'Dibuja una línea entre (x1, y1) y (x2, y2) con el color actual.' },
+        drawRect: { t: 'drawRect: rectángulo (contorno)', args: caja('del rectángulo', 200, 120).concat([cC]), nota: 'Solo el contorno. Los bordes izquierdo y derecho están en x y x + width, así que la figura ocupa width + 1 píxeles de ancho (y height + 1 de alto).' },
+        fillRect: { t: 'fillRect: rectángulo relleno', args: caja('del rectángulo', 200, 120).concat([cC]), nota: 'Rellena un área de exactamente width × height píxeles.' },
+        drawRoundRect: { t: 'drawRoundRect: rectángulo redondeado', args: caja('del rectángulo', 220, 130).concat([arcW, arcH, cC]), nota: 'Las esquinas son cuartos de un óvalo de arcWidth × arcHeight (el óvalo punteado).' },
+        fillRoundRect: { t: 'fillRoundRect: redondeado relleno', args: caja('del rectángulo', 220, 130).concat([arcW, arcH, cC]), nota: 'Igual que drawRoundRect, pero relleno.' },
+        drawOval: { t: 'drawOval: óvalo o círculo', args: caja('del rectángulo que encierra al óvalo', 200, 120).concat([cC]), nota: function (v) { return 'El óvalo queda inscrito en el rectángulo punteado.' + (v.width === v.height ? ' Como width = height, es un <b>círculo</b> de diámetro ' + v.width + '.' : ' Si width = height, es un círculo.'); } },
+        fillOval: { t: 'fillOval: óvalo relleno', args: caja('del rectángulo que encierra al óvalo', 160, 160).concat([cC]), nota: 'Rellena el óvalo inscrito en el rectángulo x, y, width, height.' },
+        drawArc: { t: 'drawArc: arco', args: caja('del rectángulo que encierra al óvalo', 200, 140).concat([aS, aA, cC]), nota: 'El arco es una parte del óvalo inscrito en el rectángulo punteado; la línea gris marca 0°.' },
+        fillArc: { t: 'fillArc: sector (rebanada)', args: caja('del rectángulo que encierra al óvalo', 180, 180).concat([{ n: 'startAngle', min: -360, max: 360, v: 30, tipoJ: 'int', d: aS.d }, { n: 'arcAngle', min: -360, max: 360, v: 300, tipoJ: 'int', d: aA.d }, cC]), nota: 'Rellena el sector entre el centro y el arco (como una rebanada de pastel).' },
+        drawString: { t: 'drawString: texto', args: [{ n: 'str', tipo: 't', v: 'Hola, Swing', max: 24, tipoJ: 'String', d: 'El texto que se dibuja, con la fuente y el color actuales.' }, { n: 'x', min: 0, max: 380, v: 60, tipoJ: 'int', d: 'Coordenada x donde empieza el <b>primer carácter</b>.' }, { n: 'y', min: 10, max: 260, v: 120, tipoJ: 'int', d: 'Coordenada y de la <b>línea base</b> (baseline): las letras quedan <b>encima</b> de ella; solo bajan las colas como la de la «g».' }, cC], nota: 'Atención: (x, y) no es la esquina superior izquierda del texto, sino el inicio de su línea base (línea punteada).' }
+      };
+      var orden = ['drawLine', 'drawRect', 'fillRect', 'drawRoundRect', 'fillRoundRect', 'drawOval', 'fillOval', 'drawArc', 'fillArc', 'drawString'];
+      var items = {}; orden.forEach(function (k) { items[k] = I[k]; });
+      var A = function (n, v) { return '<span class="lp-a" data-a="' + n + '">' + esc(String(v)) + '</span>'; };
+      function pt(cx, cy, rx, ry, g) { var r = g * Math.PI / 180; return [cx + rx * Math.cos(r), cy - ry * Math.sin(r)]; }
+      function arco(v, rel) {
+        var cx = v.x + v.width / 2, cy = v.y + v.height / 2, rx = v.width / 2, ry = v.height / 2, a = Math.max(-360, Math.min(360, v.arcAngle));
+        if (Math.abs(a) >= 360) return rel ? '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '"/>' : '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none"/>';
+        if (!a) return '';
+        var p = pt(cx, cy, rx, ry, v.startAngle), q = pt(cx, cy, rx, ry, v.startAngle + a), lg = Math.abs(a) > 180 ? 1 : 0, sw = a > 0 ? 0 : 1;
+        return '<path d="' + (rel ? 'M' + cx + ' ' + cy + ' L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' A' + rx + ' ' + ry + ' 0 ' + lg + ' ' + sw + ' ' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + (rel ? ' Z' : '') + '"' + (rel ? '' : ' fill="none"') + '/>';
+      }
+      function dibujar(k, v, vista) {
+        var c = HEX[v.color], o = '<svg class="gx-svg" viewBox="-34 -26 446 300" role="img" aria-label="Panel de 400 × 260 píxeles con la figura de ' + k + '"><defs><pattern id="gx-rej" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E2E8F0" stroke-width="1"/></pattern><marker id="gx-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker></defs>';
+        o += '<rect x="0" y="0" width="400" height="260" fill="#fff" stroke="#94A3B8"/><rect x="0" y="0" width="400" height="260" fill="url(#gx-rej)"/>';
+        o += '<line x1="0" y1="-12" x2="80" y2="-12" class="gx-eje" marker-end="url(#gx-fl)"/><text x="86" y="-8" class="gx-et">x</text><line x1="-12" y1="0" x2="-12" y2="70" class="gx-eje" marker-end="url(#gx-fl)"/><text x="-16" y="84" class="gx-et">y</text><text x="-30" y="-14" class="gx-et">(0,0)</text>';
+        var G = '', F = '', mk = function (x, y, a, et, abajo) { return '<g class="gx-g" data-a="' + a + '"><circle cx="' + x + '" cy="' + y + '" r="4.5" class="gx-p"/><text x="' + (x + 7) + '" y="' + (abajo ? y + 18 : y - 7) + '" class="gx-et gx-et--p">' + et + '</text></g>'; };
+        var bb = function () { return '<rect class="gx-g gx-bb" data-a="width height" x="' + v.x + '" y="' + v.y + '" width="' + v.width + '" height="' + v.height + '"/><line class="gx-g gx-dim" data-a="width" x1="' + v.x + '" y1="' + (v.y + v.height + 12) + '" x2="' + (v.x + v.width) + '" y2="' + (v.y + v.height + 12) + '"/><text class="gx-et" x="' + (v.x + v.width / 2) + '" y="' + (v.y + v.height + 25) + '" text-anchor="middle">width = ' + v.width + '</text><line class="gx-g gx-dim" data-a="height" x1="' + (v.x - 10) + '" y1="' + v.y + '" x2="' + (v.x - 10) + '" y2="' + (v.y + v.height) + '"/>'; };
+        if (k === 'drawLine') { F = '<line x1="' + v.x1 + '" y1="' + v.y1 + '" x2="' + v.x2 + '" y2="' + v.y2 + '" stroke="' + c + '" stroke-width="2"/>'; G = mk(v.x1, v.y1, 'x1 y1', '(x1, y1) = (' + v.x1 + ', ' + v.y1 + ')') + mk(v.x2, v.y2, 'x2 y2', '(x2, y2) = (' + v.x2 + ', ' + v.y2 + ')'); }
+        else if (k === 'drawString') { F = '<text x="' + v.x + '" y="' + v.y + '" fill="' + c + '" class="gx-str">' + esc(v.str) + '</text>'; G = '<line class="gx-g gx-base" data-a="y" x1="0" y1="' + v.y + '" x2="400" y2="' + v.y + '"/><text class="gx-et" x="396" y="' + (v.y - 4) + '" text-anchor="end">línea base</text>' + mk(v.x, v.y, 'x y', '(x, y) = (' + v.x + ', ' + v.y + ')', true); }
+        else {
+          G = bb() + mk(v.x, v.y, 'x y', '(x, y) = (' + v.x + ', ' + v.y + ')');
+          var fill = k.indexOf('fill') === 0, st = fill ? 'fill="' + c + '"' : 'fill="none" stroke="' + c + '" stroke-width="2"';
+          if (/Rect$/.test(k) && !/Round/.test(k)) F = '<rect x="' + v.x + '" y="' + v.y + '" width="' + v.width + '" height="' + v.height + '" ' + st + '/>';
+          else if (/RoundRect$/.test(k)) { F = '<rect x="' + v.x + '" y="' + v.y + '" width="' + v.width + '" height="' + v.height + '" rx="' + Math.min(v.arcWidth / 2, v.width / 2) + '" ry="' + Math.min(v.arcHeight / 2, v.height / 2) + '" ' + st + '/>'; G += '<ellipse class="gx-g gx-bb2" data-a="arcWidth arcHeight" cx="' + (v.x + v.arcWidth / 2) + '" cy="' + (v.y + v.arcHeight / 2) + '" rx="' + v.arcWidth / 2 + '" ry="' + v.arcHeight / 2 + '"/>'; }
+          else if (/Oval$/.test(k)) F = '<ellipse cx="' + (v.x + v.width / 2) + '" cy="' + (v.y + v.height / 2) + '" rx="' + v.width / 2 + '" ry="' + v.height / 2 + '" ' + st + '/>';
+          else {
+            var cx = v.x + v.width / 2, cy = v.y + v.height / 2, p0 = pt(cx, cy, v.width / 2, v.height / 2, 0), ps = pt(cx, cy, v.width / 2, v.height / 2, v.startAngle);
+            F = '<g ' + st + '>' + arco(v, fill) + '</g>';
+            G += '<line class="gx-g gx-cero" data-a="startAngle" x1="' + cx + '" y1="' + cy + '" x2="' + (cx + v.width / 2 + 14) + '" y2="' + cy + '"/><text class="gx-et" x="' + (p0[0] + 16) + '" y="' + (cy + 4) + '">0°</text>' +
+              '<line class="gx-g gx-ini" data-a="startAngle" x1="' + cx + '" y1="' + cy + '" x2="' + ps[0].toFixed(1) + '" y2="' + ps[1].toFixed(1) + '"/><g class="gx-g" data-a="arcAngle"><path class="gx-arcg" d="' + (function () { var vv = { x: cx - 22, y: cy - 22, width: 44, height: 44, startAngle: v.startAngle, arcAngle: v.arcAngle }; var s = arco(vv, false); var m = /d="([^"]+)"/.exec(s); return m ? m[1] : ''; })() + '" fill="none"/></g>';
+          }
+        }
+        vista.innerHTML = o + F + G + '</svg>';
+      }
+      function codigo(k, v) {
+        var it = I[k], L = it.args.filter(function (a) { return a.n !== 'color'; }).map(function (a) { return a.tipo === 't' ? '"' + A(a.n, v[a.n]) + '"' : A(a.n, v[a.n]); }).join(', ');
+        return '<span class="tk-k">@Override</span>\n<span class="tk-k">protected void</span> paintComponent(Graphics g) {\n    <span class="tk-k">super</span>.paintComponent(g);   <span class="tk-c">// limpia el fondo del panel</span>\n    g.setColor(Color.' + A('color', v.color) + ');\n    g.' + k + '(' + L + ');\n}';
+      }
+      C.labParam('#gx-lab', { etiqueta: 'Figura (método de Graphics):', items: items, dibujar: dibujar, codigo: codigo });
+    })();
     var aF = function (c) { return c * 9 / 5 + 32; };
     win('#vc-win', 'Conversor', '<div class="jfila"><span class="jlabel">°C:</span><input class="jtext" id="vc-c" value="25" style="width:7ch" aria-label="campo (JTextField)" inputmode="decimal"><button type="button" class="jbutton" id="vc-b">Convertir</button><span class="jlabel" id="vc-r">—</span></div>', { w: 380 });
     var lg = logger('#vc-log');
@@ -150,6 +215,60 @@
 
   /* ================= 4.4 ================= */
   C.pagina('CIB2-U4-T04', function () {
+    /* Punto 87 · Laboratorio de parámetros: JPanel, JLabel, JTextField y JTextArea en un contenedor sin layout (setLayout(null)) */
+    (function () {
+      if (!$('#cp-lab')) return;
+      var COL = { WHITE: '#FFFFFF', LIGHT_GRAY: '#C0C0C0', CYAN: '#00FFFF', YELLOW: '#FFFF00', PINK: '#FFAFAF', ORANGE: '#FFC800', BLACK: '#000000', BLUE: '#0000FF', RED: '#FF0000', DARK_GRAY: '#404040' };
+      var ops = function (L) { return L.map(function (c) { return [c, 'Color.' + c]; }); };
+      var B = function (n, max, v, d) { return { n: n, min: 0, max: max, v: v, tipoJ: 'int', d: d }; };
+      var bounds = function (w, h, x, y) { return [B('x', 380, x || 40, 'En <code>setBounds(x, y, width, height)</code>: distancia desde el borde <b>izquierdo</b> del contenedor hasta el componente.'), B('y', 240, y || 40, 'Distancia desde el borde <b>superior</b> del contenedor (y crece hacia abajo).'), B('width', 400, w, 'Ancho del componente en píxeles. Sin layout, si no se llama a <code>setBounds</code> el componente mide 0 × 0 y <b>no se ve</b>.'), B('height', 260, h, 'Alto del componente en píxeles.')]; };
+      var tam = { n: 'size', min: 8, max: 36, v: 16, tipoJ: 'int', d: 'Tercer argumento de <code>new Font(nombre, estilo, tamaño)</code>: tamaño en puntos.' };
+      var est = { n: 'style', tipo: 's', v: 'PLAIN', tipoJ: 'int', ops: [['PLAIN', 'Font.PLAIN'], ['BOLD', 'Font.BOLD'], ['ITALIC', 'Font.ITALIC']], d: 'Segundo argumento de <code>new Font</code>: <code>Font.PLAIN</code> (normal), <code>Font.BOLD</code> (negritas) o <code>Font.ITALIC</code> (cursiva).' };
+      var ali = function (cls) { return { n: 'align', tipo: 's', v: 'LEFT', tipoJ: 'int', ops: [['LEFT', cls + '.LEFT'], ['CENTER', cls + '.CENTER'], ['RIGHT', cls + '.RIGHT']], d: 'Argumento de <code>setHorizontalAlignment(int)</code>: alinea el texto a la izquierda, al centro o a la derecha <b>dentro</b> de los límites del componente.' }; };
+      var edi = { n: 'editable', tipo: 's', v: 'true', tipoJ: 'boolean', ops: [['true'], ['false']], d: '<code>setEditable(boolean)</code> (heredado de <code>JTextComponent</code>): con <code>false</code> el usuario puede leer y seleccionar, pero no escribir; el programa todavía puede usar <code>setText</code>.' };
+      var I = {
+        JPanel: { t: 'JPanel: subcontenedor', args: bounds(240, 150, 60, 50).concat([
+          { n: 'bg', tipo: 's', v: 'CYAN', tipoJ: 'Color', ops: ops(['WHITE', 'LIGHT_GRAY', 'CYAN', 'YELLOW', 'PINK', 'ORANGE']), d: '<code>setBackground(Color)</code>: color de fondo. Un <code>JPanel</code> es opaco, así que el color se ve.' },
+          { n: 'borde', tipo: 's', v: 'linea', tipoJ: 'Border', ops: [['ninguno', 'sin borde'], ['linea', 'BorderFactory.createLineBorder'], ['titulo', 'BorderFactory.createTitledBorder']], d: '<code>setBorder(Border)</code>: el borde se pide a <code>BorderFactory</code>. <code>createLineBorder(Color, int)</code> dibuja una línea del grosor indicado; <code>createTitledBorder(String)</code> agrega un título sobre el contorno.' },
+          { n: 'grosor', min: 1, max: 10, v: 3, tipoJ: 'int', d: 'Segundo argumento de <code>createLineBorder(Color color, int thickness)</code>: grosor de la línea en píxeles (solo con el borde de línea).' },
+          { n: 'titulo', tipo: 't', v: 'Datos', max: 20, tipoJ: 'String', d: 'Argumento de <code>createTitledBorder(String title)</code> (solo con el borde con título).' }]), nota: 'El panel se coloca dentro del contenedor gris de 400 × 260 con <code>setBounds</code>; los componentes que se agreguen al panel usan coordenadas relativas a <b>su</b> esquina.' },
+        JLabel: { t: 'JLabel: etiqueta', args: [{ n: 'text', tipo: 't', v: 'Nombre:', max: 24, tipoJ: 'String', d: '<code>setText(String)</code>: el texto que muestra la etiqueta. El usuario no puede editarlo.' }].concat(bounds(200, 40, 40, 40), [tam, est,
+          { n: 'fg', tipo: 's', v: 'BLUE', tipoJ: 'Color', ops: ops(['BLACK', 'BLUE', 'RED', 'DARK_GRAY']), d: '<code>setForeground(Color)</code>: color del texto.' }, ali('SwingConstants'),
+          { n: 'opaque', tipo: 's', v: 'false', tipoJ: 'boolean', ops: [['false'], ['true']], d: '<code>setOpaque(boolean)</code>: un <code>JLabel</code> es <b>transparente</b> por omisión, por eso <code>setBackground(Color.YELLOW)</code> no se nota hasta llamar a <code>setOpaque(true)</code>.' }]), nota: 'El texto queda centrado verticalmente dentro de los límites; la alineación horizontal se elige con setHorizontalAlignment.' },
+        JTextField: { t: 'JTextField: campo de una línea', args: [{ n: 'text', tipo: 't', v: '401', max: 24, tipoJ: 'String', d: '<code>setText(String)</code>: texto inicial del campo; <code>getText()</code> devuelve lo que haya escrito el usuario.' }].concat(bounds(160, 30, 40, 60), [ali('JTextField'), edi]), nota: 'Sin layout, el tamaño lo da setBounds: el número de columnas de new JTextField(columnas) solo sirve como tamaño preferido cuando hay un administrador de diseño.' },
+        JTextArea: { t: 'JTextArea: texto multirrenglón', args: [{ n: 'text', tipo: 't', v: 'Este curso me gustó porque aprendí a programar ventanas', max: 80, tipoJ: 'String', d: '<code>setText(String)</code>: el contenido completo; <code>append(String)</code> agregaría al final.' }].concat(bounds(200, 90, 40, 40), [
+          { n: 'lineWrap', tipo: 's', v: 'true', tipoJ: 'boolean', ops: [['true'], ['false']], d: '<code>setLineWrap(boolean)</code>: con <code>true</code> los renglones largos continúan abajo; con <code>false</code> (por omisión) el texto sigue a la derecha y se corta.' },
+          { n: 'wrapStyleWord', tipo: 's', v: 'true', tipoJ: 'boolean', ops: [['true'], ['false']], d: '<code>setWrapStyleWord(boolean)</code>: con <code>true</code> el renglón se parte entre <b>palabras</b>; con <code>false</code>, en cualquier carácter. Solo influye si lineWrap es true.' }, edi]), nota: 'JTextArea no tiene barra de desplazamiento propia: para textos largos se coloca dentro de un JScrollPane.' }
+      };
+      var A = function (n, v) { return '<span class="lp-a" data-a="' + n + '">' + esc(String(v)) + '</span>'; };
+      var Q = function (n, v) { return '"' + A(n, v) + '"'; };
+      function codigo(k, v) {
+        var L = ['contenedor.setLayout(<span class="tk-k">null</span>);   <span class="tk-c">// sin layout: se usa setBounds</span>'], b = 'setBounds(' + A('x', v.x) + ', ' + A('y', v.y) + ', ' + A('width', v.width) + ', ' + A('height', v.height) + ');';
+        if (k === 'JPanel') { L.push('JPanel panel = <span class="tk-k">new</span> JPanel(<span class="tk-k">null</span>);', 'panel.' + b, 'panel.setBackground(Color.' + A('bg', v.bg) + ');'); if (v.borde === 'linea') L.push('panel.setBorder(BorderFactory.createLineBorder(Color.BLACK, ' + A('grosor', v.grosor) + '));'); else if (v.borde === 'titulo') L.push('panel.setBorder(BorderFactory.createTitledBorder(' + Q('titulo', v.titulo) + '));'); else L.push('<span class="tk-c">// sin setBorder: el panel no tiene borde</span>'); L.push('contenedor.add(panel);'); }
+        if (k === 'JLabel') { L.push('JLabel etiqueta = <span class="tk-k">new</span> JLabel(' + Q('text', v.text) + ');', 'etiqueta.' + b, 'etiqueta.setFont(<span class="tk-k">new</span> Font("SansSerif", Font.' + A('style', v.style) + ', ' + A('size', v.size) + '));', 'etiqueta.setForeground(Color.' + A('fg', v.fg) + ');', 'etiqueta.setHorizontalAlignment(SwingConstants.' + A('align', v.align) + ');', 'etiqueta.setBackground(Color.YELLOW);', 'etiqueta.setOpaque(' + A('opaque', v.opaque) + ');', 'contenedor.add(etiqueta);'); }
+        if (k === 'JTextField') L.push('JTextField campo = <span class="tk-k">new</span> JTextField();', 'campo.setText(' + Q('text', v.text) + ');', 'campo.' + b, 'campo.setHorizontalAlignment(JTextField.' + A('align', v.align) + ');', 'campo.setEditable(' + A('editable', v.editable) + ');', 'contenedor.add(campo);');
+        if (k === 'JTextArea') L.push('JTextArea area = <span class="tk-k">new</span> JTextArea();', 'area.setText(' + Q('text', v.text) + ');', 'area.' + b, 'area.setLineWrap(' + A('lineWrap', v.lineWrap) + ');', 'area.setWrapStyleWord(' + A('wrapStyleWord', v.wrapStyleWord) + ');', 'area.setEditable(' + A('editable', v.editable) + ');', 'contenedor.add(area);');
+        return L.join('\n');
+      }
+      function dibujar(k, v, vista) {
+        var o = '<svg class="gx-svg" viewBox="-34 -26 446 300" role="img" aria-label="Contenedor de 400 × 260 con el componente ' + k + '"><defs><marker id="cp-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker></defs>';
+        o += '<rect x="0" y="0" width="400" height="260" fill="#EEEEEE" stroke="#8A8A8A"/><line x1="0" y1="-12" x2="80" y2="-12" class="gx-eje" marker-end="url(#cp-fl)"/><text x="86" y="-8" class="gx-et">x</text><line x1="-12" y1="0" x2="-12" y2="70" class="gx-eje" marker-end="url(#cp-fl)"/><text x="-16" y="84" class="gx-et">y</text><text x="-30" y="-14" class="gx-et">(0,0)</text>';
+        var st = 'position:absolute;inset:0;box-sizing:border-box;overflow:hidden;font-family:Dialog,\'Segoe UI\',Arial,sans-serif;', h = '';
+        if (k === 'JPanel') {
+          var bd = v.borde === 'linea' ? 'border:' + v.grosor + 'px solid #000;' : v.borde === 'titulo' ? 'border:2px groove #B8B8B8;' : '';
+          h = '<div class="cp-c" data-a="bg" style="' + st + 'background:' + COL[v.bg] + ';' + (v.borde === 'titulo' ? 'inset:8px 0 0 0;' : '') + bd + '"></div>' + (v.borde === 'titulo' ? '<span class="cp-tit" data-a="titulo" style="position:absolute;left:8px;top:0;padding:0 3px;font:12px Dialog,\'Segoe UI\',sans-serif;color:#333;background:' + COL[v.bg] + '">' + esc(v.titulo) + '</span>' : '');
+        }
+        if (k === 'JLabel') h = '<div class="cp-c" style="' + st + 'display:flex;align-items:center;justify-content:' + { LEFT: 'flex-start', CENTER: 'center', RIGHT: 'flex-end' }[v.align] + ';white-space:nowrap;color:' + COL[v.fg] + ';font-size:' + v.size + 'px;font-weight:' + (v.style === 'BOLD' ? 700 : 400) + ';font-style:' + (v.style === 'ITALIC' ? 'italic' : 'normal') + ';' + (v.opaque === 'true' ? 'background:#FFFF00;' : '') + '">' + esc(v.text) + '</div>';
+        if (k === 'JTextField') h = '<div class="cp-c" style="' + st + 'display:flex;align-items:center;padding:0 4px;white-space:nowrap;justify-content:' + { LEFT: 'flex-start', CENTER: 'center', RIGHT: 'flex-end' }[v.align] + ';font-size:13px;color:#000;border:1px solid #7A8A99;background:' + (v.editable === 'true' ? '#fff' : '#EEEEEE') + ';">' + esc(v.text) + (v.editable === 'true' ? '<span class="cp-cur" aria-hidden="true"></span>' : '') + '</div>';
+        if (k === 'JTextArea') h = '<div class="cp-c" style="' + st + 'padding:2px;font-size:13px;line-height:1.3;color:#000;background:#fff;white-space:' + (v.lineWrap === 'true' ? 'pre-wrap' : 'pre') + ';' + (v.lineWrap === 'true' && v.wrapStyleWord === 'false' ? 'word-break:break-all;' : 'overflow-wrap:break-word;') + '">' + esc(v.text) + '</div>';
+        o += '<foreignObject x="' + v.x + '" y="' + v.y + '" width="' + Math.max(0, v.width) + '" height="' + Math.max(0, v.height) + '"><div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:100%;height:100%">' + h + '</div></foreignObject>';
+        var fuera = v.x + v.width > 400 || v.y + v.height > 260;
+        o += '<rect class="gx-g gx-bb" data-a="width height" x="' + v.x + '" y="' + v.y + '" width="' + v.width + '" height="' + v.height + '"/><g class="gx-g" data-a="x y"><circle cx="' + v.x + '" cy="' + v.y + '" r="4.5" class="gx-p"/><text x="' + (v.x + 6) + '" y="' + (v.y - 7) + '" class="gx-et gx-et--p">(' + v.x + ', ' + v.y + ')</text></g>' +
+          '<text class="gx-et" x="' + (v.x + v.width / 2) + '" y="' + Math.min(272, v.y + v.height + 13) + '" text-anchor="middle">' + v.width + ' × ' + v.height + '</text>' + (fuera ? '<text class="gx-et cp-fuera" x="200" y="272" text-anchor="middle">Una parte queda fuera del contenedor: no se ve</text>' : '');
+        vista.innerHTML = o + '</svg>';
+      }
+      C.labParam('#cp-lab', { etiqueta: 'Componente:', items: I, dibujar: dibujar, codigo: codigo });
+    })();
     var PW = 400;
     function absHTML(L, PH) { return '<div class="jabs-panel" style="aspect-ratio:' + PW + '/' + PH + '">' + L.map(function (c) { var st = 'left:' + (c.x / PW * 100) + '%;top:' + (c.y / PH * 100) + '%;width:' + (c.w / PW * 100) + '%;height:' + (c.h / PH * 100) + '%'; return c.t === 'JLabel' ? '<span class="jlabel jabs" style="' + st + '">' + esc(c.s) + '</span>' : c.t === 'JTextField' ? '<input class="jtext jabs" style="' + st + '" value="' + esc(c.s) + '" aria-label="JTextField (vista previa)" readonly tabindex="-1">' : '<textarea class="jtext jabs" style="' + st + '" aria-label="JTextArea (vista previa)" readonly tabindex="-1">' + esc(c.s) + '</textarea>'; }).join('') + '</div>'; }
     win('#fd-win', 'Datos del alumno', absHTML([{ t: 'JLabel', x: 20, y: 20, w: 100, h: 25, s: 'Nombre:' }, { t: 'JTextField', x: 130, y: 20, w: 220, h: 25, s: '' }, { t: 'JLabel', x: 20, y: 60, w: 100, h: 25, s: 'Comentarios:' }, { t: 'JTextArea', x: 130, y: 60, w: 220, h: 100, s: 'Escribe aquí...' }], 190), { w: 400, abs: true });
@@ -178,6 +297,63 @@
 
   /* ================= 4.5 ================= */
   C.pagina('CIB2-U4-T05', function () {
+    /* Punto 88 · Eventos en tiempo real: nombre del evento en Java, su escuchador, su equivalente conocido,
+       popover con lo que hizo la persona usuaria y el código del listener generado */
+    (function () {
+      var raiz = $('#ev-lab'); if (!raiz) return;
+      var cuerpo = '<div class="jfila"><button type="button" class="jbutton ev-t" id="ev-btn" data-comp="boton" aria-label="JButton Aceptar">Aceptar</button><label class="jlabel" for="ev-txt">Nombre:</label><input class="jtext ev-t" id="ev-txt" data-comp="campo" style="width:12ch" autocomplete="off" spellcheck="false" aria-label="JTextField nombre"></div>' +
+        '<div class="jfila"><label class="jlabel ev-chk"><input type="checkbox" class="ev-t" id="ev-chk" data-comp="casilla"> Acepto</label><label class="jlabel" for="ev-cmb">Grupo:</label><select class="jtext ev-t ev-cmb" id="ev-cmb" data-comp="combo"><option>401</option><option>402</option><option>403</option></select></div>' +
+        '<div class="ev-panel ev-t" id="ev-pan" data-comp="panel" tabindex="0" role="application" aria-label="JPanel: mueve el cursor o arrastra aquí">JPanel · mueve o arrastra el cursor aquí</div>';
+      raiz.insertAdjacentHTML('beforeend', '<div class="ev-dos"><div class="ev-win"><div id="ev-vent"></div><span class="ev-pop" role="status" hidden></span></div><div class="ev-info"><div class="ev-card" aria-live="polite"><p class="ev-vacio">Interactúa con la ventana: pasa el cursor, haz clic, escribe, cambia de campo…</p></div>' +
+        '<label class="ev-mov"><input type="checkbox" id="ev-mov"> Registrar <code>mouseMoved</code> / <code>mouseDragged</code> en el JPanel</label><ol class="ev-log" aria-label="Últimos eventos"></ol></div></div><div class="lp__codw"><span class="lp__codt">Escuchador del último evento</span><pre class="lp__cod ev-cod"></pre></div>');
+      win('#ev-vent', 'Eventos en vivo', cuerpo, { w: 440 });
+      var card = $('.ev-card', raiz), pop = $('.ev-pop', raiz), log = $('.ev-log', raiz), cod = $('.ev-cod', raiz), cont = $('.ev-win', raiz), tPop = null, n = 0;
+      /* interfaz, clase del evento, adaptador y equivalente web */
+      var IF = { Mouse: ['MouseListener', 'MouseEvent', 'MouseAdapter'], Motion: ['MouseMotionListener', 'MouseEvent', 'MouseMotionAdapter'], Key: ['KeyListener', 'KeyEvent', 'KeyAdapter'], Focus: ['FocusListener', 'FocusEvent', 'FocusAdapter'], Action: ['ActionListener', 'ActionEvent'], Item: ['ItemListener', 'ItemEvent'], Doc: ['DocumentListener', 'DocumentEvent'] };
+      var WEB = { mouseEntered: 'mouseenter (onmouseover)', mouseExited: 'mouseleave (onmouseout)', mousePressed: 'mousedown', mouseReleased: 'mouseup', mouseClicked: 'click (onclick)', mouseMoved: 'mousemove', mouseDragged: 'mousemove con el botón presionado', keyPressed: 'keydown', keyReleased: 'keyup', keyTyped: 'keypress (obsoleto) / beforeinput', focusGained: 'focus (onfocus)', focusLost: 'blur (onblur)', actionPerformed: 'click / submit', itemStateChanged: 'change (onchange)', insertUpdate: 'input (oninput)', removeUpdate: 'input (oninput)' };
+      var GRP = { mouseEntered: 'Mouse', mouseExited: 'Mouse', mousePressed: 'Mouse', mouseReleased: 'Mouse', mouseClicked: 'Mouse', mouseMoved: 'Motion', mouseDragged: 'Motion', keyPressed: 'Key', keyReleased: 'Key', keyTyped: 'Key', focusGained: 'Focus', focusLost: 'Focus', actionPerformed: 'Action', itemStateChanged: 'Item', insertUpdate: 'Doc', removeUpdate: 'Doc' };
+      var NOM = { boton: 'JButton «Aceptar»', campo: 'JTextField', casilla: 'JCheckBox «Acepto»', combo: 'JComboBox', panel: 'JPanel' };
+      function vk(e) { var k = e.key; if (/^[a-z]$/i.test(k)) return 'VK_' + k.toUpperCase(); if (/^\d$/.test(k)) return 'VK_' + k; return { Enter: 'VK_ENTER', Backspace: 'VK_BACK_SPACE', Shift: 'VK_SHIFT', ' ': 'VK_SPACE', ArrowLeft: 'VK_LEFT', ArrowRight: 'VK_RIGHT', ArrowUp: 'VK_UP', ArrowDown: 'VK_DOWN', Delete: 'VK_DELETE', Escape: 'VK_ESCAPE', Control: 'VK_CONTROL', Alt: 'VK_ALT', CapsLock: 'VK_CAPS_LOCK', Home: 'VK_HOME', End: 'VK_END' }[k] || null; }
+      function codigo(ev, comp, cuerpoJ) {
+        var g = GRP[ev], f = IF[g], c = comp;
+        if (g === 'Action') return c + '.addActionListener(e -> {\n    <span class="lp-a on">' + cuerpoJ + '</span>\n});   <span class="tk-c">// método: actionPerformed(ActionEvent e)</span>';
+        if (g === 'Item') return c + '.addItemListener(e -> {   <span class="tk-c">// itemStateChanged(ItemEvent e)</span>\n    <span class="lp-a on">' + cuerpoJ + '</span>\n});';
+        if (g === 'Doc') return c + '.getDocument().addDocumentListener(<span class="tk-k">new</span> DocumentListener() {\n    <span class="tk-k">public void</span> ' + (ev === 'insertUpdate' ? '<span class="lp-a on">insertUpdate</span>' : 'insertUpdate') + '(DocumentEvent e) { ' + (ev === 'insertUpdate' ? cuerpoJ : '…') + ' }\n    <span class="tk-k">public void</span> ' + (ev === 'removeUpdate' ? '<span class="lp-a on">removeUpdate</span>' : 'removeUpdate') + '(DocumentEvent e) { ' + (ev === 'removeUpdate' ? cuerpoJ : '…') + ' }\n    <span class="tk-k">public void</span> changedUpdate(DocumentEvent e) { }   <span class="tk-c">// cambios de estilo</span>\n});';
+        return c + '.add' + f[0] + '(<span class="tk-k">new</span> ' + f[2] + '() {   <span class="tk-c">// el adaptador evita escribir los demás métodos</span>\n    <span class="tk-k">@Override</span>\n    <span class="tk-k">public void</span> <span class="lp-a on">' + ev + '</span>(' + f[1] + ' e) {\n        ' + cuerpoJ + '\n    }\n});';
+      }
+      function evento(ev, el, que, cuerpoJ) {
+        var g = GRP[ev], f = IF[g], comp = el.dataset.comp; n++;
+        card.innerHTML = '<p class="ev-nom"><code>' + ev + '</code></p><dl class="ev-dl"><dt>Componente</dt><dd>' + NOM[comp] + '</dd><dt>Escuchador</dt><dd><code>' + f[0] + '</code></dd><dt>Objeto evento</dt><dd><code>' + f[1] + '</code></dd><dt>Se parece a (web)</dt><dd><code>' + WEB[ev] + '</code></dd><dt>Qué hiciste</dt><dd>' + que + '</dd></dl>';
+        log.insertAdjacentHTML('afterbegin', '<li><b>' + n + '.</b> <code>' + ev + '</code> · ' + NOM[comp] + '</li>'); while (log.children.length > 8) log.lastChild.remove();
+        cod.innerHTML = codigo(ev, comp, cuerpoJ);
+        var r = el.getBoundingClientRect(), rc = cont.getBoundingClientRect(); pop.hidden = false; pop.innerHTML = '<code>' + ev + '</code> · ' + que;
+        pop.style.left = Math.max(4, Math.min(rc.width - 8, r.left - rc.left + r.width / 2)) + 'px'; pop.style.top = (r.top - rc.top) + 'px';
+        pop.classList.remove('ev-pop--in'); void pop.offsetWidth; pop.classList.add('ev-pop--in'); clearTimeout(tPop); tPop = setTimeout(function () { pop.hidden = true; }, 2600);
+      }
+      var P = function (t) { return 'System.out.println("' + t + '");'; };
+      $$('.ev-t', raiz).forEach(function (el) {
+        var nm = NOM[el.dataset.comp];
+        el.addEventListener('mouseenter', function () { evento('mouseEntered', el, 'El cursor <b>entró</b> a ' + nm + '.', P('Entró el cursor')); });
+        el.addEventListener('mouseleave', function () { evento('mouseExited', el, 'El cursor <b>salió</b> de ' + nm + '.', P('Salió el cursor')); });
+        el.addEventListener('mousedown', function (e) { evento('mousePressed', el, 'Presionaste el botón ' + (e.button === 2 ? 'derecho' : e.button === 1 ? 'central' : 'izquierdo') + ' del ratón en (' + Math.round(e.offsetX) + ', ' + Math.round(e.offsetY) + ').', P('x = " + e.getX() + ", y = " + e.getY() + "') + '   <span class="tk-c">// x = ' + Math.round(e.offsetX) + ', y = ' + Math.round(e.offsetY) + '</span>'); });
+        el.addEventListener('mouseup', function () { evento('mouseReleased', el, 'Soltaste el botón del ratón.', P('Botón soltado')); });
+        el.addEventListener('focus', function () { evento('focusGained', el, nm + ' <b>recibió el foco</b> (clic o Tab).', el.dataset.comp + '.setBackground(Color.YELLOW);   <span class="tk-c">// resaltar el campo activo</span>'); });
+        el.addEventListener('blur', function () { evento('focusLost', el, nm + ' <b>perdió el foco</b>: saliste de él (≈ onblur). Momento típico para validar lo escrito.', 'validar(' + el.dataset.comp + ');   <span class="tk-c">// al salir del campo</span>'); });
+      });
+      var btn = $('#ev-btn'), txt = $('#ev-txt'), chk = $('#ev-chk'), cmb = $('#ev-cmb'), pan = $('#ev-pan'), clics = 0;
+      btn.addEventListener('click', function (e) { clics++; var tecla = e.detail === 0; evento('actionPerformed', btn, (tecla ? 'Activaste el botón con la barra espaciadora' : 'Clic en «Aceptar»') + ': el botón generó un <code>ActionEvent</code> (clic n.º ' + clics + ').', 'etiqueta.setText("Clics: " + (++clics));   <span class="tk-c">// clics = ' + clics + '</span>'); if (!tecla) setTimeout(function () { evento('mouseClicked', btn, 'Clic completo (presionar y soltar en el mismo lugar): <code>e.getClickCount()</code> = ' + e.detail + '.', P('Clics seguidos: " + e.getClickCount() + "') + '   <span class="tk-c">// ' + e.detail + '</span>'); }, 250); });
+      btn.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+      txt.addEventListener('keydown', function (e) { var v = vk(e); evento('keyPressed', txt, 'Presionaste la tecla <kbd>' + esc(e.key === ' ' ? 'Espacio' : e.key) + '</kbd>' + (v ? ' → <code>e.getKeyCode()</code> = <code>KeyEvent.' + v + '</code>' : ' (su código depende de la distribución del teclado)') + '.', 'int codigo = e.getKeyCode();   <span class="tk-c">// ' + (v ? 'KeyEvent.' + v : '…') + '</span>');
+        if (e.key === 'Enter') setTimeout(function () { evento('actionPerformed', txt, 'Presionaste <kbd>Enter</kbd> en el JTextField: también genera un <code>ActionEvent</code>.', 'procesar(campo.getText());   <span class="tk-c">// "' + esc(txt.value) + '"</span>'); }, 300); });
+      txt.addEventListener('keypress', function (e) { if (e.key.length === 1) { var k = e.key; setTimeout(function () { evento('keyTyped', txt, 'Se tecleó el carácter <kbd>' + esc(k === ' ' ? '␣' : k) + '</kbd>: <code>keyTyped</code> solo ocurre con teclas que producen un carácter.', 'char c = e.getKeyChar();   <span class="tk-c">// \'' + esc(k) + '\'</span>'); }, 100); } });
+      txt.addEventListener('input', function (e) { var del = /^delete/.test(e.inputType || ''); setTimeout(function () { evento(del ? 'removeUpdate' : 'insertUpdate', txt, 'El <b>contenido</b> cambió (' + (del ? 'se borró texto' : 'se insertó texto') + '): ahora dice «' + esc(txt.value) + '».', 'etiqueta.setText(campo.getText());   <span class="tk-c">// "' + esc(txt.value) + '"</span>'); }, 180); });
+      txt.addEventListener('keyup', function (e) { setTimeout(function () { evento('keyReleased', txt, 'Soltaste la tecla <kbd>' + esc(e.key === ' ' ? 'Espacio' : e.key) + '</kbd>.', P('Tecla soltada')); }, 0); });
+      chk.addEventListener('change', function () { var s = chk.checked ? 'SELECTED' : 'DESELECTED'; evento('itemStateChanged', chk, 'La casilla quedó ' + (chk.checked ? '<b>marcada</b>' : '<b>desmarcada</b>') + ': <code>e.getStateChange()</code> = <code>ItemEvent.' + s + '</code>.', '<span class="tk-k">boolean</span> ok = e.getStateChange() == ItemEvent.SELECTED;   <span class="tk-c">// ' + chk.checked + '</span>'); });
+      var antes = cmb.value;
+      cmb.addEventListener('change', function () { var v = cmb.value, a = antes; antes = v; evento('itemStateChanged', cmb, 'Cambiaste de grupo: primero llega <code>ItemEvent.DESELECTED</code> para «' + a + '» y luego <code>ItemEvent.SELECTED</code> para «' + v + '» (dos eventos).', '<span class="tk-k">if</span> (e.getStateChange() == ItemEvent.SELECTED)\n        grupo = (String) e.getItem();   <span class="tk-c">// "' + v + '"</span>'); setTimeout(function () { evento('actionPerformed', cmb, 'El JComboBox también avisa con un <code>ActionEvent</code> al elegir «' + v + '».', 'String g = (String) combo.getSelectedItem();   <span class="tk-c">// "' + v + '"</span>'); }, 300); });
+      var tMov = 0;
+      pan.addEventListener('mousemove', function (e) { if (!$('#ev-mov').checked) return; var t = Date.now(); if (t - tMov < 120) return; tMov = t; var arr = e.buttons & 1; evento(arr ? 'mouseDragged' : 'mouseMoved', pan, (arr ? 'Arrastras' : 'Mueves') + ' el cursor en (' + Math.round(e.offsetX) + ', ' + Math.round(e.offsetY) + ').', P('(" + e.getX() + ", " + e.getY() + ")') + '   <span class="tk-c">// (' + Math.round(e.offsetX) + ', ' + Math.round(e.offsetY) + ')</span>'); });
+    })();
     var n = 0;
     win('#cc-win', 'Eventos', '<div class="jfila cc-panel" id="cc-panel"><button type="button" class="jbutton" data-c="rojo">Rojo</button><button type="button" class="jbutton" data-c="azul">Azul</button><span class="jlabel jlabel--pill" id="cc-l">Clics: 0</span></div>', { w: 340 });
     var lg = logger('#cc-log'); lg.set('rojo.addActionListener(this); azul.addActionListener(this);  // escuchadores registrados');

@@ -264,3 +264,22 @@
 .tb-bin button{border:0;background:none;padding:.1rem .2rem;min-height:36px;font-variant-numeric:tabular-nums;font-size:.8rem;width:100%}
 .tb-bin td.tb-cruz{background:#e7f1fb}.tb-bin td.tb-on{background:#e03131;color:#fff}.tb-bin td.tb-on button{color:#fff;font-weight:800}.tb-bin th.tb-hc{background:#e03131}
 @media (prefers-reduced-motion:reduce){.pa-anim .pa-c,.al-r,.al-t{animation:none}}
+
+/* ===== Punto 89 · Est II 1.1 (y demás páginas de Estadística): hero y selector de ejercicios ===== */
+/* Los símbolos flotantes son decoración: siempre tenues y detrás del contenido (antes, con movimiento reducido, quedaban en opacidad 1). */
+.hero-header .sym{opacity:.08!important;z-index:0;filter:grayscale(1)}
+.hero-header .container{position:relative;z-index:1}
+/* Lejos del título: arriba en las esquinas y abajo en los extremos */
+.hero-header .sym:nth-of-type(1){left:2.5%!important;top:7%!important;font-size:3.2rem!important}
+.hero-header .sym:nth-of-type(3){right:2.5%!important;top:7%!important;font-size:3.2rem!important}
+.hero-header .sym:nth-of-type(2){left:3%!important;bottom:5%!important}
+.hero-header .sym:nth-of-type(4){right:3%!important;bottom:5%!important}
+@media (max-width:991.98px){.hero-header .sym{display:none}}
+/* Botón «Notas de revisión»: mismo tamaño que los demás y contraste suficiente sobre el fondo oscuro */
+.hero-btns .btn-outline-danger{padding:.375rem 1.5rem;font-size:1rem;font-weight:600;margin-bottom:.25rem;color:#FFD8D8;border-color:#FF8787;background:rgba(224,49,49,.22)}
+.hero-btns .btn-outline-danger:hover,.hero-btns .btn-outline-danger:focus-visible{background:#e03131;border-color:#e03131;color:#fff}
+/* Selector «Ejercicio: ‹ 1 2 3 … ›» en un solo renglón; el título del ejercicio debajo */
+div:has(> .stchips):has(> [data-a="exGo"]){display:grid!important;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:.4rem .5rem}
+div:has(> .stchips):has(> [data-a="exGo"]) > .stchips{flex-wrap:nowrap;overflow-x:auto;padding:.2rem .1rem;scrollbar-width:thin}
+div:has(> .stchips):has(> [data-a="exGo"]) > .stchips button{flex:0 0 auto}
+div:has(> .stchips):has(> [data-a="exGo"]) > span:last-child{grid-column:1 / -1}

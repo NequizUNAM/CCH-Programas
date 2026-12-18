@@ -1066,6 +1066,20 @@
       }
      ]
     }
+   ],
+   "anexos": [
+    {
+     "codigo": "EST2-AX01",
+     "numeracion": "A.1",
+     "titulo": "Variables aleatorias discretas y continuas (VAD y VAC): función, dominio y rango (complementario)",
+     "archivo": "materias/est2/anexo-01-variables-aleatorias-discretas-y-continuas.html"
+    },
+    {
+     "codigo": "EST2-AX02",
+     "numeracion": "A.2",
+     "titulo": "Función de distribución de probabilidad (FDP): del diagrama de árbol a la esperanza (complementario)",
+     "archivo": "materias/est2/anexo-02-funcion-de-distribucion-de-probabilidad.html"
+    }
    ]
   },
   {
@@ -1309,6 +1323,12 @@
      "numeracion": "A.1",
      "titulo": "Circuitos eléctricos básicos (complementario)",
      "archivo": "materias/cib1/anexo-01-circuitos-electricos.html"
+    },
+    {
+     "codigo": "CIB1-AX02",
+     "numeracion": "A.2",
+     "titulo": "Código ASCII: tabla completa y la palabra secreta (complementario)",
+     "archivo": "materias/cib1/anexo-02-codigo-ascii.html"
     }
    ]
   },

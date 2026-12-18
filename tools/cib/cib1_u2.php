@@ -12,7 +12,7 @@ $fIEEE = 'IEEE. ' . enlace('https://standards.ieee.org/ieee/754/6210/', '<i>IEEE
 $fUni = 'The Unicode Consortium. ' . enlace('https://www.unicode.org/charts/PDF/U0000.pdf', '<i>C0 Controls and Basic Latin</i> (tabla de códigos U+0000–U+007F)') . '.';
 $fTink = 'Autodesk. ' . enlace('https://www.tinkercad.com/circuits', '<i>Tinkercad Circuits</i>') . ' (simulador gratuito en línea).';
 
-/* Tabla de conversiones 0–15 en modal de consulta (2.4). Colores por base: binario azul, octal turquesa, decimal gris oscuro, hexadecimal morado */
+/* Tabla de conversiones 0–15 en modal de consulta (2.4). Colores por base (homologados con 2.1, punto 38): binario azul, octal verde, decimal violeta, hexadecimal naranja */
 $consConv = function () {
   $filas = '';
   for ($n = 0; $n <= 15; $n++) $filas .= '<tr><td class="b10">' . $n . '</td><td class="b2">' . str_pad(decbin($n), 4, '0', STR_PAD_LEFT) . '</td><td class="b8">' . decoct($n) . '</td><td class="b16">' . strtoupper(dechex($n)) . '</td></tr>';
@@ -30,6 +30,27 @@ return [
 'CIB1-U2-T01' => [
   'sub' => '13₁₀ = 1101₂ = 15₈ = D₁₆', 'sub_aria' => 'Trece en decimal es uno uno cero uno en binario, quince en octal y D en hexadecimal',
   'cuerpo' => function () use ($C1, $C2, $aac) {
+    $nbCards = function () {
+      $B = [
+        [2, 'Binario', 'bi-toggles', '0 y 1', 'Es el idioma del hardware: cada bit es un interruptor apagado (0) o encendido (1).', '2<sup>7</sup>=128 · 64 · 32 · 16 · 8 · 4 · 2 · 2<sup>0</sup>=1', 'Procesadores, memoria, redes (máscaras de subred).', 'Memoriza los pesos 128-64-32-16-8-4-2-1 y suma solo donde haya un 1.', '11011010'],
+        [8, 'Octal', 'bi-hash', '0 al 7', 'Cada dígito octal equivale exactamente a 3 bits, por eso abrevia el binario.', '8<sup>3</sup>=512 · 8<sup>2</sup>=64 · 8<sup>1</sup>=8 · 8<sup>0</sup>=1', 'Permisos de archivos en Linux (<code>chmod 755</code>).', 'Un dígito = 3 bits con pesos 4-2-1. Ejemplo: 5 = 4 + 1 = 101.', '345'],
+        [10, 'Decimal', 'bi-123', '0 al 9', 'El sistema de todos los días, con diez dígitos. Cada posición vale 10 veces la anterior.', '10<sup>3</sup>=1000 · 10<sup>2</sup>=100 · 10<sup>1</sup>=10 · 10<sup>0</sup>=1', 'Cantidades cotidianas, dinero, medidas.', 'Para salir del decimal: divide entre la base destino y lee los residuos de abajo hacia arriba.', '187'],
+        [16, 'Hexadecimal', 'bi-type', '0-9 y A-F (A=10 … F=15)', 'Cada dígito hexadecimal equivale exactamente a 4 bits. Usa letras para 10 a 15.', '16<sup>3</sup>=4096 · 16<sup>2</sup>=256 · 16<sup>1</sup>=16 · 16<sup>0</sup>=1', 'Colores web (#FF5733), direcciones de memoria, MAC.', 'Un dígito = 4 bits con pesos 8-4-2-1. A=10, B=11, C=12, D=13, E=14, F=15.', 'B7'],
+      ];
+      $o = '<div class="nb-cards">';
+      foreach ($B as $x) {
+        list($b, $nom, $ic, $dig, $que, $pes, $uso, $tip, $ej) = $x;
+        $o .= "<div class=\"nb-col\"><article class=\"card base-card b$b nb-c$b h-100\"><header class=\"card-top d-flex align-items-center gap-3\"><div class=\"icon-circle\"><i class=\"bi $ic\" aria-hidden=\"true\"></i></div><div><h4 class=\"fw-bold fs-5 mb-0\">$nom</h4><small>Base $b · dígitos $dig</small></div></header>" .
+          "<div class=\"card-body d-flex flex-column\"><p class=\"small\">$que</p><p class=\"small mb-2\"><i class=\"bi bi-gear-fill me-1\" aria-hidden=\"true\"></i><strong>Uso:</strong> $uso</p><p class=\"small mb-2\"><button type=\"button\" class=\"nb-pesos\" data-bs-toggle=\"popover\" data-bs-trigger=\"hover focus\" data-bs-placement=\"top\" data-bs-html=\"true\" data-bs-title=\"Pesos de cada posición\" data-bs-content=\"" . htmlspecialchars($pes) . "\"><i class=\"bi bi-bar-chart-steps me-1\" aria-hidden=\"true\"></i><strong>Pesos</strong> <i class=\"bi bi-info-circle text-muted\" aria-hidden=\"true\"></i></button></p><div class=\"tip-box soft-b$b mb-3\"><i class=\"bi bi-lightbulb-fill me-1\" aria-hidden=\"true\"></i>$tip</div>" .
+          "<p class=\"small nb-card__ej\">Ejemplo: <span class=\"nbx b$b\"><code>$ej</code><sub>$b</sub></span> <span class=\"nb-card__eq\" data-nb-eq=\"$b|$ej\"></span></p>" .
+          "<button type=\"button\" class=\"btn mt-auto bg-b$b shadow-sm fw-bold\" data-nb-abrir=\"$b\" data-nb-ej=\"$ej\"><i class=\"bi bi-window-stack me-1\" aria-hidden=\"true\"></i>Ver ejemplo: $nom → los otros 3</button></div></article></div>";
+      }
+      return $o . '</div>' .
+        '<div class="modal fade" id="nb-modal" tabindex="-1" aria-labelledby="nb-modal-t" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down"><div class="modal-content">' .
+        '<div class="modal-header nb-mh" id="nb-mh"><h2 class="modal-title h5" id="nb-modal-t">Conversión</h2><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>' .
+        '<div class="modal-body" id="nb-mb"></div>' .
+        '<div class="modal-footer"><button type="button" class="btn btn-dark" data-bs-dismiss="modal">Entendido</button></div></div></div></div>';
+    };
     $a = '<div class="setdef">' . tex('N_b = d_{n-1}\\,b^{n-1}+\\dots+d_1\\,b^{1}+d_0\\,b^{0},\\qquad 0\\le d_i<b', true) . '</div>' .
       st('Conceptos y descripciones formales') .
       tarjetas([
@@ -38,11 +59,20 @@ return [
         tarjeta('ctx', 'Octal y hexadecimal: abreviaturas del binario', '<p>Como ' . tex('8=2^3') . ' y ' . tex('16=2^4') . ', cada dígito octal equivale exactamente a <b>3 bits</b> y cada dígito hexadecimal a <b>4 bits</b>. Por eso se usan para escribir números binarios largos de forma corta (colores web #FF8800, direcciones de memoria, permisos 755).</p>', $aac('chpt-1/octal-and-hexadecimal-numeration/', 'Octal and Hexadecimal Numeration')),
         tarjeta('def', 'Métodos de conversión', lista(['<b>Base b → decimal:</b> suma de cada dígito por su peso ' . tex('b^k') . ' (valor posicional).', '<b>Decimal → base b:</b> divisiones sucesivas entre ' . tex('b') . '; los residuos, leídos <b>de abajo hacia arriba</b>, son los dígitos (escalera).', '<b>Binario ↔ octal/hex:</b> agrupar de 3 o de 4 bits desde la derecha.', '<b>Octal ↔ hexadecimal:</b> pasar por binario.']), $aac('chpt-1/decimal-versus-binary-numeration/', 'Decimal versus Binary Numeration') . ' ' . $aac('chpt-1/conversion-from-decimal-numeration/', 'Conversion From Decimal Numeration')),
       ]) .
-      st('Tabla de equivalencias') . '<div id="tabla-eq16"></div>' .
+      st('Conoce cada sistema', 'nb-conoce') . '<p>Cada sistema tiene su <b>color</b>, el mismo en toda la página: <span class="nb-chip nb-c2">binario</span> <span class="nb-chip nb-c8">octal</span> <span class="nb-chip nb-c10">decimal</span> <span class="nb-chip nb-c16">hexadecimal</span>. Pulsa el botón de una tarjeta para ver su número de ejemplo convertido a los otros tres sistemas, paso a paso; puedes cambiar el número.</p>' .
+      $nbCards() .
+      st('Tabla de equivalencias interactiva') .
+      '<div class="nb-eq-ctl"><span class="nb-eq-ctl__l"><i class="bi bi-sliders" aria-hidden="true"></i> Rango:</span><div class="nb-rango" role="group" aria-label="Rango de la tabla"><button type="button" class="on" data-max="15" aria-pressed="true">0 – 15</button><button type="button" data-max="31" aria-pressed="false">0 – 31</button><button type="button" data-max="63" aria-pressed="false">0 – 63</button></div><small>Pasa el puntero (o toca) una fila: se colorea y abajo se explica. Pulsa una fila para dejarla marcada.</small></div>' .
+      '<div id="tabla-eq16"></div><p class="nb-lee" id="nb-lee" aria-live="polite"></p>' .
       ejemplo('ej-conv', 'Ejemplo interactivo: convertidor con pasos', 'Escribe un número, su base y la base a la que quieres convertir. Los pasos muestran el método adecuado (escalera, valor posicional o agrupación). Tus datos se guardan en este navegador.',
         [campo('n', 'Número', '173', 'text', ['ancho' => '10ch']), campo('de', 'Base de origen', [['10', 'Decimal (10)'], ['2', 'Binario (2)'], ['8', 'Octal (8)'], ['16', 'Hexadecimal (16)']], 'select'), campo('a', 'Convertir a', [['2', 'Binario (2)'], ['8', 'Octal (8)'], ['16', 'Hexadecimal (16)'], ['10', 'Decimal (10)']], 'select')],
         '<div id="conv-fig"></div>', '', '', [['173₁₀ → binario', ['n' => '173', 'de' => '10', 'a' => '2']], ['10110111₂ → hex', ['n' => '10110111', 'de' => '2', 'a' => '16']], ['7F₁₆ → decimal', ['n' => '7F', 'de' => '16', 'a' => '10']], ['345₈ → hex', ['n' => '345', 'de' => '8', 'a' => '16']]], 'Convertir') .
-      actividad('act-focos', '<p>Enciende y apaga los focos (bits). Cada foco encendido aporta su peso. Observa el número en las cuatro bases.</p><div class="focos" id="focos" role="group" aria-label="Ocho bits"></div><div id="focos-res" class="mx-resumen" aria-live="polite"></div>');
+      st('Tabla de focos binarios') . '<p>Cada foco es una <b>posición</b> en base 2. Pulsa un foco para encenderlo (1) o apagarlo (0): si está encendido, su <b>peso</b> ' . tex('2^k') . ' se suma. Abajo ves el número en binario, la suma de los pesos y su valor en los otros sistemas.</p>' .
+      '<div class="switch-card nb-panel" id="nb-focos"><div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4"><div class="d-flex align-items-center gap-2"><i class="bi bi-lightbulb-fill fs-3 text-warning" aria-hidden="true"></i><h4 class="h5 fw-bold mb-0 text-white">Panel de 8 bits (1 byte)</h4></div><div class="d-flex flex-wrap gap-2 nb-panel__btns"><button type="button" class="btn btn-sm btn-outline-light" data-f="cero"><i class="bi bi-power me-1" aria-hidden="true"></i>Apagar todo</button><button type="button" class="btn btn-sm btn-outline-warning" data-f="todo"><i class="bi bi-brightness-high me-1" aria-hidden="true"></i>Encender todo</button><button type="button" class="btn btn-sm btn-outline-info" data-f="alt"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Alternar (10101010)</button><button type="button" class="btn btn-sm btn-outline-success" data-f="azar"><i class="bi bi-shuffle me-1" aria-hidden="true"></i>Aleatorio</button><button type="button" class="btn btn-sm btn-primary" id="sw-animate" data-f="cont" aria-pressed="false"><i class="bi bi-play-fill me-1" aria-hidden="true"></i><span>Contador +1</span></button><button type="button" class="btn btn-sm btn-outline-danger" data-f="reto"><i class="bi bi-bullseye me-1" aria-hidden="true"></i>Reto</button></div></div>' .
+      '<div class="bulb-row mb-4" id="focos" role="group" aria-label="Ocho focos: un bit por posición"></div>' .
+      '<p class="nb-reto" id="nb-reto" aria-live="polite" hidden></p>' .
+      '<div class="row g-3" aria-live="polite">' . implode('', array_map(function ($p) { return '<div class="col-6 col-md-3"><div class="calc-pill text-center h-100"><small class="d-block fw-bold mb-1"><span class="nb-badge bg-b' . $p[0] . '"><i class="bi ' . $p[2] . ' me-1" aria-hidden="true"></i>' . $p[1] . ' (base ' . $p[0] . ')</span></small><span class="fs-4 fw-bold mono nb-v' . $p[0] . '" id="sw-res-' . $p[3] . '">0</span></div></div>'; }, [[2, 'BINARIO', 'bi-toggles', 'bin'], [10, 'DECIMAL', 'bi-123', 'dec'], [16, 'HEXADECIMAL', 'bi-type', 'hex'], [8, 'OCTAL', 'bi-hash', 'oct']])) . '</div>' .
+      '<div class="calc-pill mt-3"><small class="text-secondary d-block fw-bold mb-1"><i class="bi bi-calculator me-1" aria-hidden="true"></i>DESGLOSE POSICIONAL DE PESOS SUMADOS:</small><div class="text-light small text-wrap mono" id="sw-res-math"></div></div></div>';
     return leccion('a1', '1. Numeración', $C1, '1', $a, 1, null, 'Binario · Octal · Decimal · Hexadecimal · Conversiones') .
       ejercicios() . fuentes([F('prog'), $aac('chpt-1/systems-of-numeration/', 'Systems of Numeration'), $aac('chpt-1/decimal-versus-binary-numeration/', 'Decimal versus Binary Numeration'), $aac('chpt-1/octal-and-hexadecimal-numeration/', 'Octal and Hexadecimal Numeration'), $aac('chpt-1/conversion-from-decimal-numeration/', 'Conversion From Decimal Numeration'), F('portal1'), F('nequiz')]);
   },
@@ -59,6 +89,26 @@ return [
         tarjeta('def', 'Enteros sin signo y con signo', '<p><b>Sin signo:</b> todos los bits son magnitud; rango ' . tex('0') . ' a ' . tex('2^n-1') . '.</p><p class="mb-0"><b>Con signo:</b> se usa el <b>complemento a dos</b>: el bit más significativo vale ' . tex('-2^{n-1}') . '. Para obtener ' . tex('-x') . ': se invierten los bits de ' . tex('x') . ' y se suma 1.</p>', $aac('chpt-2/negative-binary-numbers/', 'Negative Binary Numbers')),
         tarjeta('def', 'Punto flotante, caracteres y booleanos', '<p><b>Punto flotante</b> (IEEE 754): signo, exponente y mantisa; <code>float</code> usa 32 bits (precisión simple, unos 7 dígitos decimales) y <code>double</code> 64 bits (precisión doble, unos 15 a 16 dígitos). No son exactos: <code>0.1</code> no tiene representación binaria finita.</p><p class="mb-0"><b>Carácter</b> (<code>char</code>): código Unicode de 16 bits, de <code>\'\\u0000\'</code> a <code>\'\\uffff\'</code>; la «A» es 65. <b>Booleano</b> (<code>boolean</code>): solo <code>true</code> o <code>false</code>.</p>', $fIEEE . ' ' . $fUni),
       ], 3) .
+      /* Un mismo binario, muchos significados (checklist-aplicar, punto 97): js/labs/cib1-u2.js, C.pagina('CIB1-U2-T02') */
+      st('Un mismo binario, muchos significados', 'bm-sec') .
+      tarjetas([
+        tarjeta('def', '¿Qué es un binario?', '<p>Un <b>número binario</b> es una cadena de <b>bits</b> (0 y 1). Por sí solo no «es» nada: <b>el tipo de dato</b> dice cómo leerlo. Los mismos 24 bits pueden ser un número, tres letras, un color, un píxel de una foto o tres notas musicales. La computadora solo guarda bits; el programa decide su significado.</p>'),
+        tarjeta('ctx', 'Decimal y binario, lado a lado', '<div class="tabla-wrap"><table class="tabla-eq bm-comp"><thead><tr><th scope="col">Característica</th><th scope="col" class="b10">Decimal</th><th scope="col" class="b2">Binario</th></tr></thead><tbody>' .
+          '<tr><th scope="row">Base</th><td>10</td><td>2</td></tr><tr><th scope="row">Dígitos</th><td>0 a 9</td><td>0 y 1</td></tr>' .
+          '<tr><th scope="row">Pesos</th><td>1, 10, 100, 1000…</td><td>1, 2, 4, 8, 16…</td></tr><tr><th scope="row">Ejemplo</th><td class="b10">13</td><td class="b2">1101</td></tr>' .
+          '<tr><th scope="row">Quién lo usa</th><td>Las personas</td><td>Los circuitos (encendido/apagado)</td></tr><tr><th scope="row">Ventaja</th><td>Corto de escribir</td><td>Fácil de construir con dos estados y resistente al ruido</td></tr></tbody></table></div>'),
+      ]) .
+      '<article class="tarjeta tarjeta--lab bm-lab" id="bm-lab"><h3 class="h5">Mapa mental: coloca tu binario de 24 bits</h3><p>Pulsa los bits para cambiarlos, elige un ejemplo, escribe 3 letras o escoge un color. Todas las ramas se recalculan con el <b>mismo</b> binario.</p>' .
+      '<div class="mx-chips" role="group" aria-label="Ejemplos"><button type="button" class="chipx" data-bm="txt:Sol">«Sol»</button><button type="button" class="chipx" data-bm="txt:Hi!">«Hi!»</button><button type="button" class="chipx" data-bm="txt:CCH">«CCH»</button><button type="button" class="chipx" data-bm="hex:FF0000">Rojo puro</button><button type="button" class="chipx" data-bm="hex:FD7E14">Naranja</button><button type="button" class="chipx" data-bm="hex:000000">Todo en 0</button></div>' .
+      '<div class="bm-in"><label>3 letras <input id="bm-txt" maxlength="3" autocomplete="off" spellcheck="false"></label><label>Color <input id="bm-col" type="color"></label><button type="button" class="btn-lab btn-lab--sec" id="bm-play"><i class="bi bi-music-note-beamed" aria-hidden="true"></i> Escuchar las notas</button></div>' .
+      '<div class="bm" id="bm"><svg class="bm__lines" id="bm-lines" aria-hidden="true"></svg>' .
+      '<div class="bm__c" id="bm-c"><div class="bm__ct">Tu binario · 24 bits = 3 bytes</div><div class="bm-bits" id="bm-bits" role="group" aria-label="24 bits"></div><div class="bm__hex" id="bm-hex"></div></div>' .
+      '<section class="bm__n" data-k="num" style="--bc:#6f42c1"><h4><i class="bi bi-123" aria-hidden="true"></i> Es un número</h4><div id="bm-num"></div></section>' .
+      '<section class="bm__n" data-k="txt" style="--bc:#0d6efd"><h4><i class="bi bi-fonts" aria-hidden="true"></i> Es texto ASCII</h4><div id="bm-txt-o"></div></section>' .
+      '<section class="bm__n" data-k="col" id="bm-n-col"><h4><i class="bi bi-palette-fill" aria-hidden="true"></i> Es un color</h4><div id="bm-col-o"></div></section>' .
+      '<section class="bm__n" data-k="pix" style="--bc:#198754"><h4><i class="bi bi-image" aria-hidden="true"></i> Es un píxel de una imagen</h4><div id="bm-pix"></div></section>' .
+      '<section class="bm__n" data-k="mus" style="--bc:#fd7e14"><h4><i class="bi bi-music-note-beamed" aria-hidden="true"></i> Es música</h4><div id="bm-mus"></div></section>' .
+      '</div><p class="mx-nota mt-2 mb-0">Consulta la tabla ASCII completa en el <a href="anexo-02-codigo-ascii.html">anexo A.2 Código ASCII</a>, que incluye el reto de la palabra secreta.</p></article>' .
       st('Tipos primitivos de Java') .
       tabla(['Tipo', 'Bits', 'Tipo de dato', 'Rango o valores'], [
         ['<code>byte</code>', '8', 'entero con signo', '−128 a 127'],

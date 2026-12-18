@@ -55,6 +55,37 @@
       'toString()': { e: '"Estudiante@…" (nombre de la clase, @ y el código hash en hexadecimal)', p: '"Profesor@…"', q: '"Persona@…"' },
       'getClass()': { e: 'class Estudiante', p: 'class Profesor', q: 'class Persona' }
     };
+    /* Punto 85 · cajas con el contenido de cada clase (propios y heredados), a la par de la búsqueda del método */
+    var CL = {
+      Object: { sup: null, p: [['c', '+ Object()'], ['m', '+ toString(): String', 'toString()'], ['m', '+ getClass(): Class', 'getClass()'], ['m', '+ equals(o: Object): boolean', 'equals()'], ['m', '+ hashCode(): int', 'hashCode()']] },
+      Persona: { sup: 'Object', p: [['a', '# nombre: String'], ['a', '# edad: int'], ['c', '+ Persona(nombre, edad)'], ['m', '+ presentarse(): String', 'presentarse()']] },
+      Estudiante: { sup: 'Persona', p: [['a', '- cuenta: String'], ['c', '+ Estudiante(nombre, edad, cuenta)'], ['m', '+ getCuenta(): String', 'getCuenta()']] },
+      Profesor: { sup: 'Persona', p: [['a', '- materia: String'], ['c', '+ Profesor(nombre, edad, materia)'], ['m', '+ presentarse(): String', 'presentarse()', 'redefine']] }
+    };
+    function heredados(c) {
+      var propios = CL[c].p.filter(function (x) { return x[0] === 'm'; }).map(function (x) { return x[2]; }), L = [], k = CL[c].sup;
+      while (k) { CL[k].p.forEach(function (x) { if (x[0] === 'c' || (x[0] === 'm' && propios.indexOf(x[2]) >= 0)) return; if (x[0] === 'm') propios.push(x[2]); L.push(x.concat([k])); }); k = CL[k].sup; }
+      return L;
+    }
+    function dmCaja(c) {
+      var li = function (x, her) { return '<li class="dm__li dm__li--' + x[0] + '"' + (x[0] === 'm' ? ' data-m="' + x[2] + '"' : '') + '><code>' + esc(x[1]) + '</code>' + (x[0] === 'c' ? ' <small>constructor: no se hereda</small>' : '') + (x[3] === 'redefine' ? ' <small>@Override: redefine el de Persona</small>' : '') + (her ? ' <small>de ' + her + '</small>' : '') + '</li>'; };
+      var H = heredados(c);
+      return '<div class="dm__c" data-c="' + c + '"><div class="dm__cab"><b>' + c + '</b>' + (CL[c].sup ? ' <small>extends ' + CL[c].sup + '</small>' : ' <small>raíz de la jerarquía</small>') + '<span class="dm__tag" aria-live="polite"></span></div>' +
+        '<p class="dm__s">Propios</p><ul>' + CL[c].p.map(function (x) { return li(x); }).join('') + '</ul>' +
+        (H.length ? '<p class="dm__s">Heredados</p><ul>' + H.map(function (x) { return li(x, x[x.length - 1]); }).join('') + '</ul>' : '') + '</div>';
+    }
+    function dmPinta(box, b, n) {
+      if (!box.firstChild) box.innerHTML = '<p class="dm__tit">Lo que contiene cada clase</p><div class="dm__fila">' + dmCaja('Object') + '</div><div class="dm__fl" data-fl="Persona"><i class="bi bi-arrow-up" aria-hidden="true"></i> extends</div><div class="dm__fila">' + dmCaja('Persona') + '</div><div class="dm__fila dm__fila--fl"><div class="dm__fl" data-fl="Estudiante"><i class="bi bi-arrow-up" aria-hidden="true"></i> extends</div><div class="dm__fl" data-fl="Profesor"><i class="bi bi-arrow-up" aria-hidden="true"></i> extends</div></div><div class="dm__fila dm__fila--2">' + dmCaja('Estudiante') + dmCaja('Profesor') + '</div>';
+      var en = {}, oc = OB[b.o].c; b.L.slice(0, n).forEach(function (x) { en[x.c] = x.est; });
+      $$('.dm__c', box).forEach(function (c) {
+        var k = c.dataset.c, st = en[k], tag = $('.dm__tag', c);
+        c.classList.toggle('dm--obj', k === oc); c.classList.toggle('dm--no', st === 'no'); c.classList.toggle('dm--ok', st === 'ok'); c.classList.toggle('dm--fuera', n > 0 && !st);
+        tag.textContent = st === 'ok' ? '✓ aquí está ' + b.m : st === 'no' ? '✗ no define ' + b.m + (CL[k].sup ? ' → sube' : '') : k === oc ? 'clase de ' + OB[b.o].v : '';
+        var own = $('ul', c);
+        $$('.dm__li', c).forEach(function (l) { var es = l.dataset.m === b.m; l.classList.toggle('dm__li--ok', es && st === 'ok' && l.parentNode === own); l.classList.toggle('dm__li--her', es && k === oc && n > 0 && !!b.hall && b.hall !== oc && en[b.hall] === 'ok' && l.parentNode !== own); });
+      });
+      $$('.dm__fl', box).forEach(function (f) { var k = f.dataset.fl; f.classList.toggle('on', en[k] === 'no' && !!en[CL[k].sup]); });
+    }
     function buscar(o, m) { var L = [], k = OB[o].c, hall = null; while (k) { var tiene = H[k].m.indexOf(m) >= 0; L.push({ c: k, est: tiene ? 'ok' : 'no', nota: tiene ? 'define ' + m : 'no define ' + m }); if (tiene) { hall = k; break; } k = H[k].sup; } return { L: L, hall: hall }; }
     X.ejemplo({
       raiz: '#ej-busca', id: 'CIB2-U3-T01-busca', propuesta: { o: 'e', m: 'presentarse()' },
@@ -65,7 +96,7 @@
         if (!b.hall) P.push(['Fin de la cadena', 'Object es la raíz y tampoco lo tiene: el compilador rechaza la llamada. Un ' + OB[b.o].c + ' no «es un» Estudiante.']);
         return P;
       },
-      dibujar: function (b, i, raiz) { var n = i < 0 ? 0 : Math.min(i + 1, b.L.length), L = b.L.map(function (x, k) { return k < n ? x : { c: x.c, est: 'pend', nota: '…' }; }); if (i < 0) L = [{ c: OB[b.o].c, est: 'pend', nota: OB[b.o].d }]; cadena($('.cadena', raiz), L.slice().reverse(), 'Búsqueda de ' + code(OB[b.o].v + '.' + b.m) + ' (de abajo hacia arriba)'); }
+      dibujar: function (b, i, raiz) { var n = i < 0 ? 0 : Math.min(i + 1, b.L.length), L = b.L.map(function (x, k) { return k < n ? x : { c: x.c, est: 'pend', nota: '…' }; }); if (i < 0) L = [{ c: OB[b.o].c, est: 'pend', nota: OB[b.o].d }]; cadena($('.cadena', raiz), L.slice().reverse(), 'Búsqueda de ' + code(OB[b.o].v + '.' + b.m) + ' (de abajo hacia arriba)'); dmPinta($('.dm', raiz), b, n); }
     });
     clasif('esun', [
       ['Un <code>Auto</code> y un <code>Vehiculo</code>', 'Herencia'], ['Un <code>Grupo</code> y sus <code>Alumno</code>', 'Composición'], ['Un <code>Circulo</code> y una <code>Figura</code>', 'Herencia'], ['Un <code>Auto</code> y su <code>Motor</code>', 'Composición'], ['Un <code>Profesor</code> y una <code>Persona</code>', 'Herencia'], ['Un <code>Ticket</code> y sus <code>Producto</code>', 'Composición']

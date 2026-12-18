@@ -1,0 +1,83 @@
+/* REGLA «Fórmula anatómica» (checklist-aplicar, punto 93). Colores fijos por elemento; el rojo queda para resultados. */
+.an-b{--ac:#334155}.an-C{--ac:#0f172a}.an-n{--ac:#1c7ed6}.an-x{--ac:#e8590c}.an-p{--ac:#2f9e44}.an-q{--ac:#7048e8}.an-nx{--ac:#0c8599}
+.anat{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 4px 10px rgba(15,23,42,.06);padding:1rem 1.1rem;margin:1rem 0}
+.anat-f{text-align:center;overflow-x:auto;overflow-y:hidden;position:relative;padding:.3rem 0 .5rem;cursor:pointer}
+.anat-f .katex-display{margin:.2rem 0}
+.anat-f .katex{font-size:1.9em}
+.anat-l2 .katex{font-size:1.15em}
+.anat-l2{margin-top:.3rem;color:#334155}
+.anat-f [class*="an-"]{color:var(--ac);transition:color .25s,background-color .25s,box-shadow .25s}
+.anat-f .an-C .fbox,.as-m .an-C .fbox{border-color:var(--ac);border-width:.07em;border-radius:6px}
+.anat:not([data-sel=""]) .anat-f .katex,.anat:not([data-sel=""]) .anat-f [class*="an-"]{color:#cbd5e1}
+.anat:not([data-sel=""]) .anat-f .an-C .fbox{border-color:#e2e8f0}
+.anat .anat-f .an-on,.anat .anat-f .an-on *{color:var(--ac)!important}
+.anat .anat-f .an-on{background:color-mix(in srgb,var(--ac) 13%,transparent);box-shadow:inset 0 -3px 0 var(--ac);border-radius:5px}
+.anat .anat-f .an-C.an-on .fbox{border-color:var(--ac)}
+.anat-leg{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;margin:.4rem 0 .7rem}
+.anat-leg button{display:inline-flex;align-items:center;gap:.4rem;border:2px solid var(--ac);background:#fff;color:#0f172a;border-radius:999px;padding:.25rem .75rem .25rem .3rem;font-size:.85rem;font-weight:700;transition:background-color .2s,transform .2s}
+.anat-leg button .anat-sw{display:inline-grid;place-items:center;min-width:2rem;height:1.75rem;border-radius:999px;background:color-mix(in srgb,var(--ac) 14%,#fff);color:var(--ac);padding:0 .35rem}
+.anat-leg button.on{background:color-mix(in srgb,var(--ac) 12%,#fff);transform:translateY(-2px);box-shadow:0 4px 10px rgba(15,23,42,.12)}
+.anat-leg button[aria-pressed="true"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.anat-leg button:focus-visible{outline:3px solid #f08c00;outline-offset:2px}
+.anat-card{border:1px solid #e2e8f0;border-left:6px solid var(--ac,#94a3b8);border-radius:14px;padding:.65rem .9rem;background:#f8fafc;min-height:4.2rem;font-size:.92rem}
+.anat-ct{display:flex;align-items:center;gap:.5rem;margin-bottom:.35rem;color:#0f172a;font-size:1rem}
+.anat-ct .anat-sw{color:var(--ac);font-size:1.15rem}
+.anat-pg{color:#1e293b;font-style:italic}
+.anat-sus{background:#fff4e0;border:1px solid #fbd49c;border-left:6px solid #f08c00;border-radius:14px;padding:.8rem .95rem;margin-top:.8rem}
+.anat-sus .as-ctl{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:end}
+.anat-sus label{font-size:.8rem;font-weight:700;display:block}
+.anat-sus input{width:6.5rem}
+.as-st{display:flex;gap:.6rem;align-items:flex-start;border-radius:12px;padding:.5rem .7rem;margin-top:.5rem;border:1px solid #e2e8f0;background:#fff}
+.as-st[data-k="d"]{background:#e7f1fb;border-color:#b9d5f1}.as-st[data-k="f"]{background:#efeafc;border-color:#d3c8f6}.as-st[data-k="c"]{background:#fff4e0;border-color:#fbd49c}.as-st[data-k="r"]{background:#fdeaea;border-color:#f5b8b8;border-left:5px solid #e03131}
+.as-st[data-k="r"] .as-m .katex>.katex-html>.base:last-child,.as-st[data-k="r"] .as-m{color:#e03131}
+.as-n{flex:0 0 1.7rem;height:1.7rem;border-radius:50%;background:#0f172a;color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
+.as-st>div{min-width:0;flex:1}
+.as-m{overflow-x:auto;overflow-y:hidden;position:relative}
+.as-m .katex-display{margin:.25rem 0;text-align:left}
+.as-m .an-on{color:var(--ac)}
+
+@keyframes asIn{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:575.98px){.anat{padding:.8rem .7rem}.anat-f .katex{font-size:1.45em}.anat-l2 .katex{font-size:1em}}
+@media (prefers-reduced-motion:reduce){.anat-f [class*="an-"],.anat-leg button{transition:none}.anat-leg button.on{transform:none}}
+/* Apéndice «Triángulo de Pascal y combinaciones» (punto 94) */
+.px{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 4px 10px rgba(15,23,42,.06);padding:1rem 1.1rem;margin-top:1rem}
+.px h4{font-size:1rem;font-weight:800;margin:1.1rem 0 .5rem;color:#0f172a}
+.px-svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}
+.px-ar{stroke:#e2e8f0;stroke-width:1.5}
+.px-cam{fill:none;stroke:#e8590c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.px-pa{stroke:#e8590c;stroke-width:2.5}
+.px-n{cursor:pointer}
+.px-n circle{fill:#f8fafc;stroke:#cbd5e1;stroke-width:1.5;stroke-dasharray:3 3}
+.px-n.on circle{fill:#e7f1fb;stroke:#1c7ed6;stroke-dasharray:none}
+.px-n.pad circle{fill:#fff4e0;stroke:#e8590c;stroke-width:2.5}
+.px-n.act circle{fill:#1c7ed6;stroke:#0f172a;stroke-width:2.5}
+.px-n.act text{fill:#fff}
+.px-n.sel circle{stroke:#0f172a;stroke-width:3.5}
+.px-n text{font:700 14px 'Segoe UI',Roboto,Arial,sans-serif;fill:#0f172a;pointer-events:none}
+.px-n:focus{outline:none}.px-n:focus-visible circle{stroke:#f08c00;stroke-width:4}
+.px-n.nace{transform-box:fill-box;transform-origin:center;animation:pxNace .45s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pxNace{from{transform:scale(.2);opacity:0}}
+.px-rl{font:600 11px 'Segoe UI',Roboto,Arial,sans-serif;fill:#64748b}
+.px-txt{background:#e7f1fb;border:1px solid #b9d5f1;border-left:5px solid #1c7ed6;border-radius:14px;padding:.6rem .8rem;font-size:.92rem;min-height:4rem}
+.px-det-f{overflow-x:auto;overflow-y:hidden;position:relative}
+.px-det-f .katex{font-size:1.3em}
+.px-cams{display:flex;flex-wrap:wrap;gap:.3rem}
+.px-cams button{border:2px solid #e2e8f0;background:#fff;border-radius:10px;padding:.15rem .45rem;font:700 .85rem 'Courier New',monospace;letter-spacing:.06em}
+.px-cams button.on{border-color:#e8590c;background:#fff4e0}
+.px-cams button:focus-visible{outline:3px solid #f08c00;outline-offset:2px}
+.px-cams .e{color:#2f9e44}.px-cams .f{color:#7048e8}
+.px-paso{border-radius:12px;padding:.55rem .75rem;margin-top:.5rem;border:1px solid #e2e8f0}
+.px-paso[data-k="f"]{background:#efeafc;border-color:#d3c8f6}.px-paso[data-k="c"]{background:#fff4e0;border-color:#fbd49c}.px-paso[data-k="v"]{background:#e6f6ea;border-color:#b4e1bf}
+.px-paso .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
+.px-paso .an-on{color:var(--ac)}
+.px-paso .an-C .fbox,.px-det-f .an-C .fbox{border-color:var(--ac)}
+.px-tw{overflow-x:auto;position:relative;margin-top:.4rem}
+.px-tab{min-width:480px}
+.px-tab td.px-r{color:#e03131;font-weight:700}
+.px-tab tr.px-sum td{background:#fdeaea;color:#e03131;font-weight:800}
+.px-bars{width:100%;max-width:440px;height:auto;display:block;margin:.5rem auto 0}
+.px-bt{font:700 12px 'Segoe UI',Roboto,Arial,sans-serif}
+.px-crece{transform-box:fill-box;transform-origin:bottom;animation:pxUp .5s ease-out both;animation-delay:var(--d,0s)}
+@keyframes pxUp{from{transform:scaleY(0)}}
+@media (prefers-reduced-motion:reduce){.px-n.nace,.px-crece{animation:none}}
+@media (max-width:575.98px){.px-n circle{r:24px}.px-n text{font-size:19px;transform:translateY(2px)}.px-rl{display:none}.px-cam{stroke-width:7}}

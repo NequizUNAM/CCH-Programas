@@ -38,3 +38,18 @@ document.addEventListener('click', function (e) {
   if (s.hidden && typeof setGroup === 'function') setGroup(s.dataset.g, false);
   setTimeout(function () { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
 });
+
+/* Punto 89 · el selector «Ejercicio: ‹ 1 2 3 … ›» va en un solo renglón con desplazamiento horizontal:
+   cada vez que se vuelve a dibujar, el chip activo se centra dentro de la tira (sin mover la página). */
+(function () {
+  if (!window.MutationObserver) return;
+  var pend = false;
+  function centra() {
+    pend = false;
+    document.querySelectorAll('.stchips').forEach(function (s) {
+      if (s.scrollWidth <= s.clientWidth) return; var on = s.querySelector('.on'); if (!on) return;
+      s.scrollLeft = Math.max(0, on.offsetLeft - s.offsetLeft - (s.clientWidth - on.offsetWidth) / 2);
+    });
+  }
+  new MutationObserver(function () { if (!pend) { pend = true; requestAnimationFrame(centra); } }).observe(document.body, { childList: true, subtree: true });
+})();

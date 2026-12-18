@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.2 Función de distribución de probabilidad (FDP): del diagrama de árbol a la esperanza · Estadística y Probabilidad II · NEQUIZ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/est-aula.css?v=c801270f" rel="stylesheet">
+  <link href="../../css/est/fdp.css?v=d5578554" rel="stylesheet">
+  <link href="../../css/est/extras.css?v=f3a3f935" rel="stylesheet">
+  <link href="../../css/est/anexos.css?v=0e55f1e2" rel="stylesheet">
+</head>
+<body class="est-aula" data-base="../../" data-codigo="EST2-AX02">
+  <div id="site-header"></div>
+  <main id="contenido" class="anx">
+    <header class="hero-header text-center mb-0"><span class="sym" style="left:6%;top:18%;font-size:4rem">🪙</span><span class="sym" style="left:20%;bottom:6%;font-size:3.2rem;animation-delay:1s">Σ p(x) = 1</span><span class="sym" style="right:8%;top:14%;font-size:3.4rem;animation-delay:2s">E(X)</span><span class="sym" style="right:22%;bottom:8%;font-size:3.2rem;animation-delay:3s">[a, b)</span><div class="container">
+      <div class="est-unidad">Anexo complementario · Estadística y Probabilidad II</div>
+      <h1 class="display-5 fw-bold"><i class="bi bi-bar-chart-steps text-info me-2" aria-hidden="true"></i>A.2 Función de distribución de probabilidad (FDP)</h1>
+      <p class="lead mb-1">Del diagrama de árbol a la esperanza · Estadística I ↔ Estadística II · intervalos</p>
+      <p class="mb-3 text-light opacity-75">Abreviaturas, tabla en fracciones, gráficas, μ, σ² y σ</p>
+      <div class="hero-btns d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-info rounded-pill px-4 fw-semibold mb-1" href="#b1"><i class="bi bi-play-fill me-1"></i>Empezar</a><a class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" href="#b5"><i class="bi bi-brackets me-1"></i>Intervalos</a><a class="btn btn-light rounded-pill px-4 fw-semibold mb-1" href="anexo-01-variables-aleatorias-discretas-y-continuas.html"><i class="bi bi-arrow-left-circle me-1"></i>Anexo A.1: VAD y VAC</a></div>
+    </div></header>
+
+    <div class="ctl" id="ctl"><div class="container"><nav class="sec-nav" id="sec-nav" aria-label="Secciones de este anexo"></nav></div></div>
+
+    <div class="container mt-4 mb-5" id="content">
+      <div class="anx-por"><b>¿Por qué este anexo?</b> En <a href="u1-01-variables-aleatorias-discretas-y-sus-distribuciones.html">la temática 1.1</a> aparecen fórmulas que «se parecen» a las de Estadística I. Aquí se ve que son las mismas ideas escritas con probabilidades, y se repasa con un ejercicio de Estadística I (tres monedas) todo el recorrido: árbol → espacio muestral → variable aleatoria → FDP → gráficas → μ, σ² y σ.</div>
+
+      <section class="sec" id="b1" data-s="Est I ↔ Est II"><div class="sec-h"><span class="num">1</span><h2>Fórmulas de Estadística I frente a Estadística II</h2></div>
+        <div class="anx-tw"><table class="anx-tabla">
+          <thead><tr><th>Medida</th><th>Estadística I (datos)</th><th>Estadística II (variable aleatoria discreta)</th></tr></thead>
+          <tbody>
+            <tr><td>Frecuencia relativa ↔ probabilidad</td><td><span data-tex="f_r=\frac{f}{N}"></span></td><td><span data-tex="p(x)=f(x)=P(X=x)"></span></td></tr>
+            <tr><td>Media ↔ esperanza</td><td><span data-tex="\mu=\frac{\sum x}{N}\qquad \bar x=\frac{\sum x}{n}"></span></td><td><span data-tex="\mu=E(X)=\sum x\,p(x)"></span></td></tr>
+            <tr><td>Varianza</td><td><span data-tex="\sigma^2=\frac{\sum (x-\mu)^2}{N}\qquad s^2=\frac{\sum (x-\bar x)^2}{n-1}"></span></td><td><span data-tex="\sigma^2=\sum (x-\mu)^2\,p(x)=\sum x^2\,p(x)-\mu^2"></span></td></tr>
+            <tr><td>Desviación estándar</td><td><span data-tex="\sigma=\sqrt{\sigma^2}\qquad s=\sqrt{s^2}"></span></td><td><span data-tex="\sigma=\sqrt{\sigma^2}"></span></td></tr>
+            <tr><td>Frecuencia acumulada ↔ FDP acumulada</td><td><span data-tex="F_r=\frac{F}{N}"></span></td><td><span data-tex="F(x)=P(X\le x)=\sum_{t\le x} p(t)"></span></td></tr>
+          </tbody></table></div>
+        <div class="anx-tip small mt-2"><b>¿Dónde quedó la N?</b> En Estadística II cada valor x se multiplica por su probabilidad p(x). Si los datos son una población de N valores, p(x) = f/N, y la división entre N ya está «dentro» de p(x). Pruébalo con tus propios datos:</div>
+        <div class="anx-ctl"><label for="pu-d">Datos (enteros):</label><input type="text" id="pu-d" value="2, 4, 4, 6" inputmode="numeric" aria-describedby="pu-msg" style="max-width:16rem"><span class="small text-danger" id="pu-msg" aria-live="polite"></span></div>
+        <div id="pu-res" aria-live="polite"></div>
+        <div class="anx-def small mt-2"><b class="t">¿Por qué s² divide entre n − 1?</b> Cuando los datos son una <b>muestra</b> y se quiere estimar la varianza de la población, dividir entre n − 1 corrige que la media muestral x̄ queda, por construcción, «más cerca» de los datos que la verdadera μ. Ese estimador es <b>insesgado</b> y se usa en la Unidad 3 (inferencia). La FDP describe a toda la población, por eso usa σ².</div>
+      </section>
+
+      <section class="sec" id="b2" data-s="¿Qué es la FDP?"><div class="sec-h"><span class="num">2</span><h2>¿Qué es la FDP? Definición y abreviaturas</h2></div>
+        <div class="anx-def"><b class="t">Función de distribución de probabilidad (FDP) de una VAD.</b> Es la función que a cada valor x del rango de X le asigna su probabilidad: <span data-tex="f(x)=P(X=x)"></span>. Para ser FDP debe cumplir dos condiciones:
+          <div data-tex="0\le f(x)\le 1\quad\text{para todo }x\qquad\text{y}\qquad \sum_{x} f(x)=1" data-blk></div></div>
+        <div class="anx-tip small"><b>Nota de nombres.</b> Algunos libros la llaman <b>función de masa de probabilidad</b> o simplemente <b>distribución de probabilidad</b>, y reservan «función de densidad» para las variables continuas (temática 1.3). La <b>acumulada</b> <span data-tex="F(x)=P(X\le x)"></span> también se llama <b>función de distribución acumulada</b>.</div>
+        <div class="anx-tw"><table class="anx-tabla">
+          <thead><tr><th>Abreviatura</th><th>Significa</th><th>Ejemplo / se lee</th></tr></thead>
+          <tbody>
+            <tr><td><b>V.A.</b></td><td>Variable aleatoria</td><td>X = número de águilas</td></tr>
+            <tr><td><b>VAD</b></td><td>Variable aleatoria discreta (se cuenta)</td><td>R<sub>X</sub> = {0, 1, 2, 3}</td></tr>
+            <tr><td><b>VAC</b></td><td>Variable aleatoria continua (se mide)</td><td>estatura en [1.40, 2.00]</td></tr>
+            <tr><td><b>FDP</b></td><td>Función de distribución de probabilidad</td><td><span data-tex="f(x)=P(X=x)"></span> «la probabilidad de que X valga x»</td></tr>
+            <tr><td><b>F(x)</b></td><td>FDP acumulada</td><td><span data-tex="P(X\le x)"></span> «probabilidad de que X sea a lo más x»</td></tr>
+            <tr><td><b>E(X)</b>, <b>μ</b></td><td>Esperanza o valor esperado (media de X)</td><td>«mu»</td></tr>
+            <tr><td><b>σ²</b>, <b>V(X)</b></td><td>Varianza de X</td><td>«sigma cuadrada»</td></tr>
+            <tr><td><b>σ</b></td><td>Desviación estándar de X</td><td>«sigma»</td></tr>
+            <tr><td><b>S</b> u <b>Ω</b></td><td>Espacio muestral</td><td>«omega»</td></tr>
+            <tr><td><b>R<sub>X</sub></b></td><td>Rango (recorrido) de X</td><td>valores posibles de X</td></tr>
+          </tbody></table></div>
+      </section>
+
+      <section class="sec" id="b3" data-s="Del árbol a la FDP"><div class="sec-h"><span class="num">3</span><h2>Ejercicio de Estadística I: del diagrama de árbol a la FDP</h2></div>
+        <p>Se lanzan tres monedas legales. Sea <b>X = número de águilas</b>. Avanza paso a paso: dominio (S), regla, rango y probabilidad de cada valor.</p>
+        <div id="ar3-fig"></div><div id="ar3-pasos"></div>
+      </section>
+
+      <section class="sec" id="b4" data-s="Tabla, gráficas, μ y σ"><div class="sec-h"><span class="num">4</span><h2>Tabla de la FDP, gráficas y medidas</h2></div>
+        <div id="fdp-tab"></div>
+        <div class="anx-ok small">✓ Es FDP: cada p(x) está entre 0 y 1 y <span data-tex="\frac{1}{8}+\frac{3}{8}+\frac{3}{8}+\frac{1}{8}=\frac{8}{8}=1"></span>.</div>
+        <div class="row g-3 mt-1">
+          <div class="col-md-6"><div class="anx-card"><h3>Gráfica de la FDP · p(x)</h3><div id="g-fdp"></div><p class="small text-muted mb-0">Barras separadas: X solo toma valores aislados.</p></div></div>
+          <div class="col-md-6"><div class="anx-card"><h3>Gráfica de la acumulada · F(x)</h3><div id="g-acu"></div><p class="small text-muted mb-0">Escalones: ● el valor sí se incluye, ○ no se incluye. Sube en cada x tanto como p(x).</p></div></div>
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-lg-4"><div class="anx-card h-100"><h3>Esperanza</h3><div data-tex="\begin{aligned}\mu=E(X)&amp;=\sum x\,p(x)\\&amp;=0\cdot\tfrac18+1\cdot\tfrac38+2\cdot\tfrac38+3\cdot\tfrac18\\&amp;=\frac{12}{8}\end{aligned}" data-blk></div><div class="anx-res" data-tex="\mu=\frac{3}{2}=1.5"></div></div></div>
+          <div class="col-lg-4"><div class="anx-card h-100"><h3>Varianza</h3><div data-tex="\begin{aligned}\sigma^2&amp;=\sum x^2p(x)-\mu^2\\&amp;=3-\left(\frac32\right)^2=3-\frac94\end{aligned}" data-blk></div><div class="anx-res" data-tex="\sigma^2=\frac{3}{4}=0.75"></div><p class="small text-muted mb-0 mt-1">Con la definición: <span data-tex="\frac94\cdot\frac18+\frac14\cdot\frac38+\frac14\cdot\frac38+\frac94\cdot\frac18=\frac{24}{32}=\frac34"></span></p></div></div>
+          <div class="col-lg-4"><div class="anx-card h-100"><h3>Desviación estándar</h3><div data-tex="\sigma=\sqrt{\frac34}=\frac{\sqrt3}{2}" data-blk></div><div class="anx-res" data-tex="\sigma\approx 0.866"></div></div></div>
+        </div>
+        <p class="small mt-2">Interpretación: si se repite muchas veces el lanzamiento de tres monedas, el promedio de águilas tiende a 1.5 (aunque en un solo lanzamiento nunca salga 1.5).</p>
+      </section>
+
+      <section class="sec" id="b5" data-s="Intervalos"><div class="sec-h"><span class="num">5</span><h2>Intervalos abiertos y cerrados: corchete, paréntesis y círculos</h2></div>
+        <div class="row g-2 mb-2">
+          <div class="col-md-6"><div class="anx-ok h-100 m-0"><b>Cerrado · [ ] · ●</b><br>El extremo <b>sí</b> pertenece: ≤ o ≥. Se dibuja con círculo <b>relleno</b>.</div></div>
+          <div class="col-md-6"><div class="anx-no h-100 m-0"><b>Abierto · ( ) · ○</b><br>El extremo <b>no</b> pertenece: &lt; o &gt;. Se dibuja con círculo <b>vacío</b>.</div></div>
+        </div>
+        <p class="mb-1 small fw-semibold">Ejemplos rápidos:</p>
+        <div class="anx-chips" id="iv-pre" role="group" aria-label="Intervalos de ejemplo"><button type="button" data-p="c,2,5,c" style="--c:#7048e8">[2, 5]</button><button type="button" data-p="a,2,5,a" style="--c:#7048e8">(2, 5)</button><button type="button" data-p="c,2,5,a" style="--c:#7048e8">[2, 5)</button><button type="button" data-p="a,2,5,c" style="--c:#7048e8">(2, 5]</button><button type="button" data-p="inf,-5,3,c" style="--c:#7048e8">(−∞, 3]</button><button type="button" data-p="a,1,5,inf" style="--c:#7048e8">(1, ∞)</button></div>
+        <div id="iv-fig"></div>
+        <p class="mb-1"><span class="iv-not" id="iv-not" aria-live="polite"></span> <span id="iv-des"></span></p>
+        <ul class="small" id="iv-exp"></ul>
+        <div class="row g-2">
+          <div class="col-md-6"><div class="anx-card"><h3>Extremo izquierdo</h3>
+            <div class="anx-chips" id="iv-li" role="group" aria-label="Tipo de extremo izquierdo"><button type="button" data-v="c" style="--c:#7048e8">[ cerrado ●</button><button type="button" data-v="a" style="--c:#7048e8">( abierto ○</button><button type="button" data-v="inf" style="--c:#7048e8">−∞</button></div>
+            <div class="anx-ctl"><label for="iv-a">a =</label><input type="range" id="iv-a" min="-5" max="5" step="1" value="2"><output class="anx-out" id="iv-ao" for="iv-a"></output></div></div></div>
+          <div class="col-md-6"><div class="anx-card"><h3>Extremo derecho</h3>
+            <div class="anx-chips" id="iv-ld" role="group" aria-label="Tipo de extremo derecho"><button type="button" data-v="c" style="--c:#7048e8">] cerrado ●</button><button type="button" data-v="a" style="--c:#7048e8">) abierto ○</button><button type="button" data-v="inf" style="--c:#7048e8">+∞</button></div>
+            <div class="anx-ctl"><label for="iv-b">b =</label><input type="range" id="iv-b" min="-5" max="5" step="1" value="5"><output class="anx-out" id="iv-bo" for="iv-b"></output></div></div></div>
+        </div>
+      </section>
+
+      <section class="sec" id="b6" data-s="P(X ≤ x) y P(X < x)"><div class="sec-h"><span class="num">6</span><h2>¿Incluye o no incluye? P(X ≤ x) frente a P(X &lt; x)</h2></div>
+        <p>Con la FDP de las tres monedas, elige la desigualdad y el valor. Las barras en rojo son las que se suman.</p>
+        <div class="anx-chips" id="pq-op" role="group" aria-label="Desigualdad"><button type="button" data-v="le" style="--c:#e03131">X ≤ x</button><button type="button" data-v="lt" style="--c:#e03131">X &lt; x</button><button type="button" data-v="ge" style="--c:#e03131">X ≥ x</button><button type="button" data-v="gt" style="--c:#e03131">X &gt; x</button></div>
+        <div class="anx-chips" id="pq-x" role="group" aria-label="Valor de x"><button type="button" data-v="0" style="--c:#1c7ed6">x = 0</button><button type="button" data-v="1" style="--c:#1c7ed6">x = 1</button><button type="button" data-v="2" style="--c:#1c7ed6">x = 2</button><button type="button" data-v="3" style="--c:#1c7ed6">x = 3</button></div>
+        <div class="row g-3 align-items-center"><div class="col-lg-5"><div id="pq-fig"></div></div><div class="col-lg-7"><div id="pq-res" aria-live="polite"></div></div></div>
+      </section>
+    </div>
+  <div class="container"><section class="est-fuentes" id="fuentes" aria-labelledby="fuentes-t"><h2 id="fuentes-t"><i class="bi bi-bookmarks-fill text-warning me-2"></i>Fuentes</h2><ol>
+    <li>Escuela Nacional Colegio de Ciencias y Humanidades (2024). <i>Programa de Estudio de Estadística y Probabilidad I y II</i>. UNAM.</li>
+    <li>Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). <i>Probabilidad y estadística para ingeniería y ciencias</i> (9.ª ed.). Pearson. Capítulos 3 y 4: distribuciones discretas, media y varianza de una variable aleatoria.</li>
+    <li>Stewart, J., Redlin, L. y Watson, S. (2012). <i>Precálculo: matemáticas para el cálculo</i> (6.ª ed.). Cengage Learning. Capítulo 1: desigualdades e intervalos.</li>
+  </ol></section></div>
+  <button class="to-top" id="to-top" aria-label="Subir"><i class="bi bi-arrow-up"></i></button>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/model/data.js"></script>
+  <script src="../../js/views/header.js"></script>
+  <script src="../../js/views/footer.js"></script>
+  <script src="../../js/views/util.js"></script>
+  <script src="../../js/views/asignatura-view.js"></script>
+  <script src="../../js/views/tema-view.js"></script>
+  <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/est/anexos.js?v=40df61f7"></script>
+</body>
+</html>

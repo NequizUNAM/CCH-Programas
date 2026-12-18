@@ -9,9 +9,143 @@
   var ent = function (s) { return /^\s*-?\d+\s*$/.test(String(s)); };
   var lista = function (s) { return String(s || '').split(/[,;\s]+/).filter(Boolean); };
   var arrVis = function (raiz, vals, on, nombre, ok) { var b = $('.arr-vis', raiz); if (b) b.innerHTML = C.arreglo(vals, { nombre: nombre, on: on, ok: ok }); };
+  /* Punto 83 · regla «Casillero» para trazas que recorren un arreglo (2.5 for-each).
+     op: { nombre, titulo, arr(vars), idx(vars, i), accs: ['n', …], marca(vars, j, idx, i) } */
+  function casTraza(op) {
+    var cas = null, ultT = null, ultI = null, tms = [];
+    return function (t, i, raiz) {
+      if (!t || !t.pasos.length) return;
+      if (!cas) {
+        var div = document.createElement('div'); div.className = 'cas-wrap'; var ref = $('.lab-msg', raiz); ref.parentNode.insertBefore(div, ref.nextSibling);
+        cas = C.casillero(div, { nombre: op.nombre, titulo: op.titulo, avanzar: function () { var n = $('[data-paso="next"]', raiz); if (n && !n.disabled) n.click(); } });
+        var ov = $('.arr-vis', raiz); if (ov) ov.hidden = true;
+      }
+      var k = i < 0 ? t.pasos.length - 1 : i, p = t.pasos[k], v = p.vars, x = op.arr(v), nuevo = t !== ultT, adelante = !nuevo && ultI !== null && k === ultI + 1;
+      if (!Array.isArray(x)) return;
+      tms.forEach(clearTimeout); tms = [];
+      var pinta = function () {
+        cas.quitaPop();
+        if (cas.vals.length !== x.length || cas.vals.some(function (val, j) { return val !== x[j]; })) cas.crear(x, false);
+        var ii = op.idx(v, i); cas.visitar(ii == null ? null : ii, adelante);
+        if (op.marca) $$('.cas__fila .cas__c', div0()).forEach(function (c, j) { c.classList.toggle('cas--cuenta', !!op.marca(v, j, ii, i)); });
+        if (!adelante) cas.limpiaAcc();
+        op.accs.forEach(function (n) { if (n in v) cas.acc(n, v[n], adelante); });
+        if (!adelante) cas.quitaPop();
+        cas.msg(i < 0 ? 'Recorrido completo. Usa ⏮ o «Avanzar» para verlo paso a paso.' : '<b>Línea ' + p.l + ':</b> ' + esc(p.nota || ''));
+      };
+      var div0 = function () { return $('.cas-wrap', raiz); };
+      if (nuevo) {
+        cas.limpiaAcc(); cas.crear(x.map(function () { return undefined; }), true); cas.msg('Se reciben los valores: cada número entra en su casilla.');
+        var rmv = (window.Util && Util.reduceMotion) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+        x.forEach(function (val, j) { tms.push(setTimeout(function () { cas.llenar(j, val, true); }, rmv ? 0 : x.length * 110 + 250 + j * 380)); });
+        tms.push(setTimeout(function () { cas.quitaPop(); pinta(); }, rmv ? 0 : x.length * 110 + 450 + x.length * 380));
+      } else pinta();
+      ultT = t; ultI = k;
+    };
+  }
+  /* Casillero de matriz para X.ejemplo: devuelve el objeto (se crea una vez por contenedor) */
+  function casMat(cont, raiz, nombre, titulo) {
+    if (!cont._cas) cont._cas = C.casMatriz(cont, { nombre: nombre, titulo: titulo, avanzar: function () { var n = $('[data-paso="next"]', raiz); if (n && !n.disabled) n.click(); } });
+    return cont._cas;
+  }
+  var mismaM = function (a, b) { return a.length === b.length && a.every(function (r, f) { return r.length === b[f].length && r.every(function (v, c) { return v === b[f][c]; }); }); };
+  var qStr = function (v) { return v === undefined ? '' : '"' + v + '"'; };
 
   /* ================= 2.1 ================= */
   C.pagina('CIB2-U2-T01', function () {
+    /* Punto 78 · Conceptos en botones: entradas validadas como las lee Scanner, sintaxis a la izquierda y salida a la derecha */
+    (function () {
+      var lab = $('#cnd-lab'); if (!lab) return;
+      var LEE = { 'int': 'sc.nextInt()', 'double': 'sc.nextDouble()', 'String': 'sc.nextLine()' };
+      function leer(t, s) {
+        s = String(s);
+        if (t === 'String') return { ok: true, v: s };
+        var x = s.trim();
+        if (x === '') return { ok: false, msg: '<code>' + LEE[t] + '</code> se queda esperando: escribe un valor.' };
+        if (t === 'int') {
+          if (!/^[+-]?\d+$/.test(x)) return { ok: false, ex: 'java.util.InputMismatchException', msg: '«' + esc(x) + '» no es un <code>int</code>: ' + (/^[+-]?\d*[.,]\d+$/.test(x) ? 'un entero no lleva punto decimal.' : 'solo se aceptan dígitos con signo opcional.') };
+          var n = parseInt(x, 10); if (n > 2147483647 || n < -2147483648) return { ok: false, ex: 'java.util.InputMismatchException', msg: 'Fuera del rango de <code>int</code> (−2 147 483 648 a 2 147 483 647).' };
+          return { ok: true, v: n };
+        }
+        if (/^[+-]?\d+,\d+$/.test(x)) return { ok: false, ex: 'java.util.InputMismatchException', msg: 'En el curso el decimal se escribe con <b>punto</b> (8.5), no con coma.' };
+        if (!/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/.test(x)) return { ok: false, ex: 'java.util.InputMismatchException', msg: '«' + esc(x) + '» no es un número <code>double</code>.' };
+        return { ok: true, v: parseFloat(x) };
+      }
+      var jv = function (t, v) { return t === 'double' ? C.jd(v) : String(v); };
+      var B = function (c) { return c ? 'true' : 'false'; };
+      function cmpTo(a, b) { var n = Math.min(a.length, b.length); for (var i = 0; i < n; i++) if (a.charCodeAt(i) !== b.charCodeAt(i)) return { r: a.charCodeAt(i) - b.charCodeAt(i), i: i }; return { r: a.length - b.length, i: -1 }; }
+      function ignCase(a, b) { if (a.length !== b.length) return false; for (var i = 0; i < a.length; i++) { var x = a[i], y = b[i]; if (x === y) continue; var u1 = x.toUpperCase(), u2 = y.toUpperCase(); if (u1.length === 1 && u1 === u2) continue; if (u1.length === 1 && u2.length === 1 && u1.toLowerCase() === u2.toLowerCase()) continue; return false; } return true; }
+      var K = [
+        { k: 'if', b: 'if', t: 'if simple', d: 'Hace algo <b>solo si</b> la condición es verdadera; si es falsa, se salta el bloque y sigue.', in: [['edad', 'int', '17'], ['mayoria', 'int', '18']], ej: [['17 y 18', ['17', '18']], ['18 y 18', ['18', '18']], ['21 y 18', ['21', '18']]],
+          cod: ['int edad = sc.nextInt();', 'int mayoria = sc.nextInt();', 'if (edad >= mayoria) {', '    System.out.println("Puede votar");', '}', 'System.out.println("Fin");'],
+          run: function (v) { var c = v[0] >= v[1]; return { l: [2].concat(c ? [3] : [], [5]), o: (c ? 'Puede votar\n' : '') + 'Fin', e: '<code>edad &gt;= mayoria</code> → ' + v[0] + ' &gt;= ' + v[1] + ' → <b>' + B(c) + '</b>' + (c ? ': se ejecuta el bloque.' : ': se salta el bloque.') + ' «Fin» se imprime siempre.' }; } },
+        { k: 'else', b: 'if-else', t: 'if-else (compuesta)', d: 'Dos caminos que se excluyen: si la condición es verdadera va por el <code>if</code>; si no, por el <code>else</code>.', in: [['n', 'int', '12'], ['d', 'int', '4']], ej: [['12 y 4', ['12', '4']], ['10 y 3', ['10', '3']], ['7 y 0', ['7', '0']]],
+          cod: ['int n = sc.nextInt();', 'int d = sc.nextInt();', 'if (n % d == 0) {', '    System.out.println(n + " es múltiplo de " + d);', '} else {', '    System.out.println(n + " no es múltiplo de " + d);', '}'],
+          run: function (v) { if (v[1] === 0) return { l: [], err: 2, o: 'Exception in thread "main" java.lang.ArithmeticException: / by zero', e: '<code>n % 0</code>: en enteros, dividir o sacar residuo entre 0 lanza <code>ArithmeticException</code> (lo verás en la página 2.2).' }; var r = v[0] % v[1], c = r === 0; return { l: [2, c ? 3 : 5], o: v[0] + (c ? ' es múltiplo de ' : ' no es múltiplo de ') + v[1], e: '<code>n % d == 0</code> → ' + v[0] + ' % ' + v[1] + ' = ' + r + ' → ' + r + ' == 0 → <b>' + B(c) + '</b>: camino del <code>' + (c ? 'if' : 'else') + '</code>.' }; } },
+        { k: 'elif', b: 'else if', t: 'if-else-if (anidada)', d: 'Revisa las condiciones <b>en orden</b> y ejecuta solo la primera verdadera; útil para rangos.', in: [['cal', 'double', '8.5'], ['asistencia', 'int', '95']], ej: [['8.5 y 95', ['8.5', '95']], ['9.2 y 70', ['9.2', '70']], ['5.9 y 100', ['5.9', '100']]],
+          cod: ['double cal = sc.nextDouble();', 'int asistencia = sc.nextInt();', 'if (asistencia < 80) {', '    System.out.println("Sin derecho a calificación");', '} else if (cal >= 9) {', '    System.out.println("MB");', '} else if (cal >= 8) {', '    System.out.println("B");', '} else if (cal >= 6) {', '    System.out.println("S");', '} else {', '    System.out.println("NA");', '}'],
+          run: function (v) {
+            var C2 = [['asistencia < 80', v[1] < 80, 2, 3, 'Sin derecho a calificación', v[1] + ' &lt; 80'], ['cal >= 9', v[0] >= 9, 4, 5, 'MB', jv('double', v[0]) + ' &gt;= 9'], ['cal >= 8', v[0] >= 8, 6, 7, 'B', jv('double', v[0]) + ' &gt;= 8'], ['cal >= 6', v[0] >= 6, 8, 9, 'S', jv('double', v[0]) + ' &gt;= 6']];
+            var l = [], e = [];
+            for (var i = 0; i < C2.length; i++) { l.push(C2[i][2]); e.push('<code>' + esc(C2[i][0]) + '</code> → ' + C2[i][5] + ' → <b>' + B(C2[i][1]) + '</b>'); if (C2[i][1]) { l.push(C2[i][3]); return { l: l, o: C2[i][4], e: e.join('; ') + '. Las condiciones siguientes ya no se revisan.' }; } }
+            l.push(10, 11); return { l: l, o: 'NA', e: e.join('; ') + ': ninguna fue verdadera, se ejecuta el <code>else</code>.' };
+          } },
+        { k: 'tern', b: '? :', t: 'Operador ternario', d: '<code>condición ? valor1 : valor2</code> es una <b>expresión</b>: produce un valor que se puede guardar en una variable.', in: [['a', 'int', '3'], ['b', 'int', '9']], ej: [['3 y 9', ['3', '9']], ['15 y 4', ['15', '4']], ['7 y 7', ['7', '7']]],
+          cod: ['int a = sc.nextInt();', 'int b = sc.nextInt();', 'int mayor = (a > b) ? a : b;', 'System.out.println("Mayor: " + mayor);'],
+          run: function (v) { var c = v[0] > v[1]; return { l: [2, 3], o: 'Mayor: ' + (c ? v[0] : v[1]), e: '<code>(a &gt; b)</code> → (' + v[0] + ' &gt; ' + v[1] + ') → <b>' + B(c) + '</b> → se toma <code>' + (c ? 'a' : 'b') + '</code> = ' + (c ? v[0] : v[1]) + '.' + (v[0] === v[1] ? ' Si son iguales, <code>a &gt; b</code> es false y se toma b (el mismo valor).' : '') }; } },
+        { k: 'sw', b: 'switch', t: 'switch (múltiple)', d: 'Compara una variable con <b>valores exactos</b> (int, char, String, enum). <code>break</code> evita que la ejecución «caiga» al siguiente caso.', in: [['mes', 'int', '2'], ['anio', 'int', '2024']], ej: [['febrero 2024', ['2', '2024']], ['febrero 1900', ['2', '1900']], ['abril 2026', ['4', '2026']], ['mes 13', ['13', '2026']]],
+          cod: ['int mes = sc.nextInt();', 'int anio = sc.nextInt();', 'int dias;', 'switch (mes) {', '    case 2:', '        boolean bisiesto = (anio % 4 == 0 && anio % 100 != 0) || anio % 400 == 0;', '        dias = bisiesto ? 29 : 28;', '        break;', '    case 4: case 6: case 9: case 11:', '        dias = 30;', '        break;', '    case 1: case 3: case 5: case 7: case 8: case 10: case 12:', '        dias = 31;', '        break;', '    default:', '        dias = 0;   // mes no válido', '}', 'System.out.println("Días: " + dias);'],
+          run: function (v) {
+            var m = v[0], a = v[1];
+            if (m === 2) { var bi = (a % 4 === 0 && a % 100 !== 0) || a % 400 === 0; return { l: [3, 4, 5, 6, 7, 17], o: 'Días: ' + (bi ? 29 : 28), e: '<code>mes</code> = 2 coincide con <code>case 2</code>. Bisiesto: (' + a + ' % 4 == 0 && ' + a + ' % 100 != 0) || ' + a + ' % 400 == 0 → <b>' + B(bi) + '</b>, así que dias = ' + (bi ? 29 : 28) + '. <code>break</code> sale del switch.' }; }
+            if ([4, 6, 9, 11].indexOf(m) >= 0) return { l: [3, 8, 9, 10, 17], o: 'Días: 30', e: '<code>mes</code> = ' + m + ' coincide con un <code>case</code> del grupo 4, 6, 9, 11: dias = 30 y <code>break</code>.' };
+            if ([1, 3, 5, 7, 8, 10, 12].indexOf(m) >= 0) return { l: [3, 11, 12, 13, 17], o: 'Días: 31', e: '<code>mes</code> = ' + m + ' coincide con el grupo de meses de 31 días.' };
+            return { l: [3, 14, 15, 17], o: 'Días: 0', e: 'Ningún <code>case</code> vale ' + m + ': se ejecuta <code>default</code> (mes no válido).' };
+          } },
+        { k: 'eq', b: 'equals', t: 'Comparar texto: equals', d: '<code>a.equals(b)</code> compara el <b>contenido</b> carácter por carácter y distingue mayúsculas, minúsculas y espacios. Con <code>String</code> no se usa <code>==</code>: compara referencias.', in: [['a', 'String', 'Hola'], ['b', 'String', 'hola']], ej: [['Hola / Hola', ['Hola', 'Hola']], ['Hola / hola', ['Hola', 'hola']], ['«Hola » / Hola', ['Hola ', 'Hola']]],
+          cod: ['String a = sc.nextLine();', 'String b = sc.nextLine();', 'if (a.equals(b)) {', '    System.out.println("Iguales");', '} else {', '    System.out.println("Distintos");', '}'],
+          run: function (v) { var c = v[0] === v[1], cp = cmpTo(v[0], v[1]); return { l: [2, c ? 3 : 5], o: c ? 'Iguales' : 'Distintos', e: '<code>a.equals(b)</code> → <b>' + B(c) + '</b>.' + (c ? ' Mismo texto, carácter por carácter.' : cp.i >= 0 ? ' Difieren en la posición ' + cp.i + ': «' + esc(v[0][cp.i]) + '» frente a «' + esc(v[1][cp.i]) + '».' : ' Tienen distinta longitud (' + v[0].length + ' y ' + v[1].length + ' caracteres; los espacios cuentan).') }; } },
+        { k: 'ign', b: 'equalsIgnoreCase', t: 'Mayúsculas y minúsculas: equalsIgnoreCase', d: '<code>a.equalsIgnoreCase(b)</code> compara el contenido <b>sin importar</b> mayúsculas o minúsculas.', in: [['a', 'String', 'CCH'], ['b', 'String', 'cch']], ej: [['CCH / cch', ['CCH', 'cch']], ['Ñandú / ñANDÚ', ['Ñandú', 'ñANDÚ']], ['sol / sal', ['sol', 'sal']]],
+          cod: ['String a = sc.nextLine();', 'String b = sc.nextLine();', 'if (a.equalsIgnoreCase(b)) {', '    System.out.println("Iguales sin importar mayúsculas");', '} else {', '    System.out.println("Distintos");', '}'],
+          run: function (v) { var c = ignCase(v[0], v[1]), e = v[0] === v[1]; return { l: [2, c ? 3 : 5], o: c ? 'Iguales sin importar mayúsculas' : 'Distintos', e: '<code>a.equalsIgnoreCase(b)</code> → <b>' + B(c) + '</b>. Compáralo con <code>a.equals(b)</code> → ' + B(e) + '.' }; } },
+        { k: 'cmp', b: 'compareTo', t: 'Orden alfabético: compareTo', d: '<code>a.compareTo(b)</code> devuelve un número: <b>negativo</b> si a va antes, <b>0</b> si son iguales y <b>positivo</b> si va después. Compara los códigos de los caracteres: las mayúsculas (A = 65) van antes que las minúsculas (a = 97).', in: [['a', 'String', 'ana'], ['b', 'String', 'beto']], ej: [['ana / beto', ['ana', 'beto']], ['Zoe / ana', ['Zoe', 'ana']], ['casa / casas', ['casa', 'casas']], ['sol / sol', ['sol', 'sol']]],
+          cod: ['String a = sc.nextLine();', 'String b = sc.nextLine();', 'int r = a.compareTo(b);', 'if (r < 0) {', '    System.out.println(a + " va antes que " + b);', '} else if (r > 0) {', '    System.out.println(a + " va después de " + b);', '} else {', '    System.out.println("Son iguales");', '}'],
+          run: function (v) { var c = cmpTo(v[0], v[1]), r = c.r, d = c.i >= 0 ? 'Primera diferencia en la posición ' + c.i + ': «' + esc(v[0][c.i]) + '» (' + v[0].charCodeAt(c.i) + ') − «' + esc(v[1][c.i]) + '» (' + v[1].charCodeAt(c.i) + ') = ' + r + '.' : (r === 0 ? 'Mismos caracteres y misma longitud: 0.' : 'Una es el inicio de la otra: se restan las longitudes ' + v[0].length + ' − ' + v[1].length + ' = ' + r + '.');
+            return { l: r < 0 ? [2, 3, 4] : r > 0 ? [2, 3, 5, 6] : [2, 3, 5, 7, 8], o: r < 0 ? v[0] + ' va antes que ' + v[1] : r > 0 ? v[0] + ' va después de ' + v[1] : 'Son iguales', e: '<code>a.compareTo(b)</code> = <b>' + r + '</b>. ' + d }; } },
+        { k: 'mix', b: 'texto + número', t: 'Texto y número: && y concatenación', d: 'Una condición puede combinar texto y números con <code>&&</code> (y), <code>||</code> (o) y <code>!</code> (no). Con <code>+</code>, un <code>String</code> se <b>concatena</b> con números.', in: [['usuario', 'String', 'Ana'], ['edad', 'int', '16']], ej: [['Ana, 16', ['Ana', '16']], ['vacío, 16', ['', '16']], ['Luis, 12', ['Luis', '12']]],
+          cod: ['String usuario = sc.nextLine();', 'int edad = sc.nextInt();', 'if (!usuario.isEmpty() && edad >= 15) {', '    System.out.println("Hola, " + usuario + ". Tienes " + edad + " años.");', '} else {', '    System.out.println("Datos incompletos o menor de 15");', '}'],
+          run: function (v) { var a = v[0].length > 0, c = a && v[1] >= 15; return { l: [2, c ? 3 : 5], o: c ? 'Hola, ' + v[0] + '. Tienes ' + v[1] + ' años.' : 'Datos incompletos o menor de 15', e: '<code>!usuario.isEmpty()</code> → <b>' + B(a) + '</b>' + (a ? '; <code>edad &gt;= 15</code> → ' + v[1] + ' &gt;= 15 → <b>' + B(v[1] >= 15) + '</b>' : ': con <code>&&</code>, si la primera parte es false ya no se evalúa la segunda (cortocircuito)') + ' → la condición es <b>' + B(c) + '</b>.' + (c ? ' El <code>+</code> concatena texto y número.' : '') }; } }
+      ];
+      var tabs = $('.cnd-tabs', lab), cur = 0;
+      tabs.innerHTML = K.map(function (c, i) { return '<button type="button" role="tab" class="cnd-tab" id="cnd-t' + i + '" aria-controls="cnd-panel" aria-selected="false" tabindex="-1"><code>' + esc(c.b) + '</code></button>'; }).join('');
+      var TB = $$('.cnd-tab', tabs);
+      function pinta() {
+        var c = K[cur], ins = $$('.cnd-in input', lab), R2 = [], err = null, l = [], o = '', e = '';
+        ins.forEach(function (inp, i) { var r = leer(c.in[i][1], inp.value); R2.push(r); inp.setAttribute('aria-invalid', r.ok ? 'false' : 'true'); inp.closest('.cnd-campo').classList.toggle('mal', !r.ok); $('.cnd-err', inp.closest('.cnd-campo')).innerHTML = r.ok ? '' : r.msg; if (!r.ok && err === null) err = i; });
+        if (err !== null) { var r = R2[err]; l = []; o = r.ex ? 'Exception in thread "main" ' + r.ex : '(el programa espera la entrada…)'; e = 'Se detiene en la línea ' + (err + 1) + ': ' + r.msg; pintaCod(err ? [0] : [], err); }
+        else { var vals = R2.map(function (r) { return r.v; }), res = c.run(vals); o = res.o; e = res.e; pintaCod([0, 1].concat(res.l), res.err); }
+        $('.cnd-out', lab).textContent = o; $('.cnd-out', lab).classList.toggle('cnd-out--err', /^Exception/.test(o)); $('.cnd-exp', lab).innerHTML = e;
+      }
+      function pintaCod(on, errL) { $$('.cnd-cod li', lab).forEach(function (li, i) { li.classList.toggle('on', on.indexOf(i) >= 0 && i !== errL); li.classList.toggle('err', i === errL); }); }
+      function abre(i, foco) {
+        cur = i; var c = K[i];
+        TB.forEach(function (b, j) { b.setAttribute('aria-selected', j === i ? 'true' : 'false'); b.tabIndex = j === i ? 0 : -1; b.classList.toggle('on', j === i); });
+        if (foco) TB[i].focus();
+        $('#cnd-panel').setAttribute('aria-labelledby', 'cnd-t' + i);
+        $('.cnd-tit', lab).innerHTML = esc(c.t); $('.cnd-desc', lab).innerHTML = c.d;
+        $('.cnd-in', lab).innerHTML = c.in.map(function (x, j) { return '<div class="cnd-campo"><label for="cnd-v' + j + '"><span class="cnd-tipo">' + x[1] + '</span> ' + esc(x[0]) + ' <small>(' + LEE[x[1]] + ')</small></label><input id="cnd-v' + j + '" type="text" value="' + esc(x[2]) + '" autocomplete="off" spellcheck="false" inputmode="' + (x[1] === 'String' ? 'text' : x[1] === 'int' ? 'numeric' : 'decimal') + '" aria-describedby="cnd-e' + j + '"><span class="cnd-err" id="cnd-e' + j + '" aria-live="polite"></span></div>'; }).join('') +
+          '<div class="cnd-chips" role="group" aria-label="Ejemplos precargados">' + c.ej.map(function (x, j) { return '<button type="button" class="chipx" data-ej="' + j + '">' + esc(x[0]) + '</button>'; }).join('') + '</div>';
+        $('.cnd-cod', lab).innerHTML = c.cod.map(function (s) { return '<li><code>' + C.resaltar(s, 'java') + '</code></li>'; }).join('');
+        $$('.cnd-in input', lab).forEach(function (inp) { inp.addEventListener('input', pinta); });
+        $$('.cnd-chips .chipx', lab).forEach(function (b) { b.addEventListener('click', function () { var v = c.ej[+b.dataset.ej][1]; $$('.cnd-in input', lab).forEach(function (inp, j) { inp.value = v[j]; }); pinta(); }); });
+        pinta();
+      }
+      TB.forEach(function (b, i) {
+        b.addEventListener('click', function () { abre(i); });
+        b.addEventListener('keydown', function (e) { var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? K.length - 1 : null; if (n === null) return; e.preventDefault(); abre((n + K.length) % K.length, true); });
+      });
+      abre(0);
+    })();
     C.traza({
       raiz: '#ej-clas', id: 'CIB2-U2-T01-clas', propuesta: { n: '7', c: '8.5', d: '3' },
       validar: function (d) { return ent(d.n) && ent(d.d) && isFinite(num(d.c)) ? null : 'n y d deben ser enteros; c un número.'; },
@@ -96,7 +230,7 @@
   /* ================= 2.3 ================= */
   C.pagina('CIB2-U2-T03', function () {
     C.traza({
-      raiz: '#ej-series', id: 'CIB2-U2-T03-series', propuesta: { m: 'mcd', n: '5', a: '48', b: '18' },
+      raiz: '#ej-series', id: 'CIB2-U2-T03-series', bloques: true, propuesta: { m: 'mcd', n: '5', a: '48', b: '18' },
       validar: function (d) { if (d.m === 'mcd') return ent(d.a) && ent(d.b) && +d.a > 0 && +d.b > 0 && +d.a < 1e6 && +d.b < 1e6 ? null : 'a y b deben ser enteros positivos (menores que un millón).'; if (d.m === 'fact') return ent(d.n) && +d.n >= 0 && +d.n <= 20 ? null : 'Para factorial usa n de 0 a 20 (21! no cabe en long).'; return ent(d.n) && +d.n >= 0 && +d.n <= 2147483647 ? null : 'Para sumaDigitos usa un entero no negativo.'; },
       programa: function (d) {
         var t = new C.Traza();
@@ -142,7 +276,31 @@
         }
         return t;
       },
-      alPaso: function (t, i, raiz) { if (!t || !t.pasos.length) return; var v = t.pasos[i < 0 ? 0 : i].vars; if (Array.isArray(v.x)) arrVis(raiz, v.x, i < 0 ? null : v.i, 'x'); }
+      alPaso: (function () {
+        /* Punto 82 · «Casillero» del recorrido: arriba, debajo de los botones; llenado al crear, puntero i, acumulador con popover y sonido */
+        var cas = null, ultT = null, ultI = null, tms = [];
+        return function (t, i, raiz) {
+          if (!t || !t.pasos.length) return;
+          if (!cas) { var div = document.createElement('div'); div.className = 'cas-wrap'; var ref = $('.lab-msg', raiz); ref.parentNode.insertBefore(div, ref.nextSibling); cas = C.casillero(div, { nombre: 'x', titulo: '(el arreglo que recibe el método)', fmt: function (v) { return v === undefined ? '' : C.jd(v); }, avanzar: function () { var n = $('[data-paso="next"]', raiz); if (n && !n.disabled) n.click(); } }); var ov = $('.arr-vis', raiz); if (ov) ov.hidden = true; }
+          var k = i < 0 ? 0 : i, p = t.pasos[k], x = p.vars.x, nuevo = t !== ultT, adelante = !nuevo && ultI !== null && k === ultI + 1;
+          tms.forEach(clearTimeout); tms = [];
+          if (nuevo) {
+            cas.limpiaAcc(); cas.crear(x.map(function () { return undefined; }), true); cas.msg('Se reciben los valores: cada número entra en su casilla.');
+            var rmv = (window.Util && Util.reduceMotion) || matchMedia('(prefers-reduced-motion: reduce)').matches;
+            x.forEach(function (v, j) { tms.push(setTimeout(function () { cas.llenar(j, v, true); }, rmv ? 0 : x.length * 110 + 250 + j * 380)); });
+            tms.push(setTimeout(function () { cas.quitaPop(); pinta(); }, rmv ? 0 : x.length * 110 + 450 + x.length * 380));
+          } else pinta();
+          function pinta() {
+            cas.quitaPop();
+            if (cas.vals.some(function (v, j) { return v !== x[j]; })) cas.crear(x, false);
+            var ii = 'i' in p.vars ? p.vars.i : null; cas.visitar(ii === null ? null : ii, adelante);
+            if (!('suma' in p.vars) && !('m' in p.vars)) cas.limpiaAcc(); if ('suma' in p.vars) cas.acc('suma', p.vars.suma, adelante); if ('m' in p.vars) cas.acc('m', p.vars.m, adelante);
+            if (!adelante) cas.quitaPop();
+            cas.msg('<b>Línea ' + p.l + ':</b> ' + esc(p.nota || ''));
+          }
+          ultT = t; ultI = k;
+        };
+      })()
     });
     var cal = [8.5, 6.0, 9.5, 7.0, 10.0], ia = $('#idx-arr'), io = $('#idx-out');
     function leer(i) { ia.innerHTML = C.arreglo(cal, { nombre: 'cal', on: i >= 0 && i < cal.length ? i : null }); io.textContent = i >= 0 && i < cal.length ? 'cal[' + i + '] = ' + C.jd(cal[i]) : 'Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index ' + i + ' out of bounds for length ' + cal.length; }
@@ -172,7 +330,7 @@
         t.l(4, 'Ya no hay más elementos: termina el for-each.'); t.l(7, 'return ' + n + '.'); t.println(String(n)); return t;
       },
       resumen: function (d, t) { return 'contarDesde devuelve <b class="ev-res"><code>' + esc(t.out.trim()) + '</code></b>'; },
-      alPaso: function (t, i, raiz) { if (!t || !t.pasos.length) return; var v = t.pasos[i < 0 ? 0 : i].vars, L = v.datos, u = v.umbral, k = i < 0 ? null : v['(vuelta)']; if (!Array.isArray(L)) return; if (k === undefined) k = null; arrVis(raiz, L, k, 'datos', L.map(function (x, j) { return k !== null && j <= k && x >= u ? j : -1; }).filter(function (j) { return j >= 0; })); }
+      alPaso: casTraza({ nombre: 'datos', titulo: '(el arreglo que recorre el for-each)', arr: function (v) { return v.datos; }, idx: function (v, i) { return i < 0 || v['(vuelta)'] === undefined ? null : v['(vuelta)']; }, accs: ['x', 'n'], marca: function (v, j, ii, i) { return (i < 0 || (ii != null && j <= ii)) && v.datos[j] >= v.umbral; } })
     });
     C.clasificar('#fe-lista', [
       ['Sumar todos los elementos de un arreglo', 'Sí'], ['Imprimir cada elemento con su posición: «a[2] = 7»', 'No', 'Se necesita el índice.'], ['Duplicar cada elemento guardándolo en el mismo arreglo', 'No', 'Asignar a x no cambia la casilla.'], ['Contar cuántos elementos son pares', 'Sí'], ['Recorrer el arreglo del último al primero', 'No', 'El for-each siempre va del primero al último.'], ['Buscar el mayor elemento', 'Sí']
@@ -194,7 +352,17 @@
       preparar: function (d) { var F = +d.f, Cc = +d.c, m = [], V = []; for (var i = 0; i < F; i++) { m.push([]); for (var j = 0; j < Cc; j++) m[i].push(i * Cc + j + 1); } if (d.o === 'f') { for (i = 0; i < F; i++) for (j = 0; j < Cc; j++) V.push([i, j]); } else { for (j = 0; j < Cc; j++) for (i = 0; i < F; i++) V.push([i, j]); } return { m: m, V: V, o: d.o, F: F, C: Cc }; },
       resumen: function (r) { return r.F + ' × ' + r.C + ' = ' + (r.F * r.C) + ' casillas · orden de visita: ' + r.V.map(function (p) { return r.m[p[0]][p[1]]; }).join(', '); },
       pasos: function (r) { return r.V.map(function (p, k) { return ['Visita ' + (k + 1), code('m[' + p[0] + '][' + p[1] + ']') + ' = ' + r.m[p[0]][p[1]] + (r.o === 'f' ? (p[1] === r.C - 1 ? ' · fin de la fila ' + p[0] : '') : (p[0] === r.F - 1 ? ' · fin de la columna ' + p[1] : ''))]; }); },
-      dibujar: function (r, i, raiz) { var p = r.V[i < 0 ? 0 : i]; $('#rec-mat', raiz).innerHTML = C.matriz(r.m, i < 0 ? {} : { f: p[0], c: p[1], fila: r.o === 'f' ? p[0] : null, col: r.o === 'c' ? p[1] : null }); $('#rec-code', raiz).textContent = r.o === 'f' ? 'for (int f = 0; f < m.length; f++)          // filas\n    for (int c = 0; c < m[f].length; c++)   // columnas\n        visitar(m[f][c]);' : 'for (int c = 0; c < m[0].length; c++)       // columnas\n    for (int f = 0; f < m.length; f++)      // filas\n        visitar(m[f][c]);'; }
+      dibujar: function (r, i, raiz) {
+        /* Punto 83 · Casillero de matriz: banda de la fila (o columna) que recorre el ciclo externo, casilla actual y visitadas */
+        var cont = $('#rec-mat', raiz), cm = casMat(cont, raiz, 'm', '(matriz que se recorre)'), n = r.V.length, k = i < 0 ? n - 1 : i, p = r.V[k], fila = r.o === 'f';
+        var nuevo = !cont._m || !mismaM(cont._m, r.m), adelante = !nuevo && cont._i != null && i >= 0 && i === cont._i + 1;
+        if (nuevo) cm.crear(r.m, true);
+        cm.quitaPop();
+        cm.marcar(i < 0 ? { hechas: r.V } : { f: p[0], c: p[1], fila: fila ? p[0] : null, col: fila ? null : p[1], hechas: r.V.slice(0, k) }, adelante);
+        cm.msg(i < 0 ? 'Recorrido ' + (fila ? 'por filas' : 'por columnas') + ' completo: ' + n + ' casillas visitadas. Usa ⏮ o «Avanzar» para verlo paso a paso.' : 'Visita ' + (k + 1) + ' de ' + n + ': ' + code('m[' + p[0] + '][' + p[1] + ']') + ' = <b>' + r.m[p[0]][p[1]] + '</b>' + (fila ? (p[1] === r.C - 1 ? ' · termina la fila ' + p[0] : ' · el ciclo interno avanza la columna') : (p[0] === r.F - 1 ? ' · termina la columna ' + p[1] : ' · el ciclo interno avanza la fila')));
+        cont._m = r.m; cont._i = i;
+        $('#rec-code', raiz).textContent = r.o === 'f' ? 'for (int f = 0; f < m.length; f++)          // filas\n    for (int c = 0; c < m[f].length; c++)   // columnas\n        visitar(m[f][c]);' : 'for (int c = 0; c < m[0].length; c++)       // columnas\n    for (int f = 0; f < m.length; f++)      // filas\n        visitar(m[f][c]);';
+      }
     });
     var M0 = [[7, 3, 9, 1], [4, 8, 2, 6], [5, 0, 11, 10]], cm = $('#celda-mat');
     function pinta(f, c) { cm.innerHTML = C.matriz(M0, f === null ? {} : { f: f, c: c, fila: f, col: c }); $('#celda-res').innerHTML = f === null ? 'Toca una casilla.' : code('m[' + f + '][' + c + ']') + ' = <b>' + M0[f][c] + '</b> · fila ' + f + ' (' + (f + 1) + '.ª), columna ' + c + ' (' + (c + 1) + '.ª)'; $$('td', cm).forEach(function (td, k) { td.tabIndex = 0; td.dataset.f = Math.floor(k / 4); td.dataset.c = k % 4; }); }
@@ -227,9 +395,38 @@
       resumen: function (r) { var m = r.m; if (r.op === 'filas') return 'Totales por fila: ' + m.map(function (x) { return x.reduce(function (a, b) { return a + b; }, 0); }).join(', '); if (r.op === 'cols') return 'Totales por columna: ' + m[0].map(function (_, c) { return m.reduce(function (a, x) { return a + x[c]; }, 0); }).join(', '); if (r.op === 'diag') return 'Suma de la diagonal: ' + m.reduce(function (a, x, i) { return a + x[i]; }, 0); return 'Transpuesta de ' + m.length + ' × ' + m[0].length + ' → ' + m[0].length + ' × ' + m.length; },
       pasos: function (r) { return r.S.map(function (s) { return [s.t, s.h]; }); },
       dibujar: function (r, i, raiz) {
-        var s = r.S[i < 0 ? r.S.length - 1 : i], h = C.matriz(r.m, i < 0 ? {} : s.o);
-        if (r.op === 'tr') { var T = r.m[0].map(function () { return r.m.map(function () { return '·'; }); }), k = i < 0 ? r.S.length - 1 : i; r.S.slice(0, k + 1).forEach(function (p) { T[p.tr[1]][p.tr[0]] = r.m[p.tr[0]][p.tr[1]]; }); h += '<p class="mb-1 mt-2"><b>Transpuesta t</b></p>' + X.htable(T[0].map(function (_, j) { return '[' + j + ']'; }), T.map(function (row) { return row.map(String); })); }
-        $('#mat-vis', raiz).innerHTML = h;
+        /* Punto 83 · Casillero de matriz: fila o columna que se suma, diagonal o transpuesta que se llena casilla por casilla */
+        var cont = $('#mat-vis', raiz);
+        if (!cont._hecho) { cont.innerHTML = '<div class="mv-a"></div><div class="mv-t" hidden></div>'; cont._hecho = 1; }
+        var ca = $('.mv-a', cont), ct = $('.mv-t', cont), A = casMat(ca, raiz, 'v', '(matriz de datos)'), m = r.m, n = r.S.length, k = i < 0 ? n - 1 : i, s = r.S[k];
+        var nuevo = !ca._m || !mismaM(ca._m, m) || ca._op !== r.op, adelante = !nuevo && ca._i != null && i >= 0 && i === ca._i + 1, o = {};
+        if (nuevo) A.crear(m, true);
+        A.quitaPop(); if (!adelante || k === 0) A.limpiaAcc();
+        var suma = function (L) { return L.reduce(function (a, b) { return a + b; }, 0); };
+        if (r.op === 'filas' || r.op === 'cols') {
+          o = i < 0 ? {} : s.o;
+          for (var j = 0; j <= k; j++) {
+            var L = r.op === 'filas' ? m[j] : m.map(function (x) { return x[j]; }), tot = suma(L), ult = adelante && j === k;
+            if (!adelante || ult) A.acc((r.op === 'filas' ? 'fila ' : 'col ') + j, tot, ult, ult ? code((r.op === 'filas' ? 'totalFila(v, ' : 'totalColumna(v, ') + j + ')') + ' = <b>' + tot + '</b>' : null);
+          }
+        } else if (r.op === 'diag') {
+          var dg = m.map(function (_, j2) { return [j2, j2]; });
+          o = i < 0 ? { hechas: dg, marca: dg } : { f: k, c: k, hechas: dg.slice(0, k), marca: dg };
+          var sd = dg.slice(0, k + 1).reduce(function (a, q) { return a + m[q[0]][q[1]]; }, 0); A.acc('suma', sd, adelante, adelante && k === 0 ? 'suma = <b>' + sd + '</b>' : null);
+        } else {
+          o = i < 0 ? { hechas: r.S.map(function (q) { return q.tr; }) } : { f: s.tr[0], c: s.tr[1], hechas: r.S.slice(0, k).map(function (q) { return q.tr; }) };
+        }
+        A.marcar(o, adelante);
+        if (r.op === 'tr') {
+          ct.hidden = false; if (!ct._cas) ct._cas = C.casMatriz(ct, { nombre: 't', titulo: '(transpuesta: <code>t[c][f] = v[f][c]</code>)', sonido: false });
+          var T = ct._cas, Tm = m[0].map(function () { return m.map(function () { return undefined; }); });
+          r.S.slice(0, adelante ? k : k + 1).forEach(function (q) { Tm[q.tr[1]][q.tr[0]] = m[q.tr[0]][q.tr[1]]; });
+          T.quitaPop(); T.crear(Tm, false);
+          if (adelante) T.llenar(s.tr[1], s.tr[0], m[s.tr[0]][s.tr[1]], true);
+          T.marcar(i < 0 ? {} : { f: s.tr[1], c: s.tr[0] });
+        } else ct.hidden = true;
+        A.msg(i < 0 ? 'Resultado completo. Usa ⏮ o «Avanzar» para verlo paso a paso.' : '<b>' + esc(s.t) + ':</b> ' + s.h);
+        ca._m = m; ca._op = r.op; ca._i = i;
       }
     });
     /* gato */
@@ -273,17 +470,46 @@
       preparar: function (d) { return correr(String(d.ops)); },
       resumen: function (S) { var u = S[S.length - 1]; return u.err ? '<span class="text-danger">Se lanzó <code>' + esc(u.err) + '</code></span>' : 'Lista final: <code>[' + esc(u.L.join(', ')) + ']</code> · size() = ' + u.L.length; },
       pasos: function (S) { return S.map(function (s, k) { return [(k + 1) + '. ' + (s.err ? 'Excepción' : 'Operación'), code(s.jc) + (s.out ? ' → <b>' + esc(s.out) + '</b>' : '') + (s.err ? '<br><span class="text-danger">' + esc(s.err) + '</span>' : '') + '<br><span class="mx-nota">Lista: [' + esc(s.L.join(', ')) + ']</span>']; }); },
-      dibujar: function (S, i, raiz) { var s = S[i < 0 ? S.length - 1 : i]; $('.arr-vis', raiz).innerHTML = s.L.length ? C.arreglo(s.L, { nombre: 'lista' }) : '<p class="mx-nota">Lista vacía (size() = 0)</p>'; }
+      dibujar: function (S, i, raiz) {
+        /* Punto 83 · Casillero de lista: add crece, add(i) recorre a la derecha, remove recorre a la izquierda, set con popover, get visita */
+        var w = $('.arr-vis', raiz);
+        if (!w._cas) { w.removeAttribute('aria-live'); w._cas = C.casillero(w, { nombre: 'lista', titulo: '(ArrayList&lt;String&gt;)', len: 'size()', fmt: qStr, avanzar: function () { var b = $('[data-paso="next"]', raiz); if (b && !b.disabled) b.click(); } }); }
+        var cas = w._cas, k = i < 0 ? S.length - 1 : i, s = S[k], prev = k > 0 ? S[k - 1].L : [], adelante = w._S === S && w._i != null && i >= 0 && i === w._i + 1;
+        (w._tm || []).forEach(clearTimeout); w._tm = []; cas.quitaPop();
+        var mm = /^lista\.(\w+)\((?:(-?\d+)(?:, )?)?(?:"(.*)")?\)/.exec(s.jc) || [], op = mm[1], ix = mm[2] != null ? +mm[2] : null, val = mm[3];
+        var msg = code(s.jc) + (s.out ? ' → <b>' + esc(s.out) + '</b>' : '') + (s.err ? '<br><span class="text-danger">' + esc(s.err) + '</span>' : '');
+        var rmv = matchMedia('(prefers-reduced-motion: reduce)').matches, celdas = function () { return $$('.cas__fila .cas__c', w); };
+        if (s.err) { cas.crear(s.L, false); if (ix != null && adelante) cas.fuera(ix); else if (ix != null) { var g = document.createElement('div'); g.className = 'cas__c cas--fuera'; g.innerHTML = '<b class="cas__v">✗</b><span class="cas__i">[' + ix + ']</span>'; $('.cas__fila', w).appendChild(g); } }
+        else if (adelante && op === 'add' && ix == null) { cas.crear(prev, false); cas.agregar(val, true); msg += '<br>Se agrega al final: la lista crece a <code>size() = ' + s.L.length + '</code>.'; }
+        else if (adelante && op === 'add') { cas.crear(s.L, false); celdas().forEach(function (c, j) { if (j === ix) c.classList.add('cas--nace', 'cas--on'); else if (j > ix) c.classList.add('cas--recorre'); }); C.sonido('llena'); msg += '<br>Se inserta en <code>[' + ix + ']</code>; los de la derecha se recorren un lugar.'; }
+        else if (adelante && op === 'set') { cas.crear(prev, false); cas.llenar(ix, val, true); }
+        else if (adelante && op === 'remove' && prev.length !== s.L.length) {
+          var quita = ix != null ? ix : prev.indexOf(val); cas.crear(prev, false); var c0 = celdas()[quita]; if (c0) c0.classList.add('cas--sale'); C.sonido('error');
+          w._tm.push(setTimeout(function () { cas.crear(s.L, false); celdas().forEach(function (c, j) { if (j >= quita) c.classList.add('cas--recorre-i'); }); }, rmv ? 0 : 650));
+          msg += '<br>Se elimina <code>[' + quita + ']</code>; los de la derecha se recorren a la izquierda.';
+        } else {
+          cas.crear(s.L, false);
+          if (op === 'get' || op === 'set') { cas.visitar(ix, adelante); celdas().forEach(function (c) { c.classList.remove('cas--hecha'); }); }
+          else if (op === 'add' && s.L.length) cas.visitar(ix == null ? s.L.length - 1 : ix, false);
+          else if (adelante) C.sonido('paso');
+        }
+        if (!s.L.length && !s.err) msg += '<br>Lista vacía: <code>size() = 0</code>.';
+        cas.msg(i < 0 ? 'Lista final después de ' + S.length + ' operaciones. Usa ⏮ o «Avanzar» para verla paso a paso.<br>' + msg : msg);
+        w._S = S; w._i = i;
+      }
     });
-    var V = ['Ana', 'Luis'], va = $('#viva-arr'), vl = $('#viva-log');
-    function pv(msg) { va.innerHTML = V.length ? C.arreglo(V, { nombre: 'lista' }) : '<p class="mx-nota">Lista vacía</p>'; vl.textContent = msg + '\nsize() = ' + V.length; }
+    var V = ['Ana', 'Luis'], va = $('#viva-arr'), vl = $('#viva-log'), vtm = null, vc = C.casillero(va, { nombre: 'lista', titulo: '(ArrayList&lt;String&gt;)', len: 'size()', fmt: qStr });
+    function pv(msg, fx) { clearTimeout(vtm); vc.quitaPop(); vc.crear(V, false); if (fx) fx($$('.cas__fila .cas__c', va)); vc.msg(V.length ? '' : 'Lista vacía: <code>size() = 0</code>.'); vl.textContent = msg + '\nsize() = ' + V.length; }
+    var vFuera = function (i) { return function () { vc.fuera(i); }; };
     $$('[data-al]').forEach(function (b) { b.addEventListener('click', function () { var v = $('#viva-v').value.trim() || 'X', i = parseInt($('#viva-i').value, 10), op = b.dataset.al;
-      if (op === 'add') { V.push(v); return pv('lista.add("' + v + '");'); }
+      if (op === 'add') { V.push(v); return pv('lista.add("' + v + '");', function (c) { c[c.length - 1].classList.add('cas--nace', 'cas--on'); C.sonido('llena'); }); }
       if (isNaN(i)) return pv('Escribe un índice.');
-      if (op === 'addi') { if (i < 0 || i > V.length) return pv('lista.add(' + i + ', "' + v + '") → IndexOutOfBoundsException: Index: ' + i + ', Size: ' + V.length); V.splice(i, 0, v); return pv('lista.add(' + i + ', "' + v + '");  // los demás se recorren a la derecha'); }
-      if (i < 0 || i >= V.length) return pv('lista.' + (op === 'get' ? 'get' : 'remove') + '(' + i + ') → IndexOutOfBoundsException: Index ' + i + ' out of bounds for length ' + V.length);
-      if (op === 'get') return pv('lista.get(' + i + ') → "' + V[i] + '"');
-      var r = V.splice(i, 1)[0]; pv('lista.remove(' + i + ') → "' + r + '"  // los demás se recorren a la izquierda'); }); });
+      if (op === 'addi') { if (i < 0 || i > V.length) return pv('lista.add(' + i + ', "' + v + '") → IndexOutOfBoundsException: Index: ' + i + ', Size: ' + V.length, vFuera(i)); V.splice(i, 0, v); return pv('lista.add(' + i + ', "' + v + '");  // los demás se recorren a la derecha', function (c) { c.forEach(function (x, j) { if (j === i) x.classList.add('cas--nace', 'cas--on'); else if (j > i) x.classList.add('cas--recorre'); }); C.sonido('llena'); }); }
+      if (i < 0 || i >= V.length) return pv('lista.' + (op === 'get' ? 'get' : 'remove') + '(' + i + ') → IndexOutOfBoundsException: Index ' + i + ' out of bounds for length ' + V.length, vFuera(i));
+      if (op === 'get') return pv('lista.get(' + i + ') → "' + V[i] + '"', function (c) { vc.visitar(i, true); c.forEach(function (x) { x.classList.remove('cas--hecha'); }); });
+      vc.quitaPop(); vc.crear(V, false); $$('.cas__fila .cas__c', va)[i].classList.add('cas--sale'); C.sonido('error');
+      var r = V.splice(i, 1)[0], txt = 'lista.remove(' + i + ') → "' + r + '"  // los demás se recorren a la izquierda'; vl.textContent = txt + '\nsize() = ' + V.length; clearTimeout(vtm);
+      vtm = setTimeout(function () { pv(txt, function (c) { c.forEach(function (x, j) { if (j >= i) x.classList.add('cas--recorre-i'); }); }); }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 600); }); });
     pv('ArrayList<String> lista = new ArrayList<>();  // con Ana y Luis');
     var NM = ['Ana', 'Luis', 'Sofía', 'Iván', 'Eva', 'Raúl'];
     var gO = function () { var ops = ['add ' + NM[0], 'add ' + NM[1], 'add ' + NM[2]], extra = R.shuffle([['add 0 ' + NM[3]], ['remove 1'], ['add ' + NM[4]], ['set 1 ' + NM[5]], ['remove ' + NM[0]]]).slice(0, 3).map(function (x) { return x[0]; }); ops = ops.concat(extra); var S = correr(ops.join(';')), u = S[S.length - 1]; return { enun: '¿Cómo queda la lista y cuál es su tamaño?' + C.pre(ops.map(function (o) { return correr(o).length && o; }).map(function (o, k) { return S[k].jc; }).join('\n')), campos: [{ et: 'Lista (separa con comas)', texto: [u.L.join(', '), u.L.join(','), '[' + u.L.join(', ') + ']'] }, { et: 'size()', v: u.L.length }], resp: S.map(function (s) { return [esc(s.jc), '[' + esc(s.L.join(', ')) + ']']; }), tag: 'ArrayList' }; };
@@ -358,7 +584,59 @@
       hm: { n: 'HashMap', pasos: [['Organización en memoria', 'Una tabla de casillas (cubetas) con pares <b>clave → valor</b>; la casilla se calcula con el <code>hashCode()</code> de la clave.'], ['Operación rápida', '<code>get(clave)</code> y <code>put(clave, valor)</code>: tiempo promedio constante si las claves se dispersan bien (documentación de la API).'], ['Operación costosa', 'Buscar por valor (<code>containsValue</code>) recorre todo; además, no conserva el orden de inserción.'], ['Declaración en Java', C.pre('HashMap<String, Integer> cal = new HashMap<>();\ncal.put("Ana", 9);\nint x = cal.get("Ana");   // 9')], ['Úsalo cuando…', 'Buscas datos por una clave (número de cuenta, nombre de usuario).']],
         fig: function () { var o = '', E2 = { 1: 'Ana → 9', 3: 'Luis → 7', 4: 'Sofía → 10' }; for (var c = 0; c < 6; c++) o += celda(70 + c * 86, 70, 80, E2[c] || '', E2[c] ? { f: '#fff7e6', s: '#EF6C00' } : { d: 1, s: '#94a3b8' }) + idx(70 + c * 86, 70, 80, 'cubeta ' + c); return o + '<text x="320" y="45" text-anchor="middle" font-size="13" fill="#EF6C00" font-weight="700">la cubeta depende del hashCode() de la clave</text>'; } }
     };
-    C.ejDatos({ raiz: '#ej-estr', id: 'CIB2-U2-T04-estr', campo: 'e', propuesta: 'arr', datos: E, dibujar: function (v, i, raiz) { $('svg', raiz).innerHTML = v.fig(); } });
+    /* Punto 80 · diagramas de estructuras más grandes, animados y sincronizados con cada paso */
+    Object.keys(E).forEach(function (k) { E[k].k2 = k; });
+    var bx = function (x, y, w, h, txt, cls, idxT, dl) { return '<g class="ef-c ' + (cls || '') + '"' + (dl ? ' style="animation-delay:' + dl + 'ms"' : '') + '><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9"/><text class="ef-v" x="' + (x + w / 2) + '" y="' + (y + h / 2 + 7) + '" text-anchor="middle">' + esc(String(txt)) + '</text>' + (idxT !== undefined && idxT !== null ? '<text class="ef-i" x="' + (x + w / 2) + '" y="' + (y + h + 20) + '" text-anchor="middle">' + idxT + '</text>' : '') + '</g>'; };
+    var tit = function (t) { return '<text class="ef-t" x="320" y="30" text-anchor="middle">' + t + '</text>'; };
+    var nota = function (t) { return '<text class="ef-n" x="320" y="242" text-anchor="middle">' + t + '</text>'; };
+    var fl = function (x1, y1, x2, y2, cls, dl) { return '<line class="ef-fl ' + (cls || '') + '" x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" marker-end="url(#ef-m)"' + (dl ? ' style="animation-delay:' + dl + 'ms"' : '') + '/>'; };
+    var DEF = '<defs><marker id="ef-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10z" fill="#C2410C"/></marker></defs>';
+    var FIG = {
+      arr: function (s) {
+        var V = [8, 3, 5, 9, 1], o = '', x0 = 36;
+        if (s === 2) { V.forEach(function (v, k) { o += bx(120 + k * 82, 52, 72, 50, v, '', 'a[' + k + ']'); }); for (var k = 0; k < 6; k++) { o += bx(80 + k * 82, 150, 72, 50, k < 5 ? V[k] : '', k < 5 ? 'ef-cae' : 'ef-vacia', 'b[' + k + ']', 300 + k * 180); if (k < 5) o += fl(156 + k * 82, 104, 116 + k * 82, 146, 'ef-dib', 200 + k * 180); } return tit('Cambiar el tamaño: crear otro arreglo y copiar cada casilla') + o; }
+        V.forEach(function (v, k) {
+          var cls = s === 0 ? 'ef-nace' : s === 1 && k === 2 ? 'ef-on' : s === 3 ? (k === 2 ? 'ef-cae ef-on' : 'ef-nace') : s === 4 ? 'ef-ok' : '';
+          o += bx(x0 + k * 116, 90, 100, 76, s === 3 ? (k === 2 ? 5 : 0) : s === 4 ? [8.5, 6.0, 9.5, 7.0, 10.0][k].toFixed(1) : v, cls, s === 4 ? 'cal[' + k + ']' : 'a[' + k + ']', s === 0 || s === 3 ? (s === 3 && k === 2 ? 800 : k * 140) : 0);
+        });
+        if (s === 1) o += '<text class="ef-t ef-or" x="' + (x0 + 2 * 116 + 50) + '" y="62" text-anchor="middle">a[2]</text>' + fl(x0 + 2 * 116 + 50, 68, x0 + 2 * 116 + 50, 86, 'ef-dib');
+        return [tit('Arreglo: 5 casillas contiguas en memoria · length = 5'), tit('Acceso directo: a[2] vale 5'), '', tit('int[] a = new int[5];   a[2] = 5;'), tit('Tamaño conocido de antemano: double[] cal = new double[5];')][s] + o +
+          [nota('Los índices van de 0 a length − 1 = 4'), nota('No hay que recorrer: la posición se calcula con el índice'), '', nota('new llena con ceros; después se asigna solo la casilla 2'), nota('Las 5 casillas siempre existen: el tamaño no cambia')][s];
+      },
+      al: function (s) {
+        var o = '', W = 66, G = 8, x0 = 28, V = [8, 3, 5, 9, 1], size = 5;
+        var cel = function (k, txt, cls, dl, it) { return bx(x0 + k * (W + G), 100, W, 60, txt, cls, it === undefined ? k : it, dl); };
+        if (s === 2) { var N = [8, 4, 3, 5, 9, 1]; for (var k = 0; k < 8; k++) o += cel(k, k < 6 ? N[k] : '', k === 1 ? 'ef-usa ef-cae ef-on' : k >= 2 && k < 6 ? 'ef-usa ef-mueve' : k < 6 ? 'ef-usa' : 'ef-vacia', k === 1 ? 700 : 0, k >= 2 && k < 6 ? '<tspan class="ef-or">' + (k - 1) + '→' + k + '</tspan>' : k); return tit('add(1, 4): los elementos se recorren y cambia su índice') + DEF + o + nota('size() = 6 · los índices de 3, 5, 9 y 1 aumentan en 1'); }
+        if (s === 3) { for (var j = 0; j < 8; j++) o += cel(j, j === 0 ? 8 : j === 1 ? 3 : '', j < 2 ? 'ef-usa ef-cae' : 'ef-vacia', j * 500 + 300); return tit('new ArrayList<>() empieza vacía; luego add(8) y add(3)') + o + nota('size() = 2: solo cuentan las casillas usadas'); }
+        if (s === 1) { V = V.concat([7]); size = 6; }
+        for (var q = 0; q < 8; q++) o += cel(q, q < size ? V[q] : '', q < size ? 'ef-usa' + (s === 1 && q === 3 ? ' ef-on' : '') + (s === 1 && q === 5 ? ' ef-cae ef-on' : '') + (s === 0 ? ' ef-nace' : '') : 'ef-vacia' + (s === 4 ? ' ef-on' : ''), s === 0 ? q * 90 : s === 1 && q === 5 ? 500 : 0);
+        return [tit('size() = 5 · capacidad = 8 (casillas punteadas: reservadas sin usar)'), tit('get(3) llega directo; add(7) llena la siguiente casilla libre'), '', '', tit('Crece sola cuando hace falta')][s] + o + [nota('El ArrayList guarda sus datos en un arreglo interno más grande'), nota('size() = 6'), '', '', nota('Las casillas libres se usan con add; al llenarse se crea un arreglo mayor (2.8)')][s];
+      },
+      ll: function (s) {
+        var N = ['Ana', 'Luis', 'Sofía', 'Iván'], o = DEF;
+        if (s === 3) return tit('fila.addLast("Ana");   fila.removeFirst();') + bx(270, 95, 100, 58, 'Ana', 'ef-cae ef-on ef-sale', 'nodo') + nota('Entra al final y sale por el frente: la fila queda vacía');
+        N.forEach(function (v, k) {
+          var x = 26 + k * 154, cls = s === 0 ? 'ef-nace' : s === 1 && (k === 0 || k === 3) ? 'ef-on' : s === 2 && k <= 2 ? 'ef-pasa' + (k === 2 ? ' ef-on' : '') : '';
+          o += bx(x, 95, 100, 58, v, cls, 'nodo ' + k, s === 0 ? k * 200 : s === 2 ? k * 450 : 0);
+          if (k < 3) o += fl(x + 102, 112, x + 150, 112, s === 0 ? 'ef-dib' : '', s === 0 ? k * 200 + 150 : 0) + fl(x + 150, 136, x + 102, 136, s === 0 ? 'ef-dib' : '', s === 0 ? k * 200 + 250 : 0);
+        });
+        if (s === 1) o += '<text class="ef-t ef-or" x="76" y="78" text-anchor="middle">addFirst</text><text class="ef-t ef-or" x="538" y="78" text-anchor="middle">addLast</text>';
+        return [tit('Cada nodo guarda su dato y apunta al anterior y al siguiente'), tit('Rápido: agregar o quitar en los extremos'), tit('get(2): se recorre nodo por nodo hasta llegar'), '', tit('Úsala para filas: entrar por un extremo y salir por el otro')][s] + o + [nota('Los nodos pueden estar dispersos en memoria'), nota('Solo cambian las referencias del extremo'), nota('Cuantos más nodos, más tarda get(i)'), '', nota('LinkedList también implementa la interfaz Deque')][s];
+      },
+      hm: function (s) {
+        var E2 = { 1: 'Ana → 9', 3: 'Luis → 7', 4: 'Sofía → 10' }, o = DEF, orden = { 1: 0, 3: 1, 4: 2 };
+        for (var c = 0; c < 6; c++) {
+          var lleno = !!E2[c], cls = lleno ? 'ef-mapa' : 'ef-vacia';
+          if (s === 0) cls += ' ef-nace'; if (s === 1 && c === 1) cls += ' ef-on'; if (s === 2) cls += ' ef-pasa' + (c === 3 ? ' ef-on' : ''); if (s === 3 && lleno) cls += ' ef-cae';
+          o += bx(24 + c * 100, 120, 92, 56, lleno ? E2[c] : '', cls, 'cubeta ' + c, s === 0 ? c * 110 : s === 2 ? c * 380 : s === 3 && lleno ? orden[c] * 600 + 200 : 0);
+        }
+        if (s === 1) o += bx(250, 46, 140, 40, '"Ana".hashCode()', 'ef-clave') + fl(300, 88, 150, 116, 'ef-dib', 300);
+        return [tit('Cubetas con pares clave → valor (ejemplo ilustrativo)'), tit('put / get: la clave indica directamente su cubeta'), tit('containsValue(7): revisa todas las cubetas'), tit('cal.put("Ana", 9); cal.put("Luis", 7); cal.put("Sofía", 10);'), tit('No conserva el orden de inserción')][s] + o + [nota('La cubeta se calcula a partir del hashCode() de la clave'), nota('Tiempo promedio constante si las claves se dispersan bien'), nota('Buscar por valor no aprovecha el hashCode()'), nota('Cada par cae en la cubeta de su clave'), nota('Si importa el orden se usa LinkedHashMap')][s];
+      }
+    };
+    $('#ej-estr').classList.add('lab-dos--ancho'); $('#ej-estat').classList.add('lab-dos--ancho');
+    var estrFig = function (v, i, raiz) { var svg = $('svg', raiz); svg.setAttribute('viewBox', '0 0 640 255'); svg.classList.add('ef'); svg.innerHTML = FIG[v.k2](i < 0 ? 0 : Math.min(i, 4)); };
+    C.ejDatos({ raiz: '#ej-estr', id: 'CIB2-U2-T04-estr', campo: 'e', propuesta: 'arr', datos: E, dibujar: estrFig });
     var S = function (n, tam, ele, dec, extra, k, fijo) { return { n: n, k: k, fijo: fijo, pasos: [['Situación', n + '.'], ['¿Se conoce el tamaño al crearla?', tam], ['Elección', ele], ['Declaración', C.pre(dec)], ['Llega un elemento más', extra]] }; };
     var D = {
       dias: S('Los 7 días de la semana', 'Sí: siempre son 7.', '<b>Arreglo</b> (estructura estática).', 'String[] dias = new String[7];', 'No existe un octavo día: aquí el tamaño fijo es una ventaja.', 7, 1),
@@ -366,13 +644,53 @@
       asis: S('Asistentes a una feria', 'No: no se sabe cuántas personas llegarán.', '<b>ArrayList</b> (estructura dinámica).', 'ArrayList<String> asistentes = new ArrayList<>();', '<code>asistentes.add("Nueva persona");</code>: la lista crece sola.', 4, 0),
       carrito: S('Carrito de compras', 'No: se agregan y se quitan productos.', '<b>ArrayList</b> (estructura dinámica).', 'ArrayList<String> carrito = new ArrayList<>();\ncarrito.add("pan");\ncarrito.remove("pan");', '<code>carrito.add("leche");</code>: crece; con <code>remove</code> se reduce.', 3, 0)
     };
-    C.ejDatos({ raiz: '#ej-estat', id: 'CIB2-U2-T04-estat', campo: 's', propuesta: 'cal', datos: D, dibujar: function (v, i, raiz) {
-      var o = '', n = v.k, w = Math.min(64, 520 / (n + 1)), x0 = 320 - (n + 1) * (w + 6) / 2, ult = i < 0 || i === 4;
-      for (var k = 0; k < n; k++) o += celda(x0 + k * (w + 6), 50, w, k, v.fijo ? {} : { s: '#2E7D32', f: '#eef8ef' });
-      if (ult) o += celda(x0 + n * (w + 6), 50, w, v.fijo ? '✗' : '+1', v.fijo ? { s: '#C62828', f: '#fdecea', t: '#C62828', d: 1 } : { s: '#2E7D32', f: '#d3f0d6', t: '#2E7D32' });
-      o += '<text x="320" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="' + (v.fijo ? '#1565C0' : '#2E7D32') + '">' + (v.fijo ? 'Arreglo: ' + n + ' casillas fijas' : 'ArrayList: crece según se necesita') + '</text>';
-      o += '<text x="320" y="125" text-anchor="middle" font-size="12" fill="#64748b">' + (ult ? (v.fijo ? 'el elemento extra no cabe' : 'el elemento extra se agrega al final') : 'los números son los índices') + '</text>';
-      $('svg', raiz).innerHTML = o; } });
+    /* Punto 81 · ¿estática o dinámica? con Casillero: desde la declaración, vacío o con valores, recorrido y sonido de paso */
+    var VAL = { dias: { t: 'String', n: 'dias', v: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'] }, cal: { t: 'double', n: 'cal', v: [8.5, 6.0, 9.5, 7.0, 10.0] }, asis: { t: 'String', n: 'asistentes', v: ['Ana', 'Luis', 'Sofía', 'Iván'], extra: 'Eva' }, carrito: { t: 'String', n: 'carrito', v: ['pan', 'leche', 'huevo'], extra: 'café' } };
+    var jfmt = function (x) { return x === undefined ? '' : x === null ? 'null' : typeof x === 'number' ? C.jd(x) : '"' + x + '"'; };
+    var est = { cas: null, tm: [], k: null };
+    var alto = function () { est.tm.forEach(clearTimeout); est.tm = []; };
+    var luego = function (f, ms) { est.tm.push(setTimeout(f, (window.Util && Util.reduceMotion) || matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : ms)); };
+    function estCas(raiz, key) {
+      var fig = $('figure', raiz), d = VAL[key], fijo = D[key].fijo;
+      if (!est.cas || est.k !== key) {
+        var amp = $('.fig-ampliar', raiz); if (amp) amp.hidden = true;
+        fig.innerHTML = '<div class="est-cas"></div><div class="est-ctl" role="group" aria-label="Animaciones de la declaración"></div>';
+        est.cas = C.casillero($('.est-cas', fig), { nombre: d.n, titulo: fijo ? '(arreglo ' + d.t + '[])' : '(ArrayList&lt;' + d.t + '&gt;)', fmt: jfmt, len: fijo ? 'length' : 'size()' }); est.k = key;
+        var B = fijo ? [['vacio', 'bi-box', 'new ' + d.t + '[' + d.v.length + '] y asignar'], ['llaves', 'bi-braces', 'Con valores {…}'], ['for', 'bi-arrow-repeat', 'Recorrer con for']] : [['lista', 'bi-plus-square', 'new ArrayList y add'], ['for', 'bi-arrow-repeat', 'Recorrer con for']];
+        $('.est-ctl', fig).innerHTML = B.map(function (b) { return '<button type="button" class="btn-lab btn-lab--sec" data-anim="' + b[0] + '"><i class="bi ' + b[1] + '" aria-hidden="true"></i> ' + b[2] + '</button>'; }).join('');
+        $$('.est-ctl button', fig).forEach(function (b) { b.addEventListener('click', function () { anima(key, b.dataset.anim); }); });
+      }
+      return est.cas;
+    }
+    function anima(key, que) {
+      alto(); var d = VAL[key], c = est.cas, n = d.v.length, def = d.t === 'double' ? 0.0 : null, nm = d.n;
+      if (que === 'vacio') {
+        c.crear(d.v.map(function () { return def; }), true); c.msg('<code>' + d.t + '[] ' + nm + ' = new ' + d.t + '[' + n + '];</code> crea ' + n + ' casillas con su valor por omisión (<code>' + jfmt(def) + '</code>).');
+        d.v.forEach(function (x, k) { luego(function () { c.visitar(k, false); c.llenar(k, x, true); c.msg('<code>' + nm + '[' + k + '] = ' + esc(jfmt(x)) + ';</code> el valor cae en la casilla ' + k + '.'); }, n * 110 + 500 + k * 750); });
+        luego(function () { c.visitar(null); c.msg('Listo: las ' + n + ' casillas tienen valor. El tamaño (<code>length = ' + n + '</code>) no cambió.'); }, n * 110 + 500 + n * 750);
+      } else if (que === 'llaves') {
+        c.crear(d.v, true); c.msg('<code>' + d.t + '[] ' + nm + ' = {' + d.v.map(jfmt).map(esc).join(', ') + '};</code> las casillas nacen ya llenas: Java cuenta los valores y fija <code>length = ' + n + '</code>.');
+      } else if (que === 'lista') {
+        c.crear([], false); c.msg('<code>ArrayList&lt;' + d.t + '&gt; ' + nm + ' = new ArrayList&lt;&gt;();</code> empieza vacía: <code>size() = 0</code>.');
+        d.v.forEach(function (x, k) { luego(function () { c.agregar(x, true); c.msg('<code>' + nm + '.add(' + esc(jfmt(x)) + ');</code> la lista crece: <code>size() = ' + (k + 1) + '</code>.'); }, 700 + k * 750); }); luego(function () { c.visitar(null); }, 700 + n * 750);
+      } else if (que === 'for') {
+        if (c.vals.length !== n || c.vals.some(function (x, k) { return x !== d.v[k]; })) c.crear(d.v, false);
+        var L = D[key].fijo ? nm + '.length' : nm + '.size()', get = function (k) { return D[key].fijo ? nm + '[' + k + ']' : nm + '.get(' + k + ')'; };
+        c.msg('<code>for (int i = 0; i &lt; ' + L + '; i++)</code> visita cada casilla en orden.');
+        d.v.forEach(function (x, k) { luego(function () { c.visitar(k, true); c.msg('i = ' + k + ' → <code>' + get(k) + '</code> = ' + esc(jfmt(x))); }, 500 + k * 650); });
+        luego(function () { c.visitar(n, false); c.msg('i = ' + n + ': <code>i &lt; ' + L + '</code> es false y el ciclo termina.'); }, 500 + n * 650);
+      }
+    }
+    var estDibuja = function (v, i, raiz) {
+      var key = Object.keys(D).filter(function (k) { return D[k] === v; })[0], d = VAL[key], s = i < 0 ? 4 : i, c = estCas(raiz, key), n = d.v.length, fijo = v.fijo;
+      alto(); c.quitaPop();
+      if (s <= 2) { c.crear(fijo && s > 0 ? d.v.map(function () { return undefined; }) : [], false); c.msg(s === 0 ? '¿Cuántos datos habrá? Los botones de abajo animan la declaración.' : fijo ? 'Se conoce el tamaño: ' + n + ' casillas.' : 'No se sabe cuántos: la lista irá creciendo.'); return; }
+      if (s === 3) { anima(key, fijo ? 'vacio' : 'lista'); return; }
+      c.crear(d.v, false);
+      if (fijo) { c.fuera(n); c.msg('<code>' + d.n + '[' + n + '] = …;</code> → <code>ArrayIndexOutOfBoundsException: Index ' + n + ' out of bounds for length ' + n + '</code>'); }
+      else { c.agregar(d.extra, true); c.msg('<code>' + d.n + '.add(' + esc(jfmt(d.extra)) + ');</code> la lista crece a <code>size() = ' + (n + 1) + '</code>.'); }
+    };
+    C.ejDatos({ raiz: '#ej-estat', id: 'CIB2-U2-T04-estat', campo: 's', propuesta: 'cal', datos: D, dibujar: estDibuja });
   });
   C.pagina('CIB2-U2-T08', function () {
     function simula(n) {
