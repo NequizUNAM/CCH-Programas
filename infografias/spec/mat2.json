@@ -1,0 +1,2003 @@
+{
+  "proyecto": "Infografías de consulta rápida · CCH-Programas",
+  "version": "1.0",
+  "fecha": "2026-12-18",
+  "fuente": {
+    "repositorio": "NequizUNAM/CCH-Programas",
+    "commit": "62f63e0"
+  },
+  "nomenclatura": "{ASIG}-U{unidad}-{nn}-{slug}; nn = consecutivo del tema en la unidad (tema 1.1 → U1-01). Ejemplo: EST1-U1-02-representacion-tabular.",
+  "estados": [
+    "pendiente",
+    "en_curso",
+    "hecha"
+  ],
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "asignatura": "Matemáticas II",
+  "codigo": "MAT2",
+  "area": "Matemáticas",
+  "acento": "#1565C0",
+  "infografias": [
+    {
+      "id": "MAT2-U1-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U1-01-problemas-que-dan-lugar-a-ecuaciones-cuadraticas.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Ecuaciones cuadráticas",
+      "tema": "1.1",
+      "titulo": "Problemas que dan lugar a ecuaciones cuadráticas con una incógnita",
+      "pildora": "Matemáticas II · Unidad 1 · Tema 1.1",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ecuación cuadrática",
+          "formula_latex": "ax^2+bx+c=0,\\ a\\neq0",
+          "definicion": "La incógnita aparece al cuadrado y a ninguna potencia mayor."
+        },
+        {
+          "n": 2,
+          "concepto": "Incógnita",
+          "formula_latex": "x",
+          "definicion": "Cantidad que se pide en el problema."
+        },
+        {
+          "n": 3,
+          "concepto": "Constantes",
+          "formula_latex": "a,\\ b,\\ c",
+          "definicion": "Datos fijos de la situación."
+        },
+        {
+          "n": 4,
+          "concepto": "Modelo",
+          "formula_latex": "x(x+3)=40",
+          "definicion": "Relación del problema escrita como igualdad.",
+          "visual": "rectángulo de lados x y x+3"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u1-01-problemas-que-dan-lugar-a-ecuaciones-cuadraticas.html",
+        "codigo_interno_no_visible": "MAT2-U1-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Problemas que dan lugar a ecuaciones cuadráticas con una incógnita. Conceptos: Ecuación cuadrática, Incógnita, Constantes, Modelo.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U1-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U1-02-resolucion-de-ecuaciones-cuadraticas-por-transposicion.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Ecuaciones cuadráticas",
+      "tema": "1.2",
+      "titulo": "Resolución de ecuaciones cuadráticas por transposición de términos",
+      "pildora": "Matemáticas II · Unidad 1 · Tema 1.2",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Raíz cuadrada",
+          "formula_latex": "x^2=k\\ \\Rightarrow\\ x=\\pm\\sqrt{k},\\ k\\ge0",
+          "definicion": "Dos soluciones; si k < 0 no hay solución real."
+        },
+        {
+          "n": 2,
+          "concepto": "ax² = b",
+          "formula_latex": "x=\\pm\\sqrt{\\dfrac{b}{a}}",
+          "definicion": "Despejar x² y sacar raíz."
+        },
+        {
+          "n": 3,
+          "concepto": "a(x + b)² + c = d",
+          "formula_latex": "x=-b\\pm\\sqrt{\\dfrac{d-c}{a}}",
+          "definicion": "Aislar el binomio al cuadrado."
+        },
+        {
+          "n": 4,
+          "concepto": "(x + a)(x + b) = 0",
+          "formula_latex": "x=-a,\\quad x=-b",
+          "definicion": "Cada factor igualado a cero."
+        },
+        {
+          "n": 5,
+          "concepto": "Solución del problema",
+          "definicion": "El contexto descarta valores imposibles (negativos)."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u1-02-resolucion-de-ecuaciones-cuadraticas-por-transposicion.html",
+        "codigo_interno_no_visible": "MAT2-U1-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Resolución de ecuaciones cuadráticas por transposición de términos. Conceptos: Raíz cuadrada, ax² = b, a(x + b)² + c = d, (x + a)(x + b) = 0, Solución del problema.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U1-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U1-03-metodos-algebraicos-para-resolver-ecuaciones-cuadraticas.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Ecuaciones cuadráticas",
+      "tema": "1.3",
+      "titulo": "Métodos algebraicos para resolver ecuaciones cuadráticas",
+      "pildora": "Matemáticas II · Unidad 1 · Tema 1.3",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Producto cero",
+          "formula_latex": "PQ=0\\Rightarrow P=0\\ \\text{o}\\ Q=0",
+          "definicion": "Base de la factorización."
+        },
+        {
+          "n": 2,
+          "concepto": "Factorización",
+          "formula_latex": "x^2+7x+12=(x+3)(x+4)",
+          "definicion": "Dos números con producto c y suma b."
+        },
+        {
+          "n": 3,
+          "concepto": "Completar el TCP",
+          "formula_latex": "x^2+bx+\\left(\\dfrac{b}{2}\\right)^2=\\left(x+\\dfrac{b}{2}\\right)^2",
+          "definicion": "Sumar la mitad del coeficiente de x al cuadrado.",
+          "visual": "cuadrado completado con área"
+        },
+        {
+          "n": 4,
+          "concepto": "Fórmula general",
+          "formula_latex": "x=\\dfrac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+          "definicion": "Resuelve cualquier ecuación cuadrática."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u1-03-metodos-algebraicos-para-resolver-ecuaciones-cuadraticas.html",
+        "codigo_interno_no_visible": "MAT2-U1-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Métodos algebraicos para resolver ecuaciones cuadráticas. Conceptos: Producto cero, Factorización, Completar el TCP, Fórmula general.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U1-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U1-04-discriminante-y-naturaleza-de-las-soluciones.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Ecuaciones cuadráticas",
+      "tema": "1.4",
+      "titulo": "Discriminante y naturaleza de las soluciones",
+      "pildora": "Matemáticas II · Unidad 1 · Tema 1.4",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Discriminante",
+          "formula_latex": "D=b^2-4ac",
+          "definicion": "Decide cuántas soluciones reales hay."
+        },
+        {
+          "n": 2,
+          "concepto": "D > 0",
+          "definicion": "Dos soluciones reales y diferentes.",
+          "visual": "parábola que corta el eje x dos veces"
+        },
+        {
+          "n": 3,
+          "concepto": "D = 0",
+          "definicion": "Dos soluciones reales e iguales.",
+          "visual": "parábola tangente al eje x"
+        },
+        {
+          "n": 4,
+          "concepto": "D < 0",
+          "definicion": "No hay soluciones reales.",
+          "visual": "parábola sin cortar el eje x"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u1-04-discriminante-y-naturaleza-de-las-soluciones.html",
+        "codigo_interno_no_visible": "MAT2-U1-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Discriminante y naturaleza de las soluciones. Conceptos: Discriminante, D > 0, D = 0, D < 0.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U2-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U2-01-modelo-de-funcion-cuadratica.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones cuadráticas",
+      "tema": "2.1",
+      "titulo": "Modelo de función cuadrática",
+      "pildora": "Matemáticas II · Unidad 2 · Tema 2.1",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Función cuadrática",
+          "formula_latex": "f(x)=ax^2+bx+c,\\ a\\neq0",
+          "definicion": "Asigna a cada x un valor con término cuadrático."
+        },
+        {
+          "n": 2,
+          "concepto": "Variable independiente",
+          "formula_latex": "x",
+          "definicion": "Lo que se elige o transcurre."
+        },
+        {
+          "n": 3,
+          "concepto": "Modelo",
+          "formula_latex": "A(x)=x(20-x)",
+          "definicion": "Cantidad de interés escrita en términos de x.",
+          "visual": "rectángulo de perímetro fijo"
+        },
+        {
+          "n": 4,
+          "concepto": "Dominio del contexto",
+          "definicion": "Valores de x con sentido en la situación."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u2-01-modelo-de-funcion-cuadratica.html",
+        "codigo_interno_no_visible": "MAT2-U2-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Modelo de función cuadrática. Conceptos: Función cuadrática, Variable independiente, Modelo, Dominio del contexto.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U2-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U2-02-variacion-lineal-y-cuadratica.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones cuadráticas",
+      "tema": "2.2",
+      "titulo": "Variación lineal y cuadrática",
+      "pildora": "Matemáticas II · Unidad 2 · Tema 2.2",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Primeras diferencias",
+          "formula_latex": "\\Delta y=y_{k+1}-y_k",
+          "definicion": "Cambio entre valores consecutivos."
+        },
+        {
+          "n": 2,
+          "concepto": "Segundas diferencias",
+          "formula_latex": "\\Delta^2 y=\\Delta y_{k+1}-\\Delta y_k",
+          "definicion": "Cambio de las primeras diferencias."
+        },
+        {
+          "n": 3,
+          "concepto": "Variación lineal",
+          "formula_latex": "\\Delta y\\ \\text{constante}",
+          "definicion": "Primeras diferencias iguales.",
+          "visual": "tabla con Δy"
+        },
+        {
+          "n": 4,
+          "concepto": "Variación cuadrática",
+          "formula_latex": "\\Delta^2 y\\ \\text{constante}\\neq0",
+          "definicion": "Segundas diferencias iguales.",
+          "visual": "tabla con Δ²y"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u2-02-variacion-lineal-y-cuadratica.html",
+        "codigo_interno_no_visible": "MAT2-U2-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Variación lineal y cuadrática. Conceptos: Primeras diferencias, Segundas diferencias, Variación lineal, Variación cuadrática.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U2-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U2-03-definicion-de-funcion-cuadratica-y-elementos-de-su-grafica.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones cuadráticas",
+      "tema": "2.3",
+      "titulo": "Definición de función cuadrática y elementos de su gráfica",
+      "pildora": "Matemáticas II · Unidad 2 · Tema 2.3",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Parábola",
+          "definicion": "Gráfica de una función cuadrática.",
+          "visual": "parábola con elementos rotulados"
+        },
+        {
+          "n": 2,
+          "concepto": "Vértice",
+          "formula_latex": "V(h,k),\\quad h=-\\dfrac{b}{2a},\\ k=f(h)",
+          "definicion": "Punto mínimo o máximo."
+        },
+        {
+          "n": 3,
+          "concepto": "Eje de simetría",
+          "formula_latex": "x=h",
+          "definicion": "Recta vertical que pasa por el vértice."
+        },
+        {
+          "n": 4,
+          "concepto": "Concavidad",
+          "formula_latex": "a>0\\ \\cup,\\qquad a<0\\ \\cap",
+          "definicion": "Abre hacia arriba o hacia abajo."
+        },
+        {
+          "n": 5,
+          "concepto": "Ordenada al origen",
+          "formula_latex": "(0,c)",
+          "definicion": "Corte con el eje y."
+        },
+        {
+          "n": 6,
+          "concepto": "Representaciones",
+          "definicion": "Verbal, algebraica, tabular y gráfica."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u2-03-definicion-de-funcion-cuadratica-y-elementos-de-su-grafica.html",
+        "codigo_interno_no_visible": "MAT2-U2-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Definición de función cuadrática y elementos de su gráfica. Conceptos: Parábola, Vértice, Eje de simetría, Concavidad, Ordenada al origen, Representaciones.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U2-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U2-04-representacion-analitica-y-grafica-de-la-funcion-cuadratica.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones cuadráticas",
+      "tema": "2.4",
+      "titulo": "Representación analítica y gráfica de la función cuadrática",
+      "pildora": "Matemáticas II · Unidad 2 · Tema 2.4",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Forma general",
+          "formula_latex": "y=ax^2+bx+c",
+          "definicion": "c es la ordenada al origen."
+        },
+        {
+          "n": 2,
+          "concepto": "Forma estándar",
+          "formula_latex": "y=a(x-h)^2+k",
+          "definicion": "Muestra el vértice (h, k)."
+        },
+        {
+          "n": 3,
+          "concepto": "Parámetro a",
+          "definicion": "|a|>1 cierra; |a|<1 abre; a<0 refleja.",
+          "visual": "tres parábolas con distinto a"
+        },
+        {
+          "n": 4,
+          "concepto": "Parámetros h y k",
+          "definicion": "h traslada horizontal; k traslada vertical.",
+          "visual": "flechas de traslación"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u2-04-representacion-analitica-y-grafica-de-la-funcion-cuadratica.html",
+        "codigo_interno_no_visible": "MAT2-U2-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Representación analítica y gráfica de la función cuadrática. Conceptos: Forma general, Forma estándar, Parámetro a, Parámetros h y k.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U2-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U2-05-ceros-de-la-funcion-soluciones-reales-o-complejas.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones cuadráticas",
+      "tema": "2.5",
+      "titulo": "Ceros de la función. Soluciones reales o complejas",
+      "pildora": "Matemáticas II · Unidad 2 · Tema 2.5",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ceros",
+          "formula_latex": "f(x)=0",
+          "definicion": "Raíces de la función."
+        },
+        {
+          "n": 2,
+          "concepto": "Intersecciones",
+          "formula_latex": "(x_1,0),\\ (x_2,0)",
+          "definicion": "Cortes reales de la gráfica con el eje x.",
+          "visual": "parábola con dos cortes"
+        },
+        {
+          "n": 3,
+          "concepto": "Raíces complejas",
+          "formula_latex": "x=\\dfrac{-b\\pm i\\sqrt{-D}}{2a}",
+          "definicion": "Si D < 0, la gráfica no corta el eje x."
+        },
+        {
+          "n": 4,
+          "concepto": "Unidad imaginaria",
+          "formula_latex": "i=\\sqrt{-1}",
+          "definicion": "Permite escribir la raíz de un negativo."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u2-05-ceros-de-la-funcion-soluciones-reales-o-complejas.html",
+        "codigo_interno_no_visible": "MAT2-U2-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Ceros de la función. Soluciones reales o complejas. Conceptos: Ceros, Intersecciones, Raíces complejas, Unidad imaginaria.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U2-06",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U2-06-forma-estandar-de-la-funcion-cuadratica.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones cuadráticas",
+      "tema": "2.6",
+      "titulo": "Forma estándar de la función cuadrática",
+      "pildora": "Matemáticas II · Unidad 2 · Tema 2.6",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Forma estándar",
+          "formula_latex": "y=a(x-h)^2+k",
+          "definicion": "Vértice visible en (h, k)."
+        },
+        {
+          "n": 2,
+          "concepto": "Completar el cuadrado",
+          "formula_latex": "a\\left(x+\\dfrac{b}{2a}\\right)^2+c-\\dfrac{b^2}{4a}",
+          "definicion": "Paso de la forma general a la estándar."
+        },
+        {
+          "n": 3,
+          "concepto": "Vértice",
+          "formula_latex": "h=-\\dfrac{b}{2a},\\quad k=c-\\dfrac{b^2}{4a}",
+          "definicion": "Coordenadas a partir de a, b, c."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u2-06-forma-estandar-de-la-funcion-cuadratica.html",
+        "codigo_interno_no_visible": "MAT2-U2-T06"
+      },
+      "texto_alternativo": "Infografía de consulta: Forma estándar de la función cuadrática. Conceptos: Forma estándar, Completar el cuadrado, Vértice.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U2-07",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U2-07-aplicacion-de-funciones-cuadraticas.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones cuadráticas",
+      "tema": "2.7",
+      "titulo": "Aplicación de funciones cuadráticas",
+      "pildora": "Matemáticas II · Unidad 2 · Tema 2.7",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Optimizar",
+          "definicion": "Máximo o mínimo de una cantidad cuadrática.",
+          "visual": "parábola con vértice marcado"
+        },
+        {
+          "n": 2,
+          "concepto": "Dónde",
+          "formula_latex": "h=-\\dfrac{b}{2a}",
+          "definicion": "Valor de x que da el óptimo."
+        },
+        {
+          "n": 3,
+          "concepto": "Valor óptimo",
+          "formula_latex": "k=f(h)",
+          "definicion": "Máximo si a < 0, mínimo si a > 0."
+        },
+        {
+          "n": 4,
+          "concepto": "Lectura",
+          "definicion": "Responder con unidades del contexto."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u2-07-aplicacion-de-funciones-cuadraticas.html",
+        "codigo_interno_no_visible": "MAT2-U2-T07"
+      },
+      "texto_alternativo": "Infografía de consulta: Aplicación de funciones cuadráticas. Conceptos: Optimizar, Dónde, Valor óptimo, Lectura.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-01-historia-de-la-geometria.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.1",
+      "titulo": "Historia de la geometría",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.1",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Egipto y Babilonia",
+          "definicion": "Geometría práctica: medir terrenos y construir."
+        },
+        {
+          "n": 2,
+          "concepto": "Tales y Pitágoras",
+          "definicion": "Primeras demostraciones (siglo VI a. n. e.)."
+        },
+        {
+          "n": 3,
+          "concepto": "Euclides",
+          "definicion": "Los Elementos (c. 300 a. n. e.), 13 libros."
+        },
+        {
+          "n": 4,
+          "concepto": "Método axiomático",
+          "definicion": "Definiciones, postulados y nociones comunes demuestran teoremas.",
+          "visual": "línea del tiempo"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-01-historia-de-la-geometria.html",
+        "codigo_interno_no_visible": "MAT2-U3-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Historia de la geometría. Conceptos: Egipto y Babilonia, Tales y Pitágoras, Euclides, Método axiomático.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-02-elementos-basicos-de-geometria-plana.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.2",
+      "titulo": "Elementos básicos de geometría plana",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.2",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Punto",
+          "formula_latex": "A",
+          "definicion": "Posición sin dimensión."
+        },
+        {
+          "n": 2,
+          "concepto": "Recta",
+          "formula_latex": "\\overleftrightarrow{AB}",
+          "definicion": "Línea sin extremos en ambos sentidos."
+        },
+        {
+          "n": 3,
+          "concepto": "Segmento",
+          "formula_latex": "\\overline{AB}",
+          "definicion": "Parte de la recta entre dos puntos."
+        },
+        {
+          "n": 4,
+          "concepto": "Semirrecta",
+          "formula_latex": "\\overrightarrow{AB}",
+          "definicion": "Tiene origen y se prolonga en un sentido."
+        },
+        {
+          "n": 5,
+          "concepto": "Ángulo",
+          "formula_latex": "\\angle ABC",
+          "definicion": "Dos semirrectas con origen común (vértice)."
+        },
+        {
+          "n": 6,
+          "concepto": "Intersección",
+          "definicion": "Punto común de dos líneas.",
+          "visual": "rectas secantes, perpendiculares, paralelas"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-02-elementos-basicos-de-geometria-plana.html",
+        "codigo_interno_no_visible": "MAT2-U3-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Elementos básicos de geometría plana. Conceptos: Punto, Recta, Segmento, Semirrecta, Ángulo, Intersección.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-03-construcciones-con-regla-y-compas.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.3",
+      "titulo": "Construcciones con regla y compás",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.3",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Regla y compás",
+          "definicion": "La regla traza rectas; el compás, circunferencias."
+        },
+        {
+          "n": 2,
+          "concepto": "Mediatriz",
+          "definicion": "Perpendicular por el punto medio de un segmento.",
+          "visual": "segmento con arcos y mediatriz"
+        },
+        {
+          "n": 3,
+          "concepto": "Bisectriz",
+          "definicion": "Divide un ángulo en dos congruentes.",
+          "visual": "ángulo con bisectriz"
+        },
+        {
+          "n": 4,
+          "concepto": "Perpendicular",
+          "formula_latex": "\\perp",
+          "definicion": "Recta a 90° por un punto dado."
+        },
+        {
+          "n": 5,
+          "concepto": "Paralela",
+          "formula_latex": "\\parallel",
+          "definicion": "Recta por un punto externo que no corta a la dada."
+        },
+        {
+          "n": 6,
+          "concepto": "Congruencias",
+          "definicion": "Copiar segmentos y ángulos con el compás."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-03-construcciones-con-regla-y-compas.html",
+        "codigo_interno_no_visible": "MAT2-U3-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Construcciones con regla y compás. Conceptos: Regla y compás, Mediatriz, Bisectriz, Perpendicular, Paralela, Congruencias.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-04-angulos-clasificacion.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.4",
+      "titulo": "Ángulos: clasificación",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.4",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Por su medida",
+          "definicion": "Agudo < 90°, recto = 90°, obtuso > 90°, llano = 180°.",
+          "visual": "cuatro ángulos"
+        },
+        {
+          "n": 2,
+          "concepto": "Adyacentes",
+          "formula_latex": "\\alpha+\\beta=180^\\circ",
+          "definicion": "Comparten vértice y un lado; lados no comunes opuestos."
+        },
+        {
+          "n": 3,
+          "concepto": "Complementarios",
+          "formula_latex": "\\alpha+\\beta=90^\\circ",
+          "definicion": "Suman un ángulo recto."
+        },
+        {
+          "n": 4,
+          "concepto": "Suplementarios",
+          "formula_latex": "\\alpha+\\beta=180^\\circ",
+          "definicion": "Suman un ángulo llano."
+        },
+        {
+          "n": 5,
+          "concepto": "Opuestos por el vértice",
+          "formula_latex": "\\alpha=\\beta",
+          "definicion": "Sus lados son prolongación uno del otro."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-04-angulos-clasificacion.html",
+        "codigo_interno_no_visible": "MAT2-U3-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Ángulos: clasificación. Conceptos: Por su medida, Adyacentes, Complementarios, Suplementarios, Opuestos por el vértice.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-05-angulos-entre-rectas-paralelas-cortadas-por-una-transversal.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.5",
+      "titulo": "Ángulos entre rectas paralelas cortadas por una transversal",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.5",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Transversal",
+          "definicion": "Recta que corta a dos rectas y forma 8 ángulos.",
+          "visual": "paralelas con transversal y ángulos 1–8"
+        },
+        {
+          "n": 2,
+          "concepto": "Correspondientes",
+          "formula_latex": "\\angle1=\\angle5",
+          "definicion": "Misma posición en cada cruce."
+        },
+        {
+          "n": 3,
+          "concepto": "Alternos",
+          "formula_latex": "\\angle3=\\angle5,\\quad \\angle1=\\angle7",
+          "definicion": "Lados opuestos de la transversal."
+        },
+        {
+          "n": 4,
+          "concepto": "Colaterales",
+          "formula_latex": "\\angle3+\\angle6=180^\\circ",
+          "definicion": "Mismo lado de la transversal; suman 180°."
+        },
+        {
+          "n": 5,
+          "concepto": "Teorema y su inverso",
+          "definicion": "Paralelas ⇔ alternos iguales."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-05-angulos-entre-rectas-paralelas-cortadas-por-una-transversal.html",
+        "codigo_interno_no_visible": "MAT2-U3-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Ángulos entre rectas paralelas cortadas por una transversal. Conceptos: Transversal, Correspondientes, Alternos, Colaterales, Teorema y su inverso.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-06",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-06-clasificacion-de-los-triangulos.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.6",
+      "titulo": "Clasificación de los triángulos",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.6",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Equilátero",
+          "definicion": "Tres lados iguales.",
+          "visual": "triángulo con marcas"
+        },
+        {
+          "n": 2,
+          "concepto": "Isósceles",
+          "definicion": "Al menos dos lados iguales."
+        },
+        {
+          "n": 3,
+          "concepto": "Escaleno",
+          "definicion": "Tres lados distintos."
+        },
+        {
+          "n": 4,
+          "concepto": "Acutángulo",
+          "formula_latex": "c^2<a^2+b^2",
+          "definicion": "Tres ángulos agudos."
+        },
+        {
+          "n": 5,
+          "concepto": "Rectángulo",
+          "formula_latex": "c^2=a^2+b^2",
+          "definicion": "Un ángulo recto."
+        },
+        {
+          "n": 6,
+          "concepto": "Obtusángulo",
+          "formula_latex": "c^2>a^2+b^2",
+          "definicion": "Un ángulo obtuso."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-06-clasificacion-de-los-triangulos.html",
+        "codigo_interno_no_visible": "MAT2-U3-T06"
+      },
+      "texto_alternativo": "Infografía de consulta: Clasificación de los triángulos. Conceptos: Equilátero, Isósceles, Escaleno, Acutángulo, Rectángulo, Obtusángulo.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-07",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-07-desigualdad-del-triangulo.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.7",
+      "titulo": "Desigualdad del triángulo",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.7",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Desigualdad del triángulo",
+          "formula_latex": "a+b>c",
+          "definicion": "Dos lados suman más que el tercero.",
+          "visual": "tres segmentos que cierran o no"
+        },
+        {
+          "n": 2,
+          "concepto": "Rango del tercer lado",
+          "formula_latex": "|a-b|<c<a+b",
+          "definicion": "Límites para construir el triángulo."
+        },
+        {
+          "n": 3,
+          "concepto": "Recíproco",
+          "definicion": "Si se cumplen las tres desigualdades, se construye."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-07-desigualdad-del-triangulo.html",
+        "codigo_interno_no_visible": "MAT2-U3-T07"
+      },
+      "texto_alternativo": "Infografía de consulta: Desigualdad del triángulo. Conceptos: Desigualdad del triángulo, Rango del tercer lado, Recíproco.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-08",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-08-propiedades-del-triangulo.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.8",
+      "titulo": "Propiedades del triángulo",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.8",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ángulos interiores",
+          "formula_latex": "\\angle A+\\angle B+\\angle C=180^\\circ",
+          "definicion": "Se prueba con una paralela por un vértice.",
+          "visual": "triángulo con paralela"
+        },
+        {
+          "n": 2,
+          "concepto": "Ángulo exterior",
+          "formula_latex": "\\angle e=\\angle A+\\angle B",
+          "definicion": "Igual a la suma de los interiores no adyacentes."
+        },
+        {
+          "n": 3,
+          "concepto": "Ángulos exteriores",
+          "formula_latex": "\\sum e=360^\\circ",
+          "definicion": "Uno por vértice."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-08-propiedades-del-triangulo.html",
+        "codigo_interno_no_visible": "MAT2-U3-T08"
+      },
+      "texto_alternativo": "Infografía de consulta: Propiedades del triángulo. Conceptos: Ángulos interiores, Ángulo exterior, Ángulos exteriores.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-09",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-09-rectas-notables-del-triangulo.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.9",
+      "titulo": "Rectas notables del triángulo",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.9",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Mediatriz → circuncentro",
+          "definicion": "Centro de la circunferencia circunscrita.",
+          "visual": "triángulo con circunferencia exterior"
+        },
+        {
+          "n": 2,
+          "concepto": "Mediana → baricentro",
+          "definicion": "Centro de gravedad; divide cada mediana 2 : 1."
+        },
+        {
+          "n": 3,
+          "concepto": "Bisectriz → incentro",
+          "definicion": "Centro de la circunferencia inscrita."
+        },
+        {
+          "n": 4,
+          "concepto": "Altura → ortocentro",
+          "definicion": "Cruce de las tres alturas."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-09-rectas-notables-del-triangulo.html",
+        "codigo_interno_no_visible": "MAT2-U3-T09"
+      },
+      "texto_alternativo": "Infografía de consulta: Rectas notables del triángulo. Conceptos: Mediatriz → circuncentro, Mediana → baricentro, Bisectriz → incentro, Altura → ortocentro.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-10",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-10-poligonos.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.10",
+      "titulo": "Polígonos",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.10",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Polígono",
+          "definicion": "Figura cerrada de segmentos que solo se tocan en extremos."
+        },
+        {
+          "n": 2,
+          "concepto": "Regular e irregular",
+          "definicion": "Regular: lados y ángulos iguales."
+        },
+        {
+          "n": 3,
+          "concepto": "Convexo y cóncavo",
+          "definicion": "Cóncavo: algún ángulo interior mayor que 180°."
+        },
+        {
+          "n": 4,
+          "concepto": "Ángulos interiores",
+          "formula_latex": "S_i=(n-2)\\,180^\\circ",
+          "definicion": "n − 2 triángulos desde un vértice.",
+          "visual": "hexágono triangulado"
+        },
+        {
+          "n": 5,
+          "concepto": "Diagonales",
+          "formula_latex": "\\dfrac{n(n-3)}{2}",
+          "definicion": "Total de diagonales."
+        },
+        {
+          "n": 6,
+          "concepto": "Fórmula de Herón",
+          "formula_latex": "A=\\sqrt{s(s-a)(s-b)(s-c)},\\ s=\\dfrac{a+b+c}{2}",
+          "definicion": "Área de un triángulo con sus tres lados."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-10-poligonos.html",
+        "codigo_interno_no_visible": "MAT2-U3-T10"
+      },
+      "texto_alternativo": "Infografía de consulta: Polígonos. Conceptos: Polígono, Regular e irregular, Convexo y cóncavo, Ángulos interiores, Diagonales, Fórmula de Herón.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U3-11",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U3-11-circulo-y-circunferencia.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Elementos básicos de geometría plana",
+      "tema": "3.11",
+      "titulo": "Círculo y circunferencia",
+      "pildora": "Matemáticas II · Unidad 3 · Tema 3.11",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Circunferencia",
+          "definicion": "Puntos a la misma distancia r del centro."
+        },
+        {
+          "n": 2,
+          "concepto": "Círculo",
+          "definicion": "Región que encierra la circunferencia."
+        },
+        {
+          "n": 3,
+          "concepto": "Elementos",
+          "definicion": "Radio, cuerda, diámetro, arco, secante, tangente.",
+          "visual": "circunferencia con elementos rotulados"
+        },
+        {
+          "n": 4,
+          "concepto": "Centro",
+          "definicion": "Cruce de las mediatrices de dos cuerdas."
+        },
+        {
+          "n": 5,
+          "concepto": "Perímetro",
+          "formula_latex": "P=\\pi d=2\\pi r",
+          "definicion": "π ≈ 3.1416 es la razón longitud/diámetro."
+        },
+        {
+          "n": 6,
+          "concepto": "Área",
+          "formula_latex": "A=\\pi r^2",
+          "definicion": "Sectores acomodados forman un paralelogramo."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u3-11-circulo-y-circunferencia.html",
+        "codigo_interno_no_visible": "MAT2-U3-T11"
+      },
+      "texto_alternativo": "Infografía de consulta: Círculo y circunferencia. Conceptos: Circunferencia, Círculo, Elementos, Centro, Perímetro, Área.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-01-congruencia-de-triangulos.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.1",
+      "titulo": "Congruencia de triángulos",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.1",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Congruencia",
+          "formula_latex": "\\triangle ABC\\cong\\triangle DEF",
+          "definicion": "Misma forma y tamaño.",
+          "visual": "dos triángulos iguales"
+        },
+        {
+          "n": 2,
+          "concepto": "Movimientos rígidos",
+          "definicion": "Traslación, rotación y reflexión."
+        },
+        {
+          "n": 3,
+          "concepto": "Correspondencia",
+          "definicion": "El orden de las letras empareja vértices."
+        },
+        {
+          "n": 4,
+          "concepto": "Segmentos congruentes",
+          "formula_latex": "\\overline{AB}\\cong\\overline{DE}",
+          "definicion": "Misma longitud."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-01-congruencia-de-triangulos.html",
+        "codigo_interno_no_visible": "MAT2-U4-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Congruencia de triángulos. Conceptos: Congruencia, Movimientos rígidos, Correspondencia, Segmentos congruentes.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-02-criterios-de-congruencia-de-triangulos.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.2",
+      "titulo": "Criterios de congruencia de triángulos",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.2",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "LAL",
+          "definicion": "Dos lados y el ángulo comprendido iguales.",
+          "visual": "triángulo con marcas LAL"
+        },
+        {
+          "n": 2,
+          "concepto": "LLL",
+          "definicion": "Los tres lados iguales."
+        },
+        {
+          "n": 3,
+          "concepto": "ALA",
+          "definicion": "Un lado y sus dos ángulos adyacentes iguales."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-02-criterios-de-congruencia-de-triangulos.html",
+        "codigo_interno_no_visible": "MAT2-U4-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Criterios de congruencia de triángulos. Conceptos: LAL, LLL, ALA.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-03-construcciones-geometricas-y-triangulo-isosceles.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.3",
+      "titulo": "Construcciones geométricas y triángulo isósceles",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.3",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Bisectriz",
+          "definicion": "Su construcción se justifica por LLL."
+        },
+        {
+          "n": 2,
+          "concepto": "Mediatriz",
+          "definicion": "Su construcción se justifica por LLL y LAL."
+        },
+        {
+          "n": 3,
+          "concepto": "Teorema del isósceles",
+          "definicion": "Los ángulos de la base son iguales.",
+          "visual": "triángulo isósceles con altura"
+        },
+        {
+          "n": 4,
+          "concepto": "Recíproco",
+          "definicion": "Dos ángulos iguales ⇒ lados opuestos iguales."
+        },
+        {
+          "n": 5,
+          "concepto": "Altura del isósceles",
+          "definicion": "También es mediana, mediatriz y bisectriz."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-03-construcciones-geometricas-y-triangulo-isosceles.html",
+        "codigo_interno_no_visible": "MAT2-U4-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Construcciones geométricas y triángulo isósceles. Conceptos: Bisectriz, Mediatriz, Teorema del isósceles, Recíproco, Altura del isósceles.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-04-problemas-que-involucran-congruencia-de-triangulos.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.4",
+      "titulo": "Problemas que involucran congruencia de triángulos",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.4",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "1. Identificar",
+          "definicion": "Dos triángulos con lo que se busca."
+        },
+        {
+          "n": 2,
+          "concepto": "2. Igualdades",
+          "definicion": "Datos, lados comunes, opuestos por el vértice, paralelas."
+        },
+        {
+          "n": 3,
+          "concepto": "3. Criterio",
+          "definicion": "Aplicar LAL, LLL o ALA."
+        },
+        {
+          "n": 4,
+          "concepto": "4. Concluir",
+          "definicion": "Partes correspondientes son iguales."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-04-problemas-que-involucran-congruencia-de-triangulos.html",
+        "codigo_interno_no_visible": "MAT2-U4-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Problemas que involucran congruencia de triángulos. Conceptos: 1. Identificar, 2. Igualdades, 3. Criterio, 4. Concluir.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-05-semejanza.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.5",
+      "titulo": "Semejanza",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.5",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Semejanza",
+          "formula_latex": "\\triangle ABC\\sim\\triangle A'B'C'",
+          "definicion": "Misma forma, distinto tamaño.",
+          "visual": "figura y su ampliación"
+        },
+        {
+          "n": 2,
+          "concepto": "Ángulos",
+          "definicion": "Correspondientes iguales."
+        },
+        {
+          "n": 3,
+          "concepto": "Razón de semejanza",
+          "formula_latex": "k=\\dfrac{a'}{a}=\\dfrac{b'}{b}=\\dfrac{c'}{c}",
+          "definicion": "Lados correspondientes proporcionales."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-05-semejanza.html",
+        "codigo_interno_no_visible": "MAT2-U4-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Semejanza. Conceptos: Semejanza, Ángulos, Razón de semejanza.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-06",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-06-semejanza-de-triangulos.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.6",
+      "titulo": "Semejanza de triángulos",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.6",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Triángulos semejantes",
+          "definicion": "Ángulos iguales y lados proporcionales."
+        },
+        {
+          "n": 2,
+          "concepto": "Lados correspondientes",
+          "definicion": "Opuestos a ángulos iguales.",
+          "visual": "dos triángulos con colores por pareja"
+        },
+        {
+          "n": 3,
+          "concepto": "Razón",
+          "formula_latex": "k=\\dfrac{a'}{a}",
+          "definicion": "Factor de ampliación o reducción."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-06-semejanza-de-triangulos.html",
+        "codigo_interno_no_visible": "MAT2-U4-T06"
+      },
+      "texto_alternativo": "Infografía de consulta: Semejanza de triángulos. Conceptos: Triángulos semejantes, Lados correspondientes, Razón.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-07",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-07-criterios-de-semejanza-de-triangulos.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.7",
+      "titulo": "Criterios de semejanza de triángulos",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.7",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "AA",
+          "definicion": "Dos ángulos iguales."
+        },
+        {
+          "n": 2,
+          "concepto": "LAL",
+          "formula_latex": "\\dfrac{a'}{a}=\\dfrac{b'}{b},\\ \\angle C'=\\angle C",
+          "definicion": "Dos lados proporcionales y ángulo comprendido igual."
+        },
+        {
+          "n": 3,
+          "concepto": "LLL",
+          "formula_latex": "\\dfrac{a'}{a}=\\dfrac{b'}{b}=\\dfrac{c'}{c}",
+          "definicion": "Tres lados proporcionales."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-07-criterios-de-semejanza-de-triangulos.html",
+        "codigo_interno_no_visible": "MAT2-U4-T07"
+      },
+      "texto_alternativo": "Infografía de consulta: Criterios de semejanza de triángulos. Conceptos: AA, LAL, LLL.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-08",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-08-razon-entre-perimetros-y-entre-areas-de-triangulos.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.8",
+      "titulo": "Razón entre perímetros y entre áreas de triángulos semejantes",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.8",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Razón de semejanza",
+          "formula_latex": "k",
+          "definicion": "Factor que multiplica cada lado."
+        },
+        {
+          "n": 2,
+          "concepto": "Perímetros",
+          "formula_latex": "P'=kP",
+          "definicion": "Crecen en la misma razón k."
+        },
+        {
+          "n": 3,
+          "concepto": "Áreas",
+          "formula_latex": "A'=k^2A",
+          "definicion": "Crecen con el cuadrado de k.",
+          "visual": "triángulo y ampliación ×2 con 4 copias"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-08-razon-entre-perimetros-y-entre-areas-de-triangulos.html",
+        "codigo_interno_no_visible": "MAT2-U4-T08"
+      },
+      "texto_alternativo": "Infografía de consulta: Razón entre perímetros y entre áreas de triángulos semejantes. Conceptos: Razón de semejanza, Perímetros, Áreas.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-09",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-09-problemas-de-aplicacion-que-involucran-semejanza.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.9",
+      "titulo": "Problemas de aplicación que involucran semejanza de triángulos",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.9",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Sombras",
+          "formula_latex": "\\dfrac{h}{s}=\\dfrac{h'}{s'}",
+          "definicion": "Alturas proporcionales a sus sombras.",
+          "visual": "poste y persona con sombras"
+        },
+        {
+          "n": 2,
+          "concepto": "Espejo",
+          "definicion": "Ángulo de incidencia igual al de reflexión."
+        },
+        {
+          "n": 3,
+          "concepto": "Escala",
+          "definicion": "Distancias reales desde un plano o mapa."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-09-problemas-de-aplicacion-que-involucran-semejanza.html",
+        "codigo_interno_no_visible": "MAT2-U4-T09"
+      },
+      "texto_alternativo": "Infografía de consulta: Problemas de aplicación que involucran semejanza de triángulos. Conceptos: Sombras, Espejo, Escala.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-10",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-10-teorema-de-tales.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.10",
+      "titulo": "Teorema de Tales",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.10",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Teorema de Tales",
+          "formula_latex": "\\dfrac{AD}{DB}=\\dfrac{AE}{EC}",
+          "definicion": "Paralelas cortan segmentos proporcionales.",
+          "visual": "triángulo con paralela DE"
+        },
+        {
+          "n": 2,
+          "concepto": "Triángulos en posición de Tales",
+          "formula_latex": "\\triangle ADE\\sim\\triangle ABC",
+          "definicion": "Se justifica por AA."
+        },
+        {
+          "n": 3,
+          "concepto": "Recíproco",
+          "definicion": "Partes proporcionales ⇒ rectas paralelas."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-10-teorema-de-tales.html",
+        "codigo_interno_no_visible": "MAT2-U4-T10"
+      },
+      "texto_alternativo": "Infografía de consulta: Teorema de Tales. Conceptos: Teorema de Tales, Triángulos en posición de Tales, Recíproco.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-11",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-11-teorema-de-pitagoras-y-su-reciproco.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.11",
+      "titulo": "Teorema de Pitágoras y su recíproco",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.11",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Teorema de Pitágoras",
+          "formula_latex": "c^2=a^2+b^2",
+          "definicion": "Hipotenusa al cuadrado = suma de catetos al cuadrado.",
+          "visual": "triángulo rectángulo con cuadrados"
+        },
+        {
+          "n": 2,
+          "concepto": "Cateto",
+          "formula_latex": "a=\\sqrt{c^2-b^2}",
+          "definicion": "Despeje de un cateto."
+        },
+        {
+          "n": 3,
+          "concepto": "Recíproco",
+          "formula_latex": "c^2=a^2+b^2\\Rightarrow\\angle C=90^\\circ",
+          "definicion": "Comprueba si un triángulo es rectángulo."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-11-teorema-de-pitagoras-y-su-reciproco.html",
+        "codigo_interno_no_visible": "MAT2-U4-T11"
+      },
+      "texto_alternativo": "Infografía de consulta: Teorema de Pitágoras y su recíproco. Conceptos: Teorema de Pitágoras, Cateto, Recíproco.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT2-U4-12",
+      "estado": "pendiente",
+      "archivo": "infografias/mat2/MAT2-U4-12-problemas-de-longitudes-y-areas-congruencia-semejanza-tales.html",
+      "asignatura": "Matemáticas II",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
+      "tema": "4.12",
+      "titulo": "Problemas de longitudes y áreas (congruencia, semejanza, Tales, Pitágoras)",
+      "pildora": "Matemáticas II · Unidad 4 · Tema 4.12",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Pitágoras",
+          "definicion": "Ángulo recto y dos lados conocidos."
+        },
+        {
+          "n": 2,
+          "concepto": "Tales y semejanza",
+          "definicion": "Paralelas, sombras o figuras a escala."
+        },
+        {
+          "n": 3,
+          "concepto": "Congruencia",
+          "definicion": "Figuras del mismo tamaño."
+        },
+        {
+          "n": 4,
+          "concepto": "Teorema de la altura",
+          "formula_latex": "h^2=mn",
+          "definicion": "Altura sobre la hipotenusa y sus dos segmentos.",
+          "visual": "triángulo rectángulo con altura"
+        },
+        {
+          "n": 5,
+          "concepto": "Áreas ampliadas",
+          "formula_latex": "A'=k^2A",
+          "definicion": "Razón de áreas de figuras semejantes."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat2/u4-12-problemas-de-longitudes-y-areas-congruencia-semejanza-tales.html",
+        "codigo_interno_no_visible": "MAT2-U4-T12"
+      },
+      "texto_alternativo": "Infografía de consulta: Problemas de longitudes y áreas (congruencia, semejanza, Tales, Pitágoras). Conceptos: Pitágoras, Tales y semejanza, Congruencia, Teorema de la altura, Áreas ampliadas.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    }
+  ]
+}

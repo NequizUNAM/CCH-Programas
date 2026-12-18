@@ -1,0 +1,117 @@
+{
+  "proyecto": "Infografías de consulta rápida · CCH-Programas",
+  "version": "1.0",
+  "fecha": "2026-12-18",
+  "fuente": {
+    "repositorio": "NequizUNAM/CCH-Programas",
+    "commit": "62f63e0"
+  },
+  "nomenclatura": "{ASIG}-U{unidad}-{nn}-{slug}; nn = consecutivo del tema en la unidad (tema 1.1 → U1-01). Ejemplo: EST1-U1-02-representacion-tabular.",
+  "estados": [
+    "pendiente",
+    "en_curso",
+    "hecha"
+  ],
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "sistema_diseno": {
+    "lienzo": {
+      "ancho_px": 1920,
+      "alto_px": 1080,
+      "proporcion": "16:9",
+      "fondo": "#FFFFFF",
+      "margen_px": 64
+    },
+    "paleta": {
+      "azul_unam": "#002663",
+      "oro": "#C9A227",
+      "texto": "#1E293B",
+      "texto_secundario": "#475569",
+      "borde": "#E2E8F0",
+      "formula_fondo": "#E8F1FA",
+      "formula_borde": "#90CAF9",
+      "codigo_fondo": "#F8FAFC",
+      "codigo_borde": "#CBD5E1",
+      "acento_por_area": {
+        "mat": {
+          "area": "Matemáticas",
+          "acento": "#1565C0",
+          "pastel": "#E8F1FA",
+          "borde_pastel": "#90CAF9"
+        },
+        "est": {
+          "area": "Estadística",
+          "acento": "#1B7A3E",
+          "pastel": "#E8F6EF",
+          "borde_pastel": "#82E0AA"
+        },
+        "cib": {
+          "area": "Cibernética",
+          "acento": "#7B3FA0",
+          "pastel": "#F3E8FF",
+          "borde_pastel": "#C39BD3"
+        }
+      },
+      "variables": {
+        "x": "#1565C0",
+        "y": "#2E7D32",
+        "parametros": "#EF6C00",
+        "solucion": "#880E4F",
+        "restricciones": "#C62828"
+      }
+    },
+    "tipografia": {
+      "titulo": "Montserrat 800, 64 px, azul UNAM",
+      "subtitulo": "Source Sans 3 600, 28 px, texto secundario",
+      "concepto": "Montserrat 700, 30 px, color de acento",
+      "definicion": "Source Sans 3 400, 24 px, máx. 2 líneas",
+      "formula": "KaTeX en modo display, 32–40 px",
+      "codigo": "JetBrains Mono 22 px",
+      "pie": "Source Sans 3 400, 16 px"
+    },
+    "estructura": [
+      "Encabezado (alto 200 px): píldora con «Asignatura · Unidad n · Tema n.n» en color de acento; título del tema; subtítulo (título de la unidad); filete oro de 6 px debajo.",
+      "Cuerpo: tarjetas de consulta numeradas (1, 2, 3…) con el layout indicado en cada infografía.",
+      "Cada tarjeta: insignia circular con su número (acento), nombre del concepto, caja de fórmula (o de código) y definición breve debajo; mini visual opcional si 'visual' no está vacío.",
+      "Pie (alto 48 px): «Autor: Pedro Nequiz · 2026 · CCH Plantel Oriente · Programa de Estudios 2024»."
+    ],
+    "tarjeta": {
+      "fondo": "#FFFFFF",
+      "radio_px": 20,
+      "borde": "1px #E2E8F0 + borde superior de 6 px color de acento",
+      "sombra": "0 10px 25px rgba(15,23,42,.08)",
+      "padding_px": 28
+    },
+    "reglas": [
+      "Copiar textos, fórmulas y código tal cual del JSON; no reescribir, resumir ni agregar conceptos.",
+      "Fracciones siempre apiladas con \\dfrac; nunca a/b.",
+      "Nunca mostrar claves internas (EST1-U1-T02, EST1-U1-01): solo la numeración n.n y el título.",
+      "Si una tarjeta no trae fórmula, la definición ocupa el lugar de la caja.",
+      "Visuales: SVG plano y sencillo (sin fotos, 3D ni degradados fuertes); solo si 'visual' trae texto.",
+      "Contraste mínimo 4.5:1; fondo blanco."
+    ],
+    "salida": {
+      "formato": "Un HTML por infografía, autocontenido, 1920×1080, con <meta name=\"robots\" content=\"noindex, nofollow\">",
+      "cdn": [
+        "KaTeX 0.16.9 (css + js + auto-render)",
+        "Google Fonts: Montserrat, Source Sans 3, JetBrains Mono"
+      ],
+      "exportar": [
+        "PNG 1920×1080",
+        "PDF de una página 1920×1080 con fondo"
+      ],
+      "nota": "Los generadores de imagen deforman texto y fórmulas: construir en HTML/SVG y exportar."
+    }
+  },
+  "qa_checklist": [
+    "Lienzo 1920×1080 sin desborde ni scroll",
+    "Fondo blanco y acento del área correcto",
+    "Encabezado: píldora, título, subtítulo y filete oro",
+    "Todas las tarjetas del JSON, en orden y numeradas",
+    "Textos idénticos al JSON",
+    "Fórmulas KaTeX sin errores; fracciones apiladas",
+    "Sin claves internas visibles",
+    "Pie «Autor: Pedro Nequiz · 2026»",
+    "Meta noindex",
+    "Exportada a PNG y PDF"
+  ]
+}

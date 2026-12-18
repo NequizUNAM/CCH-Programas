@@ -1,0 +1,588 @@
+{
+  "proyecto": "Infografías de consulta rápida · CCH-Programas",
+  "version": "1.0",
+  "fecha": "2026-12-18",
+  "fuente": {
+    "repositorio": "NequizUNAM/CCH-Programas",
+    "commit": "62f63e0"
+  },
+  "nomenclatura": "{ASIG}-U{unidad}-{nn}-{slug}; nn = consecutivo del tema en la unidad (tema 1.1 → U1-01). Ejemplo: EST1-U1-02-representacion-tabular.",
+  "estados": [
+    "pendiente",
+    "en_curso",
+    "hecha"
+  ],
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "asignatura": "Estadística y Probabilidad II",
+  "codigo": "EST2",
+  "area": "Estadística",
+  "acento": "#1B7A3E",
+  "infografias": [
+    {
+      "id": "EST2-U1-01",
+      "estado": "pendiente",
+      "archivo": "infografias/est2/EST2-U1-01-variables-aleatorias-discretas-y-sus-distribuciones.html",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "acento": "#1B7A3E",
+      "pastel": "#E8F6EF",
+      "unidad": 1,
+      "unidad_titulo": "Modelos de probabilidad y sus aplicaciones",
+      "tema": "1.1",
+      "titulo": "Variables aleatorias discretas y sus distribuciones de probabilidad",
+      "pildora": "Estadística y Probabilidad II · Unidad 1 · Tema 1.1",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Variable aleatoria",
+          "formula_latex": "X",
+          "definicion": "Asigna un número a cada resultado."
+        },
+        {
+          "n": 2,
+          "concepto": "FDP",
+          "formula_latex": "P(X=x),\\quad \\sum P(X=x)=1",
+          "definicion": "Probabilidad de cada valor.",
+          "visual": "barras de FDP"
+        },
+        {
+          "n": 3,
+          "concepto": "Acumulada",
+          "formula_latex": "F(x)=P(X\\le x)",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Esperanza",
+          "formula_latex": "\\mu=E(X)=\\sum x\\,P(x)",
+          "definicion": "Valor promedio a la larga."
+        },
+        {
+          "n": 5,
+          "concepto": "Varianza",
+          "formula_latex": "\\sigma^2=\\sum (x-\\mu)^2P(x)",
+          "definicion": ""
+        },
+        {
+          "n": 6,
+          "concepto": "Desviación estándar",
+          "formula_latex": "\\sigma=\\sqrt{\\sigma^2}",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/u1-01-variables-aleatorias-discretas-y-sus-distribuciones.html",
+        "codigo_interno_no_visible": "EST2-U1-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Variables aleatorias discretas y sus distribuciones de probabilidad. Conceptos: Variable aleatoria, FDP, Acumulada, Esperanza, Varianza, Desviación estándar.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "EST2-U1-02",
+      "estado": "pendiente",
+      "archivo": "infografias/est2/EST2-U1-02-distribucion-binomial.html",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "acento": "#1B7A3E",
+      "pastel": "#E8F6EF",
+      "unidad": 1,
+      "unidad_titulo": "Modelos de probabilidad y sus aplicaciones",
+      "tema": "1.2",
+      "titulo": "Distribución binomial",
+      "pildora": "Estadística y Probabilidad II · Unidad 1 · Tema 1.2",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ensayo Bernoulli",
+          "formula_latex": "p+q=1",
+          "definicion": "Dos resultados: éxito (p) o fracaso (q)."
+        },
+        {
+          "n": 2,
+          "concepto": "Experimento binomial",
+          "definicion": "n ensayos independientes con la misma p."
+        },
+        {
+          "n": 3,
+          "concepto": "Función binomial",
+          "formula_latex": "P(X=x)=\\binom{n}{x}p^xq^{n-x}",
+          "definicion": "Probabilidad de x éxitos.",
+          "visual": "barras binomiales"
+        },
+        {
+          "n": 4,
+          "concepto": "Esperanza",
+          "formula_latex": "\\mu=np",
+          "definicion": ""
+        },
+        {
+          "n": 5,
+          "concepto": "Desviación estándar",
+          "formula_latex": "\\sigma=\\sqrt{npq}",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/u1-02-distribucion-binomial.html",
+        "codigo_interno_no_visible": "EST2-U1-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Distribución binomial. Conceptos: Ensayo Bernoulli, Experimento binomial, Función binomial, Esperanza, Desviación estándar.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "EST2-U1-03",
+      "estado": "pendiente",
+      "archivo": "infografias/est2/EST2-U1-03-variables-aleatorias-continuas-y-sus-funciones-de-densidad.html",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "acento": "#1B7A3E",
+      "pastel": "#E8F6EF",
+      "unidad": 1,
+      "unidad_titulo": "Modelos de probabilidad y sus aplicaciones",
+      "tema": "1.3",
+      "titulo": "Variables aleatorias continuas y sus funciones de densidad",
+      "pildora": "Estadística y Probabilidad II · Unidad 1 · Tema 1.3",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Variable continua",
+          "definicion": "Toma cualquier valor en un intervalo."
+        },
+        {
+          "n": 2,
+          "concepto": "Función de densidad",
+          "formula_latex": "f(x)\\ge0,\\quad \\text{área total}=1",
+          "definicion": "Curva que describe la distribución."
+        },
+        {
+          "n": 3,
+          "concepto": "Probabilidad como área",
+          "formula_latex": "P(a\\le X\\le b)=\\text{área bajo }f",
+          "definicion": "",
+          "visual": "curva con área sombreada"
+        },
+        {
+          "n": 4,
+          "concepto": "Un solo valor",
+          "formula_latex": "P(X=a)=0",
+          "definicion": "En continuas solo hay áreas."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/u1-03-variables-aleatorias-continuas-y-sus-funciones-de-densidad.html",
+        "codigo_interno_no_visible": "EST2-U1-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Variables aleatorias continuas y sus funciones de densidad. Conceptos: Variable continua, Función de densidad, Probabilidad como área, Un solo valor.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "EST2-U1-04",
+      "estado": "pendiente",
+      "archivo": "infografias/est2/EST2-U1-04-distribucion-normal.html",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "acento": "#1B7A3E",
+      "pastel": "#E8F6EF",
+      "unidad": 1,
+      "unidad_titulo": "Modelos de probabilidad y sus aplicaciones",
+      "tema": "1.4",
+      "titulo": "Distribución normal",
+      "pildora": "Estadística y Probabilidad II · Unidad 1 · Tema 1.4",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Distribución normal",
+          "formula_latex": "N(\\mu,\\sigma)",
+          "definicion": "Campana simétrica centrada en μ.",
+          "visual": "campana"
+        },
+        {
+          "n": 2,
+          "concepto": "Regla empírica",
+          "formula_latex": "68\\%,\\ 95\\%,\\ 99.7\\%",
+          "definicion": "Dentro de 1, 2 y 3 σ de μ.",
+          "visual": "campana con bandas"
+        },
+        {
+          "n": 3,
+          "concepto": "Normal estándar",
+          "formula_latex": "Z\\sim N(0,1)",
+          "definicion": "Se consulta en la tabla Z."
+        },
+        {
+          "n": 4,
+          "concepto": "Estandarización",
+          "formula_latex": "z=\\dfrac{x-\\mu}{\\sigma}",
+          "definicion": "Pasa cualquier normal a la estándar."
+        },
+        {
+          "n": 5,
+          "concepto": "Aproximación a la binomial",
+          "formula_latex": "\\mu=np,\\quad \\sigma=\\sqrt{npq}",
+          "definicion": "Con n grande."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/u1-04-distribucion-normal.html",
+        "codigo_interno_no_visible": "EST2-U1-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Distribución normal. Conceptos: Distribución normal, Regla empírica, Normal estándar, Estandarización, Aproximación a la binomial.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "EST2-U2-01",
+      "estado": "pendiente",
+      "archivo": "infografias/est2/EST2-U2-01-poblacion-y-muestra.html",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "acento": "#1B7A3E",
+      "pastel": "#E8F6EF",
+      "unidad": 2,
+      "unidad_titulo": "Distribuciones Muestrales",
+      "tema": "2.1",
+      "titulo": "Población y muestra",
+      "pildora": "Estadística y Probabilidad II · Unidad 2 · Tema 2.1",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Parámetro",
+          "formula_latex": "\\mu,\\ \\sigma,\\ p",
+          "definicion": "Valor de la población."
+        },
+        {
+          "n": 2,
+          "concepto": "Estadístico",
+          "formula_latex": "\\bar{x},\\ s,\\ \\hat{p}",
+          "definicion": "Valor de la muestra."
+        },
+        {
+          "n": 3,
+          "concepto": "Muestreo aleatorio simple",
+          "definicion": "Toda muestra de tamaño n tiene la misma probabilidad."
+        },
+        {
+          "n": 4,
+          "concepto": "Variabilidad muestral",
+          "definicion": "Cada muestra da un estadístico distinto."
+        },
+        {
+          "n": 5,
+          "concepto": "Distribución muestral",
+          "definicion": "Valores del estadístico en todas las muestras.",
+          "visual": "histograma de medias"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/u2-01-poblacion-y-muestra.html",
+        "codigo_interno_no_visible": "EST2-U2-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Población y muestra. Conceptos: Parámetro, Estadístico, Muestreo aleatorio simple, Variabilidad muestral, Distribución muestral.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "EST2-U2-02",
+      "estado": "pendiente",
+      "archivo": "infografias/est2/EST2-U2-02-las-variables-aleatorias-media-y-proporcion-muestrales.html",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "acento": "#1B7A3E",
+      "pastel": "#E8F6EF",
+      "unidad": 2,
+      "unidad_titulo": "Distribuciones Muestrales",
+      "tema": "2.2",
+      "titulo": "Las variables aleatorias media y proporción muestrales",
+      "pildora": "Estadística y Probabilidad II · Unidad 2 · Tema 2.2",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Teorema del Límite Central",
+          "formula_latex": "\\bar{X}\\approx N\\left(\\mu,\\ \\dfrac{\\sigma}{\\sqrt{n}}\\right)",
+          "definicion": "Con n grande, la media es casi normal.",
+          "visual": "población sesgada → campana"
+        },
+        {
+          "n": 2,
+          "concepto": "Error estándar de la media",
+          "formula_latex": "\\sigma_{\\bar x}=\\dfrac{\\sigma}{\\sqrt{n}}",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Proporción muestral",
+          "formula_latex": "\\hat{p}=\\dfrac{x}{n}",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Error estándar de la proporción",
+          "formula_latex": "\\sigma_{\\hat p}=\\sqrt{\\dfrac{pq}{n}}",
+          "definicion": ""
+        },
+        {
+          "n": 5,
+          "concepto": "Estandarizar",
+          "formula_latex": "z=\\dfrac{\\bar{x}-\\mu}{\\frac{\\sigma}{\\sqrt{n}}}",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/u2-02-las-variables-aleatorias-media-y-proporcion-muestrales.html",
+        "codigo_interno_no_visible": "EST2-U2-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Las variables aleatorias media y proporción muestrales. Conceptos: Teorema del Límite Central, Error estándar de la media, Proporción muestral, Error estándar de la proporción, Estandarizar.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "EST2-U3-01",
+      "estado": "pendiente",
+      "archivo": "infografias/est2/EST2-U3-01-tipos-de-inferencias-estadisticas.html",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "acento": "#1B7A3E",
+      "pastel": "#E8F6EF",
+      "unidad": 3,
+      "unidad_titulo": "Inferencia Estadística",
+      "tema": "3.1",
+      "titulo": "Tipos de inferencias estadísticas",
+      "pildora": "Estadística y Probabilidad II · Unidad 3 · Tema 3.1",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Inferencia estadística",
+          "definicion": "Conclusiones sobre la población con una muestra."
+        },
+        {
+          "n": 2,
+          "concepto": "Estimación",
+          "definicion": "Aproximar un parámetro: puntual o por intervalo."
+        },
+        {
+          "n": 3,
+          "concepto": "Contraste de hipótesis",
+          "definicion": "Decidir con datos si una afirmación se sostiene.",
+          "visual": "balanza H₀ vs H₁"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/u3-01-tipos-de-inferencias-estadisticas.html",
+        "codigo_interno_no_visible": "EST2-U3-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Tipos de inferencias estadísticas. Conceptos: Inferencia estadística, Estimación, Contraste de hipótesis.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "EST2-U3-02",
+      "estado": "pendiente",
+      "archivo": "infografias/est2/EST2-U3-02-intervalos-de-confianza-para-la-media-y-la-proporcion.html",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "acento": "#1B7A3E",
+      "pastel": "#E8F6EF",
+      "unidad": 3,
+      "unidad_titulo": "Inferencia Estadística",
+      "tema": "3.2",
+      "titulo": "Intervalos de confianza para la media y la proporción de la población",
+      "pildora": "Estadística y Probabilidad II · Unidad 3 · Tema 3.2",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Estimación puntual",
+          "formula_latex": "\\bar{x},\\ \\hat{p}",
+          "definicion": "Un solo valor."
+        },
+        {
+          "n": 2,
+          "concepto": "Intervalo para μ",
+          "formula_latex": "\\bar{x}\\pm z_{\\alpha/2}\\dfrac{\\sigma}{\\sqrt{n}}",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Intervalo para p",
+          "formula_latex": "\\hat{p}\\pm z_{\\alpha/2}\\sqrt{\\dfrac{\\hat{p}\\hat{q}}{n}}",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Nivel de confianza",
+          "formula_latex": "1-\\alpha:\\ 90\\%,\\ 95\\%,\\ 99\\%",
+          "definicion": "z = 1.645, 1.96, 2.576."
+        },
+        {
+          "n": 5,
+          "concepto": "Longitud del intervalo",
+          "formula_latex": "2E",
+          "definicion": "Mayor confianza la alarga; mayor n la acorta.",
+          "visual": "intervalos de distinta longitud"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/u3-02-intervalos-de-confianza-para-la-media-y-la-proporcion.html",
+        "codigo_interno_no_visible": "EST2-U3-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Intervalos de confianza para la media y la proporción de la población. Conceptos: Estimación puntual, Intervalo para μ, Intervalo para p, Nivel de confianza, Longitud del intervalo.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "EST2-U3-03",
+      "estado": "pendiente",
+      "archivo": "infografias/est2/EST2-U3-03-contraste-de-hipotesis-para-la-media-y-la-proporcion.html",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "acento": "#1B7A3E",
+      "pastel": "#E8F6EF",
+      "unidad": 3,
+      "unidad_titulo": "Inferencia Estadística",
+      "tema": "3.3",
+      "titulo": "Contraste de hipótesis para la media y la proporción de la población",
+      "pildora": "Estadística y Probabilidad II · Unidad 3 · Tema 3.3",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Hipótesis",
+          "formula_latex": "H_0,\\ H_1",
+          "definicion": "Nula (igualdad) y alternativa."
+        },
+        {
+          "n": 2,
+          "concepto": "Tipos de prueba",
+          "formula_latex": "\\neq,\\ <,\\ >",
+          "definicion": "Bilateral, cola izquierda, cola derecha.",
+          "visual": "tres campanas con colas"
+        },
+        {
+          "n": 3,
+          "concepto": "Nivel de significancia",
+          "formula_latex": "\\alpha",
+          "definicion": "Probabilidad de rechazar H₀ siendo cierta."
+        },
+        {
+          "n": 4,
+          "concepto": "Estadístico de prueba",
+          "formula_latex": "z=\\dfrac{\\bar{x}-\\mu_0}{\\frac{\\sigma}{\\sqrt{n}}},\\quad z=\\dfrac{\\hat{p}-p_0}{\\sqrt{\\dfrac{p_0q_0}{n}}}",
+          "definicion": ""
+        },
+        {
+          "n": 5,
+          "concepto": "Decisión",
+          "formula_latex": "\\text{valor }p<\\alpha\\Rightarrow\\text{rechazar }H_0",
+          "definicion": "O z en la región de rechazo."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/u3-03-contraste-de-hipotesis-para-la-media-y-la-proporcion.html",
+        "codigo_interno_no_visible": "EST2-U3-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Contraste de hipótesis para la media y la proporción de la población. Conceptos: Hipótesis, Tipos de prueba, Nivel de significancia, Estadístico de prueba, Decisión.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    }
+  ]
+}

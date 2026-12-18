@@ -1,0 +1,1958 @@
+{
+  "proyecto": "Infografías de consulta rápida · CCH-Programas",
+  "version": "1.0",
+  "fecha": "2026-12-18",
+  "fuente": {
+    "repositorio": "NequizUNAM/CCH-Programas",
+    "commit": "62f63e0"
+  },
+  "nomenclatura": "{ASIG}-U{unidad}-{nn}-{slug}; nn = consecutivo del tema en la unidad (tema 1.1 → U1-01). Ejemplo: EST1-U1-02-representacion-tabular.",
+  "estados": [
+    "pendiente",
+    "en_curso",
+    "hecha"
+  ],
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "asignatura": "Matemáticas III",
+  "codigo": "MAT3",
+  "area": "Matemáticas",
+  "acento": "#1565C0",
+  "infografias": [
+    {
+      "id": "MAT3-U1-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U1-01-bosquejo-historico-de-la-trigonometria.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Elementos de trigonometría",
+      "tema": "1.1",
+      "titulo": "Bosquejo histórico de la trigonometría",
+      "pildora": "Matemáticas III · Unidad 1 · Tema 1.1",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Origen",
+          "definicion": "Nació en la astronomía para resolver triángulos."
+        },
+        {
+          "n": 2,
+          "concepto": "Seno",
+          "formula_latex": "\\operatorname{sen}A=\\dfrac{\\text{opuesto}}{\\text{hipotenusa}}",
+          "definicion": "Cateto opuesto entre hipotenusa.",
+          "visual": "triángulo rectángulo con lados rotulados"
+        },
+        {
+          "n": 3,
+          "concepto": "Coseno",
+          "formula_latex": "\\cos A=\\dfrac{\\text{adyacente}}{\\text{hipotenusa}}",
+          "definicion": "Cateto adyacente entre hipotenusa."
+        },
+        {
+          "n": 4,
+          "concepto": "Tangente",
+          "formula_latex": "\\tan A=\\dfrac{\\text{opuesto}}{\\text{adyacente}}",
+          "definicion": "Cateto opuesto entre adyacente."
+        },
+        {
+          "n": 5,
+          "concepto": "Recíprocas",
+          "formula_latex": "\\cot A,\\ \\sec A,\\ \\csc A",
+          "definicion": "Inversas de tangente, coseno y seno."
+        },
+        {
+          "n": 6,
+          "concepto": "Invarianza",
+          "definicion": "Triángulos semejantes dan las mismas razones."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u1-01-bosquejo-historico-de-la-trigonometria.html",
+        "codigo_interno_no_visible": "MAT3-U1-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Bosquejo histórico de la trigonometría. Conceptos: Origen, Seno, Coseno, Tangente, Recíprocas, Invarianza.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U1-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U1-02-solucion-de-triangulos-rectangulos-especiales.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Elementos de trigonometría",
+      "tema": "1.2",
+      "titulo": "Solución de triángulos rectángulos especiales",
+      "pildora": "Matemáticas III · Unidad 1 · Tema 1.2",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "30° y 60°",
+          "formula_latex": "\\operatorname{sen}30^\\circ=\\dfrac12,\\quad \\operatorname{sen}60^\\circ=\\dfrac{\\sqrt3}{2}",
+          "definicion": "Mitad de un equilátero de lado 2.",
+          "visual": "triángulo 30-60-90 con lados 1, √3, 2"
+        },
+        {
+          "n": 2,
+          "concepto": "Tangentes 30° y 60°",
+          "formula_latex": "\\tan30^\\circ=\\dfrac{\\sqrt3}{3},\\quad \\tan60^\\circ=\\sqrt3",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "45°",
+          "formula_latex": "\\operatorname{sen}45^\\circ=\\cos45^\\circ=\\dfrac{\\sqrt2}{2},\\ \\tan45^\\circ=1",
+          "definicion": "Mitad de un cuadrado de lado 1.",
+          "visual": "triángulo 45-45-90"
+        },
+        {
+          "n": 4,
+          "concepto": "Unidades de ángulo",
+          "formula_latex": "180^\\circ=\\pi\\ \\text{rad}=200^g",
+          "definicion": "Grados, radianes y gradianes."
+        },
+        {
+          "n": 5,
+          "concepto": "A radianes",
+          "formula_latex": "\\theta_{\\text{rad}}=\\theta^\\circ\\cdot\\dfrac{\\pi}{180}",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u1-02-solucion-de-triangulos-rectangulos-especiales.html",
+        "codigo_interno_no_visible": "MAT3-U1-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Solución de triángulos rectángulos especiales. Conceptos: 30° y 60°, Tangentes 30° y 60°, 45°, Unidades de ángulo, A radianes.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U1-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U1-03-solucion-de-problemas-de-aplicacion.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Elementos de trigonometría",
+      "tema": "1.3",
+      "titulo": "Solución de problemas de aplicación",
+      "pildora": "Matemáticas III · Unidad 1 · Tema 1.3",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ángulo de elevación",
+          "definicion": "Desde la horizontal, mirando hacia arriba.",
+          "visual": "observador y edificio"
+        },
+        {
+          "n": 2,
+          "concepto": "Ángulo de depresión",
+          "definicion": "Desde la horizontal, mirando hacia abajo."
+        },
+        {
+          "n": 3,
+          "concepto": "Altura con tangente",
+          "formula_latex": "h=d\\tan A",
+          "definicion": "Distancia horizontal por tangente del ángulo."
+        },
+        {
+          "n": 4,
+          "concepto": "Distancia inaccesible",
+          "formula_latex": "h=\\dfrac{d}{\\cot\\alpha-\\cot\\beta}",
+          "definicion": "Dos observaciones alineadas separadas d."
+        },
+        {
+          "n": 5,
+          "concepto": "Área de polígono regular",
+          "formula_latex": "ap=\\dfrac{L}{2\\tan\\left(\\dfrac{180^\\circ}{n}\\right)},\\quad A=\\dfrac{P\\cdot ap}{2}",
+          "definicion": "Se divide en n triángulos isósceles."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u1-03-solucion-de-problemas-de-aplicacion.html",
+        "codigo_interno_no_visible": "MAT3-U1-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Solución de problemas de aplicación. Conceptos: Ángulo de elevación, Ángulo de depresión, Altura con tangente, Distancia inaccesible, Área de polígono regular.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U1-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U1-04-identidades-trigonometricas-fundamentales.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Elementos de trigonometría",
+      "tema": "1.4",
+      "titulo": "Identidades trigonométricas fundamentales",
+      "pildora": "Matemáticas III · Unidad 1 · Tema 1.4",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Identidad",
+          "definicion": "Igualdad válida para todo ángulo donde esté definida."
+        },
+        {
+          "n": 2,
+          "concepto": "De cociente",
+          "formula_latex": "\\tan A=\\dfrac{\\operatorname{sen}A}{\\cos A},\\quad \\cot A=\\dfrac{\\cos A}{\\operatorname{sen}A}",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Recíprocas",
+          "formula_latex": "\\operatorname{sen}A=\\dfrac{1}{\\csc A},\\ \\cos A=\\dfrac{1}{\\sec A},\\ \\tan A=\\dfrac{1}{\\cot A}",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Pitagórica",
+          "formula_latex": "\\operatorname{sen}^2A+\\cos^2A=1",
+          "definicion": "Viene de a² + b² = c².",
+          "visual": "círculo unitario"
+        },
+        {
+          "n": 5,
+          "concepto": "Pitagóricas derivadas",
+          "formula_latex": "1+\\tan^2A=\\sec^2A,\\quad 1+\\cot^2A=\\csc^2A",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u1-04-identidades-trigonometricas-fundamentales.html",
+        "codigo_interno_no_visible": "MAT3-U1-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Identidades trigonométricas fundamentales. Conceptos: Identidad, De cociente, Recíprocas, Pitagórica, Pitagóricas derivadas.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U1-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U1-05-resolucion-de-triangulos-oblicuangulos.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Elementos de trigonometría",
+      "tema": "1.5",
+      "titulo": "Resolución de triángulos oblicuángulos",
+      "pildora": "Matemáticas III · Unidad 1 · Tema 1.5",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Triángulo oblicuángulo",
+          "definicion": "Sin ángulo recto."
+        },
+        {
+          "n": 2,
+          "concepto": "Ley de senos",
+          "formula_latex": "\\dfrac{a}{\\operatorname{sen}A}=\\dfrac{b}{\\operatorname{sen}B}=\\dfrac{c}{\\operatorname{sen}C}",
+          "definicion": "Casos ALA, AAL y LLA.",
+          "visual": "triángulo con lados a, b, c opuestos a A, B, C"
+        },
+        {
+          "n": 3,
+          "concepto": "Ley de cosenos",
+          "formula_latex": "a^2=b^2+c^2-2bc\\cos A",
+          "definicion": "Casos LAL y LLL."
+        },
+        {
+          "n": 4,
+          "concepto": "Ángulo con tres lados",
+          "formula_latex": "\\cos A=\\dfrac{b^2+c^2-a^2}{2bc}",
+          "definicion": ""
+        },
+        {
+          "n": 5,
+          "concepto": "Área",
+          "formula_latex": "A=\\dfrac12\\,bc\\operatorname{sen}A",
+          "definicion": "Dos lados y el ángulo comprendido."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u1-05-resolucion-de-triangulos-oblicuangulos.html",
+        "codigo_interno_no_visible": "MAT3-U1-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Resolución de triángulos oblicuángulos. Conceptos: Triángulo oblicuángulo, Ley de senos, Ley de cosenos, Ángulo con tres lados, Área.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U2-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U2-01-representacion-de-puntos-en-el-plano-cartesiano.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Elementos básicos de geometría analítica",
+      "tema": "2.1",
+      "titulo": "Representación de puntos en el plano cartesiano",
+      "pildora": "Matemáticas III · Unidad 2 · Tema 2.1",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Plano cartesiano",
+          "formula_latex": "O(0,0)",
+          "definicion": "Dos rectas numéricas perpendiculares: ejes x, y.",
+          "visual": "plano con cuadrantes I–IV"
+        },
+        {
+          "n": 2,
+          "concepto": "Abscisa",
+          "formula_latex": "x",
+          "definicion": "Distancia dirigida desde el eje y."
+        },
+        {
+          "n": 3,
+          "concepto": "Ordenada",
+          "formula_latex": "y",
+          "definicion": "Distancia dirigida desde el eje x."
+        },
+        {
+          "n": 4,
+          "concepto": "Cuadrantes",
+          "formula_latex": "\\text{I}(+,+)\\ \\text{II}(-,+)\\ \\text{III}(-,-)\\ \\text{IV}(+,-)",
+          "definicion": "Signos de las coordenadas."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u2-01-representacion-de-puntos-en-el-plano-cartesiano.html",
+        "codigo_interno_no_visible": "MAT3-U2-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Representación de puntos en el plano cartesiano. Conceptos: Plano cartesiano, Abscisa, Ordenada, Cuadrantes.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U2-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U2-02-condiciones-necesarias-y-suficientes-para-determinar.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Elementos básicos de geometría analítica",
+      "tema": "2.2",
+      "titulo": "Condiciones necesarias y suficientes para determinar un segmento",
+      "pildora": "Matemáticas III · Unidad 2 · Tema 2.2",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Por sus extremos",
+          "formula_latex": "P_1(x_1,y_1),\\ P_2(x_2,y_2)",
+          "definicion": "Dos puntos determinan el segmento."
+        },
+        {
+          "n": 2,
+          "concepto": "Por extremo, longitud y ángulo",
+          "formula_latex": "P_1,\\ L,\\ \\alpha",
+          "definicion": "Un punto, cuánto mide y su inclinación.",
+          "visual": "segmento con L y α"
+        },
+        {
+          "n": 3,
+          "concepto": "Punto inicial",
+          "definicion": "El extremo de menor ordenada."
+        },
+        {
+          "n": 4,
+          "concepto": "Ángulo de inclinación",
+          "formula_latex": "0^\\circ\\le\\alpha<180^\\circ",
+          "definicion": "Medido desde la horizontal hacia la derecha."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u2-02-condiciones-necesarias-y-suficientes-para-determinar.html",
+        "codigo_interno_no_visible": "MAT3-U2-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Condiciones necesarias y suficientes para determinar un segmento. Conceptos: Por sus extremos, Por extremo, longitud y ángulo, Punto inicial, Ángulo de inclinación.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U2-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U2-03-distancia-entre-dos-puntos-longitud-de-un-segmento.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Elementos básicos de geometría analítica",
+      "tema": "2.3",
+      "titulo": "Distancia entre dos puntos (longitud de un segmento)",
+      "pildora": "Matemáticas III · Unidad 2 · Tema 2.3",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Distancia entre dos puntos",
+          "formula_latex": "d=\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}",
+          "definicion": "Hipotenusa del triángulo de catetos Δx y Δy.",
+          "visual": "segmento con triángulo rectángulo"
+        },
+        {
+          "n": 2,
+          "concepto": "Segmento horizontal",
+          "formula_latex": "d=|x_2-x_1|",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Segmento vertical",
+          "formula_latex": "d=|y_2-y_1|",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Usos",
+          "definicion": "Perímetros y clasificar triángulos por sus lados."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u2-03-distancia-entre-dos-puntos-longitud-de-un-segmento.html",
+        "codigo_interno_no_visible": "MAT3-U2-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Distancia entre dos puntos (longitud de un segmento). Conceptos: Distancia entre dos puntos, Segmento horizontal, Segmento vertical, Usos.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U2-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U2-04-angulo-de-inclinacion-y-pendiente.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Elementos básicos de geometría analítica",
+      "tema": "2.4",
+      "titulo": "Ángulo de inclinación y pendiente",
+      "pildora": "Matemáticas III · Unidad 2 · Tema 2.4",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ángulo de inclinación",
+          "formula_latex": "0^\\circ\\le\\alpha<180^\\circ",
+          "definicion": "Con el eje x positivo, en sentido antihorario."
+        },
+        {
+          "n": 2,
+          "concepto": "Pendiente",
+          "formula_latex": "m=\\dfrac{y_2-y_1}{x_2-x_1}",
+          "definicion": "Cambio vertical entre cambio horizontal."
+        },
+        {
+          "n": 3,
+          "concepto": "Relación",
+          "formula_latex": "m=\\tan\\alpha",
+          "definicion": "La pendiente es la tangente de la inclinación."
+        },
+        {
+          "n": 4,
+          "concepto": "Casos",
+          "formula_latex": "m>0\\ \\nearrow,\\ m<0\\ \\searrow,\\ m=0\\ \\to",
+          "definicion": "Vertical: pendiente no definida.",
+          "visual": "cuatro segmentos"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u2-04-angulo-de-inclinacion-y-pendiente.html",
+        "codigo_interno_no_visible": "MAT3-U2-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Ángulo de inclinación y pendiente. Conceptos: Ángulo de inclinación, Pendiente, Relación, Casos.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U2-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U2-05-condiciones-analiticas-necesarias-y-suficientes.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Elementos básicos de geometría analítica",
+      "tema": "2.5",
+      "titulo": "Condiciones analíticas necesarias y suficientes para localizar un segmento",
+      "pildora": "Matemáticas III · Unidad 2 · Tema 2.5",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Extremo, longitud y ángulo",
+          "formula_latex": "x_2=x_1+L\\cos\\alpha,\\quad y_2=y_1+L\\operatorname{sen}\\alpha",
+          "definicion": "Ubica el otro extremo.",
+          "visual": "segmento con catetos L cos α y L sen α"
+        },
+        {
+          "n": 2,
+          "concepto": "Extremo, longitud y pendiente",
+          "formula_latex": "\\cos\\alpha=\\dfrac{\\pm1}{\\sqrt{1+m^2}},\\quad \\operatorname{sen}\\alpha=\\dfrac{|m|}{\\sqrt{1+m^2}}",
+          "definicion": "El signo del coseno es el de m."
+        },
+        {
+          "n": 3,
+          "concepto": "Ángulo desde la pendiente",
+          "formula_latex": "\\alpha=\\tan^{-1}m\\ \\ (m\\ge0),\\quad 180^\\circ+\\tan^{-1}m\\ \\ (m<0)",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u2-05-condiciones-analiticas-necesarias-y-suficientes.html",
+        "codigo_interno_no_visible": "MAT3-U2-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Condiciones analíticas necesarias y suficientes para localizar un segmento. Conceptos: Extremo, longitud y ángulo, Extremo, longitud y pendiente, Ángulo desde la pendiente.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U2-06",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U2-06-punto-que-divide-al-segmento-en-una-razon-dada.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Elementos básicos de geometría analítica",
+      "tema": "2.6",
+      "titulo": "Punto que divide al segmento en una razón dada",
+      "pildora": "Matemáticas III · Unidad 2 · Tema 2.6",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Razón",
+          "formula_latex": "r=\\dfrac{\\overline{P_1P}}{\\overline{PP_2}}",
+          "definicion": "r > 0: punto interior; r < 0: exterior."
+        },
+        {
+          "n": 2,
+          "concepto": "Punto de división",
+          "formula_latex": "x=\\dfrac{x_1+r\\,x_2}{1+r},\\quad y=\\dfrac{y_1+r\\,y_2}{1+r}",
+          "definicion": "r ≠ −1.",
+          "visual": "segmento con P entre P₁ y P₂"
+        },
+        {
+          "n": 3,
+          "concepto": "Punto medio",
+          "formula_latex": "x_m=\\dfrac{x_1+x_2}{2},\\quad y_m=\\dfrac{y_1+y_2}{2}",
+          "definicion": "Caso r = 1."
+        },
+        {
+          "n": 4,
+          "concepto": "Extremo",
+          "formula_latex": "x_2=\\dfrac{(1+r)x-x_1}{r}",
+          "definicion": "Problema inverso."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u2-06-punto-que-divide-al-segmento-en-una-razon-dada.html",
+        "codigo_interno_no_visible": "MAT3-U2-T06"
+      },
+      "texto_alternativo": "Infografía de consulta: Punto que divide al segmento en una razón dada. Conceptos: Razón, Punto de división, Punto medio, Extremo.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U2-07",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U2-07-lugares-geometricos-en-el-plano-cartesiano.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Elementos básicos de geometría analítica",
+      "tema": "2.7",
+      "titulo": "Lugares geométricos en el plano cartesiano",
+      "pildora": "Matemáticas III · Unidad 2 · Tema 2.7",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Lugar geométrico",
+          "definicion": "Todos los puntos que cumplen una condición, y solo ellos."
+        },
+        {
+          "n": 2,
+          "concepto": "Recta por el origen",
+          "formula_latex": "y=2x",
+          "definicion": "Ordenada doble de la abscisa."
+        },
+        {
+          "n": 3,
+          "concepto": "Mediatriz",
+          "formula_latex": "PA=PB",
+          "definicion": "Puntos que equidistan de A y B."
+        },
+        {
+          "n": 4,
+          "concepto": "Circunferencia",
+          "formula_latex": "(x-h)^2+(y-k)^2=r^2",
+          "definicion": "Puntos a distancia r de (h, k)."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u2-07-lugares-geometricos-en-el-plano-cartesiano.html",
+        "codigo_interno_no_visible": "MAT3-U2-T07"
+      },
+      "texto_alternativo": "Infografía de consulta: Lugares geométricos en el plano cartesiano. Conceptos: Lugar geométrico, Recta por el origen, Mediatriz, Circunferencia.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U3-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U3-01-bosquejo-historico-del-estudio-de-las-secciones-conicas.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "La recta y su ecuación cartesiana",
+      "tema": "3.1",
+      "titulo": "Bosquejo histórico del estudio de las secciones cónicas y elementos que determinan una recta",
+      "pildora": "Matemáticas III · Unidad 3 · Tema 3.1",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Cónicas",
+          "definicion": "Cortes de un cono doble con un plano.",
+          "visual": "cono doble con cuatro cortes"
+        },
+        {
+          "n": 2,
+          "concepto": "Dos puntos",
+          "formula_latex": "y-y_1=\\dfrac{y_2-y_1}{x_2-x_1}(x-x_1)",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Punto y pendiente",
+          "formula_latex": "y-y_1=m(x-x_1)",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Punto y ángulo",
+          "formula_latex": "y-y_1=\\tan\\alpha\\,(x-x_1)",
+          "definicion": "α ≠ 90°."
+        },
+        {
+          "n": 5,
+          "concepto": "Pendiente y ordenada",
+          "formula_latex": "y=mx+b",
+          "definicion": ""
+        },
+        {
+          "n": 6,
+          "concepto": "Recta vertical",
+          "formula_latex": "x=x_1",
+          "definicion": "Pendiente no definida."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u3-01-bosquejo-historico-del-estudio-de-las-secciones-conicas.html",
+        "codigo_interno_no_visible": "MAT3-U3-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Bosquejo histórico del estudio de las secciones cónicas y elementos que determinan una recta. Conceptos: Cónicas, Dos puntos, Punto y pendiente, Punto y ángulo, Pendiente y ordenada, Recta vertical.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U3-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U3-02-angulo-entre-dos-rectas-en-terminos-de-sus-pendientes.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "La recta y su ecuación cartesiana",
+      "tema": "3.2",
+      "titulo": "Ángulo entre dos rectas en términos de sus pendientes",
+      "pildora": "Matemáticas III · Unidad 3 · Tema 3.2",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ángulo entre rectas",
+          "formula_latex": "\\theta=\\alpha_2-\\alpha_1",
+          "definicion": "De la recta 1 a la recta 2.",
+          "visual": "dos rectas con θ"
+        },
+        {
+          "n": 2,
+          "concepto": "Con pendientes",
+          "formula_latex": "\\tan\\theta=\\dfrac{m_2-m_1}{1+m_1m_2}",
+          "definicion": "m₁m₂ ≠ −1."
+        },
+        {
+          "n": 3,
+          "concepto": "Tangente de una diferencia",
+          "formula_latex": "\\tan(\\alpha_2-\\alpha_1)=\\dfrac{\\tan\\alpha_2-\\tan\\alpha_1}{1+\\tan\\alpha_1\\tan\\alpha_2}",
+          "definicion": "Origen de la fórmula."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u3-02-angulo-entre-dos-rectas-en-terminos-de-sus-pendientes.html",
+        "codigo_interno_no_visible": "MAT3-U3-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Ángulo entre dos rectas en términos de sus pendientes. Conceptos: Ángulo entre rectas, Con pendientes, Tangente de una diferencia.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U3-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U3-03-condiciones-y-relaciones-de-paralelismo-y-perpendicularidad.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "La recta y su ecuación cartesiana",
+      "tema": "3.3",
+      "titulo": "Condiciones y relaciones de paralelismo y perpendicularidad",
+      "pildora": "Matemáticas III · Unidad 3 · Tema 3.3",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Paralelas",
+          "formula_latex": "\\ell_1\\parallel\\ell_2\\iff m_1=m_2",
+          "definicion": "Misma pendiente.",
+          "visual": "dos rectas paralelas"
+        },
+        {
+          "n": 2,
+          "concepto": "Perpendiculares",
+          "formula_latex": "m_1m_2=-1\\iff m_2=-\\dfrac{1}{m_1}",
+          "definicion": "Pendientes recíprocas y de signo contrario.",
+          "visual": "dos rectas a 90°"
+        },
+        {
+          "n": 3,
+          "concepto": "Con la forma general",
+          "formula_latex": "A_1B_2-A_2B_1=0\\ (\\parallel),\\quad A_1A_2+B_1B_2=0\\ (\\perp)",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u3-03-condiciones-y-relaciones-de-paralelismo-y-perpendicularidad.html",
+        "codigo_interno_no_visible": "MAT3-U3-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Condiciones y relaciones de paralelismo y perpendicularidad. Conceptos: Paralelas, Perpendiculares, Con la forma general.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U3-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U3-04-ecuacion-de-la-recta.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "La recta y su ecuación cartesiana",
+      "tema": "3.4",
+      "titulo": "Ecuación de la recta",
+      "pildora": "Matemáticas III · Unidad 3 · Tema 3.4",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ordinaria",
+          "formula_latex": "y=mx+b",
+          "definicion": "m pendiente, b ordenada al origen."
+        },
+        {
+          "n": 2,
+          "concepto": "General",
+          "formula_latex": "Ax+By+C=0",
+          "definicion": "A y B no ambos cero."
+        },
+        {
+          "n": 3,
+          "concepto": "Simétrica",
+          "formula_latex": "\\dfrac{x}{a}+\\dfrac{y}{b}=1",
+          "definicion": "a y b: cortes con los ejes.",
+          "visual": "recta con cortes a y b"
+        },
+        {
+          "n": 4,
+          "concepto": "Conversión",
+          "formula_latex": "m=-\\dfrac{A}{B},\\quad b=-\\dfrac{C}{B},\\quad a=-\\dfrac{C}{A}",
+          "definicion": "De la general a las otras."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u3-04-ecuacion-de-la-recta.html",
+        "codigo_interno_no_visible": "MAT3-U3-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Ecuación de la recta. Conceptos: Ordinaria, General, Simétrica, Conversión.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U3-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U3-05-distancia-de-una-recta-a-un-punto.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "La recta y su ecuación cartesiana",
+      "tema": "3.5",
+      "titulo": "Distancia de una recta a un punto",
+      "pildora": "Matemáticas III · Unidad 3 · Tema 3.5",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Punto a recta",
+          "formula_latex": "d=\\dfrac{|Ax_1+By_1+C|}{\\sqrt{A^2+B^2}}",
+          "definicion": "Longitud del segmento perpendicular.",
+          "visual": "punto y recta con perpendicular"
+        },
+        {
+          "n": 2,
+          "concepto": "Entre paralelas",
+          "formula_latex": "d=\\dfrac{|C_2-C_1|}{\\sqrt{A^2+B^2}}",
+          "definicion": "Mismos A y B en ambas."
+        },
+        {
+          "n": 3,
+          "concepto": "Baricentro",
+          "formula_latex": "G=\\left(\\dfrac{x_1+x_2+x_3}{3},\\dfrac{y_1+y_2+y_3}{3}\\right)",
+          "definicion": "Cruce de las medianas."
+        },
+        {
+          "n": 4,
+          "concepto": "Rectas notables",
+          "definicion": "Mediatrices, medianas y alturas como ecuaciones."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u3-05-distancia-de-una-recta-a-un-punto.html",
+        "codigo_interno_no_visible": "MAT3-U3-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Distancia de una recta a un punto. Conceptos: Punto a recta, Entre paralelas, Baricentro, Rectas notables.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U4-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U4-01-la-parabola-como-lugar-geometrico.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "La parábola y su ecuación cartesiana",
+      "tema": "4.1",
+      "titulo": "La parábola como lugar geométrico",
+      "pildora": "Matemáticas III · Unidad 4 · Tema 4.1",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Parábola",
+          "formula_latex": "d(P,F)=d(P,\\text{directriz})",
+          "definicion": "Puntos a igual distancia del foco y la directriz.",
+          "visual": "parábola con F, directriz y P"
+        },
+        {
+          "n": 2,
+          "concepto": "Foco y directriz",
+          "formula_latex": "F,\\ \\ell",
+          "definicion": "Punto fijo y recta fija."
+        },
+        {
+          "n": 3,
+          "concepto": "Vértice",
+          "formula_latex": "V",
+          "definicion": "Punto medio entre foco y directriz."
+        },
+        {
+          "n": 4,
+          "concepto": "Eje de simetría",
+          "definicion": "Recta por el foco perpendicular a la directriz."
+        },
+        {
+          "n": 5,
+          "concepto": "Distancia focal",
+          "formula_latex": "|p|=d(V,F)",
+          "definicion": ""
+        },
+        {
+          "n": 6,
+          "concepto": "Lado recto",
+          "formula_latex": "LR=|4p|",
+          "definicion": "Cuerda por el foco, perpendicular al eje."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u4-01-la-parabola-como-lugar-geometrico.html",
+        "codigo_interno_no_visible": "MAT3-U4-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: La parábola como lugar geométrico. Conceptos: Parábola, Foco y directriz, Vértice, Eje de simetría, Distancia focal, Lado recto.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U4-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U4-02-ecuacion-ordinaria-de-la-parabola.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "La parábola y su ecuación cartesiana",
+      "tema": "4.2",
+      "titulo": "Ecuación ordinaria de la parábola",
+      "pildora": "Matemáticas III · Unidad 4 · Tema 4.2",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Vértice en el origen",
+          "formula_latex": "x^2=4py,\\qquad y^2=4px",
+          "definicion": "Eje vertical u horizontal."
+        },
+        {
+          "n": 2,
+          "concepto": "Eje vertical",
+          "formula_latex": "(x-h)^2=4p(y-k)",
+          "definicion": "Abre arriba si p > 0, abajo si p < 0.",
+          "visual": "dos parábolas verticales"
+        },
+        {
+          "n": 3,
+          "concepto": "Eje horizontal",
+          "formula_latex": "(y-k)^2=4p(x-h)",
+          "definicion": "Abre a la derecha si p > 0."
+        },
+        {
+          "n": 4,
+          "concepto": "Pertenencia",
+          "definicion": "Un punto está si sus coordenadas cumplen la ecuación."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u4-02-ecuacion-ordinaria-de-la-parabola.html",
+        "codigo_interno_no_visible": "MAT3-U4-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Ecuación ordinaria de la parábola. Conceptos: Vértice en el origen, Eje vertical, Eje horizontal, Pertenencia.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U4-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U4-03-vertice-eje-de-simetria-foco-directriz-y-lado-recto.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "La parábola y su ecuación cartesiana",
+      "tema": "4.3",
+      "titulo": "Vértice, eje de simetría, foco, directriz y lado recto",
+      "pildora": "Matemáticas III · Unidad 4 · Tema 4.3",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Vértice y foco",
+          "formula_latex": "V(h,k),\\quad F(h,\\ k+p)",
+          "definicion": "Eje vertical.",
+          "visual": "parábola con elementos rotulados"
+        },
+        {
+          "n": 2,
+          "concepto": "Directriz y eje",
+          "formula_latex": "y=k-p,\\quad x=h",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Lado recto",
+          "formula_latex": "LR=|4p|,\\ \\text{extremos}\\ (h\\pm2p,\\ k+p)",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Parámetros",
+          "formula_latex": "h,\\ k,\\ p",
+          "definicion": "Ubicación del vértice y abertura."
+        },
+        {
+          "n": 5,
+          "concepto": "Ecuación general",
+          "formula_latex": "x^2+Dx+Ey+F=0",
+          "definicion": "D = −2h, E = −4p, F = h² + 4pk."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u4-03-vertice-eje-de-simetria-foco-directriz-y-lado-recto.html",
+        "codigo_interno_no_visible": "MAT3-U4-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Vértice, eje de simetría, foco, directriz y lado recto. Conceptos: Vértice y foco, Directriz y eje, Lado recto, Parámetros, Ecuación general.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U4-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U4-04-representacion-algebraica-y-grafica-de-la-parabola.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "La parábola y su ecuación cartesiana",
+      "tema": "4.4",
+      "titulo": "Representación algebraica y gráfica de la parábola",
+      "pildora": "Matemáticas III · Unidad 4 · Tema 4.4",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "De la ecuación a la gráfica",
+          "definicion": "Leer h, k y 4p; ubicar vértice, foco y lado recto."
+        },
+        {
+          "n": 2,
+          "concepto": "Signos",
+          "formula_latex": "(x+3)^2\\ \\Rightarrow\\ h=-3",
+          "definicion": "El vértice se lee con signo contrario."
+        },
+        {
+          "n": 3,
+          "concepto": "De la gráfica a la ecuación",
+          "formula_latex": "4p=\\dfrac{(x_0-h)^2}{y_0-k}",
+          "definicion": "Vértice y un punto de la curva.",
+          "visual": "parábola con V y punto (x₀, y₀)"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u4-04-representacion-algebraica-y-grafica-de-la-parabola.html",
+        "codigo_interno_no_visible": "MAT3-U4-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Representación algebraica y gráfica de la parábola. Conceptos: De la ecuación a la gráfica, Signos, De la gráfica a la ecuación.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U4-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U4-05-transformacion-de-la-ecuacion-general-a-la-ordinaria.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "La parábola y su ecuación cartesiana",
+      "tema": "4.5",
+      "titulo": "Transformación de la ecuación general a la ordinaria",
+      "pildora": "Matemáticas III · Unidad 4 · Tema 4.5",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "General vertical",
+          "formula_latex": "x^2+Dx+Ey+F=0",
+          "definicion": "E ≠ 0."
+        },
+        {
+          "n": 2,
+          "concepto": "General horizontal",
+          "formula_latex": "y^2+Dx+Ey+F=0",
+          "definicion": "D ≠ 0."
+        },
+        {
+          "n": 3,
+          "concepto": "Completar el cuadrado",
+          "formula_latex": "x^2+Dx=\\left(x+\\dfrac{D}{2}\\right)^2-\\dfrac{D^2}{4}",
+          "definicion": "Paso a la forma ordinaria."
+        },
+        {
+          "n": 4,
+          "concepto": "Resultado",
+          "formula_latex": "(x-h)^2=4p(y-k)",
+          "definicion": "Se leen h, k y p."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u4-05-transformacion-de-la-ecuacion-general-a-la-ordinaria.html",
+        "codigo_interno_no_visible": "MAT3-U4-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Transformación de la ecuación general a la ordinaria. Conceptos: General vertical, General horizontal, Completar el cuadrado, Resultado.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U4-06",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U4-06-sistemas-2-2-recta-parabola-y-parabola-parabola.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "La parábola y su ecuación cartesiana",
+      "tema": "4.6",
+      "titulo": "Sistemas 2×2: recta-parábola y parábola-parábola",
+      "pildora": "Matemáticas III · Unidad 4 · Tema 4.6",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Sustitución",
+          "definicion": "Despejar una variable y sustituir en la otra ecuación."
+        },
+        {
+          "n": 2,
+          "concepto": "Recta y parábola",
+          "formula_latex": "\\Delta>0:\\ 2,\\quad \\Delta=0:\\ 1,\\quad \\Delta<0:\\ 0",
+          "definicion": "Puntos de corte según el discriminante.",
+          "visual": "recta secante, tangente y exterior"
+        },
+        {
+          "n": 3,
+          "concepto": "Dos parábolas",
+          "definicion": "Igualar y obtener hasta dos (o más) cortes."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u4-06-sistemas-2-2-recta-parabola-y-parabola-parabola.html",
+        "codigo_interno_no_visible": "MAT3-U4-T06"
+      },
+      "texto_alternativo": "Infografía de consulta: Sistemas 2×2: recta-parábola y parábola-parábola. Conceptos: Sustitución, Recta y parábola, Dos parábolas.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U4-07",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U4-07-resolucion-de-problemas-en-diversos-contextos.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "La parábola y su ecuación cartesiana",
+      "tema": "4.7",
+      "titulo": "Resolución de problemas en diversos contextos",
+      "pildora": "Matemáticas III · Unidad 4 · Tema 4.7",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Reflexión",
+          "definicion": "Rayos paralelos al eje se reflejan hacia el foco.",
+          "visual": "antena parabólica con rayos"
+        },
+        {
+          "n": 2,
+          "concepto": "Aplicaciones",
+          "definicion": "Antenas, faros, puentes y tiro parabólico."
+        },
+        {
+          "n": 3,
+          "concepto": "Modelo",
+          "formula_latex": "(x-h)^2=4p(y-k)",
+          "definicion": "Elegir ejes y vértice para plantear."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u4-07-resolucion-de-problemas-en-diversos-contextos.html",
+        "codigo_interno_no_visible": "MAT3-U4-T07"
+      },
+      "texto_alternativo": "Infografía de consulta: Resolución de problemas en diversos contextos. Conceptos: Reflexión, Aplicaciones, Modelo.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U5-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U5-01-la-circunferencia-como-lugar-geometrico-y-su-ecuacion.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 5,
+      "unidad_titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+      "tema": "5.1",
+      "titulo": "La circunferencia como lugar geométrico y su ecuación ordinaria",
+      "pildora": "Matemáticas III · Unidad 5 · Tema 5.1",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Circunferencia",
+          "formula_latex": "d(P,C)=r",
+          "definicion": "Puntos a distancia r del centro."
+        },
+        {
+          "n": 2,
+          "concepto": "Centro en el origen",
+          "formula_latex": "x^2+y^2=r^2",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Ecuación ordinaria",
+          "formula_latex": "(x-h)^2+(y-k)^2=r^2",
+          "definicion": "Centro C(h, k) y radio r.",
+          "visual": "circunferencia con C y r"
+        },
+        {
+          "n": 4,
+          "concepto": "Elementos",
+          "definicion": "Centro, radio, cuerda, diámetro y tangente."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u5-01-la-circunferencia-como-lugar-geometrico-y-su-ecuacion.html",
+        "codigo_interno_no_visible": "MAT3-U5-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: La circunferencia como lugar geométrico y su ecuación ordinaria. Conceptos: Circunferencia, Centro en el origen, Ecuación ordinaria, Elementos.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U5-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U5-02-ecuacion-general-de-la-circunferencia.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 5,
+      "unidad_titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+      "tema": "5.2",
+      "titulo": "Ecuación general de la circunferencia",
+      "pildora": "Matemáticas III · Unidad 5 · Tema 5.2",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ecuación general",
+          "formula_latex": "x^2+y^2+Dx+Ey+F=0",
+          "definicion": "Coeficientes de x² y y² iguales; sin término xy."
+        },
+        {
+          "n": 2,
+          "concepto": "De ordinaria a general",
+          "formula_latex": "D=-2h,\\ E=-2k,\\ F=h^2+k^2-r^2",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Centro y radio",
+          "formula_latex": "C\\left(-\\dfrac{D}{2},-\\dfrac{E}{2}\\right),\\quad r=\\dfrac{\\sqrt{D^2+E^2-4F}}{2}",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Criterio",
+          "formula_latex": "D^2+E^2-4F>0",
+          "definicion": "= 0 es un punto; < 0 no hay curva real."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u5-02-ecuacion-general-de-la-circunferencia.html",
+        "codigo_interno_no_visible": "MAT3-U5-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Ecuación general de la circunferencia. Conceptos: Ecuación general, De ordinaria a general, Centro y radio, Criterio.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U5-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U5-03-relacion-entre-ecuacion-ordinaria-y-ecuacion-general.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 5,
+      "unidad_titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+      "tema": "5.3",
+      "titulo": "Relación entre ecuación ordinaria y ecuación general",
+      "pildora": "Matemáticas III · Unidad 5 · Tema 5.3",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Completar dos cuadrados",
+          "formula_latex": "\\left(x+\\dfrac{D}{2}\\right)^2+\\left(y+\\dfrac{E}{2}\\right)^2=\\dfrac{D^2+E^2-4F}{4}",
+          "definicion": "De la general a la ordinaria."
+        },
+        {
+          "n": 2,
+          "concepto": "Desarrollar",
+          "definicion": "De la ordinaria a la general."
+        },
+        {
+          "n": 3,
+          "concepto": "Graficar",
+          "definicion": "Centro, cuatro puntos a distancia r y la curva.",
+          "visual": "circunferencia con 4 puntos"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u5-03-relacion-entre-ecuacion-ordinaria-y-ecuacion-general.html",
+        "codigo_interno_no_visible": "MAT3-U5-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Relación entre ecuación ordinaria y ecuación general. Conceptos: Completar dos cuadrados, Desarrollar, Graficar.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U5-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U5-04-problemas-de-aplicacion-de-la-circunferencia.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 5,
+      "unidad_titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+      "tema": "5.4",
+      "titulo": "Problemas de aplicación de la circunferencia",
+      "pildora": "Matemáticas III · Unidad 5 · Tema 5.4",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Tangente en P",
+          "definicion": "Perpendicular al radio CP.",
+          "visual": "circunferencia con tangente"
+        },
+        {
+          "n": 2,
+          "concepto": "Tangente a una recta",
+          "formula_latex": "r=d(C,\\ell)",
+          "definicion": "Radio = distancia del centro a la recta."
+        },
+        {
+          "n": 3,
+          "concepto": "Por tres puntos",
+          "definicion": "Centro en el cruce de dos mediatrices."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u5-04-problemas-de-aplicacion-de-la-circunferencia.html",
+        "codigo_interno_no_visible": "MAT3-U5-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Problemas de aplicación de la circunferencia. Conceptos: Tangente en P, Tangente a una recta, Por tres puntos.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U5-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U5-05-elementos-y-definicion-de-la-elipse.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 5,
+      "unidad_titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+      "tema": "5.5",
+      "titulo": "Elementos y definición de la elipse",
+      "pildora": "Matemáticas III · Unidad 5 · Tema 5.5",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Elipse",
+          "formula_latex": "PF_1+PF_2=2a",
+          "definicion": "Suma de distancias a los focos constante.",
+          "visual": "elipse con focos y punto P"
+        },
+        {
+          "n": 2,
+          "concepto": "Ejes",
+          "formula_latex": "2a,\\ 2b",
+          "definicion": "Eje mayor y eje menor."
+        },
+        {
+          "n": 3,
+          "concepto": "Relación",
+          "formula_latex": "a^2=b^2+c^2",
+          "definicion": "c: distancia del centro a cada foco."
+        },
+        {
+          "n": 4,
+          "concepto": "Excentricidad",
+          "formula_latex": "e=\\dfrac{c}{a},\\ 0\\le e<1",
+          "definicion": "Qué tan alargada es."
+        },
+        {
+          "n": 5,
+          "concepto": "Lado recto",
+          "formula_latex": "LR=\\dfrac{2b^2}{a}",
+          "definicion": ""
+        },
+        {
+          "n": 6,
+          "concepto": "Simetría",
+          "definicion": "Respecto a sus dos ejes y su centro."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u5-05-elementos-y-definicion-de-la-elipse.html",
+        "codigo_interno_no_visible": "MAT3-U5-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Elementos y definición de la elipse. Conceptos: Elipse, Ejes, Relación, Excentricidad, Lado recto, Simetría.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U5-06",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U5-06-ecuacion-ordinaria-de-la-elipse.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 5,
+      "unidad_titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+      "tema": "5.6",
+      "titulo": "Ecuación ordinaria de la elipse",
+      "pildora": "Matemáticas III · Unidad 5 · Tema 5.6",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Eje mayor horizontal",
+          "formula_latex": "\\dfrac{(x-h)^2}{a^2}+\\dfrac{(y-k)^2}{b^2}=1",
+          "definicion": "a > b.",
+          "visual": "elipse horizontal"
+        },
+        {
+          "n": 2,
+          "concepto": "Eje mayor vertical",
+          "formula_latex": "\\dfrac{(x-h)^2}{b^2}+\\dfrac{(y-k)^2}{a^2}=1",
+          "definicion": "El denominador mayor indica el eje mayor.",
+          "visual": "elipse vertical"
+        },
+        {
+          "n": 3,
+          "concepto": "Centro en el origen",
+          "formula_latex": "\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Pertenencia",
+          "definicion": "El punto cumple la ecuación."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u5-06-ecuacion-ordinaria-de-la-elipse.html",
+        "codigo_interno_no_visible": "MAT3-U5-T06"
+      },
+      "texto_alternativo": "Infografía de consulta: Ecuación ordinaria de la elipse. Conceptos: Eje mayor horizontal, Eje mayor vertical, Centro en el origen, Pertenencia.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U5-07",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U5-07-la-elipse-y-los-parametros-de-su-representacion-algebraica.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 5,
+      "unidad_titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+      "tema": "5.7",
+      "titulo": "La elipse y los parámetros de su representación algebraica",
+      "pildora": "Matemáticas III · Unidad 5 · Tema 5.7",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Centro",
+          "formula_latex": "(h,k)",
+          "definicion": ""
+        },
+        {
+          "n": 2,
+          "concepto": "Semiejes",
+          "formula_latex": "a,\\ b",
+          "definicion": "Distancias a vértices y extremos del eje menor."
+        },
+        {
+          "n": 3,
+          "concepto": "Focos",
+          "formula_latex": "c=\\sqrt{a^2-b^2}",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Excentricidad",
+          "formula_latex": "e=\\dfrac{c}{a}",
+          "definicion": "Cerca de 0: casi circunferencia. Cerca de 1: alargada.",
+          "visual": "elipses con e = 0.2 y e = 0.9"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u5-07-la-elipse-y-los-parametros-de-su-representacion-algebraica.html",
+        "codigo_interno_no_visible": "MAT3-U5-T07"
+      },
+      "texto_alternativo": "Infografía de consulta: La elipse y los parámetros de su representación algebraica. Conceptos: Centro, Semiejes, Focos, Excentricidad.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U5-08",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U5-08-ecuacion-general-de-la-elipse.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 5,
+      "unidad_titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+      "tema": "5.8",
+      "titulo": "Ecuación general de la elipse",
+      "pildora": "Matemáticas III · Unidad 5 · Tema 5.8",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ecuación general",
+          "formula_latex": "Ax^2+Cy^2+Dx+Ey+F=0",
+          "definicion": "A ≠ C, AC > 0."
+        },
+        {
+          "n": 2,
+          "concepto": "Completar cuadrados",
+          "formula_latex": "A(x-h)^2+C(y-k)^2=-F+Ah^2+Ck^2",
+          "definicion": "Se divide para obtener 1 en el lado derecho."
+        },
+        {
+          "n": 3,
+          "concepto": "Lectura",
+          "definicion": "La general oculta centro y semiejes en sus coeficientes."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u5-08-ecuacion-general-de-la-elipse.html",
+        "codigo_interno_no_visible": "MAT3-U5-T08"
+      },
+      "texto_alternativo": "Infografía de consulta: Ecuación general de la elipse. Conceptos: Ecuación general, Completar cuadrados, Lectura.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT3-U5-09",
+      "estado": "pendiente",
+      "archivo": "infografias/mat3/MAT3-U5-09-problemas-de-aplicacion-de-la-elipse.html",
+      "asignatura": "Matemáticas III",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 5,
+      "unidad_titulo": "La circunferencia, la elipse y sus ecuaciones cartesianas",
+      "tema": "5.9",
+      "titulo": "Problemas de aplicación de la elipse",
+      "pildora": "Matemáticas III · Unidad 5 · Tema 5.9",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Reflexión",
+          "definicion": "Lo que sale de un foco llega al otro foco.",
+          "visual": "elipse con rayo entre focos"
+        },
+        {
+          "n": 2,
+          "concepto": "Aplicaciones",
+          "definicion": "Órbitas, cámaras susurrantes, arcos y litotricia."
+        },
+        {
+          "n": 3,
+          "concepto": "Modelo",
+          "formula_latex": "\\dfrac{x^2}{a^2}+\\dfrac{y^2}{b^2}=1",
+          "definicion": "Ubicar el centro en el origen para plantear."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat3/u5-09-problemas-de-aplicacion-de-la-elipse.html",
+        "codigo_interno_no_visible": "MAT3-U5-T09"
+      },
+      "texto_alternativo": "Infografía de consulta: Problemas de aplicación de la elipse. Conceptos: Reflexión, Aplicaciones, Modelo.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    }
+  ]
+}

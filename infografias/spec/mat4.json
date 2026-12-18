@@ -1,0 +1,1786 @@
+{
+  "proyecto": "Infografías de consulta rápida · CCH-Programas",
+  "version": "1.0",
+  "fecha": "2026-12-18",
+  "fuente": {
+    "repositorio": "NequizUNAM/CCH-Programas",
+    "commit": "62f63e0"
+  },
+  "nomenclatura": "{ASIG}-U{unidad}-{nn}-{slug}; nn = consecutivo del tema en la unidad (tema 1.1 → U1-01). Ejemplo: EST1-U1-02-representacion-tabular.",
+  "estados": [
+    "pendiente",
+    "en_curso",
+    "hecha"
+  ],
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "asignatura": "Matemáticas IV",
+  "codigo": "MAT4",
+  "area": "Matemáticas",
+  "acento": "#1565C0",
+  "infografias": [
+    {
+      "id": "MAT4-U1-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U1-01-relacion-funcion-dominio-codominio-y-rango.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Noción del concepto de función y funciones polinomiales",
+      "tema": "1.1",
+      "titulo": "Relación, función, dominio, codominio y rango",
+      "pildora": "Matemáticas IV · Unidad 1 · Tema 1.1",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Relación",
+          "formula_latex": "R\\subseteq A\\times B",
+          "definicion": "Asocia elementos de A con elementos de B.",
+          "visual": "diagrama sagital"
+        },
+        {
+          "n": 2,
+          "concepto": "Función",
+          "formula_latex": "f:A\\to B",
+          "definicion": "Cada elemento de A tiene exactamente una imagen."
+        },
+        {
+          "n": 3,
+          "concepto": "Dominio",
+          "formula_latex": "\\text{Dom}(f)",
+          "definicion": "Valores de entrada."
+        },
+        {
+          "n": 4,
+          "concepto": "Codominio",
+          "formula_latex": "B",
+          "definicion": "Conjunto de llegada declarado."
+        },
+        {
+          "n": 5,
+          "concepto": "Rango",
+          "formula_latex": "\\text{Ran}(f)\\subseteq B",
+          "definicion": "Valores que de verdad se obtienen."
+        },
+        {
+          "n": 6,
+          "concepto": "Regla de correspondencia",
+          "formula_latex": "f(x)=2x+1",
+          "definicion": "Instrucción para obtener la imagen."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u1-01-relacion-funcion-dominio-codominio-y-rango.html",
+        "codigo_interno_no_visible": "MAT4-U1-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Relación, función, dominio, codominio y rango. Conceptos: Relación, Función, Dominio, Codominio, Rango, Regla de correspondencia.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U1-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U1-02-funcion-polinomial-notacion-funcional-e-intervalos.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Noción del concepto de función y funciones polinomiales",
+      "tema": "1.2",
+      "titulo": "Función polinomial: notación funcional e intervalos",
+      "pildora": "Matemáticas IV · Unidad 1 · Tema 1.2",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Función polinomial",
+          "formula_latex": "f(x)=a_nx^n+\\cdots+a_1x+a_0",
+          "definicion": "Exponentes enteros no negativos."
+        },
+        {
+          "n": 2,
+          "concepto": "Grado y coeficiente principal",
+          "formula_latex": "n,\\quad a_n\\neq0",
+          "definicion": "Mayor exponente y su coeficiente."
+        },
+        {
+          "n": 3,
+          "concepto": "Notación funcional",
+          "formula_latex": "f(3)",
+          "definicion": "Valor de f al sustituir x = 3; no es producto."
+        },
+        {
+          "n": 4,
+          "concepto": "Intervalo cerrado",
+          "formula_latex": "[a,b]=\\{x\\mid a\\le x\\le b\\}",
+          "definicion": "Incluye los extremos.",
+          "visual": "recta con corchetes"
+        },
+        {
+          "n": 5,
+          "concepto": "Intervalo abierto",
+          "formula_latex": "(a,b)=\\{x\\mid a<x<b\\}",
+          "definicion": "No incluye los extremos."
+        },
+        {
+          "n": 6,
+          "concepto": "Dominio",
+          "formula_latex": "\\mathbb{R}=(-\\infty,\\infty)",
+          "definicion": "Todo polinomio está definido en todos los reales."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u1-02-funcion-polinomial-notacion-funcional-e-intervalos.html",
+        "codigo_interno_no_visible": "MAT4-U1-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Función polinomial: notación funcional e intervalos. Conceptos: Función polinomial, Grado y coeficiente principal, Notación funcional, Intervalo cerrado, Intervalo abierto, Dominio.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U1-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U1-03-division-sintetica-teorema-del-residuo-teorema-del-factor.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Noción del concepto de función y funciones polinomiales",
+      "tema": "1.3",
+      "titulo": "División sintética, teorema del residuo, teorema del factor y su recíproco",
+      "pildora": "Matemáticas IV · Unidad 1 · Tema 1.3",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "División sintética",
+          "definicion": "Dividir entre x − k usando solo coeficientes.",
+          "visual": "esquema de división sintética"
+        },
+        {
+          "n": 2,
+          "concepto": "Teorema del residuo",
+          "formula_latex": "f(x)\\div(x-k)\\Rightarrow r=f(k)",
+          "definicion": "El residuo es el valor de f en k."
+        },
+        {
+          "n": 3,
+          "concepto": "Teorema del factor",
+          "formula_latex": "f(k)=0\\iff (x-k)\\ \\text{es factor}",
+          "definicion": "Y su recíproco."
+        },
+        {
+          "n": 4,
+          "concepto": "Teorema fundamental",
+          "definicion": "Grado n: exactamente n raíces complejas."
+        },
+        {
+          "n": 5,
+          "concepto": "Raíces racionales",
+          "formula_latex": "\\dfrac{p}{q}:\\ p\\mid a_0,\\ q\\mid a_n",
+          "definicion": "Candidatos a raíz."
+        },
+        {
+          "n": 6,
+          "concepto": "Multiplicidad",
+          "formula_latex": "(x-r)^m",
+          "definicion": "m impar cruza el eje; m par rebota."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u1-03-division-sintetica-teorema-del-residuo-teorema-del-factor.html",
+        "codigo_interno_no_visible": "MAT4-U1-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: División sintética, teorema del residuo, teorema del factor y su recíproco. Conceptos: División sintética, Teorema del residuo, Teorema del factor, Teorema fundamental, Raíces racionales, Multiplicidad.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U1-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U1-04-representacion-algebraica-y-grafica-de-una-funcion.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Noción del concepto de función y funciones polinomiales",
+      "tema": "1.4",
+      "titulo": "Representación algebraica y gráfica de una función polinomial",
+      "pildora": "Matemáticas IV · Unidad 1 · Tema 1.4",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Forma factorizada",
+          "formula_latex": "f(x)=a(x-r_1)^{m_1}(x-r_2)^{m_2}\\cdots",
+          "definicion": "Cada cero aporta su factor."
+        },
+        {
+          "n": 2,
+          "concepto": "Comportamiento en ceros",
+          "definicion": "Impar: cruza. Par: toca y rebota.",
+          "visual": "gráfica con cruce y rebote"
+        },
+        {
+          "n": 3,
+          "concepto": "Extremos",
+          "formula_latex": "a_nx^n",
+          "definicion": "Grado par: mismo lado; impar: lados opuestos."
+        },
+        {
+          "n": 4,
+          "concepto": "Ordenada al origen",
+          "formula_latex": "f(0)",
+          "definicion": "Corte con el eje y."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u1-04-representacion-algebraica-y-grafica-de-una-funcion.html",
+        "codigo_interno_no_visible": "MAT4-U1-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Representación algebraica y gráfica de una función polinomial. Conceptos: Forma factorizada, Comportamiento en ceros, Extremos, Ordenada al origen.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U1-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U1-05-problemas-de-aplicacion.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 1,
+      "unidad_titulo": "Noción del concepto de función y funciones polinomiales",
+      "tema": "1.5",
+      "titulo": "Problemas de aplicación",
+      "pildora": "Matemáticas IV · Unidad 1 · Tema 1.5",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Variable",
+          "formula_latex": "x",
+          "definicion": "Cantidad independiente con unidades."
+        },
+        {
+          "n": 2,
+          "concepto": "Modelo",
+          "formula_latex": "V(x)=x(a-2x)(b-2x)",
+          "definicion": "Cantidad pedida como polinomio en x.",
+          "visual": "caja abierta con cortes x"
+        },
+        {
+          "n": 3,
+          "concepto": "Dominio del contexto",
+          "definicion": "Solo valores con sentido (longitudes positivas)."
+        },
+        {
+          "n": 4,
+          "concepto": "Interpretar",
+          "definicion": "Leer ceros y extremos en la situación."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u1-05-problemas-de-aplicacion.html",
+        "codigo_interno_no_visible": "MAT4-U1-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Problemas de aplicación. Conceptos: Variable, Modelo, Dominio del contexto, Interpretar.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U2-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U2-01-funciones-racionales-forma-general.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones racionales y con radicales",
+      "tema": "2.1",
+      "titulo": "Funciones racionales: forma general",
+      "pildora": "Matemáticas IV · Unidad 2 · Tema 2.1",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Función racional",
+          "formula_latex": "f(x)=\\dfrac{p(x)}{q(x)},\\ q(x)\\neq0",
+          "definicion": "Cociente de dos polinomios."
+        },
+        {
+          "n": 2,
+          "concepto": "Dominio",
+          "formula_latex": "\\mathbb{R}-\\{x\\mid q(x)=0\\}",
+          "definicion": "Se excluyen los ceros del denominador."
+        },
+        {
+          "n": 3,
+          "concepto": "Grado",
+          "formula_latex": "\\text{gr}\\,p,\\ \\text{gr}\\,q\\le2",
+          "definicion": "Así se estudia en esta unidad."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u2-01-funciones-racionales-forma-general.html",
+        "codigo_interno_no_visible": "MAT4-U2-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Funciones racionales: forma general. Conceptos: Función racional, Dominio, Grado.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U2-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U2-02-elementos-de-las-funciones-racionales.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones racionales y con radicales",
+      "tema": "2.2",
+      "titulo": "Elementos de las funciones racionales",
+      "pildora": "Matemáticas IV · Unidad 2 · Tema 2.2",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Dominio",
+          "formula_latex": "\\mathbb{R}-\\{\\,q(x)=0\\,\\}",
+          "definicion": "Sin los ceros del denominador."
+        },
+        {
+          "n": 2,
+          "concepto": "Asíntota vertical",
+          "formula_latex": "q(a)=0,\\ p(a)\\neq0\\Rightarrow x=a",
+          "definicion": "Recta a la que la gráfica se acerca.",
+          "visual": "gráfica con asíntotas punteadas"
+        },
+        {
+          "n": 3,
+          "concepto": "Ceros",
+          "formula_latex": "p(x)=0",
+          "definicion": "Ceros del numerador que no anulan q."
+        },
+        {
+          "n": 4,
+          "concepto": "Asíntota horizontal",
+          "formula_latex": "y=0\\ \\text{o}\\ y=\\dfrac{a_n}{b_n}",
+          "definicion": "Según los grados de p y q."
+        },
+        {
+          "n": 5,
+          "concepto": "Discontinuidad (hueco)",
+          "formula_latex": "p(a)=q(a)=0",
+          "definicion": "Factor común: punto vacío."
+        },
+        {
+          "n": 6,
+          "concepto": "Rango",
+          "definicion": "Valores de y que toma la función."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u2-02-elementos-de-las-funciones-racionales.html",
+        "codigo_interno_no_visible": "MAT4-U2-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Elementos de las funciones racionales. Conceptos: Dominio, Asíntota vertical, Ceros, Asíntota horizontal, Discontinuidad (hueco), Rango.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U2-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U2-03-grafica-de-funciones-racionales.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones racionales y con radicales",
+      "tema": "2.3",
+      "titulo": "Gráfica de funciones racionales",
+      "pildora": "Matemáticas IV · Unidad 2 · Tema 2.3",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Grado de p menor",
+          "formula_latex": "y=0",
+          "definicion": "Asíntota horizontal en el eje x."
+        },
+        {
+          "n": 2,
+          "concepto": "Grados iguales",
+          "formula_latex": "y=\\dfrac{a_n}{b_n}",
+          "definicion": "Cociente de coeficientes principales."
+        },
+        {
+          "n": 3,
+          "concepto": "Grado de p mayor",
+          "definicion": "No hay asíntota horizontal."
+        },
+        {
+          "n": 4,
+          "concepto": "Graficar",
+          "definicion": "Huecos, asíntotas, ceros, corte en y y valores de prueba.",
+          "visual": "hipérbola con asíntotas"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u2-03-grafica-de-funciones-racionales.html",
+        "codigo_interno_no_visible": "MAT4-U2-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Gráfica de funciones racionales. Conceptos: Grado de p menor, Grados iguales, Grado de p mayor, Graficar.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U2-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U2-04-problemas-de-aplicacion.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones racionales y con radicales",
+      "tema": "2.4",
+      "titulo": "Problemas de aplicación",
+      "pildora": "Matemáticas IV · Unidad 2 · Tema 2.4",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ley de Ohm",
+          "formula_latex": "I=\\dfrac{V}{R}",
+          "definicion": "Corriente inversa a la resistencia."
+        },
+        {
+          "n": 2,
+          "concepto": "Ley de Boyle",
+          "formula_latex": "P=\\dfrac{k}{V}",
+          "definicion": "Presión inversa al volumen."
+        },
+        {
+          "n": 3,
+          "concepto": "Resistencias en paralelo",
+          "formula_latex": "R=\\dfrac{R_1R_2}{R_1+R_2}",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Ley de Coulomb",
+          "formula_latex": "F=k\\dfrac{q_1q_2}{r^2}",
+          "definicion": "Fuerza inversa al cuadrado de la distancia."
+        },
+        {
+          "n": 5,
+          "concepto": "Gravitación",
+          "formula_latex": "F=G\\dfrac{m_1m_2}{r^2}",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u2-04-problemas-de-aplicacion.html",
+        "codigo_interno_no_visible": "MAT4-U2-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Problemas de aplicación. Conceptos: Ley de Ohm, Ley de Boyle, Resistencias en paralelo, Ley de Coulomb, Gravitación.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U2-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U2-05-funciones-con-radicales-forma-general.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones racionales y con radicales",
+      "tema": "2.5",
+      "titulo": "Funciones con radicales: forma general",
+      "pildora": "Matemáticas IV · Unidad 2 · Tema 2.5",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Radical lineal",
+          "formula_latex": "f(x)=\\sqrt{ax+b}",
+          "definicion": ""
+        },
+        {
+          "n": 2,
+          "concepto": "Radical cuadrático",
+          "formula_latex": "f(x)=\\sqrt{ax^2+bx+c}",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Condición",
+          "formula_latex": "\\text{radicando}\\ge0",
+          "definicion": "Solo existe en los reales si no es negativo."
+        },
+        {
+          "n": 4,
+          "concepto": "Raíz principal",
+          "formula_latex": "\\sqrt{u}\\ge0",
+          "definicion": "Nunca da valores negativos.",
+          "visual": "media parábola acostada"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u2-05-funciones-con-radicales-forma-general.html",
+        "codigo_interno_no_visible": "MAT4-U2-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Funciones con radicales: forma general. Conceptos: Radical lineal, Radical cuadrático, Condición, Raíz principal.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U2-06",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U2-06-elementos-de-las-funciones-con-radicales.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones racionales y con radicales",
+      "tema": "2.6",
+      "titulo": "Elementos de las funciones con radicales",
+      "pildora": "Matemáticas IV · Unidad 2 · Tema 2.6",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Dominio",
+          "formula_latex": "\\{x\\mid \\text{radicando}\\ge0\\}",
+          "definicion": "Resolver la desigualdad."
+        },
+        {
+          "n": 2,
+          "concepto": "Ceros",
+          "formula_latex": "\\text{radicando}=0",
+          "definicion": "Donde la curva toca el eje x."
+        },
+        {
+          "n": 3,
+          "concepto": "Rango",
+          "formula_latex": "\\subseteq[0,\\infty)",
+          "definicion": "La curva nunca baja del eje x."
+        },
+        {
+          "n": 4,
+          "concepto": "Gráfica",
+          "definicion": "Dominio, ceros y valores intermedios.",
+          "visual": "curva con dominio sombreado"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u2-06-elementos-de-las-funciones-con-radicales.html",
+        "codigo_interno_no_visible": "MAT4-U2-T06"
+      },
+      "texto_alternativo": "Infografía de consulta: Elementos de las funciones con radicales. Conceptos: Dominio, Ceros, Rango, Gráfica.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U2-07",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U2-07-problemas-de-aplicacion.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 2,
+      "unidad_titulo": "Funciones racionales y con radicales",
+      "tema": "2.7",
+      "titulo": "Problemas de aplicación",
+      "pildora": "Matemáticas IV · Unidad 2 · Tema 2.7",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Torricelli",
+          "formula_latex": "v=\\sqrt{2gh}",
+          "definicion": "Rapidez de salida por un orificio a profundidad h.",
+          "visual": "depósito con chorro"
+        },
+        {
+          "n": 2,
+          "concepto": "Caída libre",
+          "formula_latex": "t=\\sqrt{\\dfrac{2h}{g}}",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Péndulo simple",
+          "formula_latex": "T=2\\pi\\sqrt{\\dfrac{L}{g}}",
+          "definicion": "No depende de la masa."
+        },
+        {
+          "n": 4,
+          "concepto": "Cónica despejada",
+          "formula_latex": "y=k\\pm\\sqrt{r^2-(x-h)^2}",
+          "definicion": "Dos ramas: superior e inferior."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u2-07-problemas-de-aplicacion.html",
+        "codigo_interno_no_visible": "MAT4-U2-T07"
+      },
+      "texto_alternativo": "Infografía de consulta: Problemas de aplicación. Conceptos: Torricelli, Caída libre, Péndulo simple, Cónica despejada.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U3-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U3-01-situaciones-de-crecimiento-o-decaimiento-exponencial.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Funciones exponenciales y logarítmicas",
+      "tema": "3.1",
+      "titulo": "Situaciones de crecimiento o decaimiento exponencial",
+      "pildora": "Matemáticas IV · Unidad 3 · Tema 3.1",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Función exponencial",
+          "formula_latex": "f(x)=a\\,b^{x}",
+          "definicion": "a valor inicial; b factor de cambio."
+        },
+        {
+          "n": 2,
+          "concepto": "Crecimiento",
+          "formula_latex": "b>1",
+          "definicion": "Se multiplica por b en cada intervalo igual.",
+          "visual": "curva creciente"
+        },
+        {
+          "n": 3,
+          "concepto": "Decaimiento",
+          "formula_latex": "0<b<1",
+          "definicion": "Disminuye por un factor constante.",
+          "visual": "curva decreciente"
+        },
+        {
+          "n": 4,
+          "concepto": "Cociente constante",
+          "formula_latex": "\\dfrac{f(x+1)}{f(x)}=b",
+          "definicion": "Señal de variación exponencial en tablas."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u3-01-situaciones-de-crecimiento-o-decaimiento-exponencial.html",
+        "codigo_interno_no_visible": "MAT4-U3-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Situaciones de crecimiento o decaimiento exponencial. Conceptos: Función exponencial, Crecimiento, Decaimiento, Cociente constante.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U3-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U3-02-funciones-exponenciales-estudio-analitico-y-grafico.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Funciones exponenciales y logarítmicas",
+      "tema": "3.2",
+      "titulo": "Funciones exponenciales: estudio analítico y gráfico",
+      "pildora": "Matemáticas IV · Unidad 3 · Tema 3.2",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Efecto de a",
+          "formula_latex": "(0,a)",
+          "definicion": "Estira, comprime o refleja (a < 0)."
+        },
+        {
+          "n": 2,
+          "concepto": "Efecto de b",
+          "formula_latex": "b>1\\ \\nearrow,\\quad 0<b<1\\ \\searrow",
+          "definicion": "Mayor b, crecimiento más rápido.",
+          "visual": "familia de curvas"
+        },
+        {
+          "n": 3,
+          "concepto": "Bases recíprocas",
+          "formula_latex": "\\left(\\dfrac1b\\right)^x=b^{-x}",
+          "definicion": "Reflejo respecto al eje y."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u3-02-funciones-exponenciales-estudio-analitico-y-grafico.html",
+        "codigo_interno_no_visible": "MAT4-U3-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Funciones exponenciales: estudio analítico y gráfico. Conceptos: Efecto de a, Efecto de b, Bases recíprocas.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U3-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U3-03-dominio-rango-y-grafica-de-funciones-exponenciales.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Funciones exponenciales y logarítmicas",
+      "tema": "3.3",
+      "titulo": "Dominio, rango y gráfica de funciones exponenciales",
+      "pildora": "Matemáticas IV · Unidad 3 · Tema 3.3",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Dominio",
+          "formula_latex": "(-\\infty,\\infty)",
+          "definicion": "Todo real."
+        },
+        {
+          "n": 2,
+          "concepto": "Rango",
+          "formula_latex": "a>0:\\ (0,\\infty);\\quad a<0:\\ (-\\infty,0)",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Asíntota horizontal",
+          "formula_latex": "y=0",
+          "definicion": "La curva se acerca sin tocarla."
+        },
+        {
+          "n": 4,
+          "concepto": "Puntos clave",
+          "formula_latex": "(0,a),\\ (1,ab),\\ \\left(-1,\\dfrac{a}{b}\\right)",
+          "definicion": "Para bosquejar.",
+          "visual": "curva con tres puntos"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u3-03-dominio-rango-y-grafica-de-funciones-exponenciales.html",
+        "codigo_interno_no_visible": "MAT4-U3-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Dominio, rango y gráfica de funciones exponenciales. Conceptos: Dominio, Rango, Asíntota horizontal, Puntos clave.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U3-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U3-04-funcion-exponencial-de-base.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Funciones exponenciales y logarítmicas",
+      "tema": "3.4",
+      "titulo": "Función exponencial de base e",
+      "pildora": "Matemáticas IV · Unidad 3 · Tema 3.4",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Número e",
+          "formula_latex": "e=\\lim_{n\\to\\infty}\\left(1+\\dfrac1n\\right)^n\\approx2.718",
+          "definicion": ""
+        },
+        {
+          "n": 2,
+          "concepto": "Exponencial de base e",
+          "formula_latex": "f(x)=a\\,e^{kx}",
+          "definicion": "k > 0 crece; k < 0 decrece."
+        },
+        {
+          "n": 3,
+          "concepto": "Interés compuesto",
+          "formula_latex": "A=P\\left(1+\\dfrac{r}{n}\\right)^{nt}",
+          "definicion": "Capitaliza n veces al año."
+        },
+        {
+          "n": 4,
+          "concepto": "Interés continuo",
+          "formula_latex": "A=Pe^{rt}",
+          "definicion": "Capitalización en todo momento."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u3-04-funcion-exponencial-de-base.html",
+        "codigo_interno_no_visible": "MAT4-U3-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Función exponencial de base e. Conceptos: Número e, Exponencial de base e, Interés compuesto, Interés continuo.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U3-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U3-05-uso-de-funciones-exponenciales-para-modelar-y-resolver.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Funciones exponenciales y logarítmicas",
+      "tema": "3.5",
+      "titulo": "Uso de funciones exponenciales para modelar y resolver problemas",
+      "pildora": "Matemáticas IV · Unidad 3 · Tema 3.5",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Semivida",
+          "formula_latex": "m(t)=m_0\\left(\\dfrac12\\right)^{\\frac{t}{T_{1/2}}}",
+          "definicion": "Cada T½ queda la mitad. ¹⁴C: 5730 años."
+        },
+        {
+          "n": 2,
+          "concepto": "Enfriamiento de Newton",
+          "formula_latex": "T(t)=Ae^{kt}+T_s",
+          "definicion": "Tiende a la temperatura ambiente Tₛ.",
+          "visual": "curva que baja hacia Tₛ"
+        },
+        {
+          "n": 3,
+          "concepto": "Igualar exponentes",
+          "formula_latex": "b^u=b^v\\iff u=v",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Potencias de 2",
+          "formula_latex": "1+2+\\cdots+2^{n-1}=2^n-1",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u3-05-uso-de-funciones-exponenciales-para-modelar-y-resolver.html",
+        "codigo_interno_no_visible": "MAT4-U3-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Uso de funciones exponenciales para modelar y resolver problemas. Conceptos: Semivida, Enfriamiento de Newton, Igualar exponentes, Potencias de 2.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U3-06",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U3-06-logaritmo-base-b-de-un-numero.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Funciones exponenciales y logarítmicas",
+      "tema": "3.6",
+      "titulo": "Logaritmo base b de un número",
+      "pildora": "Matemáticas IV · Unidad 3 · Tema 3.6",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Logaritmo",
+          "formula_latex": "\\log_bx=y\\iff b^y=x",
+          "definicion": "Exponente al que se eleva b para obtener x."
+        },
+        {
+          "n": 2,
+          "concepto": "Condiciones",
+          "formula_latex": "b>0,\\ b\\neq1,\\ x>0",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Logaritmo común",
+          "formula_latex": "\\log x=\\log_{10}x",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Logaritmo natural",
+          "formula_latex": "\\ln x=\\log_ex",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u3-06-logaritmo-base-b-de-un-numero.html",
+        "codigo_interno_no_visible": "MAT4-U3-T06"
+      },
+      "texto_alternativo": "Infografía de consulta: Logaritmo base b de un número. Conceptos: Logaritmo, Condiciones, Logaritmo común, Logaritmo natural.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U3-07",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U3-07-propiedades-basicas-de-los-logaritmos.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Funciones exponenciales y logarítmicas",
+      "tema": "3.7",
+      "titulo": "Propiedades básicas de los logaritmos",
+      "pildora": "Matemáticas IV · Unidad 3 · Tema 3.7",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Básicas",
+          "formula_latex": "\\log_b1=0,\\qquad \\log_bb=1",
+          "definicion": ""
+        },
+        {
+          "n": 2,
+          "concepto": "Producto",
+          "formula_latex": "\\log_b(xy)=\\log_bx+\\log_by",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Cociente",
+          "formula_latex": "\\log_b\\dfrac{x}{y}=\\log_bx-\\log_by",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Potencia",
+          "formula_latex": "\\log_bx^n=n\\log_bx",
+          "definicion": ""
+        },
+        {
+          "n": 5,
+          "concepto": "Cambio de base",
+          "formula_latex": "\\log_ba=\\dfrac{\\log_ca}{\\log_cb}",
+          "definicion": "Permite usar log o ln de la calculadora."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u3-07-propiedades-basicas-de-los-logaritmos.html",
+        "codigo_interno_no_visible": "MAT4-U3-T07"
+      },
+      "texto_alternativo": "Infografía de consulta: Propiedades básicas de los logaritmos. Conceptos: Básicas, Producto, Cociente, Potencia, Cambio de base.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U3-08",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U3-08-la-funcion-f-x-k-logb-x.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Funciones exponenciales y logarítmicas",
+      "tema": "3.8",
+      "titulo": "La función f(x) = k logb (x)",
+      "pildora": "Matemáticas IV · Unidad 3 · Tema 3.8",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Función logarítmica",
+          "formula_latex": "f(x)=k\\log_bx",
+          "definicion": ""
+        },
+        {
+          "n": 2,
+          "concepto": "Dominio y rango",
+          "formula_latex": "(0,\\infty),\\quad \\mathbb{R}",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Asíntota vertical",
+          "formula_latex": "x=0",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Puntos de referencia",
+          "formula_latex": "(1,0),\\quad (b,k)",
+          "definicion": "Toda curva pasa por (1, 0).",
+          "visual": "curva logarítmica"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u3-08-la-funcion-f-x-k-logb-x.html",
+        "codigo_interno_no_visible": "MAT4-U3-T08"
+      },
+      "texto_alternativo": "Infografía de consulta: La función f(x) = k logb (x). Conceptos: Función logarítmica, Dominio y rango, Asíntota vertical, Puntos de referencia.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U3-09",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U3-09-el-logaritmo-como-funcion-inversa-de-la-exponencial.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Funciones exponenciales y logarítmicas",
+      "tema": "3.9",
+      "titulo": "El logaritmo como función inversa de la exponencial",
+      "pildora": "Matemáticas IV · Unidad 3 · Tema 3.9",
+      "layout": "3 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Inversas",
+          "formula_latex": "\\log_b(b^x)=x,\\quad b^{\\log_bx}=x",
+          "definicion": "Una deshace lo que hace la otra."
+        },
+        {
+          "n": 2,
+          "concepto": "Gráficas",
+          "definicion": "Reflejo respecto a la recta y = x.",
+          "visual": "exponencial y logaritmo con y = x"
+        },
+        {
+          "n": 3,
+          "concepto": "Intercambio",
+          "formula_latex": "b^x:\\ \\mathbb{R}\\to(0,\\infty);\\quad \\log_bx:\\ (0,\\infty)\\to\\mathbb{R}",
+          "definicion": "Dominio y rango se intercambian."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u3-09-el-logaritmo-como-funcion-inversa-de-la-exponencial.html",
+        "codigo_interno_no_visible": "MAT4-U3-T09"
+      },
+      "texto_alternativo": "Infografía de consulta: El logaritmo como función inversa de la exponencial. Conceptos: Inversas, Gráficas, Intercambio.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U3-10",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U3-10-situaciones-de-variacion-de-tipo-logaritmico.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 3,
+      "unidad_titulo": "Funciones exponenciales y logarítmicas",
+      "tema": "3.10",
+      "titulo": "Situaciones de variación de tipo logarítmico",
+      "pildora": "Matemáticas IV · Unidad 3 · Tema 3.10",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ecuación exponencial",
+          "formula_latex": "ab^x=c\\Rightarrow x=\\dfrac{\\log\\left(\\dfrac{c}{a}\\right)}{\\log b}",
+          "definicion": "Aplicar logaritmo a ambos lados."
+        },
+        {
+          "n": 2,
+          "concepto": "Ecuación logarítmica",
+          "formula_latex": "\\log_bu=c\\Rightarrow u=b^c",
+          "definicion": "Comprobar argumentos positivos."
+        },
+        {
+          "n": 3,
+          "concepto": "Sismos",
+          "formula_latex": "\\Delta M=1\\Rightarrow \\text{amplitud}\\times10",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Decibeles",
+          "formula_latex": "\\beta=10\\log\\dfrac{I}{I_0}",
+          "definicion": "I₀ = 10⁻¹² W/m²."
+        },
+        {
+          "n": 5,
+          "concepto": "pH",
+          "formula_latex": "\\text{pH}=-\\log[\\text{H}_3\\text{O}^+]",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u3-10-situaciones-de-variacion-de-tipo-logaritmico.html",
+        "codigo_interno_no_visible": "MAT4-U3-T10"
+      },
+      "texto_alternativo": "Infografía de consulta: Situaciones de variación de tipo logarítmico. Conceptos: Ecuación exponencial, Ecuación logarítmica, Sismos, Decibeles, pH.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U4-01",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U4-01-situaciones-o-fenomenos-de-variacion-periodica.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Funciones trigonométricas",
+      "tema": "4.1",
+      "titulo": "Situaciones o fenómenos de variación periódica",
+      "pildora": "Matemáticas IV · Unidad 4 · Tema 4.1",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Periódica",
+          "formula_latex": "f(x+T)=f(x)",
+          "definicion": "Se repite en intervalos iguales.",
+          "visual": "onda con un ciclo marcado"
+        },
+        {
+          "n": 2,
+          "concepto": "Periodo",
+          "formula_latex": "T",
+          "definicion": "Longitud de un ciclo."
+        },
+        {
+          "n": 3,
+          "concepto": "Amplitud",
+          "formula_latex": "\\dfrac{\\text{máx}-\\text{mín}}{2}",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Línea media",
+          "formula_latex": "y=\\dfrac{\\text{máx}+\\text{mín}}{2}",
+          "definicion": ""
+        },
+        {
+          "n": 5,
+          "concepto": "Frecuencia",
+          "formula_latex": "f=\\dfrac1T",
+          "definicion": "Ciclos por unidad."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u4-01-situaciones-o-fenomenos-de-variacion-periodica.html",
+        "codigo_interno_no_visible": "MAT4-U4-T01"
+      },
+      "texto_alternativo": "Infografía de consulta: Situaciones o fenómenos de variación periódica. Conceptos: Periódica, Periodo, Amplitud, Línea media, Frecuencia.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U4-02",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U4-02-circulo-unitario.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Funciones trigonométricas",
+      "tema": "4.2",
+      "titulo": "Círculo unitario",
+      "pildora": "Matemáticas IV · Unidad 4 · Tema 4.2",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Ángulo como giro",
+          "definicion": "Lado inicial y lado final de un rayo que rota."
+        },
+        {
+          "n": 2,
+          "concepto": "Sentido",
+          "formula_latex": "\\theta>0\\ \\circlearrowleft,\\quad \\theta<0\\ \\circlearrowright",
+          "definicion": "Antihorario positivo."
+        },
+        {
+          "n": 3,
+          "concepto": "Círculo unitario",
+          "formula_latex": "x^2+y^2=1",
+          "definicion": "Radio 1, centro en el origen.",
+          "visual": "círculo con P(cos θ, sen θ)"
+        },
+        {
+          "n": 4,
+          "concepto": "Punto P(θ)",
+          "formula_latex": "P(\\theta)=(\\cos\\theta,\\ \\operatorname{sen}\\theta)",
+          "definicion": ""
+        },
+        {
+          "n": 5,
+          "concepto": "Coterminales",
+          "formula_latex": "\\theta+360^\\circ k",
+          "definicion": "Mismo lado final."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u4-02-circulo-unitario.html",
+        "codigo_interno_no_visible": "MAT4-U4-T02"
+      },
+      "texto_alternativo": "Infografía de consulta: Círculo unitario. Conceptos: Ángulo como giro, Sentido, Círculo unitario, Punto P(θ), Coterminales.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U4-03",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U4-03-medidas-angulares-en-grados-y-radianes-conversiones.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Funciones trigonométricas",
+      "tema": "4.3",
+      "titulo": "Medidas angulares en grados y radianes. Conversiones",
+      "pildora": "Matemáticas IV · Unidad 4 · Tema 4.3",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Radián",
+          "formula_latex": "\\theta=\\dfrac{s}{r}",
+          "definicion": "Arco igual al radio.",
+          "visual": "sector con arco s = r"
+        },
+        {
+          "n": 2,
+          "concepto": "Equivalencia",
+          "formula_latex": "360^\\circ=2\\pi\\ \\text{rad},\\quad 180^\\circ=\\pi\\ \\text{rad}",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "A radianes",
+          "formula_latex": "\\theta_{\\text{rad}}=\\theta^\\circ\\cdot\\dfrac{\\pi}{180^\\circ}",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "A grados",
+          "formula_latex": "\\theta^\\circ=\\theta_{\\text{rad}}\\cdot\\dfrac{180^\\circ}{\\pi}",
+          "definicion": "1 rad ≈ 57.30°."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u4-03-medidas-angulares-en-grados-y-radianes-conversiones.html",
+        "codigo_interno_no_visible": "MAT4-U4-T03"
+      },
+      "texto_alternativo": "Infografía de consulta: Medidas angulares en grados y radianes. Conversiones. Conceptos: Radián, Equivalencia, A radianes, A grados.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U4-04",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U4-04-razones-trigonometricas-para-cualquier-angulo.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Funciones trigonométricas",
+      "tema": "4.4",
+      "titulo": "Razones trigonométricas para cualquier ángulo",
+      "pildora": "Matemáticas IV · Unidad 4 · Tema 4.4",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Razones",
+          "formula_latex": "\\operatorname{sen}\\theta=\\dfrac{y}{r},\\ \\cos\\theta=\\dfrac{x}{r},\\ \\tan\\theta=\\dfrac{y}{x}",
+          "definicion": "Con un punto (x, y) del lado final."
+        },
+        {
+          "n": 2,
+          "concepto": "Ángulo de referencia",
+          "definicion": "Ángulo agudo del lado final con el eje x.",
+          "visual": "ángulo en el cuadrante II con referencia"
+        },
+        {
+          "n": 3,
+          "concepto": "Signos",
+          "formula_latex": "\\text{I: todas},\\ \\text{II: sen},\\ \\text{III: tan},\\ \\text{IV: cos}",
+          "definicion": "Razones positivas por cuadrante."
+        },
+        {
+          "n": 4,
+          "concepto": "Coterminales",
+          "formula_latex": "\\operatorname{sen}(\\theta+2\\pi k)=\\operatorname{sen}\\theta",
+          "definicion": "Mismas razones."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u4-04-razones-trigonometricas-para-cualquier-angulo.html",
+        "codigo_interno_no_visible": "MAT4-U4-T04"
+      },
+      "texto_alternativo": "Infografía de consulta: Razones trigonométricas para cualquier ángulo. Conceptos: Razones, Ángulo de referencia, Signos, Coterminales.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U4-05",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U4-05-funciones-seno-y-coseno.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Funciones trigonométricas",
+      "tema": "4.5",
+      "titulo": "Funciones seno y coseno",
+      "pildora": "Matemáticas IV · Unidad 4 · Tema 4.5",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Seno",
+          "formula_latex": "f(x)=\\operatorname{sen}x",
+          "definicion": "Ordenada del punto en el círculo unitario.",
+          "visual": "senoide 0 a 2π"
+        },
+        {
+          "n": 2,
+          "concepto": "Coseno",
+          "formula_latex": "f(x)=\\cos x",
+          "definicion": "Abscisa del punto; empieza en su máximo."
+        },
+        {
+          "n": 3,
+          "concepto": "Dominio y rango",
+          "formula_latex": "\\mathbb{R},\\quad [-1,1]",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Amplitud y periodo",
+          "formula_latex": "1,\\quad 2\\pi",
+          "definicion": ""
+        },
+        {
+          "n": 5,
+          "concepto": "Ceros",
+          "formula_latex": "\\operatorname{sen}x:\\ k\\pi;\\quad \\cos x:\\ \\dfrac{\\pi}{2}+k\\pi",
+          "definicion": ""
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u4-05-funciones-seno-y-coseno.html",
+        "codigo_interno_no_visible": "MAT4-U4-T05"
+      },
+      "texto_alternativo": "Infografía de consulta: Funciones seno y coseno. Conceptos: Seno, Coseno, Dominio y rango, Amplitud y periodo, Ceros.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U4-06",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U4-06-funciones-a-sen-bx-c-d-y-a-cos-bx-c-d.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Funciones trigonométricas",
+      "tema": "4.6",
+      "titulo": "Funciones A sen(Bx + C) + D y A cos(Bx + C) + D",
+      "pildora": "Matemáticas IV · Unidad 4 · Tema 4.6",
+      "layout": "fila de 3 + fila de 2 centrada",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Modelo",
+          "formula_latex": "f(x)=A\\operatorname{sen}(Bx+C)+D",
+          "definicion": ""
+        },
+        {
+          "n": 2,
+          "concepto": "Amplitud",
+          "formula_latex": "|A|",
+          "definicion": "A < 0 refleja la gráfica."
+        },
+        {
+          "n": 3,
+          "concepto": "Periodo",
+          "formula_latex": "T=\\dfrac{2\\pi}{|B|}",
+          "definicion": "Frecuencia: 1/T."
+        },
+        {
+          "n": 4,
+          "concepto": "Desfasamiento",
+          "formula_latex": "-\\dfrac{C}{B}",
+          "definicion": "Dónde empieza un ciclo."
+        },
+        {
+          "n": 5,
+          "concepto": "Desplazamiento vertical",
+          "formula_latex": "y=D",
+          "definicion": "Línea media.",
+          "visual": "senoide con A, T, desfase y D marcados"
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u4-06-funciones-a-sen-bx-c-d-y-a-cos-bx-c-d.html",
+        "codigo_interno_no_visible": "MAT4-U4-T06"
+      },
+      "texto_alternativo": "Infografía de consulta: Funciones A sen(Bx + C) + D y A cos(Bx + C) + D. Conceptos: Modelo, Amplitud, Periodo, Desfasamiento, Desplazamiento vertical.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    },
+    {
+      "id": "MAT4-U4-07",
+      "estado": "pendiente",
+      "archivo": "infografias/mat4/MAT4-U4-07-problemas-de-aplicacion.html",
+      "asignatura": "Matemáticas IV",
+      "area": "Matemáticas",
+      "acento": "#1565C0",
+      "pastel": "#E8F1FA",
+      "unidad": 4,
+      "unidad_titulo": "Funciones trigonométricas",
+      "tema": "4.7",
+      "titulo": "Problemas de aplicación",
+      "pildora": "Matemáticas IV · Unidad 4 · Tema 4.7",
+      "layout": "4 columnas × 1 fila",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Movimiento armónico",
+          "formula_latex": "x(t)=A\\cos(\\omega t+\\phi)",
+          "definicion": "Masa en un resorte o péndulo."
+        },
+        {
+          "n": 2,
+          "concepto": "Frecuencia angular",
+          "formula_latex": "\\omega=\\dfrac{2\\pi}{T}",
+          "definicion": ""
+        },
+        {
+          "n": 3,
+          "concepto": "Frecuencia",
+          "formula_latex": "f=\\dfrac1T",
+          "definicion": ""
+        },
+        {
+          "n": 4,
+          "concepto": "Fenómenos periódicos",
+          "definicion": "Mareas, horas de luz, sonido, rueda de la fortuna."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/mat4/u4-07-problemas-de-aplicacion.html",
+        "codigo_interno_no_visible": "MAT4-U4-T07"
+      },
+      "texto_alternativo": "Infografía de consulta: Problemas de aplicación. Conceptos: Movimiento armónico, Frecuencia angular, Frecuencia, Fenómenos periódicos.",
+      "checklist": {
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y acento del área correcto": false,
+        "Encabezado: píldora, título, subtítulo y filete oro": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Meta noindex": false,
+        "Exportada a PNG y PDF": false
+      }
+    }
+  ]
+}
