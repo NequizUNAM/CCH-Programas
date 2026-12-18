@@ -12,7 +12,8 @@
     "en_curso",
     "hecha"
   ],
-  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se agrega su sección a la página de su materia (infografias/{asig}.html; la primera vez se crea la página con galería y visor), se revisa y se cambia estado a «hecha».",
+  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con su enlace directo {asig}.html#{id}.",
   "asignatura": "Matemáticas III",
   "codigo": "MAT3",
   "area": "Matemáticas",
@@ -21,7 +22,10 @@
     {
       "id": "MAT3-U1-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U1-01-bosquejo-historico-de-la-trigonometria.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U1-01",
+      "enlace_directo": "infografias/mat3.html#MAT3-U1-01",
+      "slug_exportacion": "MAT3-U1-01-bosquejo-historico-de-la-trigonometria",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -83,14 +87,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U1-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U1-02-solucion-de-triangulos-rectangulos-especiales.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U1-02",
+      "enlace_directo": "infografias/mat3.html#MAT3-U1-02",
+      "slug_exportacion": "MAT3-U1-02-solucion-de-triangulos-rectangulos-especiales",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -149,14 +157,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U1-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U1-03-solucion-de-problemas-de-aplicacion.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U1-03",
+      "enlace_directo": "infografias/mat3.html#MAT3-U1-03",
+      "slug_exportacion": "MAT3-U1-03-solucion-de-problemas-de-aplicacion",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -212,14 +224,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U1-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U1-04-identidades-trigonometricas-fundamentales.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U1-04",
+      "enlace_directo": "infografias/mat3.html#MAT3-U1-04",
+      "slug_exportacion": "MAT3-U1-04-identidades-trigonometricas-fundamentales",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -276,14 +292,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U1-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U1-05-resolucion-de-triangulos-oblicuangulos.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U1-05",
+      "enlace_directo": "infografias/mat3.html#MAT3-U1-05",
+      "slug_exportacion": "MAT3-U1-05-resolucion-de-triangulos-oblicuangulos",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -340,14 +360,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U2-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U2-01-representacion-de-puntos-en-el-plano-cartesiano.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U2-01",
+      "enlace_directo": "infografias/mat3.html#MAT3-U2-01",
+      "slug_exportacion": "MAT3-U2-01-representacion-de-puntos-en-el-plano-cartesiano",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -399,14 +423,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U2-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U2-02-condiciones-necesarias-y-suficientes-para-determinar.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U2-02",
+      "enlace_directo": "infografias/mat3.html#MAT3-U2-02",
+      "slug_exportacion": "MAT3-U2-02-condiciones-necesarias-y-suficientes-para-determinar",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -457,14 +485,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U2-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U2-03-distancia-entre-dos-puntos-longitud-de-un-segmento.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U2-03",
+      "enlace_directo": "infografias/mat3.html#MAT3-U2-03",
+      "slug_exportacion": "MAT3-U2-03-distancia-entre-dos-puntos-longitud-de-un-segmento",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -515,14 +547,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U2-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U2-04-angulo-de-inclinacion-y-pendiente.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U2-04",
+      "enlace_directo": "infografias/mat3.html#MAT3-U2-04",
+      "slug_exportacion": "MAT3-U2-04-angulo-de-inclinacion-y-pendiente",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -574,14 +610,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U2-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U2-05-condiciones-analiticas-necesarias-y-suficientes.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U2-05",
+      "enlace_directo": "infografias/mat3.html#MAT3-U2-05",
+      "slug_exportacion": "MAT3-U2-05-condiciones-analiticas-necesarias-y-suficientes",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -627,14 +667,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U2-06",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U2-06-punto-que-divide-al-segmento-en-una-razon-dada.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U2-06",
+      "enlace_directo": "infografias/mat3.html#MAT3-U2-06",
+      "slug_exportacion": "MAT3-U2-06-punto-que-divide-al-segmento-en-una-razon-dada",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -686,14 +730,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U2-07",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U2-07-lugares-geometricos-en-el-plano-cartesiano.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U2-07",
+      "enlace_directo": "infografias/mat3.html#MAT3-U2-07",
+      "slug_exportacion": "MAT3-U2-07-lugares-geometricos-en-el-plano-cartesiano",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -743,14 +791,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U3-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U3-01-bosquejo-historico-del-estudio-de-las-secciones-conicas.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U3-01",
+      "enlace_directo": "infografias/mat3.html#MAT3-U3-01",
+      "slug_exportacion": "MAT3-U3-01-bosquejo-historico-del-estudio-de-las-secciones-conicas",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -813,14 +865,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U3-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U3-02-angulo-entre-dos-rectas-en-terminos-de-sus-pendientes.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U3-02",
+      "enlace_directo": "infografias/mat3.html#MAT3-U3-02",
+      "slug_exportacion": "MAT3-U3-02-angulo-entre-dos-rectas-en-terminos-de-sus-pendientes",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -866,14 +922,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U3-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U3-03-condiciones-y-relaciones-de-paralelismo-y-perpendicularidad.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U3-03",
+      "enlace_directo": "infografias/mat3.html#MAT3-U3-03",
+      "slug_exportacion": "MAT3-U3-03-condiciones-y-relaciones-de-paralelismo-y-perpendicularidad",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -920,14 +980,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U3-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U3-04-ecuacion-de-la-recta.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U3-04",
+      "enlace_directo": "infografias/mat3.html#MAT3-U3-04",
+      "slug_exportacion": "MAT3-U3-04-ecuacion-de-la-recta",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -979,14 +1043,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U3-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U3-05-distancia-de-una-recta-a-un-punto.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U3-05",
+      "enlace_directo": "infografias/mat3.html#MAT3-U3-05",
+      "slug_exportacion": "MAT3-U3-05-distancia-de-una-recta-a-un-punto",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1037,14 +1105,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U4-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U4-01-la-parabola-como-lugar-geometrico.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U4-01",
+      "enlace_directo": "infografias/mat3.html#MAT3-U4-01",
+      "slug_exportacion": "MAT3-U4-01-la-parabola-como-lugar-geometrico",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1107,14 +1179,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U4-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U4-02-ecuacion-ordinaria-de-la-parabola.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U4-02",
+      "enlace_directo": "infografias/mat3.html#MAT3-U4-02",
+      "slug_exportacion": "MAT3-U4-02-ecuacion-ordinaria-de-la-parabola",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1165,14 +1241,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U4-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U4-03-vertice-eje-de-simetria-foco-directriz-y-lado-recto.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U4-03",
+      "enlace_directo": "infografias/mat3.html#MAT3-U4-03",
+      "slug_exportacion": "MAT3-U4-03-vertice-eje-de-simetria-foco-directriz-y-lado-recto",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1230,14 +1310,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U4-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U4-04-representacion-algebraica-y-grafica-de-la-parabola.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U4-04",
+      "enlace_directo": "infografias/mat3.html#MAT3-U4-04",
+      "slug_exportacion": "MAT3-U4-04-representacion-algebraica-y-grafica-de-la-parabola",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1282,14 +1366,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U4-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U4-05-transformacion-de-la-ecuacion-general-a-la-ordinaria.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U4-05",
+      "enlace_directo": "infografias/mat3.html#MAT3-U4-05",
+      "slug_exportacion": "MAT3-U4-05-transformacion-de-la-ecuacion-general-a-la-ordinaria",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1340,14 +1428,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U4-06",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U4-06-sistemas-2-2-recta-parabola-y-parabola-parabola.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U4-06",
+      "enlace_directo": "infografias/mat3.html#MAT3-U4-06",
+      "slug_exportacion": "MAT3-U4-06-sistemas-2-2-recta-parabola-y-parabola-parabola",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1391,14 +1483,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U4-07",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U4-07-resolucion-de-problemas-en-diversos-contextos.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U4-07",
+      "enlace_directo": "infografias/mat3.html#MAT3-U4-07",
+      "slug_exportacion": "MAT3-U4-07-resolucion-de-problemas-en-diversos-contextos",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1442,14 +1538,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U5-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U5-01-la-circunferencia-como-lugar-geometrico-y-su-ecuacion.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U5-01",
+      "enlace_directo": "infografias/mat3.html#MAT3-U5-01",
+      "slug_exportacion": "MAT3-U5-01-la-circunferencia-como-lugar-geometrico-y-su-ecuacion",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1500,14 +1600,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U5-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U5-02-ecuacion-general-de-la-circunferencia.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U5-02",
+      "enlace_directo": "infografias/mat3.html#MAT3-U5-02",
+      "slug_exportacion": "MAT3-U5-02-ecuacion-general-de-la-circunferencia",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1558,14 +1662,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U5-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U5-03-relacion-entre-ecuacion-ordinaria-y-ecuacion-general.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U5-03",
+      "enlace_directo": "infografias/mat3.html#MAT3-U5-03",
+      "slug_exportacion": "MAT3-U5-03-relacion-entre-ecuacion-ordinaria-y-ecuacion-general",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1609,14 +1717,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U5-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U5-04-problemas-de-aplicacion-de-la-circunferencia.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U5-04",
+      "enlace_directo": "infografias/mat3.html#MAT3-U5-04",
+      "slug_exportacion": "MAT3-U5-04-problemas-de-aplicacion-de-la-circunferencia",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1660,14 +1772,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U5-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U5-05-elementos-y-definicion-de-la-elipse.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U5-05",
+      "enlace_directo": "infografias/mat3.html#MAT3-U5-05",
+      "slug_exportacion": "MAT3-U5-05-elementos-y-definicion-de-la-elipse",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1730,14 +1846,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U5-06",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U5-06-ecuacion-ordinaria-de-la-elipse.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U5-06",
+      "enlace_directo": "infografias/mat3.html#MAT3-U5-06",
+      "slug_exportacion": "MAT3-U5-06-ecuacion-ordinaria-de-la-elipse",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1789,14 +1909,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U5-07",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U5-07-la-elipse-y-los-parametros-de-su-representacion-algebraica.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U5-07",
+      "enlace_directo": "infografias/mat3.html#MAT3-U5-07",
+      "slug_exportacion": "MAT3-U5-07-la-elipse-y-los-parametros-de-su-representacion-algebraica",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1848,14 +1972,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U5-08",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U5-08-ecuacion-general-de-la-elipse.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U5-08",
+      "enlace_directo": "infografias/mat3.html#MAT3-U5-08",
+      "slug_exportacion": "MAT3-U5-08-ecuacion-general-de-la-elipse",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1899,14 +2027,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT3-U5-09",
       "estado": "pendiente",
-      "archivo": "infografias/mat3/MAT3-U5-09-problemas-de-aplicacion-de-la-elipse.html",
+      "pagina": "infografias/mat3.html",
+      "ancla": "#MAT3-U5-09",
+      "enlace_directo": "infografias/mat3.html#MAT3-U5-09",
+      "slug_exportacion": "MAT3-U5-09-problemas-de-aplicacion-de-la-elipse",
       "asignatura": "Matemáticas III",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1950,8 +2082,9 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     }
   ]

@@ -12,7 +12,8 @@
     "en_curso",
     "hecha"
   ],
-  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se agrega su sección a la página de su materia (infografias/{asig}.html; la primera vez se crea la página con galería y visor), se revisa y se cambia estado a «hecha».",
+  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con su enlace directo {asig}.html#{id}.",
   "asignatura": "Estadística y Probabilidad I",
   "codigo": "EST1",
   "area": "Estadística",
@@ -21,7 +22,10 @@
     {
       "id": "EST1-U1-01",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U1-01-nociones-basicas.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U1-01",
+      "enlace_directo": "infografias/est1.html#EST1-U1-01",
+      "slug_exportacion": "EST1-U1-01-nociones-basicas",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -80,14 +84,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST1-U1-02",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U1-02-representacion-tabular.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U1-02",
+      "enlace_directo": "infografias/est1.html#EST1-U1-02",
+      "slug_exportacion": "EST1-U1-02-representacion-tabular",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -151,14 +159,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST1-U1-03",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U1-03-representacion-grafica.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U1-03",
+      "enlace_directo": "infografias/est1.html#EST1-U1-03",
+      "slug_exportacion": "EST1-U1-03-representacion-grafica",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -220,14 +232,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST1-U1-04",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U1-04-medidas-estadisticas.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U1-04",
+      "enlace_directo": "infografias/est1.html#EST1-U1-04",
+      "slug_exportacion": "EST1-U1-04-medidas-estadisticas",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -291,14 +307,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST1-U2-01",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U2-01-correlacion-entre-dos-variables-estadisticas.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U2-01",
+      "enlace_directo": "infografias/est1.html#EST1-U2-01",
+      "slug_exportacion": "EST1-U2-01-correlacion-entre-dos-variables-estadisticas",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -346,14 +366,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST1-U2-02",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U2-02-relacion-entre-dos-variables-cualitativas.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U2-02",
+      "enlace_directo": "infografias/est1.html#EST1-U2-02",
+      "slug_exportacion": "EST1-U2-02-relacion-entre-dos-variables-cualitativas",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -403,14 +427,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST1-U2-03",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U2-03-relacion-entre-dos-variables-cuantitativas.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U2-03",
+      "enlace_directo": "infografias/est1.html#EST1-U2-03",
+      "slug_exportacion": "EST1-U2-03-relacion-entre-dos-variables-cuantitativas",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -467,14 +495,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST1-U3-01",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U3-01-la-probabilidad-y-su-objeto-de-estudio.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U3-01",
+      "enlace_directo": "infografias/est1.html#EST1-U3-01",
+      "slug_exportacion": "EST1-U3-01-la-probabilidad-y-su-objeto-de-estudio",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -531,14 +563,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST1-U3-02",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U3-02-enfoques-de-la-probabilidad.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U3-02",
+      "enlace_directo": "infografias/est1.html#EST1-U3-02",
+      "slug_exportacion": "EST1-U3-02-enfoques-de-la-probabilidad",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -583,14 +619,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST1-U3-03",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U3-03-calculo-de-la-probabilidad-de-eventos-simples-y-compuestos.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U3-03",
+      "enlace_directo": "infografias/est1.html#EST1-U3-03",
+      "slug_exportacion": "EST1-U3-03-calculo-de-la-probabilidad-de-eventos-simples-y-compuestos",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -643,14 +683,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST1-U3-04",
       "estado": "pendiente",
-      "archivo": "infografias/est1/EST1-U3-04-probabilidad-condicional-y-de-eventos-independientes.html",
+      "pagina": "infografias/est1.html",
+      "ancla": "#EST1-U3-04",
+      "enlace_directo": "infografias/est1.html#EST1-U3-04",
+      "slug_exportacion": "EST1-U3-04-probabilidad-condicional-y-de-eventos-independientes",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -702,8 +746,9 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     }
   ]

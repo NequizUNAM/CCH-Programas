@@ -2,9 +2,11 @@
 
 199 infografías horizontales (1920×1080) de consulta rápida, una por temática. Estados: ☐ pendiente · ◐ en curso · ☑ hecha.
 
-Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.json`, se crea el HTML en la ruta indicada, se exporta a PNG y PDF y se marca como hecha aquí y en `checklist.json`.
+Una página por materia (`infografias/{asig}.html`) con galería de miniaturas; cada infografía se amplía, se descarga en PNG o PDF y se comparte con su enlace directo `{asig}.html#{clave}`.
 
-## Estadística y Probabilidad I (11)
+Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.json`, se agrega a la página de su materia (la primera vez se crea la página con su galería y visor), se revisa y se marca como hecha aquí y en `checklist.json`.
+
+## Estadística y Probabilidad I (11) · `infografias/est1.html`
 
 | Estado | Clave | Tema | Título | Tarjetas |
 |---|---|---|---|---|
@@ -20,7 +22,7 @@ Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.j
 | ☐ | EST1-U3-03 | 3.3 | Cálculo de la probabilidad de eventos simples y compuestos | 4 |
 | ☐ | EST1-U3-04 | 3.4 | Probabilidad condicional y de eventos independientes | 4 |
 
-## Estadística y Probabilidad II (9)
+## Estadística y Probabilidad II (9) · `infografias/est2.html`
 
 | Estado | Clave | Tema | Título | Tarjetas |
 |---|---|---|---|---|
@@ -34,7 +36,7 @@ Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.j
 | ☐ | EST2-U3-02 | 3.2 | Intervalos de confianza para la media y la proporción de la población | 5 |
 | ☐ | EST2-U3-03 | 3.3 | Contraste de hipótesis para la media y la proporción de la población | 5 |
 
-## Matemáticas I (23)
+## Matemáticas I (23) · `infografias/mat1.html`
 
 | Estado | Clave | Tema | Título | Tarjetas |
 |---|---|---|---|---|
@@ -62,7 +64,7 @@ Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.j
 | ☐ | MAT1-U4-05 | 4.5 | Métodos algebraicos de resolución | 3 |
 | ☐ | MAT1-U4-06 | 4.6 | Sistemas de ecuaciones lineales 3×3 | 4 |
 
-## Matemáticas II (34)
+## Matemáticas II (34) · `infografias/mat2.html`
 
 | Estado | Clave | Tema | Título | Tarjetas |
 |---|---|---|---|---|
@@ -101,7 +103,7 @@ Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.j
 | ☐ | MAT2-U4-11 | 4.11 | Teorema de Pitágoras y su recíproco | 3 |
 | ☐ | MAT2-U4-12 | 4.12 | Problemas de longitudes y áreas (congruencia, semejanza, Tales, Pitágoras) | 5 |
 
-## Matemáticas III (33)
+## Matemáticas III (33) · `infografias/mat3.html`
 
 | Estado | Clave | Tema | Título | Tarjetas |
 |---|---|---|---|---|
@@ -139,7 +141,7 @@ Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.j
 | ☐ | MAT3-U5-08 | 5.8 | Ecuación general de la elipse | 3 |
 | ☐ | MAT3-U5-09 | 5.9 | Problemas de aplicación de la elipse | 3 |
 
-## Matemáticas IV (29)
+## Matemáticas IV (29) · `infografias/mat4.html`
 
 | Estado | Clave | Tema | Título | Tarjetas |
 |---|---|---|---|---|
@@ -173,7 +175,7 @@ Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.j
 | ☐ | MAT4-U4-06 | 4.6 | Funciones A sen(Bx + C) + D y A cos(Bx + C) + D | 5 |
 | ☐ | MAT4-U4-07 | 4.7 | Problemas de aplicación | 4 |
 
-## Cibernética y Computación I (34)
+## Cibernética y Computación I (34) · `infografias/cib1.html`
 
 | Estado | Clave | Tema | Título | Tarjetas |
 |---|---|---|---|---|
@@ -212,7 +214,7 @@ Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.j
 | ☐ | CIB1-U3-11 | 3.11 | Sentencias condicionales en Java | 4 |
 | ☐ | CIB1-U3-12 | 3.12 | Estructuras de control de ciclo en Java | 4 |
 
-## Cibernética y Computación II (26)
+## Cibernética y Computación II (26) · `infografias/cib2.html`
 
 | Estado | Clave | Tema | Título | Tarjetas |
 |---|---|---|---|---|

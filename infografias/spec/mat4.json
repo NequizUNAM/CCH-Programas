@@ -12,7 +12,8 @@
     "en_curso",
     "hecha"
   ],
-  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se agrega su sección a la página de su materia (infografias/{asig}.html; la primera vez se crea la página con galería y visor), se revisa y se cambia estado a «hecha».",
+  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con su enlace directo {asig}.html#{id}.",
   "asignatura": "Matemáticas IV",
   "codigo": "MAT4",
   "area": "Matemáticas",
@@ -21,7 +22,10 @@
     {
       "id": "MAT4-U1-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U1-01-relacion-funcion-dominio-codominio-y-rango.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U1-01",
+      "enlace_directo": "infografias/mat4.html#MAT4-U1-01",
+      "slug_exportacion": "MAT4-U1-01-relacion-funcion-dominio-codominio-y-rango",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -85,14 +89,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U1-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U1-02-funcion-polinomial-notacion-funcional-e-intervalos.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U1-02",
+      "enlace_directo": "infografias/mat4.html#MAT4-U1-02",
+      "slug_exportacion": "MAT4-U1-02-funcion-polinomial-notacion-funcional-e-intervalos",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -156,14 +164,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U1-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U1-03-division-sintetica-teorema-del-residuo-teorema-del-factor.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U1-03",
+      "enlace_directo": "infografias/mat4.html#MAT4-U1-03",
+      "slug_exportacion": "MAT4-U1-03-division-sintetica-teorema-del-residuo-teorema-del-factor",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -225,14 +237,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U1-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U1-04-representacion-algebraica-y-grafica-de-una-funcion.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U1-04",
+      "enlace_directo": "infografias/mat4.html#MAT4-U1-04",
+      "slug_exportacion": "MAT4-U1-04-representacion-algebraica-y-grafica-de-una-funcion",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -283,14 +299,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U1-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U1-05-problemas-de-aplicacion.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U1-05",
+      "enlace_directo": "infografias/mat4.html#MAT4-U1-05",
+      "slug_exportacion": "MAT4-U1-05-problemas-de-aplicacion",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -340,14 +360,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U2-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U2-01-funciones-racionales-forma-general.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U2-01",
+      "enlace_directo": "infografias/mat4.html#MAT4-U2-01",
+      "slug_exportacion": "MAT4-U2-01-funciones-racionales-forma-general",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -392,14 +416,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U2-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U2-02-elementos-de-las-funciones-racionales.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U2-02",
+      "enlace_directo": "infografias/mat4.html#MAT4-U2-02",
+      "slug_exportacion": "MAT4-U2-02-elementos-de-las-funciones-racionales",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -462,14 +490,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U2-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U2-03-grafica-de-funciones-racionales.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U2-03",
+      "enlace_directo": "infografias/mat4.html#MAT4-U2-03",
+      "slug_exportacion": "MAT4-U2-03-grafica-de-funciones-racionales",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -519,14 +551,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U2-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U2-04-problemas-de-aplicacion.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U2-04",
+      "enlace_directo": "infografias/mat4.html#MAT4-U2-04",
+      "slug_exportacion": "MAT4-U2-04-problemas-de-aplicacion",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -583,14 +619,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U2-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U2-05-funciones-con-radicales-forma-general.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U2-05",
+      "enlace_directo": "infografias/mat4.html#MAT4-U2-05",
+      "slug_exportacion": "MAT4-U2-05-funciones-con-radicales-forma-general",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -642,14 +682,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U2-06",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U2-06-elementos-de-las-funciones-con-radicales.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U2-06",
+      "enlace_directo": "infografias/mat4.html#MAT4-U2-06",
+      "slug_exportacion": "MAT4-U2-06-elementos-de-las-funciones-con-radicales",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -700,14 +744,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U2-07",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U2-07-problemas-de-aplicacion.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U2-07",
+      "enlace_directo": "infografias/mat4.html#MAT4-U2-07",
+      "slug_exportacion": "MAT4-U2-07-problemas-de-aplicacion",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -759,14 +807,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U3-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U3-01-situaciones-de-crecimiento-o-decaimiento-exponencial.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U3-01",
+      "enlace_directo": "infografias/mat4.html#MAT4-U3-01",
+      "slug_exportacion": "MAT4-U3-01-situaciones-de-crecimiento-o-decaimiento-exponencial",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -819,14 +871,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U3-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U3-02-funciones-exponenciales-estudio-analitico-y-grafico.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U3-02",
+      "enlace_directo": "infografias/mat4.html#MAT4-U3-02",
+      "slug_exportacion": "MAT4-U3-02-funciones-exponenciales-estudio-analitico-y-grafico",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -872,14 +928,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U3-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U3-03-dominio-rango-y-grafica-de-funciones-exponenciales.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U3-03",
+      "enlace_directo": "infografias/mat4.html#MAT4-U3-03",
+      "slug_exportacion": "MAT4-U3-03-dominio-rango-y-grafica-de-funciones-exponenciales",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -931,14 +991,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U3-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U3-04-funcion-exponencial-de-base.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U3-04",
+      "enlace_directo": "infografias/mat4.html#MAT4-U3-04",
+      "slug_exportacion": "MAT4-U3-04-funcion-exponencial-de-base",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -989,14 +1053,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U3-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U3-05-uso-de-funciones-exponenciales-para-modelar-y-resolver.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U3-05",
+      "enlace_directo": "infografias/mat4.html#MAT4-U3-05",
+      "slug_exportacion": "MAT4-U3-05-uso-de-funciones-exponenciales-para-modelar-y-resolver",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1048,14 +1116,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U3-06",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U3-06-logaritmo-base-b-de-un-numero.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U3-06",
+      "enlace_directo": "infografias/mat4.html#MAT4-U3-06",
+      "slug_exportacion": "MAT4-U3-06-logaritmo-base-b-de-un-numero",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1106,14 +1178,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U3-07",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U3-07-propiedades-basicas-de-los-logaritmos.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U3-07",
+      "enlace_directo": "infografias/mat4.html#MAT4-U3-07",
+      "slug_exportacion": "MAT4-U3-07-propiedades-basicas-de-los-logaritmos",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1170,14 +1246,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U3-08",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U3-08-la-funcion-f-x-k-logb-x.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U3-08",
+      "enlace_directo": "infografias/mat4.html#MAT4-U3-08",
+      "slug_exportacion": "MAT4-U3-08-la-funcion-f-x-k-logb-x",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1229,14 +1309,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U3-09",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U3-09-el-logaritmo-como-funcion-inversa-de-la-exponencial.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U3-09",
+      "enlace_directo": "infografias/mat4.html#MAT4-U3-09",
+      "slug_exportacion": "MAT4-U3-09-el-logaritmo-como-funcion-inversa-de-la-exponencial",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1281,14 +1365,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U3-10",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U3-10-situaciones-de-variacion-de-tipo-logaritmico.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U3-10",
+      "enlace_directo": "infografias/mat4.html#MAT4-U3-10",
+      "slug_exportacion": "MAT4-U3-10-situaciones-de-variacion-de-tipo-logaritmico",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1345,14 +1433,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U4-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U4-01-situaciones-o-fenomenos-de-variacion-periodica.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U4-01",
+      "enlace_directo": "infografias/mat4.html#MAT4-U4-01",
+      "slug_exportacion": "MAT4-U4-01-situaciones-o-fenomenos-de-variacion-periodica",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1410,14 +1502,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U4-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U4-02-circulo-unitario.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U4-02",
+      "enlace_directo": "infografias/mat4.html#MAT4-U4-02",
+      "slug_exportacion": "MAT4-U4-02-circulo-unitario",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1474,14 +1570,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U4-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U4-03-medidas-angulares-en-grados-y-radianes-conversiones.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U4-03",
+      "enlace_directo": "infografias/mat4.html#MAT4-U4-03",
+      "slug_exportacion": "MAT4-U4-03-medidas-angulares-en-grados-y-radianes-conversiones",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1533,14 +1633,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U4-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U4-04-razones-trigonometricas-para-cualquier-angulo.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U4-04",
+      "enlace_directo": "infografias/mat4.html#MAT4-U4-04",
+      "slug_exportacion": "MAT4-U4-04-razones-trigonometricas-para-cualquier-angulo",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1591,14 +1695,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U4-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U4-05-funciones-seno-y-coseno.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U4-05",
+      "enlace_directo": "infografias/mat4.html#MAT4-U4-05",
+      "slug_exportacion": "MAT4-U4-05-funciones-seno-y-coseno",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1656,14 +1764,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U4-06",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U4-06-funciones-a-sen-bx-c-d-y-a-cos-bx-c-d.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U4-06",
+      "enlace_directo": "infografias/mat4.html#MAT4-U4-06",
+      "slug_exportacion": "MAT4-U4-06-funciones-a-sen-bx-c-d-y-a-cos-bx-c-d",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1721,14 +1833,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT4-U4-07",
       "estado": "pendiente",
-      "archivo": "infografias/mat4/MAT4-U4-07-problemas-de-aplicacion.html",
+      "pagina": "infografias/mat4.html",
+      "ancla": "#MAT4-U4-07",
+      "enlace_directo": "infografias/mat4.html#MAT4-U4-07",
+      "slug_exportacion": "MAT4-U4-07-problemas-de-aplicacion",
       "asignatura": "Matemáticas IV",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1778,8 +1894,9 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     }
   ]

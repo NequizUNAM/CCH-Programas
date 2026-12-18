@@ -12,7 +12,8 @@
     "en_curso",
     "hecha"
   ],
-  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se agrega su sección a la página de su materia (infografias/{asig}.html; la primera vez se crea la página con galería y visor), se revisa y se cambia estado a «hecha».",
+  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con su enlace directo {asig}.html#{id}.",
   "asignatura": "Matemáticas I",
   "codigo": "MAT1",
   "area": "Matemáticas",
@@ -21,7 +22,10 @@
     {
       "id": "MAT1-U1-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U1-01-significado-de-los-numeros.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U1-01",
+      "enlace_directo": "infografias/mat1.html#MAT1-U1-01",
+      "slug_exportacion": "MAT1-U1-01-significado-de-los-numeros",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -88,14 +92,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U1-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U1-02-representaciones-de-un-numero-racional-y-conversion.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U1-02",
+      "enlace_directo": "infografias/mat1.html#MAT1-U1-02",
+      "slug_exportacion": "MAT1-U1-02-representaciones-de-un-numero-racional-y-conversion",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -154,14 +162,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U1-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U1-03-relacion-de-orden.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U1-03",
+      "enlace_directo": "infografias/mat1.html#MAT1-U1-03",
+      "slug_exportacion": "MAT1-U1-03-relacion-de-orden",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -219,14 +231,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U1-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U1-04-operaciones-de-suma-resta-multiplicacion-y-division.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U1-04",
+      "enlace_directo": "infografias/mat1.html#MAT1-U1-04",
+      "slug_exportacion": "MAT1-U1-04-operaciones-de-suma-resta-multiplicacion-y-division",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -278,14 +294,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U1-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U1-05-operaciones-con-potencias-exponentes-positivos-negativos.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U1-05",
+      "enlace_directo": "infografias/mat1.html#MAT1-U1-05",
+      "slug_exportacion": "MAT1-U1-05-operaciones-con-potencias-exponentes-positivos-negativos",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -336,14 +356,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U1-06",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U1-06-significado-contextual-de-las-operaciones.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U1-06",
+      "enlace_directo": "infografias/mat1.html#MAT1-U1-06",
+      "slug_exportacion": "MAT1-U1-06-significado-contextual-de-las-operaciones",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -400,14 +424,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U1-07",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U1-07-problemas-de-aplicacion.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U1-07",
+      "enlace_directo": "infografias/mat1.html#MAT1-U1-07",
+      "slug_exportacion": "MAT1-U1-07-problemas-de-aplicacion",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -454,14 +482,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U2-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U2-01-variacion-entre-dos-magnitudes.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U2-01",
+      "enlace_directo": "infografias/mat1.html#MAT1-U2-01",
+      "slug_exportacion": "MAT1-U2-01-variacion-entre-dos-magnitudes",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -510,14 +542,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U2-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U2-02-variables-independiente-y-dependiente.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U2-02",
+      "enlace_directo": "infografias/mat1.html#MAT1-U2-02",
+      "slug_exportacion": "MAT1-U2-02-variables-independiente-y-dependiente",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -563,14 +599,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U2-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U2-03-razon-de-cambio.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U2-03",
+      "enlace_directo": "infografias/mat1.html#MAT1-U2-03",
+      "slug_exportacion": "MAT1-U2-03-razon-de-cambio",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -622,14 +662,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U2-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U2-04-variacion-lineal-y-ax-b-variacion-directamente-proporcional.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U2-04",
+      "enlace_directo": "infografias/mat1.html#MAT1-U2-04",
+      "slug_exportacion": "MAT1-U2-04-variacion-lineal-y-ax-b-variacion-directamente-proporcional",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -681,14 +725,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U2-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U2-05-variacion-directamente-proporcional.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U2-05",
+      "enlace_directo": "infografias/mat1.html#MAT1-U2-05",
+      "slug_exportacion": "MAT1-U2-05-variacion-directamente-proporcional",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -739,14 +787,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U2-06",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U2-06-funcion-lineal.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U2-06",
+      "enlace_directo": "infografias/mat1.html#MAT1-U2-06",
+      "slug_exportacion": "MAT1-U2-06-funcion-lineal",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -797,14 +849,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U3-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U3-01-lenguaje-algebraico.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U3-01",
+      "enlace_directo": "infografias/mat1.html#MAT1-U3-01",
+      "slug_exportacion": "MAT1-U3-01-lenguaje-algebraico",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -854,14 +910,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U3-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U3-02-la-ecuacion-como-expresion-simbolica-de-un-estado.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U3-02",
+      "enlace_directo": "infografias/mat1.html#MAT1-U3-02",
+      "slug_exportacion": "MAT1-U3-02-la-ecuacion-como-expresion-simbolica-de-un-estado",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -907,14 +967,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U3-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U3-03-resolucion-de-una-ecuacion-de-primer-grado-con-una-incognita.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U3-03",
+      "enlace_directo": "infografias/mat1.html#MAT1-U3-03",
+      "slug_exportacion": "MAT1-U3-03-resolucion-de-una-ecuacion-de-primer-grado-con-una-incognita",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -965,14 +1029,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U3-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U3-04-aplicacion-de-ecuaciones-de-primer-grado-en-la-resolucion.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U3-04",
+      "enlace_directo": "infografias/mat1.html#MAT1-U3-04",
+      "slug_exportacion": "MAT1-U3-04-aplicacion-de-ecuaciones-de-primer-grado-en-la-resolucion",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1021,14 +1089,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U4-01",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U4-01-soluciones-de-una-ecuacion-lineal-con-dos-incognitas.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U4-01",
+      "enlace_directo": "infografias/mat1.html#MAT1-U4-01",
+      "slug_exportacion": "MAT1-U4-01-soluciones-de-una-ecuacion-lineal-con-dos-incognitas",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1074,14 +1146,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U4-02",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U4-02-metodo-grafico.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U4-02",
+      "enlace_directo": "infografias/mat1.html#MAT1-U4-02",
+      "slug_exportacion": "MAT1-U4-02-metodo-grafico",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1126,14 +1202,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U4-03",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U4-03-sistemas-consistentes-e-inconsistentes.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U4-03",
+      "enlace_directo": "infografias/mat1.html#MAT1-U4-03",
+      "slug_exportacion": "MAT1-U4-03-sistemas-consistentes-e-inconsistentes",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1178,14 +1258,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U4-04",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U4-04-sistemas-equivalentes-de-ecuaciones-lineales.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U4-04",
+      "enlace_directo": "infografias/mat1.html#MAT1-U4-04",
+      "slug_exportacion": "MAT1-U4-04-sistemas-equivalentes-de-ecuaciones-lineales",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1234,14 +1318,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U4-05",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U4-05-metodos-algebraicos-de-resolucion.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U4-05",
+      "enlace_directo": "infografias/mat1.html#MAT1-U4-05",
+      "slug_exportacion": "MAT1-U4-05-metodos-algebraicos-de-resolucion",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1284,14 +1372,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "MAT1-U4-06",
       "estado": "pendiente",
-      "archivo": "infografias/mat1/MAT1-U4-06-sistemas-de-ecuaciones-lineales-3-3.html",
+      "pagina": "infografias/mat1.html",
+      "ancla": "#MAT1-U4-06",
+      "enlace_directo": "infografias/mat1.html#MAT1-U4-06",
+      "slug_exportacion": "MAT1-U4-06-sistemas-de-ecuaciones-lineales-3-3",
       "asignatura": "Matemáticas I",
       "area": "Matemáticas",
       "acento": "#1565C0",
@@ -1340,8 +1432,9 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     }
   ]

@@ -12,7 +12,8 @@
     "en_curso",
     "hecha"
   ],
-  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se agrega su sección a la página de su materia (infografias/{asig}.html; la primera vez se crea la página con galería y visor), se revisa y se cambia estado a «hecha».",
+  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con su enlace directo {asig}.html#{id}.",
   "sistema_diseno": {
     "lienzo": {
       "ancho_px": 1920,
@@ -89,8 +90,20 @@
       "Visuales: SVG plano y sencillo (sin fotos, 3D ni degradados fuertes); solo si 'visual' trae texto.",
       "Contraste mínimo 4.5:1; fondo blanco."
     ],
+    "pagina_por_materia": {
+      "archivo": "infografias/{asig}.html (una por materia: est1, est2, mat1…mat4, cib1, cib2), con <meta name=\"robots\" content=\"noindex, nofollow\">; no se enlaza desde el menú",
+      "galeria": "Encabezado con el nombre de la materia; infografías agrupadas por unidad; cada una como miniatura (la misma infografía 1920×1080 escalada, proporción 16:9) con su «Tema n.n» y título debajo; rejilla de 4 columnas en escritorio, 2 en tableta, 1 en celular.",
+      "visor": "Al tocar una miniatura se abre ampliada a pantalla completa (escalada para caber, sin deformar); flechas anterior/siguiente; cerrar con Esc o ×; la URL cambia a #{id} y abrir la página con ese ancla la muestra ya ampliada.",
+      "acciones_en_visor": [
+        "Descargar PNG 1920×1080 ({slug_exportacion}.png)",
+        "Descargar PDF de una página 1920×1080 ({slug_exportacion}.pdf)",
+        "Compartir"
+      ],
+      "compartir": "En celular usa el menú nativo de compartir (navigator.share) con el enlace directo y, si el navegador lo permite, la imagen PNG; en computadora copia el enlace directo al portapapeles y avisa «Enlace copiado». El enlace solo funciona con el sitio publicado (p. ej. GitHub Pages).",
+      "construccion": "Cada infografía es un <section id=\"{id}\" class=\"ig\"> de 1920×1080 dentro de la página; la miniatura es esa misma sección escalada con transform: scale(). Exportación PNG/PDF en el navegador (p. ej. html-to-image + jsPDF por CDN), después de que KaTeX termine de pintar."
+    },
     "salida": {
-      "formato": "Un HTML por infografía, autocontenido, 1920×1080, con <meta name=\"robots\" content=\"noindex, nofollow\">",
+      "formato": "Cada infografía es una sección de 1920×1080 dentro de la página de su materia",
       "cdn": [
         "KaTeX 0.16.9 (css + js + auto-render)",
         "Google Fonts: Montserrat, Source Sans 3, JetBrains Mono"
@@ -111,7 +124,8 @@
     "Fórmulas KaTeX sin errores; fracciones apiladas",
     "Sin claves internas visibles",
     "Pie «Autor: Pedro Nequiz · 2026»",
-    "Meta noindex",
-    "Exportada a PNG y PDF"
+    "Miniatura y título visibles en la galería de su materia",
+    "Se amplía, y su enlace #id la abre ampliada",
+    "PNG, PDF y Compartir funcionan"
   ]
 }

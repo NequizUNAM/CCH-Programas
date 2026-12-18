@@ -12,7 +12,8 @@
     "en_curso",
     "hecha"
   ],
-  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se crea el HTML en 'archivo', se exporta y se cambia estado a «hecha».",
+  "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se agrega su sección a la página de su materia (infografias/{asig}.html; la primera vez se crea la página con galería y visor), se revisa y se cambia estado a «hecha».",
+  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con su enlace directo {asig}.html#{id}.",
   "asignatura": "Estadística y Probabilidad II",
   "codigo": "EST2",
   "area": "Estadística",
@@ -21,7 +22,10 @@
     {
       "id": "EST2-U1-01",
       "estado": "pendiente",
-      "archivo": "infografias/est2/EST2-U1-01-variables-aleatorias-discretas-y-sus-distribuciones.html",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-U1-01",
+      "enlace_directo": "infografias/est2.html#EST2-U1-01",
+      "slug_exportacion": "EST2-U1-01-variables-aleatorias-discretas-y-sus-distribuciones",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -85,14 +89,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST2-U1-02",
       "estado": "pendiente",
-      "archivo": "infografias/est2/EST2-U1-02-distribucion-binomial.html",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-U1-02",
+      "enlace_directo": "infografias/est2.html#EST2-U1-02",
+      "slug_exportacion": "EST2-U1-02-distribucion-binomial",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -149,14 +157,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST2-U1-03",
       "estado": "pendiente",
-      "archivo": "infografias/est2/EST2-U1-03-variables-aleatorias-continuas-y-sus-funciones-de-densidad.html",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-U1-03",
+      "enlace_directo": "infografias/est2.html#EST2-U1-03",
+      "slug_exportacion": "EST2-U1-03-variables-aleatorias-continuas-y-sus-funciones-de-densidad",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -207,14 +219,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST2-U1-04",
       "estado": "pendiente",
-      "archivo": "infografias/est2/EST2-U1-04-distribucion-normal.html",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-U1-04",
+      "enlace_directo": "infografias/est2.html#EST2-U1-04",
+      "slug_exportacion": "EST2-U1-04-distribucion-normal",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -273,14 +289,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST2-U2-01",
       "estado": "pendiente",
-      "archivo": "infografias/est2/EST2-U2-01-poblacion-y-muestra.html",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-U2-01",
+      "enlace_directo": "infografias/est2.html#EST2-U2-01",
+      "slug_exportacion": "EST2-U2-01-poblacion-y-muestra",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -335,14 +355,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST2-U2-02",
       "estado": "pendiente",
-      "archivo": "infografias/est2/EST2-U2-02-las-variables-aleatorias-media-y-proporcion-muestrales.html",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-U2-02",
+      "enlace_directo": "infografias/est2.html#EST2-U2-02",
+      "slug_exportacion": "EST2-U2-02-las-variables-aleatorias-media-y-proporcion-muestrales",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -400,14 +424,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST2-U3-01",
       "estado": "pendiente",
-      "archivo": "infografias/est2/EST2-U3-01-tipos-de-inferencias-estadisticas.html",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-U3-01",
+      "enlace_directo": "infografias/est2.html#EST2-U3-01",
+      "slug_exportacion": "EST2-U3-01-tipos-de-inferencias-estadisticas",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -450,14 +478,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST2-U3-02",
       "estado": "pendiente",
-      "archivo": "infografias/est2/EST2-U3-02-intervalos-de-confianza-para-la-media-y-la-proporcion.html",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-U3-02",
+      "enlace_directo": "infografias/est2.html#EST2-U3-02",
+      "slug_exportacion": "EST2-U3-02-intervalos-de-confianza-para-la-media-y-la-proporcion",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -515,14 +547,18 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     },
     {
       "id": "EST2-U3-03",
       "estado": "pendiente",
-      "archivo": "infografias/est2/EST2-U3-03-contraste-de-hipotesis-para-la-media-y-la-proporcion.html",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-U3-03",
+      "enlace_directo": "infografias/est2.html#EST2-U3-03",
+      "slug_exportacion": "EST2-U3-03-contraste-de-hipotesis-para-la-media-y-la-proporcion",
       "asignatura": "Estadística y Probabilidad II",
       "area": "Estadística",
       "acento": "#1B7A3E",
@@ -580,8 +616,9 @@
         "Fórmulas KaTeX sin errores; fracciones apiladas": false,
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
-        "Meta noindex": false,
-        "Exportada a PNG y PDF": false
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía, y su enlace #id la abre ampliada": false,
+        "PNG, PDF y Compartir funcionan": false
       }
     }
   ]
