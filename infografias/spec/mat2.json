@@ -13,7 +13,7 @@
     "hecha"
   ],
   "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se agrega su sección a la página de su materia (infografias/{asig}.html; la primera vez se crea la página con galería y visor), se revisa y se cambia estado a «hecha».",
-  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con su enlace directo {asig}.html#{id}.",
+  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con el enlace {asig}.html?ver={id}, que abre solo esa infografía.",
   "asignatura": "Matemáticas II",
   "codigo": "MAT2",
   "area": "Matemáticas",
@@ -24,7 +24,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U1-01",
-      "enlace_directo": "infografias/mat2.html#MAT2-U1-01",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-01",
       "slug_exportacion": "MAT2-U1-01-problemas-que-dan-lugar-a-ecuaciones-cuadraticas",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -78,7 +78,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -87,7 +88,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U1-02",
-      "enlace_directo": "infografias/mat2.html#MAT2-U1-02",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-02",
       "slug_exportacion": "MAT2-U1-02-resolucion-de-ecuaciones-cuadraticas-por-transposicion",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -145,7 +146,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -154,7 +156,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U1-03",
-      "enlace_directo": "infografias/mat2.html#MAT2-U1-03",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-03",
       "slug_exportacion": "MAT2-U1-03-metodos-algebraicos-para-resolver-ecuaciones-cuadraticas",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -208,7 +210,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -217,7 +220,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U1-04",
-      "enlace_directo": "infografias/mat2.html#MAT2-U1-04",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-04",
       "slug_exportacion": "MAT2-U1-04-discriminante-y-naturaleza-de-las-soluciones",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -270,7 +273,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -279,7 +283,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-01",
-      "enlace_directo": "infografias/mat2.html#MAT2-U2-01",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-01",
       "slug_exportacion": "MAT2-U2-01-modelo-de-funcion-cuadratica",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -332,7 +336,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -341,7 +346,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-02",
-      "enlace_directo": "infografias/mat2.html#MAT2-U2-02",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-02",
       "slug_exportacion": "MAT2-U2-02-variacion-lineal-y-cuadratica",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -396,7 +401,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -405,7 +411,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-03",
-      "enlace_directo": "infografias/mat2.html#MAT2-U2-03",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-03",
       "slug_exportacion": "MAT2-U2-03-definicion-de-funcion-cuadratica-y-elementos-de-su-grafica",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -469,7 +475,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -478,7 +485,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-04",
-      "enlace_directo": "infografias/mat2.html#MAT2-U2-04",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-04",
       "slug_exportacion": "MAT2-U2-04-representacion-analitica-y-grafica-de-la-funcion-cuadratica",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -531,7 +538,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -540,7 +548,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-05",
-      "enlace_directo": "infografias/mat2.html#MAT2-U2-05",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-05",
       "slug_exportacion": "MAT2-U2-05-ceros-de-la-funcion-soluciones-reales-o-complejas",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -594,7 +602,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -603,7 +612,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-06",
-      "enlace_directo": "infografias/mat2.html#MAT2-U2-06",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-06",
       "slug_exportacion": "MAT2-U2-06-forma-estandar-de-la-funcion-cuadratica",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -650,7 +659,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -659,7 +669,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-07",
-      "enlace_directo": "infografias/mat2.html#MAT2-U2-07",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-07",
       "slug_exportacion": "MAT2-U2-07-aplicacion-de-funciones-cuadraticas",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -711,7 +721,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -720,7 +731,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-01",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-01",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-01",
       "slug_exportacion": "MAT2-U3-01-historia-de-la-geometria",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -770,7 +781,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -779,7 +791,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-02",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-02",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-02",
       "slug_exportacion": "MAT2-U3-02-elementos-basicos-de-geometria-plana",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -844,7 +856,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -853,7 +866,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-03",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-03",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-03",
       "slug_exportacion": "MAT2-U3-03-construcciones-con-regla-y-compas",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -916,7 +929,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -925,7 +939,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-04",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-04",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-04",
       "slug_exportacion": "MAT2-U3-04-angulos-clasificacion",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -984,7 +998,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -993,7 +1008,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-05",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-05",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-05",
       "slug_exportacion": "MAT2-U3-05-angulos-entre-rectas-paralelas-cortadas-por-una-transversal",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1051,7 +1066,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1060,7 +1076,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-06",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-06",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-06",
       "slug_exportacion": "MAT2-U3-06-clasificacion-de-los-triangulos",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1123,7 +1139,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1132,7 +1149,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-07",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-07",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-07",
       "slug_exportacion": "MAT2-U3-07-desigualdad-del-triangulo",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1179,7 +1196,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1188,7 +1206,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-08",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-08",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-08",
       "slug_exportacion": "MAT2-U3-08-propiedades-del-triangulo",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1236,7 +1254,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1245,7 +1264,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-09",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-09",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-09",
       "slug_exportacion": "MAT2-U3-09-rectas-notables-del-triangulo",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1295,7 +1314,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1304,7 +1324,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-10",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-10",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-10",
       "slug_exportacion": "MAT2-U3-10-poligonos",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1367,7 +1387,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1376,7 +1397,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-11",
-      "enlace_directo": "infografias/mat2.html#MAT2-U3-11",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-11",
       "slug_exportacion": "MAT2-U3-11-circulo-y-circunferencia",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1438,7 +1459,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1447,7 +1469,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-01",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-01",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-01",
       "slug_exportacion": "MAT2-U4-01-congruencia-de-triangulos",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1499,7 +1521,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1508,7 +1531,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-02",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-02",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-02",
       "slug_exportacion": "MAT2-U4-02-criterios-de-congruencia-de-triangulos",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1553,7 +1576,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1562,7 +1586,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-03",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-03",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-03",
       "slug_exportacion": "MAT2-U4-03-construcciones-geometricas-y-triangulo-isosceles",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1617,7 +1641,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1626,7 +1651,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-04",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-04",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-04",
       "slug_exportacion": "MAT2-U4-04-problemas-que-involucran-congruencia-de-triangulos",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1675,7 +1700,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1684,7 +1710,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-05",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-05",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-05",
       "slug_exportacion": "MAT2-U4-05-semejanza",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1731,7 +1757,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1740,7 +1767,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-06",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-06",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-06",
       "slug_exportacion": "MAT2-U4-06-semejanza-de-triangulos",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1786,7 +1813,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1795,7 +1823,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-07",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-07",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-07",
       "slug_exportacion": "MAT2-U4-07-criterios-de-semejanza-de-triangulos",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1841,7 +1869,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1850,7 +1879,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-08",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-08",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-08",
       "slug_exportacion": "MAT2-U4-08-razon-entre-perimetros-y-entre-areas-de-triangulos",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1898,7 +1927,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1907,7 +1937,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-09",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-09",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-09",
       "slug_exportacion": "MAT2-U4-09-problemas-de-aplicacion-que-involucran-semejanza",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -1953,7 +1983,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1962,7 +1993,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-10",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-10",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-10",
       "slug_exportacion": "MAT2-U4-10-teorema-de-tales",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -2009,7 +2040,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -2018,7 +2050,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-11",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-11",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-11",
       "slug_exportacion": "MAT2-U4-11-teorema-de-pitagoras-y-su-reciproco",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -2066,7 +2098,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -2075,7 +2108,7 @@
       "estado": "pendiente",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-12",
-      "enlace_directo": "infografias/mat2.html#MAT2-U4-12",
+      "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-12",
       "slug_exportacion": "MAT2-U4-12-problemas-de-longitudes-y-areas-congruencia-semejanza-tales",
       "asignatura": "Matemáticas II",
       "area": "Matemáticas",
@@ -2132,7 +2165,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     }

@@ -13,7 +13,7 @@
     "hecha"
   ],
   "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se agrega su sección a la página de su materia (infografias/{asig}.html; la primera vez se crea la página con galería y visor), se revisa y se cambia estado a «hecha».",
-  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con su enlace directo {asig}.html#{id}.",
+  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con el enlace {asig}.html?ver={id}, que abre solo esa infografía.",
   "asignatura": "Cibernética y Computación I",
   "codigo": "CIB1",
   "area": "Cibernética",
@@ -24,7 +24,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-01",
-      "enlace_directo": "infografias/cib1.html#CIB1-U1-01",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-01",
       "slug_exportacion": "CIB1-U1-01-cibernetica-concepto-antecedentes-y-transdisciplina",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -74,7 +74,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -83,7 +84,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-02",
-      "enlace_directo": "infografias/cib1.html#CIB1-U1-02",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-02",
       "slug_exportacion": "CIB1-U1-02-obra-de-autores-y-autoras-de-la-cibernetica",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -143,7 +144,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -152,7 +154,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-03",
-      "enlace_directo": "infografias/cib1.html#CIB1-U1-03",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-03",
       "slug_exportacion": "CIB1-U1-03-sistemas-concepto-elementos-ambiente-y-clasificacion",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -207,7 +209,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -216,7 +219,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-04",
-      "enlace_directo": "infografias/cib1.html#CIB1-U1-04",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-04",
       "slug_exportacion": "CIB1-U1-04-funcionamiento-y-control-de-un-sistema",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -268,7 +271,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -277,7 +281,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-05",
-      "enlace_directo": "infografias/cib1.html#CIB1-U1-05",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-05",
       "slug_exportacion": "CIB1-U1-05-sustentabilidad",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -327,7 +331,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -336,7 +341,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-06",
-      "enlace_directo": "infografias/cib1.html#CIB1-U1-06",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-06",
       "slug_exportacion": "CIB1-U1-06-modelos-de-sistemas",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -397,7 +402,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -406,7 +412,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-07",
-      "enlace_directo": "infografias/cib1.html#CIB1-U1-07",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-07",
       "slug_exportacion": "CIB1-U1-07-desarrollo-de-un-modelo-de-un-sistema",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -455,7 +461,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -464,7 +471,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-01",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-01",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-01",
       "slug_exportacion": "CIB1-U2-01-sistemas-de-numeracion-y-conversiones",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -523,7 +530,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -532,7 +540,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-02",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-02",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-02",
       "slug_exportacion": "CIB1-U2-02-tipos-de-datos-primitivos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -590,7 +598,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -599,7 +608,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-03",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-03",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-03",
       "slug_exportacion": "CIB1-U2-03-aritmetica-del-sistema-binario",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -651,7 +660,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -660,7 +670,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-04",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-04",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-04",
       "slug_exportacion": "CIB1-U2-04-operaciones-en-octal-y-hexadecimal",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -712,7 +722,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -721,7 +732,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-05",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-05",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-05",
       "slug_exportacion": "CIB1-U2-05-variable-booleana",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -774,7 +785,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -783,7 +795,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-06",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-06",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-06",
       "slug_exportacion": "CIB1-U2-06-operaciones-basicas-del-algebra-de-boole",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -833,7 +845,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -842,7 +855,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-07",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-07",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-07",
       "slug_exportacion": "CIB1-U2-07-funcion-booleana-y-tablas-de-verdad",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -896,7 +909,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -905,7 +919,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-08",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-08",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-08",
       "slug_exportacion": "CIB1-U2-08-modelo-de-caja-negra",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -955,7 +969,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -964,7 +979,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-09",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-09",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-09",
       "slug_exportacion": "CIB1-U2-09-suma-de-productos-minterminos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1011,7 +1026,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1020,7 +1036,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-10",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-10",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-10",
       "slug_exportacion": "CIB1-U2-10-simplificacion-de-funciones-booleanas",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1078,7 +1094,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1087,7 +1104,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-11",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-11",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-11",
       "slug_exportacion": "CIB1-U2-11-mapas-de-karnaugh",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1139,7 +1156,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1148,7 +1166,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-12",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-12",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-12",
       "slug_exportacion": "CIB1-U2-12-implementacion-de-circuitos-digitales",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1203,7 +1221,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1212,7 +1231,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-13",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-13",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-13",
       "slug_exportacion": "CIB1-U2-13-construccion-o-simulacion-del-circuito-logico",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1265,7 +1284,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1274,7 +1294,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-14",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-14",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-14",
       "slug_exportacion": "CIB1-U2-14-circuitos-complejos-a-partir-de-circuitos-simples",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1325,7 +1345,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1334,7 +1355,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-15",
-      "enlace_directo": "infografias/cib1.html#CIB1-U2-15",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-15",
       "slug_exportacion": "CIB1-U2-15-expresiones-booleanas-y-proposiciones-logicas",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1392,7 +1413,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1401,7 +1423,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-01",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-01",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-01",
       "slug_exportacion": "CIB1-U3-01-el-problema-elementos-y-tipos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1461,7 +1483,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1470,7 +1493,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-02",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-02",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-02",
       "slug_exportacion": "CIB1-U3-02-etapas-de-la-metodologia-de-solucion-de-problemas",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1530,7 +1553,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1539,7 +1563,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-03",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-03",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-03",
       "slug_exportacion": "CIB1-U3-03-algoritmo-diagrama-de-flujo-y-pseudocodigo-secuenciales",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1590,7 +1614,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1599,7 +1624,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-04",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-04",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-04",
       "slug_exportacion": "CIB1-U3-04-expresiones-y-operadores-relacionales-y-logicos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1651,7 +1676,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1660,7 +1686,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-05",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-05",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-05",
       "slug_exportacion": "CIB1-U3-05-algoritmos-para-problemas-condicionales",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1714,7 +1740,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1723,7 +1750,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-06",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-06",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-06",
       "slug_exportacion": "CIB1-U3-06-estructuras-de-control-repetitivas-algoritmos-ciclicos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1780,7 +1807,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1789,7 +1817,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-07",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-07",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-07",
       "slug_exportacion": "CIB1-U3-07-lenguajes-de-programacion-y-lenguaje-java",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1844,7 +1872,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1853,7 +1882,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-08",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-08",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-08",
       "slug_exportacion": "CIB1-U3-08-entorno-de-desarrollo-de-java",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1909,7 +1938,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1918,7 +1948,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-09",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-09",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-09",
       "slug_exportacion": "CIB1-U3-09-expresiones-y-operadores-aritmeticos",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -1971,7 +2001,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -1980,7 +2011,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-10",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-10",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-10",
       "slug_exportacion": "CIB1-U3-10-entrada-de-datos-con-scanner",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -2039,7 +2070,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -2048,7 +2080,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-11",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-11",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-11",
       "slug_exportacion": "CIB1-U3-11-sentencias-condicionales-en-java",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -2100,7 +2132,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -2109,7 +2142,7 @@
       "estado": "pendiente",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-12",
-      "enlace_directo": "infografias/cib1.html#CIB1-U3-12",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-12",
       "slug_exportacion": "CIB1-U3-12-estructuras-de-control-de-ciclo-en-java",
       "asignatura": "Cibernética y Computación I",
       "area": "Cibernética",
@@ -2161,7 +2194,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     }

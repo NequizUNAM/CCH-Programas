@@ -13,7 +13,7 @@
     "hecha"
   ],
   "como_pedir": "«Construye EST1-U1-01»: se lee su objeto, se agrega su sección a la página de su materia (infografias/{asig}.html; la primera vez se crea la página con galería y visor), se revisa y se cambia estado a «hecha».",
-  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con su enlace directo {asig}.html#{id}.",
+  "estructura": "Una página por materia en infografias/{asig}.html con galería de miniaturas; cada infografía se amplía, se exporta a PNG/PDF y se comparte con el enlace {asig}.html?ver={id}, que abre solo esa infografía.",
   "asignatura": "Estadística y Probabilidad I",
   "codigo": "EST1",
   "area": "Estadística",
@@ -24,7 +24,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U1-01",
-      "enlace_directo": "infografias/est1.html#EST1-U1-01",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U1-01",
       "slug_exportacion": "EST1-U1-01-nociones-basicas",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -85,7 +85,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -94,7 +95,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U1-02",
-      "enlace_directo": "infografias/est1.html#EST1-U1-02",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U1-02",
       "slug_exportacion": "EST1-U1-02-representacion-tabular",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -160,7 +161,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -169,7 +171,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U1-03",
-      "enlace_directo": "infografias/est1.html#EST1-U1-03",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U1-03",
       "slug_exportacion": "EST1-U1-03-representacion-grafica",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -233,7 +235,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -242,7 +245,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U1-04",
-      "enlace_directo": "infografias/est1.html#EST1-U1-04",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U1-04",
       "slug_exportacion": "EST1-U1-04-medidas-estadisticas",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -308,7 +311,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -317,7 +321,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U2-01",
-      "enlace_directo": "infografias/est1.html#EST1-U2-01",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U2-01",
       "slug_exportacion": "EST1-U2-01-correlacion-entre-dos-variables-estadisticas",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -367,7 +371,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -376,7 +381,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U2-02",
-      "enlace_directo": "infografias/est1.html#EST1-U2-02",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U2-02",
       "slug_exportacion": "EST1-U2-02-relacion-entre-dos-variables-cualitativas",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -428,7 +433,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -437,7 +443,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U2-03",
-      "enlace_directo": "infografias/est1.html#EST1-U2-03",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U2-03",
       "slug_exportacion": "EST1-U2-03-relacion-entre-dos-variables-cuantitativas",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -496,7 +502,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -505,7 +512,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U3-01",
-      "enlace_directo": "infografias/est1.html#EST1-U3-01",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U3-01",
       "slug_exportacion": "EST1-U3-01-la-probabilidad-y-su-objeto-de-estudio",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -564,7 +571,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -573,7 +581,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U3-02",
-      "enlace_directo": "infografias/est1.html#EST1-U3-02",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U3-02",
       "slug_exportacion": "EST1-U3-02-enfoques-de-la-probabilidad",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -620,7 +628,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -629,7 +638,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U3-03",
-      "enlace_directo": "infografias/est1.html#EST1-U3-03",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U3-03",
       "slug_exportacion": "EST1-U3-03-calculo-de-la-probabilidad-de-eventos-simples-y-compuestos",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -684,7 +693,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     },
@@ -693,7 +703,7 @@
       "estado": "pendiente",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U3-04",
-      "enlace_directo": "infografias/est1.html#EST1-U3-04",
+      "enlace_compartir": "infografias/est1.html?ver=EST1-U3-04",
       "slug_exportacion": "EST1-U3-04-probabilidad-condicional-y-de-eventos-independientes",
       "asignatura": "Estadística y Probabilidad I",
       "area": "Estadística",
@@ -747,7 +757,8 @@
         "Sin claves internas visibles": false,
         "Pie «Autor: Pedro Nequiz · 2026»": false,
         "Miniatura y título visibles en la galería de su materia": false,
-        "Se amplía, y su enlace #id la abre ampliada": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
         "PNG, PDF y Compartir funcionan": false
       }
     }

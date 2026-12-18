@@ -2,7 +2,7 @@
 
 199 infografías horizontales (1920×1080) de consulta rápida, una por temática. Estados: ☐ pendiente · ◐ en curso · ☑ hecha.
 
-Una página por materia (`infografias/{asig}.html`) con galería de miniaturas; cada infografía se amplía, se descarga en PNG o PDF y se comparte con su enlace directo `{asig}.html#{clave}`.
+Una página por materia (`infografias/{asig}.html`) con galería de miniaturas; cada infografía se amplía, se descarga en PNG o PDF y se comparte con el enlace `{asig}.html?ver={clave}`, que abre solo esa infografía ampliada (sin galería ni menú).
 
 Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.json`, se agrega a la página de su materia (la primera vez se crea la página con su galería y visor), se revisa y se marca como hecha aquí y en `checklist.json`.
 

@@ -18,19 +18,19 @@ Una **página por materia**: `infografias/est1.html`, `est2.html`, `mat1.html` �
 - **Galería:** cada infografía aparece como miniatura (16:9) con «Tema n.n» y su título, agrupadas por unidad.
 - **Visor:** al tocar una miniatura se abre completa; flechas anterior/siguiente; Esc o × para cerrar.
 - **Exportar:** desde el visor, PNG 1920×1080 o PDF de una página.
-- **Compartir:** cada infografía tiene enlace directo `{asig}.html#{clave}` que la abre ya ampliada. En celular, el botón «Compartir» abre el menú nativo (enlace o imagen PNG); en computadora copia el enlace. El enlace solo funciona con el sitio publicado (p. ej. GitHub Pages).
+- **Compartir:** el enlace `{asig}.html?ver={clave}` abre **solo esa infografía** ampliada en HTML, sin galería, sin menú ni otras infografías, con sus botones Descargar PNG, Descargar PDF y Compartir. En celular, «Compartir» abre el menú nativo (enlace o imagen PNG); en computadora copia el enlace. El enlace solo funciona con el sitio publicado (p. ej. GitHub Pages).
 
 ## Nomenclatura
 
-Clave `{ASIG}-U{unidad}-{nn}`, donde `nn` es el consecutivo del tema dentro de la unidad (tema 1.2 → `EST1-U1-02`). Es el `id` de su sección, el ancla del enlace directo y el inicio del nombre de exportación: `EST1-U1-02-representacion-tabular.png` / `.pdf`. En la infografía solo se ve «Tema 1.2» y el título.
+Clave `{ASIG}-U{unidad}-{nn}`, donde `nn` es el consecutivo del tema dentro de la unidad (tema 1.2 → `EST1-U1-02`). Es el `id` de su sección, el valor de `?ver=` al compartir y el inicio del nombre de exportación: `EST1-U1-02-representacion-tabular.png` / `.pdf`. En la infografía solo se ve «Tema 1.2» y el título.
 
 ## Archivos
 
 | Archivo | Para qué |
 |---|---|
 | `CHECKLIST.md` | Índice de las 199 infografías con su estado (☐ pendiente · ◐ en curso · ☑ hecha) |
-| `checklist.json` | El mismo índice en JSON: `id`, `tema`, `titulo`, `pagina`, `enlace_directo`, `estado` |
-| `spec/sistema-diseno.json` | Lienzo, paleta, tipografía, estructura, página por materia (galería, visor, exportar, compartir) y lista de revisión |
+| `checklist.json` | El mismo índice en JSON: `id`, `tema`, `titulo`, `pagina`, `enlace_compartir`, `estado` |
+| `spec/sistema-diseno.json` | Lienzo, paleta, tipografía, estructura, página por materia (galería, visor, modo compartido, exportar) y lista de revisión |
 | `spec/{asig}.json` | Una ficha por infografía: tarjetas de consulta (concepto, fórmula KaTeX o código, definición breve, visual opcional) y su checklist |
 
 ## Cómo pedir una
