@@ -21,7 +21,7 @@
   "infografias": [
     {
       "id": "EST1-U1-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U1-01",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U1-01",
@@ -108,7 +108,7 @@
     },
     {
       "id": "EST1-U1-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U1-02",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U1-02",
@@ -200,7 +200,7 @@
     },
     {
       "id": "EST1-U1-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U1-03",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U1-03",
@@ -290,7 +290,7 @@
     },
     {
       "id": "EST1-U1-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U1-04",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U1-04",
@@ -382,7 +382,7 @@
     },
     {
       "id": "EST1-U2-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U2-01",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U2-01",
@@ -397,7 +397,7 @@
       "subtitulo": "Tema 2.1 · Datos Bivariados",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#3730A3",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -454,7 +454,7 @@
     },
     {
       "id": "EST1-U2-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U2-02",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U2-02",
@@ -469,7 +469,7 @@
       "subtitulo": "Tema 2.2 · Datos Bivariados",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#3730A3",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -528,7 +528,7 @@
     },
     {
       "id": "EST1-U2-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U2-03",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U2-03",
@@ -611,7 +611,7 @@
     },
     {
       "id": "EST1-U3-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U3-01",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U3-01",
@@ -694,7 +694,7 @@
     },
     {
       "id": "EST1-U3-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U3-02",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U3-02",
@@ -709,7 +709,7 @@
       "subtitulo": "Tema 3.2 · Azar y probabilidad",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#3730A3",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -761,7 +761,7 @@
     },
     {
       "id": "EST1-U3-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U3-03",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U3-03",
@@ -776,7 +776,7 @@
       "subtitulo": "Tema 3.3 · Azar y probabilidad",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#3730A3",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -838,7 +838,7 @@
     },
     {
       "id": "EST1-U3-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/est1.html",
       "ancla": "#EST1-U3-04",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U3-04",
@@ -853,7 +853,7 @@
       "subtitulo": "Tema 3.4 · Azar y probabilidad",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#3730A3",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,

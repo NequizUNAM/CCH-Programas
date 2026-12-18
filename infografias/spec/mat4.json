@@ -21,7 +21,7 @@
   "infografias": [
     {
       "id": "MAT4-U1-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U1-01",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U1-01",
@@ -113,7 +113,7 @@
     },
     {
       "id": "MAT4-U1-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U1-02",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U1-02",
@@ -205,7 +205,7 @@
     },
     {
       "id": "MAT4-U1-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U1-03",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U1-03",
@@ -295,7 +295,7 @@
     },
     {
       "id": "MAT4-U1-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U1-04",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U1-04",
@@ -310,7 +310,7 @@
       "subtitulo": "Tema 1.4 · Noción del concepto de función y funciones polinomiales",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -370,7 +370,7 @@
     },
     {
       "id": "MAT4-U1-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U1-05",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U1-05",
@@ -385,7 +385,7 @@
       "subtitulo": "Tema 1.5 · Noción del concepto de función y funciones polinomiales",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -444,7 +444,7 @@
     },
     {
       "id": "MAT4-U2-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U2-01",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-01",
@@ -459,7 +459,7 @@
       "subtitulo": "Tema 2.1 · Funciones racionales y con radicales",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -511,7 +511,7 @@
     },
     {
       "id": "MAT4-U2-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U2-02",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-02",
@@ -602,7 +602,7 @@
     },
     {
       "id": "MAT4-U2-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U2-03",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-03",
@@ -617,7 +617,7 @@
       "subtitulo": "Tema 2.3 · Funciones racionales y con radicales",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -676,7 +676,7 @@
     },
     {
       "id": "MAT4-U2-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U2-04",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-04",
@@ -759,7 +759,7 @@
     },
     {
       "id": "MAT4-U2-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U2-05",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-05",
@@ -774,7 +774,7 @@
       "subtitulo": "Tema 2.5 · Funciones racionales y con radicales",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -835,7 +835,7 @@
     },
     {
       "id": "MAT4-U2-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U2-06",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-06",
@@ -850,7 +850,7 @@
       "subtitulo": "Tema 2.6 · Funciones racionales y con radicales",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -910,7 +910,7 @@
     },
     {
       "id": "MAT4-U2-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U2-07",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-07",
@@ -925,7 +925,7 @@
       "subtitulo": "Tema 2.7 · Funciones racionales y con radicales",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -986,7 +986,7 @@
     },
     {
       "id": "MAT4-U3-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U3-01",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-01",
@@ -1001,7 +1001,7 @@
       "subtitulo": "Tema 3.1 · Funciones exponenciales y logarítmicas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1063,7 +1063,7 @@
     },
     {
       "id": "MAT4-U3-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U3-02",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-02",
@@ -1078,7 +1078,7 @@
       "subtitulo": "Tema 3.2 · Funciones exponenciales y logarítmicas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1131,7 +1131,7 @@
     },
     {
       "id": "MAT4-U3-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U3-03",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-03",
@@ -1146,7 +1146,7 @@
       "subtitulo": "Tema 3.3 · Funciones exponenciales y logarítmicas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1207,7 +1207,7 @@
     },
     {
       "id": "MAT4-U3-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U3-04",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-04",
@@ -1222,7 +1222,7 @@
       "subtitulo": "Tema 3.4 · Funciones exponenciales y logarítmicas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1282,7 +1282,7 @@
     },
     {
       "id": "MAT4-U3-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U3-05",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-05",
@@ -1297,7 +1297,7 @@
       "subtitulo": "Tema 3.5 · Funciones exponenciales y logarítmicas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1358,7 +1358,7 @@
     },
     {
       "id": "MAT4-U3-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U3-06",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-06",
@@ -1373,7 +1373,7 @@
       "subtitulo": "Tema 3.6 · Funciones exponenciales y logarítmicas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1433,7 +1433,7 @@
     },
     {
       "id": "MAT4-U3-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U3-07",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-07",
@@ -1516,7 +1516,7 @@
     },
     {
       "id": "MAT4-U3-08",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U3-08",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-08",
@@ -1531,7 +1531,7 @@
       "subtitulo": "Tema 3.8 · Funciones exponenciales y logarítmicas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1592,7 +1592,7 @@
     },
     {
       "id": "MAT4-U3-09",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U3-09",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-09",
@@ -1607,7 +1607,7 @@
       "subtitulo": "Tema 3.9 · Funciones exponenciales y logarítmicas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1659,7 +1659,7 @@
     },
     {
       "id": "MAT4-U3-10",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U3-10",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-10",
@@ -1742,7 +1742,7 @@
     },
     {
       "id": "MAT4-U4-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U4-01",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-01",
@@ -1826,7 +1826,7 @@
     },
     {
       "id": "MAT4-U4-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U4-02",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-02",
@@ -1909,7 +1909,7 @@
     },
     {
       "id": "MAT4-U4-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U4-03",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-03",
@@ -1924,7 +1924,7 @@
       "subtitulo": "Tema 4.3 · Funciones trigonométricas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1985,7 +1985,7 @@
     },
     {
       "id": "MAT4-U4-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U4-04",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-04",
@@ -2000,7 +2000,7 @@
       "subtitulo": "Tema 4.4 · Funciones trigonométricas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -2060,7 +2060,7 @@
     },
     {
       "id": "MAT4-U4-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U4-05",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-05",
@@ -2144,7 +2144,7 @@
     },
     {
       "id": "MAT4-U4-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U4-06",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-06",
@@ -2228,7 +2228,7 @@
     },
     {
       "id": "MAT4-U4-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat4.html",
       "ancla": "#MAT4-U4-07",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-07",
@@ -2243,7 +2243,7 @@
       "subtitulo": "Tema 4.7 · Funciones trigonométricas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,

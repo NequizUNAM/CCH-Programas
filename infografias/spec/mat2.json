@@ -21,7 +21,7 @@
   "infografias": [
     {
       "id": "MAT2-U1-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U1-01",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-01",
@@ -36,7 +36,7 @@
       "subtitulo": "Tema 1.1 · Ecuaciones cuadráticas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -97,7 +97,7 @@
     },
     {
       "id": "MAT2-U1-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U1-02",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-02",
@@ -179,7 +179,7 @@
     },
     {
       "id": "MAT2-U1-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U1-03",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-03",
@@ -194,7 +194,7 @@
       "subtitulo": "Tema 1.3 · Ecuaciones cuadráticas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -255,7 +255,7 @@
     },
     {
       "id": "MAT2-U1-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U1-04",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-04",
@@ -270,7 +270,7 @@
       "subtitulo": "Tema 1.4 · Ecuaciones cuadráticas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -330,7 +330,7 @@
     },
     {
       "id": "MAT2-U2-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-01",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-01",
@@ -345,7 +345,7 @@
       "subtitulo": "Tema 2.1 · Funciones cuadráticas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -405,7 +405,7 @@
     },
     {
       "id": "MAT2-U2-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-02",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-02",
@@ -420,7 +420,7 @@
       "subtitulo": "Tema 2.2 · Funciones cuadráticas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -482,7 +482,7 @@
     },
     {
       "id": "MAT2-U2-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-03",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-03",
@@ -572,7 +572,7 @@
     },
     {
       "id": "MAT2-U2-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-04",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-04",
@@ -587,7 +587,7 @@
       "subtitulo": "Tema 2.4 · Funciones cuadráticas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -647,7 +647,7 @@
     },
     {
       "id": "MAT2-U2-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-05",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-05",
@@ -662,7 +662,7 @@
       "subtitulo": "Tema 2.5 · Funciones cuadráticas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -723,7 +723,7 @@
     },
     {
       "id": "MAT2-U2-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-06",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-06",
@@ -738,7 +738,7 @@
       "subtitulo": "Tema 2.6 · Funciones cuadráticas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -790,7 +790,7 @@
     },
     {
       "id": "MAT2-U2-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U2-07",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-07",
@@ -805,7 +805,7 @@
       "subtitulo": "Tema 2.7 · Funciones cuadráticas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -864,7 +864,7 @@
     },
     {
       "id": "MAT2-U3-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-01",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-01",
@@ -879,7 +879,7 @@
       "subtitulo": "Tema 3.1 · Elementos básicos de geometría plana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -936,7 +936,7 @@
     },
     {
       "id": "MAT2-U3-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-02",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-02",
@@ -1027,7 +1027,7 @@
     },
     {
       "id": "MAT2-U3-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-03",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-03",
@@ -1116,7 +1116,7 @@
     },
     {
       "id": "MAT2-U3-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-04",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-04",
@@ -1199,7 +1199,7 @@
     },
     {
       "id": "MAT2-U3-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-05",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-05",
@@ -1281,7 +1281,7 @@
     },
     {
       "id": "MAT2-U3-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-06",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-06",
@@ -1370,7 +1370,7 @@
     },
     {
       "id": "MAT2-U3-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-07",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-07",
@@ -1385,7 +1385,7 @@
       "subtitulo": "Tema 3.7 · Elementos básicos de geometría plana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1437,7 +1437,7 @@
     },
     {
       "id": "MAT2-U3-08",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-08",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-08",
@@ -1452,7 +1452,7 @@
       "subtitulo": "Tema 3.8 · Elementos básicos de geometría plana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1505,7 +1505,7 @@
     },
     {
       "id": "MAT2-U3-09",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-09",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-09",
@@ -1520,7 +1520,7 @@
       "subtitulo": "Tema 3.9 · Elementos básicos de geometría plana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1577,7 +1577,7 @@
     },
     {
       "id": "MAT2-U3-10",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-10",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-10",
@@ -1666,7 +1666,7 @@
     },
     {
       "id": "MAT2-U3-11",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U3-11",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-11",
@@ -1754,7 +1754,7 @@
     },
     {
       "id": "MAT2-U4-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-01",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-01",
@@ -1769,7 +1769,7 @@
       "subtitulo": "Tema 4.1 · Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1828,7 +1828,7 @@
     },
     {
       "id": "MAT2-U4-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-02",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-02",
@@ -1843,7 +1843,7 @@
       "subtitulo": "Tema 4.2 · Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1893,7 +1893,7 @@
     },
     {
       "id": "MAT2-U4-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-03",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-03",
@@ -1972,7 +1972,7 @@
     },
     {
       "id": "MAT2-U4-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-04",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-04",
@@ -1987,7 +1987,7 @@
       "subtitulo": "Tema 4.4 · Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -2043,7 +2043,7 @@
     },
     {
       "id": "MAT2-U4-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-05",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-05",
@@ -2058,7 +2058,7 @@
       "subtitulo": "Tema 4.5 · Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -2110,7 +2110,7 @@
     },
     {
       "id": "MAT2-U4-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-06",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-06",
@@ -2125,7 +2125,7 @@
       "subtitulo": "Tema 4.6 · Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -2176,7 +2176,7 @@
     },
     {
       "id": "MAT2-U4-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-07",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-07",
@@ -2191,7 +2191,7 @@
       "subtitulo": "Tema 4.7 · Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -2242,7 +2242,7 @@
     },
     {
       "id": "MAT2-U4-08",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-08",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-08",
@@ -2257,7 +2257,7 @@
       "subtitulo": "Tema 4.8 · Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -2310,7 +2310,7 @@
     },
     {
       "id": "MAT2-U4-09",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-09",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-09",
@@ -2325,7 +2325,7 @@
       "subtitulo": "Tema 4.9 · Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -2376,7 +2376,7 @@
     },
     {
       "id": "MAT2-U4-10",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-10",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-10",
@@ -2391,7 +2391,7 @@
       "subtitulo": "Tema 4.10 · Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -2443,7 +2443,7 @@
     },
     {
       "id": "MAT2-U4-11",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-11",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-11",
@@ -2458,7 +2458,7 @@
       "subtitulo": "Tema 4.11 · Congruencia, semejanza, teorema de Tales y teorema de Pitágoras",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -2511,7 +2511,7 @@
     },
     {
       "id": "MAT2-U4-12",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat2.html",
       "ancla": "#MAT2-U4-12",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-12",

@@ -21,7 +21,7 @@
   "infografias": [
     {
       "id": "CIB2-U1-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U1-01",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U1-01",
@@ -111,7 +111,7 @@
     },
     {
       "id": "CIB2-U1-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U1-02",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U1-02",
@@ -192,7 +192,7 @@
     },
     {
       "id": "CIB2-U1-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U1-03",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U1-03",
@@ -275,7 +275,7 @@
     },
     {
       "id": "CIB2-U1-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U1-04",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U1-04",
@@ -364,7 +364,7 @@
     },
     {
       "id": "CIB2-U1-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U1-05",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U1-05",
@@ -379,7 +379,7 @@
       "subtitulo": "Tema 1.5 · Fundamentos de programación orientada a objetos con Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -440,7 +440,7 @@
     },
     {
       "id": "CIB2-U2-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U2-01",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-01",
@@ -522,7 +522,7 @@
     },
     {
       "id": "CIB2-U2-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U2-02",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-02",
@@ -603,7 +603,7 @@
     },
     {
       "id": "CIB2-U2-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U2-03",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-03",
@@ -618,7 +618,7 @@
       "subtitulo": "Tema 2.3 · Estructuras de control de secuencia en Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -670,7 +670,7 @@
     },
     {
       "id": "CIB2-U2-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U2-04",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-04",
@@ -752,7 +752,7 @@
     },
     {
       "id": "CIB2-U2-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U2-05",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-05",
@@ -767,7 +767,7 @@
       "subtitulo": "Tema 2.5 · Estructuras de control de secuencia en Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -817,7 +817,7 @@
     },
     {
       "id": "CIB2-U2-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U2-06",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-06",
@@ -832,7 +832,7 @@
       "subtitulo": "Tema 2.6 · Estructuras de control de secuencia en Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -892,7 +892,7 @@
     },
     {
       "id": "CIB2-U2-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U2-07",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-07",
@@ -973,7 +973,7 @@
     },
     {
       "id": "CIB2-U2-08",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U2-08",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-08",
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "CIB2-U2-09",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U2-09",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-09",
@@ -1070,7 +1070,7 @@
       "subtitulo": "Tema 2.9 · Estructuras de control de secuencia en Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1131,7 +1131,7 @@
     },
     {
       "id": "CIB2-U3-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U3-01",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U3-01",
@@ -1222,7 +1222,7 @@
     },
     {
       "id": "CIB2-U3-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U3-02",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U3-02",
@@ -1303,7 +1303,7 @@
     },
     {
       "id": "CIB2-U3-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U3-03",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U3-03",
@@ -1385,7 +1385,7 @@
     },
     {
       "id": "CIB2-U3-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U3-04",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U3-04",
@@ -1465,7 +1465,7 @@
     },
     {
       "id": "CIB2-U3-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U3-05",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U3-05",
@@ -1480,7 +1480,7 @@
       "subtitulo": "Tema 3.5 · Herencia y polimorfismo",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1538,7 +1538,7 @@
     },
     {
       "id": "CIB2-U4-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U4-01",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-01",
@@ -1553,7 +1553,7 @@
       "subtitulo": "Tema 4.1 · Interfaz Gráfica de Usuario",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1611,7 +1611,7 @@
     },
     {
       "id": "CIB2-U4-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U4-02",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-02",
@@ -1695,7 +1695,7 @@
     },
     {
       "id": "CIB2-U4-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U4-03",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-03",
@@ -1774,7 +1774,7 @@
     },
     {
       "id": "CIB2-U4-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U4-04",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-04",
@@ -1863,7 +1863,7 @@
     },
     {
       "id": "CIB2-U4-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U4-05",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-05",
@@ -1878,7 +1878,7 @@
       "subtitulo": "Tema 4.5 · Interfaz Gráfica de Usuario",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1938,7 +1938,7 @@
     },
     {
       "id": "CIB2-U4-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U4-06",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-06",
@@ -1953,7 +1953,7 @@
       "subtitulo": "Tema 4.6 · Interfaz Gráfica de Usuario",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -2012,7 +2012,7 @@
     },
     {
       "id": "CIB2-U4-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib2.html",
       "ancla": "#CIB2-U4-07",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-07",
@@ -2027,7 +2027,7 @@
       "subtitulo": "Tema 4.7 · Interfaz Gráfica de Usuario",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,

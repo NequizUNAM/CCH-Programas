@@ -22,7 +22,7 @@
       "titulo": "Nociones básicas",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U1-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST1-U1-02",
@@ -30,7 +30,7 @@
       "titulo": "Representación tabular",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U1-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST1-U1-03",
@@ -38,7 +38,7 @@
       "titulo": "Representación gráfica",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U1-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST1-U1-04",
@@ -46,7 +46,7 @@
       "titulo": "Medidas estadísticas",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U1-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST1-U2-01",
@@ -54,7 +54,7 @@
       "titulo": "Correlación entre dos variables estadísticas",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U2-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST1-U2-02",
@@ -62,7 +62,7 @@
       "titulo": "Relación entre dos variables cualitativas",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U2-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST1-U2-03",
@@ -70,7 +70,7 @@
       "titulo": "Relación entre dos variables cuantitativas",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U2-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST1-U3-01",
@@ -78,7 +78,7 @@
       "titulo": "La probabilidad y su objeto de estudio",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U3-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST1-U3-02",
@@ -86,7 +86,7 @@
       "titulo": "Enfoques de la probabilidad",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U3-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST1-U3-03",
@@ -94,7 +94,7 @@
       "titulo": "Cálculo de la probabilidad de eventos simples y compuestos",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U3-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST1-U3-04",
@@ -102,7 +102,7 @@
       "titulo": "Probabilidad condicional y de eventos independientes",
       "pagina": "infografias/est1.html",
       "enlace_compartir": "infografias/est1.html?ver=EST1-U3-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST2-U1-01",
@@ -110,7 +110,7 @@
       "titulo": "Variables aleatorias discretas y sus distribuciones de probabilidad",
       "pagina": "infografias/est2.html",
       "enlace_compartir": "infografias/est2.html?ver=EST2-U1-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST2-U1-02",
@@ -118,7 +118,7 @@
       "titulo": "Distribución binomial",
       "pagina": "infografias/est2.html",
       "enlace_compartir": "infografias/est2.html?ver=EST2-U1-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST2-U1-03",
@@ -126,7 +126,7 @@
       "titulo": "Variables aleatorias continuas y sus funciones de densidad",
       "pagina": "infografias/est2.html",
       "enlace_compartir": "infografias/est2.html?ver=EST2-U1-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST2-U1-04",
@@ -134,7 +134,7 @@
       "titulo": "Distribución normal",
       "pagina": "infografias/est2.html",
       "enlace_compartir": "infografias/est2.html?ver=EST2-U1-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST2-U2-01",
@@ -142,7 +142,7 @@
       "titulo": "Población y muestra",
       "pagina": "infografias/est2.html",
       "enlace_compartir": "infografias/est2.html?ver=EST2-U2-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST2-U2-02",
@@ -150,7 +150,7 @@
       "titulo": "Las variables aleatorias media y proporción muestrales",
       "pagina": "infografias/est2.html",
       "enlace_compartir": "infografias/est2.html?ver=EST2-U2-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST2-U3-01",
@@ -158,7 +158,7 @@
       "titulo": "Tipos de inferencias estadísticas",
       "pagina": "infografias/est2.html",
       "enlace_compartir": "infografias/est2.html?ver=EST2-U3-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST2-U3-02",
@@ -166,7 +166,7 @@
       "titulo": "Intervalos de confianza para la media y la proporción de la población",
       "pagina": "infografias/est2.html",
       "enlace_compartir": "infografias/est2.html?ver=EST2-U3-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "EST2-U3-03",
@@ -174,7 +174,7 @@
       "titulo": "Contraste de hipótesis para la media y la proporción de la población",
       "pagina": "infografias/est2.html",
       "enlace_compartir": "infografias/est2.html?ver=EST2-U3-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U1-01",
@@ -182,7 +182,7 @@
       "titulo": "Significado de los números",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U1-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U1-02",
@@ -190,7 +190,7 @@
       "titulo": "Representaciones de un número racional y conversión entre sus equivalencias",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U1-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U1-03",
@@ -198,7 +198,7 @@
       "titulo": "Relación de orden",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U1-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U1-04",
@@ -206,7 +206,7 @@
       "titulo": "Operaciones de suma, resta, multiplicación y división",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U1-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U1-05",
@@ -214,7 +214,7 @@
       "titulo": "Operaciones con potencias: exponentes positivos, negativos y fraccionarios",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U1-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U1-06",
@@ -222,7 +222,7 @@
       "titulo": "Significado contextual de las operaciones",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U1-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U1-07",
@@ -230,7 +230,7 @@
       "titulo": "Problemas de aplicación",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U1-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U2-01",
@@ -238,7 +238,7 @@
       "titulo": "Variación entre dos magnitudes",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U2-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U2-02",
@@ -246,7 +246,7 @@
       "titulo": "Variables independiente y dependiente",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U2-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U2-03",
@@ -254,7 +254,7 @@
       "titulo": "Razón de cambio",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U2-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U2-04",
@@ -262,7 +262,7 @@
       "titulo": "Variación lineal y=ax+b / variación directamente proporcional",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U2-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U2-05",
@@ -270,7 +270,7 @@
       "titulo": "Variación directamente proporcional",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U2-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U2-06",
@@ -278,7 +278,7 @@
       "titulo": "Función lineal",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U2-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U3-01",
@@ -286,7 +286,7 @@
       "titulo": "Lenguaje algebraico",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U3-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U3-02",
@@ -294,7 +294,7 @@
       "titulo": "La ecuación como expresión simbólica de un estado específico de una función lineal",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U3-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U3-03",
@@ -302,7 +302,7 @@
       "titulo": "Resolución de una ecuación de primer grado con una incógnita",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U3-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U3-04",
@@ -310,7 +310,7 @@
       "titulo": "Aplicación de ecuaciones de primer grado en la resolución de problemas",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U3-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U4-01",
@@ -318,7 +318,7 @@
       "titulo": "Soluciones de una ecuación lineal con dos incógnitas",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U4-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U4-02",
@@ -326,7 +326,7 @@
       "titulo": "Método gráfico",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U4-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U4-03",
@@ -334,7 +334,7 @@
       "titulo": "Sistemas consistentes e inconsistentes",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U4-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U4-04",
@@ -342,7 +342,7 @@
       "titulo": "Sistemas equivalentes de ecuaciones lineales",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U4-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U4-05",
@@ -350,7 +350,7 @@
       "titulo": "Métodos algebraicos de resolución",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U4-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT1-U4-06",
@@ -358,7 +358,7 @@
       "titulo": "Sistemas de ecuaciones lineales 3×3",
       "pagina": "infografias/mat1.html",
       "enlace_compartir": "infografias/mat1.html?ver=MAT1-U4-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U1-01",
@@ -366,7 +366,7 @@
       "titulo": "Problemas que dan lugar a ecuaciones cuadráticas con una incógnita",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U1-02",
@@ -374,7 +374,7 @@
       "titulo": "Resolución de ecuaciones cuadráticas por transposición de términos",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U1-03",
@@ -382,7 +382,7 @@
       "titulo": "Métodos algebraicos para resolver ecuaciones cuadráticas",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U1-04",
@@ -390,7 +390,7 @@
       "titulo": "Discriminante y naturaleza de las soluciones",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U1-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U2-01",
@@ -398,7 +398,7 @@
       "titulo": "Modelo de función cuadrática",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U2-02",
@@ -406,7 +406,7 @@
       "titulo": "Variación lineal y cuadrática",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U2-03",
@@ -414,7 +414,7 @@
       "titulo": "Definición de función cuadrática y elementos de su gráfica",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U2-04",
@@ -422,7 +422,7 @@
       "titulo": "Representación analítica y gráfica de la función cuadrática",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U2-05",
@@ -430,7 +430,7 @@
       "titulo": "Ceros de la función. Soluciones reales o complejas",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U2-06",
@@ -438,7 +438,7 @@
       "titulo": "Forma estándar de la función cuadrática",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U2-07",
@@ -446,7 +446,7 @@
       "titulo": "Aplicación de funciones cuadráticas",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U2-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-01",
@@ -454,7 +454,7 @@
       "titulo": "Historia de la geometría",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-02",
@@ -462,7 +462,7 @@
       "titulo": "Elementos básicos de geometría plana",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-03",
@@ -470,7 +470,7 @@
       "titulo": "Construcciones con regla y compás",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-04",
@@ -478,7 +478,7 @@
       "titulo": "Ángulos: clasificación",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-05",
@@ -486,7 +486,7 @@
       "titulo": "Ángulos entre rectas paralelas cortadas por una transversal",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-06",
@@ -494,7 +494,7 @@
       "titulo": "Clasificación de los triángulos",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-07",
@@ -502,7 +502,7 @@
       "titulo": "Desigualdad del triángulo",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-08",
@@ -510,7 +510,7 @@
       "titulo": "Propiedades del triángulo",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-08",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-09",
@@ -518,7 +518,7 @@
       "titulo": "Rectas notables del triángulo",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-09",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-10",
@@ -526,7 +526,7 @@
       "titulo": "Polígonos",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-10",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U3-11",
@@ -534,7 +534,7 @@
       "titulo": "Círculo y circunferencia",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U3-11",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-01",
@@ -542,7 +542,7 @@
       "titulo": "Congruencia de triángulos",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-02",
@@ -550,7 +550,7 @@
       "titulo": "Criterios de congruencia de triángulos",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-03",
@@ -558,7 +558,7 @@
       "titulo": "Construcciones geométricas y triángulo isósceles",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-04",
@@ -566,7 +566,7 @@
       "titulo": "Problemas que involucran congruencia de triángulos",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-05",
@@ -574,7 +574,7 @@
       "titulo": "Semejanza",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-06",
@@ -582,7 +582,7 @@
       "titulo": "Semejanza de triángulos",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-07",
@@ -590,7 +590,7 @@
       "titulo": "Criterios de semejanza de triángulos",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-08",
@@ -598,7 +598,7 @@
       "titulo": "Razón entre perímetros y entre áreas de triángulos semejantes",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-08",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-09",
@@ -606,7 +606,7 @@
       "titulo": "Problemas de aplicación que involucran semejanza de triángulos",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-09",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-10",
@@ -614,7 +614,7 @@
       "titulo": "Teorema de Tales",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-10",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-11",
@@ -622,7 +622,7 @@
       "titulo": "Teorema de Pitágoras y su recíproco",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-11",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT2-U4-12",
@@ -630,7 +630,7 @@
       "titulo": "Problemas de longitudes y áreas (congruencia, semejanza, Tales, Pitágoras)",
       "pagina": "infografias/mat2.html",
       "enlace_compartir": "infografias/mat2.html?ver=MAT2-U4-12",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U1-01",
@@ -638,7 +638,7 @@
       "titulo": "Bosquejo histórico de la trigonometría",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U1-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U1-02",
@@ -646,7 +646,7 @@
       "titulo": "Solución de triángulos rectángulos especiales",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U1-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U1-03",
@@ -654,7 +654,7 @@
       "titulo": "Solución de problemas de aplicación",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U1-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U1-04",
@@ -662,7 +662,7 @@
       "titulo": "Identidades trigonométricas fundamentales",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U1-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U1-05",
@@ -670,7 +670,7 @@
       "titulo": "Resolución de triángulos oblicuángulos",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U1-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U2-01",
@@ -678,7 +678,7 @@
       "titulo": "Representación de puntos en el plano cartesiano",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U2-02",
@@ -686,7 +686,7 @@
       "titulo": "Condiciones necesarias y suficientes para determinar un segmento",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U2-03",
@@ -694,7 +694,7 @@
       "titulo": "Distancia entre dos puntos (longitud de un segmento)",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U2-04",
@@ -702,7 +702,7 @@
       "titulo": "Ángulo de inclinación y pendiente",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U2-05",
@@ -710,7 +710,7 @@
       "titulo": "Condiciones analíticas necesarias y suficientes para localizar un segmento",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U2-06",
@@ -718,7 +718,7 @@
       "titulo": "Punto que divide al segmento en una razón dada",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U2-07",
@@ -726,7 +726,7 @@
       "titulo": "Lugares geométricos en el plano cartesiano",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U3-01",
@@ -734,7 +734,7 @@
       "titulo": "Bosquejo histórico del estudio de las secciones cónicas y elementos que determinan una recta",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U3-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U3-02",
@@ -742,7 +742,7 @@
       "titulo": "Ángulo entre dos rectas en términos de sus pendientes",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U3-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U3-03",
@@ -750,7 +750,7 @@
       "titulo": "Condiciones y relaciones de paralelismo y perpendicularidad",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U3-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U3-04",
@@ -758,7 +758,7 @@
       "titulo": "Ecuación de la recta",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U3-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U3-05",
@@ -766,7 +766,7 @@
       "titulo": "Distancia de una recta a un punto",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U3-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U4-01",
@@ -774,7 +774,7 @@
       "titulo": "La parábola como lugar geométrico",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U4-02",
@@ -782,7 +782,7 @@
       "titulo": "Ecuación ordinaria de la parábola",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U4-03",
@@ -790,7 +790,7 @@
       "titulo": "Vértice, eje de simetría, foco, directriz y lado recto",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U4-04",
@@ -798,7 +798,7 @@
       "titulo": "Representación algebraica y gráfica de la parábola",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U4-05",
@@ -806,7 +806,7 @@
       "titulo": "Transformación de la ecuación general a la ordinaria",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U4-06",
@@ -814,7 +814,7 @@
       "titulo": "Sistemas 2×2: recta-parábola y parábola-parábola",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U4-07",
@@ -822,7 +822,7 @@
       "titulo": "Resolución de problemas en diversos contextos",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U5-01",
@@ -830,7 +830,7 @@
       "titulo": "La circunferencia como lugar geométrico y su ecuación ordinaria",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U5-02",
@@ -838,7 +838,7 @@
       "titulo": "Ecuación general de la circunferencia",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U5-03",
@@ -846,7 +846,7 @@
       "titulo": "Relación entre ecuación ordinaria y ecuación general",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U5-04",
@@ -854,7 +854,7 @@
       "titulo": "Problemas de aplicación de la circunferencia",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U5-05",
@@ -862,7 +862,7 @@
       "titulo": "Elementos y definición de la elipse",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U5-06",
@@ -870,7 +870,7 @@
       "titulo": "Ecuación ordinaria de la elipse",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U5-07",
@@ -878,7 +878,7 @@
       "titulo": "La elipse y los parámetros de su representación algebraica",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U5-08",
@@ -886,7 +886,7 @@
       "titulo": "Ecuación general de la elipse",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-08",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT3-U5-09",
@@ -894,7 +894,7 @@
       "titulo": "Problemas de aplicación de la elipse",
       "pagina": "infografias/mat3.html",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-09",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U1-01",
@@ -902,7 +902,7 @@
       "titulo": "Relación, función, dominio, codominio y rango",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U1-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U1-02",
@@ -910,7 +910,7 @@
       "titulo": "Función polinomial: notación funcional e intervalos",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U1-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U1-03",
@@ -918,7 +918,7 @@
       "titulo": "División sintética, teorema del residuo, teorema del factor y su recíproco",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U1-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U1-04",
@@ -926,7 +926,7 @@
       "titulo": "Representación algebraica y gráfica de una función polinomial",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U1-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U1-05",
@@ -934,7 +934,7 @@
       "titulo": "Problemas de aplicación",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U1-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U2-01",
@@ -942,7 +942,7 @@
       "titulo": "Funciones racionales: forma general",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U2-02",
@@ -950,7 +950,7 @@
       "titulo": "Elementos de las funciones racionales",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U2-03",
@@ -958,7 +958,7 @@
       "titulo": "Gráfica de funciones racionales",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U2-04",
@@ -966,7 +966,7 @@
       "titulo": "Problemas de aplicación",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U2-05",
@@ -974,7 +974,7 @@
       "titulo": "Funciones con radicales: forma general",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U2-06",
@@ -982,7 +982,7 @@
       "titulo": "Elementos de las funciones con radicales",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U2-07",
@@ -990,7 +990,7 @@
       "titulo": "Problemas de aplicación",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U2-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U3-01",
@@ -998,7 +998,7 @@
       "titulo": "Situaciones de crecimiento o decaimiento exponencial",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U3-02",
@@ -1006,7 +1006,7 @@
       "titulo": "Funciones exponenciales: estudio analítico y gráfico",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U3-03",
@@ -1014,7 +1014,7 @@
       "titulo": "Dominio, rango y gráfica de funciones exponenciales",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U3-04",
@@ -1022,7 +1022,7 @@
       "titulo": "Función exponencial de base e",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U3-05",
@@ -1030,7 +1030,7 @@
       "titulo": "Uso de funciones exponenciales para modelar y resolver problemas",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U3-06",
@@ -1038,7 +1038,7 @@
       "titulo": "Logaritmo base b de un número",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U3-07",
@@ -1046,7 +1046,7 @@
       "titulo": "Propiedades básicas de los logaritmos",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U3-08",
@@ -1054,7 +1054,7 @@
       "titulo": "La función f(x) = k logb (x)",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-08",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U3-09",
@@ -1062,7 +1062,7 @@
       "titulo": "El logaritmo como función inversa de la exponencial",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-09",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U3-10",
@@ -1070,7 +1070,7 @@
       "titulo": "Situaciones de variación de tipo logarítmico",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U3-10",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U4-01",
@@ -1078,7 +1078,7 @@
       "titulo": "Situaciones o fenómenos de variación periódica",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U4-02",
@@ -1086,7 +1086,7 @@
       "titulo": "Círculo unitario",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U4-03",
@@ -1094,7 +1094,7 @@
       "titulo": "Medidas angulares en grados y radianes. Conversiones",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U4-04",
@@ -1102,7 +1102,7 @@
       "titulo": "Razones trigonométricas para cualquier ángulo",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U4-05",
@@ -1110,7 +1110,7 @@
       "titulo": "Funciones seno y coseno",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U4-06",
@@ -1118,7 +1118,7 @@
       "titulo": "Funciones A sen(Bx + C) + D y A cos(Bx + C) + D",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "MAT4-U4-07",
@@ -1126,7 +1126,7 @@
       "titulo": "Problemas de aplicación",
       "pagina": "infografias/mat4.html",
       "enlace_compartir": "infografias/mat4.html?ver=MAT4-U4-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U1-01",
@@ -1134,7 +1134,7 @@
       "titulo": "Cibernética: concepto, antecedentes y transdisciplina",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U1-02",
@@ -1142,7 +1142,7 @@
       "titulo": "Obra de autores y autoras de la cibernética",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U1-03",
@@ -1150,7 +1150,7 @@
       "titulo": "Sistemas: concepto, elementos, ambiente y clasificación",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U1-04",
@@ -1158,7 +1158,7 @@
       "titulo": "Funcionamiento y control de un sistema",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U1-05",
@@ -1166,7 +1166,7 @@
       "titulo": "Sustentabilidad",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U1-06",
@@ -1174,7 +1174,7 @@
       "titulo": "Modelos de sistemas",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U1-07",
@@ -1182,7 +1182,7 @@
       "titulo": "Desarrollo de un modelo de un sistema",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-01",
@@ -1190,7 +1190,7 @@
       "titulo": "Sistemas de numeración y conversiones",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-02",
@@ -1198,7 +1198,7 @@
       "titulo": "Tipos de datos primitivos",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-03",
@@ -1206,7 +1206,7 @@
       "titulo": "Aritmética del sistema binario",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-04",
@@ -1214,7 +1214,7 @@
       "titulo": "Operaciones en octal y hexadecimal",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-05",
@@ -1222,7 +1222,7 @@
       "titulo": "Variable booleana",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-06",
@@ -1230,7 +1230,7 @@
       "titulo": "Operaciones básicas del álgebra de Boole",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-07",
@@ -1238,7 +1238,7 @@
       "titulo": "Función booleana y tablas de verdad",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-08",
@@ -1246,7 +1246,7 @@
       "titulo": "Modelo de caja negra",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-08",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-09",
@@ -1254,7 +1254,7 @@
       "titulo": "Suma de productos (mintérminos)",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-09",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-10",
@@ -1262,7 +1262,7 @@
       "titulo": "Simplificación de funciones booleanas",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-10",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-11",
@@ -1270,7 +1270,7 @@
       "titulo": "Mapas de Karnaugh",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-11",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-12",
@@ -1278,7 +1278,7 @@
       "titulo": "Implementación de circuitos digitales",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-12",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-13",
@@ -1286,7 +1286,7 @@
       "titulo": "Construcción o simulación del circuito lógico",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-13",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-14",
@@ -1294,7 +1294,7 @@
       "titulo": "Circuitos complejos a partir de circuitos simples",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-14",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U2-15",
@@ -1302,7 +1302,7 @@
       "titulo": "Expresiones booleanas y proposiciones lógicas",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-15",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-01",
@@ -1310,7 +1310,7 @@
       "titulo": "El problema: elementos y tipos",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-02",
@@ -1318,7 +1318,7 @@
       "titulo": "Etapas de la metodología de solución de problemas",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-03",
@@ -1326,7 +1326,7 @@
       "titulo": "Algoritmo, diagrama de flujo y pseudocódigo (secuenciales)",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-04",
@@ -1334,7 +1334,7 @@
       "titulo": "Expresiones y operadores relacionales y lógicos",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-05",
@@ -1342,7 +1342,7 @@
       "titulo": "Algoritmos para problemas condicionales",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-06",
@@ -1350,7 +1350,7 @@
       "titulo": "Estructuras de control repetitivas (algoritmos cíclicos)",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-07",
@@ -1358,7 +1358,7 @@
       "titulo": "Lenguajes de programación y lenguaje Java",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-08",
@@ -1366,7 +1366,7 @@
       "titulo": "Entorno de desarrollo de Java",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-08",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-09",
@@ -1374,7 +1374,7 @@
       "titulo": "Expresiones y operadores aritméticos",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-09",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-10",
@@ -1382,7 +1382,7 @@
       "titulo": "Entrada de datos con Scanner",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-10",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-11",
@@ -1390,7 +1390,7 @@
       "titulo": "Sentencias condicionales en Java",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-11",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB1-U3-12",
@@ -1398,7 +1398,7 @@
       "titulo": "Estructuras de control de ciclo en Java",
       "pagina": "infografias/cib1.html",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-12",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U1-01",
@@ -1406,7 +1406,7 @@
       "titulo": "Conceptos básicos de la programación orientada a objetos",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U1-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U1-02",
@@ -1414,7 +1414,7 @@
       "titulo": "Diagramas de clase y de objetos (UML)",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U1-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U1-03",
@@ -1422,7 +1422,7 @@
       "titulo": "Codificación del modelo de clase",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U1-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U1-04",
@@ -1430,7 +1430,7 @@
       "titulo": "Colaboración de clases e instanciación",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U1-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U1-05",
@@ -1438,7 +1438,7 @@
       "titulo": "Métodos de clase y de instancia",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U1-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U2-01",
@@ -1446,7 +1446,7 @@
       "titulo": "Estructuras condicionales",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U2-02",
@@ -1454,7 +1454,7 @@
       "titulo": "Excepciones: try y catch",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U2-03",
@@ -1462,7 +1462,7 @@
       "titulo": "Estructuras repetitivas for, while y do-while",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U2-04",
@@ -1470,7 +1470,7 @@
       "titulo": "Arreglos unidimensionales",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U2-05",
@@ -1478,7 +1478,7 @@
       "titulo": "Estructura repetitiva for-each",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U2-06",
@@ -1486,7 +1486,7 @@
       "titulo": "Arreglos bidimensionales: concepto y recorrido",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U2-07",
@@ -1494,7 +1494,7 @@
       "titulo": "Arreglos bidimensionales: implementación",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U2-08",
@@ -1502,7 +1502,7 @@
       "titulo": "ArrayList",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-08",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U2-09",
@@ -1510,7 +1510,7 @@
       "titulo": "Integración de los aprendizajes previos",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U2-09",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U3-01",
@@ -1518,7 +1518,7 @@
       "titulo": "Herencia y jerarquía de objetos",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U3-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U3-02",
@@ -1526,7 +1526,7 @@
       "titulo": "Concepto de polimorfismo",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U3-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U3-03",
@@ -1534,7 +1534,7 @@
       "titulo": "Polimorfismo, sobreescritura y clases abstractas",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U3-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U3-04",
@@ -1542,7 +1542,7 @@
       "titulo": "Interpretación y modelado de una jerarquía de objetos",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U3-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U3-05",
@@ -1550,7 +1550,7 @@
       "titulo": "Proyecto: lógica y presentación en un formulario Swing",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U3-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U4-01",
@@ -1558,7 +1558,7 @@
       "titulo": "Interfaces de usuario: consola y formularios",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-01",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U4-02",
@@ -1566,7 +1566,7 @@
       "titulo": "Mecanismos de interacción: consola y formularios",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-02",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U4-03",
@@ -1574,7 +1574,7 @@
       "titulo": "Jerarquía de clases de Swing",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-03",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U4-04",
@@ -1582,7 +1582,7 @@
       "titulo": "Contenedores y captura de texto (JLabel, JTextField, JTextArea)",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-04",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U4-05",
@@ -1590,7 +1590,7 @@
       "titulo": "Acciones con JButton y eventos",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-05",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U4-06",
@@ -1598,7 +1598,7 @@
       "titulo": "Selección de datos: JCheckBox y JRadioButton",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-06",
-      "estado": "pendiente"
+      "estado": "hecha"
     },
     {
       "id": "CIB2-U4-07",
@@ -1606,7 +1606,7 @@
       "titulo": "Menús: JMenuBar, JMenu y JMenuItem",
       "pagina": "infografias/cib2.html",
       "enlace_compartir": "infografias/cib2.html?ver=CIB2-U4-07",
-      "estado": "pendiente"
+      "estado": "hecha"
     }
   ]
 }

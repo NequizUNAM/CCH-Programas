@@ -21,7 +21,7 @@
   "infografias": [
     {
       "id": "MAT3-U1-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U1-01",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U1-01",
@@ -111,7 +111,7 @@
     },
     {
       "id": "MAT3-U1-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U1-02",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U1-02",
@@ -196,7 +196,7 @@
     },
     {
       "id": "MAT3-U1-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U1-03",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U1-03",
@@ -278,7 +278,7 @@
     },
     {
       "id": "MAT3-U1-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U1-04",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U1-04",
@@ -361,7 +361,7 @@
     },
     {
       "id": "MAT3-U1-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U1-05",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U1-05",
@@ -444,7 +444,7 @@
     },
     {
       "id": "MAT3-U2-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U2-01",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-01",
@@ -459,7 +459,7 @@
       "subtitulo": "Tema 2.1 · Elementos básicos de geometría analítica",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -520,7 +520,7 @@
     },
     {
       "id": "MAT3-U2-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U2-02",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-02",
@@ -535,7 +535,7 @@
       "subtitulo": "Tema 2.2 · Elementos básicos de geometría analítica",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -595,7 +595,7 @@
     },
     {
       "id": "MAT3-U2-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U2-03",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-03",
@@ -610,7 +610,7 @@
       "subtitulo": "Tema 2.3 · Elementos básicos de geometría analítica",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -670,7 +670,7 @@
     },
     {
       "id": "MAT3-U2-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U2-04",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-04",
@@ -685,7 +685,7 @@
       "subtitulo": "Tema 2.4 · Elementos básicos de geometría analítica",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -746,7 +746,7 @@
     },
     {
       "id": "MAT3-U2-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U2-05",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-05",
@@ -761,7 +761,7 @@
       "subtitulo": "Tema 2.5 · Elementos básicos de geometría analítica",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -814,7 +814,7 @@
     },
     {
       "id": "MAT3-U2-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U2-06",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-06",
@@ -829,7 +829,7 @@
       "subtitulo": "Tema 2.6 · Elementos básicos de geometría analítica",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -890,7 +890,7 @@
     },
     {
       "id": "MAT3-U2-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U2-07",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U2-07",
@@ -905,7 +905,7 @@
       "subtitulo": "Tema 2.7 · Elementos básicos de geometría analítica",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -964,7 +964,7 @@
     },
     {
       "id": "MAT3-U3-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U3-01",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U3-01",
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "MAT3-U3-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U3-02",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U3-02",
@@ -1070,7 +1070,7 @@
       "subtitulo": "Tema 3.2 · La recta y su ecuación cartesiana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1123,7 +1123,7 @@
     },
     {
       "id": "MAT3-U3-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U3-03",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U3-03",
@@ -1138,7 +1138,7 @@
       "subtitulo": "Tema 3.3 · La recta y su ecuación cartesiana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1192,7 +1192,7 @@
     },
     {
       "id": "MAT3-U3-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U3-04",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U3-04",
@@ -1207,7 +1207,7 @@
       "subtitulo": "Tema 3.4 · La recta y su ecuación cartesiana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1268,7 +1268,7 @@
     },
     {
       "id": "MAT3-U3-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U3-05",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U3-05",
@@ -1283,7 +1283,7 @@
       "subtitulo": "Tema 3.5 · La recta y su ecuación cartesiana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1343,7 +1343,7 @@
     },
     {
       "id": "MAT3-U4-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U4-01",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-01",
@@ -1434,7 +1434,7 @@
     },
     {
       "id": "MAT3-U4-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U4-02",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-02",
@@ -1449,7 +1449,7 @@
       "subtitulo": "Tema 4.2 · La parábola y su ecuación cartesiana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1509,7 +1509,7 @@
     },
     {
       "id": "MAT3-U4-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U4-03",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-03",
@@ -1593,7 +1593,7 @@
     },
     {
       "id": "MAT3-U4-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U4-04",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-04",
@@ -1608,7 +1608,7 @@
       "subtitulo": "Tema 4.4 · La parábola y su ecuación cartesiana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1660,7 +1660,7 @@
     },
     {
       "id": "MAT3-U4-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U4-05",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-05",
@@ -1675,7 +1675,7 @@
       "subtitulo": "Tema 4.5 · La parábola y su ecuación cartesiana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1735,7 +1735,7 @@
     },
     {
       "id": "MAT3-U4-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U4-06",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-06",
@@ -1750,7 +1750,7 @@
       "subtitulo": "Tema 4.6 · La parábola y su ecuación cartesiana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1801,7 +1801,7 @@
     },
     {
       "id": "MAT3-U4-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U4-07",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U4-07",
@@ -1816,7 +1816,7 @@
       "subtitulo": "Tema 4.7 · La parábola y su ecuación cartesiana",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1867,7 +1867,7 @@
     },
     {
       "id": "MAT3-U5-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U5-01",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-01",
@@ -1882,7 +1882,7 @@
       "subtitulo": "Tema 5.1 · La circunferencia, la elipse y sus ecuaciones cartesianas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1942,7 +1942,7 @@
     },
     {
       "id": "MAT3-U5-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U5-02",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-02",
@@ -1957,7 +1957,7 @@
       "subtitulo": "Tema 5.2 · La circunferencia, la elipse y sus ecuaciones cartesianas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -2017,7 +2017,7 @@
     },
     {
       "id": "MAT3-U5-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U5-03",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-03",
@@ -2032,7 +2032,7 @@
       "subtitulo": "Tema 5.3 · La circunferencia, la elipse y sus ecuaciones cartesianas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -2083,7 +2083,7 @@
     },
     {
       "id": "MAT3-U5-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U5-04",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-04",
@@ -2098,7 +2098,7 @@
       "subtitulo": "Tema 5.4 · La circunferencia, la elipse y sus ecuaciones cartesianas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -2149,7 +2149,7 @@
     },
     {
       "id": "MAT3-U5-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U5-05",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-05",
@@ -2240,7 +2240,7 @@
     },
     {
       "id": "MAT3-U5-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U5-06",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-06",
@@ -2255,7 +2255,7 @@
       "subtitulo": "Tema 5.6 · La circunferencia, la elipse y sus ecuaciones cartesianas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -2316,7 +2316,7 @@
     },
     {
       "id": "MAT3-U5-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U5-07",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-07",
@@ -2331,7 +2331,7 @@
       "subtitulo": "Tema 5.7 · La circunferencia, la elipse y sus ecuaciones cartesianas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -2392,7 +2392,7 @@
     },
     {
       "id": "MAT3-U5-08",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U5-08",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-08",
@@ -2407,7 +2407,7 @@
       "subtitulo": "Tema 5.8 · La circunferencia, la elipse y sus ecuaciones cartesianas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -2458,7 +2458,7 @@
     },
     {
       "id": "MAT3-U5-09",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/mat3.html",
       "ancla": "#MAT3-U5-09",
       "enlace_compartir": "infografias/mat3.html?ver=MAT3-U5-09",
@@ -2473,7 +2473,7 @@
       "subtitulo": "Tema 5.9 · La circunferencia, la elipse y sus ecuaciones cartesianas",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#1B2A47",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,

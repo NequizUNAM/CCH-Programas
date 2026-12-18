@@ -34,7 +34,16 @@ Clave `{ASIG}-U{unidad}-{nn}`, donde `nn` es el consecutivo del tema dentro de l
 | `checklist.json` | El mismo índice en JSON: `id`, `tema`, `titulo`, `pagina`, `enlace_compartir`, `estado` |
 | `spec/sistema-diseno.json` | Lienzo, paleta, tipografía, estructura, página por materia (galería, visor, modo compartido, exportar) y lista de revisión |
 | `spec/{asig}.json` | Una ficha por infografía: tarjetas de consulta (concepto, fórmula KaTeX o código, definición breve, visual opcional) y su checklist |
+| `{asig}.html` | Página de cada materia (generada): galería, visor, `?ver=`, PNG, PDF y Compartir |
+| `assets/ig.css` · `assets/ig.js` | Estilos y comportamiento comunes (ajuste de texto, visor, exportar, compartir) |
+| `../tools/generar_infografias.py` · `../tools/infografias_render.cjs` | Generador: lee `spec/` y escribe las 8 páginas con fórmulas KaTeX e íconos Lucide ya dibujados |
 
-## Cómo pedir una
+## Cómo cambiar o regenerar
 
-«Construye EST1-U1-01» → se lee su objeto en `spec/est1.json` y `spec/sistema-diseno.json`, se exploran variantes en Superdesign, se agrega su sección a `infografias/est1.html` (la primera vez se crea la página con galería y visor), se revisa contraste y accesibilidad con Design y con su checklist y se marca `hecha` en `checklist.json` y `CHECKLIST.md`.
+1. Edita el objeto de la infografía en `spec/{asig}.json` (texto, fórmula, visual).
+2. Regenera las páginas desde la raíz del repositorio:
+   `npm i --prefix /tmp/ig katex@0.16.9 lucide@0.468.0` (una vez) y luego
+   `NODE_PATH=/tmp/ig/node_modules python3 tools/generar_infografias.py`
+3. Revisa la página y su checklist; deja el estado en `checklist.json` y `CHECKLIST.md`.
+
+Distribución de tarjetas: 3 → fila de 2 + 1 centrada · 4 → 2 × 2 · 5 → 3 + 2 centrada · 6 → 3 × 2. Con 3 o 4 tarjetas, el dibujo va a la derecha de la tarjeta; con 5 o 6, debajo.

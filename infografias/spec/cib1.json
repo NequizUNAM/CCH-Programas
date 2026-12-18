@@ -21,7 +21,7 @@
   "infografias": [
     {
       "id": "CIB1-U1-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-01",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-01",
@@ -36,7 +36,7 @@
       "subtitulo": "Tema 1.1 · La cibernética",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -93,7 +93,7 @@
     },
     {
       "id": "CIB1-U1-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-02",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-02",
@@ -179,7 +179,7 @@
     },
     {
       "id": "CIB1-U1-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-03",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-03",
@@ -258,7 +258,7 @@
     },
     {
       "id": "CIB1-U1-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-04",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-04",
@@ -273,7 +273,7 @@
       "subtitulo": "Tema 1.4 · La cibernética",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -332,7 +332,7 @@
     },
     {
       "id": "CIB1-U1-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-05",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-05",
@@ -347,7 +347,7 @@
       "subtitulo": "Tema 1.5 · La cibernética",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -404,7 +404,7 @@
     },
     {
       "id": "CIB1-U1-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-06",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-06",
@@ -491,7 +491,7 @@
     },
     {
       "id": "CIB1-U1-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U1-07",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U1-07",
@@ -506,7 +506,7 @@
       "subtitulo": "Tema 1.7 · La cibernética",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -562,7 +562,7 @@
     },
     {
       "id": "CIB1-U2-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-01",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-01",
@@ -645,7 +645,7 @@
     },
     {
       "id": "CIB1-U2-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-02",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-02",
@@ -727,7 +727,7 @@
     },
     {
       "id": "CIB1-U2-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-03",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-03",
@@ -742,7 +742,7 @@
       "subtitulo": "Tema 2.3 · Representación de información en sistema binario y álgebra de Boole",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -801,7 +801,7 @@
     },
     {
       "id": "CIB1-U2-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-04",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-04",
@@ -816,7 +816,7 @@
       "subtitulo": "Tema 2.4 · Representación de información en sistema binario y álgebra de Boole",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -875,7 +875,7 @@
     },
     {
       "id": "CIB1-U2-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-05",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-05",
@@ -890,7 +890,7 @@
       "subtitulo": "Tema 2.5 · Representación de información en sistema binario y álgebra de Boole",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -950,7 +950,7 @@
     },
     {
       "id": "CIB1-U2-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-06",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-06",
@@ -965,7 +965,7 @@
       "subtitulo": "Tema 2.6 · Representación de información en sistema binario y álgebra de Boole",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1020,7 +1020,7 @@
     },
     {
       "id": "CIB1-U2-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-07",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-07",
@@ -1035,7 +1035,7 @@
       "subtitulo": "Tema 2.7 · Representación de información en sistema binario y álgebra de Boole",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1096,7 +1096,7 @@
     },
     {
       "id": "CIB1-U2-08",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-08",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-08",
@@ -1111,7 +1111,7 @@
       "subtitulo": "Tema 2.8 · Representación de información en sistema binario y álgebra de Boole",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1168,7 +1168,7 @@
     },
     {
       "id": "CIB1-U2-09",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-09",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-09",
@@ -1183,7 +1183,7 @@
       "subtitulo": "Tema 2.9 · Representación de información en sistema binario y álgebra de Boole",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "3 columnas × 1 fila",
+      "layout": "fila de 2 + 1 centrada",
       "tarjetas": [
         {
           "n": 1,
@@ -1235,7 +1235,7 @@
     },
     {
       "id": "CIB1-U2-10",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-10",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-10",
@@ -1317,7 +1317,7 @@
     },
     {
       "id": "CIB1-U2-11",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-11",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-11",
@@ -1332,7 +1332,7 @@
       "subtitulo": "Tema 2.11 · Representación de información en sistema binario y álgebra de Boole",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1391,7 +1391,7 @@
     },
     {
       "id": "CIB1-U2-12",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-12",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-12",
@@ -1470,7 +1470,7 @@
     },
     {
       "id": "CIB1-U2-13",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-13",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-13",
@@ -1485,7 +1485,7 @@
       "subtitulo": "Tema 2.13 · Representación de información en sistema binario y álgebra de Boole",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1545,7 +1545,7 @@
     },
     {
       "id": "CIB1-U2-14",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-14",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-14",
@@ -1560,7 +1560,7 @@
       "subtitulo": "Tema 2.14 · Representación de información en sistema binario y álgebra de Boole",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1618,7 +1618,7 @@
     },
     {
       "id": "CIB1-U2-15",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U2-15",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U2-15",
@@ -1700,7 +1700,7 @@
     },
     {
       "id": "CIB1-U3-01",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-01",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-01",
@@ -1786,7 +1786,7 @@
     },
     {
       "id": "CIB1-U3-02",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-02",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-02",
@@ -1872,7 +1872,7 @@
     },
     {
       "id": "CIB1-U3-03",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-03",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-03",
@@ -1887,7 +1887,7 @@
       "subtitulo": "Tema 3.3 · Metodología de solución de problemas e Introducción a la programación en Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -1945,7 +1945,7 @@
     },
     {
       "id": "CIB1-U3-04",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-04",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-04",
@@ -1960,7 +1960,7 @@
       "subtitulo": "Tema 3.4 · Metodología de solución de problemas e Introducción a la programación en Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -2019,7 +2019,7 @@
     },
     {
       "id": "CIB1-U3-05",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-05",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-05",
@@ -2034,7 +2034,7 @@
       "subtitulo": "Tema 3.5 · Metodología de solución de problemas e Introducción a la programación en Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -2095,7 +2095,7 @@
     },
     {
       "id": "CIB1-U3-06",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-06",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-06",
@@ -2176,7 +2176,7 @@
     },
     {
       "id": "CIB1-U3-07",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-07",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-07",
@@ -2255,7 +2255,7 @@
     },
     {
       "id": "CIB1-U3-08",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-08",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-08",
@@ -2335,7 +2335,7 @@
     },
     {
       "id": "CIB1-U3-09",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-09",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-09",
@@ -2350,7 +2350,7 @@
       "subtitulo": "Tema 3.9 · Metodología de solución de problemas e Introducción a la programación en Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -2410,7 +2410,7 @@
     },
     {
       "id": "CIB1-U3-10",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-10",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-10",
@@ -2493,7 +2493,7 @@
     },
     {
       "id": "CIB1-U3-11",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-11",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-11",
@@ -2508,7 +2508,7 @@
       "subtitulo": "Tema 3.11 · Metodología de solución de problemas e Introducción a la programación en Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
@@ -2567,7 +2567,7 @@
     },
     {
       "id": "CIB1-U3-12",
-      "estado": "pendiente",
+      "estado": "hecha",
       "pagina": "infografias/cib1.html",
       "ancla": "#CIB1-U3-12",
       "enlace_compartir": "infografias/cib1.html?ver=CIB1-U3-12",
@@ -2582,7 +2582,7 @@
       "subtitulo": "Tema 3.12 · Metodología de solución de problemas e Introducción a la programación en Java",
       "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
       "color_materia": "#0F4C5C",
-      "layout": "4 columnas × 1 fila",
+      "layout": "2 columnas × 2 filas",
       "tarjetas": [
         {
           "n": 1,
