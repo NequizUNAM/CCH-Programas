@@ -89,6 +89,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Nociones básicas. Conceptos: Estadística descriptiva, Estadística inferencial, Población y muestra, Variable, Variabilidad, Muestreo aleatorio.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -101,7 +102,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -179,6 +181,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Representación tabular. Conceptos: Tipos de variable, Frecuencias, Acumuladas, Número de clases, Amplitud, Clases.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -191,7 +194,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -267,6 +271,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Representación gráfica. Conceptos: Barras, Circular, Puntos, Histograma, Polígono de frecuencias, Ojiva.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -279,7 +284,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -357,6 +363,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Medidas estadísticas. Conceptos: Media, Mediana y moda, Varianza, Desviación estándar, Coeficiente de variación, Cuartiles y caja.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -369,7 +376,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -427,6 +435,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Correlación entre dos variables estadísticas. Conceptos: Datos bivariados, Covariación, Tipos de variables, Correlación no es causalidad.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -439,7 +448,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -499,6 +509,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Relación entre dos variables cualitativas. Conceptos: Tabla de contingencia, Frecuencias marginales, Frecuencias condicionales, Gráficos.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -511,7 +522,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -580,6 +592,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Relación entre dos variables cuantitativas. Conceptos: Diagrama de dispersión, Covarianza, Coeficiente de Pearson, Pearson (algebraica), Recta de regresión.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -592,7 +605,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -661,6 +675,7 @@
       },
       "texto_alternativo": "Infografía de consulta: La probabilidad y su objeto de estudio. Conceptos: Experimento aleatorio, Experimento determinista, Espacio muestral, Evento, Probabilidad.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -673,7 +688,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -726,6 +742,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Enfoques de la probabilidad. Conceptos: Clásico, Frecuencial, Subjetivo.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -738,7 +755,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -801,6 +819,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Cálculo de la probabilidad de eventos simples y compuestos. Conceptos: Conteo directo, Complemento, Unión, Mutuamente excluyentes.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -813,7 +832,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -875,6 +895,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Probabilidad condicional y de eventos independientes. Conceptos: Probabilidad condicional, Regla del producto, Independencia, Diagrama de árbol.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -887,7 +908,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     }
   ]

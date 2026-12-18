@@ -17,6 +17,20 @@
   "sistema_diseno": {
     "formato": "HTML (una sección <section> de 1920×1080 por infografía, dentro de la página de su materia); exportación a PNG y PDF desde el visor",
     "estilo": "Guía visual de Pedro Nequiz (skill infografia-guia-visual): consulta rápida, muy visual, conceptos puntuales con ícono, sin párrafos",
+    "herramientas_de_diseno": [
+      {
+        "herramienta": "skill infografia-guia-visual",
+        "uso": "Base del diseño: plantilla, paletas, bloques y reglas de contenido."
+      },
+      {
+        "herramienta": "plugin Superdesign",
+        "uso": "Explorar variantes visuales en su lienzo antes de fijar el diseño; puede pedir iniciar sesión la primera vez."
+      },
+      {
+        "herramienta": "plugin Design (accessibility-review, design-critique)",
+        "uso": "Revisar contraste y accesibilidad (WCAG 2.1 AA) y la jerarquía visual antes de entregar."
+      }
+    ],
     "plantilla": {
       "nombre": "C · Horizontal 16:9 con tarjetas de consulta (adaptada: sin columnas de aplicaciones ni proceso, porque el contenido son solo conceptos)",
       "zonas": [
@@ -121,6 +135,7 @@
     }
   },
   "qa_checklist": [
+    "Variantes exploradas en Superdesign y elegida la final",
     "Lienzo 1920×1080 sin desborde ni scroll",
     "Fondo blanco y color de la materia correcto",
     "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo",
@@ -133,6 +148,7 @@
     "Miniatura y título visibles en la galería de su materia",
     "Se amplía desde la miniatura",
     "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú",
-    "PNG, PDF y Compartir funcionan"
+    "PNG, PDF y Compartir funcionan",
+    "Revisión de contraste y accesibilidad con el plugin Design sin pendientes"
   ]
 }

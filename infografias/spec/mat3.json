@@ -92,6 +92,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Bosquejo histórico de la trigonometría. Conceptos: Origen, Seno, Coseno, Tangente, Recíprocas, Invarianza.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -104,7 +105,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -175,6 +177,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Solución de triángulos rectángulos especiales. Conceptos: 30° y 60°, Tangentes 30° y 60°, 45°, Unidades de ángulo, A radianes.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -187,7 +190,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -255,6 +259,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Solución de problemas de aplicación. Conceptos: Ángulo de elevación, Ángulo de depresión, Altura con tangente, Distancia inaccesible, Área de polígono regular.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -267,7 +272,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -336,6 +342,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Identidades trigonométricas fundamentales. Conceptos: Identidad, De cociente, Recíprocas, Pitagórica, Pitagóricas derivadas.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -348,7 +355,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -417,6 +425,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Resolución de triángulos oblicuángulos. Conceptos: Triángulo oblicuángulo, Ley de senos, Ley de cosenos, Ángulo con tres lados, Área.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -429,7 +438,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -491,6 +501,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Representación de puntos en el plano cartesiano. Conceptos: Plano cartesiano, Abscisa, Ordenada, Cuadrantes.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -503,7 +514,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -564,6 +576,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Condiciones necesarias y suficientes para determinar un segmento. Conceptos: Por sus extremos, Por extremo, longitud y ángulo, Punto inicial, Ángulo de inclinación.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -576,7 +589,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -637,6 +651,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Distancia entre dos puntos (longitud de un segmento). Conceptos: Distancia entre dos puntos, Segmento horizontal, Segmento vertical, Usos.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -649,7 +664,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -711,6 +727,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Ángulo de inclinación y pendiente. Conceptos: Ángulo de inclinación, Pendiente, Relación, Casos.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -723,7 +740,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -777,6 +795,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Condiciones analíticas necesarias y suficientes para localizar un segmento. Conceptos: Extremo, longitud y ángulo, Extremo, longitud y pendiente, Ángulo desde la pendiente.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -789,7 +808,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -851,6 +871,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Punto que divide al segmento en una razón dada. Conceptos: Razón, Punto de división, Punto medio, Extremo.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -863,7 +884,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -923,6 +945,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Lugares geométricos en el plano cartesiano. Conceptos: Lugar geométrico, Recta por el origen, Mediatriz, Circunferencia.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -935,7 +958,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1012,6 +1036,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Bosquejo histórico del estudio de las secciones cónicas y elementos que determinan una recta. Conceptos: Cónicas, Dos puntos, Punto y pendiente, Punto y ángulo, Pendiente y ordenada, Recta vertical.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1024,7 +1049,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1078,6 +1104,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Ángulo entre dos rectas en términos de sus pendientes. Conceptos: Ángulo entre rectas, Con pendientes, Tangente de una diferencia.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1090,7 +1117,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1145,6 +1173,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Condiciones y relaciones de paralelismo y perpendicularidad. Conceptos: Paralelas, Perpendiculares, Con la forma general.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1157,7 +1186,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1219,6 +1249,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Ecuación de la recta. Conceptos: Ordinaria, General, Simétrica, Conversión.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1231,7 +1262,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1292,6 +1324,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Distancia de una recta a un punto. Conceptos: Punto a recta, Entre paralelas, Baricentro, Rectas notables.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1304,7 +1337,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1381,6 +1415,7 @@
       },
       "texto_alternativo": "Infografía de consulta: La parábola como lugar geométrico. Conceptos: Parábola, Foco y directriz, Vértice, Eje de simetría, Distancia focal, Lado recto.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1393,7 +1428,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1454,6 +1490,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Ecuación ordinaria de la parábola. Conceptos: Vértice en el origen, Eje vertical, Eje horizontal, Pertenencia.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1466,7 +1503,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1536,6 +1574,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Vértice, eje de simetría, foco, directriz y lado recto. Conceptos: Vértice y foco, Directriz y eje, Lado recto, Parámetros, Ecuación general.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1548,7 +1587,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1601,6 +1641,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Representación algebraica y gráfica de la parábola. Conceptos: De la ecuación a la gráfica, Signos, De la gráfica a la ecuación.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1613,7 +1654,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1674,6 +1716,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Transformación de la ecuación general a la ordinaria. Conceptos: General vertical, General horizontal, Completar el cuadrado, Resultado.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1686,7 +1729,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1738,6 +1782,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Sistemas 2×2: recta-parábola y parábola-parábola. Conceptos: Sustitución, Recta y parábola, Dos parábolas.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1750,7 +1795,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1802,6 +1848,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Resolución de problemas en diversos contextos. Conceptos: Reflexión, Aplicaciones, Modelo.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1814,7 +1861,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1875,6 +1923,7 @@
       },
       "texto_alternativo": "Infografía de consulta: La circunferencia como lugar geométrico y su ecuación ordinaria. Conceptos: Circunferencia, Centro en el origen, Ecuación ordinaria, Elementos.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1887,7 +1936,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1948,6 +1998,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Ecuación general de la circunferencia. Conceptos: Ecuación general, De ordinaria a general, Centro y radio, Criterio.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1960,7 +2011,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2012,6 +2064,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Relación entre ecuación ordinaria y ecuación general. Conceptos: Completar dos cuadrados, Desarrollar, Graficar.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2024,7 +2077,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2076,6 +2130,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Problemas de aplicación de la circunferencia. Conceptos: Tangente en P, Tangente a una recta, Por tres puntos.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2088,7 +2143,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2165,6 +2221,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Elementos y definición de la elipse. Conceptos: Elipse, Ejes, Relación, Excentricidad, Lado recto, Simetría.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2177,7 +2234,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2239,6 +2297,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Ecuación ordinaria de la elipse. Conceptos: Eje mayor horizontal, Eje mayor vertical, Centro en el origen, Pertenencia.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2251,7 +2310,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2313,6 +2373,7 @@
       },
       "texto_alternativo": "Infografía de consulta: La elipse y los parámetros de su representación algebraica. Conceptos: Centro, Semiejes, Focos, Excentricidad.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2325,7 +2386,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2377,6 +2439,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Ecuación general de la elipse. Conceptos: Ecuación general, Completar cuadrados, Lectura.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2389,7 +2452,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2441,6 +2505,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Problemas de aplicación de la elipse. Conceptos: Reflexión, Aplicaciones, Modelo.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2453,7 +2518,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     }
   ]

@@ -1,10 +1,12 @@
 # Checklist de infografías · CCH-Programas
 
-199 infografías horizontales en HTML (1920×1080) de consulta rápida, estilo «Guía visual», una por temática. Estados: ☐ pendiente · ◐ en curso · ☑ hecha.
+199 infografías horizontales (1920×1080) de consulta rápida, una por temática. Estados: ☐ pendiente · ◐ en curso · ☑ hecha.
 
 Una página por materia (`infografias/{asig}.html`) con galería de miniaturas; cada infografía se amplía, se descarga en PNG o PDF y se comparte con el enlace `{asig}.html?ver={clave}`, que abre solo esa infografía ampliada (sin galería ni menú).
 
-Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.json`, se agrega a la página de su materia (la primera vez se crea la página con su galería y visor), se revisa y se marca como hecha aquí y en `checklist.json`.
+Herramientas: skill Guía visual (base del diseño) · plugin Superdesign (explorar variantes) · plugin Design (contraste y accesibilidad antes de entregar).
+
+Para construir una: «Construye EST1-U1-01». Se lee su objeto en `spec/{asig}.json`, se exploran variantes en Superdesign, se agrega a la página de su materia (la primera vez se crea la página con su galería y visor), se revisa contraste y accesibilidad con Design y se marca como hecha aquí y en `checklist.json`.
 
 ## Estadística y Probabilidad I (11) · `infografias/est1.html`
 

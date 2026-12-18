@@ -97,6 +97,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Significado de los números. Conceptos: Naturales, Enteros, Racionales, Irracionales, Reales, M.C.D. y m.c.m..",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -109,7 +110,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -180,6 +182,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Representaciones de un número racional y conversión entre sus equivalencias. Conceptos: Fracción, Decimal sin periodo, Decimal con periodo, Porcentaje, Representación gráfica.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -192,7 +195,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -262,6 +266,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Relación de orden. Conceptos: Orden en la recta, Tricotomía, Misma representación, Distinta representación, Fracciones equivalentes.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -274,7 +279,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -336,6 +342,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Operaciones de suma, resta, multiplicación y división. Conceptos: Suma y resta, Multiplicación, División, Jerarquía de operaciones.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -348,7 +355,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -409,6 +417,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Operaciones con potencias: exponentes positivos, negativos y fraccionarios. Conceptos: Potencia, Leyes, Exponente cero y negativo, Exponente fraccionario.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -421,7 +430,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -492,6 +502,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Significado contextual de las operaciones. Conceptos: Suma, Resta, Multiplicación, División, Potenciación, Radicación.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -504,7 +515,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -561,6 +573,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Problemas de aplicación. Conceptos: 1. Comprender, 2. Concebir un plan, 3. Ejecutar el plan, 4. Verificar.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -573,7 +586,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -632,6 +646,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Variación entre dos magnitudes. Conceptos: Magnitud, Variable, Variación, Sentido.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -644,7 +659,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -698,6 +714,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Variables independiente y dependiente. Conceptos: Variable independiente, Variable dependiente, Relación.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -710,7 +727,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -772,6 +790,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Razón de cambio. Conceptos: Razón de cambio, Positiva, Negativa, Cero.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -784,7 +803,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -846,6 +866,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Variación lineal y=ax+b / variación directamente proporcional. Conceptos: Variación lineal, Pendiente, Ordenada al origen, Caso b = 0.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -858,7 +879,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -919,6 +941,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Variación directamente proporcional. Conceptos: Proporcionalidad directa, Constante de proporcionalidad, En la tabla, En la gráfica.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -931,7 +954,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -992,6 +1016,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Función lineal. Conceptos: Función, Función lineal, Pendiente, Condición inicial.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1004,7 +1029,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1064,6 +1090,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Lenguaje algebraico. Conceptos: Lenguaje algebraico, Expresión algebraica, Ecuación, Solución.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1076,7 +1103,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1130,6 +1158,7 @@
       },
       "texto_alternativo": "Infografía de consulta: La ecuación como expresión simbólica de un estado específico de una función lineal. Conceptos: Modelo lineal, Estado específico, Solución.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1142,7 +1171,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1203,6 +1233,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Resolución de una ecuación de primer grado con una incógnita. Conceptos: Ecuaciones equivalentes, Propiedad aditiva, Propiedad multiplicativa, Propiedades de los reales.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1215,7 +1246,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1274,6 +1306,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Aplicación de ecuaciones de primer grado en la resolución de problemas. Conceptos: 1. Incógnita, 2. Expresar, 3. Plantear, 4. Resolver y comprobar.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1286,7 +1319,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1340,6 +1374,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Soluciones de una ecuación lineal con dos incógnitas. Conceptos: Ecuación lineal con dos incógnitas, Solución, Como función lineal.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1352,7 +1387,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1405,6 +1441,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Método gráfico. Conceptos: Sistema 2×2, Método gráfico, Solución.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1417,7 +1454,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1470,6 +1508,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Sistemas consistentes e inconsistentes. Conceptos: Consistente determinado, Consistente indeterminado, Inconsistente.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1482,7 +1521,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1541,6 +1581,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Sistemas equivalentes de ecuaciones lineales. Conceptos: Sistemas equivalentes, Multiplicar, Combinar, Intercambiar o sustituir.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1553,7 +1594,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1604,6 +1646,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Métodos algebraicos de resolución. Conceptos: Igualación, Sustitución, Reducción.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1616,7 +1659,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1675,6 +1719,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Sistemas de ecuaciones lineales 3×3. Conceptos: Sistema 3×3, Solución, Eliminación, Comprobación.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1687,7 +1732,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     }
   ]

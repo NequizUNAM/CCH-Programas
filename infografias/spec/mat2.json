@@ -78,6 +78,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Problemas que dan lugar a ecuaciones cuadráticas con una incógnita. Conceptos: Ecuación cuadrática, Incógnita, Constantes, Modelo.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -90,7 +91,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -158,6 +160,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Resolución de ecuaciones cuadráticas por transposición de términos. Conceptos: Raíz cuadrada, ax² = b, a(x + b)² + c = d, (x + a)(x + b) = 0, Solución del problema.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -170,7 +173,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -232,6 +236,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Métodos algebraicos para resolver ecuaciones cuadráticas. Conceptos: Producto cero, Factorización, Completar el TCP, Fórmula general.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -244,7 +249,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -305,6 +311,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Discriminante y naturaleza de las soluciones. Conceptos: Discriminante, D > 0, D = 0, D < 0.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -317,7 +324,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -378,6 +386,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Modelo de función cuadrática. Conceptos: Función cuadrática, Variable independiente, Modelo, Dominio del contexto.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -390,7 +399,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -453,6 +463,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Variación lineal y cuadrática. Conceptos: Primeras diferencias, Segundas diferencias, Variación lineal, Variación cuadrática.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -465,7 +476,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -541,6 +553,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Definición de función cuadrática y elementos de su gráfica. Conceptos: Parábola, Vértice, Eje de simetría, Concavidad, Ordenada al origen, Representaciones.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -553,7 +566,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -614,6 +628,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Representación analítica y gráfica de la función cuadrática. Conceptos: Forma general, Forma estándar, Parámetro a, Parámetros h y k.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -626,7 +641,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -688,6 +704,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Ceros de la función. Soluciones reales o complejas. Conceptos: Ceros, Intersecciones, Raíces complejas, Unidad imaginaria.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -700,7 +717,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -753,6 +771,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Forma estándar de la función cuadrática. Conceptos: Forma estándar, Completar el cuadrado, Vértice.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -765,7 +784,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -825,6 +845,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Aplicación de funciones cuadráticas. Conceptos: Optimizar, Dónde, Valor óptimo, Lectura.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -837,7 +858,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -895,6 +917,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Historia de la geometría. Conceptos: Egipto y Babilonia, Tales y Pitágoras, Euclides, Método axiomático.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -907,7 +930,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -984,6 +1008,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Elementos básicos de geometría plana. Conceptos: Punto, Recta, Segmento, Semirrecta, Ángulo, Intersección.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -996,7 +1021,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1071,6 +1097,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Construcciones con regla y compás. Conceptos: Regla y compás, Mediatriz, Bisectriz, Perpendicular, Paralela, Congruencias.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1083,7 +1110,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1152,6 +1180,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Ángulos: clasificación. Conceptos: Por su medida, Adyacentes, Complementarios, Suplementarios, Opuestos por el vértice.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1164,7 +1193,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1232,6 +1262,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Ángulos entre rectas paralelas cortadas por una transversal. Conceptos: Transversal, Correspondientes, Alternos, Colaterales, Teorema y su inverso.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1244,7 +1275,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1319,6 +1351,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Clasificación de los triángulos. Conceptos: Equilátero, Isósceles, Escaleno, Acutángulo, Rectángulo, Obtusángulo.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1331,7 +1364,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1384,6 +1418,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Desigualdad del triángulo. Conceptos: Desigualdad del triángulo, Rango del tercer lado, Recíproco.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1396,7 +1431,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1450,6 +1486,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Propiedades del triángulo. Conceptos: Ángulos interiores, Ángulo exterior, Ángulos exteriores.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1462,7 +1499,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1520,6 +1558,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Rectas notables del triángulo. Conceptos: Mediatriz → circuncentro, Mediana → baricentro, Bisectriz → incentro, Altura → ortocentro.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1532,7 +1571,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1607,6 +1647,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Polígonos. Conceptos: Polígono, Regular e irregular, Convexo y cóncavo, Ángulos interiores, Diagonales, Fórmula de Herón.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1619,7 +1660,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1693,6 +1735,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Círculo y circunferencia. Conceptos: Circunferencia, Círculo, Elementos, Centro, Perímetro, Área.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1705,7 +1748,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1765,6 +1809,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Congruencia de triángulos. Conceptos: Congruencia, Movimientos rígidos, Correspondencia, Segmentos congruentes.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1777,7 +1822,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1828,6 +1874,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Criterios de congruencia de triángulos. Conceptos: LAL, LLL, ALA.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1840,7 +1887,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1905,6 +1953,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Construcciones geométricas y triángulo isósceles. Conceptos: Bisectriz, Mediatriz, Teorema del isósceles, Recíproco, Altura del isósceles.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1917,7 +1966,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -1974,6 +2024,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Problemas que involucran congruencia de triángulos. Conceptos: 1. Identificar, 2. Igualdades, 3. Criterio, 4. Concluir.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -1986,7 +2037,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2039,6 +2091,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Semejanza. Conceptos: Semejanza, Ángulos, Razón de semejanza.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2051,7 +2104,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2103,6 +2157,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Semejanza de triángulos. Conceptos: Triángulos semejantes, Lados correspondientes, Razón.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2115,7 +2170,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2167,6 +2223,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Criterios de semejanza de triángulos. Conceptos: AA, LAL, LLL.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2179,7 +2236,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2233,6 +2291,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Razón entre perímetros y entre áreas de triángulos semejantes. Conceptos: Razón de semejanza, Perímetros, Áreas.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2245,7 +2304,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2297,6 +2357,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Problemas de aplicación que involucran semejanza de triángulos. Conceptos: Sombras, Espejo, Escala.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2309,7 +2370,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2362,6 +2424,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Teorema de Tales. Conceptos: Teorema de Tales, Triángulos en posición de Tales, Recíproco.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2374,7 +2437,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2428,6 +2492,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Teorema de Pitágoras y su recíproco. Conceptos: Teorema de Pitágoras, Cateto, Recíproco.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2440,7 +2505,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -2507,6 +2573,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Problemas de longitudes y áreas (congruencia, semejanza, Tales, Pitágoras). Conceptos: Pitágoras, Tales y semejanza, Congruencia, Teorema de la altura, Áreas ampliadas.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -2519,7 +2586,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     }
   ]

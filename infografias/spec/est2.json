@@ -94,6 +94,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Variables aleatorias discretas y sus distribuciones de probabilidad. Conceptos: Variable aleatoria, FDP, Acumulada, Esperanza, Varianza, Desviación estándar.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -106,7 +107,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -175,6 +177,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Distribución binomial. Conceptos: Ensayo Bernoulli, Experimento binomial, Función binomial, Esperanza, Desviación estándar.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -187,7 +190,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -248,6 +252,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Variables aleatorias continuas y sus funciones de densidad. Conceptos: Variable continua, Función de densidad, Probabilidad como área, Un solo valor.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -260,7 +265,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -331,6 +337,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Distribución normal. Conceptos: Distribución normal, Regla empírica, Normal estándar, Estandarización, Aproximación a la binomial.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -343,7 +350,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -410,6 +418,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Población y muestra. Conceptos: Parámetro, Estadístico, Muestreo aleatorio simple, Variabilidad muestral, Distribución muestral.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -422,7 +431,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -492,6 +502,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Las variables aleatorias media y proporción muestrales. Conceptos: Teorema del Límite Central, Error estándar de la media, Proporción muestral, Error estándar de la proporción, Estandarizar.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -504,7 +515,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -555,6 +567,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Tipos de inferencias estadísticas. Conceptos: Inferencia estadística, Estimación, Contraste de hipótesis.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -567,7 +580,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -637,6 +651,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Intervalos de confianza para la media y la proporción de la población. Conceptos: Estimación puntual, Intervalo para μ, Intervalo para p, Nivel de confianza, Longitud del intervalo.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -649,7 +664,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     },
     {
@@ -719,6 +735,7 @@
       },
       "texto_alternativo": "Infografía de consulta: Contraste de hipótesis para la media y la proporción de la población. Conceptos: Hipótesis, Tipos de prueba, Nivel de significancia, Estadístico de prueba, Decisión.",
       "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
         "Lienzo 1920×1080 sin desborde ni scroll": false,
         "Fondo blanco y color de la materia correcto": false,
         "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
@@ -731,7 +748,8 @@
         "Miniatura y título visibles en la galería de su materia": false,
         "Se amplía desde la miniatura": false,
         "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
-        "PNG, PDF y Compartir funcionan": false
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
     }
   ]
