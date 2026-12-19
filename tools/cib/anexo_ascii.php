@@ -1,6 +1,6 @@
 <?php
 /* Genera el anexo «Código ASCII» (CIB1-AX02): tabla completa 0–127 (vista oficial 8 × 16 y lista), detalle por carácter
-   y el reto «palabra secreta» (checklist-aplicar, puntos 96 y 98). Referencia oficial: RFC 20 (Cerf, 1969), que reproduce
+   y el reto «palabra secreta» (checklist.json, verificaciones 96 y 98). Referencia oficial: RFC 20 (Cerf, 1969), que reproduce
    USAS X3.4-1968 (hoy ANSI INCITS 4-1986), y la tabla Unicode «C0 Controls and Basic Latin» (U+0000–U+007F).
    Uso: php tools/cib/anexo_ascii.php  (desde la raíz del proyecto) */
 $R = realpath(__DIR__ . '/../..');

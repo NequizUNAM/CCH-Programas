@@ -45,7 +45,7 @@ function chips($lista) {
 }
 /* Ejemplo interactivo (EJ): propuesta + datos propios (localStorage) + pasos Anterior/Siguiente/Reproducir/Restablecer */
 function ejemplo($id, $titulo, $intro, $campos, $figura = '', $antes = '', $despues = '', $ch = null, $boton = 'Resolver') {
-  /* Ejemplos con figura alta o ancha revisados para escritorio (checklist-aplicar, punto 48): la figura pasa a la columna izquierda */
+  /* Ejemplos con figura alta o ancha revisados para escritorio (checklist.json, verificación 48): la figura pasa a la columna izquierda */
   static $DOS = ['ej-jver', 'ej-carac', 'ej-eval', 'ej-obj', 'ej-org', 'ej-objuml', 'ej-uml', 'ej-seq', 'ej-estr', 'ej-estat', 'ej-cap', 'ej-rie', 'ej-jer', 'ej-capas', 'ej-dos', 'ej-coord', 'ej-radio'];
   if ($figura !== '' && in_array($id, $DOS, true) && strpos($figura, 'lab-dos__fig') === false) $figura = '<div class="lab-dos__fig">' . $figura . (strpos($figura, '<svg') !== false ? ampliar() : '') . '</div>';
   $dos = strpos($figura, 'lab-dos__fig') !== false ? ' lab-dos' : ''; /* diagrama a la izquierda y pasos a la derecha en escritorio */
@@ -54,7 +54,7 @@ function ejemplo($id, $titulo, $intro, $campos, $figura = '', $antes = '', $desp
     '<button type="button" class="btn-lab btn-lab--sec" data-accion="restablecer">Restablecer propuesta</button></form>' .
     "<p class=\"lab-msg\" role=\"alert\"></p>$figura<div class=\"mx-resumen\" aria-live=\"polite\"></div>$despues<div class=\"pasos\"></div></article>";
 }
-/* Panel visual al final de un ejemplo (checklist-aplicar, puntos 65–68: ficha de una persona en Cib I 1.2; js/labs/cib1-precursores.js) */
+/* Panel visual al final de un ejemplo (checklist.json, verificaciones 65–68: ficha de una persona en Cib I 1.2; js/labs/cib1-precursores.js) */
 function fvPanel($html) {
   $p = '<section class="fv" id="fv" aria-labelledby="fv-h"><h4 class="fv__h" id="fv-h"><i class="bi bi-easel2" aria-hidden="true"></i> Para entender lo que hizo: <span id="fv-quien"></span></h4>' .
     '<div class="fv__tabs" id="fv-tabs" role="tablist" aria-label="Visuales de la persona"></div><div class="fv__body" id="fv-b" role="tabpanel"></div></section>';
@@ -65,7 +65,7 @@ function fvPanel($html) {
 function actividad($id, $cuerpo, $txt = 'Actividad: Inténtalo tú mismo') {
   return "<section class=\"intenta\" id=\"$id\"><h3 class=\"intenta__h\"><button type=\"button\" class=\"intenta__btn\" aria-expanded=\"false\" aria-controls=\"$id-cuerpo\">$txt</button></h3><div class=\"intenta__cuerpo\" id=\"$id-cuerpo\" hidden>$cuerpo</div></section>";
 }
-/* Reto verificable dentro de una actividad (checklist-aplicar, punto 56): $items = [['p'=>…,'ok'=>…,'no'=>[…],'r'=>…] | ['g'=>'generador']] (motor-cib.js, CIB.reto) */
+/* Reto verificable dentro de una actividad (checklist.json, verificación 56): $items = [['p'=>…,'ok'=>…,'no'=>[…],'r'=>…] | ['g'=>'generador']] (motor-cib.js, CIB.reto) */
 function reto($id, $intro, $items) {
   return actividad($id, "<p>$intro</p><div class=\"reto\" id=\"$id-reto\" data-reto=\"" . h(json_encode($items, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) . '"></div>');
 }

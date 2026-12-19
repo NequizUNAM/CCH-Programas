@@ -1,4 +1,4 @@
-/* REGLA «Fórmula anatómica» (checklist-aplicar, punto 93) · componente reutilizable para Estadística.
+/* REGLA «Fórmula anatómica» (checklist.json, verificación 93) · componente reutilizable para Estadística.
    Anatomica(raiz, cfg): dibuja una fórmula con KaTeX donde cada elemento lleva \htmlClass{an-<clave>}{…}.
    La fila de botones-leyenda ilumina TODAS las apariciones de un elemento (clic, cursor o Tab), atenúa el resto
    y muestra una tarjeta: qué es, sus valores posibles y una pregunta guía. No depende solo del color:

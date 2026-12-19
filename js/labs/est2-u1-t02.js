@@ -5,7 +5,7 @@
   const n4 = v => +v.toFixed(4), dec = v => String(+v.toFixed(4)), pq = p => +(1 - p).toFixed(4);
   const ficha = (e, i) => `<span class="badge rounded-pill est-drop" style="--d:${(i * .04).toFixed(2)}s;background:${e ? '#2f9e44' : '#e03131'};font-size:.85rem;min-width:2rem">${e ? 'É' : 'F'}</span>`;
   const prob = v => v === 0 ? '0' : fR(v);   /* Regla 10.2 */
-  /* checklist-aplicar, punto 63: pasos intermedios con 4 cifras significativas (las operaciones cuadran a la vista); notación científica si < 0.0001 */
+  /* checklist.json, verificación 63: pasos intermedios con 4 cifras significativas (las operaciones cuadran a la vista); notación científica si < 0.0001 */
   const SUPN = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   const s4 = v => { if (v === 0) return '0'; if (Math.abs(v) < 1e-4) { const [m, e] = v.toExponential(3).split('e'); return `${+m} × 10${[...String(+e)].map(c => SUPN[c]).join('')}`; } return String(+v.toPrecision(4)); };
   const pc4 = v => v > 0 && v * 100 < 0.01 ? `${s4(v * 100)} %` : `${(v * 100).toFixed(2)} %`;   /* nunca «0.00 %» */
@@ -167,7 +167,7 @@
     math(box); };
   RENDERS.push(s7R);
 
-  /* ===================== Cuaderno Estadística 2 · Tema V (checklist-aplicar, punto 62) ===================== */
+  /* ===================== Cuaderno Estadística 2 · Tema V (checklist.json, verificación 62) ===================== */
   /* ---------- A. Repaso de álgebra: binomio al cuadrado ---------- */
   const AL = [
     { t: '(a + 5)²', u: 'a', v: '5', u2: 'a^2', uv: 'a \\cdot 5', uvx: '10a', v2: '25', r: 'a^2 + 10a + 25', col: true },

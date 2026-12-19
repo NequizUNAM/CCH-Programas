@@ -1,5 +1,5 @@
 /* Anexos de Estadística y Probabilidad II · A.1 (VAD y VAC: función, dominio y rango) y A.2 (FDP).
-   Puntos 90 y 91 del checklist. Todo el contenido numérico se verificó con código (PHP) antes de publicarse. */
+   Verificaciones 90 y 91 de checklist.json. Todo el contenido numérico se verificó con código (PHP) antes de publicarse. */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return [].slice.call((r || document).querySelectorAll(s)); };

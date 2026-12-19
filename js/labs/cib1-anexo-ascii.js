@@ -1,6 +1,6 @@
 /* LABORATORIO · Cibernética y Computación I · Anexo A.2 «Código ASCII» (CIB1-AX02).
    Detalle de cada carácter (tabla oficial 8 × 16 y lista), filtros y búsqueda, y el reto «palabra secreta»:
-   binario → hexadecimal → suma binaria de una clave → decimal → ASCII (checklist-aplicar, puntos 96 y 98). */
+   binario → hexadecimal → suma binaria de una clave → decimal → ASCII (checklist.json, verificaciones 96 y 98). */
 (function () {
   'use strict';
   var C = window.CIB, X = window.MX;

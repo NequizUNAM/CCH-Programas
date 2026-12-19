@@ -1,4 +1,4 @@
-/* Est II 1.2 · Apéndice «Triángulo de Pascal y combinaciones» (checklist-aplicar, punto 94).
+/* Est II 1.2 · Apéndice «Triángulo de Pascal y combinaciones» (checklist.json, verificación 94).
    1) Construcción número por número (Siguiente / Reproducir / Completar / Reiniciar).
    2) Al tocar una casilla: C(n, k) = n!/(k!(n − k)!) y los caminos que llegan a ella, dibujados sobre el triángulo
       (bajar a la izquierda = fracaso F, a la derecha = éxito É): hay exactamente C(n, k) caminos.

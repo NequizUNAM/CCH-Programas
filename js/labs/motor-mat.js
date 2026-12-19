@@ -260,7 +260,7 @@
   function ejemplo(op) {
     var raiz = typeof op.raiz === 'string' ? $(op.raiz) : op.raiz; if (!raiz) return null;
     var form = $('form', raiz), msg = $('.lab-msg', raiz), caja = $('.pasos', raiz), res = $('.mx-resumen', raiz), v = null;
-    /* Cib II (checklist-aplicar, punto 71): controles de pasos como iconos de reproductor en la misma fila que el botón principal y «Restablecer propuesta» */
+    /* Cib II (checklist.json, verificación 71): controles de pasos como iconos de reproductor en la misma fila que el botón principal y «Restablecer propuesta» */
     var ctl = null;
     if (caja && form && !$('ol', caja) && /^CIB2/.test(document.body.getAttribute('data-codigo') || '')) {
       caja.innerHTML = '<div class="pasos__barra pasos__barra--min"><span class="pasos__contador" aria-live="polite"></span></div><ol></ol>';

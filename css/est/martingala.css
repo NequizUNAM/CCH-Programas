@@ -1,4 +1,4 @@
-/* Est II 1.1 · sección «Martingala» (checklist-aplicar, punto 92) */
+/* Est II 1.1 · sección «Martingala» (checklist.json, verificación 92) */
 #sM .mt-teo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 @media (max-width:767.98px){#sM .mt-teo{grid-template-columns:minmax(0,1fr)}}
 #sM .mt-card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 4px 10px rgba(15,23,42,.06);padding:.8rem .95rem;min-width:0;height:100%}

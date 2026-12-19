@@ -23,7 +23,7 @@
   /* Pasos: <div class="pasos"><ol><li class="paso">…</li></ol> + botones [data-paso="prev|next|play"] */
   function Pasos(raiz, opciones) {
     this.raiz = raiz; this.op = opciones || {}; this.i = -1; this.timer = null;
-    /* op.ctl: contenedor de los botones fuera de la caja de pasos; op.pausar: el botón de reproducir alterna con pausa (Cib II, checklist-aplicar, punto 71) */
+    /* op.ctl: contenedor de los botones fuera de la caja de pasos; op.pausar: el botón de reproducir alterna con pausa (Cib II, checklist.json, verificación 71) */
     this.ctl = this.op.ctl || raiz;
     this.items = function () { return raiz.querySelectorAll('.paso'); };
     var self = this;

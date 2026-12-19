@@ -962,7 +962,7 @@
   };
 
   /* =====================================================================
-     RETOS «Inténtalo tú mismo» (checklist-aplicar, punto 56).
+     RETOS «Inténtalo tú mismo» (checklist.json, verificación 56).
      PHP: reto($id, $intro, $items) escribe <div class="reto" data-reto="[…]">. Cada elemento es
      { p, ok, no:[…], r } (opción múltiple fija) o { g:'nombre' } (generado y resuelto por código: botón «Otro»).
      Retroalimentación inmediata y conteo de aciertos; nada se guarda.

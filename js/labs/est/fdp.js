@@ -282,7 +282,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         asks: ['Construir la FDP', 'Media μ', 'σ'],
         interp: m => `$\\mu=${decT(m.E, 2)}$ años: coincide con la edad promedio de <b>todo el grupo</b> $\\frac{5\\cdot 17+4\\cdot 19+21}{10}=18.2$. Es una propiedad útil: el promedio de una muestra aleatoria sin reemplazo tiene como media la <b>media poblacional</b>. Nota que X = 19 junta dos casos: (17, 21) y (19, 19).`, sym: null }
     );
-    /* ===================== Ejemplos del Cuaderno Estadística 2 (checklist-aplicar, punto 60) =====================
+    /* ===================== Ejemplos del Cuaderno Estadística 2 (checklist.json, verificación 60) =====================
        Enunciados del cuaderno con sus correcciones (ver «Notas de revisión»). Cuando el cuaderno solo pide los valores
        de X, la probabilidad se elige con los botones y se dice que es un supuesto. */
     const nX = s => +s[0], cnt = k => s => s.filter(c => c === k).length;

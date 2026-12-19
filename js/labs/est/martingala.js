@@ -1,4 +1,4 @@
-/* Est II 1.1 · Sección «Martingala» (checklist-aplicar, punto 92).
+/* Est II 1.1 · Sección «Martingala» (checklist.json, verificación 92).
    Mesa de fichas paso a paso, tabla de rachas, esperanza de la estrategia y «¿evento seguro?».
    Fórmulas verificadas con código: E(serie) = b[1 − (2q)^k] = b(1 − q^k) − b(2^k − 1)q^k.
    Arranca en window.DOMContentLoaded DESPUÉS de fdp.js (math(document.body)) para que el signo $ del dinero no se lea como fórmula. */

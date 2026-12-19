@@ -341,7 +341,7 @@
     return { P: P, fig: fig, res: D.q + ' r ' + D.r, q: D.q, r: D.r };
   }
 
-  /* ================= 2.2 · Mapa mental «un mismo binario» (checklist-aplicar, punto 97) =================
+  /* ================= 2.2 · Mapa mental «un mismo binario» (checklist.json, verificación 97) =================
      24 bits = 3 bytes leídos como: número sin signo, 3 caracteres ASCII, color RGB (#RRGGBB), píxel de una imagen de 8 × 8
      y 3 notas MIDI (0–127; nota 69 = La4 = 440 Hz, f = 440 · 2^((n − 69)/12); nota 60 = Do4). */
   C.pagina('CIB1-U2-T02', function () {

@@ -1,5 +1,5 @@
 <?php
-/* Actividades «Inténtalo tú mismo» de las temáticas que no tenían una (checklist-aplicar, punto 56).
+/* Actividades «Inténtalo tú mismo» de las temáticas que no tenían una (checklist.json, verificación 56).
    Código de temática → [introducción, elementos]. Cada elemento es una pregunta de opción múltiple
    ['p','ok','no','r'] tomada del contenido de la propia página, o ['g' => generador], un ejercicio
    que motor-cib.js (CIB.reto) genera y resuelve con código; con «Otro» cambia los datos.

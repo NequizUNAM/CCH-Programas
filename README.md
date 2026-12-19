@@ -59,7 +59,7 @@ Tipos de recurso: `EJ` ejemplo, `PR` práctica/reactivo, `TB` tabla, `SVG` diagr
 ```
 proyecto-web/
 ├─ index.html                  página principal
-├─ checklist.json              avance de construcción (ver §12)
+├─ checklist.json              checklist único: páginas, tareas, verificaciones, infografías y bitácora (ver §12)
 ├─ README.md                   estas reglas
 ├─ css/main.css                estilos base con variables :root
 ├─ js/
@@ -71,7 +71,7 @@ proyecto-web/
 ├─ data/                       JSON (catalogo, unificado, asignaturas/)
 ├─ materias/{mat1…cib2}/       index.html + una página por temática
 ├─ assets/img/                 escudos y recursos
-└─ tools/                      generar.py, checklist.py (solo desarrollo)
+└─ tools/                      generar.py, checklist.py (recalcula el resumen del checklist), solo desarrollo
 ```
 
 Reglas: el HTML solo contiene estructura; los datos viven en JSON; el acceso a datos está en `model/`; todo lo que pinta HTML está en `views/`; `controllers/` decide qué vista usar. Las páginas de temática llevan en `<body>` `data-base` (ruta a la raíz) y `data-codigo` (clave interna; permitida porque no se ve).
@@ -377,9 +377,18 @@ Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre 
 
 ### Checklist (`checklist.json`)
 
-- Archivo vivo con `generales[]` (tareas del proyecto), `paginas[]` (208 entradas, **en orden de construcción**: index, 8 índices de asignatura y 199 temáticas) y `bitacora[]` (cambios generales).
-- Cada página tiene `estado` (`esqueleto`, `en-progreso`, `hecho`, `aplicado`), el estado de sus 7 `bloques` y una lista `cambios[]` con `fecha`, `descripcion` y `aplicado`.
-- **Cada cambio que se haga se anota ahí en el mismo momento**: `hecho` = construido en local; `aplicado` = revisado por el autor y publicado.
+Es el **único checklist** del repositorio (reemplaza a `CHECKLIST.md`, `checklist-aplicar.json`, `infografias/CHECKLIST.md` e `infografias/checklist.json`). Secciones:
+
+- `estados`: vocabulario único para todo el archivo: `pendiente`, `en-progreso`, `hecho` (construido o verificado en local), `aplicado` (revisado por el autor y publicado), `revisar` (el registro no coincide con el repositorio) y `n/a`.
+- `resumen`: conteos por sección y por asignatura, y la lista `por_revisar`. No se edita a mano: se recalcula con `python3 tools/checklist.py`, que además valida los estados.
+- `reglas` y `procedimiento`: reglas de diseño y pasos para registrar un cambio.
+- `tareas[]`: tareas generales del proyecto (`G01`…, grupo `construccion`) y de diseño (`D01`…, grupo `diseno`).
+- `portal` y `asignaturas[]`: cada asignatura trae su `indice`, sus `tematicas[]` en orden de construcción, sus `anexos[]` y sus `recursos` (laboratorios, generador). Cada página tiene `estado`, el estado de sus 7 `bloques`, su `infografia` (estado, tarjetas y enlace), los números de `verificaciones` que la tocan y `cambios[]` con `fecha`, `descripcion` y `aplicado`.
+- `infografias`: reglas generales de las infografías (estructura, nomenclatura, cómo pedirlas y regenerarlas).
+- `verificaciones`: puntos de comprobación numerados con `regla`, `como`, `estado`, `resultado` y `correcciones`.
+- `bitacora[]`: cambios generales por fecha.
+
+**Cada cambio que se haga se anota ahí en el mismo momento** y después se corre `python3 tools/checklist.py`.
 
 ## 13. Ejecutar en local
 

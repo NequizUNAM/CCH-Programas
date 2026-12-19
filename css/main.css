@@ -1181,16 +1181,16 @@ label>input[type=checkbox],label>input[type=radio]{width:20px;height:20px;flex:0
 .red-det{animation:none}
 }
 .red-chip b{margin-right:.35rem}
-/* Áreas táctiles de 44 px en deslizadores y selectores de los laboratorios (checklist-aplicar, punto 52) */
+/* Áreas táctiles de 44 px en deslizadores y selectores de los laboratorios (checklist.json, verificación 52) */
 main input[type=range]{min-height:44px;cursor:pointer}
 main .tarjeta--lab .form-select,main .tarjeta--lab select{min-height:44px}
-/* Anexo de circuitos: controles con área táctil de 44 px (checklist-aplicar, punto 52) */
+/* Anexo de circuitos: controles con área táctil de 44 px (checklist.json, verificación 52) */
 .anexo-circ .btn,.anexo-circ select,.anexo-circ input[type=number],.anexo-circ input[type=text]{min-height:44px}
 .anexo-circ .dot{position:relative}
 .anexo-circ .dot::after{content:"";position:absolute;inset:-8px;border-radius:50%}
 .anexo-circ .swatch{position:relative}
 .anexo-circ .swatch::after{content:"";position:absolute;inset:-8px;border-radius:50%}
-/* 1.2 · Botones de persona de la red (checklist-aplicar, punto 55) */
+/* 1.2 · Botones de persona de la red (checklist.json, verificación 55) */
 .red-sub{margin:.75rem 0 .35rem;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#475569}
 .red-pchip{display:inline-flex;align-items:center;gap:.45rem;min-height:44px}
 .red-pchip i{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;color:#fff;font-style:normal;font-size:.72rem;font-weight:800;flex:none}
@@ -1198,7 +1198,7 @@ main .tarjeta--lab .form-select,main .tarjeta--lab select{min-height:44px}
 .red-pchip i{background:var(--pc)}
 .red-chip.on{background:#0f172a;color:#fff;border-color:#0f172a;border-left-color:var(--pc,#1565C0)}
 .red-chip--cita.on{border-left-color:#7B3FA0}.red-chip--par.on{border-left-color:#94A3B8}
-/* Retos «Inténtalo tú mismo» verificables (checklist-aplicar, punto 56) */
+/* Retos «Inténtalo tú mismo» verificables (checklist.json, verificación 56) */
 .reto{display:grid;gap:.75rem;margin-top:.5rem}
 .reto__it{min-width:0;background:#fff;border:1px solid #e2e8f0;border-left:5px solid #94A3B8;border-radius:14px;padding:.75rem 1rem}
 .reto__it.reto--ok{border-left-color:#1B7A3E}
@@ -1210,7 +1210,7 @@ main .tarjeta--lab .form-select,main .tarjeta--lab select{min-height:44px}
 .reto__otro{margin-top:.5rem}
 .reto__cuenta{margin:.25rem 0 0;font-weight:700}
 .reto__cuenta b{color:#C62828}
-/* Panel visual de la ficha de una persona · Cib I 1.2 (checklist-aplicar, puntos 65–68; js/labs/cib1-precursores.js) */
+/* Panel visual de la ficha de una persona · Cib I 1.2 (checklist.json, verificaciones 65–68; js/labs/cib1-precursores.js) */
 .fv{margin-top:1.2rem;padding:1rem;border-radius:16px;background:#fff;border:1px solid #e2e8f0;border-top:5px solid #7048e8;box-shadow:0 4px 10px rgba(15,23,42,.06);min-width:0}
 .fv__h{font-size:1.1rem;font-weight:800;color:#0f172a;margin:0 0 .6rem}
 .fv__h span{color:#5b21b6}
@@ -1308,7 +1308,7 @@ main .tarjeta--lab .form-select,main .tarjeta--lab select{min-height:44px}
 @keyframes fvBk{from{transform:translate(110px,250px)}to{transform:translate(250px,230px)}}
 @media (prefers-reduced-motion:reduce){.fv-pane,.fv-card,.fv-pop,.fv-bartik{animation:none}.ts-raton{transition:none}.fv-px span.on{transform:none}}
 .fv-dos>.fv-svg{max-height:520px}
-/* Habitación con calefactor · Cib I 1.4 (checklist-aplicar, punto 69) */
+/* Habitación con calefactor · Cib I 1.4 (checklist.json, verificación 69) */
 .cal-vis{margin-top:1rem;padding:.9rem;border-radius:16px;background:#fff;border:1px solid #e2e8f0;border-top:5px solid #2E7D32;min-width:0}
 .cal-h{font-size:1.05rem;font-weight:800;margin:0 0 .3rem;color:#0f172a}
 .cal-sub{font-size:.9rem;color:#475569;margin:0 0 .5rem}
@@ -1325,7 +1325,7 @@ main .tarjeta--lab .form-select,main .tarjeta--lab select{min-height:44px}
 @keyframes calSube{from{transform:translateY(6px);opacity:.2}50%{opacity:1}to{transform:translateY(-8px);opacity:0}}
 @keyframes calViento{from{transform:translateX(-6px);opacity:0}40%{opacity:1}to{transform:translateX(16px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.cal-on,.cal-calor path,.cal-viento path{animation:none}}
-/* Escena animada de la práctica · Cib I 1.5 (checklist-aplicar, punto 70) */
+/* Escena animada de la práctica · Cib I 1.5 (checklist.json, verificación 70) */
 .pr-fig{margin:.6rem 0}
 .pr-svg{width:100%;height:auto;display:block;background:#f8fafc;border-radius:14px}
 .pr-cap{font-size:.85rem;color:#475569;margin-top:.3rem}
@@ -1333,7 +1333,7 @@ main .tarjeta--lab .form-select,main .tarjeta--lab select{min-height:44px}
 .pr-giro{animation:prGiro 3s linear infinite}
 @keyframes prGiro{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.pr-svg g{transition:none}.pr-giro{animation:none}}
-/* Cib II · controles de pasos como reproductor junto al botón principal (checklist-aplicar, punto 71) */
+/* Cib II · controles de pasos como reproductor junto al botón principal (checklist.json, verificación 71) */
 .lab-acc{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;flex:1 1 100%;min-width:0}
 .lab-acc>.btn-lab{min-height:44px}
 .lab-media{display:inline-flex;flex-wrap:nowrap;gap:.35rem;align-items:center}

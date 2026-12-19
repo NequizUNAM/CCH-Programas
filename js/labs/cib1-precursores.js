@@ -1,4 +1,4 @@
-/* Cibernética I · 1.2 · Visuales interactivos de la ficha de una persona (checklist-aplicar, puntos 65–68).
+/* Cibernética I · 1.2 · Visuales interactivos de la ficha de una persona (checklist.json, verificaciones 65–68).
    Se monta en #fv, dentro de «Ejemplo interactivo: ficha de una persona», y sigue a la persona elegida en el selector.
    Cada persona tiene pestañas: visuales propios (máquina de Turing, Bombe, cifrado, esteganografía, Teseo, relevadores,
    timonel, predictor, conducta con propósito, cuarto del ENIAC, ensamblador, tarjeta perforada, Nota G) e Historia.

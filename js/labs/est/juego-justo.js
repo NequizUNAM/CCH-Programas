@@ -1,4 +1,4 @@
-/* Est II 1.1 · Valor esperado y juego justo (Tema IV del Cuaderno de Estadística 2) · checklist-aplicar, punto 61.
+/* Est II 1.1 · Valor esperado y juego justo (Tema IV del Cuaderno de Estadística 2) · checklist.json, verificación 61.
    Banco de problemas 15–32 con paso a paso (resultados verificados con código) y simulador de la martingala.
    Depende de fdp.js (función global math() que dibuja las fórmulas $…$). */
 (function () {

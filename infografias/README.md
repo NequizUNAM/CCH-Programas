@@ -30,8 +30,7 @@ Clave `{ASIG}-U{unidad}-{nn}`, donde `nn` es el consecutivo del tema dentro de l
 
 | Archivo | Para qué |
 |---|---|
-| `CHECKLIST.md` | Índice de las 199 infografías con su estado (☐ pendiente · ◐ en curso · ☑ hecha) |
-| `checklist.json` | El mismo índice en JSON: `id`, `tema`, `titulo`, `pagina`, `enlace_compartir`, `estado` |
+| `../checklist.json` | Checklist único del repositorio: el estado de cada infografía está en `infografia` de su temática (`id`, `estado`, `tarjetas`, `enlace`) |
 | `spec/sistema-diseno.json` | Lienzo, paleta, tipografía, estructura, página por materia (galería, visor, modo compartido, exportar) y lista de revisión |
 | `spec/{asig}.json` | Una ficha por infografía: tarjetas de consulta (concepto, fórmula KaTeX o código, definición breve, visual opcional) y su checklist |
 | `{asig}.html` | Página de cada materia (generada): galería, visor, `?ver=`, PNG, PDF y Compartir |
@@ -44,6 +43,6 @@ Clave `{ASIG}-U{unidad}-{nn}`, donde `nn` es el consecutivo del tema dentro de l
 2. Regenera las páginas desde la raíz del repositorio:
    `npm i --prefix /tmp/ig katex@0.16.9 lucide@0.468.0` (una vez) y luego
    `NODE_PATH=/tmp/ig/node_modules python3 tools/generar_infografias.py`
-3. Revisa la página y su checklist; deja el estado en `checklist.json` y `CHECKLIST.md`.
+3. Revisa la página y su checklist; deja el estado en `infografia` de su temática, en `../checklist.json`, y corre `python3 tools/checklist.py`.
 
 Distribución de tarjetas: 3 → fila de 2 + 1 centrada · 4 → 2 × 2 · 5 → 3 + 2 centrada · 6 → 3 × 2. Con 3 o 4 tarjetas, el dibujo va a la derecha de la tarjeta; con 5 o 6, debajo.

@@ -368,7 +368,7 @@
     });
     chips.innerHTML = REL.map(function (r, i) { return '<button type="button" class="chipx red-chip red-chip--' + r.tipo + '" data-r="' + i + '" aria-pressed="false"><b>' + (i + 1) + '</b> ' + P[r.a].n.split(' ').pop() + ' ↔ ' + P[r.b].n.split(' ').pop() + '</button>'; }).join('');
     chips.addEventListener('click', function (e) { var b = e.target.closest('[data-r]'); if (b) ver(+b.dataset.r, false); });
-    /* Botones de persona: alternativa táctil de 44 px a los nodos del SVG (checklist-aplicar, punto 55) */
+    /* Botones de persona: alternativa táctil de 44 px a los nodos del SVG (checklist.json, verificación 55) */
     var pers = $('#red-pers');
     if (pers) {
       pers.innerHTML = ORDEN.map(function (k) { return '<button type="button" class="chipx red-chip red-pchip" style="--pc:' + RED_C[k] + '" data-p="' + k + '" aria-pressed="false"><i aria-hidden="true">' + iniciales(P[k].n) + '</i>' + P[k].n + '</button>'; }).join('');
@@ -547,7 +547,7 @@
     }
     return { A: A, C: Cc, filas: filas, r: r, UA: UA, UC: UC, EX: EX };
   }
-  /* ---- 1.4 · Habitación con calefactor sincronizada con la simulación (checklist-aplicar, punto 69) ---- */
+  /* ---- 1.4 · Habitación con calefactor sincronizada con la simulación (checklist.json, verificación 69) ---- */
   var CAL = { s: null, m: 0, t: null };
   function calVis(s, lo, hi) {
     var caja = $('#cal-vis'); if (!caja) return;
@@ -853,7 +853,7 @@
     local: { e: 'demanda de alimentos', p: 'compra a productores cercanos', s: 'menos transporte de mercancías', c: 'las emisiones por transporte de larga distancia', d: { Ambiental: 'menos transporte y empaques', Social: 'fortalece a la comunidad local', Económica: 'el dinero se queda en la región' } },
     sombra: { e: 'radiación solar', p: 'sombra y evapotranspiración de las plantas', s: 'calles más frescas', c: 'el ciclo calor → aire acondicionado → emisiones', d: { Ambiental: 'reduce el efecto de isla de calor', Social: 'espacios públicos más sanos', Económica: 'menos gasto en enfriamiento' } }
   };
-  /* ---- 1.5 · Escena animada de cada elemento de la práctica (checklist-aplicar, punto 70) ---- */
+  /* ---- 1.5 · Escena animada de cada elemento de la práctica (checklist.json, verificación 70) ---- */
   var PR_RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   function prWrap(t, n) { var w = String(t).split(' '), l = [], c = ''; w.forEach(function (p) { if ((c + ' ' + p).trim().length > n) { l.push(c.trim()); c = p; } else c += ' ' + p; }); if (c.trim()) l.push(c.trim()); return l; }
   function prTxt(x, y, t, n, op) { op = op || {}; return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="' + (op.fs || 11.5) + '" fill="' + (op.c || '#1e293b') + '"' + (op.b ? ' font-weight="700"' : '') + '>' + prWrap(t, n).map(function (l, i) { return '<tspan x="' + x + '" dy="' + (i ? 13 : 0) + '">' + l + '</tspan>'; }).join('') + '</text>'; }

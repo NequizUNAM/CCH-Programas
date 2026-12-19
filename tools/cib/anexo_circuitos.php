@@ -47,7 +47,7 @@ $lec = preg_replace_callback('#<section class="lesson mb-5" id="s(\d)" data-titl
   return '<section class="lesson mb-5" id="s' . $q[1] . '" data-nav="' . $q[1] . '. ' . $cortos[$q[1]] . '" data-title="' . $q[2] . '"';
 }, $lec);
 
-/* Encabezados sin saltos de nivel (checklist-aplicar, punto 53): h4, h5 y h6 bajo un h2 pasan a h3 y conservan su tamaño con la clase h4, h5 o h6 */
+/* Encabezados sin saltos de nivel (checklist.json, verificación 53): h4, h5 y h6 bajo un h2 pasan a h3 y conservan su tamaño con la clase h4, h5 o h6 */
 function nivelH($t) { $t = preg_replace_callback('#<h([456])(\s+class="([^"]*)")?([^>]*)>#', function ($m) { return '<h3 class="h' . $m[1] . ($m[3] !== '' ? ' ' . $m[3] : '') . '"' . $m[4] . '>'; }, $t); return preg_replace('#</h[456]>#', '</h3>', $t); }
 /* ---------- JS ---------- */
 $p = strrpos($h, '<script>'); $q = strrpos($h, '</script>');

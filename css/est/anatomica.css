@@ -1,4 +1,4 @@
-/* REGLA «Fórmula anatómica» (checklist-aplicar, punto 93). Colores fijos por elemento; el rojo queda para resultados. */
+/* REGLA «Fórmula anatómica» (checklist.json, verificación 93). Colores fijos por elemento; el rojo queda para resultados. */
 .an-b{--ac:#334155}.an-C{--ac:#0f172a}.an-n{--ac:#1c7ed6}.an-x{--ac:#e8590c}.an-p{--ac:#2f9e44}.an-q{--ac:#7048e8}.an-nx{--ac:#0c8599}
 .anat{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 4px 10px rgba(15,23,42,.06);padding:1rem 1.1rem;margin:1rem 0}
 .anat-f{text-align:center;overflow-x:auto;overflow-y:hidden;position:relative;padding:.3rem 0 .5rem;cursor:pointer}

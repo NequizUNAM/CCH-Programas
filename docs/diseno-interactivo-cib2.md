@@ -18,7 +18,7 @@ Propuesta de animaciones y diseños interactivos por temática. Cada propuesta p
 
 - **(A) animación, (M) manipulable, (EJ) ejemplo interactivo y PR banco:** igual que en `diseno-interactivo-cib1.md`.
 - **Prueba de escritorio:** resalta la línea del código que se ejecuta y muestra las variables y la consola.
-- **Controles de los ejemplos (checklist-aplicar, punto 71):** en Cib II los botones de pasos son iconos de reproductor (⏮ anterior, ▶/⏸ reproducir o pausar, ⏭ siguiente) de 44 px con `aria-label`, en la misma fila que el botón principal (p. ej. «Ejecutar prueba de escritorio») y «Restablecer propuesta» (`.lab-acc` + `.lab-media`). Lo hace `ejemplo()` de `motor-mat.js` cuando `body[data-codigo]` empieza con `CIB2`; `Util.Pasos` acepta `ctl` (contenedor de botones) y `pausar` (la pausa conserva el paso actual).
+- **Controles de los ejemplos (checklist.json, verificación 71):** en Cib II los botones de pasos son iconos de reproductor (⏮ anterior, ▶/⏸ reproducir o pausar, ⏭ siguiente) de 44 px con `aria-label`, en la misma fila que el botón principal (p. ej. «Ejecutar prueba de escritorio») y «Restablecer propuesta» (`.lab-acc` + `.lab-media`). Lo hace `ejemplo()` de `motor-mat.js` cuando `body[data-codigo]` empieza con `CIB2`; `Util.Pasos` acepta `ctl` (contenedor de botones) y `pausar` (la pausa conserva el paso actual).
 - **Interfaz por unidad (README):**
   - U1–U3: programas de consola (`Scanner`/`System.out`) con su bloque de salida esperada, verificada paso a paso con la JLS y la API.
   - U4: es la única unidad con `javax.swing`. Cada ventana se muestra además como **simulación HTML** (`CIB.ventana`) con un registro de eventos.
