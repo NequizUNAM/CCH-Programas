@@ -96,7 +96,7 @@
    "CIB1",
    "CIB2"
   ],
-  "bitacora": 31
+  "bitacora": 32
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -5327,16 +5327,28 @@
       "Ejemplo algebraico, para que los alumnos desarrollen abstracción: tres caballos A, B y C intervienen en una carrera. A tiene el doble de probabilidad de ganar que B, y B el triple que C. No hay empates (photo finish). Calcular la probabilidad de: 1) gane A, gane B, gane C; 2) gane B o gane C; 3) no gane B.",
       "Animación (bloque 4, SVG interactivo): una sola hoja entera representa el espacio muestral y vale 1; se corta en diez pedazos iguales, cada uno p = 1/10; los pedazos se agrupan en tres montones, seis para A, tres para B y uno para C, y al final los montones se juntan y rearman la hoja completa (6p + 3p + p = 1)."
      ],
+     "indicaciones_redaccion": [
+      "El desarrollo va a detalle y no se brinca ningún paso, aunque se repita el mismo proceso en cada evento.",
+      "Se muestra explícitamente en qué momento se obtiene cada valor: primero P(C), luego P(B) a partir de P(C) y luego P(A) a partir de P(B), con la sustitución completa en cada uno.",
+      "Usa colores: un color fijo por evento (A, B y C), el mismo en el texto, en las ecuaciones y en la animación de la hoja, siguiendo la regla «Fórmula anatómica» (colores fijos por elemento; el rojo solo para resultados)."
+     ],
      "desarrollo_algebraico": [
-      "Eventos: A = «gana el caballo A», B = «gana el caballo B», C = «gana el caballo C». Espacio muestral Ω = {A, B, C}.",
-      "Como no hay empates, los eventos son mutuamente excluyentes (no pueden ocurrir dos a la vez) y uno de los tres ocurre seguro: A ∪ B ∪ C = Ω.",
-      "Se toma como incógnita la probabilidad del menos favorecido: P(C) = p.",
-      "B tiene el triple de probabilidad que C: P(B) = 3·P(C) = 3p.",
-      "A tiene el doble de probabilidad que B: P(A) = 2·P(B) = 2(3p) = 6p.",
-      "Axioma de Kolmogorov: P(Ω) = 1. Por ser excluyentes, P(Ω) = P(A) + P(B) + P(C), así que 6p + 3p + p = 1, es decir 10p = 1 y p = 1/10.",
-      "Inciso 1: P(A) = 6/10 = 0.6; P(B) = 3/10 = 0.3; P(C) = 1/10 = 0.1. Comprobación: 0.6 + 0.3 + 0.1 = 1.",
-      "Inciso 2: P(B ∪ C) = P(B) + P(C) = 0.3 + 0.1 = 0.4 (se suman porque B y C son excluyentes).",
-      "Inciso 3: P(Bᶜ) = 1 − P(B) = 1 − 0.3 = 0.7, que coincide con P(A ∪ C) = 0.6 + 0.1."
+      "Paso 1. Eventos: A = «gana el caballo A», B = «gana el caballo B», C = «gana el caballo C». Espacio muestral: Ω = {A, B, C}.",
+      "Paso 2. Como no hay empates, los eventos son mutuamente excluyentes (no pueden ocurrir dos a la vez) y uno de los tres ocurre seguro: A ∪ B ∪ C = Ω.",
+      "Paso 3. Se toma como incógnita la probabilidad del menos favorecido: P(C) = p.",
+      "Paso 4. B tiene el triple de probabilidad que C: P(B) = 3·P(C). Se sustituye P(C) = p: P(B) = 3·p = 3p.",
+      "Paso 5. A tiene el doble de probabilidad que B: P(A) = 2·P(B). Se sustituye P(B) = 3p: P(A) = 2·(3p) = 6p.",
+      "Paso 6. Axioma de Kolmogorov: P(Ω) = 1. Como los eventos son excluyentes, P(Ω) = P(A) + P(B) + P(C).",
+      "Paso 7. Se sustituye cada probabilidad: 6p + 3p + p = 1.",
+      "Paso 8. Se suman los términos semejantes: 10p = 1.",
+      "Paso 9. Se despeja p dividiendo entre 10: p = 1/10 = 0.1.",
+      "Paso 10. Valor de C: P(C) = p. Se sustituye p = 1/10: P(C) = 1/10 = 0.1.",
+      "Paso 11. Valor de B: P(B) = 3·P(C). Se sustituye P(C) = 1/10: P(B) = 3·(1/10) = 3/10 = 0.3.",
+      "Paso 12. Valor de A: P(A) = 2·P(B). Se sustituye P(B) = 3/10: P(A) = 2·(3/10) = 6/10 = 0.6.",
+      "Paso 13. Comprobación con el axioma: P(A) + P(B) + P(C) = 0.6 + 0.3 + 0.1 = 1.",
+      "Inciso 1: P(A) = 0.6, P(B) = 0.3, P(C) = 0.1.",
+      "Inciso 2: P(B ∪ C) = P(B) + P(C), porque B y C son excluyentes. Se sustituye: 0.3 + 0.1 = 0.4.",
+      "Inciso 3: P(Bᶜ) = 1 − P(B), porque B y su complemento juntos forman Ω. Se sustituye: 1 − 0.3 = 0.7. Comprobación: P(A ∪ C) = 0.6 + 0.1 = 0.7."
      ],
      "cambios": [
       {
@@ -5357,6 +5369,11 @@
       {
        "fecha": "2026-12-21",
        "descripcion": "Se redacta el desarrollo algebraico del ejemplo: A, B y C como eventos, P(C) = p, P(B) = 3p, P(A) = 6p, axioma P(Ω) = 1 y los tres incisos.",
+       "aplicado": false
+      },
+      {
+       "fecha": "2026-12-21",
+       "descripcion": "Se detalla el desarrollo algebraico en 13 pasos y 3 incisos, sin brincar pasos y con la sustitución completa de cada evento, y se indican colores fijos por evento.",
        "aplicado": false
       }
      ]
@@ -9374,6 +9391,11 @@
   {
    "fecha": "2026-12-21",
    "descripcion": "EST1-AX01 «Axioma y dogma»: se agrega el desarrollo algebraico paso a paso del ejemplo de los caballos.",
+   "aplicado": false
+  },
+  {
+   "fecha": "2026-12-21",
+   "descripcion": "EST1-AX01 «Axioma y dogma»: desarrollo algebraico a detalle (paso a paso por evento) e indicación de colores por evento.",
    "aplicado": false
   }
  ]
