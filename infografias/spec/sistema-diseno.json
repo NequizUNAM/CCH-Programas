@@ -151,7 +151,8 @@
         "formulas": "KaTeX",
         "codigo": "JetBrains Mono"
       },
-      "pie": "misma línea de texto, con filete dorado arriba"
+      "pie": "misma línea de texto, con filete dorado arriba",
+      "grafica_central": "Matemáticas I a IV (2026-12-21, pedido por Pedro Nequiz): cada infografía lleva al centro una gráfica del tema entre dos columnas de tarjetas. Se describe en spec/graficas-{asig}.json (plano cartesiano con funciones, puntos, segmentos, áreas, ángulos, o figura libre) y la dibuja tools/graficas.py como SVG con etiquetas KaTeX. Los datos o funciones de ejemplo se marcan con la nota «Ejemplo: …» bajo la gráfica."
     }
   },
   "qa_checklist": [

@@ -12,6 +12,8 @@ se cargan al exportar. Diseño: skill «infografia-guia-visual», plantilla C, c
 """
 import html, json, math, os, re, subprocess, sys, unicodedata
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import graficas
 
 RAIZ = Path(__file__).resolve().parent.parent
 CARPETA = RAIZ / "infografias"
@@ -273,7 +275,7 @@ def tam_formula(tex):
     n = len(re.sub(r"\\[a-zA-Z]+|[{}^_ ]", "x", tex))
     return 38 if n < 26 else 34 if n < 42 else 30 if n < 60 else 26
 
-def tarjeta(t, ico_svg, tex_html):
+def tarjeta(t, ico_svg, tex_html, sin_visual=False):
     c = color_ev(t["color"]); cd = oscuro(c); cp = mezcla(c, "#FFFFFF", 0.9)
     partes = [f'<div class="ig-ico">{ico_svg}</div>',
               f'<h3 class="ig-ct"><span class="ig-num">{t["n"]}</span><span class="ig-cn">{E(t["concepto"])}</span></h3>']
@@ -282,18 +284,28 @@ def tarjeta(t, ico_svg, tex_html):
     elif "codigo" in t:
         partes.append(f'<div class="ig-code"><div class="ig-bar" aria-hidden="true"><i></i><i></i><i></i></div><pre><code>{E(t["codigo"])}</code></pre></div>')
     if t["definicion"].strip(): partes.append(f'<p class="ig-def">{E(t["definicion"])}</p>')
-    vis = visual(t["visual"]) if t.get("visual") else None
+    vis = visual(t["visual"]) if t.get("visual") and not sin_visual else None
     if vis: partes.append(f'<div class="ig-vis">{vis}</div>')
     clase = "ig-card" + ("" if ("formula_latex" in t or "codigo" in t) else " ig-solo")
     return (f'<article class="{clase}" style="--c:{c};--cd:{cd};--cp:{cp}">' + "".join(partes) + "</article>"), (vis is not None)
 
-def seccion(it, iconos, tex, ico_materia):
+POS = {"ne", "nw", "se", "sw", "n", "s", "e", "w", "c"}
+def figura(it, g, texi):
+    cols = [color_ev(t["color"]) for t in it["tarjetas"]]
+    svg, labs = graficas.dibujar(g, [oscuro(c, 3.2) for c in cols])
+    svg = svg.replace("CLIPID", f'cl-{it["id"]}').replace("MKID", f'mk-{it["id"]}')
+    et = "".join(f'<span class="ig-gl ig-p-{p if p in POS else "c"}" style="left:{x:.2f}%;top:{y:.2f}%;color:{c};font-size:{s:g}em">{texi[t]}</span>'
+                 for x, y, t, p, c, s in labs)
+    return (f'<figure class="ig-graf"><h3 class="ig-gt">{E(g["titulo"])}</h3><div class="ig-gw"><div class="ig-plot">{svg}{et}</div></div>'
+            + (f'<figcaption class="ig-gn">{E(g["nota"])}</figcaption>' if g.get("nota") else "") + "</figure>")
+
+def seccion(it, iconos, tex, ico_materia, g=None, texi=None):
     nombres = elegir_iconos(it["tarjetas"], it["area"])
     cards, faltan = [], 0
     for t, nom in zip(it["tarjetas"], nombres):
-        h, ok = tarjeta(t, iconos[nom], tex.get(t.get("formula_latex", ""), ""))
+        h, ok = tarjeta(t, iconos[nom], tex.get(t.get("formula_latex", ""), ""), sin_visual=g is not None)
         cards.append(h)
-        if t.get("visual") and not ok: faltan += 1
+        if t.get("visual") and not ok and g is None: faltan += 1
     n = len(it["tarjetas"])
     pal = it["titulo"].split(" ", 1)
     tit = f'<span class="ig-ta">{E(pal[0])}</span>' + (f' <span class="ig-tb">{E(pal[1])}</span>' if len(pal) > 1 else "")
@@ -303,7 +315,8 @@ def seccion(it, iconos, tex, ico_materia):
            f'<header class="ig-head"><div class="ig-kick"><i></i><span class="ig-mico">{ico_materia}</span>'
            f'<span class="ig-pill">{E(it["pildora"])}</span><i></i></div><h2 class="ig-title">{tit}</h2>'
            f'<p class="ig-sub"><i></i><span>{E(it["subtitulo"].upper())}</span><i></i></p></header>'
-           f'<div class="ig-body ig-n{n}">{"".join(cards)}</div>'
+           + (f'<div class="ig-body ig-cg ig-n{n}"><div class="ig-col">{"".join(cards[:(n + 1) // 2])}</div>{figura(it, g, texi)}'
+              f'<div class="ig-col">{"".join(cards[(n + 1) // 2:])}</div></div>' if g else f'<div class="ig-body ig-n{n}">{"".join(cards)}</div>') +
            f'<footer class="ig-foot">{E(PIE)}</footer></section>')
     return sec, nombres, faltan
 
@@ -353,18 +366,24 @@ PAGINA = """<!DOCTYPE html>
 
 def main():
     specs = {a: json.loads((CARPETA / "spec" / f"{a}.json").read_text(encoding="utf-8")) for a in ASIGS}
+    grafs = {}
+    for a in ASIGS:
+        f = CARPETA / "spec" / f"graficas-{a}.json"
+        if f.exists(): grafs.update(json.loads(f.read_text(encoding="utf-8"))["graficas"])
+    texi = set()
+    for g in grafs.values(): texi |= graficas.textos(g)
     texs, icos = set(), set(ICONO_MATERIA.values())
     for d in specs.values():
         for it in d["infografias"]:
             icos.update(elegir_iconos(it["tarjetas"], it["area"]))
             texs.update(t["formula_latex"] for t in it["tarjetas"] if "formula_latex" in t)
-    r = subprocess.run(["node", str(RAIZ / "tools" / "infografias_render.cjs")], input=json.dumps({"tex": sorted(texs), "icons": sorted(icos)}),
+    r = subprocess.run(["node", str(RAIZ / "tools" / "infografias_render.cjs")], input=json.dumps({"tex": sorted(texs), "texi": sorted(texi), "icons": sorted(icos)}),
                        capture_output=True, text=True, check=True)
     out = json.loads(r.stdout)
     if out["errores"]: sys.exit(f"Fórmulas con error: {out['errores']}")
     faltan_ico = [k for k, v in out["icons"].items() if not v]
     if faltan_ico: sys.exit(f"Íconos inexistentes: {faltan_ico}")
-    resumen = {"infografias": 0, "visuales_sin_dibujo": 0}
+    resumen = {"infografias": 0, "visuales_sin_dibujo": 0, "con_grafica": 0}
     for a, d in specs.items():
         area = d["area"]; ico_m = out["icons"][ICONO_MATERIA[area]]
         unidades, actual, bloque = [], None, []
@@ -373,7 +392,9 @@ def main():
         for it in d["infografias"]:
             if actual != (it["unidad"], it["unidad_titulo"]):
                 cerrar(); actual = (it["unidad"], it["unidad_titulo"]); bloque = []
-            sec, _, falt = seccion(it, out["icons"], out["tex"], ico_m)
+            g = grafs.get(it["id"])
+            sec, _, falt = seccion(it, out["icons"], out["tex"], ico_m, g, out["texi"])
+            resumen["con_grafica"] += g is not None
             resumen["infografias"] += 1; resumen["visuales_sin_dibujo"] += falt
             bloque.append(f'<figure class="pg-item"><button type="button" class="pg-thumb" data-id="{it["id"]}" '
                           f'aria-label="Ampliar: Tema {E(it["tema"])} · {E(it["titulo"])}"><span class="pg-scale" aria-hidden="true">{sec}</span></button>'
