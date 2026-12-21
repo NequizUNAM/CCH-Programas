@@ -12,7 +12,7 @@
 
   /* ---- Ajuste: ningún texto se corta ni se desborda (pasos de 5 %, como pide la guía) ---- */
   function ajustar(ig) {
-    var t = ig.querySelector('.ig-title'), ts = 60;
+    var t = ig.querySelector('.ig-title'), ts = 64;
     while (t.scrollWidth > t.clientWidth + 1 && ts > 44) { ts -= 2; ig.style.setProperty('--ts', ts + 'px'); }
     if (t.scrollWidth > t.clientWidth + 1) {            /* título largo: dos líneas */
       t.classList.add('ig-wrap'); ts = 52; ig.style.setProperty('--ts', ts + 'px');
@@ -179,7 +179,7 @@
   var ver = new URLSearchParams(location.search).get('ver');
   if (ver !== null) { solo = true; document.body.classList.add('solo'); }
   escalarMiniaturas();
-  var fuentes = document.fonts ? Promise.all(['800 60px Montserrat', '500 23px Montserrat', '700 17px Montserrat', '400 21px "JetBrains Mono"',
+  var fuentes = document.fonts ? Promise.all(['700 64px "Libre Baskerville"', '700 28px "Barlow Semi Condensed"', '600 20px "Barlow Semi Condensed"', '500 23px "Source Sans 3"', '400 21px "JetBrains Mono"',
     '20px KaTeX_Main', 'italic 20px KaTeX_Math', '20px KaTeX_Size1', '20px KaTeX_Size2', '20px KaTeX_AMS'].map(function (f) {
       return document.fonts.load(f).catch(function () {});
     })).then(function () { return document.fonts.ready; }) : Promise.resolve();

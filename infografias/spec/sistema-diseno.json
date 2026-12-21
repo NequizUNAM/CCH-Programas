@@ -1,7 +1,7 @@
 {
   "proyecto": "Infografías de consulta rápida · CCH-Programas",
-  "version": "1.0",
-  "fecha": "2026-12-18",
+  "version": "2.0",
+  "fecha": "2026-12-21",
   "fuente": {
     "repositorio": "NequizUNAM/CCH-Programas",
     "commit": "62f63e0"
@@ -132,6 +132,26 @@
         "PDF de una página 1920×1080 con fondo"
       ],
       "nota": "Los generadores de imagen deforman texto y fórmulas: construir en HTML/SVG y exportar."
+    },
+    "estilo_v2": {
+      "nombre": "Estadística Visual (aprobado por Pedro Nequiz el 2026-12-21)",
+      "fondo": "#FFFFFF con cuadrícula de puntos tenue arriba a la derecha y abajo a la izquierda, y arco dorado y verde azulado en la esquina superior izquierda",
+      "encabezado": "centrado, sin tarjeta: píldora «MATERIA · UNIDAD n» entre filetes dorados con el ícono de la materia; título serif (Libre Baskerville 700, 64 px) a dos tonos: primera palabra azul marino #16294F, el resto en el acento de la materia; subtítulo en mayúsculas espaciadas (Barlow Semi Condensed) entre filetes dorados",
+      "acento_por_materia": {
+        "Estadística": "#14838B",
+        "Matemáticas": "#1F5FA8",
+        "Cibernética": "#0E7490"
+      },
+      "componentes": "se traducen en el generador (PALETA_EV): turquesa→#14838B, naranja→#D9661F, morado→#6B46C1, azul→#2B7BBF, rojo→#C0392B, verde→#2F855A, magenta→#A8327A, dorado→#B8860B; el mapeo 1 a 1 se conserva",
+      "tarjeta": "blanca, borde #E1E6EE, radio 18 px, sin borde izquierdo grueso; ícono en círculo con contorno del color; título numerado en Barlow Semi Condensed 700 sin mayúsculas; fórmula azul marino sin recuadro, entre líneas punteadas del color",
+      "tipografia": {
+        "titulo": "Libre Baskerville 700",
+        "etiquetas": "Barlow Semi Condensed 600/700",
+        "texto": "Source Sans 3",
+        "formulas": "KaTeX",
+        "codigo": "JetBrains Mono"
+      },
+      "pie": "misma línea de texto, con filete dorado arriba"
     }
   },
   "qa_checklist": [

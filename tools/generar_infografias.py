@@ -8,7 +8,7 @@ Uso:
 Escribe infografias/{asig}.html (una página por materia con todas sus infografías).
 Las fórmulas se pre-renderizan con KaTeX y los íconos con Lucide (SVG en línea),
 así la página solo carga la hoja de KaTeX y las fuentes; html-to-image y jsPDF
-se cargan al exportar. Diseño: skill «infografia-guia-visual», plantilla C.
+se cargan al exportar. Diseño: skill «infografia-guia-visual», plantilla C, con el estilo «Estadística Visual» (v2).
 """
 import html, json, math, os, re, subprocess, sys, unicodedata
 from pathlib import Path
@@ -19,6 +19,13 @@ ASIGS = ["est1", "est2", "mat1", "mat2", "mat3", "mat4", "cib1", "cib2"]
 PIE = "Consulta rápida · Programa de Estudios 2024 · CCH Plantel Oriente · Autor: Pedro Nequiz · 2026"
 ICONO_MATERIA = {"Matemáticas": "drafting-compass", "Estadística": "chart-column", "Cibernética": "cpu"}
 E = html.escape
+
+# Estilo «Estadística Visual» (v2, 2026-12-21): paleta sobria de libro ilustrado, sin cambiar los specs.
+# Cada color de componente del spec se traduce a su tono de la nueva paleta (el mapeo 1 a 1 se conserva).
+PALETA_EV = {"#0F9D8A": "#14838B", "#F27D24": "#D9661F", "#7C4DFF": "#6B46C1", "#2E7CF6": "#2B7BBF",
+             "#DC4C46": "#C0392B", "#16A34A": "#2F855A", "#C0398B": "#A8327A", "#C99A2E": "#B8860B"}
+ACENTO_AREA = {"Estadística": "#14838B", "Matemáticas": "#1F5FA8", "Cibernética": "#0E7490"}
+def color_ev(c): return PALETA_EV.get(c.upper(), c)
 
 # ---------- color ----------
 def _hex(c): c = c.lstrip("#"); return [int(c[i:i + 2], 16) for i in (0, 2, 4)]
@@ -267,7 +274,7 @@ def tam_formula(tex):
     return 38 if n < 26 else 34 if n < 42 else 30 if n < 60 else 26
 
 def tarjeta(t, ico_svg, tex_html):
-    c = t["color"]; cd = oscuro(c); cp = mezcla(c, "#FFFFFF", 0.9)
+    c = color_ev(t["color"]); cd = oscuro(c); cp = mezcla(c, "#FFFFFF", 0.9)
     partes = [f'<div class="ig-ico">{ico_svg}</div>',
               f'<h3 class="ig-ct"><span class="ig-num">{t["n"]}</span><span class="ig-cn">{E(t["concepto"])}</span></h3>']
     if "formula_latex" in t:
@@ -288,11 +295,14 @@ def seccion(it, iconos, tex, ico_materia):
         cards.append(h)
         if t.get("visual") and not ok: faltan += 1
     n = len(it["tarjetas"])
+    pal = it["titulo"].split(" ", 1)
+    tit = f'<span class="ig-ta">{E(pal[0])}</span>' + (f' <span class="ig-tb">{E(pal[1])}</span>' if len(pal) > 1 else "")
+    acento = ACENTO_AREA.get(it["area"], it["color_materia"])
     sec = (f'<section class="ig" id="{it["id"]}" data-slug="{it["slug_exportacion"]}" data-titulo="{E(it["titulo"])}" '
-           f'data-tema="{E(it["tema"])}" role="group" aria-label="{E(it["texto_alternativo"])}" style="--mat:{it["color_materia"]}">'
-           f'<header class="ig-head"><div class="ig-mico">{ico_materia}</div><div class="ig-htx">'
-           f'<span class="ig-pill">{E(it["pildora"])}</span><h2 class="ig-title">{E(it["titulo"].upper())}</h2>'
-           f'<p class="ig-sub">{E(it["subtitulo"])}</p></div></header>'
+           f'data-tema="{E(it["tema"])}" role="group" aria-label="{E(it["texto_alternativo"])}" style="--mat:{acento}">'
+           f'<header class="ig-head"><div class="ig-kick"><i></i><span class="ig-mico">{ico_materia}</span>'
+           f'<span class="ig-pill">{E(it["pildora"])}</span><i></i></div><h2 class="ig-title">{tit}</h2>'
+           f'<p class="ig-sub"><i></i><span>{E(it["subtitulo"].upper())}</span><i></i></p></header>'
            f'<div class="ig-body ig-n{n}">{"".join(cards)}</div>'
            f'<footer class="ig-foot">{E(PIE)}</footer></section>')
     return sec, nombres, faltan
@@ -306,7 +316,7 @@ PAGINA = """<!DOCTYPE html>
 <title>Infografías · {nombre}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@700&family=Barlow+Semi+Condensed:wght@600;700&family=Source+Sans+3:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
 <link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <link rel="stylesheet" href="assets/ig.css">
 </head>
@@ -370,7 +380,7 @@ def main():
                           f'<figcaption><span class="pg-tema">Tema {E(it["tema"])}</span> {E(it["titulo"])}</figcaption></figure>')
         cerrar()
         nombre = d["infografias"][0]["asignatura"]
-        (CARPETA / f"{a}.html").write_text(PAGINA.format(nombre=E(nombre), color=d["color_materia"], ico=ico_m, total=len(d["infografias"]),
+        (CARPETA / f"{a}.html").write_text(PAGINA.format(nombre=E(nombre), color=ACENTO_AREA.get(area, d["color_materia"]), ico=ico_m, total=len(d["infografias"]),
                                                          unidades="\n".join(unidades)), encoding="utf-8")
     print(json.dumps(resumen, ensure_ascii=False))
 
