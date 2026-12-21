@@ -96,7 +96,7 @@
    "CIB1",
    "CIB2"
   ],
-  "bitacora": 29
+  "bitacora": 30
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -5325,7 +5325,8 @@
      "contenido_previsto": [
       "Axioma de Kolmogorov: la probabilidad del espacio muestral completo es 1, P(Ω) = 1; contrastar el axioma (se acepta sin demostración como base de la teoría) con el dogma.",
       "Ejemplo algebraico, para que los alumnos desarrollen abstracción: tres caballos A, B y C intervienen en una carrera. A tiene el doble de probabilidad de ganar que B, y B el triple que C. No hay empates (photo finish). Calcular la probabilidad de: 1) gane A, gane B, gane C; 2) gane B o gane C; 3) no gane B.",
-      "Planteamiento: P(C) = p, P(B) = 3p, P(A) = 6p. Por el axioma, 6p + 3p + p = 1, así que p = 0.1. Respuestas (verificadas): 1) P(A) = 0.6, P(B) = 0.3, P(C) = 0.1; 2) P(B ∪ C) = 0.4; 3) P(no B) = 0.7."
+      "Planteamiento: P(C) = p, P(B) = 3p, P(A) = 6p. Por el axioma, 6p + 3p + p = 1, así que p = 0.1. Respuestas (verificadas): 1) P(A) = 0.6, P(B) = 0.3, P(C) = 0.1; 2) P(B ∪ C) = 0.4; 3) P(no B) = 0.7.",
+      "Animación (bloque 4, SVG interactivo): una sola hoja entera representa el espacio muestral y vale 1; se corta en diez pedazos iguales, cada uno p = 1/10; los pedazos se agrupan en tres montones, seis para A, tres para B y uno para C, y al final los montones se juntan y rearman la hoja completa (6p + 3p + p = 1)."
      ],
      "cambios": [
       {
@@ -5336,6 +5337,11 @@
       {
        "fecha": "2026-12-21",
        "descripcion": "Se precisa el contenido previsto: axioma de Kolmogorov y ejemplo algebraico de la carrera de tres caballos.",
+       "aplicado": false
+      },
+      {
+       "fecha": "2026-12-21",
+       "descripcion": "Se agrega al contenido previsto la animación de la hoja (espacio muestral) que se corta en diez pedazos y se reparte en montones de 6, 3 y 1.",
        "aplicado": false
       }
      ]
@@ -9343,6 +9349,11 @@
   {
    "fecha": "2026-12-21",
    "descripcion": "EST1-AX01 «Axioma y dogma»: se agrega como contenido previsto el axioma de Kolmogorov y el ejemplo de la carrera de tres caballos.",
+   "aplicado": false
+  },
+  {
+   "fecha": "2026-12-21",
+   "descripcion": "EST1-AX01 «Axioma y dogma»: se agrega como contenido previsto la animación del espacio muestral que se va cortando.",
    "aplicado": false
   }
  ]
