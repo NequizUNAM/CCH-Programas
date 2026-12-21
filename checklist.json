@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-19",
+ "actualizado": "2026-12-21",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -20,8 +20,9 @@
  },
  "resumen": {
   "paginas": {
-   "total": 211,
+   "total": 212,
    "hecho": 185,
+   "pendiente": 1,
    "revisar": 26
   },
   "por_asignatura": {
@@ -38,6 +39,7 @@
     "hecho": 30
    },
    "est1": {
+    "pendiente": 1,
     "revisar": 12
    },
    "est2": {
@@ -94,7 +96,7 @@
    "CIB1",
    "CIB2"
   ],
-  "bitacora": 27
+  "bitacora": 28
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -5300,6 +5302,34 @@
       }
      ]
     }
+   ],
+   "anexos": [
+    {
+     "id": "EST1-AX01",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.1",
+     "titulo": "Axioma y dogma (complementario)",
+     "archivo": "materias/est1/anexo-01-axioma-y-dogma.html",
+     "estado": "pendiente",
+     "bloques": {
+      "1": "pendiente",
+      "2": "pendiente",
+      "3": "pendiente",
+      "4": "pendiente",
+      "5": "pendiente",
+      "6": "pendiente",
+      "7": "pendiente"
+     },
+     "nota": "Anexo por crear, pedido por el autor; la página aún no existe y la ruta es tentativa.",
+     "cambios": [
+      {
+       "fecha": "2026-12-21",
+       "descripcion": "Pendiente agregado: anexo de Estadística I sobre axioma y dogma.",
+       "aplicado": false
+      }
+     ]
+    }
    ]
   },
   {
@@ -9293,6 +9323,11 @@
   {
    "fecha": "2026-12-17",
    "descripcion": "Se aplicó checklist-aplicar.json a Cibernética I y II: (5) encabezado «Conceptos y descripciones formales» y ejemplo interactivo en 16 aprendizajes que no los tenían (11 EJ nuevos con CIB.ejDatos y CIB.mapaPasos en motor-cib.js); (10) actividades «Inténtalo tú mismo» con botón aria-expanded/aria-controls en lugar de <details>; (17) fracciones apiladas en 2.12 y 3.10; (24) áreas táctiles de 44 px (código, Swing simulado, menú, navbar, anexo); verificación: 0 errores de consola, sin desborde a 390/1280 px en 63 páginas.",
+   "aplicado": false
+  },
+  {
+   "fecha": "2026-12-21",
+   "descripcion": "Se agrega como pendiente el anexo de Estadística I «Axioma y dogma» (EST1-AX01).",
    "aplicado": false
   }
  ]
