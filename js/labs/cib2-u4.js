@@ -493,4 +493,41 @@
       $('svg', raiz).innerHTML = o; } });
   });
 
+
+  /* 4.4 · Card «JFrame en tres capas» (pedida por Pedro Nequiz, 2026-12-22): las capas empiezan separadas y vacías,
+     se unen como un emparedado y al final aparecen los componentes con popover y un clic que solo anima el pulsado. */
+  C.pagina('CIB2-U4-T04', function () {
+    var card = document.getElementById('jf-capas'); if (!card || card.dataset.iniciado) return; card.dataset.iniciado = '1';
+    var comps = card.querySelector('.jf-comps'), est = card.querySelector('.jf-estado'), tms = [], pops = [];
+    var quieto = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function limpiar() { tms.forEach(clearTimeout); tms = []; pops.forEach(function (p) { p.dispose(); }); pops = []; }
+    function final() {
+      card.classList.remove('jf--separado'); card.classList.add('jf--unido', 'jf--listo'); comps.hidden = false;
+      est.textContent = 'Listo: JFrame + content pane + componentes forman la ventana. Toca cada componente.';
+      if (window.bootstrap && bootstrap.Popover) comps.querySelectorAll('[data-bs-toggle="popover"]').forEach(function (b) { pops.push(new bootstrap.Popover(b, { trigger: 'click', container: 'body' })); });
+    }
+    function correr() {
+      limpiar(); comps.hidden = true; card.classList.remove('jf--unido', 'jf--listo'); card.classList.add('jf--separado');
+      est.textContent = 'Las tres capas aparecen separadas y se van uniendo como un emparedado.';
+      if (quieto) { final(); return; }
+      tms.push(setTimeout(function () { card.classList.remove('jf--separado'); card.classList.add('jf--unido'); est.textContent = 'Uniendo: el content pane entra a la ventana y los componentes se colocan encima…'; }, 1400));
+      tms.push(setTimeout(final, 1400 + 1700));
+    }
+    /* un solo popover abierto a la vez; el pulsado es solo visual */
+    comps.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      pops.forEach(function (p) { if (p._element !== b) p.hide(); });
+      b.classList.remove('jf--pulso'); void b.offsetWidth; b.classList.add('jf--pulso');
+      if (b.classList.contains('jf-jc')) b.classList.toggle('jf-jc--abierto');
+    });
+    document.addEventListener('click', function (e) { if (!card.contains(e.target) && !(e.target.closest && e.target.closest('.popover'))) pops.forEach(function (p) { p.hide(); }); });
+    card.querySelector('.jf-repetir').addEventListener('click', correr);
+    /* empieza al cargar la página; si la card no está a la vista, espera a que aparezca */
+    if ('IntersectionObserver' in window) {
+      card.classList.add('jf--separado');
+      var io = new IntersectionObserver(function (en) { if (en.some(function (x) { return x.isIntersecting; })) { io.disconnect(); correr(); } }, { threshold: .35 });
+      io.observe(card);
+    } else correr();
+  });
+
 })();

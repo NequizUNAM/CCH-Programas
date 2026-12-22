@@ -146,6 +146,7 @@
   /* ---------------- componente ---------------- */
   function crear(host, op) {
     op = op || {};
+    if (host.dataset.swListo) return host._sw; host.dataset.swListo = '1';
     var W = op.ancho || 300, H = op.alto || 300, figs = [], tema = 'oscuro', sel = -1, completo = false, guias = true, cuenta = 0;
     host.classList.add('sw');
     host.innerHTML =
@@ -521,7 +522,8 @@
     var guardado = null; try { guardado = localStorage.getItem('nequiz:tema-codigo'); } catch (e) { /* sin almacenamiento */ }
     aplicarTema(guardado === 'claro' ? 'claro' : 'oscuro');
     todo(); medir();
-    return { agregar: agregar, figuras: function () { return figs; }, codigo: function () { return programa(figs, completo, W, H).texto; }, seleccionar: function (i) { sel = i; todo(); } };
+    host._sw = { agregar: agregar, figuras: function () { return figs; }, codigo: function () { return programa(figs, completo, W, H).texto; }, seleccionar: function (i) { sel = i; todo(); } };
+    return host._sw;
   }
 
   window.SwingMovil = { crear: crear, figuras: FIG, programa: programa, vertices: vertices };
@@ -548,7 +550,7 @@
 
   /* Arranque en la página del anexo */
   document.addEventListener('DOMContentLoaded', function () {
-    var h = document.getElementById('sw-lab'); if (!h) return;
+    var h = document.getElementById('sw-lab'); if (!h || h.dataset.swListo) return;
     var lab = crear(h, { ancho: 300, alto: 300 });
     lab.agregar('ovalo');
     instalable();

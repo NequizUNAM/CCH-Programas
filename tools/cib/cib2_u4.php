@@ -373,6 +373,23 @@ return [
         tarjeta('def', 'JTextField', '<p>Campo de <b>una línea</b> editable. <code>getText()</code> devuelve lo escrito como <code>String</code>; <code>setText</code> lo reemplaza.</p>', $tut('uiswing/components/textfield.html', 'How to Use Text Fields')),
         tarjeta('def', 'JTextArea', '<p>Texto <b>multirrenglón</b> editable. Además de <code>getText</code>/<code>setText</code>, <code>append</code> agrega al final y <code>setLineWrap(true)</code> parte los renglones largos. Suele colocarse dentro de un <code>JScrollPane</code>.</p>', $tut('uiswing/components/textarea.html', 'How to Use Text Areas')),
       ], 3) .
+      /* Card animada (pedida por Pedro Nequiz, 2026-12-22): JFrame en tres capas tipo emparedado; al terminar, componentes con popover y clic de muestra */
+      '<article class="card jf-card my-4" id="jf-capas" aria-labelledby="jf-capas-t"><div class="card-header jf-card__cab"><h3 class="h6 mb-0" id="jf-capas-t"><i class="bi bi-layers" aria-hidden="true"></i> ¿Cómo se arma una ventana? JFrame en tres capas</h3>' .
+      '<button type="button" class="btn-lab btn-lab--sec jf-repetir"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Repetir</button></div>' .
+      '<div class="card-body"><div class="jf-escena" aria-hidden="true">' .
+        '<div class="jf-capa jf-capa--frame"><span class="jf-et"><b>1</b> JFrame · la ventana</span><div class="jf-barra"><span>Mi ventana</span><i></i><i></i><i></i></div><div class="jf-hueco"></div></div>' .
+        '<div class="jf-capa jf-capa--panel"><span class="jf-et"><b>2</b> Content pane · JPanel</span></div>' .
+        '<div class="jf-capa jf-capa--comp"><span class="jf-et"><b>3</b> Componentes</span></div>' .
+      '</div>' .
+      '<div class="jf-comps" hidden><span class="jf-jl">Lenguaje:</span>' .
+        '<button type="button" class="jf-jc" data-bs-toggle="popover" data-bs-placement="top" data-bs-title="JComboBox" data-bs-content="Lista desplegable: muestra una opción y al tocarla se abren las demás. Se lee con getSelectedItem().">Java ▾</button>' .
+        '<button type="button" class="jf-jb" data-bs-toggle="popover" data-bs-placement="top" data-bs-title="JButton" data-bs-content="Botón: al presionarlo genera un ActionEvent que atiende un ActionListener.">Aceptar</button>' .
+        '<button type="button" class="jf-lab" data-bs-toggle="popover" data-bs-placement="bottom" data-bs-title="JLabel" data-bs-content="Etiqueta: muestra texto que el usuario no edita; el programa lo cambia con setText.">JLabel: Hola</button></div>' .
+      '<p class="jf-estado mx-nota" aria-live="polite">Las tres capas aparecen separadas y se van uniendo como un emparedado.</p>' .
+      '<ol class="jf-leyenda"><li><span class="cbadge jf-b1">JFrame</span> la ventana de nivel superior: título, bordes y botones de cerrar. <code>JFrame v = new JFrame("Mi ventana");</code></li>' .
+        '<li><span class="cbadge jf-b2">Content pane</span> el contenedor que trae la ventana (un <code>JPanel</code>); ahí se colocan los componentes. <code>Container c = v.getContentPane();</code></li>' .
+        '<li><span class="cbadge jf-b3">Componentes</span> lo que el usuario ve y usa: <code>JButton</code>, <code>JComboBox</code>, <code>JLabel</code>… <code>c.add(new JButton("Aceptar"));</code></li></ol>' .
+      '<p class="mx-nota mb-0">Cuando termine la animación, toca cada componente: verás qué es y su efecto de pulsado (aquí no ejecutan ninguna acción).</p></div></article>' .
       codigo(4, 'FormularioDatos.java', $jForm) .
       '<p class="mx-nota">Así se vería la ventana (simulada; puedes escribir en los campos). <code>setSize(400, 230)</code> incluye la barra de título y los bordes, por eso el área útil es un poco menor.</p>' . $vista('fd-win', 'Simulación de la ventana Datos del alumno') .
       ejemplo('ej-form', 'Ejemplo interactivo: diseña tu formulario', 'Escribe un componente por renglón: <code>Tipo x y ancho alto texto</code> con Tipo = JLabel, JTextField o JTextArea. Se genera el código y la ventana simulada de 400 × 260; los pasos agregan los componentes uno por uno. Tus datos se guardan en este navegador.',

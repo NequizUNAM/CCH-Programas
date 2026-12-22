@@ -1875,3 +1875,49 @@ button.nb-chip{cursor:pointer;min-height:44px}button.nb-chip.on{background:var(-
 @keyframes bmPix{50%{outline-color:#ffc107}}
 @media (max-width:767px){.bm{grid-template-columns:1fr;grid-template-areas:"c" "num" "txt" "col" "pix" "mus";gap:1rem;padding:0}.bm__n{border-top:0;border-left:5px solid var(--bc)}.bm__n[data-k="mus"]{width:100%}.bm__c{padding:.7rem .5rem}.bm-byte{gap:2px;padding:.3rem .15rem}.bm-bit{width:29px}.bm-pix-w{flex-direction:column;align-items:flex-start}}
 @media (prefers-reduced-motion:reduce){.bm__lines path.dib,.bm__n,.bm-img i.yo{animation:none;stroke-dashoffset:0}.bm-bit,.bm-notas span{transition:none}}
+
+/* 4.4 · Card «JFrame en tres capas» (Cib II): capas separadas en perspectiva → unidas como emparedado → componentes con popover */
+.jf-card{border:1px solid #E2E8F0;border-radius:16px;overflow:hidden;box-shadow:var(--sombra-sm)}
+.jf-card__cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;background:#fff;border-bottom:1px solid #E2E8F0}
+.jf-card__cab h3{color:var(--unam-azul)}
+.jf-escena{position:relative;height:300px;perspective:900px;max-width:420px;margin:0 auto}
+.jf-capa{position:absolute;left:8%;right:8%;top:70px;height:190px;border-radius:10px;transition:transform 1.5s cubic-bezier(.3,.7,.2,1),opacity 1.5s,box-shadow 1.5s;transform-style:preserve-3d}
+.jf-capa--frame{background:#fff;border:2px solid #1F5FA8;box-shadow:0 10px 24px rgba(31,95,168,.18);overflow:hidden}
+.jf-barra{display:flex;align-items:center;gap:.3rem;height:30px;background:#DCE4EE;padding:0 .5rem;font:700 .78rem system-ui,sans-serif;color:#1E293B}
+.jf-barra span{flex:1}.jf-barra i{width:16px;height:12px;border-radius:3px;background:#94A3B8}.jf-barra i:last-child{background:#E5484D}
+.jf-capa--panel{top:100px;height:160px;border-radius:0 0 8px 8px;background:rgba(14,110,117,.12);border:2px dashed #0E6E75}
+.jf-capa--comp{top:100px;height:160px;border-radius:0 0 8px 8px;background:rgba(107,47,179,.06);border:2px dashed #6B2FB3}
+.jf-et{position:absolute;left:50%;top:-30px;transform:translateX(-50%);white-space:nowrap;font:700 .78rem system-ui,sans-serif;padding:.15rem .6rem;border-radius:999px;color:#fff;transition:opacity .6s}
+.jf-et b{display:inline-block;margin-right:.25rem}
+.jf-capa--frame .jf-et{background:#1F5FA8}.jf-capa--panel .jf-et{background:#0E6E75}.jf-capa--comp .jf-et{background:#6B2FB3}
+/* separadas: cada capa a su altura, inclinadas como hojas de un emparedado */
+.jf--separado .jf-capa--frame{transform:translateY(70px) rotateX(55deg) scale(.86)}
+.jf--separado .jf-capa--panel{transform:translateY(-10px) rotateX(55deg) scale(.86)}
+.jf--separado .jf-capa--comp{transform:translateY(-95px) rotateX(55deg) scale(.86)}
+.jf--separado .jf-capa--frame .jf-et{top:auto;bottom:-30px}
+.jf--separado .jf-capa--frame{overflow:visible}
+/* unidas: planas y encimadas exactamente dentro de la ventana */
+.jf--unido .jf-capa{transform:none}
+.jf--unido .jf-et{opacity:0}
+.jf--listo .jf-capa--panel{background:#F8FAFC;border-style:solid;border-color:transparent}
+.jf--listo .jf-capa--comp{border-color:transparent;background:transparent}
+.jf-comps{position:relative;max-width:420px;margin:-170px auto 40px;padding:0 calc(8% + 18px);height:130px;display:flex;flex-wrap:wrap;align-content:center;align-items:center;gap:.5rem;justify-content:center;z-index:2}
+.jf-comps[hidden]{display:none}
+.jf-comps button{min-height:44px;cursor:pointer;animation:jfAparece .5s ease both}
+.jf-comps button:nth-of-type(2){animation-delay:.15s}.jf-comps button:nth-of-type(3){animation-delay:.3s}
+@keyframes jfAparece{from{opacity:0;transform:translateY(8px) scale(.9)}to{opacity:1;transform:none}}
+.jf-jl{font:600 .85rem system-ui,sans-serif;color:#1E293B}
+.jf-jc{border:1px solid #7A8BA3;border-radius:4px;background:#fff;padding:.25rem .6rem;min-width:7rem;text-align:left}
+.jf-jc--abierto{box-shadow:0 8px 0 -2px #fff,0 9px 0 -1px #7A8BA3,0 16px 0 -2px #fff,0 17px 0 -1px #7A8BA3;border-color:#1F5FA8}
+.jf-jb{border:1px solid #7A8BA3;border-radius:6px;background:linear-gradient(#FDFEFF,#DCE4EE);font-weight:600;padding:.25rem 1rem}
+.jf-lab{border:1px dashed transparent;background:transparent;font:600 .9rem system-ui,sans-serif;color:#1E293B;padding:.25rem .4rem}
+.jf-comps button:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.jf--pulso{animation:jfPulso .35s ease!important}
+@keyframes jfPulso{0%{transform:scale(1)}40%{transform:scale(.92);filter:brightness(.92)}100%{transform:scale(1)}}
+.jf-estado{text-align:center;min-height:2.4em}
+.jf-leyenda{margin:.5rem 0;padding-left:1.2rem;font-size:.88rem;display:grid;gap:.35rem}
+.jf-leyenda code{overflow-wrap:anywhere}
+.cbadge{display:inline-flex;align-items:center;border-radius:999px;padding:.1rem .55rem;font:700 .75rem Consolas,"Courier New",monospace;color:#fff;background:var(--b,#475569);white-space:nowrap}
+.jf-b1{--b:#1F5FA8}.jf-b2{--b:#0E6E75}.jf-b3{--b:#6B2FB3}
+@media (max-width:400px){.jf-escena{height:270px}.jf-capa{left:4%;right:4%}.jf-comps{padding:0 calc(4% + 12px)}}
+@media (prefers-reduced-motion:reduce){.jf-capa,.jf-et{transition:none}.jf-comps button,.jf--pulso{animation:none!important}}

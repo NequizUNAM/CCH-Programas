@@ -21,8 +21,7 @@
  "resumen": {
   "paginas": {
    "total": 213,
-   "en-progreso": 1,
-   "hecho": 185,
+   "hecho": 186,
    "pendiente": 1,
    "revisar": 26
   },
@@ -51,8 +50,7 @@
     "revisar": 1
    },
    "cib2": {
-    "en-progreso": 1,
-    "hecho": 26,
+    "hecho": 27,
     "revisar": 1
    }
   },
@@ -98,7 +96,7 @@
    "CIB1",
    "CIB2"
   ],
-  "bitacora": 35
+  "bitacora": 36
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -8016,6 +8014,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-22",
+       "descripcion": "Card animada «¿Cómo se arma una ventana? JFrame en tres capas»: JFrame, content pane y componentes separados que se unen como emparedado; al final JComboBox, JButton y JLabel con popover y animación de pulsado; botón Repetir y prefers-reduced-motion. Generada desde tools/cib/cib2_u4.php.",
+       "aplicado": false
       }
      ]
     },
@@ -8139,17 +8142,17 @@
      "numeracion": "A.1",
      "titulo": "Swing en tu celular (complementario)",
      "archivo": "materias/cib2/anexo-01-swing-en-tu-celular.html",
-     "estado": "en-progreso",
+     "estado": "hecho",
      "bloques": {
       "1": "hecho",
       "2": "hecho",
       "3": "hecho",
       "4": "hecho",
       "5": "hecho",
-      "6": "en-progreso",
+      "6": "hecho",
       "7": "hecho"
      },
-     "nota": "Anexo pedido por el autor; exclusivo para celular. Nombre elegido por el autor: «Swing en tu celular».",
+     "nota": "Anexo pedido por el autor; exclusivo para celular. Nombre elegido: «Swing en tu celular». Falta revisarlo en un celular real y en la app instalada.",
      "contenido_previsto": [
       "Anexo exclusivo para diseños móviles, pensado para verse en celular.",
       "Presenta la librería de JavaScript con la que se dibujan los componentes.",
@@ -8160,7 +8163,9 @@
       "Ancho y alto del panel en vivo (getWidth/getHeight) según la pantalla y la orientación.",
       "Lienzo minimalista y código aparte con aspecto de IDE (oscuro por defecto, claro opcional).",
       "Instalable como app (manifiesto, íconos y service worker solo para esta página).",
-      "Pendientes de este anexo: modal con todos los componentes de Swing y badges de color por grupo; apartado «Eventos en Swing» (nombre provisional); cards de entrada para separar los apartados."
+      "Cards de entrada: «Swing: figuras», «Eventos en Swing» (nombre provisional) y «Componentes de Swing» (modal).",
+      "Modal con 30 componentes de Swing, buscador y badges de color por tipo (contraste AA).",
+      "Eventos en Swing: 12 tarjetas separadas (ActionListener, KeyListener, ItemListener, ChangeListener, MouseListener, MouseMotionListener, FocusListener, WindowListener); solo el listener, con «Hola mundo» de ejemplo."
      ],
      "cambios": [
       {
@@ -8176,6 +8181,11 @@
       {
        "fecha": "2026-12-22",
        "descripcion": "Primera versión: librería js/labs/swing-movil.js, css/anexo-swing.css, lienzo con 7 figuras y modo libre, código en vivo tipo IDE, medidas del panel y PWA. Probada con pruebas automáticas de DOM; falta revisión en celular real.",
+       "aplicado": false
+      },
+      {
+       "fecha": "2026-12-22",
+       "descripcion": "Cards de entrada, apartado Eventos en Swing (12 eventos), modal de 30 componentes con badges; pruebas automáticas: 31 del lienzo y 27 de eventos y catálogo.",
        "aplicado": false
       }
      ]
@@ -9463,6 +9473,11 @@
   {
    "fecha": "2026-12-22",
    "descripcion": "CIB2-AX01 «Swing en tu celular»: primera versión publicada (lienzo, modo libre, IDE, PWA). Registrado en data/catalogo.json.",
+   "aplicado": false
+  },
+  {
+   "fecha": "2026-12-22",
+   "descripcion": "Cib II: «Swing en tu celular» completo (eventos, componentes, cards de entrada) y card animada de JFrame en 4.4.",
    "aplicado": false
   }
  ]
