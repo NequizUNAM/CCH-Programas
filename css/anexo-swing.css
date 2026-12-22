@@ -125,4 +125,73 @@
   .sw-ide__pre{max-height:55vh}
   .sw-giro{display:none}
 }
-@media (prefers-reduced-motion:reduce){.sw-fig--sel{filter:none}}
+/* Cards de entrada: un apartado por card para no amontonar la información */
+.sw-entradas{display:grid;grid-template-columns:1fr;gap:.6rem;margin:0 0 1rem}
+@media (min-width:768px){.sw-entradas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sw-entrada{display:flex;align-items:center;gap:.7rem;min-height:64px;padding:.7rem .9rem;background:#fff;border:1px solid #E2E8F0;border-left:5px solid var(--e);border-radius:14px;color:#1E293B;text-decoration:none;text-align:left;box-shadow:0 2px 6px rgba(15,23,42,.06);width:100%}
+.sw-entrada i{font-size:1.5rem;color:var(--e)}
+.sw-entrada span{display:flex;flex-direction:column;min-width:0}
+.sw-entrada small{color:#475569;font-size:.8rem}
+.sw-entrada:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+/* Badges de componentes: un color por tipo (texto blanco con contraste AA) */
+.cbadge{display:inline-flex;align-items:center;border-radius:999px;padding:.15rem .6rem;font:700 .78rem Consolas,"Courier New",monospace;color:#fff;background:var(--b,#475569);white-space:nowrap}
+.cbadge--cont{--b:#1F5FA8}.cbadge--boton{--b:#6B2FB3}.cbadge--texto{--b:#1B7A3E}.cbadge--lista{--b:#B4530A}
+.cbadge--menu{--b:#B42350}.cbadge--tabla{--b:#0E6E75}.cbadge--dialogo{--b:#4B5563}
+/* Catálogo de componentes (modal) */
+.cat-buscar{display:flex;align-items:center;gap:.5rem;border:1.5px solid #CBD5E1;border-radius:12px;padding:0 .6rem;margin-bottom:.6rem}
+.cat-buscar input{flex:1;min-height:44px;border:0;outline:0;font-size:1rem;background:transparent}
+.cat-buscar:focus-within{outline:3px solid #e8590c;outline-offset:1px}
+.cat-filtros{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.6rem}
+.cat-f{min-height:40px;border:2px solid transparent;font-family:inherit;font-size:.8rem;cursor:pointer}
+.cat-f:not(.cbadge){border-radius:999px;background:#fff;border-color:#1E293B;color:#1E293B;font-weight:700;padding:.15rem .7rem}
+.cat-f.on{box-shadow:0 0 0 3px #C9A227}
+.cat-f:not(.cbadge).on{background:#1E293B;color:#fff}
+.cat-lista{list-style:none;margin:0;padding:0;display:grid;gap:.4rem}
+.cat-lista li{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"b t" "d d";gap:.25rem .5rem;align-items:center;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:.5rem .6rem}
+.cat-lista li[hidden]{display:none}
+.cat-lista .cbadge{grid-area:b;justify-self:start}.cat-tipo{grid-area:t;justify-self:end;font-size:.72rem;color:#64748B;font-weight:700;text-transform:uppercase}.cat-desc{grid-area:d;font-size:.88rem}
+/* Eventos */
+.ev-lista{display:flex;flex-direction:column;gap:.6rem}
+.ev{background:#fff;border:1px solid #E2E8F0;border-radius:14px;overflow:hidden}
+.ev__sum{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;min-height:56px;padding:.5rem .8rem;cursor:pointer;list-style:none}
+.ev__sum::-webkit-details-marker{display:none}
+.ev__sum::after{content:"▸";margin-left:auto;transition:transform .2s;color:#64748B}
+.ev[open]>.ev__sum::after{transform:rotate(90deg)}
+.ev__sum:focus-visible{outline:3px solid #e8590c;outline-offset:-3px}
+.ev__tit{font-weight:800;color:#1E293B}
+.ev__lis{flex-basis:100%;font:600 .75rem Consolas,"Courier New",monospace;color:#64748B}
+.ev__cuerpo{padding:0 .8rem .8rem;display:flex;flex-direction:column;gap:.5rem}
+.ev__desc,.ev__met{margin:0;font-size:.88rem}
+.ev__met code{color:#0E6E75;font-weight:700}
+.ev__demo{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;background:#F1F5F9;border:1px solid #CBD5E1;border-radius:10px;padding:.7rem}
+.ev__vals{display:flex;flex-wrap:wrap;gap:.3rem;min-height:1.4rem}
+.ev__val{font-size:.8rem;background:#FFF7E0;border:1px solid #F2D27A;border-radius:8px;padding:.05rem .4rem}
+.sw-ide--mini .sw-ide__pre{max-height:none;font-size:.74rem}
+.sw-ide--mini .ln--on{background:rgba(201,162,39,.3);box-shadow:inset 4px 0 0 #C9A227}
+/* Componentes simulados con aspecto de Swing (look claro y sencillo) */
+.jb{min-height:44px;padding:.3rem 1.1rem;border:1px solid #7A8BA3;border-radius:6px;background:linear-gradient(#FDFEFF,#DCE4EE);font-weight:600;color:#1E293B;cursor:pointer}
+.jb:active{background:linear-gradient(#C9D4E2,#E8EEF5);transform:translateY(1px)}
+.jt,.jc{min-height:44px;border:1px solid #7A8BA3;border-radius:4px;background:#fff;padding:.3rem .5rem;font-size:1rem;flex:1 1 12rem;max-width:100%}
+.jl{flex-basis:100%;font:600 .9rem Consolas,"Courier New",monospace;color:#1E293B;background:#fff;border:1px dashed #94A3B8;border-radius:6px;padding:.3rem .5rem}
+.jl--on{animation:jlOn .5s ease}
+@keyframes jlOn{0%{background:#FFE9A8}100%{background:#fff}}
+.jx,.jr label{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;font-weight:600}
+.jx input,.jr input{width:1.3rem;height:1.3rem}
+.jr{display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+.js{flex:1 1 100%;height:44px}
+.jp{position:relative;flex:1 1 100%;height:150px;background:#fff;border:1px solid #7A8BA3;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#64748B;cursor:pointer;touch-action:manipulation;overflow:hidden}
+.jp--arr{touch-action:none;cursor:crosshair}
+.jp__marca{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#e8590c;box-shadow:0 0 0 4px rgba(232,89,12,.25);pointer-events:none}
+.jp__txt{pointer-events:none}
+.jm{position:relative}
+.jm__menu{min-height:44px;border:0;border-bottom:2px solid #7A8BA3;background:#E2E8F0;padding:.2rem .9rem;font-weight:600}
+.jm__lista{position:absolute;z-index:2;top:100%;left:0;min-width:10rem;background:#fff;border:1px solid #7A8BA3;box-shadow:0 6px 14px rgba(15,23,42,.18);display:flex;flex-direction:column}
+.jm__lista[hidden]{display:none}
+.jm__item{min-height:44px;border:0;background:#fff;text-align:left;padding:.3rem .9rem}
+.jm__item:not(:disabled):hover,.jm__item:focus-visible{background:#DBEAFE}
+.jw{flex:1 1 100%;border:1px solid #7A8BA3;border-radius:6px;overflow:hidden;transition:transform .35s,opacity .35s}
+.jw__barra{display:flex;align-items:center;justify-content:space-between;background:#DCE4EE;padding:0 0 0 .6rem;font-weight:700;font-size:.85rem}
+.jw__x{width:44px;height:36px;border:0;background:#E5484D;color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}
+.jw__cuerpo{background:#fff;padding:.8rem;color:#64748B}
+.jw--cierra{transform:scale(.92);opacity:.35}
+@media (prefers-reduced-motion:reduce){.sw-fig--sel{filter:none}.jl--on{animation:none}.jw{transition:none}.ev__sum::after{transition:none}}

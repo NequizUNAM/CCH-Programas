@@ -26,12 +26,17 @@
         <h1 class="tema-hero__unidad">Anexo complementario · Cibernética y Computación II</h1>
         <p class="tema-hero__tema">A.1 Swing en tu celular</p>
         <p class="tema-hero__sub" aria-label="g punto drawOval de x, y, ancho, alto">g.drawOval(x, y, ancho, alto)</p>
-        <div class="tema-hero__acciones"><span class="tema-hero__horas">Graphics · paintComponent · Coordenadas · Figuras · Código en tiempo real</span></div>
+        <div class="tema-hero__acciones"><span class="tema-hero__horas">Figuras · Modo libre · Eventos · Componentes · Código en tiempo real</span></div>
       </div>
     </header>
     <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>
     <div class="contenedor pagina anexo-swing">
       <article class="tarjeta tarjeta--ctx my-3"><h2 class="h5">¿Por qué este anexo?</h2><p class="mb-0">Este tema <b>no forma parte del Programa de Estudio</b>. Complementa la Unidad 4 (<a href="u4-03-jerarquia-de-clases-de-swing.html">4.3 Jerarquía de clases de Swing</a>): además de botones y campos, un <code>JPanel</code> puede <b>dibujar figuras</b> con los métodos de <code>Graphics</code>. Está pensado para trabajarse <b>desde el celular</b>: colocas una figura con el dedo, la redimensionas y ves al momento cómo cambian los argumentos del método en Java.</p></article>
+      <nav class="sw-entradas" aria-label="Apartados del anexo">
+        <a class="sw-entrada" href="#s2" style="--e:#0F766E"><i class="bi bi-bounding-box-circles" aria-hidden="true"></i><span><b>Swing: figuras</b><small>Coloca, redimensiona y dibuja en modo libre</small></span></a>
+        <a class="sw-entrada" href="#s3" style="--e:#C2185B"><i class="bi bi-lightning-charge" aria-hidden="true"></i><span><b>Eventos en Swing</b><small>Toca cada componente y mira su listener</small></span></a>
+        <button type="button" class="sw-entrada" style="--e:#1F5FA8" data-bs-toggle="modal" data-bs-target="#modal-componentes"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i><span><b>Componentes de Swing</b><small>Todos, con su descripción y color por tipo</small></span></button>
+      </nav>
 
 <section class="leccion revela" id="s1" data-nav="1. El lienzo" style="--c:#7B3FA0" aria-labelledby="s1-t"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">1</span><div><h2 class="leccion__tit" id="s1-t">El lienzo de Swing y sus coordenadas</h2><small>Dónde y cómo se dibuja</small></div></div><div class="leccion__body">
 <div class="tarjetas tarjetas--3">
@@ -48,14 +53,20 @@
 <p class="sw-aviso"><i class="bi bi-phone" aria-hidden="true"></i> Diseñado para celular: en computadora se muestra en un marco del tamaño de un teléfono.</p>
 <div class="sw-instalar" id="sw-instalar" hidden><i class="bi bi-download" aria-hidden="true"></i><div><b>Instálalo como app</b><p class="mb-0" id="sw-instalar-txt">Ábrelo desde tu pantalla de inicio, incluso sin internet.</p></div><button type="button" class="btn-lab" id="sw-instalar-btn" hidden>Instalar</button></div>
 <div class="sw-marco"><div id="sw-lab"></div></div>
+<p class="text-center mt-3 mb-0"><button type="button" class="btn-lab btn-lab--sec" data-bs-toggle="modal" data-bs-target="#modal-componentes"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Ver todos los componentes de Swing</button></p>
 </div></section>
 
-<section class="leccion revela" id="s3" data-nav="3. Métodos" style="--c:#002663" aria-labelledby="s3-t"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">3</span><div><h2 class="leccion__tit" id="s3-t">Los métodos de cada figura</h2><small>Referencia rápida de Graphics</small></div></div><div class="leccion__body">
+<section class="leccion revela" id="s3" data-nav="3. Eventos" style="--c:#C2185B" aria-labelledby="s3-t"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">3</span><div><h2 class="leccion__tit" id="s3-t">Eventos en Swing</h2><small>Cada evento por separado: tócalo y mira su listener</small></div></div><div class="leccion__body">
+<p>Un <b>evento</b> es algo que hace el usuario (presionar, escribir, elegir, arrastrar) y un <b>listener</b> es el objeto que lo escucha y responde. Abre cada tarjeta, usa el componente y mira qué línea se ejecuta y qué valores trae el evento. Solo se muestra el listener, no la clase completa.</p>
+<div class="ev-lista" id="sw-eventos"></div>
+</div></section>
+
+<section class="leccion revela" id="s4" data-nav="4. Métodos" style="--c:#002663" aria-labelledby="s4-t"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">4</span><div><h2 class="leccion__tit" id="s4-t">Los métodos de cada figura</h2><small>Referencia rápida de Graphics</small></div></div><div class="leccion__body">
 <div class="sw-ref" id="sw-ref"></div>
 <p class="mx-nota">Antes de cada figura se llama <code>g.setColor(new Color(rojo, verde, azul))</code> con valores de 0 a 255. El color se queda hasta que lo vuelvas a cambiar.</p>
 </div></section>
 
-<section class="leccion revela" id="s4" data-nav="4. Retos" style="--c:#C2185B" aria-labelledby="s4-t"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">4</span><div><h2 class="leccion__tit" id="s4-t">Retos</h2><small>Hazlos en el laboratorio y revisa el código</small></div></div><div class="leccion__body">
+<section class="leccion revela" id="s5" data-nav="5. Retos" style="--c:#7B3FA0" aria-labelledby="s5-t"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">5</span><div><h2 class="leccion__tit" id="s5-t">Retos</h2><small>Hazlos en el laboratorio y revisa el código</small></div></div><div class="leccion__body">
 <ol class="mb-0">
 <li class="mb-2"><b>Círculo perfecto:</b> coloca un óvalo, desmarca «Círculo» y estíralo. ¿Qué dos argumentos deben valer lo mismo para que vuelva a ser círculo?</li>
 <li class="mb-2"><b>Carita:</b> con un círculo relleno, dos círculos pequeños y un arco de 180°, arma una carita. Fíjate en qué <code>y</code> deben tener los ojos.</li>
@@ -66,6 +77,12 @@
 
 <section id="fuentes" data-nav="Fuentes" aria-labelledby="fuentes-t"><h3 class="seccion-titulo" id="fuentes-t">Fuentes</h3><ol class="fuentes"><li>Oracle. (s. f.). <i>Class Graphics</i> (Java Platform SE 8). <a href="https://docs.oracle.com/javase/8/docs/api/java/awt/Graphics.html" target="_blank" rel="noopener">docs.oracle.com</a></li><li>Oracle. (s. f.). <i>Lesson: Performing Custom Painting</i>. The Java Tutorials. <a href="https://docs.oracle.com/javase/tutorial/uiswing/painting/index.html" target="_blank" rel="noopener">docs.oracle.com</a></li></ol></section>
       <p class="sw-autor">Autor: Pedro Nequiz · 2026</p>
+    </div>
+    <div class="modal fade" id="modal-componentes" tabindex="-1" aria-labelledby="modal-componentes-t" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-scrollable modal-fullscreen-sm-down modal-lg"><div class="modal-content">
+        <div class="modal-header"><h2 class="modal-title h5" id="modal-componentes-t"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Componentes de Java Swing</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>
+        <div class="modal-body"><div id="sw-catalogo"></div></div>
+      </div></div>
     </div>
   </main>
   <div id="site-footer"></div>
@@ -83,5 +100,6 @@
   <script src="../../js/labs/motor-mat.js"></script>
   <script src="../../js/labs/motor-cib.js"></script>
   <script src="../../js/labs/swing-movil.js"></script>
+  <script src="../../js/labs/swing-eventos.js"></script>
 </body>
 </html>
