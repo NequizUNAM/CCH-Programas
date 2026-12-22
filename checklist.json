@@ -97,7 +97,7 @@
    "CIB1",
    "CIB2"
   ],
-  "bitacora": 33
+  "bitacora": 34
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -8153,12 +8153,18 @@
       "Anexo exclusivo para diseños móviles, pensado para verse en celular.",
       "Presenta la librería de JavaScript con la que se dibujan los componentes.",
       "Animaciones en tiempo real con todas las figuras (componentes) de Java Swing.",
-      "Cada figura se puede redimensionar, y mientras tanto el código Java correspondiente se actualiza en tiempo real a la vista."
+      "Cada figura se puede redimensionar, y mientras tanto el código Java correspondiente se actualiza en tiempo real a la vista.",
+      "Desde el celular, el alumno coloca una figura, por ejemplo un círculo, y ve el método que la dibuja con sus argumentos (en Swing, g.drawOval(x, y, ancho, alto) o g.fillOval(...); un círculo es un óvalo con ancho = alto). Al redimensionarla o cambiar sus atributos (posición, ancho, alto, color), los argumentos del método cambian a la vista. Lo mismo con cada figura."
      ],
      "cambios": [
       {
        "fecha": "2026-12-22",
        "descripcion": "Pendiente agregado: anexo (nombre por definir) de la librería de JavaScript para diseños móviles, con figuras de Java Swing redimensionables y código en tiempo real.",
+       "aplicado": false
+      },
+      {
+       "fecha": "2026-12-22",
+       "descripcion": "Se precisa el contenido previsto: el alumno coloca una figura desde el celular, ve su método con argumentos y la redimensiona cambiando sus atributos.",
        "aplicado": false
       }
      ]
@@ -9436,6 +9442,11 @@
   {
    "fecha": "2026-12-22",
    "descripcion": "Se agrega como pendiente el anexo CIB2-AX01 (nombre por definir): librería de JavaScript para diseños móviles con figuras de Java Swing y código en tiempo real.",
+   "aplicado": false
+  },
+  {
+   "fecha": "2026-12-22",
+   "descripcion": "CIB2-AX01: se agrega la interacción de colocar una figura, ver su método con argumentos y redimensionarla por atributos.",
    "aplicado": false
   }
  ]
