@@ -1526,6 +1526,14 @@
       }
      ]
     }
+   ],
+   "anexos": [
+    {
+     "codigo": "CIB2-AX01",
+     "numeracion": "A.1",
+     "titulo": "Swing en tu celular (complementario)",
+     "archivo": "materias/cib2/anexo-01-swing-en-tu-celular.html"
+    }
    ]
   }
  ]

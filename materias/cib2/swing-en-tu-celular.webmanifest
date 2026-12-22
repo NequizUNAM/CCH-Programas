@@ -1,0 +1,19 @@
+{
+ "name": "Swing en tu celular · Cibernética y Computación II",
+ "short_name": "Swing celular",
+ "description": "Coloca figuras de Java Swing con el dedo, redimensiónalas y mira el código Java en tiempo real.",
+ "lang": "es-MX",
+ "id": "./anexo-01-swing-en-tu-celular.html",
+ "start_url": "./anexo-01-swing-en-tu-celular.html?app=1",
+ "scope": "./anexo-01-swing-en-tu-celular.html",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#FFFFFF",
+ "theme_color": "#7B3FA0",
+ "categories": ["education"],
+ "icons": [
+  {"src": "../../assets/pwa/swing-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+  {"src": "../../assets/pwa/swing-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+  {"src": "../../assets/pwa/swing-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+ ]
+}

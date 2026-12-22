@@ -1,0 +1,128 @@
+/* Anexo A.1 · Swing en tu celular (CIB2-AX01). Diseño exclusivo para celular: una columna en vertical,
+   lienzo y controles lado a lado en horizontal, y marco de celular centrado en pantallas grandes.
+   Colores de argumentos definidos en js/labs/swing-movil.js (ARG); el mismo color en llamada, deslizador y guía. */
+.anexo-swing{--sw-borde:#C39BD3;--sw-tinta:#1E293B}
+.sw-marco{max-width:480px;margin-inline:auto}
+@media (min-width:768px) and (orientation:portrait),(min-width:1000px){
+  .sw-marco{border:10px solid #1E293B;border-radius:34px;padding:.6rem;box-shadow:0 18px 40px rgba(15,23,42,.18);background:#fff}
+  .sw-aviso{display:block}
+}
+.sw-aviso{display:none;text-align:center;font-size:.85rem;color:var(--texto-suave);margin:.25rem 0 .75rem}
+.sw{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.sw *{min-width:0}
+/* Selector de figura (lista desplegable) y modo libre: diseño minimalista */
+.sw-elegir{display:flex;flex-direction:column;gap:.35rem}
+.sw-elegir__l{font-size:.8rem;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.04em}
+.sw-elegir__fila{display:flex;gap:.4rem}
+.sw-sel{flex:1 1 auto;min-height:48px;border:1.5px solid #CBD5E1;border-radius:12px;background:#fff;color:#1E293B;font-size:1rem;padding:.3rem .6rem;max-width:100%}
+.sw-colocar{flex:0 0 auto;min-height:48px;border-radius:12px;background:#1E293B;border-color:#1E293B}
+.sw-colocar[hidden]{display:none}
+.sw-libre{display:flex;flex-direction:column;gap:.4rem;background:#F8FAFC;border:1px dashed #CBD5E1;border-radius:12px;padding:.5rem .6rem}
+.sw-libre[hidden]{display:none}
+.sw-libre__aviso{margin:0;font-size:.85rem;color:#334155}
+.sw-libre__cuenta{margin:0;font-size:.8rem;color:#475569;font-family:Consolas,"Courier New",monospace}
+.sw-libre__cuenta.sw-limite{color:#B42318;font-weight:700;font-family:inherit}
+.sw--libre .sw-lienzo{cursor:crosshair}
+.sw--libre.sw--borrar .sw-lienzo{cursor:cell}
+.sw--libre .sw-fig{cursor:inherit}
+.sw-sel:focus-visible,.sw-colocar:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+/* Ventana tipo JFrame con el lienzo (JPanel) */
+.sw-area{display:flex;flex-direction:column;gap:.75rem}
+.sw-ventana{border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;background:#fff}
+.sw-ventana__barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.2rem .6rem;background:#F8FAFC;border-bottom:1px solid #E2E8F0;padding:.3rem .6rem;font-size:.75rem;font-weight:700;color:#334155}
+.sw-medida{font-family:Consolas,"Courier New",monospace;font-weight:700}
+.sw-w{color:#0d6efd}.sw-h{color:#198754}
+.sw-dim{stroke-width:2}.sw-dim--w{stroke:#0d6efd}.sw-dim--h{stroke:#198754}
+.sw-giro{margin:.2rem 0 0;font-size:.8rem;color:#475569}
+.sw-lienzo-wrap{padding:0}
+.sw-lienzo{display:block;width:100%;height:auto;touch-action:none;user-select:none;-webkit-user-select:none;background:#fff}
+.sw-panel-bg{fill:#fff;stroke:#CBD5E1;stroke-width:1}
+.sw-rej{stroke:#F1F5F9;stroke-width:1}
+.sw-num{font:600 9px system-ui,sans-serif;fill:#64748B}
+.sw-origen{fill:#C2185B}
+.sw-toque{stroke:transparent;fill:none;pointer-events:stroke}
+.sw-toque-lleno{fill:transparent!important;stroke:transparent!important;pointer-events:all}
+.sw-fig{cursor:grab}
+.sw-fig--sel{filter:drop-shadow(0 0 3px rgba(201,162,39,.9))}
+.sw-guia{stroke-width:1.5;stroke-dasharray:4 3;pointer-events:none}
+.sw-guia-txt{font:700 10px Consolas,"Courier New",monospace;paint-order:stroke;stroke:#fff;stroke-width:3px;pointer-events:none}
+.sw-caja{fill:none;stroke:#94A3B8;stroke-width:1;stroke-dasharray:2 3;pointer-events:none}
+.sw-asa{cursor:nwse-resize}
+.sw-asa-toque{fill:transparent}
+.sw-asa-punto{fill:#e8590c;stroke:#fff;stroke-width:3}
+.sw-asa-punto--fin{fill:#0f766e}
+.sw-coord{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem .6rem;margin:.3rem 0 0;font-size:.75rem;color:var(--texto-suave);font-family:Consolas,"Courier New",monospace}
+/* Panel de edición */
+.sw-panel{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:.7rem}
+.sw-vacio{font-size:.9rem;color:var(--texto-suave)}
+.sw-edit{display:flex;flex-direction:column;gap:.6rem}
+.sw-edit[hidden],.sw-edit [hidden]{display:none!important}
+.sw-llamada{font-family:Consolas,"Courier New",monospace;font-size:.95rem;line-height:1.9;background:#fff;border-radius:10px;border:1px solid #E2E8F0;padding:.35rem .5rem;overflow-wrap:anywhere}
+.sw-llamada b{color:#795E26}
+.sw-arg{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;padding:.1rem .3rem;margin:0 .1rem;border-radius:6px;background:color-mix(in srgb,var(--a,#64748B) 12%,#fff);color:var(--a,#334155);font-weight:800;border-bottom:2px solid var(--a,#94A3B8)}
+.sw-arg small{font-size:.6rem;font-weight:600;opacity:.85}
+.sw-coma{color:#64748B}
+.sw-fila{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.sw-tog{flex:1 1 6.5rem;min-height:44px;border-radius:10px;border:1.5px solid #212529;background:#fff;color:#212529;font-weight:700;font-size:.85rem}
+.sw-tog[aria-pressed="true"]{background:#212529;color:#fff}
+.sw-tog code{color:inherit;font-size:.8em}
+.sw-check{display:flex;align-items:center;gap:.5rem;min-height:44px;font-weight:600;font-size:.9rem}
+.sw-check input{width:1.3rem;height:1.3rem}
+.sw-texto{display:flex;flex-direction:column;font-weight:700;font-size:.85rem}
+.sw-texto input{min-height:44px;border:1.5px solid #ced4da;border-radius:10px;padding:.3rem .6rem;font-size:1rem}
+.sw-sliders{display:grid;grid-template-columns:1fr;gap:.35rem}
+.sw-sl{border-left:4px solid var(--a);padding-left:.5rem}
+.sw-sl label{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700;color:var(--a)}
+.sw-sl label code{color:inherit;font-size:.95em}
+.sw-sl-v{font-family:Consolas,"Courier New",monospace}
+.sw-sl input{width:100%;height:44px;accent-color:var(--a)}
+.sw-color{width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:var(--sw);box-shadow:0 0 0 1.5px #94A3B8}
+.sw-color[aria-pressed="true"]{box-shadow:0 0 0 3px #212529}
+.sw-acc .btn-lab{flex:1 1 7rem}
+.sw-que summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:#334155}
+.sw-args{margin:.2rem 0 0;padding-left:1.1rem;font-size:.85rem}
+/* Código aparte, con aspecto de IDE (estándar estilo_v2.grafica_ide): oscuro por defecto y claro con un botón */
+.sw-lado{display:flex;flex-direction:column;gap:.75rem;min-width:0}
+.sw-ide{--ide-bg:#1E1E2E;--ide-barra:#2A2A3C;--ide-txt:#E2E8F0;--ide-num:#6B7280;--ide-borde:#3F3F55;
+  --kw:#C792EA;--cls:#82AAFF;--met:#5FD7D7;--str:#A5D6A7;--nu:#F2B66D;--ann:#F48FB1;--com:#8B93A5;
+  font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;background:var(--ide-bg);color:var(--ide-txt);border:1.5px solid var(--ide-borde);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(15,23,42,.18)}
+.sw-ide--claro{--ide-bg:#FFFFFF;--ide-barra:#EEF1F6;--ide-txt:#1E293B;--ide-num:#94A3B8;--ide-borde:#CBD3DF;
+  --kw:#6B2FB3;--cls:#1F5FA8;--met:#0E6E75;--str:#2F7A4A;--nu:#A8650B;--ann:#A8327A;--com:#7C8696;box-shadow:none}
+.sw-ide__barra{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .5rem;background:var(--ide-barra);padding:.3rem .5rem;border-bottom:1px solid var(--ide-borde)}
+.sw-ide__puntos{display:flex;gap:.3rem}.sw-ide__puntos i{width:.65rem;height:.65rem;border-radius:50%;background:#ef4444}.sw-ide__puntos i:nth-child(2){background:#f59e0b}.sw-ide__puntos i:nth-child(3){background:#22c55e}
+.sw-ide__tab{font:700 .78rem "JetBrains Mono",Consolas,"Courier New",monospace;background:var(--ide-bg);color:var(--ide-txt);border:1px solid var(--ide-borde);border-bottom:0;border-radius:8px 8px 0 0;padding:.25rem .6rem;margin-bottom:-.35rem}
+.sw-ide__acc{margin-left:auto;display:flex;flex-wrap:wrap;gap:.3rem}
+.sw-ide__btn{min-height:44px;min-width:44px;display:inline-flex;align-items:center;gap:.3rem;border-radius:8px;border:1px solid var(--ide-borde);background:transparent;color:var(--ide-txt);font-size:.75rem;font-weight:700;padding:.15rem .5rem}
+.sw-ide__btn:focus-visible,.sw-ide__pre:focus-visible{outline:3px solid #e8590c;outline-offset:1px}
+.sw-ide__pre{margin:0;padding:.6rem 0;overflow:auto;max-height:340px;white-space:pre;tab-size:4;font:400 .78rem/1.6 "JetBrains Mono",Consolas,"Courier New",monospace;color:var(--ide-txt)}
+.sw-ide__pre code{display:block;min-width:max-content;color:inherit;font:inherit}
+.sw-ide .ln{display:block;padding:0 .8rem 0 2.9rem;position:relative}
+.sw-ide .ln::before{content:attr(data-l);position:absolute;left:0;width:2.2rem;text-align:right;color:var(--ide-num);user-select:none}
+.sw-ide .ln--on{background:color-mix(in srgb,var(--m,#C9A227) 22%,transparent);box-shadow:inset 4px 0 0 var(--m,#C9A227)}
+.ide-kw{color:var(--kw);font-weight:600}.ide-cls{color:var(--cls)}.ide-met{color:var(--met)}.ide-str{color:var(--str)}.ide-num{color:var(--nu)}.ide-ann{color:var(--ann)}.ide-com{color:var(--com);font-style:italic}
+.sw-ide__estado{display:flex;justify-content:space-between;gap:.5rem;background:var(--ide-barra);border-top:1px solid var(--ide-borde);padding:.2rem .6rem;font:600 .7rem Consolas,"Courier New",monospace;color:var(--ide-num)}
+.sw-pie{justify-content:space-between}
+.sw-autor{text-align:center;font-size:.75rem;color:var(--texto-suave);margin:1rem 0 0}
+/* Aviso para instalar como app */
+.sw-instalar{display:flex;align-items:center;gap:.6rem;max-width:480px;margin:0 auto .75rem;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:.5rem .7rem;font-size:.85rem}
+.sw-instalar[hidden]{display:none}
+.sw-instalar>i{font-size:1.3rem;color:#7B3FA0}
+.sw-instalar>div{flex:1}
+.sw-instalar .btn-lab[hidden]{display:none}
+/* Referencia de métodos */
+.sw-ref{display:grid;grid-template-columns:1fr;gap:.6rem}
+.sw-ref__item{background:#fff;border:1px solid #E2E8F0;border-left:4px solid #7B3FA0;border-radius:12px;padding:.6rem .8rem}
+.sw-ref__item h3{font-size:1rem;margin:0 0 .3rem}
+.sw-ref__item p{margin:0 0 .3rem;font-size:.85rem;overflow-wrap:anywhere}
+.sw-ref__item ul{margin:0;padding-left:1.1rem;font-size:.82rem}
+.sw-ejes{display:block;width:100%;max-width:300px;height:auto;margin:.5rem auto 0}
+/* Celular en horizontal: lienzo a la izquierda (alto limitado); panel e IDE a la derecha */
+@media (orientation:landscape) and (max-height:520px){
+  .sw-marco{max-width:none}
+  .sw-area{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:start}
+  .sw-lienzo-col{width:min(50vw,calc(100vh - 6rem));max-width:100%}
+  .sw-lado{max-height:calc(100vh - 6.5rem);overflow:auto}
+  .sw-ide__pre{max-height:55vh}
+  .sw-giro{display:none}
+}
+@media (prefers-reduced-motion:reduce){.sw-fig--sel{filter:none}}

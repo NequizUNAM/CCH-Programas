@@ -21,8 +21,9 @@
  "resumen": {
   "paginas": {
    "total": 213,
+   "en-progreso": 1,
    "hecho": 185,
-   "pendiente": 2,
+   "pendiente": 1,
    "revisar": 26
   },
   "por_asignatura": {
@@ -50,8 +51,8 @@
     "revisar": 1
    },
    "cib2": {
+    "en-progreso": 1,
     "hecho": 26,
-    "pendiente": 1,
     "revisar": 1
    }
   },
@@ -97,7 +98,7 @@
    "CIB1",
    "CIB2"
   ],
-  "bitacora": 34
+  "bitacora": 35
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -8136,25 +8137,30 @@
      "orden": null,
      "tipo": "anexo",
      "numeracion": "A.1",
-     "titulo": "(Nombre por definir) Librería de JavaScript para diseños móviles",
-     "archivo": null,
-     "estado": "pendiente",
+     "titulo": "Swing en tu celular (complementario)",
+     "archivo": "materias/cib2/anexo-01-swing-en-tu-celular.html",
+     "estado": "en-progreso",
      "bloques": {
-      "1": "pendiente",
-      "2": "pendiente",
-      "3": "pendiente",
-      "4": "pendiente",
-      "5": "pendiente",
-      "6": "pendiente",
-      "7": "pendiente"
+      "1": "hecho",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "hecho",
+      "5": "hecho",
+      "6": "en-progreso",
+      "7": "hecho"
      },
-     "nota": "Anexo por crear, pedido por el autor. El nombre queda pendiente: el autor recibirá propuestas. Archivo por definir.",
+     "nota": "Anexo pedido por el autor; exclusivo para celular. Nombre elegido por el autor: «Swing en tu celular».",
      "contenido_previsto": [
       "Anexo exclusivo para diseños móviles, pensado para verse en celular.",
       "Presenta la librería de JavaScript con la que se dibujan los componentes.",
       "Animaciones en tiempo real con todas las figuras (componentes) de Java Swing.",
       "Cada figura se puede redimensionar, y mientras tanto el código Java correspondiente se actualiza en tiempo real a la vista.",
-      "Desde el celular, el alumno coloca una figura, por ejemplo un círculo, y ve el método que la dibuja con sus argumentos (en Swing, g.drawOval(x, y, ancho, alto) o g.fillOval(...); un círculo es un óvalo con ancho = alto). Al redimensionarla o cambiar sus atributos (posición, ancho, alto, color), los argumentos del método cambian a la vista. Lo mismo con cada figura."
+      "Desde el celular, el alumno coloca una figura, por ejemplo un círculo, y ve el método que la dibuja con sus argumentos (en Swing, g.drawOval(x, y, ancho, alto) o g.fillOval(...); un círculo es un óvalo con ancho = alto). Al redimensionarla o cambiar sus atributos (posición, ancho, alto, color), los argumentos del método cambian a la vista. Lo mismo con cada figura.",
+      "Lista desplegable con las figuras de Graphics y, al final, «Modo libre» (pizarra con lápiz, borrador y deshacer; límites de 8 figuras, 40 trazos y 60 puntos por trazo).",
+      "Ancho y alto del panel en vivo (getWidth/getHeight) según la pantalla y la orientación.",
+      "Lienzo minimalista y código aparte con aspecto de IDE (oscuro por defecto, claro opcional).",
+      "Instalable como app (manifiesto, íconos y service worker solo para esta página).",
+      "Pendientes de este anexo: modal con todos los componentes de Swing y badges de color por grupo; apartado «Eventos en Swing» (nombre provisional); cards de entrada para separar los apartados."
      ],
      "cambios": [
       {
@@ -8165,6 +8171,11 @@
       {
        "fecha": "2026-12-22",
        "descripcion": "Se precisa el contenido previsto: el alumno coloca una figura desde el celular, ve su método con argumentos y la redimensiona cambiando sus atributos.",
+       "aplicado": false
+      },
+      {
+       "fecha": "2026-12-22",
+       "descripcion": "Primera versión: librería js/labs/swing-movil.js, css/anexo-swing.css, lienzo con 7 figuras y modo libre, código en vivo tipo IDE, medidas del panel y PWA. Probada con pruebas automáticas de DOM; falta revisión en celular real.",
        "aplicado": false
       }
      ]
@@ -9447,6 +9458,11 @@
   {
    "fecha": "2026-12-22",
    "descripcion": "CIB2-AX01: se agrega la interacción de colocar una figura, ver su método con argumentos y redimensionarla por atributos.",
+   "aplicado": false
+  },
+  {
+   "fecha": "2026-12-22",
+   "descripcion": "CIB2-AX01 «Swing en tu celular»: primera versión publicada (lienzo, modo libre, IDE, PWA). Registrado en data/catalogo.json.",
    "aplicado": false
   }
  ]
