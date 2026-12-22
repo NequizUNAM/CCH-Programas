@@ -27,6 +27,10 @@ Elementos (todos aceptan "c": número de tarjeta 1-6 o "n" azul marino, "t" verd
   {"ang": [vx, vy], "a": grados, "b": grados, "r": radio, "lab": "tex"}  arco de ángulo
   {"recto": [vx, vy], "a": grados, "r": lado}     marca de ángulo recto
   {"rect": [x, y, ancho, alto], "fill": true}     rectángulo (x, y = esquina inferior izquierda)
+  {"lin": [[x, y], ...], "flecha": true}         línea quebrada abierta (cables, conectores)
+  {"puerta": "and", "at": [x, y], "s": 1}         compuerta lógica (and, or, not, nand, nor, xor):
+                                                  entradas en (x, y ± 0.4s) (NOT: (x, y)), salida en (x + 3s, y)
+Otro tipo de gráfica: {"tipo": "ide", ...} es una ventana de editor con código (ver generar_infografias.py).
 """
 import math, re
 
@@ -178,6 +182,12 @@ def dibujar(g, cols):
             if e.get("lab"):
                 m = (a + b) / 2; rl = r * e.get("rl", 1.55)
                 labs.append((L.X(vx + rl * math.cos(m)), L.Y(vy + rl * math.sin(m)), e["lab"], "c", c, e.get("s", 1)))
+        elif "lin" in e:
+            d = "M" + "L".join(L.P(x, y) for x, y in e["lin"])
+            mk = ' marker-end="url(#MKID-' + c[1:] + ')"' if e.get("flecha") else ""
+            cuerpo.append(f'<path d="{d}" {st}{mk}/>')
+        elif "puerta" in e:
+            cuerpo.append(_puerta(e["puerta"], *e["at"], e.get("s", 1), c, L, e.get("w", 3)))
         elif "recto" in e:
             vx, vy = e["recto"]; a = math.radians(e.get("a", 0)); r = e.get("r", 0.35)
             u = (math.cos(a), math.sin(a)); v = (-u[1], u[0])
@@ -195,11 +205,42 @@ def dibujar(g, cols):
             x, y = e["en"]
             labs.append((L.X(x), L.Y(y), e["lab"], e.get("pos", "c"), c, e.get("s", 1)))
     colores = {c for c in cols} | set(NOMBRES.values())
-    mks = "".join(f'<marker id="MKID-{c[1:]}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for c in colores)
+    mks = "".join(f'<marker id="MKID-{c[1:]}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="{c}"/></marker>' for c in sorted(colores))
     defs = f'<defs>{clip}<marker id="MKID" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2B3445"/></marker>{mks}</defs>'
     svg = f'<svg viewBox="0 0 {VW} {VH}" aria-hidden="true">{defs}{"".join(fondo)}{"".join(cuerpo)}</svg>'
     etiquetas = [(x / VW * 100, y / VH * 100, t, p, col, s) for x, y, t, p, col, s in labs]
     return svg, etiquetas
+
+
+def _puerta(tipo, x0, y, s, c, L, w):
+    """Símbolo ANSI de una compuerta; las coordenadas van en unidades de la figura."""
+    P = lambda dx, dy: L.P(x0 + dx * s, y + dy * s)
+    r = 0.8 * s * L.sx
+    st = f'stroke="{c}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"'
+    body, leads = "", []
+    t = tipo.lower()
+    neg = t in ("nand", "nor", "not")
+    base = {"nand": "and", "nor": "or"}.get(t, t)
+    fin = 2.3
+    if base == "and":
+        body = f'<path d="M{P(0.5, 0.8)}L{P(1.5, 0.8)}A{r:.1f} {r:.1f} 0 0 1 {P(1.5, -0.8)}L{P(0.5, -0.8)}Z" fill="#FFFFFF" {st}/>'
+        leads = [((0, 0.4), (0.5, 0.4)), ((0, -0.4), (0.5, -0.4))]
+    elif base in ("or", "xor"):
+        body = f'<path d="M{P(0.4, 0.8)}Q{P(0.8, 0)} {P(0.4, -0.8)}Q{P(1.6, -0.8)} {P(2.3, 0)}Q{P(1.6, 0.8)} {P(0.4, 0.8)}Z" fill="#FFFFFF" {st}/>'
+        if base == "xor":
+            body += f'<path d="M{P(0.18, 0.8)}Q{P(0.58, 0)} {P(0.18, -0.8)}" fill="none" {st}/>'
+        e = 0.33 if base == "xor" else 0.55
+        leads = [((0, 0.4), (e, 0.4)), ((0, -0.4), (e, -0.4))]
+    elif base == "not":
+        body = f'<path d="M{P(0.6, 0.7)}L{P(1.95, 0)}L{P(0.6, -0.7)}Z" fill="#FFFFFF" {st}/>'
+        leads = [((0, 0), (0.6, 0))]; fin = 1.95
+    if neg:
+        rb = 0.14 * s * L.sx
+        body += f'<circle cx="{L.X(x0 + (fin + 0.14) * s):.1f}" cy="{L.Y(y):.1f}" r="{rb:.1f}" fill="#FFFFFF" {st}/>'
+        fin += 0.28
+    leads.append(((fin, 0), (3, 0)))
+    ls = "".join(f'<path d="M{P(*a)}L{P(*b)}" fill="none" {st}/>' for a, b in leads)
+    return ls + body
 
 
 def _num(v, fmt=None):

@@ -290,7 +290,90 @@ def tarjeta(t, ico_svg, tex_html, sin_visual=False):
     return (f'<article class="{clase}" style="--c:{c};--cd:{cd};--cp:{cp}">' + "".join(partes) + "</article>"), (vis is not None)
 
 POS = {"ne", "nw", "se", "sw", "n", "s", "e", "w", "c"}
+JAVA_KW = set("""abstract assert boolean break byte case catch char class const continue default do double else enum extends final finally float for
+ goto if implements import instanceof int interface long native new package private protected public return short static super switch synchronized
+ this throw throws try void volatile while var true false null""".split())
+JAVA_TOK = re.compile(r'(?P<com>//[^\n]*|/\*.*?\*/)|(?P<str>"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])\')|(?P<ann>@\w+)|(?P<num>\b\d+(?:\.\d+)?[fFdDlL]?\b)'
+                      r'|(?P<id>[A-Za-z_]\w*)(?P<par>\s*\()?|(?P<otro>.)', re.S)
+
+def java_html(linea):
+    """Resalta una línea de Java (o pseudocódigo) con las clases ig-k, ig-y, ig-s, ig-n, ig-m, ig-a, ig-r."""
+    out = []
+    for m in JAVA_TOK.finditer(linea):
+        k = m.lastgroup
+        if m.group("com"): out.append(f'<span class="ig-r">{E(m.group("com"))}</span>')
+        elif m.group("str"): out.append(f'<span class="ig-s">{E(m.group("str"))}</span>')
+        elif m.group("ann"): out.append(f'<span class="ig-a">{E(m.group("ann"))}</span>')
+        elif m.group("num"): out.append(f'<span class="ig-n">{E(m.group("num"))}</span>')
+        elif m.group("id"):
+            w = m.group("id"); par = m.group("par") or ""
+            if w in JAVA_KW: out.append(f'<span class="ig-k">{w}</span>{E(par)}')
+            elif par: out.append(f'<span class="ig-m">{w}</span>{E(par)}')
+            elif w[0].isupper(): out.append(f'<span class="ig-y">{w}</span>')
+            else: out.append(E(w))
+        else: out.append(E(m.group(0)))
+    return "".join(out)
+
+def consola_html(txt):
+    """Texto de consola; lo que va entre «» es lo que teclea el usuario."""
+    return re.sub(r"«(.*?)»", lambda m: f'<b class="ig-in">{m.group(1)}</b>', E(txt))
+
+def vista_html(v):
+    """Ventana Swing simulada: menú opcional y filas de componentes."""
+    filas = []
+    for fila in v.get("filas", []):
+        celdas = []
+        for c in fila:
+            if "label" in c: celdas.append(f'<span class="sw-l">{E(c["label"])}</span>')
+            elif "campo" in c: celdas.append(f'<span class="sw-f">{E(c["campo"])}</span>')
+            elif "boton" in c: celdas.append(f'<span class="sw-b">{E(c["boton"])}</span>')
+            elif "check" in c: celdas.append(f'<span class="sw-c{" on" if c.get("on") else ""}"><i></i>{E(c["check"])}</span>')
+            elif "radio" in c: celdas.append(f'<span class="sw-r{" on" if c.get("on") else ""}"><i></i>{E(c["radio"])}</span>')
+            elif "area" in c: celdas.append(f'<span class="sw-a">{"<br>".join(E(x) for x in c["area"].split(chr(10)))}</span>')
+        filas.append(f'<div class="sw-row">{"".join(celdas)}</div>')
+    menu = ""
+    if v.get("menu"):
+        abierto = v.get("abierto", {})
+        items = []
+        for m in v["menu"]:
+            sub = ""
+            if m in abierto:
+                sub = '<span class="sw-dd">' + "".join('<i class="sw-sep"></i>' if x == "---" else f'<span>{E(x)}</span>' for x in abierto[m]) + "</span>"
+            items.append(f'<span class="sw-m{" on" if sub else ""}">{E(m)}{sub}</span>')
+        menu = f'<div class="sw-menu">{"".join(items)}</div>'
+    return (f'<div class="sw-win"><div class="sw-tit"><span>{E(v.get("titulo", ""))}</span><i></i><i></i><i></i></div>{menu}'
+            f'<div class="sw-body">{"".join(filas)}</div></div>')
+
+def ide(it, g):
+    """Ventana tipo IDE: pestaña con el archivo, código Java numerado y resaltado, y consola o ventana Swing abajo.
+    "marca": {"línea": n° de tarjeta} sombrea la línea con el color de esa tarjeta y le pone su número."""
+    cols = [oscuro(color_ev(t["color"]), 3.2) for t in it["tarjetas"]]
+    lineas = g["codigo"].split("\n")
+    marca = {int(k): v for k, v in g.get("marca", {}).items()}
+    filas = []
+    for i, ln in enumerate(lineas, 1):
+        n = marca.get(i)
+        st = f' style="--c:{cols[n - 1]}"' if n else ""
+        badge = f'<b class="ig-lb">{n}</b>' if n else ""
+        filas.append(f'<div class="ig-ln{" mk" if n else ""}"{st}><span class="ig-no">{i}</span><code>{java_html(ln) or " "}</code>{badge}</div>')
+    con = g.get("consola"); vis = g.get("vista")
+    ancho = max([len(l) for l in lineas] + [len(l) + 2 for l in (con or "").split("\n")]) + 6
+    alto = len(lineas) * 1.5 + 3.4 + ((len(con.split("\n")) * 1.4 + 2.6) if con else 0) + ((len(vis.get("filas", [])) * 2.3 + 4.2) if vis else 0)
+    if con and vis: alto -= min(len(con.split("\n")) * 1.4 + 2.6, len(vis.get("filas", [])) * 2.3 + 4.2)
+    fs = f"font-size:min({100 / (ancho * 0.62):.3f}cqw,{100 / alto:.3f}cqh,23px)"
+    abajo = ""
+    if con or vis:
+        partes = []
+        if con: partes.append(f'<div class="ig-con"><div class="ig-cont">Consola</div><pre>{consola_html(con)}</pre></div>')
+        if vis: partes.append(vista_html(vis))
+        abajo = f'<div class="ig-low">{"".join(partes)}</div>'
+    tabs = "".join(f'<span class="ig-tab{" on" if j == 0 else ""}">{E(a)}</span>' for j, a in enumerate([g.get("archivo", "Main.java")] + g.get("otros", [])))
+    return (f'<figure class="ig-graf"><h3 class="ig-gt">{E(g["titulo"])}</h3><div class="ig-gw"><div class="ig-ide" style="{fs}">'
+            f'<div class="ig-ibar"><i></i><i></i><i></i>{tabs}</div><div class="ig-ed">{"".join(filas)}</div>{abajo}</div></div>'
+            + (f'<figcaption class="ig-gn">{E(g["nota"])}</figcaption>' if g.get("nota") else "") + "</figure>")
+
 def figura(it, g, texi):
+    if g.get("tipo") == "ide": return ide(it, g)
     cols = [color_ev(t["color"]) for t in it["tarjetas"]]
     svg, labs = graficas.dibujar(g, [oscuro(c, 3.2) for c in cols])
     svg = svg.replace("CLIPID", f'cl-{it["id"]}').replace("MKID", f'mk-{it["id"]}')
@@ -371,7 +454,8 @@ def main():
         f = CARPETA / "spec" / f"graficas-{a}.json"
         if f.exists(): grafs.update(json.loads(f.read_text(encoding="utf-8"))["graficas"])
     texi = set()
-    for g in grafs.values(): texi |= graficas.textos(g)
+    for g in grafs.values():
+        if g.get("tipo") != "ide": texi |= graficas.textos(g)
     texs, icos = set(), set(ICONO_MATERIA.values())
     for d in specs.values():
         for it in d["infografias"]:

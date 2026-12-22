@@ -152,7 +152,17 @@
         "codigo": "JetBrains Mono"
       },
       "pie": "misma línea de texto, con filete dorado arriba",
-      "grafica_central": "Matemáticas I a IV (2026-12-21, pedido por Pedro Nequiz): cada infografía lleva al centro una gráfica del tema entre dos columnas de tarjetas. Se describe en spec/graficas-{asig}.json (plano cartesiano con funciones, puntos, segmentos, áreas, ángulos, o figura libre) y la dibuja tools/graficas.py como SVG con etiquetas KaTeX. Los datos o funciones de ejemplo se marcan con la nota «Ejemplo: …» bajo la gráfica."
+      "grafica_central": "Matemáticas I a IV y Cibernética y Computación I y II (2026-12-21, pedido por Pedro Nequiz): cada infografía lleva al centro una gráfica del tema entre dos columnas de tarjetas. Se describe en spec/graficas-{asig}.json y la dibuja tools/graficas.py (plano cartesiano, figuras, tablas, compuertas lógicas, diagramas de flujo y UML) como SVG con etiquetas KaTeX. Los datos o funciones de ejemplo se marcan con la nota «Ejemplo: …» bajo la gráfica.",
+      "grafica_ide": {
+        "cuando": "Estándar de Cibernética (2026-12-21, pedido por Pedro Nequiz): si el tema trata de código, la gráfica central es una ventana tipo IDE; los demás temas usan diagramas con el mismo estilo.",
+        "spec": "{\"tipo\": \"ide\", \"titulo\", \"archivo\", \"otros\": [pestañas extra], \"codigo\", \"marca\": {\"n° de línea\": n° de tarjeta}, \"consola\", \"vista\", \"nota\"}",
+        "ventana": "fondo blanco, borde #CBD3DF, radio 14 px, barra #EEF1F6 con tres puntos y pestañas; pestaña activa con el nombre del archivo",
+        "codigo": "JetBrains Mono sin ligaduras, líneas numeradas, resaltado de Java: palabras reservadas #6B2FB3, clases #1F5FA8, métodos #0E6E75, cadenas #2F7A4A, números #A8650B, anotaciones #A8327A, comentarios #7C8696 en cursiva",
+        "marcas": "la línea que ilustra una tarjeta se sombrea con el color de esa tarjeta, lleva barra izquierda de ese color y el número de la tarjeta en un círculo al final (mapeo 1 a 1)",
+        "consola": "panel CONSOLA debajo del editor; lo que teclea el usuario va entre «» en el spec y se muestra en azul negrita",
+        "vista": "ventana Swing simulada para temas de interfaz gráfica: menú opcional con un menú abierto, filas de etiquetas, campos, botones, casillas, botones de opción y áreas de texto",
+        "tamano": "la letra se ajusta al espacio con unidades de contenedor (máximo 23 px) para que nunca se corte ni desborde"
+      }
     }
   },
   "qa_checklist": [
