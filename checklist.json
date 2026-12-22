@@ -8187,6 +8187,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Cards de entrada, apartado Eventos en Swing (12 eventos), modal de 30 componentes con badges; pruebas automáticas: 31 del lienzo y 27 de eventos y catálogo.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-22",
+       "descripcion": "Inicio con cards que cambian la vista (#figuras, #eventos, #componentes) y botón «Inicio» arriba; el botón Atrás del celular también regresa. Componentes también como vista propia.",
+       "aplicado": false
       }
      ]
     }

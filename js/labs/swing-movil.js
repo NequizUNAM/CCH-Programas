@@ -528,6 +528,36 @@
 
   window.SwingMovil = { crear: crear, figuras: FIG, programa: programa, vertices: vertices };
 
+  /* Vistas de la página: el inicio muestra las cards; al tocar una, el contenido se reemplaza por ese apartado
+     y aparece arriba el botón «Inicio». El botón Atrás del celular también regresa (historial con #figuras, #eventos, #componentes). */
+  var TITULOS = { figuras: 'Swing: figuras', eventos: 'Eventos en Swing', componentes: 'Componentes de Swing' };
+  function vistas() {
+    var barra = document.getElementById('sw-volver'), btn = document.getElementById('sw-volver-btn'), tit = document.getElementById('sw-volver-tit');
+    if (!barra || barra.dataset.listo) return; barra.dataset.listo = '1';
+    var base = document.title;
+    function mostrar(v, foco) {
+      if (!TITULOS[v]) v = 'inicio';
+      document.querySelectorAll('[data-vista]').forEach(function (el) { el.hidden = el.getAttribute('data-vista').split(' ').indexOf(v) < 0; });
+      document.body.classList.toggle('sw-subvista', v !== 'inicio');
+      barra.hidden = v === 'inicio'; tit.textContent = TITULOS[v] || '';
+      document.title = v === 'inicio' ? base : TITULOS[v] + ' · ' + base;
+      document.querySelectorAll('.revela[data-vista]').forEach(function (el) { if (!el.hidden) el.classList.add('visto'); });
+      window.scrollTo(0, 0);
+      if (foco) { var h = v === 'inicio' ? document.querySelector('.sw-entrada') : document.querySelector('[data-vista~="' + v + '"] h2'); if (h) { if (!h.hasAttribute('tabindex') && h.tagName === 'H2') h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+    }
+    function actual() { return (location.hash || '').replace('#', ''); }
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('[data-ir]'); if (!a) return;
+      e.preventDefault(); history.pushState({ sw: 1 }, '', '#' + a.dataset.ir); mostrar(a.dataset.ir, true);
+    });
+    btn.addEventListener('click', function () {
+      if (history.state && history.state.sw) history.back();
+      else { history.replaceState(null, '', location.pathname + location.search); mostrar('inicio', true); }
+    });
+    window.addEventListener('popstate', function () { mostrar(actual(), true); });
+    mostrar(actual(), false);
+  }
+
   /* App instalable (PWA): service worker solo para esta página y aviso de instalación.
      Chrome/Android ofrece «Instalar»; en iPhone/iPad se instala desde Compartir → «Agregar a inicio». */
   function instalable() {
@@ -554,6 +584,7 @@
     var lab = crear(h, { ancho: 300, alto: 300 });
     lab.agregar('ovalo');
     instalable();
+    vistas();
     /* referencia de métodos (sección 3) generada desde el mismo catálogo */
     var tb = document.getElementById('sw-ref');
     if (tb) tb.innerHTML = Object.keys(FIG).map(function (k) {

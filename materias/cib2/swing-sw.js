@@ -1,7 +1,7 @@
 /* Service worker del anexo «Swing en tu celular» (CIB2-AX01): permite instalarlo como app y abrirlo sin conexión.
    Alcance: solo anexo-01-swing-en-tu-celular.html. Archivos propios: primero la red y, si no hay, la copia guardada.
    Bibliotecas del CDN (Bootstrap, íconos, KaTeX, jsrender): primero la copia guardada. Al cambiar algo, sube VERSION. */
-var VERSION = 'swing-v3';
+var VERSION = 'swing-v4';
 var BASE = new URL('../../', self.location).href;
 var PROPIOS = ['materias/cib2/anexo-01-swing-en-tu-celular.html', 'materias/cib2/swing-en-tu-celular.webmanifest',
   'css/main.css', 'css/anexo-swing.css', 'data/catalogo.json',

@@ -171,6 +171,6 @@
   window.SwingEventos = { eventos: EVENTOS, componentes: COMPONENTES, tarjeta: tarjeta, catalogo: catalogo };
   document.addEventListener('DOMContentLoaded', function () {
     var h = document.getElementById('sw-eventos'); if (h && !h.children.length) EVENTOS.forEach(function (ev, i) { h.appendChild(tarjeta(ev, i)); });
-    var c = document.getElementById('sw-catalogo'); if (c && !c.children.length) catalogo(c);
+    ['sw-catalogo', 'sw-catalogo-vista'].forEach(function (id) { var c = document.getElementById(id); if (c && !c.children.length) catalogo(c); });
   });
 })();

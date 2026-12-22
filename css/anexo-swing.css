@@ -195,3 +195,15 @@
 .jw__cuerpo{background:#fff;padding:.8rem;color:#64748B}
 .jw--cierra{transform:scale(.92);opacity:.35}
 @media (prefers-reduced-motion:reduce){.sw-fig--sel{filter:none}.jl--on{animation:none}.jw{transition:none}.ev__sum::after{transition:none}}
+
+/* Vistas: barra de retroceso fija arriba y héroe compacto dentro de un apartado */
+[data-vista][hidden]{display:none!important}
+.sw-volver{position:sticky;top:var(--header-h,var(--nav-h));z-index:1020;background:#fff;border-bottom:1px solid #E2E8F0;box-shadow:0 2px 6px rgba(15,23,42,.06)}
+.sw-volver[hidden]{display:none}
+.sw-volver .contenedor{display:flex;align-items:center;gap:.6rem;min-height:52px}
+.sw-volver__btn{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.3rem .9rem;border:1.5px solid #1E293B;border-radius:999px;background:#fff;color:#1E293B;font-weight:700}
+.sw-volver__btn:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.sw-volver__tit{font-weight:800;color:#1E293B;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sw-subvista .tema-hero{display:none}
+.sw-subvista .anexo-swing{padding-top:.5rem}
+.leccion__num .bi{font-size:1.4rem}
