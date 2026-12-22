@@ -582,7 +582,7 @@
           "concepto": "Recta de regresión",
           "color": "#DC4C46",
           "icono": "elegir ícono lineal acorde al concepto",
-          "formula_latex": "y=mx+b,\\quad m=\\dfrac{n\\sum xy-\\sum x\\sum y}{n\\sum x^2-(\\sum x)^2},\\quad b=\\bar y-m\\bar x",
+          "formula_latex": "\\begin{gathered}y=mx+b,\\quad b=\\bar y-m\\bar x\\\\ m=\\dfrac{n\\sum xy-\\sum x\\sum y}{n\\sum x^2-(\\sum x)^2}\\end{gathered}",
           "definicion": "Pasa por el centroide (x̄, ȳ)."
         }
       ],
