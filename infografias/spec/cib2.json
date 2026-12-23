@@ -2085,6 +2085,89 @@
         "PNG, PDF y Compartir funcionan": false,
         "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
+    },
+    {
+      "id": "CIB2-A-01",
+      "estado": "hecha",
+      "pagina": "infografias/cib2.html",
+      "ancla": "#CIB2-A-01",
+      "enlace_compartir": "infografias/cib2.html?ver=CIB2-A-01",
+      "slug_exportacion": "CIB2-A-01-swing-en-tu-celular",
+      "asignatura": "Cibernética y Computación II",
+      "area": "Cibernética",
+      "unidad": "A",
+      "unidad_titulo": "Apoyo a la temática 4.3",
+      "tema": "A.1",
+      "titulo": "Swing en tu celular",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN II · ANEXO",
+      "subtitulo": "Anexo A.1 · Dibujar figuras con Graphics",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "paintComponent",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "codigo": "paintComponent(Graphics g)",
+          "definicion": "Se sobrescribe en un JPanel para dibujar."
+        },
+        {
+          "n": 2,
+          "concepto": "El pincel g",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "codigo": "g.setColor(new Color(0, 0, 255));",
+          "definicion": "Elige el color antes de cada figura."
+        },
+        {
+          "n": 3,
+          "concepto": "Coordenadas",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "(0,\\,0)",
+          "definicion": "Arriba a la izquierda; la y crece hacia abajo."
+        },
+        {
+          "n": 4,
+          "concepto": "draw y fill",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "codigo": "g.drawRect(...)  g.fillRect(...)",
+          "definicion": "Solo la orilla o la figura rellena."
+        },
+        {
+          "n": 5,
+          "concepto": "Círculo",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "codigo": "g.drawOval(x, y, d, d);",
+          "definicion": "Un óvalo con ancho igual a alto."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/cib2/anexo-01-swing-en-tu-celular.html",
+        "codigo_interno_no_visible": "CIB2-A1"
+      },
+      "texto_alternativo": "Infografía de consulta: Swing en tu celular. Conceptos: paintComponent, El pincel g, Coordenadas, draw y fill, Círculo.",
+      "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
+      }
     }
   ]
 }

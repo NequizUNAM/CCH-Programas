@@ -152,7 +152,7 @@
         "codigo": "JetBrains Mono"
       },
       "pie": "misma línea de texto, con filete dorado arriba",
-      "grafica_central": "Las 201 infografías (Estadística, Matemáticas y Cibernética, con los anexos A.1 y A.2 de Estadística II; pedido por Pedro Nequiz, 2026-12-21 y 22): cada infografía lleva al centro una gráfica del tema entre dos columnas de tarjetas. Se describe en spec/graficas-{asig}.json y la dibuja tools/graficas.py (plano cartesiano, figuras, tablas, compuertas lógicas, diagramas de flujo y UML) como SVG con etiquetas KaTeX. Los datos o funciones de ejemplo se marcan con la nota «Ejemplo: …» bajo la gráfica.",
+      "grafica_central": "Las 204 infografías (Estadística, Matemáticas y Cibernética, con los anexos de Estadística II y de Cibernética I y II; pedido por Pedro Nequiz, 2026-12-21 y 22): cada infografía lleva al centro una gráfica del tema entre dos columnas de tarjetas. Se describe en spec/graficas-{asig}.json y la dibuja tools/graficas.py (plano cartesiano, figuras, tablas, compuertas lógicas, diagramas de flujo y UML) como SVG con etiquetas KaTeX. Los datos o funciones de ejemplo se marcan con la nota «Ejemplo: …» bajo la gráfica.",
       "grafica_ide": {
         "cuando": "Estándar de Cibernética (2026-12-21, pedido por Pedro Nequiz): si el tema trata de código, la gráfica central es una ventana tipo IDE; los demás temas usan diagramas con el mismo estilo.",
         "spec": "{\"tipo\": \"ide\", \"titulo\", \"archivo\", \"otros\": [pestañas extra], \"codigo\", \"marca\": {\"n° de línea\": n° de tarjeta}, \"consola\", \"vista\", \"nota\"}",

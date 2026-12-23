@@ -2638,6 +2638,185 @@
         "PNG, PDF y Compartir funcionan": false,
         "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
+    },
+    {
+      "id": "CIB1-A-01",
+      "estado": "hecha",
+      "pagina": "infografias/cib1.html",
+      "ancla": "#CIB1-A-01",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-A-01",
+      "slug_exportacion": "CIB1-A-01-circuitos-electricos",
+      "asignatura": "Cibernética y Computación I",
+      "area": "Cibernética",
+      "unidad": "A",
+      "unidad_titulo": "Apoyo a la Unidad 2",
+      "tema": "A.1",
+      "titulo": "Circuitos eléctricos básicos",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · ANEXO",
+      "subtitulo": "Anexo A.1 · Ley de Ohm, LED, serie y paralelo",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Voltaje",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "V\\ \\ (\\text{volt})",
+          "definicion": "Empuja la corriente; voltímetro en paralelo."
+        },
+        {
+          "n": 2,
+          "concepto": "Corriente",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "I\\ \\ (\\text{ampere})",
+          "definicion": "Carga que pasa cada segundo; amperímetro en serie."
+        },
+        {
+          "n": 3,
+          "concepto": "Resistencia",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "R\\ \\ (\\Omega)",
+          "definicion": "Oposición al paso de la corriente."
+        },
+        {
+          "n": 4,
+          "concepto": "Ley de Ohm",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "V=I\\cdot R",
+          "definicion": "También I = V ÷ R y R = V ÷ I."
+        },
+        {
+          "n": 5,
+          "concepto": "Resistencia del LED",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "R=\\dfrac{V_{\\text{fuente}}-V_{\\text{LED}}}{I_{\\text{LED}}}",
+          "definicion": "Siempre en serie; sin ella el LED se quema."
+        },
+        {
+          "n": 6,
+          "concepto": "Serie y paralelo",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "definicion": "Serie: un solo camino. Paralelo: la corriente se reparte."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/cib1/anexo-01-circuitos-electricos.html",
+        "codigo_interno_no_visible": "CIB1-A1"
+      },
+      "texto_alternativo": "Infografía de consulta: Circuitos eléctricos básicos. Conceptos: Voltaje, Corriente, Resistencia, Ley de Ohm, Resistencia del LED, Serie y paralelo.",
+      "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
+      }
+    },
+    {
+      "id": "CIB1-A-02",
+      "estado": "hecha",
+      "pagina": "infografias/cib1.html",
+      "ancla": "#CIB1-A-02",
+      "enlace_compartir": "infografias/cib1.html?ver=CIB1-A-02",
+      "slug_exportacion": "CIB1-A-02-codigo-ascii",
+      "asignatura": "Cibernética y Computación I",
+      "area": "Cibernética",
+      "unidad": "A",
+      "unidad_titulo": "Apoyo a la Unidad 2",
+      "tema": "A.2",
+      "titulo": "Código ASCII",
+      "pildora": "CIBERNÉTICA Y COMPUTACIÓN I · ANEXO",
+      "subtitulo": "Anexo A.2 · Un número de 7 bits para cada carácter",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#0F4C5C",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "ASCII",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "2^7=128",
+          "definicion": "Un código de 0 a 127 para cada carácter."
+        },
+        {
+          "n": 2,
+          "concepto": "Control e imprimibles",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "definicion": "Control: 0 a 31 y 127. Espacio: 32. Imprimibles: 33 a 126."
+        },
+        {
+          "n": 3,
+          "concepto": "Mayúscula y minúscula",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "97-65=32",
+          "definicion": "a y A difieren en 32: un solo bit."
+        },
+        {
+          "n": 4,
+          "concepto": "Dígito a valor",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "55-48=7",
+          "definicion": "El código del dígito menos 48."
+        },
+        {
+          "n": 5,
+          "concepto": "Letra a posición",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "72-64=8",
+          "definicion": "H es la 8.ª letra; en minúsculas se resta 96."
+        },
+        {
+          "n": 6,
+          "concepto": "Unicode y UTF-8",
+          "color": "#16A34A",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "definicion": "Conservan los mismos 128 códigos al inicio."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/cib1/anexo-02-codigo-ascii.html",
+        "codigo_interno_no_visible": "CIB1-A2"
+      },
+      "texto_alternativo": "Infografía de consulta: Código ASCII. Conceptos: ASCII, Control e imprimibles, Mayúscula y minúscula, Dígito a valor, Letra a posición, Unicode y UTF-8.",
+      "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
+      }
     }
   ]
 }
