@@ -751,6 +751,171 @@
         "PNG, PDF y Compartir funcionan": false,
         "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
       }
+    },
+    {
+      "id": "EST2-A-01",
+      "estado": "hecha",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-A-01",
+      "enlace_compartir": "infografias/est2.html?ver=EST2-A-01",
+      "slug_exportacion": "EST2-A-01-variables-aleatorias-discretas-y-continuas",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "unidad": "A",
+      "unidad_titulo": "Apoyo a las temáticas 1.1 y 1.3",
+      "tema": "A.1",
+      "titulo": "Variables aleatorias discretas y continuas",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · ANEXO",
+      "subtitulo": "Anexo A.1 · Función, dominio y rango",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "Variable aleatoria",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "X:\\ S\\to\\mathbb{R}",
+          "definicion": "Función que asigna un número a cada resultado del experimento."
+        },
+        {
+          "n": 2,
+          "concepto": "Discreta (VAD)",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "R_X=\\{0,1,2\\}",
+          "definicion": "Se cuenta: valores aislados."
+        },
+        {
+          "n": 3,
+          "concepto": "Continua (VAC)",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "[1.40,\\ 2.00]",
+          "definicion": "Se mide: cualquier valor de un intervalo."
+        },
+        {
+          "n": 4,
+          "concepto": "Función",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "f:A\\to B",
+          "definicion": "A cada elemento de A le toca exactamente uno de B."
+        },
+        {
+          "n": 5,
+          "concepto": "Dominio y rango",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "definicion": "Dominio: las entradas. Rango: las imágenes a las que sí llega una flecha."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/anexo-01-variables-aleatorias-discretas-y-continuas.html",
+        "codigo_interno_no_visible": "EST2-A1"
+      },
+      "texto_alternativo": "Infografía de consulta: Variables aleatorias discretas y continuas. Conceptos: Variable aleatoria, Discreta (VAD), Continua (VAC), Función, Dominio y rango.",
+      "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
+      }
+    },
+    {
+      "id": "EST2-A-02",
+      "estado": "hecha",
+      "pagina": "infografias/est2.html",
+      "ancla": "#EST2-A-02",
+      "enlace_compartir": "infografias/est2.html?ver=EST2-A-02",
+      "slug_exportacion": "EST2-A-02-funcion-de-distribucion-de-probabilidad",
+      "asignatura": "Estadística y Probabilidad II",
+      "area": "Estadística",
+      "unidad": "A",
+      "unidad_titulo": "Apoyo a las temáticas 1.1 y 1.3",
+      "tema": "A.2",
+      "titulo": "Función de distribución de probabilidad (FDP)",
+      "pildora": "ESTADÍSTICA Y PROBABILIDAD II · ANEXO",
+      "subtitulo": "Anexo A.2 · Del diagrama de árbol a la esperanza",
+      "plantilla": "C · horizontal 16:9 con tarjetas de consulta",
+      "color_materia": "#3730A3",
+      "layout": "3 columnas × 2 filas",
+      "tarjetas": [
+        {
+          "n": 1,
+          "concepto": "FDP",
+          "color": "#0F9D8A",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "p(x)=P(X=x)",
+          "definicion": "Asigna a cada valor de X su probabilidad."
+        },
+        {
+          "n": 2,
+          "concepto": "Condiciones",
+          "color": "#F27D24",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "0\\le p(x)\\le1,\\quad \\sum p(x)=1",
+          "definicion": "Cada valor entre 0 y 1; todos suman 1."
+        },
+        {
+          "n": 3,
+          "concepto": "Acumulada",
+          "color": "#7C4DFF",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "F(x)=P(X\\le x)",
+          "definicion": "Escalones: sube en cada x tanto como p(x)."
+        },
+        {
+          "n": 4,
+          "concepto": "Esperanza",
+          "color": "#2E7CF6",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "\\mu=E(X)=\\sum x\\,p(x)",
+          "definicion": "La media de Estadística I con p = f/N."
+        },
+        {
+          "n": 5,
+          "concepto": "Intervalos",
+          "color": "#DC4C46",
+          "icono": "elegir ícono lineal acorde al concepto",
+          "formula_latex": "[a,b]\\quad (a,b)",
+          "definicion": "Corchete: sí pertenece (●). Paréntesis: no (○)."
+        }
+      ],
+      "fuente": {
+        "pagina_repo": "materias/est2/anexo-02-funcion-de-distribucion-de-probabilidad.html",
+        "codigo_interno_no_visible": "EST2-A2"
+      },
+      "texto_alternativo": "Infografía de consulta: Función de distribución de probabilidad (FDP). Conceptos: FDP, Condiciones, Acumulada, Esperanza, Intervalos.",
+      "checklist": {
+        "Variantes exploradas en Superdesign y elegida la final": false,
+        "Lienzo 1920×1080 sin desborde ni scroll": false,
+        "Fondo blanco y color de la materia correcto": false,
+        "Encabezado plantilla C: ícono de la materia, píldora, título en mayúsculas y subtítulo": false,
+        "Cada tarjeta con su color 1 a 1 e ícono propio": false,
+        "Todas las tarjetas del JSON, en orden y numeradas": false,
+        "Textos idénticos al JSON": false,
+        "Fórmulas KaTeX sin errores; fracciones apiladas": false,
+        "Sin claves internas visibles": false,
+        "Pie «Autor: Pedro Nequiz · 2026»": false,
+        "Miniatura y título visibles en la galería de su materia": false,
+        "Se amplía desde la miniatura": false,
+        "El enlace ?ver=id muestra solo esa infografía, sin galería ni menú": false,
+        "PNG, PDF y Compartir funcionan": false,
+        "Revisión de contraste y accesibilidad con el plugin Design sin pendientes": false
+      }
     }
   ]
 }

@@ -472,7 +472,7 @@ def main():
         area = d["area"]; ico_m = out["icons"][ICONO_MATERIA[area]]
         unidades, actual, bloque = [], None, []
         def cerrar():
-            if bloque: unidades.append(f'<section class="pg-unit" aria-labelledby="u{actual[0]}"><h2 id="u{actual[0]}">Unidad {actual[0]} · {E(actual[1])}</h2><div class="pg-grid">{"".join(bloque)}</div></section>')
+            if bloque: unidades.append(f'<section class="pg-unit" aria-labelledby="u{actual[0]}"><h2 id="u{actual[0]}">{"Unidad " + str(actual[0]) if actual[0] != "A" else "Anexos"} · {E(actual[1])}</h2><div class="pg-grid">{"".join(bloque)}</div></section>')
         for it in d["infografias"]:
             if actual != (it["unidad"], it["unidad_titulo"]):
                 cerrar(); actual = (it["unidad"], it["unidad_titulo"]); bloque = []
