@@ -18,6 +18,11 @@
       t.classList.add('ig-wrap'); ts = 52; ig.style.setProperty('--ts', ts + 'px');
       while (t.scrollHeight > ts * 1.08 * 2 + 4 && ts > 34) { ts -= 2; ig.style.setProperty('--ts', ts + 'px'); }
     }
+    /* Ventana IDE: si el código no cabe a lo alto, baja la letra de medio en medio píxel. */
+    ig.querySelectorAll('.ig-ide').forEach(function (w) {
+      var ed = w.querySelector('.ig-ed'), f = parseFloat(getComputedStyle(w).fontSize);
+      for (var k = 0; k < 16 && ed && ed.scrollHeight > ed.clientHeight + 1; k++) { f -= 0.5; w.style.fontSize = f + 'px'; }
+    });
     ig.querySelectorAll('.ig-card').forEach(function (c) {
       var s = 1;
       function anchos() {
@@ -27,12 +32,13 @@
         });
         c.querySelectorAll('.ig-code').forEach(function (cd) {
           var p = cd.querySelector('pre'), cs = 21;
-          while (p.scrollWidth > p.clientWidth && cs > 15) { cs -= 1; cd.style.setProperty('--cs', cs + 'px'); }
+          while (p.scrollWidth > p.clientWidth && cs > 18) { cs -= 1; cd.style.setProperty('--cs', cs + 'px'); }
           if (p.scrollWidth > p.clientWidth) cd.classList.add('ig-wrap');
         });
       }
       anchos();
-      for (var k = 0; k < 9 && c.scrollHeight > c.clientHeight + 1; k++) { s -= 0.05; c.style.setProperty('--s', s.toFixed(2)); anchos(); }
+      var cn0 = c.querySelector('.ig-cn'), ancho = function () { return cn0 && cn0.scrollWidth > cn0.clientWidth + 1; };
+      for (var k = 0; k < 9 && (c.scrollHeight > c.clientHeight + 1 || ancho()); k++) { s -= 0.05; c.style.setProperty('--s', s.toFixed(2)); anchos(); }
       c.dataset.s = s;
     });
     /* Si todas las tarjetas caben a tamaño normal, crecen juntas (mismo tamaño en todas) hasta 1.3. */
@@ -46,7 +52,7 @@
           if (i.scrollWidth > fx.clientWidth - 30 || fx.scrollHeight > fx.clientHeight + 1 || i.getBoundingClientRect().height > fx.getBoundingClientRect().height + 1) ok = false;
         });
         c.querySelectorAll('.ig-code pre').forEach(function (p) { if (p.scrollWidth > p.clientWidth) ok = false; });
-        var cn = c.querySelector('.ig-cn'); if (cn && cn.getClientRects().length > 1 || cn && cn.offsetHeight > parseFloat(getComputedStyle(cn).lineHeight) * 1.5 && !c.dataset.dos) ok = false;
+        var cn = c.querySelector('.ig-cn'); if (cn && cn.scrollWidth > cn.clientWidth + 1) ok = false; if (cn && cn.getClientRects().length > 1 || cn && cn.offsetHeight > parseFloat(getComputedStyle(cn).lineHeight) * 1.5 && !c.dataset.dos) ok = false;
         var v = c.querySelector('.ig-vis'); if (v && v.getBoundingClientRect().height < 110 * (ig.getBoundingClientRect().width / 1920)) ok = false;
         return ok;
       };

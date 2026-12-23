@@ -37,7 +37,7 @@
      "t": "\\texttt{package escuela;}",
      "c": 3,
      "pos": "e",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "rect": [
@@ -96,7 +96,7 @@
      "t": "\\texttt{- nombre : String}",
      "c": 1,
      "pos": "e",
-     "s": 0.72
+     "s": 0.76
     },
     {
      "tex": [
@@ -106,7 +106,7 @@
      "t": "\\texttt{- promedio : double}",
      "c": 1,
      "pos": "e",
-     "s": 0.72
+     "s": 0.76
     },
     {
      "seg": [
@@ -130,7 +130,7 @@
      "t": "\\texttt{+ estudiar()}",
      "c": 1,
      "pos": "e",
-     "s": 0.72
+     "s": 0.76
     },
     {
      "seg": [
@@ -170,7 +170,7 @@
      "t": "\\texttt{new}",
      "c": 2,
      "pos": "c",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "tex": [
@@ -180,7 +180,7 @@
      "t": "\\texttt{new}",
      "c": 2,
      "pos": "c",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "rect": [
@@ -239,7 +239,7 @@
      "t": "\\texttt{nombre = \"Ana\"}",
      "c": 2,
      "pos": "e",
-     "s": 0.72
+     "s": 0.76
     },
     {
      "tex": [
@@ -249,7 +249,7 @@
      "t": "\\texttt{promedio = 9.1}",
      "c": 2,
      "pos": "e",
-     "s": 0.72
+     "s": 0.76
     },
     {
      "rect": [
@@ -308,7 +308,7 @@
      "t": "\\texttt{nombre = \"Luis\"}",
      "c": 2,
      "pos": "e",
-     "s": 0.72
+     "s": 0.76
     },
     {
      "tex": [
@@ -318,7 +318,7 @@
      "t": "\\texttt{promedio = 8.4}",
      "c": 2,
      "pos": "e",
-     "s": 0.72
+     "s": 0.76
     },
     {
      "tex": [
@@ -328,7 +328,7 @@
      "t": "\\text{clase = molde; objetos = galletas}",
      "c": "m",
      "pos": "e",
-     "s": 0.62
+     "s": 0.76
     },
     {
      "tex": [
@@ -338,7 +338,7 @@
      "t": "\\text{Abstracción: solo nombre y promedio importan aquí}",
      "c": 4,
      "pos": "e",
-     "s": 0.72
+     "s": 0.76
     },
     {
      "tex": [
@@ -348,7 +348,7 @@
      "t": "\\text{Encapsulamiento: atributos privados }(-)\\text{ y métodos públicos }(+)",
      "c": 5,
      "pos": "e",
-     "s": 0.72
+     "s": 0.76
     },
     {
      "tex": [
@@ -358,7 +358,7 @@
      "t": "\\text{Herencia: }\\texttt{class Estudiante extends Persona}",
      "c": 6,
      "pos": "e",
-     "s": 0.72
+     "s": 0.76
     }
    ],
    "nota": "Ejemplo: clase Alumno con dos objetos"
@@ -410,7 +410,7 @@
      "t": "\\textbf{Alumno}",
      "c": 2,
      "pos": "c",
-     "s": 0.7344
+     "s": 0.76
     },
     {
      "seg": [
@@ -434,7 +434,7 @@
      "t": "\\texttt{- nombre : String}",
      "c": 2,
      "pos": "e",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "tex": [
@@ -444,7 +444,7 @@
      "t": "\\texttt{- promedio : double}",
      "c": 2,
      "pos": "e",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "tex": [
@@ -454,7 +454,7 @@
      "t": "\\underline{\\texttt{- total : int}}",
      "c": 2,
      "pos": "e",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "seg": [
@@ -478,7 +478,7 @@
      "t": "\\texttt{+ Alumno(nombre : String)}",
      "c": 2,
      "pos": "e",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "tex": [
@@ -488,7 +488,7 @@
      "t": "\\texttt{+ getPromedio() : double}",
      "c": 2,
      "pos": "e",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "tex": [
@@ -498,7 +498,7 @@
      "t": "\\underline{\\texttt{+ getTotal() : int}}",
      "c": 2,
      "pos": "e",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "rect": [
@@ -533,7 +533,7 @@
      "t": "\\underline{\\textbf{a : Alumno}}",
      "c": 3,
      "pos": "c",
-     "s": 0.756
+     "s": 0.76
     },
     {
      "seg": [
@@ -557,7 +557,7 @@
      "t": "\\texttt{nombre = \"Ana\"}",
      "c": 3,
      "pos": "e",
-     "s": 0.7
+     "s": 0.76
     },
     {
      "tex": [
@@ -567,7 +567,7 @@
      "t": "\\texttt{promedio = 9.1}",
      "c": 3,
      "pos": "e",
-     "s": 0.7
+     "s": 0.76
     },
     {
      "lin": [
@@ -593,7 +593,7 @@
      "t": "\\text{Subrayado: static}",
      "c": 5,
      "pos": "e",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "tex": [
@@ -613,7 +613,7 @@
      "t": "\\text{cursiva: abstract}",
      "c": 5,
      "pos": "c",
-     "s": 0.62
+     "s": 0.76
     },
     {
      "tex": [
@@ -646,7 +646,7 @@
      "t": "\\text{+ public}",
      "c": 4,
      "pos": "c",
-     "s": 0.7
+     "s": 0.76
     },
     {
      "rect": [
@@ -669,7 +669,7 @@
      "t": "\\text{− private}",
      "c": 4,
      "pos": "c",
-     "s": 0.7
+     "s": 0.76
     },
     {
      "rect": [
@@ -692,7 +692,7 @@
      "t": "\\text{\\# protected}",
      "c": 4,
      "pos": "c",
-     "s": 0.7
+     "s": 0.76
     },
     {
      "rect": [
@@ -715,7 +715,7 @@
      "t": "\\text{~ paquete}",
      "c": 4,
      "pos": "c",
-     "s": 0.7
+     "s": 0.76
     }
    ],
    "nota": "Ejemplo: clase Alumno y el objeto a"
@@ -772,7 +772,7 @@
    "tipo": "ide",
    "titulo": "Cinco formas de decidir",
    "archivo": "Decisiones.java",
-   "codigo": "public class Decisiones {\n    public static void main(String[] args) {\n        int n = 7, op = 2;\n        if (n > 0) System.out.println(\"positivo\");\n        if (n >= 10) System.out.println(\"dos cifras\");\n        else System.out.println(\"una cifra\");\n        if (n > 0) {\n            if (n % 2 == 1) System.out.println(\"impar positivo\");\n        }\n        String p = (n % 2 == 0) ? \"par\" : \"impar\";\n        switch (op) {\n            case 1: System.out.println(\"Suma\"); break;\n            case 2: System.out.println(\"Resta\"); break;\n            default: System.out.println(\"Otra\");\n        }\n        System.out.println(p);\n    }\n}",
+   "codigo": "public class Decisiones {\n    public static void main(String[] args) {\n        int n = 7, op = 2;\n        if (n > 0) System.out.println(\"positivo\");\n        if (n >= 10) System.out.println(\"dos cifras\");\n        else System.out.println(\"una cifra\");\n        if (n > 0) {\n            if (n % 2 == 1) System.out.println(\"y es impar\");\n        }\n        String p = (n % 2 == 0) ? \"par\" : \"impar\";\n        switch (op) {\n            case 1: System.out.println(\"Suma\"); break;\n            case 2: System.out.println(\"Resta\"); break;\n            default: System.out.println(\"Otra\");\n        }\n        System.out.println(p);\n    }\n}",
    "marca": {
     "4": 1,
     "5": 2,
@@ -780,19 +780,19 @@
     "10": 4,
     "11": 5
    },
-   "consola": "positivo\nuna cifra\nimpar positivo\nResta\nimpar",
+   "consola": "positivo\nuna cifra\ny es impar\nResta\nimpar",
    "nota": "Ejemplo: n = 7, opción 2"
   },
   "CIB2-U2-02": {
    "tipo": "ide",
    "titulo": "Atrapar el error sin detener el programa",
    "archivo": "Edad.java",
-   "codigo": "import java.util.Scanner;\n\npublic class Edad {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        try {\n            System.out.print(\"Edad: \");\n            int edad = Integer.parseInt(sc.nextLine());\n            if (edad < 0)\n                throw new IllegalArgumentException(\"Negativa\");\n            System.out.println(\"Tienes \" + edad);\n        } catch (NumberFormatException e) {\n            System.out.println(\"Escribe solo números\");\n        } catch (IllegalArgumentException e) {\n            System.out.println(e.getMessage());\n        } finally {\n            System.out.println(\"Fin\");\n        }\n    }\n}",
+   "codigo": "import java.util.Scanner;\npublic class Edad {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        try {\n            System.out.print(\"Edad: \");\n            int edad = Integer.parseInt(sc.nextLine());\n            if (edad < 0)\n                throw new IllegalArgumentException(\"Negativa\");\n            System.out.println(\"Tienes \" + edad);\n        } catch (NumberFormatException e) {\n            System.out.println(\"Escribe solo números\");\n        } catch (IllegalArgumentException e) {\n            System.out.println(e.getMessage());\n        } finally {\n            System.out.println(\"Fin\");\n        }\n    }\n}",
    "marca": {
-    "8": 1,
-    "12": 2,
-    "16": 3,
-    "10": 4
+    "7": 1,
+    "11": 2,
+    "15": 3,
+    "9": 4
    },
    "consola": "Edad: «quince»\nEscribe solo números\nFin",
    "nota": "Ejemplo: se teclea «quince» en lugar de un número"
@@ -1241,7 +1241,7 @@
      "t": "\\text{columna c}",
      "c": 2,
      "pos": "c",
-     "s": 0.65
+     "s": 0.76
     },
     {
      "tex": [
@@ -1251,7 +1251,7 @@
      "t": "\\text{fila }f",
      "c": 2,
      "pos": "c",
-     "s": 0.65
+     "s": 0.76
     },
     {
      "seg": [
@@ -1305,7 +1305,7 @@
      "t": "\\texttt{m.length = 3}",
      "c": 3,
      "pos": "c",
-     "s": 0.62
+     "s": 0.76
     },
     {
      "seg": [
@@ -1345,7 +1345,7 @@
      "t": "\\texttt{m[f].length = 4}",
      "c": 3,
      "pos": "c",
-     "s": 0.65
+     "s": 0.76
     },
     {
      "tex": [
@@ -1375,7 +1375,7 @@
      "t": "\\text{Recorrido: un ciclo para filas y otro para columnas}",
      "c": 4,
      "pos": "c",
-     "s": 0.66
+     "s": 0.76
     }
    ],
    "nota": "Ejemplo: valores de muestra"
@@ -1414,15 +1414,15 @@
    "tipo": "ide",
    "titulo": "Todo junto: notas con validación",
    "archivo": "Promedios.java",
-   "codigo": "import java.util.*;\npublic class Promedios {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        ArrayList<Double> notas = new ArrayList<>();\n        for (int i = 1; i <= 3; i++) {\n            System.out.print(\"Nota \" + i + \": \");\n            try {\n                notas.add(Double.parseDouble(sc.next()));\n            } catch (NumberFormatException e) {\n                System.out.println(\"No es número\"); i--;\n            }\n        }\n        double s = 0;\n        for (double n : notas) s += n;\n        System.out.println(s / 3 >= 6 ? \"Aprobado\" : \"Reprobado\");\n    }\n}",
+   "codigo": "import java.util.*;\npublic class Promedios {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        ArrayList<Double> notas = new ArrayList<>();\n        for (int i = 1; i <= 2; i++) {\n            System.out.print(\"Nota \" + i + \": \");\n            try {\n                notas.add(Double.parseDouble(sc.next()));\n            } catch (NumberFormatException e) {\n                System.out.println(\"No es número\"); i--;\n            }\n        }\n        double s = 0; for (double n : notas) s += n;\n        System.out.println(s / 2 >= 6\n                ? \"Aprobado\" : \"Reprobado\");\n    }\n}",
    "marca": {
-    "16": 1,
+    "15": 1,
     "6": 2,
     "8": 3,
     "5": 4
    },
-   "consola": "Nota 1: «8»\nNota 2: «diez»\nNo es número\nNota 2: «10»\nNota 3: «7»\nAprobado",
-   "nota": "Ejemplo: tres calificaciones, una mal tecleada"
+   "consola": "Nota 1: «8»\nNota 2: «diez»\nNo es número\nNota 2: «10»\nAprobado",
+   "nota": "Ejemplo: dos calificaciones, una mal tecleada"
   },
   "CIB2-U3-01": {
    "titulo": "Jerarquía: de Object a Estudiante",
@@ -1471,7 +1471,7 @@
      "t": "\\textbf{Object}",
      "c": 5,
      "pos": "c",
-     "s": 0.7128000000000001
+     "s": 0.76
     },
     {
      "seg": [
@@ -1495,7 +1495,7 @@
      "t": "\\texttt{+ toString()}",
      "c": 5,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "tex": [
@@ -1505,7 +1505,7 @@
      "t": "\\texttt{+ equals()}",
      "c": 5,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "rect": [
@@ -1540,7 +1540,7 @@
      "t": "\\textbf{Persona}",
      "c": 1,
      "pos": "c",
-     "s": 0.7128000000000001
+     "s": 0.76
     },
     {
      "seg": [
@@ -1564,7 +1564,7 @@
      "t": "\\texttt{\\# nombre : String}",
      "c": 1,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "seg": [
@@ -1588,7 +1588,7 @@
      "t": "\\texttt{+ Persona(nombre)}",
      "c": 1,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "rect": [
@@ -1623,7 +1623,7 @@
      "t": "\\textbf{Estudiante}",
      "c": 1,
      "pos": "c",
-     "s": 0.7128000000000001
+     "s": 0.76
     },
     {
      "seg": [
@@ -1647,7 +1647,7 @@
      "t": "\\texttt{- matricula : int}",
      "c": 1,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "seg": [
@@ -1671,7 +1671,7 @@
      "t": "\\texttt{+ Estudiante(nombre, m)}",
      "c": 1,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "rect": [
@@ -1706,7 +1706,7 @@
      "t": "\\textbf{Profesor}",
      "c": 1,
      "pos": "c",
-     "s": 0.7128000000000001
+     "s": 0.76
     },
     {
      "seg": [
@@ -1730,7 +1730,7 @@
      "t": "\\texttt{- materia : String}",
      "c": 1,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "seg": [
@@ -1844,7 +1844,7 @@
      "t": "\\texttt{extends}\\ \\text{«es un»}",
      "c": 2,
      "pos": "c",
-     "s": 0.6
+     "s": 0.76
     },
     {
      "tex": [
@@ -1854,7 +1854,7 @@
      "t": "\\texttt{super(nombre);}",
      "c": 3,
      "pos": "c",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "tex": [
@@ -1864,7 +1864,7 @@
      "t": "\\text{Envolventes: }\\texttt{Integer, Double, Boolean}\\text{ también son objetos}",
      "c": 6,
      "pos": "c",
-     "s": 0.66
+     "s": 0.76
     }
    ],
    "nota": "Ejemplo: Persona, Estudiante y Profesor"
@@ -1916,7 +1916,7 @@
      "t": "\\textbf{Figura}",
      "c": 1,
      "pos": "c",
-     "s": 0.7344
+     "s": 0.76
     },
     {
      "seg": [
@@ -1940,7 +1940,7 @@
      "t": "\\texttt{+ getArea() : double}",
      "c": 1,
      "pos": "e",
-     "s": 0.68
+     "s": 0.76
     },
     {
      "rect": [
@@ -1975,7 +1975,7 @@
      "t": "\\textbf{Círculo}",
      "c": 4,
      "pos": "c",
-     "s": 0.7128000000000001
+     "s": 0.76
     },
     {
      "seg": [
@@ -1999,7 +1999,7 @@
      "t": "\\texttt{- r = 1}",
      "c": 4,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "seg": [
@@ -2023,7 +2023,7 @@
      "t": "\\textcolor{#B4531B}{\\texttt{@Override}}\\ \\texttt{getArea()}",
      "c": 4,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "rect": [
@@ -2058,7 +2058,7 @@
      "t": "\\textbf{Rectángulo}",
      "c": 4,
      "pos": "c",
-     "s": 0.7128000000000001
+     "s": 0.76
     },
     {
      "seg": [
@@ -2082,7 +2082,7 @@
      "t": "\\texttt{- b = 2, h = 3}",
      "c": 4,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "seg": [
@@ -2106,7 +2106,7 @@
      "t": "\\textcolor{#B4531B}{\\texttt{@Override}}\\ \\texttt{getArea()}",
      "c": 4,
      "pos": "e",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "lin": [
@@ -2219,7 +2219,7 @@
      "t": "\\texttt{for (Figura f : figuras) f.getArea();}",
      "c": 5,
      "pos": "c",
-     "s": 0.75
+     "s": 0.76
     },
     {
      "tex": [
@@ -2229,7 +2229,7 @@
      "t": "\\text{Un mismo mensaje; responde la clase real del objeto}",
      "c": 3,
      "pos": "c",
-     "s": 0.66
+     "s": 0.76
     },
     {
      "tex": [
@@ -2239,7 +2239,7 @@
      "t": "\\text{Enlace dinámico: se decide al ejecutar}",
      "c": 3,
      "pos": "c",
-     "s": 0.6
+     "s": 0.76
     }
    ]
   },
@@ -2247,15 +2247,15 @@
    "tipo": "ide",
    "titulo": "Clase abstracta, interfaz y super",
    "archivo": "Main.java",
-   "codigo": "abstract class Figura {\n    abstract double getArea();\n    void mover() { System.out.println(\"Figura se mueve\"); }\n}\ninterface Imprimible { void imprimir(); }\n\nclass Circulo extends Figura implements Imprimible {\n    double r = 1;\n    double getArea() { return Math.PI * r * r; }\n    void mover() { super.mover(); System.out.println(\"Círculo rueda\"); }\n    public void imprimir() { System.out.printf(\"Área: %.2f%n\", getArea()); }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Circulo c = new Circulo();\n        c.mover(); c.imprimir();\n    }\n}",
+   "codigo": "abstract class Figura {\n    abstract double getArea();\n    void mover() { System.out.println(\"Figura se mueve\"); }\n}\ninterface Imprimible { void imprimir(); }\nclass Circulo extends Figura implements Imprimible {\n    double r = 1;\n    double getArea() { return Math.PI * r * r; }\n    void mover() { super.mover(); System.out.println(\"Rueda\"); }\n    public void imprimir() {\n        System.out.printf(\"Área: %.2f%n\", getArea());\n    }\n}\npublic class Main {\n    public static void main(String[] args) {\n        Circulo c = new Circulo();\n        c.mover(); c.imprimir();\n    }\n}",
    "marca": {
     "2": 1,
     "1": 2,
     "5": 3,
-    "7": 4,
-    "10": 5
+    "6": 4,
+    "9": 5
    },
-   "consola": "Figura se mueve\nCírculo rueda\nÁrea: 3.14",
+   "consola": "Figura se mueve\nRueda\nÁrea: 3.14",
    "nota": "Ejemplo: círculo de radio 1"
   },
   "CIB2-U3-04": {
@@ -2305,7 +2305,7 @@
      "t": "\\textbf{Vehículo}",
      "c": 1,
      "pos": "c",
-     "s": 0.6696000000000001
+     "s": 0.76
     },
     {
      "seg": [
@@ -2329,7 +2329,7 @@
      "t": "\\texttt{\\# velocidad : int}",
      "c": 1,
      "pos": "e",
-     "s": 0.62
+     "s": 0.76
     },
     {
      "seg": [
@@ -2353,7 +2353,7 @@
      "t": "\\texttt{+ mover()}",
      "c": 1,
      "pos": "e",
-     "s": 0.62
+     "s": 0.76
     },
     {
      "tex": [
@@ -2363,7 +2363,7 @@
      "t": "\\texttt{+ mover(km : int)}",
      "c": 1,
      "pos": "e",
-     "s": 0.62
+     "s": 0.76
     },
     {
      "rect": [
@@ -2398,7 +2398,7 @@
      "t": "\\textbf{Terrestre}",
      "c": 2,
      "pos": "c",
-     "s": 0.6696000000000001
+     "s": 0.76
     },
     {
      "seg": [
@@ -2422,7 +2422,7 @@
      "t": "\\texttt{- ruedas : int}",
      "c": 2,
      "pos": "e",
-     "s": 0.62
+     "s": 0.76
     },
     {
      "rect": [
@@ -2457,7 +2457,7 @@
      "t": "\\textbf{Acuático}",
      "c": 2,
      "pos": "c",
-     "s": 0.6696000000000001
+     "s": 0.76
     },
     {
      "seg": [
@@ -2481,7 +2481,7 @@
      "t": "\\texttt{- eslora : double}",
      "c": 2,
      "pos": "e",
-     "s": 0.62
+     "s": 0.76
     },
     {
      "rect": [
@@ -2516,7 +2516,7 @@
      "t": "\\textbf{Auto}",
      "c": 2,
      "pos": "c",
-     "s": 0.6696000000000001
+     "s": 0.76
     },
     {
      "seg": [
@@ -2540,7 +2540,7 @@
      "t": "\\texttt{+ mover()}",
      "c": 2,
      "pos": "e",
-     "s": 0.62
+     "s": 0.76
     },
     {
      "rect": [
@@ -2575,7 +2575,7 @@
      "t": "\\textbf{Bicicleta}",
      "c": 2,
      "pos": "c",
-     "s": 0.6696000000000001
+     "s": 0.76
     },
     {
      "lin": [
@@ -2740,7 +2740,7 @@
      "t": "\\begin{array}{c}\\text{lo común}\\\\\\text{sube}\\end{array}",
      "c": 1,
      "pos": "c",
-     "s": 0.58
+     "s": 0.76
     },
     {
      "seg": [
@@ -2765,7 +2765,7 @@
      "t": "\\begin{array}{c}\\text{lo particular}\\\\\\text{baja}\\end{array}",
      "c": 2,
      "pos": "c",
-     "s": 0.58
+     "s": 0.76
     },
     {
      "tex": [
@@ -2775,7 +2775,7 @@
      "t": "\\text{Sobrecarga: }\\texttt{mover()},\\ \\texttt{mover(int)}\\text{ (al compilar)}",
      "c": 3,
      "pos": "e",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "tex": [
@@ -2785,7 +2785,7 @@
      "t": "\\text{Sobrescritura: }\\texttt{Auto.mover()}\\text{ (al ejecutar)}",
      "c": 4,
      "pos": "e",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "tex": [
@@ -2795,7 +2795,7 @@
      "t": "\\texttt{auto instanceof Vehiculo}\\ \\to\\ \\texttt{true}",
      "c": 5,
      "pos": "e",
-     "s": 0.64
+     "s": 0.76
     }
    ],
    "nota": "Ejemplo: vehículos"
@@ -3382,7 +3382,7 @@
      "t": "\\text{\\texttt{Object}}",
      "c": "m",
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3405,7 +3405,7 @@
      "t": "\\text{\\texttt{Component}}",
      "c": 2,
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3428,7 +3428,7 @@
      "t": "\\text{\\texttt{Container}}",
      "c": 3,
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3451,7 +3451,7 @@
      "t": "\\text{\\texttt{Window}}",
      "c": 1,
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3474,7 +3474,7 @@
      "t": "\\text{\\texttt{JComponent}}",
      "c": 4,
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3497,7 +3497,7 @@
      "t": "\\text{\\texttt{Frame}}",
      "c": 1,
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3520,7 +3520,7 @@
      "t": "\\text{\\texttt{AbstractButton}}",
      "c": 5,
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3543,7 +3543,7 @@
      "t": "\\text{\\texttt{JLabel}}",
      "c": "n",
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3566,7 +3566,7 @@
      "t": "\\text{\\texttt{JPanel}}",
      "c": "n",
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3589,7 +3589,7 @@
      "t": "\\text{\\texttt{JFrame}}",
      "c": "n",
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3612,7 +3612,7 @@
      "t": "\\text{\\texttt{JButton}}",
      "c": "n",
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3635,7 +3635,7 @@
      "t": "\\text{\\texttt{JToggleButton}}",
      "c": "n",
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3658,7 +3658,7 @@
      "t": "\\text{\\texttt{JCheckBox}}",
      "c": "n",
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3681,7 +3681,7 @@
      "t": "\\text{\\texttt{JRadioButton}}",
      "c": "n",
      "pos": "c",
-     "s": 0.64
+     "s": 0.76
     },
     {
      "rect": [
@@ -3704,7 +3704,7 @@
      "t": "\\text{AWT (java.awt)}",
      "c": 1,
      "pos": "c",
-     "s": 0.62
+     "s": 0.76
     },
     {
      "rect": [
@@ -3727,7 +3727,7 @@
      "t": "\\text{Swing (javax.swing)}",
      "c": "n",
      "pos": "c",
-     "s": 0.62
+     "s": 0.76
     }
    ],
    "nota": "Selección de clases; el AWT está en la parte alta del árbol"

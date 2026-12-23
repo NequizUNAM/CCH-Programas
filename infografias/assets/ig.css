@@ -67,7 +67,7 @@ html,body{margin:0;background:#FFFFFF;color:var(--ink);font-family:var(--sans)}
   padding:4px 16px;overflow:hidden;flex:none;color:var(--navy)}
 .ig-fxi{font-size:calc(var(--fs,34px)*var(--s));white-space:nowrap;width:max-content;max-width:none;margin:0 auto}
 .ig-fx .katex-display{margin:.25em 0}
-.ig-code{width:100%;background:#1E293B;border-radius:14px;overflow:hidden;flex:none;text-align:left}
+.ig-code{width:100%;background:#1E293B;border-radius:14px;overflow:hidden;overflow:clip;flex:none;text-align:left}
 .ig-bar{display:flex;gap:8px;padding:10px 14px;background:#0F172A}
 .ig-bar i{width:12px;height:12px;border-radius:50%;background:#EF4444}
 .ig-bar i:nth-child(2){background:#F59E0B}.ig-bar i:nth-child(3){background:#22C55E}
@@ -139,7 +139,7 @@ body.solo .vw-nav,body.solo .vw-x{display:none}
 .ig-n3 .ig-card:has(.ig-vis)>.ig-def,.ig-n4 .ig-card:has(.ig-vis)>.ig-def{grid-row:3}
 .ig-n3 .ig-vis,.ig-n4 .ig-vis{grid-row:1/-1!important;align-self:center}
 .ig-title.ig-wrap{white-space:normal;text-wrap:balance}
-.ig-code.ig-wrap pre{white-space:pre-wrap;word-break:break-all}
+.ig-code.ig-wrap pre{white-space:pre-wrap;overflow-wrap:anywhere}
 
 /* ---------- Gráfica central (v2): tarjetas a los lados y figura exacta al centro ---------- */
 .ig-body.ig-cg{grid-template-columns:450px minmax(0,1fr) 450px;grid-template-rows:minmax(0,1fr);gap:28px}
@@ -151,6 +151,7 @@ body.solo .vw-nav,body.solo .vw-x{display:none}
 .ig-plot>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .ig-gl{position:absolute;white-space:nowrap;line-height:1;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 4px #fff}
 .ig-gl .katex{font-size:1em}
+.ig-gl.ig-gf{background:color-mix(in srgb,currentColor 8%,#fff);border:1.5px solid color-mix(in srgb,currentColor 40%,#fff);border-radius:.35em;padding:.14em .34em;text-shadow:none}
 .ig-p-c{transform:translate(-50%,-50%)}
 .ig-p-n{transform:translate(-50%,calc(-100% - .45em))}
 .ig-p-s{transform:translate(-50%,.45em)}
