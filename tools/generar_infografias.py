@@ -377,7 +377,9 @@ def figura(it, g, texi):
     cols = [color_ev(t["color"]) for t in it["tarjetas"]]
     svg, labs = graficas.dibujar(g, [oscuro(c, 3.2) for c in cols])
     svg = svg.replace("CLIPID", f'cl-{it["id"]}').replace("MKID", f'mk-{it["id"]}')
-    et = "".join(f'<span class="ig-gl ig-p-{p if p in POS else "c"}" style="left:{x:.2f}%;top:{y:.2f}%;color:{c};font-size:{s:g}em">{texi[t]}</span>'
+    # Fórmulas resaltadas: toda etiqueta con «=» (salvo código) va en recuadro de su color y a 0.85 em o más.
+    def gf(t): return "=" in t and "texttt" not in t
+    et = "".join(f'<span class="ig-gl ig-p-{p if p in POS else "c"}{" ig-gf" if gf(t) else ""}" style="left:{x:.2f}%;top:{y:.2f}%;color:{c};font-size:{max(s, 0.85) if gf(t) else s:g}em">{texi[t]}</span>'
                  for x, y, t, p, c, s in labs)
     return (f'<figure class="ig-graf"><h3 class="ig-gt">{E(g["titulo"])}</h3><div class="ig-gw"><div class="ig-plot">{svg}{et}</div></div>'
             + (f'<figcaption class="ig-gn">{E(g["nota"])}</figcaption>' if g.get("nota") else "") + "</figure>")
@@ -472,7 +474,7 @@ def main():
         area = d["area"]; ico_m = out["icons"][ICONO_MATERIA[area]]
         unidades, actual, bloque = [], None, []
         def cerrar():
-            if bloque: unidades.append(f'<section class="pg-unit" aria-labelledby="u{actual[0]}"><h2 id="u{actual[0]}">Unidad {actual[0]} · {E(actual[1])}</h2><div class="pg-grid">{"".join(bloque)}</div></section>')
+            if bloque: unidades.append(f'<section class="pg-unit" aria-labelledby="u{actual[0]}"><h2 id="u{actual[0]}">{"Unidad " + str(actual[0]) if actual[0] != "A" else "Anexos"} · {E(actual[1])}</h2><div class="pg-grid">{"".join(bloque)}</div></section>')
         for it in d["infografias"]:
             if actual != (it["unidad"], it["unidad_titulo"]):
                 cerrar(); actual = (it["unidad"], it["unidad_titulo"]); bloque = []

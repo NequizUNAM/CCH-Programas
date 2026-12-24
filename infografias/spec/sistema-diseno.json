@@ -152,7 +152,7 @@
         "codigo": "JetBrains Mono"
       },
       "pie": "misma línea de texto, con filete dorado arriba",
-      "grafica_central": "Las 199 infografías (Estadística, Matemáticas y Cibernética; pedido por Pedro Nequiz, 2026-12-21 y 22): cada infografía lleva al centro una gráfica del tema entre dos columnas de tarjetas. Se describe en spec/graficas-{asig}.json y la dibuja tools/graficas.py (plano cartesiano, figuras, tablas, compuertas lógicas, diagramas de flujo y UML) como SVG con etiquetas KaTeX. Los datos o funciones de ejemplo se marcan con la nota «Ejemplo: …» bajo la gráfica.",
+      "grafica_central": "Las 204 infografías (Estadística, Matemáticas y Cibernética, con los anexos de Estadística II y de Cibernética I y II; pedido por Pedro Nequiz, 2026-12-21 y 22): cada infografía lleva al centro una gráfica del tema entre dos columnas de tarjetas. Se describe en spec/graficas-{asig}.json y la dibuja tools/graficas.py (plano cartesiano, figuras, tablas, compuertas lógicas, diagramas de flujo y UML) como SVG con etiquetas KaTeX. Los datos o funciones de ejemplo se marcan con la nota «Ejemplo: …» bajo la gráfica.",
       "grafica_ide": {
         "cuando": "Estándar de Cibernética (2026-12-21, pedido por Pedro Nequiz): si el tema trata de código, la gráfica central es una ventana tipo IDE; los demás temas usan diagramas con el mismo estilo.",
         "spec": "{\"tipo\": \"ide\", \"titulo\", \"archivo\", \"otros\": [pestañas extra], \"codigo\", \"marca\": {\"n° de línea\": n° de tarjeta}, \"consola\", \"vista\", \"nota\"}",
@@ -162,6 +162,11 @@
         "consola": "panel CONSOLA debajo del editor; lo que teclea el usuario va entre «» en el spec y se muestra en azul negrita",
         "vista": "ventana Swing simulada para temas de interfaz gráfica: menú opcional con un menú abierto, filas de etiquetas, campos, botones, casillas, botones de opción y áreas de texto",
         "tamano": "la letra se ajusta al espacio con unidades de contenedor (máximo 23 px) para que nunca se corte ni desborde"
+      },
+      "legibilidad": {
+        "piso": "Pedido por Pedro Nequiz (2026-12-23): texto grande. Etiquetas de gráfica a 20 px o más en la vista de 1920 px (escala s ≥ 0.76); código en tarjetas a 18 px (si no cabe a lo ancho se parte en líneas en vez de achicarse); ventana IDE alrededor de 18 px o más, partiendo o acortando líneas largas del ejemplo.",
+        "formulas_resaltadas": "Toda etiqueta de gráfica que contiene «=» (salvo código) va en un recuadro con fondo y borde de su color y a 0.85 em o más (clase ig-gf), para que la fórmula o el valor clave destaque sobre la gráfica.",
+        "ajuste": "assets/ig.js reduce una tarjeta si su título no cabe a lo ancho, y baja la letra de la ventana IDE si el código no cabe a lo alto; ningún texto se recorta."
       }
     }
   },
