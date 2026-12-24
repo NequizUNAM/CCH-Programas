@@ -19,7 +19,9 @@
     var k = ++N, id = cfg.id || ('f23-' + k), items = cfg.items || [], porId = {};
     items.forEach(function (it) { porId[it.id] = it; });
     var fig = document.createElement('figure');
-    fig.className = 'f23'; fig.id = id; fig.setAttribute('data-modo', '2d');
+    /* id único en el documento (verificación 129): si ya lo usa otro elemento, como la sección que contiene la figura, se agrega «-fig».
+       La clave de la figura en FIL.figs sigue siendo cfg.id. */
+    fig.className = 'f23'; fig.id = document.getElementById(id) ? id + '-fig' : id; fig.setAttribute('data-modo', '2d');
     fig.innerHTML =
       '<div class="f23__cab"><h4 class="f23__tit">' + (cfg.titulo || 'Figura') + '</h4>' +
       '<div class="f23__modo" role="group" aria-label="Tipo de vista de la figura">' +

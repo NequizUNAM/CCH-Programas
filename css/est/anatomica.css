@@ -1,3 +1,4 @@
+/* V-130 (D11): texto de color y fondos con texto blanco llevados a 4.6:1 o más (mismo matiz, menos luminosidad; rojo de resultados #C62828). --ct es el tono de texto del acento --c (js/views/util.js): bordes, muestras y figuras siguen con --c. */
 /* REGLA «Fórmula anatómica» (checklist.json, verificación 93). Colores fijos por elemento; el rojo queda para resultados. */
 .an-b{--ac:#334155}.an-C{--ac:#0f172a}.an-n{--ac:#1c7ed6}.an-x{--ac:#e8590c}.an-p{--ac:#2f9e44}.an-q{--ac:#7048e8}.an-nx{--ac:#0c8599}
 .anat{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 4px 10px rgba(15,23,42,.06);padding:1rem 1.1rem;margin:1rem 0}
@@ -29,7 +30,7 @@
 .anat-sus input{width:6.5rem}
 .as-st{display:flex;gap:.6rem;align-items:flex-start;border-radius:12px;padding:.5rem .7rem;margin-top:.5rem;border:1px solid #e2e8f0;background:#fff}
 .as-st[data-k="d"]{background:#e7f1fb;border-color:#b9d5f1}.as-st[data-k="f"]{background:#efeafc;border-color:#d3c8f6}.as-st[data-k="c"]{background:#fff4e0;border-color:#fbd49c}.as-st[data-k="r"]{background:#fdeaea;border-color:#f5b8b8;border-left:5px solid #e03131}
-.as-st[data-k="r"] .as-m .katex>.katex-html>.base:last-child,.as-st[data-k="r"] .as-m{color:#e03131}
+.as-st[data-k="r"] .as-m .katex>.katex-html>.base:last-child,.as-st[data-k="r"] .as-m{color:#C62828}
 .as-n{flex:0 0 1.7rem;height:1.7rem;border-radius:50%;background:#0f172a;color:#fff;display:grid;place-items:center;font-weight:800;font-size:.85rem}
 .as-st>div{min-width:0;flex:1}
 .as-m{overflow-x:auto;overflow-y:hidden;position:relative}
@@ -65,7 +66,7 @@
 .px-cams button{border:2px solid #e2e8f0;background:#fff;border-radius:10px;padding:.15rem .45rem;font:700 .85rem 'Courier New',monospace;letter-spacing:.06em}
 .px-cams button.on{border-color:#e8590c;background:#fff4e0}
 .px-cams button:focus-visible{outline:3px solid #f08c00;outline-offset:2px}
-.px-cams .e{color:#2f9e44}.px-cams .f{color:#7048e8}
+.px-cams .e{color:#247834}.px-cams .f{color:#7048e8}
 .px-paso{border-radius:12px;padding:.55rem .75rem;margin-top:.5rem;border:1px solid #e2e8f0}
 .px-paso[data-k="f"]{background:#efeafc;border-color:#d3c8f6}.px-paso[data-k="c"]{background:#fff4e0;border-color:#fbd49c}.px-paso[data-k="v"]{background:#e6f6ea;border-color:#b4e1bf}
 .px-paso .katex-display{overflow-x:auto;overflow-y:hidden;padding:.2rem 0}
@@ -73,8 +74,8 @@
 .px-paso .an-C .fbox,.px-det-f .an-C .fbox{border-color:var(--ac)}
 .px-tw{overflow-x:auto;position:relative;margin-top:.4rem}
 .px-tab{min-width:480px}
-.px-tab td.px-r{color:#e03131;font-weight:700}
-.px-tab tr.px-sum td{background:#fdeaea;color:#e03131;font-weight:800}
+.px-tab td.px-r{color:#C62828;font-weight:700}
+.px-tab tr.px-sum td{background:#fdeaea;color:#C62828;font-weight:800}
 .px-bars{width:100%;max-width:440px;height:auto;display:block;margin:.5rem auto 0}
 .px-bt{font:700 12px 'Segoe UI',Roboto,Arial,sans-serif}
 .px-crece{transform-box:fill-box;transform-origin:bottom;animation:pxUp .5s ease-out both;animation-delay:var(--d,0s)}

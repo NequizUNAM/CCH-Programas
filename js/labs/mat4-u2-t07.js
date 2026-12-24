@@ -49,6 +49,8 @@
   }
 
   /* ---------- EJ: despeja y ---------- */
+  /* o.w es el parámetro k (circunferencia) o b (elipse); la ventana de la gráfica va en o.vent (2026-12-24, verificación 129:
+     antes se guardaba en o.w y los pasos mostraban «(y − NaN)²»). */
   function cono(v) {
     var t = v.tipo, u = X.num(v.u), w = X.num(v.w), r = X.num(v.r), o = { tipo: t, u: u, w: w, r: r };
     if (t === 'c') {
@@ -58,17 +60,17 @@
       o.sup = function (x) { return w + Math.sqrt(r * r - (x - u) * (x - u)); }; o.inf = function (x) { return w - Math.sqrt(r * r - (x - u) * (x - u)); };
       o.ky = w === 0 ? '' : vt(w) + ' '; o.dom = [u - r, u + r]; o.domTex = '[' + vt(u - r) + ',\\ ' + vt(u + r) + ']';
       o.rs = '[' + vt(w) + ',\\ ' + vt(w + r) + ']'; o.ri = '[' + vt(w - r) + ',\\ ' + vt(w) + ']'; o.xs = u + r / 2;
-      o.w = { x0: u - r - 1.5, x1: u + r + 1.5, y0: w - r - 1.2, y1: w + r + 1.2 };
+      o.vent = { x0: u - r - 1.5, x1: u + r + 1.5, y0: w - r - 1.2, y1: w + r + 1.2 };
     } else if (t === 'e') {
       o.eq = '\\dfrac{x^2}{' + vt(u * u) + '} + \\dfrac{y^2}{' + vt(w * w) + '} = 1'; o.rad = vt(u * u) + ' - x^2';
       o.sup = function (x) { return w / u * Math.sqrt(u * u - x * x); }; o.inf = function (x) { return -w / u * Math.sqrt(u * u - x * x); };
       o.dom = [-u, u]; o.domTex = '[-' + vt(u) + ',\\ ' + vt(u) + ']'; o.rs = '[0,\\ ' + vt(w) + ']'; o.ri = '[-' + vt(w) + ',\\ 0]'; o.xs = u / 2;
-      o.w = { x0: -u - 1.2, x1: u + 1.2, y0: -w - 1.2, y1: w + 1.2 };
+      o.vent = { x0: -u - 1.2, x1: u + 1.2, y0: -w - 1.2, y1: w + 1.2 };
     } else {
       o.eq = 'y^2 = ' + vt(4 * u) + 'x'; o.rad = vt(4 * u) + 'x';
       o.sup = function (x) { return Math.sqrt(4 * u * x); }; o.inf = function (x) { return -Math.sqrt(4 * u * x); };
       var L = Math.max(6, 3 * Math.abs(u)); o.dom = u > 0 ? [0, L + 2] : [-L - 2, 0]; o.domTex = u > 0 ? '[0,\\ \\infty)' : '(-\\infty,\\ 0]'; o.rs = '[0,\\ \\infty)'; o.ri = '(-\\infty,\\ 0]'; o.xs = u > 0 ? L / 2 : -L / 2;
-      var Y = Math.sqrt(4 * Math.abs(u) * L) + 1; o.w = u > 0 ? { x0: -1.5, x1: L + 1, y0: -Y, y1: Y } : { x0: -L - 1, x1: 1.5, y0: -Y, y1: Y };
+      var Y = Math.sqrt(4 * Math.abs(u) * L) + 1; o.vent = u > 0 ? { x0: -1.5, x1: L + 1, y0: -Y, y1: Y } : { x0: -L - 1, x1: 1.5, y0: -Y, y1: Y };
     }
     return o;
   }
@@ -103,7 +105,7 @@
         return st;
       },
       dibujar: function (o, i, rz) {
-        var Cc = X.cart($('svg.mx-fig', rz), Object.assign({ W: 640, H: 320, eq: true, step: 1, ystep: 1, lstep: 2, lystep: 2 }, o.w)); X.recorta(Cc);
+        var Cc = X.cart($('svg.mx-fig', rz), Object.assign({ W: 640, H: 320, eq: true, step: 1, ystep: 1, lstep: 2, lystep: 2 }, o.vent)); X.recorta(Cc);
         var todo = i < 0, a = Math.max(o.dom[0], Cc.o.x0), b = Math.min(o.dom[1], Cc.o.x1);
         if (!todo && i < 3) { Cc.plot(o.sup, { from: a, to: b, col: '#94a3b8', n: 400 }); Cc.plot(o.inf, { from: a, to: b, col: '#94a3b8', n: 400 }); }
         if (todo || i >= 2) { Cc.plot(o.sup, { from: a, to: b, col: COL.x, n: 400, anim: i === 2 }); }

@@ -63,12 +63,45 @@
     return '<span class="badge mx-value-badge mx-value-badge--angle" aria-label="Ángulo A: ' + valor + ' grados">' + valor + '°</span>';
   }
 
+  /* Modal «¿Cómo se calcula el ángulo A?» (2026-12-24, verificación 129): el botón del resumen lo abría, pero el modal
+     no existía y Bootstrap fallaba al pulsarlo. Se crea una vez y se llena con el ejemplo en curso al abrirse. */
+  var razActual = null;
+  function modalAngulo() {
+    var id = 'modal-calculo-angulo-a', m = document.getElementById(id);
+    if (m) return m;
+    m = document.createElement('div'); m.className = 'modal fade'; m.id = id; m.tabIndex = -1;
+    m.setAttribute('aria-labelledby', id + '-t'); m.setAttribute('aria-hidden', 'true');
+    m.innerHTML = '<div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content"><div class="modal-header">' +
+      '<h2 class="modal-title fs-5" id="' + id + '-t">¿Cómo se calcula el ángulo A?</h2>' +
+      '<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"></div></div></div>';
+    document.body.appendChild(m);
+    m.addEventListener('show.bs.modal', function () { var cu = m.querySelector('.modal-body'); cu.innerHTML = explicaAngulo(razActual); Util.tex(cu); });
+    return m;
+  }
+  function explicaAngulo(o) {
+    if (!o) return '<p class="mb-0">Escribe los dos catetos y pulsa «Calcular».</p>';
+    var fr = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; }, a = f(o.a), b = f(o.b);
+    var vis = function (r, h) { return X.paso(r, h).replace('class="paso"', 'class="paso visible"'); };
+    /* «=» si el valor mostrado es exacto y «≈» si se redondeó (como en AUD-025) */
+    var eq = function (x, d) { return Math.abs(x - parseFloat(f(x, d))) < 1e-9 ? ' = ' : ' \\approx '; };
+    var cEq = o.ent ? ' = ' : eq(o.c, 4), gEq = Math.abs(o.A * 3600 - Math.round(o.A * 3600)) < 1e-6 ? ' = ' : ' \\approx ';
+    return '<div class="pasos mx-pasos-fijos"><ol>' +
+      vis('Identifica los catetos', 'Respecto del ángulo A, el cateto ' + M('a = ' + a) + ' es el <b>opuesto</b> (está frente a A) y ' + M('b = ' + b) + ' es el <b>adyacente</b> (forma el ángulo A junto con la hipotenusa).') +
+      vis('Razón con esos catetos', 'La tangente relaciona justo los dos catetos:' + MD('\\tan A = ' + fr('\\text{cateto opuesto}', '\\text{cateto adyacente}') + ' = ' + fr('a', 'b') + ' = ' + fr(a, b) + eq(o.a / o.b, 4) + f(o.a / o.b, 4))) +
+      vis('Despeja A', 'La función inversa ' + M('\\tan^{-1}') + ' da el ángulo cuya tangente es ese número. En la calculadora, en modo grados (DEG), es la tecla ' + M('\\tan^{-1}') + ' (en muchas, SHIFT y luego tan):' + MD('A = \\tan^{-1}\\!\\left(' + fr(a, b) + '\\right)' + eq(o.A, 4) + f(o.A, 4) + '^\\circ')) +
+      vis('En grados, minutos y segundos', 'Con ' + M("1^\\circ = 60'") + ' y ' + M("1' = 60''") + ': ' + M('A' + gEq + X.gmsTex(o.A)) + '.') +
+      vis('Comprueba con el seno', 'Con la hipotenusa ' + M('c' + cEq + o.cT) + ' (Pitágoras) sale el mismo ángulo:' + MD('A = \\operatorname{sen}^{-1}\\!\\left(' + fr('a', 'c') + '\\right) = \\operatorname{sen}^{-1}\\!\\left(' + fr(a, o.cT) + '\\right)' + eq(T.asen(o.a / o.c), 4) + f(T.asen(o.a / o.c), 4) + '^\\circ')) +
+      vis('El factor k no cambia A', M('\\tan A = ' + fr('k\\,a', 'k\\,b') + ' = ' + fr('a', 'b')) + ': al multiplicar los lados por ' + M('k = ' + f(o.k)) + ', la razón y el ángulo no cambian.') +
+      vis('Respuesta', '<span class="c-res">' + M('A' + eq(o.A, 2) + f(o.A, 2) + '^\\circ') + '</span> (' + M(X.gmsTex(o.A)) + ').') +
+      '</ol></div>';
+  }
+
   function ejRaz() {
     X.ejemplo({
       raiz: '#ej-raz', id: 'MAT3-U1-T01-EJ01', propuesta: { a: '3', b: '4', k: '2' },
       validar: function (v) { var o = X.nums(v, ['a', 'b', 'k']); if (!o) return 'Escribe números en las tres casillas.'; if (o.a <= 0 || o.b <= 0 || o.k <= 0) return '<b>Restricción:</b> los catetos y el factor deben ser positivos.'; return null; },
       preparar: function (v) { var o = X.nums(v, ['a', 'b', 'k']); o.c2 = o.a * o.a + o.b * o.b; o.c = Math.sqrt(o.c2); o.ent = Number.isInteger(o.a) && Number.isInteger(o.b); o.cT = o.ent ? X.raizTex(o.c2) : f(o.c, 4); o.A = T.atan(o.a / o.b); return o; },
-      resumen: function (o) { return '<p class="mb-0">' + M('A \\approx') + ' ' + badgeAngulo(o.A) + ' (' + M(X.gmsTex(o.A)) + '): las seis razones del triángulo escalado (×' + f(o.k) + ') son idénticas.</p>' +
+      resumen: function (o) { razActual = o; modalAngulo(); return '<p class="mb-0">' + M('A \\approx') + ' ' + badgeAngulo(o.A) + ' (' + M(X.gmsTex(o.A)) + '): las seis razones del triángulo escalado (×' + f(o.k) + ') son idénticas.</p>' +
         '<button type="button" class="btn-lab btn-lab--sec mt-2" data-bs-toggle="modal" data-bs-target="#modal-calculo-angulo-a" aria-controls="modal-calculo-angulo-a">¿Cómo se calcula el ángulo A?</button>'; },
       pasos: function (o) {
         var c = o.cT, ka = f(o.k * o.a, 4), kb = f(o.k * o.b, 4), kc = f(o.k * o.c, 4), fr = function (n, d) { return '\\dfrac{' + n + '}{' + d + '}'; };

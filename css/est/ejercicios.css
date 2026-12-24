@@ -1,3 +1,5 @@
+/* V-130 (D11): texto de color y fondos con texto blanco llevados a 4.6:1 o más (mismo matiz, menos luminosidad; rojo de resultados #C62828). --ct es el tono de texto del acento --c (js/views/util.js): bordes, muestras y figuras siguen con --c. */
+/* V-130 (D11), segunda pasada: texto también contra el pastel #DFEDF9; cada acento definido aquí trae su tono (--ct, --mct, --kt…), y el texto y los fondos con texto blanco usan ese tono. */
 /* Bloque 6 · Actividades y autoevaluación (js/labs/est/ejercicios.js). Plegado por defecto (verificación 103). */
 .ejp{margin:2rem 0 1.5rem;border-radius:16px;background:#fff;box-shadow:0 4px 10px rgba(15,23,42,.06);border:1px solid #e2e8f0;overflow:hidden}
 .ejp-head{margin:0;font-size:inherit}
@@ -18,9 +20,9 @@
 .ejp-card:hover{transform:translateY(-3px);box-shadow:0 10px 25px rgba(15,23,42,.12)}
 .ejp-card.ok{border-color:#2f9e44;border-top-color:#2f9e44}
 .ejp-h{display:flex;align-items:flex-start;gap:.6rem;margin-bottom:.5rem}
-.ejp-n{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.ejp-n{flex:0 0 auto;width:32px;height:32px;border-radius:50%;background:var(--ct, var(--c));color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
 .ejp-t{font-weight:800;color:#0f172a;line-height:1.3;flex:1;min-width:0}
-.ejp-tag{flex:0 0 auto;font-size:.7rem;font-weight:800;color:var(--c);border:1.5px solid var(--c);border-radius:999px;padding:.05rem .55rem;white-space:nowrap}
+.ejp-tag{flex:0 0 auto;font-size:.7rem;font-weight:800;color:var(--ct, var(--c));border:1.5px solid var(--c);border-radius:999px;padding:.05rem .55rem;white-space:nowrap}
 .ejp-enun{font-size:.93rem;color:#334155}
 .ejp-enun ol,.ejp-enun ul{padding-left:1.3rem;margin:.3rem 0}
 .ejp-enun table,.ejp-fig table{font-size:.85rem}
@@ -30,16 +32,16 @@
 .ejp-tb th{background:#1e293b;color:#fff;padding:.3rem .55rem;font-weight:700;text-align:center;white-space:nowrap}
 .ejp-tb td{padding:.28rem .55rem;text-align:center;border-bottom:1px solid #e2e8f0;font-family:'Courier New',monospace;font-weight:700}
 .ejp-tb tr:nth-child(even) td{background:#f8fafc}
-.ejp-tb tr.tot td{color:#e03131;background:#fdeaea}
+.ejp-tb tr.tot td{color:#C62828;background:#fdeaea}
 .ejp-qs{display:grid;gap:.35rem;margin:.6rem 0 .2rem}
 .ejp-q{display:grid;grid-template-columns:minmax(0,1fr) 8.5rem 1.4rem;align-items:center;gap:.5rem;font-size:.88rem}
 .ejp-q label{min-width:0}
 .ejp-q input{font-family:'Courier New',monospace;font-weight:700}
-.ejp-mk{font-weight:800;text-align:center}.ejp-mk.ok{color:#2f9e44}.ejp-mk.mal{color:#e03131}
-.ejp-ayuda{font-size:.75rem;color:#64748b;margin:.2rem 0 .5rem}
+.ejp-mk{font-weight:800;text-align:center}.ejp-mk.ok{color:#247834}.ejp-mk.mal{color:#C62828}
+.ejp-ayuda{font-size:.75rem;color:#5B6A7F;margin:.2rem 0 .5rem}
 .ejp-btns,.ejp-ctl{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
 .ejp-btns .btn,.ejp-ctl .btn{min-height:38px}
-.ejp-fb{font-size:.85rem;font-weight:700}.ejp-fb.ok{color:#2f9e44}.ejp-fb.mal{color:#c92a2a}
+.ejp-fb{font-size:.85rem;font-weight:700}.ejp-fb.ok{color:#247834}.ejp-fb.mal{color:#C82A2A}
 .ejp-sol{margin-top:.6rem;border-top:1px dashed #cbd5e1;padding-top:.4rem}
 .ejp-sol[hidden]{display:none!important}
 .ejp-fx{overflow-x:auto;overflow-y:hidden;padding:.15rem 0}
@@ -48,8 +50,8 @@
 .ejp-nt{font-size:.8rem;color:#475569;margin-top:.15rem}
 .ejp-st{animation:none}
 .ejp-st.ejp-nuevo{animation:estIn .45s both}
-.ejp-ans{background:#fdeaea;border:1px solid #f5b8b8;border-left:5px solid #e03131;color:#e03131;font-weight:700;border-radius:0 12px 12px 0;padding:.4rem .7rem;margin-top:.2rem}
-.ejp-ans .katex{color:#e03131}
+.ejp-ans{background:#fdeaea;border:1px solid #f5b8b8;border-left:5px solid #e03131;color:#C62828;font-weight:700;border-radius:0 12px 12px 0;padding:.4rem .7rem;margin-top:.2rem}
+.ejp-ans .katex{color:#C62828}
 .ejp-navl{white-space:nowrap}
 .ejp-va{font-weight:800}
 @keyframes ejpIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}

@@ -1,3 +1,5 @@
+/* V-130 (D11): texto de color y fondos con texto blanco llevados a 4.6:1 o más (mismo matiz, menos luminosidad; rojo de resultados #C62828). --ct es el tono de texto del acento --c (js/views/util.js): bordes, muestras y figuras siguen con --c. */
+/* V-130 (D11), segunda pasada: texto también contra el pastel #DFEDF9; cada acento definido aquí trae su tono (--ct, --mct, --kt…), y el texto y los fondos con texto blanco usan ese tono. */
 /* Est II 1.1 · sección «Martingala» (checklist.json, verificación 92) */
 #sM .mt-teo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 @media (max-width:767.98px){#sM .mt-teo{grid-template-columns:minmax(0,1fr)}}
@@ -21,7 +23,7 @@
 #sM .mt-crece{transform-box:fill-box;transform-origin:bottom;animation:mtUp .6s ease-out both;animation-delay:var(--d,0s)}
 @keyframes mtUp{from{transform:scaleY(0)}}
 #sM .mt-txt{background:#fff;border:1px solid #e2e8f0;border-left:5px solid #7048e8;border-radius:14px;padding:.55rem .8rem;margin-top:.5rem;min-height:3.2rem}
-#sM .mt-res,#sM .mt-card .mt-res{display:inline-block;background:#fdeaea;border:1px solid #f5b8b8;border-left:5px solid #e03131;color:#e03131;font-weight:800;border-radius:10px;padding:.15rem .6rem}
+#sM .mt-res,#sM .mt-card .mt-res{display:inline-block;background:#fdeaea;border:1px solid #f5b8b8;border-left:5px solid #e03131;color:#C62828;font-weight:800;border-radius:10px;padding:.15rem .6rem}
 #sM .mt-tw{overflow-x:auto;max-width:100%;position:relative}
 #sM .mt-tab{min-width:560px}
 #sM .mt-tab tr.mt-no td{background:#fdeaea;color:#b42318}
@@ -35,7 +37,7 @@
 #sM .mt-q{background:#fff;border:1px solid #e2e8f0;border-top:4px solid #94a3b8;border-radius:14px;padding:.6rem .75rem}
 #sM .mt-q p{margin-bottom:.35rem}
 #sM .mt-q.ok{border-top-color:#2f9e44}#sM .mt-q.no{border-top-color:#e03131}
-#sM .mt-q.ok .r{color:#2b8a3e}#sM .mt-q.no .r{color:#c92a2a}
+#sM .mt-q.ok .r{color:#257836}#sM .mt-q.no .r{color:#C82A2A}
 @media (prefers-reduced-motion:reduce){#sM .mt-f.mv,#sM .mt-crece{animation:none}#sM .mt-bar .bar{transition:none}}
 #sM #mt-fig .mt-svg{max-width:560px}
 @media (max-width:575.98px){#sM #mt-fig .mt-t{font-size:15px}#sM #mt-fig .mt-s{font-size:12px}#sM #mt-fig .mt-big{font-size:18px}}

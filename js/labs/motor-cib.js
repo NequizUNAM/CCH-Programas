@@ -578,10 +578,13 @@
     return null;
   }
   var umlPop = null, umlFijo = null;
+  /* El globo se crea al preparar el diagrama (verificación 129): así el aria-describedby="uml-pop" de cada texto
+     apunta a un elemento que ya existe, aunque todavía no se haya mostrado. */
+  function umlCreaPop() { if (!umlPop) { umlPop = document.createElement('div'); umlPop.className = 'uml-pop'; umlPop.id = 'uml-pop'; umlPop.setAttribute('role', 'tooltip'); document.body.appendChild(umlPop); } return umlPop; }
   function umlMuestra(t, x, y) {
     var k = t.getAttribute('data-pop'), inf = umlTexto(k, t.getAttribute('data-pd') || '');
     if (!inf) return;
-    if (!umlPop) { umlPop = document.createElement('div'); umlPop.className = 'uml-pop'; umlPop.id = 'uml-pop'; umlPop.setAttribute('role', 'tooltip'); document.body.appendChild(umlPop); }
+    umlCreaPop();
     umlPop.innerHTML = '<b>' + inf[0] + '</b><span>' + inf[1] + '</span>'; umlPop.classList.add('on');
     var svg = t.ownerSVGElement || t; $$('.uml-hl', svg).forEach(function (e) { e.classList.remove('uml-hl'); });
     var grupo = k === 'par' || k === 'ret' || k === 'tipo' ? [].filter.call(t.parentNode.children, function (e) { return e.getAttribute('data-pop') === k; }) : [t];
@@ -592,6 +595,7 @@
   }
   function umlOculta() { if (umlPop) umlPop.classList.remove('on'); $$('.uml-hl').forEach(function (e) { e.classList.remove('uml-hl'); }); umlFijo = null; }
   function umlPops(svg) {
+    umlCreaPop();
     svg.classList.add('uml-pops'); if (svg.getAttribute('role') === 'img') svg.setAttribute('role', 'group');
     $$('text.uml-txt, text.uml-nom', svg).forEach(function (t) { t.setAttribute('tabindex', '0'); t.setAttribute('aria-describedby', 'uml-pop'); t.setAttribute('aria-label', t.textContent); });
     if (svg.dataset.pops) return; svg.dataset.pops = '1';

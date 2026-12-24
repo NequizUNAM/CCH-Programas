@@ -89,8 +89,11 @@
     this.arista = o.arista ? rgb(o.arista) : null; this.doble = !!o.doble; this.capa = o.capa || 0;
     this.emite = o.emite || 0; this.plano = !!o.plano; this.sesgo = o.sesgo || 0;
     this.etiqueta = o.etiqueta || null; this.etqPos = o.etqPos || null; this.etqColor = o.etqColor ? rgb(o.etqColor) : null; this.etqTam = o.etqTam || 0; this.etqTexto = o.etqTexto || null;
+    this.etqDy = o.etqDy == null ? -14 : o.etqDy; this.etqLado = o.etqLado || 0;
     this.verts = null; this.caras = null; this.ccolor = o.colores ? o.colores.map(function (c) { return c ? rgb(c) : null; }) : null;
     this.ctexto = o.textos || null; this.tColor = o.textoColor ? rgb(o.textoColor) : null; this.tAlto = o.textoAlto || 0;
+    /* recorte: polígono (puntos del mundo, en el plano del texto) fuera del cual no se pinta el texto de las caras */
+    this.recorte = o.recorte || null;
     this.datos = o.datos || null;
   }
   Obj.prototype.agrega = function () {
@@ -363,6 +366,8 @@
   E.dibuja = function () {
     var ctx = this.ctx, W = this.W, H = this.H, d = dpr(), cam = this.cam, s = this;
     ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, W, H);
+    /* con la opción rotulosEvitanTexto, _textoCara anota la caja en pantalla de cada texto y los rótulos la esquivan */
+    this._cajasTxt = this.o.rotulosEvitanTexto ? [] : null;
     if (this.fondo) { ctx.fillStyle = this.fondo; ctx.fillRect(0, 0, W, H); }
     var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch), T = cam.obj, D = cam.dist;
     var f = Math.min(W, H * 1.25) * 0.5 / Math.tan(cam.fov / 2) * cam.zoom, ox = W / 2, oy = H / 2 + cam.dy * H;
@@ -401,7 +406,7 @@
           var up = Math.abs(wn[1]) > 0.92 ? (wn[1] > 0 ? [0, 0, -1] : [0, 0, 1]) : uni(sub([0, 1, 0], por(wn, wn[1])));
           var rt = cruz(up, wn), bb = 1e9;
           for (i = 0; i < wps.length; i++) { var dd = sub(wps[i], wc); bb = Math.min(bb, Math.abs(pp(dd, rt)) || bb); }
-          it.tx = { s: m.ctexto[k], c: wc, rt: rt, up: up, ancho: bb * 1.7, alto: m.tAlto || bb * 0.36, col: m.tColor || [255, 255, 255] };
+          it.tx = { s: m.ctexto[k], c: wc, rt: rt, up: up, ancho: bb * 1.7, alto: m.tAlto || bb * 0.36, col: m.tColor || [255, 255, 255], rec: m.recorte };
         }
         items.push(it);
       }
@@ -458,25 +463,30 @@
     L.e.forEach(function (o) {
       var ob = objetivo(o), lp = o.tipo === 'etiqueta' ? [0, 0, 0] : (o.etqPos || [(o._bb ? (o._bb.mn[0] + o._bb.mx[0]) / 2 : 0), (o._bb ? o._bb.mx[1] : 0), (o._bb ? (o._bb.mn[2] + o._bb.mx[2]) / 2 : 0)]);
       var q = pro(vis(mAp(o._M, lp))), gq = o.guia ? pro(vis(o.guia)) : null;
-      etq.push({ x: q[0], y: q[1], z: q[2], s: o.tipo === 'etiqueta' ? o.texto : o.etiqueta, sel: !!(ob && s.sel === ob.id), siempre: o.siempre || (ob && s.sel === ob.id), col: o.etqColor || o.color, tam: o.etqTam || 12, fondo: o.fondo, tc: o.etqTexto, ob: ob, g: gq, gr: gq && o.guiaR ? f * o.guiaR / gq[2] : 0 });
+      etq.push({ x: q[0], y: q[1], z: q[2], s: o.tipo === 'etiqueta' ? o.texto : o.etiqueta, sel: !!(ob && s.sel === ob.id), siempre: o.siempre || (ob && s.sel === ob.id), col: o.etqColor || o.color, tam: o.etqTam || 12, fondo: o.fondo, tc: o.etqTexto, ob: ob, g: gq, gr: gq && o.guiaR ? f * o.guiaR / gq[2] : 0, dy: o.etqDy, lado: o.etqLado });
     });
     etq.sort(function (a, b) { return (b.sel - a.sel) || (a.z - b.z); });
-    var puestos = [];
+    var puestos = this._cajasTxt ? this._cajasTxt.slice() : [];
     ctx.textBaseline = 'middle'; ctx.textAlign = 'center';
     etq.forEach(function (e) {
       if (e.x < -40 || e.x > W + 40 || e.y < -20 || e.y > H + 20) return;
       ctx.font = (e.sel ? '700 ' : '600 ') + (e.sel ? e.tam + 1 : e.tam) + 'px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
-      var tw = ctx.measureText(e.s).width + 12, th = e.tam + 9, x = lim(e.x, tw / 2 + 2, W - tw / 2 - 2), y = e.y - 14, ok = false, t;
+      /* dy: altura del rótulo respecto a su punto (−14 por omisión: arriba); lado: −1 o 1 lo pone a la izquierda o a la derecha del punto */
+      var tw = ctx.measureText(e.s).width + 12, th = e.tam + 9, x = lim(e.x + e.lado * (tw / 2 + 5), tw / 2 + 2, W - tw / 2 - 2), y = e.y + e.dy, ok = false, t;
+      /* con lado (−1 o 1), en cada altura se prueba primero ese lado y luego el contrario; sin lado, solo el centro (como antes) */
+      var xsP = e.lado ? [x, lim(e.x - e.lado * (tw / 2 + 5), tw / 2 + 2, W - tw / 2 - 2)] : [x];
       for (t = 0; t < 5 && !ok; t++) {
         /* posiciones de prueba: en su lugar, un renglón arriba, uno abajo, dos arriba, dos abajo */
         var yy = lim(t === 0 ? y : y + (t % 2 ? -1 : 1) * Math.ceil(t / 2) * (th + 2), th / 2 + 1, H - th / 2 - 1);
-        var r = [x - tw / 2, yy - th / 2, tw, th];
-        if (!puestos.some(function (p) { return r[0] < p[0] + p[2] && r[0] + r[2] > p[0] && r[1] < p[1] + p[3] && r[1] + r[3] > p[1]; })) { ok = true; y = yy; puestos.push(r); }
+        for (var li = 0; li < xsP.length && !ok; li++) {
+          var r = [xsP[li] - tw / 2, yy - th / 2, tw, th];
+          if (!puestos.some(function (p) { return r[0] < p[0] + p[2] && r[0] + r[2] > p[0] && r[1] < p[1] + p[3] && r[1] + r[3] > p[1]; })) { ok = true; y = yy; x = xsP[li]; puestos.push(r); }
+        }
       }
       if (!ok && !e.siempre) return;
       /* con guía: línea del borde de la pieza al centro del rótulo (el rótulo, que se pinta después, tapa el tramo interior) */
       if (e.g) { var gx = x - e.g[0], gy = y - e.g[1], gl = Math.sqrt(gx * gx + gy * gy); if (gl > e.gr + 1) { ctx.beginPath(); ctx.moveTo(e.g[0] + gx / gl * e.gr, e.g[1] + gy / gl * e.gr); ctx.lineTo(x, y); ctx.strokeStyle = 'rgba(15,23,42,.55)'; ctx.lineWidth = 1.25; ctx.stroke(); } }
-      else if (Math.abs(y - (e.y - 14)) > 2) { ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(x, y + th / 2); ctx.strokeStyle = 'rgba(15,23,42,.45)'; ctx.lineWidth = 1; ctx.stroke(); }
+      else if (Math.abs(y - (e.y + e.dy)) > 2) { ctx.beginPath(); ctx.moveTo(e.x, e.y); ctx.lineTo(x, y + (e.dy > 0 ? -th / 2 : th / 2)); ctx.strokeStyle = 'rgba(15,23,42,.45)'; ctx.lineWidth = 1; ctx.stroke(); }
       ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x - tw / 2, y - th / 2, tw, th, th / 2); else ctx.rect(x - tw / 2, y - th / 2, tw, th);
       ctx.fillStyle = e.sel ? '#0F2C5C' : (e.fondo || 'rgba(255,255,255,.93)'); ctx.fill();
       ctx.lineWidth = e.sel ? 2 : 1; ctx.strokeStyle = e.sel ? '#C9A227' : css(e.col, 0.75); ctx.stroke();
@@ -492,11 +502,20 @@
     var a = [Px[0] - P0[0], Px[1] - P0[1]], b = [Py[0] - P0[0], Py[1] - P0[1]];
     if (Math.abs(a[0] * b[1] - a[1] * b[0]) < 1e-9) return;
     ctx.save();
+    if (tx.rec) { ctx.setTransform(d, 0, 0, d, 0, 0); ctx.beginPath(); tx.rec.forEach(function (p, i) { var q = pro(vis(p)); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.closePath(); ctx.clip(); }
     ctx.setTransform(d * a[0], d * a[1], -d * b[0], -d * b[1], d * P0[0], d * P0[1]);
     ctx.font = '700 100px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     var lineas = String(tx.s).split('\n'), mw = tx.ancho / k;
     ctx.fillStyle = css(tx.col);
     lineas.forEach(function (ln, i) { ctx.fillText(ln, 0, (i - (lineas.length - 1) / 2) * 118, mw); });
+    if (this._cajasTxt) {
+      /* caja del texto en pantalla: ancho medido y ±42 (letra de 100) por renglón alrededor del centro, con la misma transformación */
+      var an = 0, hy = 42 + (lineas.length - 1) * 59, xs = [], ys = [];
+      lineas.forEach(function (ln) { an = Math.max(an, Math.min(mw, ctx.measureText(ln).width)); });
+      [[-an / 2, -hy], [an / 2, -hy], [an / 2, hy], [-an / 2, hy]].forEach(function (p) { xs.push(P0[0] + a[0] * p[0] - b[0] * p[1]); ys.push(P0[1] + a[1] * p[0] - b[1] * p[1]); });
+      var x0 = Math.min.apply(null, xs), y0 = Math.min.apply(null, ys);
+      this._cajasTxt.push([x0, y0, Math.max.apply(null, xs) - x0, Math.max.apply(null, ys) - y0]);
+    }
     ctx.restore();
   };
   E._toca = function (x, y) {

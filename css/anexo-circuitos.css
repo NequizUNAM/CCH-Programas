@@ -90,3 +90,9 @@
 .anexo-circ section.lesson{scroll-margin-top:calc(var(--header-h,56px) + 3.5rem)}
 .anexo-circ .lesson-card .card-body{min-width:0}
 .anexo-circ canvas{max-width:100%}
+/* V-130 (D11): tono AA del texto de color y de los fondos con texto blanco (mismo matiz, menos luminosidad). Las figuras,
+   los bordes y los pasteles conservan --volt, --amp y --res. Lo agrega tools/cib/anexo_circuitos.php al generar. */
+:root{--volt-t:#995900;--amp-t:#186BB6;--res-t:#C62828}
+.anexo-circ .t-volt{color:var(--volt-t)}.anexo-circ .t-amp{color:var(--amp-t)}.anexo-circ .t-res{color:var(--res-t)}
+.anexo-circ .b-volt{background:var(--volt-t)!important}.anexo-circ .b-amp{background:var(--amp-t)!important}.anexo-circ .b-res{background:var(--res-t)!important}
+.anexo-circ .dot.seen{color:#247834}

@@ -16,12 +16,13 @@ function cuenta(D) {
     if (fuera(s) || (s.parentElement && s.parentElement.closest('svg'))) return;
     var vb = s.viewBox && s.viewBox.baseVal, ww = (vb && vb.width) || parseFloat(s.getAttribute('width')) || 0, hh = (vb && vb.height) || parseFloat(s.getAttribute('height')) || 0, b = s.getBoundingClientRect();
     if (!((ww >= 100 && hh >= 60) || (b.width >= 120 && b.height >= 80))) return;
-    if (s.closest('.f23')) { r.svgEnF23++; return; }
+    if (s.closest('.f23, [data-f23]')) { r.svgEnF23++; return; }
     r.svg++; if (!b.width || !b.height) r.svgOculto++; if ((b.width || ww) >= 300) r.svgG++; else r.svgP++;
   });
-  [].forEach.call(D.querySelectorAll('canvas'), function (c) { if (fuera(c) || c.closest('.f23')) return; var b = c.getBoundingClientRect(); if ((c.width >= 120 && c.height >= 80) || b.width >= 120) { r.canvas++; if ((b.width || c.width) >= 300) r.canvasG++; } });
-  [].forEach.call(D.querySelectorAll('img'), function (i) { if (fuera(i) || i.closest('.f23')) return; if (i.naturalWidth >= 120 && i.naturalHeight >= 80) { r.img++; if ((i.getBoundingClientRect().width || i.naturalWidth) >= 300) r.imgG++; } });
-  r.f23 = D.querySelectorAll('.f23').length; r.f23con3d = D.querySelectorAll('.f23 .f23__modo').length;
+  [].forEach.call(D.querySelectorAll('canvas'), function (c) { if (fuera(c) || c.closest('.f23, [data-f23]')) return; var b = c.getBoundingClientRect(); if ((c.width >= 120 && c.height >= 80) || b.width >= 120) { r.canvas++; if ((b.width || c.width) >= 300) r.canvasG++; } });
+  [].forEach.call(D.querySelectorAll('img'), function (i) { if (fuera(i) || i.closest('.f23, [data-f23]')) return; if (i.naturalWidth >= 120 && i.naturalHeight >= 80) { r.img++; if ((i.getBoundingClientRect().width || i.naturalWidth) >= 300) r.imgG++; } });
+  /* .f23: figuras de Filosofía; [data-f23]: otras figuras con interruptor 2D | 3D (p. ej., el anexo Swing de Cibernética II) */
+  r.f23 = D.querySelectorAll('.f23, [data-f23]').length; r.f23con3d = D.querySelectorAll('.f23 .f23__modo, [data-f23] .f23__modo').length;
   r.figuras = r.svg + r.canvas + r.img + r.f23; r.grandes = r.svgG + r.canvasG + r.imgG + r.f23; r.con3d = r.f23con3d;
   return r;
 }
@@ -29,7 +30,7 @@ fetch('/checklist.json').then(function (x) { return x.json(); }).then(async func
   var L = [];
   j.asignaturas.forEach(function (a) {
     if (asig[0] !== 'todas' && asig.indexOf(a.clave) < 0) return;
-    a.tematicas.concat(a.anexos || []).forEach(function (t) { L.push({ id: t.id, clave: a.clave, archivo: t.archivo, estado: t.estado }); });
+    a.tematicas.concat(a.anexos || []).forEach(function (t) { if (q.get('ids') && q.get('ids').split(',').indexOf(t.id) < 0) return; L.push({ id: t.id, clave: a.clave, archivo: t.archivo, estado: t.estado }); });
   });
   var R = [], f = document.createElement('iframe'); f.style.width = w + 'px'; f.style.height = '900px'; document.body.appendChild(f);
   for (var i = 0; i < L.length; i++) {

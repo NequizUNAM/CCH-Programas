@@ -5,7 +5,7 @@
    (el renglón «HERO: …» de ese archivo da los nombres del hero). Conserva saltos de línea LF. */
 $raiz = dirname(__DIR__);
 $cat = json_decode(file_get_contents("$raiz/data/catalogo.json"), true);
-$V = '20261223';
+$V = '20261224';
 $solo = array_slice($argv, 1);
 $hechas = 0;
 foreach ($cat['asignaturas'] ?? $cat as $a) {

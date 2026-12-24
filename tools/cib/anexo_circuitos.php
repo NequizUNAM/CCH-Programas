@@ -34,6 +34,12 @@ function pref($sel) {
 }
 $cssOut = "/* Anexo · Circuitos eléctricos básicos (CIB1-AX01). Estilos tomados de la página del Aula circuitos.html,\n   acotados a .anexo-circ para no chocar con css/main.css. Generado por tools/cib/anexo_circuitos.php. */\n" . implode("\n", $out) . "\n" .
   ".anexo-circ section.lesson{scroll-margin-top:calc(var(--header-h,56px) + 3.5rem)}\n.anexo-circ .lesson-card .card-body{min-width:0}\n.anexo-circ canvas{max-width:100%}\n";
+/* V-130 (D11): tono AA del texto de color y de los fondos con texto blanco; la fuente del Aula usa los colores de figura */
+$cssOut .= "/* V-130 (D11): tono AA del texto de color y de los fondos con texto blanco (mismo matiz, menos luminosidad). Las figuras,\n   los bordes y los pasteles conservan --volt, --amp y --res. Lo agrega tools/cib/anexo_circuitos.php al generar. */\n"
+  . ":root{--volt-t:#995900;--amp-t:#186BB6;--res-t:#C62828}\n"
+  . ".anexo-circ .t-volt{color:var(--volt-t)}.anexo-circ .t-amp{color:var(--amp-t)}.anexo-circ .t-res{color:var(--res-t)}\n"
+  . ".anexo-circ .b-volt{background:var(--volt-t)!important}.anexo-circ .b-amp{background:var(--amp-t)!important}.anexo-circ .b-res{background:var(--res-t)!important}\n"
+  . ".anexo-circ .dot.seen{color:#247834}\n";
 file_put_contents("$R/css/anexo-circuitos.css", $cssOut);
 
 /* ---------- HTML de las lecciones ---------- */

@@ -1,9 +1,11 @@
+/* V-130 (D11): texto de color y fondos con texto blanco llevados a 4.6:1 o más (mismo matiz, menos luminosidad; rojo de resultados #C62828). --ct es el tono de texto del acento --c (js/views/util.js): bordes, muestras y figuras siguen con --c. */
+/* V-130 (D11), segunda pasada: texto también contra el pastel #DFEDF9; cada acento definido aquí trae su tono (--ct, --mct, --kt…), y el texto y los fondos con texto blanco usan ese tono. */
 /* Est I · Anexo A.1 «Axioma y dogma» (EST1-AX01). Colores fijos por evento: A azul, B verde, C violeta; rojo solo para resultados. */
-:root{--axA:#1c7ed6;--axB:#2f9e44;--axC:#7048e8;--axR:#e03131;--axAs:#e7f1fb;--axBs:#e6f6ea;--axCs:#efeafc}
-.ax-A{color:var(--axA);font-weight:800}.ax-B{color:var(--axB);font-weight:800}.ax-C{color:var(--axC);font-weight:800}.ax-R{color:var(--axR);font-weight:800}
+:root{--axA:#1c7ed6;--axB:#2f9e44;--axC:#7048e8;--axR:#e03131;--axAt:#186BB6;--axBt:#247834;--axRt:#C62828;--axAs:#e7f1fb;--axBs:#e6f6ea;--axCs:#efeafc}
+.ax-A{color:var(--axAt);font-weight:800}.ax-B{color:var(--axBt);font-weight:800}.ax-C{color:var(--axC);font-weight:800}.ax-R{color:var(--axRt);font-weight:800}
 .ax-card{border-top:5px solid var(--c)}
-.ax-card h3{color:var(--c)}
-.ax-card--ax{--c:#1864ab}.ax-card--dg{--c:#5f3dc4}
+.ax-card h3{color:var(--ct, var(--c))}
+.ax-card--ax{--c:#1864ab;--ct:#1864AB}.ax-card--dg{--c:#5f3dc4;--ct:#5F3DC4}
 .ax-comp th[scope=row]{background:#f1f5f9;color:#0f172a;text-align:left;white-space:nowrap}
 .ax-comp td{text-align:left}
 /* axiomas */
@@ -12,7 +14,7 @@
 .ax-a:hover{transform:translateY(-3px)}
 .ax-a__n{display:inline-block;background:#0f172a;color:#fff;border-radius:999px;padding:.05rem .65rem;font-size:.78rem;font-weight:700}
 .ax-a--key{border:2px solid #f08c00;background:#fff4e0}
-.ax-a--key .ax-a__n{background:#e8590c}
+.ax-a--key .ax-a__n{background:#B54509}
 .ax-a p{font-size:.9rem;margin:.2rem 0 0}
 .ax-a .katex-display{margin:.5rem 0;overflow-x:auto;overflow-y:hidden;padding:.15rem 0}
 /* hoja */
@@ -29,11 +31,11 @@
 .ax-steps li .h b{background:#0f172a;color:#fff;border-radius:999px;padding:0 .5rem;font-size:.78rem}
 .ax-steps li .b{margin:.15rem 0 0;font-size:.95rem}
 .ax-steps li .katex-display{margin:.35rem 0;overflow-x:auto;overflow-y:hidden;padding:.15rem 0}
-.ax-steps li[data-k=d]{--k:#1c7ed6;--kb:#e7f1fb}
-.ax-steps li[data-k=f]{--k:#7048e8;--kb:#efeafc}
-.ax-steps li[data-k=c]{--k:#f08c00;--kb:#fff4e0}
-.ax-steps li[data-k=v]{--k:#2f9e44;--kb:#e6f6ea}
-.ax-steps li[data-k=r]{--k:#e03131;--kb:#fdeaea}
+.ax-steps li[data-k=d]{--k:#1c7ed6;--kt:#186BB6;--kb:#e7f1fb}
+.ax-steps li[data-k=f]{--k:#7048e8;--kt:#7048E8;--kb:#efeafc}
+.ax-steps li[data-k=c]{--k:#f08c00;--kt:#995900;--kb:#fff4e0}
+.ax-steps li[data-k=v]{--k:#2f9e44;--kt:#247834;--kb:#e6f6ea}
+.ax-steps li[data-k=r]{--k:#e03131;--kt:#C62828;--kb:#fdeaea}
 @keyframes axIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 /* prueba tú */
 .anx-ctl select{border:1px solid #cbd5e1;border-radius:999px;padding:.25rem .6rem;font-weight:700;min-height:36px}

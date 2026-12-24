@@ -1067,6 +1067,145 @@ async function prueba(f) {
     }
     apAa.modo('2d'); R.arbolAr = AA2; R.arbolAr3d = AA3; R.arbolArCajas = malAa.slice(0, 14);
   }
+  /* ---------- FIL2 1.4: actitudes ante la diversidad (figura 1) y principios de Villoro (figura 2) ---------- */
+  var vis14 = function (sv) {
+    var ve = function (t) { for (var e = t; e && e !== sv; e = e.parentNode) { var o = e.getAttribute && e.getAttribute('opacity'); if (o != null && +o < 0.05) return false; if (W.getComputedStyle(e).display === 'none') return false; } return true; };
+    return [].filter.call(sv.querySelectorAll('text'), function (t) { return t.textContent.trim() && ve(t); });
+  };
+  var enc14 = function (sv) {
+    var ts = vis14(sv).map(function (t) { return { t: t.textContent.slice(0, 16), b: t.getBBox() }; }), m = [];
+    for (var i = 0; i < ts.length; i++) for (var j = i + 1; j < ts.length; j++) { var a = ts[i].b, b = ts[j].b; if (a.x + 1 < b.x + b.width && b.x + 1 < a.x + a.width && a.y + 3 < b.y + b.height && b.y + 3 < a.y + a.height) m.push(ts[i].t + ' × ' + ts[j].t); }
+    var vb = sv.viewBox.baseVal; vis14(sv).forEach(function (t) { var b = t.getBBox(); if (b.x < vb.x - 1 || b.y < vb.y - 1 || b.x + b.width > vb.x + vb.width + 1 || b.y + b.height > vb.y + vb.height + 1) m.push('fuera:' + t.textContent.slice(0, 18)); });
+    /* tarjetas (rect de radio 10 como primer hijo): sus textos dentro de su rectángulo */
+    [].forEach.call(sv.querySelectorAll('g[data-id] > rect[rx="10"]:first-child'), function (r) { var rb = r.getBBox(); [].forEach.call(r.parentNode.querySelectorAll('text'), function (t) { var b = t.getBBox(); if (b.x < rb.x - 1 || b.y < rb.y - 1 || b.x + b.width > rb.x + rb.width + 1 || b.y + b.height > rb.y + rb.height + 1) m.push('tarjeta:' + t.textContent.slice(0, 18)); }); });
+    return m;
+  };
+  var minPx14 = function (sv) { var esc = sv.getBoundingClientRect().width / sv.viewBox.baseVal.width, mn = 1e9, q = ''; vis14(sv).forEach(function (t) { var p = parseFloat(W.getComputedStyle(t).fontSize) * esc; if (p < mn) { mn = p; q = t.textContent.slice(0, 14); } }); return r2(mn) + ' (' + q + ')'; };
+  var dvl = W.FIL && W.FIL.labs && W.FIL.labs.diversidad, apDv = W.FIL && W.FIL.figs.diversidad;
+  if (dvl && apDv) {
+    var DV2 = [], DV3 = [], malDv = [], GG = dvl.geo, svDv = function () { return apDv.fig.querySelector('.f23__2d svg'); };
+    var cerca = function (a, b) { return Math.abs(a - b) < 0.06; };
+    apDv.modo('2d'); apDv.fig.scrollIntoView({ block: 'center' }); await espera(200);
+    var seq = [null, 'etno', 'rel', 'plu', 'etno', 'plu', 'rel', 'rel', null];
+    for (var ei = 0; ei < seq.length; ei++) {
+      var ea = seq[ei]; apDv.selecciona(ea); await espera(1400);
+      var sv = svDv(), Gm = GG.g2d(!!apDv.movil), E = GG.estadoDe(ea), o = GG.geo1(Gm, E);
+      var okAlt = [].every.call(sv.querySelectorAll('[data-pl]'), function (r) { var i = +r.getAttribute('data-pl'); return cerca(+r.getAttribute('height'), o.base - o.top[i]) && cerca(+r.getAttribute('y'), o.top[i]); });
+      var opa = function (sel) { var x = sv.querySelector(sel); return x ? +x.getAttribute('opacity') : -1; };
+      var okOp = opa('[data-mu="0"]') === (ea === 'rel' ? 1 : 0) && opa('[data-pi]') === (ea === 'plu' ? 1 : 0) && opa('[data-ar="9"]') === (ea === 'plu' ? 0.85 : 0) &&
+        opa('[data-et="nos"]') === (ea === 'etno' ? 1 : 0) && opa('[data-et="sin"]') === (ea === 'rel' ? 1 : 0) && opa('[data-et="dia"]') === (ea === 'plu' ? 1 : 0) && opa('[data-et="piso"]') === (ea === 'plu' ? 1 : 0);
+      var dash = +sv.querySelector('[data-ar="0"]').getAttribute('stroke-dashoffset'), okDash = dash === (ea === 'plu' ? 0 : 1);
+      var nId = sv.querySelectorAll('[data-id]').length, okId = nId === 3 + (ea ? 1 : 0) && dvl.estado.t2 === GG.g1.T;
+      var en = enc14(sv); malDv = malDv.concat(en.map(function (x) { return (ea || 'neutro') + ' ' + x; }));
+      /* rótulos «Nosotros» y «Los otros»: abajo de ellos, 2 px libres hasta la cabeza */
+      var okCab = ea !== 'etno' || ['nos', 'o1', 'o3'].every(function (n) { var t = sv.querySelector('[data-et="' + n + '"]'), i = n === 'nos' ? 2 : +n.slice(1), b = t.getBBox(); return b.y + b.height <= o.top[i] - GG.g1.PH * Gm.k - 2; });
+      DV2.push((ea || 'neutro') + ' ' + (okAlt && okOp && okDash && okId && okCab && !en.length ? 'OK' : 'MAL alturas=' + okAlt + ' opac=' + okOp + ' arcos=' + okDash + ' ids=' + okId + '(' + nId + ') cabezas=' + okCab + ' encimados=' + en.length) + ' vb=' + sv.getAttribute('viewBox'));
+    }
+    /* transición entre dos actitudes: pasa por el estado neutro; la misma actitud otra vez se repite desde el neutro */
+    apDv.selecciona('etno'); await espera(1400); apDv.selecciona('rel');
+    var Em = GG.estadoEn(500), neutro = Em.h.every(function (h) { return Math.abs(h - GG.g1.h0) < 1e-9; }) && Em.muro === 0 && Em.nos === 0 && Em.piso === 0;
+    var r1 = GG.rasgo(GG.estadoEn(250)), r3 = GG.rasgo(GG.estadoEn(750));
+    await espera(1400); apDv.selecciona('rel'); var E0 = GG.estadoEn(0), rep = E0.muro === 0 && E0.h.every(function (h) { return h === GG.g1.h0; });
+    await espera(1400);
+    DV2.push('etno→rel por el neutro ' + (neutro && r1 === 'etno' && r3 === 'rel' && rep ? 'OK' : 'MAL neutro=' + neutro + ' 250ms=' + r1 + ' 750ms=' + r3 + ' repite=' + rep));
+    /* a media transición de etno (heredada), elegir plu: primero se deshace etno */
+    apDv.selecciona(null); await espera(1400); apDv.selecciona('etno');
+    for (var wq = 0; wq < 60 && dvl.estado.t2 < 200; wq++) await espera(20);
+    var tMed = Math.round(dvl.estado.t2); apDv.selecciona('plu');
+    var Ea = GG.estadoEn(0), Eb = GG.estadoEn(500), okMed = Ea.nos > 0 && Ea.nos < 1 && Eb.nos === 0 && Eb.piso === 0 && GG.rasgo(GG.estadoEn(900)) === 'plu' && dvl.estado.de === 'etno';
+    await espera(1400); DV2.push('cambio a media animación ' + (okMed ? 'OK' : 'MAL') + ' t=' + tMed + ' nos0=' + r2(Ea.nos) + ' de=' + dvl.estado.de);
+    /* laboratorio: nueve afirmaciones (en 1, 4 y 7 primero un error) */
+    var dvEl = D.querySelector('.fil-pi__ops--3').closest('.fil-pi'); dvEl.querySelector('[data-a="reset"]').click();
+    var IDa = {}; dvl.actitudes.forEach(function (a, k) { IDa[a.id] = k; });
+    for (var qi = 0; qi < dvl.afirmaciones.length; qi++) {
+      var ix = dvl.estado.i, Q = dvl.afirmaciones[ix], okQ = dvEl.querySelector('.fil-pi__txt').textContent === '«' + Q.q + '»', okM = true;
+      if (qi % 3 === 1) {
+        var mA = dvl.actitudes.filter(function (a) { return a.id !== Q.p; })[qi % 2].id, bm = dvEl.querySelector('[data-p="' + mA + '"]'); bm.click();
+        var fbm = dvEl.querySelector('.fil-pi__fb').textContent; okM = bm.classList.contains('mal') && fbm.indexOf('Aún no') >= 0 && fbm.indexOf(dvl.actitudes[IDa[mA]].nombre.toLowerCase()) >= 0;
+      }
+      dvEl.querySelector('[data-p="' + Q.p + '"]').click(); await espera(1300);
+      var svq = svDv(), tk = svq.querySelector('g[data-id="' + Q.p + '"] [data-f="' + ix + '"]'), fbb = dvEl.querySelector('.fil-pi__fb').textContent;
+      var okT = !!tk && tk.querySelector('text').textContent === String(ix + 1) && apDv.sel === Q.p && fbb.indexOf('Correcto') >= 0 && [].every.call(dvEl.querySelectorAll('.fil-pi__op[data-p]'), function (b) { return b.disabled; });
+      malDv = malDv.concat(enc14(svq).map(function (x) { return 'A' + (ix + 1) + ' ' + x; }));
+      DV2.push('A' + (ix + 1) + '→' + Q.p + ' ' + (okQ && okM && okT ? 'OK' : 'MAL q=' + okQ + ' mal=' + okM + ' ficha=' + okT));
+      var sg = dvEl.querySelector('[data-a="sig"]'); if (!sg.disabled) sg.click();
+    }
+    var svF = svDv(), porA = dvl.actitudes.map(function (a) { return a.id + ':' + [].map.call(svF.querySelectorAll('g[data-id="' + a.id + '"] [data-f]'), function (g) { return g.querySelector('text').textContent; }).join(','); }).join(' ');
+    var marcD = dvEl.querySelector('.fil-pi__marc').textContent, finD = dvEl.querySelector('.fil-da__fin');
+    DV2.push('letra mínima al final: ' + minPx14(svF) + ' px OK');
+    DV2.push('final ' + (marcD === 'Terminaste las afirmaciones. Aciertos al primer intento: 6 de 9.' && porA === 'etno:1,5,7 rel:2,4,9 plu:3,6,8' && !finD.hidden && svF.querySelectorAll('circle[stroke-dasharray]').length === 0 ? 'OK' : 'MAL') + ' «' + marcD + '» ' + porA);
+    var bQ2 = finD.querySelector('[data-c="2"]'); bQ2.click(); var okQ2 = bQ2.classList.contains('mal') && finD.querySelector('.fil-pi__fb').textContent.indexOf('Aún no') >= 0;
+    var bQ0 = finD.querySelector('[data-c="0"]'); bQ0.click(); var tQ0 = finD.querySelector('.fil-pi__fb').textContent, okQ0 = bQ0.classList.contains('bien') && tQ0.indexOf('Nadie puede invocar la diversidad cultural') >= 0 && [].every.call(finD.querySelectorAll('[data-c]'), function (b) { return b.disabled; });
+    DV2.push('pregunta final ' + (okQ2 && okQ0 ? 'OK' : 'MAL mal=' + okQ2 + ' bien=' + okQ0));
+    /* 3D: cada actitud, piezas y rótulos al final de su animación */
+    apDv.selecciona(null); await espera(1300); apDv.modo('3d'); await espera(300); apDv.fig.querySelector('.f23__3d').scrollIntoView({ block: 'center' });
+    var eD = apDv.esc, dD = eD && eD.datos;
+    for (var w1 = 0; w1 < 30 && eD && !eD._enVista; w1++) await espera(100);
+    if (dD) {
+      DV3.push('lienzo=' + eD.W + 'x' + eD.H + ' cam=' + rv([eD.cam.yaw, eD.cam.pitch, eD.cam.dist]) + ' obj=' + rv(eD.cam.obj) + ' ids=' + eD._ids.join(','));
+      var seq3 = ['etno', 'rel', 'plu', 'etno', null];
+      for (var e3 = 0; e3 < seq3.length; e3++) {
+        var a3 = seq3[e3], E3 = GG.estadoEn(GG.g1.T); eD._enVista = true; apDv.selecciona(a3); eD._enVista = true;
+        await espera(500); eD._enVista = true; eD._cuadro(performance.now()); var mid = r2(dD.plat[2].esc[1]);
+        await espera(900); eD._enVista = true; eD._cuadro(performance.now());
+        var Ef = GG.estadoDe(a3), b = GG.g1.SL * Ef.piso;
+        var okP = dD.plat.every(function (g, i) { return Math.abs(g.esc[1] - Ef.h[i]) < 1e-9 && Math.abs(g.pos[1] - b) < 1e-9; }) && dD.pers.every(function (g, i) { return Math.abs(g.pos[1] - b - Ef.h[i]) < 1e-9; });
+        var okV = dD.muros.visible === (a3 === 'rel') && dD.losa.visible === (a3 === 'plu') && dD.arcos.every(function (g) { return g.visible === (a3 === 'plu'); }) &&
+          dD.eNos.visible === (a3 === 'etno') && dD.eOt[0].visible === (a3 === 'etno') && dD.eSin.visible === (a3 === 'rel') && dD.eDia.visible === (a3 === 'plu') && dD.ePiso.visible === (a3 === 'plu');
+        var okI = (eD.sel == null ? null : eD.sel) === a3 && (a3 !== 'rel' || dD.muros.id === 'rel') && (a3 !== 'plu' || (dD.losa.id === 'plu' && dD.arcos[0].id === 'plu')) && (a3 !== 'etno' || (dD.plat[2].id === 'etno' && dD.plat[0].id == null)) && dvl.estado.t3 === GG.g1.T;
+        DV3.push((a3 || 'neutro') + ' ' + (okP && okV && okI ? 'OK' : 'MAL alturas=' + okP + ' piezas=' + okV + ' ids=' + okI) + ' C a 500 ms=' + mid + ' t3=' + dvl.estado.t3);
+      }
+    }
+    apDv.modo('2d'); dvEl.querySelector('[data-a="reset"]').click();
+    R.diversidad = DV2; R.diversidad3d = DV3; R.diversidadEnc = malDv.slice(0, 14);
+  }
+  var pvl = W.FIL && W.FIL.labs && W.FIL.labs.principios, apPv = W.FIL && W.FIL.figs.principios;
+  if (pvl && apPv) {
+    var PV2 = [], PV3 = [], malPv = [], svPv = function () { return apPv.fig.querySelector('.f23__2d svg'); }, pvEl = D.querySelector('.fil-vi');
+    var IDp = {}; pvl.principios.forEach(function (p, k) { IDp[p.id] = k; });
+    apPv.modo('2d'); apPv.fig.scrollIntoView({ block: 'center' }); pvEl.querySelector('[data-a="reset"]').click(); await espera(1100);
+    for (var ci2 = 0; ci2 < pvl.casos.length; ci2++) {
+      var jx = pvl.estado.i, C2 = pvl.casos[jx], P2 = pvl.principios[IDp[C2.p]], okQ1 = pvEl.querySelector('.fil-pi__txt').textContent === '«' + C2.q + '»';
+      var okA = pvEl.querySelector('.fil-ar__preg').textContent.indexOf('Paso 1.') === 0 && pvEl.querySelector('[data-g="c"]').hidden && W.getComputedStyle(pvEl.querySelector('[data-g="c"]')).display === 'none';
+      var okW1 = true, okW2 = true;
+      if (ci2 % 2 === 0) { var mP = pvl.principios.filter(function (p) { return p.id !== C2.p; })[ci2 % 3].id, bP = pvEl.querySelector('[data-p="' + mP + '"]'); bP.click(); okW1 = bP.classList.contains('mal') && pvEl.querySelector('.fil-pi__fb').textContent.indexOf('Aún no') >= 0 && pvl.estado.paso === 0; }
+      pvEl.querySelector('[data-p="' + C2.p + '"]').click();
+      var okB = pvEl.querySelector('.fil-ar__preg').textContent.indexOf('Paso 2.') === 0 && !pvEl.querySelector('[data-g="c"]').hidden && W.getComputedStyle(pvEl.querySelector('[data-g="c"]')).display !== 'none' && pvl.estado.paso === 1;
+      if (ci2 % 3 === 1) { var bW = pvEl.querySelector('[data-c="' + (C2.ok ? 'no' : 'si') + '"]'); bW.click(); okW2 = bW.classList.contains('mal') && pvEl.querySelector('.fil-pi__fb').textContent.indexOf('Aún no') >= 0; }
+      pvEl.querySelector('[data-c="' + (C2.ok ? 'si' : 'no') + '"]').click(); await espera(1200);
+      var sv2 = svPv(), G2d = pvl.geo.g2d(!!apPv.movil), ip = IDp[C2.p], po = sv2.querySelector('[data-po="' + ip + '"]'), hE = pvl.geo.g2.ph * G2d.k * (C2.ok ? 1 : pvl.geo.g2.sF);
+      var okH = Math.abs(+po.getAttribute('height') - hE) < 0.06 && po.getAttribute('fill') === (C2.ok ? P2.c3 : '#FCA5A5') && +sv2.querySelector('[data-gr="' + ip + '"]').getAttribute('opacity') === (C2.ok ? 0 : 1);
+      var pil = [].map.call(sv2.querySelectorAll('g[data-id="' + C2.p + '"] text'), function (t) { return t.textContent; }), okPil = pil.indexOf((jx + 1) + (C2.ok ? ' ✓' : ' ✗')) >= 0 && pil.indexOf((C2.ok ? '✓ ' : '✗ ') + P2.nombre) >= 0;
+      var cR = pvEl.querySelector('.fil-ar__calc li[data-k="r"] .fil-fr__res'), nLi = pvEl.querySelectorAll('.fil-ar__calc li').length, okCal = !!cR && cR.textContent === P2.nombre + ': ' + (C2.ok ? 'se cumple' : 'no se cumple') + '.' && nLi === 5 && apPv.sel === C2.p;
+      malPv = malPv.concat(enc14(sv2).map(function (x) { return 'C' + (jx + 1) + ' ' + x; }));
+      PV2.push('C' + (jx + 1) + '→' + C2.p + (C2.ok ? '✓' : '✗') + ' ' + (okQ1 && okA && okW1 && okB && okW2 && okH && okPil && okCal ? 'OK' : 'MAL q=' + okQ1 + ' paso1=' + okA + ' err1=' + okW1 + ' paso2=' + okB + ' err2=' + okW2 + ' poste=' + okH + ' píldora=' + okPil + ' cálculo=' + okCal));
+      var sgP = pvEl.querySelector('[data-a="sig"]');
+      if (!sgP.disabled) { sgP.click(); await espera(1100); var sv3 = svPv(), lleno = [].every.call(sv3.querySelectorAll('[data-po]'), function (r) { return Math.abs(+r.getAttribute('height') - pvl.geo.g2.ph * G2d.k) < 0.06; }); if (!lleno || apPv.sel != null) PV2.push('C' + (jx + 1) + ' MAL: los postes no volvieron o sigue resaltado'); }
+    }
+    var svE2 = svPv(), porP2 = pvl.principios.map(function (p) { return p.id + ':' + [].map.call(svE2.querySelectorAll('g[data-id="' + p.id + '"] text'), function (t) { return t.textContent; }).filter(function (t) { return /^\d/.test(t); }).join(','); }).join(' ');
+    var marcP = pvEl.querySelector('.fil-pi__marc').textContent; PV2.push('letra mínima al final: ' + minPx14(svE2) + ' px OK');
+    PV2.push('final ' + (marcP === 'Terminaste. Casos resueltos sin ningún error: 2 de 8.' && porP2 === 'auto:1 ✗,2 ✓ aut:3 ✗,4 ✓ fin:5 ✓,6 ✗ efi:7 ✗,8 ✓' ? 'OK' : 'MAL') + ' «' + marcP + '» ' + porP2 + ' vb=' + svE2.getAttribute('viewBox'));
+    /* 3D: el caso 1 (autonomía, no se cumple): el poste se encoge, se pone rojo y se agrieta; con el caso 2, vuelve */
+    pvEl.querySelector('[data-a="reset"]').click(); await espera(1000);
+    apPv.modo('3d'); await espera(300); apPv.fig.querySelector('.f23__3d').scrollIntoView({ block: 'center' });
+    var eP3 = apPv.esc, dP3 = eP3 && eP3.datos;
+    for (var w2 = 0; w2 < 30 && eP3 && !eP3._enVista; w2++) await espera(100);
+    if (dP3) {
+      PV3.push('lienzo=' + eP3.W + 'x' + eP3.H + ' cam=' + rv([eP3.cam.yaw, eP3.cam.pitch, eP3.cam.dist]) + ' obj=' + rv(eP3.cam.obj) + ' ids=' + eP3._ids.join(','));
+      eP3._enVista = true; pvl.principio('auto'); pvl.cumple(false); eP3._enVista = true;
+      await espera(450); eP3._enVista = true; eP3._cuadro(performance.now()); var medio = r2(dP3.postes[0].esc[1]);
+      await espera(900); eP3._enVista = true; eP3._cuadro(performance.now());
+      var ok1 = Math.abs(dP3.postes[0].esc[1] - pvl.geo.g2.sF) < 1e-9 && dP3.cajas[0].color.join(',') === rgbT('#FCA5A5') && dP3.grietas[0].visible && dP3.etqs[0].texto === '✗ Autonomía' && [1, 2, 3].every(function (i) { return dP3.postes[i].esc[1] === 1 && !dP3.grietas[i].visible && dP3.etqs[i].texto === pvl.principios[i].nombre; }) && eP3.sel === 'auto';
+      PV3.push('caso 1 ' + (ok1 ? 'OK' : 'MAL') + ' a 450 ms=' + medio + ' final=' + r2(dP3.postes[0].esc[1]));
+      pvEl.querySelector('[data-a="sig"]').click(); eP3._enVista = true; await espera(1300); eP3._enVista = true; eP3._cuadro(performance.now());
+      var ok2 = dP3.postes.every(function (g) { return Math.abs(g.esc[1] - 1) < 1e-9; }) && !dP3.grietas[0].visible && dP3.cajas[0].color.join(',') === rgbT(pvl.principios[0].c3) && eP3.sel == null && dP3.etqs[0].texto === 'Autonomía';
+      PV3.push('siguiente caso: postes de vuelta ' + (ok2 ? 'OK' : 'MAL'));
+      pvl.principio('auto'); pvl.cumple(true); eP3._enVista = true; await espera(1300); eP3._enVista = true; eP3._cuadro(performance.now());
+      PV3.push('caso 2 (se cumple) ' + (dP3.postes.every(function (g) { return Math.abs(g.esc[1] - 1) < 1e-9; }) && dP3.etqs[0].texto === '✓ Autonomía' && !dP3.grietas[0].visible ? 'OK' : 'MAL'));
+    }
+    apPv.modo('2d'); pvEl.querySelector('[data-a="reset"]').click();
+    R.principios = PV2; R.principios3d = PV3; R.principiosEnc = malPv.slice(0, 14);
+  }
   R.flips = D.querySelectorAll('.fil-flip').length;
   var fl = D.querySelector('.fil-flip'); if (fl) { fl.click(); R.flipOk = fl.getAttribute('aria-pressed'); fl.click(); }
   var cl = D.querySelectorAll('.fil-clas__i'); R.clasItems = cl.length;

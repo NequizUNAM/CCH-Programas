@@ -108,7 +108,8 @@
 .fil-clas__i.no{border-color:#C62828}
 .fil-clas__txt{margin:0 0 .45rem;font-weight:600}
 .fil-clas__ops{display:flex;flex-wrap:wrap;gap:.35rem}
-.fil-clas__op{min-height:40px;border-radius:999px;border:1px solid color-mix(in srgb,var(--k) 55%,#fff);background:#fff;color:color-mix(in srgb,var(--k) 85%,#000);font-weight:700;font-size:.82rem;padding:.25rem .7rem}
+/* Áreas táctiles de 44 px (README §5, V-24; V-129): opciones, listas y campos medían 40 px */
+.fil-clas__op{min-height:44px;border-radius:999px;border:1px solid color-mix(in srgb,var(--k) 55%,#fff);background:#fff;color:color-mix(in srgb,var(--k) 85%,#000);font-weight:700;font-size:.82rem;padding:.25rem .7rem}
 .fil-clas__op:hover{background:color-mix(in srgb,var(--k) 10%,#fff)}
 .fil-clas__op.bien{background:#2E7D32;border-color:#2E7D32;color:#fff}
 .fil-clas__op.mal{background:#C62828;border-color:#C62828;color:#fff}
@@ -137,11 +138,11 @@
 .fil-vf>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem .6rem;align-items:center;border:1px solid var(--borde);border-radius:10px;padding:.45rem .6rem}
 .fil-vf>li.bien{border-color:#2E7D32;background:#F1F8F1}
 .fil-vf>li.mal{border-color:#C62828;background:#FFF5F5}
-.fil-vf select{min-height:40px;max-width:15rem;border:1px solid #CBD5E1;border-radius:8px;padding:.2rem .4rem;font-size:.9rem;background:#fff}
+.fil-vf select{min-height:44px;max-width:15rem;border:1px solid #CBD5E1;border-radius:8px;padding:.2rem .4rem;font-size:.9rem;background:#fff}
 .fil-vf__fb{grid-column:1 / -1;font-size:.84rem}
 .fil-vf__fb:empty{display:none}
 .fil-hueco{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.35rem 0}
-.fil-hueco input{min-height:40px;border:1px solid #CBD5E1;border-radius:8px;padding:.2rem .5rem;min-width:12rem;font-size:1rem}
+.fil-hueco input{min-height:44px;border:1px solid #CBD5E1;border-radius:8px;padding:.2rem .5rem;min-width:12rem;font-size:1rem}
 .fil-hueco input.bien{border-color:#2E7D32;background:#E8F5E9}
 .fil-hueco input.mal{border-color:#C62828;background:#FFEBEE}
 .fil-abierta{width:100%;border:1px solid #CBD5E1;border-radius:10px;padding:.5rem .6rem;font-size:.95rem}
@@ -180,7 +181,7 @@
 .fil-tr__fila output{min-width:2.2rem;text-align:center;font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums;color:var(--k)}
 .fil-tr__fila small{color:#64748B;font-size:.8rem}
 .fil-tr__caras{margin:.55rem 0 .3rem;font-weight:600}
-.fil-tr__caras b{color:#E03131;font-size:1.1rem}
+.fil-tr__caras b{color:var(--c-res,#C62828);font-size:1.1rem}
 .fil-tr__p{color:var(--k);font-weight:800;white-space:nowrap}
 .fil-tr__tris{display:flex;flex-wrap:wrap;gap:2px;min-height:14px}
 .fil-tr__tris i{width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid var(--k);animation:filTri .25s ease both}
@@ -188,10 +189,10 @@
 .fil-tr__ver{margin:.85rem 0 0;padding:.6rem .85rem;border-radius:12px;font-weight:700}
 .fil-tr__ver.ok{background:#E6F6EA;color:#166534;border-left:5px solid #2F9E44}
 .fil-tr__ver.no{background:#FFF4E0;color:#7C2D12;border-left:5px solid #F08C00}
-.fil-tr__n{display:inline-block;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;color:#E03131}
+.fil-tr__n{display:inline-block;min-width:1.6em;text-align:center;font-variant-numeric:tabular-nums;color:var(--c-res,#C62828)}
 .fil-tr__ver.ok .fil-tr__n{color:#166534}
 .fil-tr__cita{margin:.45rem 0 0;font-style:italic;color:#334155}
-.fil-tr__cita span{font-style:normal;font-size:.85rem;color:#64748B}
+.fil-tr__cita span{font-style:normal;font-size:.85rem;color:#475569}
 .fil-tr__nota{margin:.6rem 0 0;font-size:.92rem;color:#475569}
 @media (max-width:575.98px){.fil-tr__lados{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.fil-tr__tris i{animation:none}}
@@ -204,7 +205,8 @@
 .fil-hi__msg{margin:.8rem 0 0;padding:.6rem .85rem;border-radius:12px;background:#E7F1FB;border-left:5px solid #1C7ED6;color:#1E3A5F}
 .fil-hi__msg.ok{background:#E6F6EA;border-left-color:#2F9E44;color:#14532D}
 .fil-hi__dato{display:block;margin-top:.3rem;font-weight:600}
-.fil-hi__n{color:#E03131;font-variant-numeric:tabular-nums}
+/* Resultados en rojo con el token del sitio (--c-res, #C62828): #E03131 quedaba entre 3.82 y 4.51:1 (V-129) */
+.fil-hi__n{color:var(--c-res,#C62828);font-variant-numeric:tabular-nums}
 /* Laboratorio de Locke (1.3): el príncipe y el zapatero */
 .fil-lk__qs{display:grid;gap:.6rem;margin-top:.75rem}
 .fil-lk__qs[hidden],.fil-lk__res[hidden]{display:none}
@@ -221,7 +223,8 @@
 .fil-frac__d{padding:.08em .25em 0}
 .fil-frac--r{color:#C92A2A;font-weight:800}
 .fil-cp{color:#1565C0;font-weight:800}
-.fil-cq{color:#C2410C;font-weight:800}
+/* #AD3A0B (V-129): con #C2410C el texto quedaba en 4.40:1 sobre el violeta del paso «fórmula»; ahora 5.27:1 o más sobre los fondos de los pasos (como en FIL2 1.1) */
+.fil-cq{color:#AD3A0B;font-weight:800}
 .fil-pasos2{list-style:none;margin:.75rem 0 0;padding:0;display:grid;gap:.5rem;counter-reset:paso}
 .fil-pasos2>li{counter-increment:paso;position:relative;padding:.55rem .8rem .55rem 2.6rem;border-radius:12px;border-left:5px solid var(--k);background:var(--kp);line-height:1.9;animation:filPaso .4s ease both;min-width:0}
 .fil-pasos2>li::before{content:counter(paso);position:absolute;left:.6rem;top:.65rem;width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;background:var(--k);color:#fff;font-weight:800;font-size:.8rem;line-height:1}
@@ -342,7 +345,7 @@
 .fil-pl__c{margin:0 0 .45rem;padding:.35rem .55rem;border-radius:10px;background:#FDEAEA;border:1px solid #F5B8B8;color:#7F1D1D}
 .fil-pl__ps{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
 .fil-pl__p{width:100%;min-height:44px;text-align:left;border-radius:10px;border:2px solid #1C7ED6;background:#E7F1FB;color:#1E3A5F;padding:.35rem .6rem;font-weight:600;line-height:1.35;cursor:pointer}
-.fil-pl__p b{color:#1C7ED6;margin-right:.2rem}
+.fil-pl__p b{color:#1565C0;margin-right:.2rem}
 .fil-pl__p.no{border-style:dashed;border-color:#94A3B8;background:#F8FAFC;color:#64748B;text-decoration:line-through}
 .fil-pl__p.no b{color:#C92A2A}
 .fil-pl__p:focus-visible,.fil-im__op:focus-visible{outline:3px solid #F08C00;outline-offset:2px}
@@ -383,7 +386,7 @@
 .fil-mu__contra{margin:.5rem 0 0;padding:.45rem .7rem;border-radius:10px;background:#FDEAEA;border:1px solid #F5B8B8;color:#7F1D1D}
 .fil-mu .k-v{color:#0F766E;font-weight:800}
 .fil-mu .k-p{color:#1D4ED8;font-weight:800}
-.fil-mu .k-c{color:#15803D;font-weight:800}
+.fil-mu .k-c{color:#166534;font-weight:800}
 .fil-mu .k-x{color:#C92A2A;font-weight:800}
 .fil-pe{display:grid;gap:.6rem}
 .fil-pe__r{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.2rem .6rem;padding:.5rem .75rem .35rem;background:#fff;border:1px solid #E2E8F0;border-left:5px solid var(--k);border-radius:12px;min-width:0;margin:0;cursor:pointer}
@@ -394,7 +397,7 @@
 .fil-pe__r input[type=range]:focus-visible{outline:3px solid #F08C00;outline-offset:2px;border-radius:6px}
 .fil-pe .k1{color:#1D4ED8}
 .fil-pe .k2{color:#7C3AED}
-.fil-pe .k3{color:#C2410C}
+.fil-pe .k3{color:#AD3A0B}
 .fil-pe .fil-ln__nota{margin:0}
 /* 2.4 Argumentación filosófica y toma de decisiones razonables: árbol de la deliberación (.fil-ar4) y balanza de razones (.fil-ba).
    El texto usa tonos más oscuros que la figura para tener contraste de 4.5:1 sobre los fondos de los pasos. */
@@ -518,7 +521,7 @@
 .fil-di__n{font-size:1.3rem;font-weight:800;color:var(--k);line-height:1}
 .fil-di__txt{font-weight:600;color:#1E293B;min-width:0;line-height:1.35}
 .fil-di__seg{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.4rem}
-.fil-di__seg button{min-height:2.6rem;min-width:4.4rem;padding:.3rem .85rem;border:2px solid var(--k);border-radius:999px;background:#fff;color:#1E293B;font-weight:700;cursor:pointer}
+.fil-di__seg button{min-height:44px;min-width:4.4rem;padding:.3rem .85rem;border:2px solid var(--k);border-radius:999px;background:#fff;color:#1E293B;font-weight:700;cursor:pointer}
 .fil-di__seg button[aria-pressed="true"]{background:var(--k);color:#fff}
 .fil-di__seg button:focus-visible{outline:3px solid #F08C00;outline-offset:2px}
 .fil-di__na{color:#475569;font-style:italic}
@@ -554,3 +557,10 @@
 .fil-ar__si{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr));max-width:24rem}
 .fil-ar__calc:empty{display:none}
 .fil-ar__calc .fil-pasos2{margin-top:0}
+/* Filosofía II, 1.4: laboratorios de las actitudes ante la diversidad y de los principios de Villoro (.fil-vi) */
+.fil-pi__ops--3 .fil-pi__op:last-child{grid-column:1/-1}
+.fil-vi [hidden]{display:none}
+@media (min-width:768px){
+  .fil-pi__ops--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fil-pi__ops--3 .fil-pi__op:last-child{grid-column:auto}
+}

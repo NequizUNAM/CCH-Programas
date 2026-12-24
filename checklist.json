@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-22",
+ "actualizado": "2026-12-24",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -21,8 +21,8 @@
  "resumen": {
   "paginas": {
    "total": 264,
-   "hecho": 239,
-   "pendiente": 25
+   "hecho": 240,
+   "pendiente": 24
   },
   "por_asignatura": {
    "mat1": {
@@ -53,8 +53,8 @@
     "hecho": 12
    },
    "fil2": {
-    "hecho": 4,
-    "pendiente": 9
+    "hecho": 5,
+    "pendiente": 8
    },
    "tsf1": {
     "hecho": 1,
@@ -66,16 +66,16 @@
    }
   },
   "tareas": {
-   "total": 33,
-   "en-progreso": 3,
+   "total": 42,
+   "en-progreso": 5,
    "hecho": 27,
-   "pendiente": 3
+   "pendiente": 10
   },
   "verificaciones": {
-   "total": 128,
-   "en-progreso": 1,
-   "hecho": 121,
-   "pendiente": 6
+   "total": 132,
+   "en-progreso": 2,
+   "hecho": 122,
+   "pendiente": 8
   },
   "infografias": {
    "total": 199,
@@ -83,15 +83,15 @@
   },
   "fig3d": {
    "paginas": 251,
-   "figuras": 780,
-   "con3d": 28,
+   "figuras": 790,
+   "con3d": 39,
    "por_estado": {
-    "hecho": 14,
-    "pendiente": 237
+    "hecho": 16,
+    "pendiente": 235
    }
   },
   "por_revisar": [],
-  "bitacora": 62
+  "bitacora": 76
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -416,7 +416,7 @@
     "css/fil/fil.css",
     "js/labs/fil/"
    ],
-   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122)."
+   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos)."
   },
   {
    "id": "G21",
@@ -427,7 +427,7 @@
    "archivos": [
     "js/3d/motor3d.js"
    ],
-   "notas": "Se hace al terminar G20 (verificación 128): revisar cada asignatura y unidad (contenido, cifras, consola, desborde a 390/768/1280 px) y agregar elementos 3D del motor propio donde ayuden a entender. En las demás materias, las figuras 2D existentes se conservan por defecto y se les agrega el cambio a 3D donde aporte. Incluir (2026-12-23, LEC-024): en las páginas de Filosofía ya terminadas (1.1 a 1.6, 2.1 y 2.2), cotejar con el texto descargado de cada fuente las frases que se le atribuyen, no solo las citas textuales."
+   "notas": "Se hace al terminar G20 (verificación 128): revisar cada asignatura y unidad (contenido, cifras, consola, desborde a 390/768/1280 px) y agregar elementos 3D del motor propio donde ayuden a entender. En las demás materias, las figuras 2D existentes se conservan por defecto y se les agrega el cambio a 3D donde aporte. Incluir (2026-12-23, LEC-024): en las páginas de Filosofía ya terminadas (1.1 a 1.6, 2.1 y 2.2), cotejar con el texto descargado de cada fuente las frases que se le atribuyen, no solo las citas textuales. Avance (2026-12-24): la auditoría general del sitio se hizo como V-129 (AUD-032): estática, 816 corridas en Chrome y contenido contra el programa. Sirve de punto de partida; la revisión de cada materia y unidad (V-128) sigue pendiente."
   },
   {
    "id": "G22",
@@ -458,14 +458,14 @@
     "js/3d/figura23.js",
     "css/3d.css"
    ],
-   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota.",
+   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131.",
    "avance": {
-    "fecha": "2026-12-23",
+    "fecha": "2026-12-24",
     "total": {
      "paginas": 251,
-     "paginas_hechas": 14,
-     "figuras": 780,
-     "con3d": 28,
+     "paginas_hechas": 16,
+     "figuras": 790,
+     "con3d": 39,
      "pequenas": 328
     },
     "por_asignatura": {
@@ -520,9 +520,9 @@
      },
      "cib2": {
       "paginas": 28,
-      "paginas_hechas": 0,
-      "figuras": 23,
-      "con3d": 0,
+      "paginas_hechas": 1,
+      "figuras": 31,
+      "con3d": 9,
       "pequenas": 1
      },
      "fil1": {
@@ -534,9 +534,9 @@
      },
      "fil2": {
       "paginas": 12,
-      "paginas_hechas": 3,
-      "figuras": 6,
-      "con3d": 6,
+      "paginas_hechas": 4,
+      "figuras": 8,
+      "con3d": 8,
       "pequenas": 0
      },
      "tsf1": {
@@ -555,6 +555,139 @@
      }
     }
    }
+  },
+  {
+   "id": "D11",
+   "grupo": "diseno",
+   "titulo": "Contraste AA en todo el sitio (4.5:1; 3:1 en texto grande): paleta propuesta",
+   "estado": "en-progreso",
+   "fecha": null,
+   "archivos": [
+    "css/main.css",
+    "css/est-aula.css",
+    "css/est/*.css",
+    "css/anexo-circuitos.css",
+    "js/labs/cib1-u2.js"
+   ],
+   "notas": "Propuesta de la auditoría V-129, para decisión del autor porque cambia tokens documentados. 144 páginas fuera de Filosofía (Filosofía ya se corrigió) tienen texto bajo 4.5:1 según _haud.html (fondo sólido efectivo; 3:1 para texto de 24 px, o de 18.66 px en negritas). Tonos calculados con PHP (mismo matiz, menos luminosidad, 4.6:1 o más contra todos sus fondos). TEXTO: .c-par #EF6C00 → #AD4E00 (2.61 → 4.60; 40 páginas de Mat y Cib I, sobre el lila de los pasos); .mx-campo--b y .c-y #2E7D32 → #2C7830 (4.35 → 4.64; 38); code de Bootstrap #D63384 → #C32775 (3.81 → 4.60; 42 de Cib I y II); enlaces, títulos y cifras en azul #1C7ED6 → #186EBB (3.67 → 4.61), verde #2F9E44 → #257E36 (3.14 → 4.66) y naranja #E8590C → #C84D0A (3.58 → 4.64) (25, 24 y 16 páginas de Mat y Est); .mx-campo--c #B45309 → #AA4F09 (4.26 → 4.65; 14); b.v-* y años de la línea del tiempo de Cib I 1.1 #00838F → #007580 (3.83 → 4.62; 5); gris .cnt #64748B → #5B6A7F (4.03 → 4.67); rojo de resultados de Aula Digital #E03131 → #C62828, que ya es el --c-res del sitio (de 3.82–4.51 a 4.76 o más, como ya se hizo en Filosofía); turquesa #0C8599 → #0C8093 (4.35 → 4.64); .nb-chip de Cib I #0D6EFD → #0261ED, #198754 → #177C4D y #C25E00 → #AE5400. FONDOS CON TEXTO BLANCO (insignias .aprendizaje__num, .lvtag, pestañas .active y botones .on): verde #2F9E44 → #28863A (3.45 → 4.60), azul #1C7ED6 → #1B77CB (4.20 → 4.62), naranja #E8590C → #C84D0A (3.58 → 4.64), naranja #F08C00 → #AB6400 (2.48 → 4.61), turquesa #0C8599 → #0C8093, .mbtn.on #EF6C00 → #BF5600 (3.08 → 4.62) y btn-info de Est I 1.2 a 1.4 #0DCAF0 → #088098 (1.96 → 4.61). .mx-nota en los encabezados azul marino de Cib I 2.6, 2.8 y 2.9: #475569 → #CBD5E1 (1.90 → 9.71). Regla (LEC-026): el texto lleva un tono más oscuro que la figura; las figuras pueden conservar su color. Al aplicar: cambiar cada token en un solo lugar, repetir _haud.html en las 272 páginas y actualizar el estándar de Aula Digital (rojo de resultados). Aprobada por el autor (2026-12-24, «si»); se aplica en V-130."
+  },
+  {
+   "id": "D12",
+   "grupo": "diseno",
+   "titulo": "Áreas táctiles de 44 px a 390 px (V-24) fuera de Filosofía: propuesta",
+   "estado": "en-progreso",
+   "fecha": null,
+   "archivos": [
+    "css/est-aula.css",
+    "css/est/*.css",
+    "css/mat/anexo-mat.css",
+    "css/main.css"
+   ],
+   "notas": "Propuesta de la auditoría V-129, para decisión del autor porque cambia el aspecto compacto de varias tablas. El README §5 y V-24 piden 44 px, pero a 390 px hay 50 páginas con controles más bajos (Filosofía ya se corrigió): Estadística (btn-sm de 31 px; campos de tablas de 28.9 a 31.6 px; en Est I 2.1, las 272 filas del editor de datos con campos de 28.9 px y el botón ed-del de 27 × 21.6 px; summary de 24 px; chips de 30.8 px), anexos de Matemáticas (pestañas de 26.7 px y btn-sm de 31 px) y Cibernética (ide-btn y otros); además, 176 piezas SVG interactivas en 18 páginas. Opciones: (a) min-height de 44 px en celular, que alarga las tablas; (b) área táctil mayor con relleno o un ::after transparente sin cambiar el tamaño visible (recomendada para tablas y SVG; el arnés tendría que medir esa área). Al aplicar: medir con _haud.html a 390 px y revisar que las tablas sigan sin desborde. Aprobada por el autor (2026-12-24, «si»); se aplica en V-130, solo en celular (el diseño de PC no cambia)."
+  },
+  {
+   "id": "G24",
+   "grupo": "construccion",
+   "titulo": "Páginas vacías: aviso «En preparación» mientras se construyen (24 páginas de FIL2, TSF I y TSF II)",
+   "estado": "pendiente",
+   "fecha": null,
+   "archivos": [
+    "tools/paginas_fil.php",
+    "js/views/tema-view.js",
+    "materias/fil2/",
+    "materias/tsf1/",
+    "materias/tsf2/"
+   ],
+   "notas": "Hallazgo V-129: las 24 páginas sin construir (FIL2 1.5, 1.6 y 2.1 a 2.6; TSF I y TSF II, 8 cada una) están publicadas con el contenido vacío: quien las abre solo ve el encabezado y el pie (sin h1). Propuesta: mostrar al menos el título, los aprendizajes del programa 2024 (ya están en data/asignaturas/*.json) y un aviso «Página en preparación» hasta que G20 las termine. No toca las 227 páginas construidas."
+  },
+  {
+   "id": "G25",
+   "grupo": "construccion",
+   "titulo": "Contenido faltante: infografías y anexos de Filosofía y Temas Selectos, y figuras en 20 páginas",
+   "estado": "pendiente",
+   "fecha": null,
+   "archivos": [
+    "infografias/",
+    "tools/generar_infografias.py",
+    "materias/fil1/",
+    "materias/fil2/",
+    "materias/tsf1/",
+    "materias/tsf2/",
+    "materias/cib1/",
+    "materias/cib2/"
+   ],
+   "notas": "Hallazgos V-129. (1) 39 temáticas sin infografía, todas de Filosofía I (11), Filosofía II (12), TSF I (8) y TSF II (8); las otras 8 asignaturas la tienen en cada tema. (2) Filosofía y Temas Selectos no tienen anexos; las otras 8 asignaturas tienen de 1 a 3, de repaso (como «Todo Matemáticas I») o complementarios (como «Código ASCII»). (3) 20 páginas construidas sin SVG ni lienzo: Mat I 4.5; Cib I 2.1, 2.3, 2.9, 2.10, 2.11, 2.15, 3.10, 3.11, 3.12 y el anexo del código ASCII; Cib II 2.1, 2.3, 2.5, 2.6, 2.7, 3.2, 4.5, 4.7 y el anexo de ejercicios. Usan tablas, código o texto; valorar en cada una si ayuda una figura (diagrama de flujo de las estructuras de control, mapa de Karnaugh con sus agrupaciones, escalera de conversión de bases, arreglo bidimensional, jerarquía de menús). Hacer después de G20, con las reglas de cada asignatura y las cifras comprobadas con PHP."
+  },
+  {
+   "id": "G26",
+   "grupo": "construccion",
+   "titulo": "Mantenimiento: generadores desactualizados, versiones de los recursos base y archivos sueltos publicados",
+   "estado": "pendiente",
+   "fecha": null,
+   "archivos": [
+    "tools/paginas_est.py",
+    "tools/paginas_est_nuevas.py",
+    "tools/paginas_est_datos.py",
+    "tools/aula_est/",
+    "README.md"
+   ],
+   "notas": "Hallazgos V-129. (1) Los generadores de Python no conocen lo que se agregó a mano después de su último cambio (paginas_est.py, 16 de diciembre; paginas_est_nuevas.py y paginas_est_datos.py, 17 de diciembre): ninguno menciona ejercicios.css, ejercicios.js ni los *-ej.js, que ya cargan 6 páginas de Estadística, ni los módulos de sus 5 anexos (axioma.js, est/anexos.js, est1-anexo-02.js y est2-anexo-03.js). Volver a generar borraría esos módulos. En esta PC no hay Python: actualizar los .py a mano o anotar en el README que no se corran sin integrar antes esos cambios. (2) 152 archivos locales se cargan sin ?v= (3019 referencias en 271 páginas; entre ellos main.css, config.js, data.js, header.js, footer.js, util.js, app.js y los motores de los laboratorios). GitHub Pages los sirve con max-age=600: después de publicar, un navegador puede usar hasta 10 minutos una copia vieja y mezclar versiones. Propuesta: huella md5, como en Estadística. El anexo de Swing queda fuera a propósito: su service worker trae primero la red. (3) tools/aula_est/*.html se publican aunque nada los enlaza: 7 fragmentos sin lang, title ni viewport y 23 referencias rotas a auth-config.js, aula-header.js y aula-datos.js. Moverlos fuera de lo publicado o marcarlos con noindex. (4) Peso: mediana de 786 KB por página; las infografías más pesadas son las de Mat III (1566 KB), Mat IV (1424 KB), Mat II (1208 KB) y Cib I (1111 KB)."
+  },
+  {
+   "id": "G27",
+   "grupo": "construccion",
+   "titulo": "Sitio: página 404, ícono, descripción y estilos de impresión",
+   "estado": "pendiente",
+   "fecha": null,
+   "archivos": [
+    "404.html",
+    "css/main.css",
+    "js/views/header.js"
+   ],
+   "notas": "Hallazgos V-129: no hay 404.html (GitHub Pages muestra su página genérica, sin el menú del sitio); solo el anexo de Swing tiene ícono (rel=icon) y no hay favicon.ico; solo el portal tiene meta description, así que las vistas previas de los enlaces no llevan descripción; ninguna hoja tiene @media print. Propuesta: 404.html con el encabezado del sitio y enlaces a las 12 asignaturas; ícono del sitio (con el escudo cuando G09 tenga los archivos); meta description tomada del catálogo; estilos de impresión que oculten la navegación y los botones y abran lo plegado."
+  },
+  {
+   "id": "G28",
+   "grupo": "verificacion",
+   "titulo": "Ligas externas que no se pudieron comprobar automáticamente (11)",
+   "estado": "pendiente",
+   "fecha": null,
+   "archivos": [
+    "materias/mat1/u1-01-significado-de-los-numeros.html",
+    "materias/cib1/u1-05-sustentabilidad.html"
+   ],
+   "notas": "Hallazgo V-129: de 577 ligas externas responden 563 y 2 de LibreTexts que daban 404 se corrigieron (Mat I 1.2). Quedan por abrir a mano en un navegador: 9 sitios que rechazan a los clientes automáticos con 403 (artículo de Turing en Mind de OUP, Wiley, ACM, ETHW, UMN, MIT Press, Royal Society, Banxico e ISO); un PDF de redescolar.ilce.edu.mx que no respondió en 90 s (Mat I 1.1); y el artículo de nature.com s41591-023-02419-z, que dio 502 dos veces (Cib I 1.5). No se intentó saltar esos bloqueos. El texto «http://www. unamiradaalaciencia…» viene así en el programa (data) y no es una liga: se deja igual."
+  },
+  {
+   "id": "G29",
+   "grupo": "construccion",
+   "titulo": "Cibernética I: elementos 3D construidos desde cero con three.js y versión 3D de cada figura SVG",
+   "estado": "pendiente",
+   "fecha": null,
+   "archivos": [
+    "materias/cib1/",
+    "js/labs/cib1-u1.js",
+    "js/labs/cib1-u2.js",
+    "js/labs/cib1-u3.js",
+    "js/labs/cib1-anexo-circuitos.js",
+    "js/labs/motor-cib.js",
+    "js/3d/"
+   ],
+   "notas": "Solicitud del autor (2026-12-24, durante V-130): «agrega al checklist que todo cibernetica 1 los elementos que tenemos se cosntruyans desde cero con tree.js agendalo al checklist y cambia lso modelos 2d que hiciste con svg a tree.js para que sean 3D audtiroria al finalizar». Se entiende «tree.js» como three.js (biblioteca 3D de WebGL, licencia MIT). Alcance: las 36 páginas de Cibernética I (temáticas y anexos), con 62 figuras 2D (SVG) según el inventario fig3d; 0 tienen 3D. Las 11 páginas sin figuras (2.1, 2.3, 2.9, 2.10, 2.11, 2.15, 3.6, 3.10, 3.11, 3.12 y el anexo del código ASCII) se valoran una por una, como en G25. Método: (1) investigar antes la versión vigente de three.js, su carga por CDN con importmap y módulos, y su licencia, sin inventar; (2) cada modelo se arma desde cero con las geometrías y materiales de three.js (sin modelos descargados); (3) se mantiene la regla de G23 y Filosofía: la figura 2D queda por defecto y un botón la cambia a 3D («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»), salvo que el autor indique otra cosa; (4) se respetan las reglas de color y contraste (LEC-026, V-130), las áreas táctiles de 44 px y la ausencia de desborde a 390, 768 y 1280 px; (5) cada página convertida se anota en su fig3d. Orden: después de V-130 (D11 y D12). Al terminar, auditoría completa de Cibernética I (verificación 131)."
+  },
+  {
+   "id": "G30",
+   "grupo": "construccion",
+   "titulo": "Estadística I, anexo A.2 «Todo Estadística I»: gráficas y modelos 3D con three.js",
+   "estado": "pendiente",
+   "fecha": null,
+   "archivos": [
+    "materias/est1/anexo-02-todo-estadistica-1.html",
+    "js/labs/est1-anexo-02.js",
+    "css/est/anexo-todo.css",
+    "js/3d/"
+   ],
+   "notas": "Solicitud del autor (2026-12-24, durante V-130, después de G29): «lo miusmo para esta fistica 1  en el anexo que unifica todo agrega tree.js para las graficas  y modelos». Se entiende: igual que G29 (three.js, modelos hechos desde cero y auditoría al terminar), en el anexo que reúne Estadística I (EST1-AX02, «Todo Estadística I»). Inventario fig3d: 9 figuras 2D (SVG de js/labs/est1-anexo-02.js: gráfica de frecuencias, pastel, dispersión, diagrama de Venn, tallo y hoja, puntos y fichas, entre otras) y 0 en 3D. Método: el de G29; cada gráfica 3D usa los mismos datos y cifras de su versión 2D, comprobados con PHP (frecuencias, medias, porcentajes y probabilidades); la 2D queda por defecto con el botón 2D | 3D; colores por elemento, resultados en rojo y V.A. en negritas. Orden: después de V-130 y junto con G29 (comparten la carga de three.js). Al terminar, auditoría del anexo (verificación 132)."
   }
  ],
  "portal": {
@@ -747,6 +880,11 @@
        "fecha": "2026-12-15",
        "descripcion": "Elemento visual e interactivo del círculo y barra (#lab-circulo, EJ06) estilo Cuadernillos: deslizadores de Numerador y Denominador, sectores circulares clicables (.pie-slice), barra unitaria, tarjetas .mini-grid y explicación por factorización prima del denominador.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "2 ligas de LibreTexts que daban 404 apuntan a sus direcciones vigentes, que responden 200 (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -1672,7 +1810,7 @@
      "orden": null,
      "tipo": "anexo",
      "numeracion": "A.1",
-     "titulo": "Todo Matemáticas I (repaso interactivo)",
+     "titulo": "Todo Matemáticas I: números, variación, ecuaciones y sistemas (repaso)",
      "archivo": "materias/mat1/anexo-01-todo-matematicas-1.html",
      "estado": "hecho",
      "bloques": {
@@ -1692,6 +1830,16 @@
        "fecha": "2026-12-22",
        "descripcion": "Anexo creado y verificado (verificación 114).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Título igualado al de data/catalogo.json (auditoría general, verificación 129): el checklist decía «Todo Matemáticas I (repaso interactivo)».",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -3204,7 +3352,7 @@
      "orden": null,
      "tipo": "anexo",
      "numeracion": "A.1",
-     "titulo": "Todo Matemáticas II (repaso interactivo)",
+     "titulo": "Todo Matemáticas II: cuadráticas, geometría plana, Tales y Pitágoras (repaso)",
      "archivo": "materias/mat2/anexo-01-todo-matematicas-2.html",
      "estado": "hecho",
      "bloques": {
@@ -3224,6 +3372,16 @@
        "fecha": "2026-12-22",
        "descripcion": "Anexo creado y verificado (verificación 115).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Título igualado al de data/catalogo.json (auditoría general, verificación 129): el checklist decía «Todo Matemáticas II (repaso interactivo)».",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -3305,6 +3463,11 @@
        "fecha": "2026-12-16",
        "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat3.py y js/labs/mat3-u1-t01.js. Probada en navegador (sin errores de consola ni de KaTeX).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Modal «¿Cómo se calcula el ángulo A?» (V-129): el botón apuntaba a un modal que no existía. Ahora explica paso a paso el ejemplo del momento (tan A = a/b, A = tan⁻¹(a/b), grados, minutos y segundos, y comprobación con el seno), con la respuesta en rojo; comprobado con PHP en 4 casos.",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -4703,7 +4866,7 @@
      "orden": null,
      "tipo": "anexo",
      "numeracion": "A.1",
-     "titulo": "Todo Matemáticas III (repaso interactivo)",
+     "titulo": "Todo Matemáticas III: trigonometría, recta y cónicas (repaso)",
      "archivo": "materias/mat3/anexo-01-todo-matematicas-3.html",
      "estado": "hecho",
      "bloques": {
@@ -4723,6 +4886,16 @@
        "fecha": "2026-12-22",
        "descripcion": "Anexo creado y verificado (verificación 116).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Título igualado al de data/catalogo.json (auditoría general, verificación 129): el checklist decía «Todo Matemáticas III (repaso interactivo)».",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -5277,6 +5450,11 @@
        "fecha": "2026-12-16",
        "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u2-t07.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Pasos de las cónicas sin «NaN» (V-129): la ventana de la gráfica ya no reemplaza el parámetro k o b (o.vent). Circunferencia, elipse y parábola comprobadas con PHP.",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6030,7 +6208,7 @@
      "orden": null,
      "tipo": "anexo",
      "numeracion": "A.1",
-     "titulo": "Todo Matemáticas IV (repaso interactivo)",
+     "titulo": "Todo Matemáticas IV: funciones polinomiales, racionales, exponenciales, logarítmicas y trigonométricas (repaso)",
      "archivo": "materias/mat4/anexo-01-todo-matematicas-4.html",
      "estado": "hecho",
      "bloques": {
@@ -6050,6 +6228,16 @@
        "fecha": "2026-12-22",
        "descripcion": "Anexo creado y verificado (verificación 117).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Título igualado al de data/catalogo.json (auditoría general, verificación 129): el checklist decía «Todo Matemáticas IV (repaso interactivo)».",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6133,6 +6321,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6177,6 +6370,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6231,6 +6429,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Bloque 6 (actividades y autoevaluación) agregado y verificado (verificación 119): 4 ejercicios con datos ficticios de alumnos del CCH (gráfica circular del transporte, gráfica de puntos del número de hermanos, histograma con fronteras y ojiva con interpolación); 27 pasos. PHP: ángulos 126°, 108°, 72°, 36°, 18° (suma 360°); moda 1 con 8 puntos, rango 6, 40 %; fronteras 29.5–39.5, x₃ = 34.5, Fa₄ = 32; Fr(49.5) = 0.8; menos de 45 min ≈ 27.95; mediana ≈ 37. 0 errores, 0 katex-error, 0 NaN; sin desborde a 390 y 1280 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6275,6 +6478,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6319,6 +6527,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6373,6 +6586,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Bloque 6 (actividades y autoevaluación) agregado y verificado (verificación 119): 4 ejercicios con datos ficticios de alumnos del CCH (tabla de contingencia turno × trabaja, asociación por porcentajes por fila, barras apiladas al 100 % de deporte por semestre con figura, inferencia informal frecuencia contra porcentaje en el uso de la biblioteca); 23 pasos. PHP: n = 240, marginal 60, 17.5 %, 70 %; 15 %, 35 %, 25 %, 20 puntos; 60 %, 45 %, 40 %, 51.67 %; 40 %, 50 %, 61.54 %. 0 errores, 0 katex-error, 0 NaN; sin desborde a 390 y 1280 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6427,6 +6645,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Bloque 6 (actividades y autoevaluación) agregado y verificado (verificación 119): 4 ejercicios con datos ficticios de alumnos del CCH (medias y covarianza con tabla de desviaciones, Pearson con fórmula estándar y comprobación algebraica, recta de regresión con predicción y residuo, correlación negativa redes-sueño con la fórmula de sumas) y diagramas de dispersión; 26 pasos. PHP (dos fórmulas): x̄ = 3, ȳ = 7.2, Σ = 8, s_xy = 2; Sxx = 10, Syy = 6.8, r = 0.9701; m = 0.8, b = 4.8, ŷ(3.5) = 7.6, e = −0.4; Σxy = 138, r = −0.9922, m = −0.6143, b = 9.2333, ŷ(2.5) = 7.6976. 0 errores, 0 katex-error, 0 NaN; sin desborde a 390 y 1280 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6471,6 +6694,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6525,6 +6753,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Bloque 6 (actividades y autoevaluación) agregado y verificado (verificación 119): 4 ejercicios (enfoque clásico con la tómbola de 20 boletos y regla de la adición, enfoque frecuencial con tachuela y ley de los grandes números con gráfica, probabilidades con tabla de contingencia lentes × semestre, identificar el enfoque clásico, frecuencial o subjetivo); 28 pasos; respuestas con fracción o decimal. PHP: 6/20 = 0.3, 8/20 = 0.4, 5/20 = 0.25, 13/20 = 0.65; 0.62 y 31 de 50; 0.54; distancias 0.2, 0.04, 0.008; 0.35, 0.15, 0.65, 0.65. 0 errores, 0 katex-error, 0 NaN; sin desborde a 390 y 1280 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6569,6 +6802,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6613,6 +6851,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6701,6 +6944,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Anexo construido: 5 secciones (axioma y dogma con comparativa y cuestionario; axiomas de Kolmogorov; la hoja Ω = 1 animada en 7 pasos que se corta en 10 pedazos, se reparte en montones de 6, 3 y 1 y se rearma; la carrera de tres caballos con los 13 pasos y 3 incisos del desarrollo previsto, colores fijos A azul, B verde, C violeta y rojo solo en resultados; «Prueba tú» con razones de 2 a 4, calificación por casilla y solución con hoja y pasos). Valores comprobados con código en las 9 combinaciones.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "verificaciones": [
@@ -6739,6 +6987,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Anexo creado y verificado (verificación 113).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6835,6 +7088,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Verificación 107: selector único de problemas con Anterior/Siguiente, procedimiento en la página (sin modal), apoyo visual por problema y V.A. en negritas.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6891,6 +7149,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Verificación 105: grupo «Pascal» con el triángulo en sección propia y ejemplo resuelto con Pascal y con la fórmula binomial.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6945,6 +7208,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Bloque 6 (actividades y autoevaluación) agregado y verificado (verificación 119): 4 ejercicios con contextos ficticios (uniforme del Metro, triangular del retraso del camión, constante k de f(x) = kx, P(X = a) = 0 y discreta contra continua) con gráficas de densidad y el área sombreada en el paso a paso; 25 pasos. PHP con integración numérica de Simpson y con figuras: k = 1/6, 1/3, 0.5, E(X) = 3; f(4) = 0.25, 0.125, 0.75, 9/32; k = 0.08, 0.25, 0.32, 0; 0.5, 2/3, 0. 0 errores, 0 katex-error, 0 NaN; sin desborde a 390 y 1280 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6989,6 +7257,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -7038,6 +7311,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Verificación 109: sección población vs. muestra con datos agrupados (calificaciones del CCH Oriente), medidas en paralelo y conclusiones.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -7092,6 +7370,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Bloque 6 (actividades y autoevaluación) agregado y verificado (verificación 119): 4 ejercicios con parámetros ficticios (distribución muestral de la media de horas de sueño, efecto del tamaño de muestra en el error estándar, distribución muestral de la proporción, TLC con población asimétrica) y campanas con el área sombreada; 26 pasos. PHP (Φ por serie de erf, z a 2 decimales): σx̄ = 0.2, 0.0668, 0.7745; σx̄ = 0.1, 0.1587, 0.0228, 2 veces; σp̂ = 0.0324, z = 1.54, 0.0618, 0.8764; σx̄ = 0.8571, z = 2.33, 0.0099. 0 errores, 0 katex-error, 0 NaN; sin desborde a 390, 768 y 1280 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -7136,6 +7419,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -7180,6 +7468,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -7224,6 +7517,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -7260,6 +7558,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -7294,6 +7597,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificado el 2026-12-21 (verificación 100): la página tiene contenido completo; 0 errores de consola y 0 katex-error; sin desborde horizontal a 390, 768 y 1280 px; header y footer compartidos; controles con nombre accesible.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -7324,7 +7632,13 @@
      "verificaciones": [
       110
      ],
-     "cambios": [],
+     "cambios": [
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
+      }
+     ],
      "fig3d": {
       "estado": "pendiente",
       "figuras": 10,
@@ -9080,6 +9394,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: POO, UML de clase/objeto/secuencia, generador de código, MVC; códigos COD de consola con salida esperada, ejemplo interactivo, actividad y banco (tools/cib/cib2_u1.php + js/labs/cib2-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9123,6 +9442,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: POO, UML de clase/objeto/secuencia, generador de código, MVC; códigos COD de consola con salida esperada, ejemplo interactivo, actividad y banco (tools/cib/cib2_u1.php + js/labs/cib2-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9170,6 +9494,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: POO, UML de clase/objeto/secuencia, generador de código, MVC; códigos COD de consola con salida esperada, ejemplo interactivo, actividad y banco (tools/cib/cib2_u1.php + js/labs/cib2-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9260,6 +9589,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: POO, UML de clase/objeto/secuencia, generador de código, MVC; códigos COD de consola con salida esperada, ejemplo interactivo, actividad y banco (tools/cib/cib2_u1.php + js/labs/cib2-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9351,6 +9685,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9664,6 +10003,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9711,6 +10055,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: herencia (cadena de constructores, búsqueda de métodos), polimorfismo, clases abstractas con suma de Riemann, interfaces, clases anónimas/anidadas, modelado de jerarquías y separación lógica/presentación; actividad y banco (tools/cib/cib2_u3.php + js/labs/cib2-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9841,6 +10190,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: herencia (cadena de constructores, búsqueda de métodos), polimorfismo, clases abstractas con suma de Riemann, interfaces, clases anónimas/anidadas, modelado de jerarquías y separación lógica/presentación; actividad y banco (tools/cib/cib2_u3.php + js/labs/cib2-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -10016,6 +10370,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -10243,7 +10602,8 @@
       "Instalable como app (manifiesto, íconos y service worker solo para esta página).",
       "Cards de entrada: «Swing: figuras», «Eventos en Swing» (nombre provisional) y «Componentes de Swing» (modal).",
       "Modal con 30 componentes de Swing, buscador y badges de color por tipo (contraste AA).",
-      "Eventos en Swing: 12 tarjetas separadas (ActionListener, KeyListener, ItemListener, ChangeListener, MouseListener, MouseMotionListener, FocusListener, WindowListener); solo el listener, con «Hola mundo» de ejemplo."
+      "Eventos en Swing: 12 tarjetas separadas (ActionListener, KeyListener, ItemListener, ChangeListener, MouseListener, MouseMotionListener, FocusListener, WindowListener); solo el listener, con «Hola mundo» de ejemplo.",
+      "Sección «Los métodos de cada figura» plegada por defecto: en celular, mosaico de las 8 figuras que abre un modal con pasos; en PC, tarjetas plegables en 2 o 3 columnas según el ancho."
      ],
      "cambios": [
       {
@@ -10270,14 +10630,50 @@
        "fecha": "2026-12-22",
        "descripcion": "Inicio con cards que cambian la vista (#figuras, #eventos, #componentes) y botón «Inicio» arriba; el botón Atrás del celular también regresa. Componentes también como vista propia.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-23",
+       "descripcion": "Pendiente agregado (pedido del autor): en la vista #figuras, la sección 4 «Los métodos de cada figura» (referencia rápida de Graphics, #sw-ref) queda plegada por defecto. En celular, los métodos se abren en un modal con pasos (anterior y siguiente), para no alargar el desplazamiento y aprovechar toda la pantalla. En PC, la referencia se acomoda en dos o tres columnas según el ancho, para aprovechar todo el espacio. Palabras del autor: «Los métodos de cada figura colapsada por defecto se puede ver en tipo modal si es desde el celular y con step la idea es mejorar el desplazamiento desde un celular y aprovechar todo el espacio de un movil, si es desde pc maneja dos columnas y ajustalo tambien para vesion de PC que desde el PC se aprovehce todo el espacio en vista de dos coumans o tres columnas para movil usa modales». Se hará al terminar la página 1.4 de Filosofía II, que estaba en curso.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-23",
+       "descripcion": "Paso 1 de 2 (pedido del autor): la sección 4 «Los métodos de cada figura» de #figuras queda plegada por defecto y se arma desde el catálogo de figuras de js/labs/swing-movil.js. En celular (menos de 768 px de ancho, o en horizontal con 520 px de alto o menos): mosaico de las 8 figuras en 2 columnas (4 en horizontal) y botón «Ver paso a paso». Cada figura abre un modal a pantalla completa con un paso por figura: puntos con el ícono de cada figura, botones Anterior y Siguiente, contador «n de 8», deslizar con el dedo y flechas del teclado; Terminar, Esc o el botón Atrás del celular lo cierran sin mover la página. En PC: tarjetas plegables en 2 columnas desde 768 px y en 3 desde 1200 px, con «Abrir todas / Cerrar todas»; se abren en su lugar, sin modal. Cada figura muestra sus métodos (contorno y, si lo hay, relleno), qué es cada argumento, una nota en polígono, texto y trazo, y un ejemplo en un panel de 300 × 300 con las guías de cada argumento, su código y la llamada con los argumentos en color. El laboratorio y los ejemplos usan las mismas funciones de dibujo (fondoSvg, figSvg, guiasSvg y chipsLlamada).",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-23",
+       "descripcion": "Paso 2 de 2: auditoría (AUD-030). (1) Contraste: los colores de ancho y radio daban 3.58:1 sobre blanco y, sobre los chips de color, los de x, y, ancho y arcAlto daban de 3.09 a 4.20:1; ahora cada color tiene una tinta de texto más oscura: 31 parejas, 0 fallas, mínimo 4.64:1. (2) Las etiquetas de los chips medían 9.6 px (ahora 11.2 px) y los números de los ejes de los ejemplos, 10.7 px en tableta (ahora 14 px). (3) En el laboratorio, a 390 px, la etiqueta «alto = 110» se salía del lienzo (terminaba en 336 px con el borde en 332): ahora se coloca según su largo. La etiqueta del trazo de ejemplo chocaba con el «200» del eje: se movieron sus puntos. (4) Áreas táctiles (V-24): los puntos del modal medían 40 px de alto y el botón Cerrar, 32 × 32 px; ahora miden 44 px y 44 × 44 px. (5) El service worker pasa a swing-v5 para renovar la caché. Comprobado en Chrome sin pantalla: celular, 48 de 48 pruebas a 390 × 844, 844 × 390 y 360 × 740; PC, 14 de 14 a 768 × 1024, 1000 × 800 y 1280 × 900; 0 errores de JS, 0 desbordes y letra mínima de 11.2 px. Las pruebas de humo de inicio, eventos (12) y componentes (30) no dan errores. La foto del laboratorio (19 estados) solo cambia donde se buscaba. La geometría de los ejemplos (polígono, arco, óvalo y redondeado) se comprobó con PHP. Alto de la sección: en celular, de 1600 a 553 px; en PC, de 1418 a 242 px (1280) y a 312 px (768 y 1000).",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-23",
+       "descripcion": "Corrección adicional de la auditoría (V-24, misma página, fuera de la sección 4; anterior a esta tarea): los 8 filtros del catálogo de componentes medían 40 px de alto, el botón Cerrar del modal de componentes 32 × 32 px y la «X» de la ventana simulada de WindowListener 44 × 36 px; ahora miden 44 px, 44 × 44 px (el encabezado del modal sigue en 63 px y la cruz no se mueve) y 44 × 44 px. Medido a 390 px en las vistas de inicio, figuras, eventos y componentes y en los dos modales: ningún botón, filtro ni resumen queda por debajo de 44 px de alto (quedan el enlace para saltar al contenido, los enlaces dentro del texto, «Ampliar», de 36 px como fija AUD-001, y las casillas, que se miden por su etiqueta de 44 px). Pruebas repetidas sin cambios: 48 de 48 y 14 de 14, humo sin errores.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-23",
+       "descripcion": "Pendiente agregado (decisión del autor sobre G23): las figuras del anexo también tendrán versión 3D, con un botón para alternar entre 2D y 3D (2D por defecto, como en las demás páginas). Palabras del autor: «verdion 3d también permite slternar c on un boton». Alcance: el lienzo del laboratorio y los 8 ejemplos de «Los métodos de cada figura». La vista 3D muestra el mismo panel en perspectiva; el código Java no cambia, porque Graphics dibuja en 2D.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Versión 3D del anexo (G23, decisión del autor; AUD-031). (1) Interruptor 2D | 3D, con 2D por defecto, en el lienzo del laboratorio y en los 8 ejemplos de «Los métodos de cada figura»: en PC cada tarjeta tiene su visor; en celular, el modal de pasos usa un solo visor que pasa de un paso a otro. (2) La vista 3D (motor propio, js/3d/motor3d.js) muestra el mismo panel en perspectiva: cada relleno (fill) es una placa, cada contorno (draw) un tubo y lo que Java pinta después queda encima; conserva la rejilla, las medidas, los números de los ejes y el origen del 2D, y las guías de la figura elegida con los mismos valores y colores. Lo que queda fuera del panel se recorta como en Java, también el texto. (3) Tocar una figura en 3D la elige; para moverla o dibujar se vuelve a 2D, y el modo libre cambia solo a 2D. El giro tiene tope para no ver el panel por detrás. La letra de los ejes se calcula con la cámara para medir al menos 12.5 px; con el celular acostado, el lienzo 3D es más alto (0.8 del ancho). En el modal, deslizar o usar las flechas sobre el 3D lo gira sin cambiar de paso. (4) Motor 3D: opciones nuevas compatibles, sin efecto en las páginas que no las usan: etqDy y etqLado (dónde va un rótulo respecto a su punto), rotulosEvitanTexto (los rótulos esquivan los textos de las caras) y recorte (polígono que recorta el texto de una cara). (5) Corrección: en el modo libre, Lápiz, Borrador y Deshacer quedaban los tres con aria-pressed = true; ahora solo la herramienta activa. (6) El service worker pasa a swing-v6 y guarda css/3d.css y js/3d/motor3d.js. Comprobado en Chrome sin pantalla: en celular, 30 de 30 pruebas 3D a 390 × 844, 360 × 740 y 844 × 390; en PC, 27 de 27 a 768 × 1024 y 1280 × 900. Las pruebas cubren: la geometría de 10 figuras contra los argumentos del código Java, 4 figuras a medio salir del panel, el orden de pintado, los rótulos (iguales a las guías del 2D, con su color, sin salirse, encimarse ni tapar números), la letra mínima de 12.5 px, la escena dentro del lienzo y elegir con el dedo, con 0 desbordes y 0 errores de JS. Regresión del 2D sin cambios: foto del laboratorio con 19 de 19 estados idénticos a 390 y 1280; referencia 48 de 48 y 14 de 14 en 6 tamaños; humo y áreas táctiles iguales. Las 15 páginas de Filosofía con 3D se siguen dibujando sin errores a 390 y 1280 px. Contraste mínimo de los rótulos: 4.61:1 (sobre fondo negro, el peor caso). Inventario fig3d: 9 figuras grandes, 9 con 3D.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Service worker swing-v7 y botones del visor 3D y del interruptor 2D | 3D de 44 px (css/3d.css; V-129). Prueba 3D igual que antes: 30 de 30 en celular y 27 de 27 en PC.",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 1,
+      "estado": "hecho",
+      "figuras": 9,
       "pequenas": 1,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 9,
+      "revisado": "2026-12-24",
+      "nota": "Las 9 figuras grandes (lienzo del laboratorio y 8 ejemplos de «Los métodos de cada figura») tienen interruptor 2D | 3D, con 2D por defecto (2026-12-24, AUD-031)."
      }
     },
     {
@@ -10391,6 +10787,11 @@
        "fecha": "2026-12-23",
        "descripcion": "Auditoría G22 (atribuciones al programa): las frases «el programa…» se cotejaron con la edición oficial 2024 (primera edición, julio de 2024) y la fuente enlaza a ella. Copleston y Bruzzese quedan como bibliografía del programa 2024; García Morente, Zea, la bibliografía del Tema 1 y el Libro de las obras divinas de Hildegarda se atribuyen a la edición anterior.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px.",
+       "aplicado": true
       }
      ],
      "verificaciones": [
@@ -10435,6 +10836,11 @@
       {
        "fecha": "2026-12-23",
        "descripcion": "Auditoría G22 (atribuciones al programa): las frases «el programa…» se cotejaron con la edición oficial 2024 (primera edición, julio de 2024) y la fuente enlaza a ella. Guthrie (Los filósofos griegos, FCE) y Villoro quedan como bibliografía 2024; Zea, Ménage (Herder, 2009), Kirk, Raven y Schofield y Reale y Antiseri se atribuyen a la edición anterior.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px. Contraste: resultados en rojo #C62828 (--c-res del sitio) y paréntesis de las citas en #475569.",
        "aplicado": true
       }
      ],
@@ -10486,6 +10892,11 @@
        "fecha": "2026-12-23",
        "descripcion": "Auditoría G22 (atribuciones al programa): las frases «el programa…» se cotejaron con la edición oficial 2024 (primera edición, julio de 2024) y la fuente enlaza a ella. La secuencia (preguntas, películas, debate Chomsky-Foucault, Arendt, Echeverría u Onfray, podcast) sí es del programa 2024 y ahora enlaza a esa edición; Onfray se cita en su edición de 2006, como el programa; Descartes, Locke y Sartre se atribuyen a la edición anterior.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px.",
+       "aplicado": true
       }
      ],
      "verificaciones": [
@@ -10530,6 +10941,11 @@
       {
        "fecha": "2026-12-23",
        "descripcion": "Auditoría G22 (atribuciones al programa): las frases «el programa…» se cotejaron con la edición oficial 2024 (primera edición, julio de 2024) y la fuente enlaza a ella. Foucault (Hermenéutica del sujeto) y Nussbaum (El cultivo de la humanidad) quedan como bibliografía 2024; Hadot, Nietzsche y la bibliografía del Tema 3 se atribuyen a la edición anterior.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px. Contraste: el «100 %» del resultado en #C62828 (antes 3.95:1).",
        "aplicado": true
       }
      ],
@@ -10581,6 +10997,11 @@
        "fecha": "2026-12-23",
        "descripcion": "Auditoría G22 (atribuciones al programa): las frases «el programa…» se cotejaron con la edición oficial 2024 (primera edición, julio de 2024) y la fuente enlaza a ella. Temática con la redacción 2024 («pluralidad de criterios y métodos»); Villoro queda como bibliografía 2024; Tarski se atribuye a la edición anterior.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px. Id repetido «linea» corregido (figura23.js) y .fil-cq en #AD3A0B (antes 4.40:1).",
+       "aplicado": true
       }
      ],
      "verificaciones": [
@@ -10630,6 +11051,11 @@
       {
        "fecha": "2026-12-23",
        "descripcion": "Auditoría G22 (atribuciones al programa): las frases «el programa…» se cotejaron con la edición oficial 2024 (primera edición, julio de 2024) y la fuente enlaza a ella. Aristóteles (Política, Gredos) queda como bibliografía 2024; Kant («¿Qué es la Ilustración?»), Echeverría («Lo político en la política») y Villoro (Estado plural) se atribuyen a la edición anterior.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px. Contraste: .fil-cq en #AD3A0B (antes 4.39:1).",
        "aplicado": true
       }
      ],
@@ -10691,6 +11117,11 @@
        "fecha": "2026-12-23",
        "descripcion": "Auditoría G22 (atribuciones al programa): las frases «el programa…» se cotejaron con la edición oficial 2024 (primera edición, julio de 2024) y la fuente enlaza a ella. La actividad del periódico sigue la secuencia 2024: cinco argumentos (antes decía diez) con los indicadores iluminados en colores distintos; bibliografía 2024 de la unidad (Copi y Cohen, Weston, Butler) y, aparte, la del Tema 1 de la edición anterior («Copi y Lohan», Hernández y Rodríguez, Deleuze). El aviso del tema 2.5 usa la expresión del programa 2024: «desigualdad de género».",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px. Contraste: .fil-cq en #AD3A0B (antes 4.47:1).",
+       "aplicado": true
       }
      ],
      "verificaciones": [
@@ -10746,6 +11177,11 @@
        "fecha": "2026-12-23",
        "descripcion": "Auditoría G22 (atribuciones al programa): las frases «el programa…» se cotejaron con la edición oficial 2024 (primera edición, julio de 2024) y la fuente enlaza a ella. La liga del programa daba 404 (programas2024/FILOSOFIA_I_II.pdf) y ahora va a programas2024/Filosofia_I_y_II.pdf; el organizador gráfico sigue la secuencia 2024 (qué es un argumento y sus elementos, equipos de cuatro); Arnaz, Cornman y Toulmin se atribuyen a la edición anterior.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px. Contraste: P₁, P₂, P₃ y C₁ de la lista de premisas en #1565C0 (antes 3.67:1).",
+       "aplicado": true
       }
      ],
      "verificaciones": [
@@ -10796,6 +11232,11 @@
        "fecha": "2026-12-23",
        "descripcion": "Pruebas en Chrome sin interfaz a 1280, 768 y 390 px: 7/7 ejercicios, 0 errores, sin desbordes, selección 5/5 y 4/4, letra SVG mínima de 12.2 px y ningún texto SVG fuera del lienzo ni encimado. Las 7 formas coinciden en lógica, 2D y 3D con las tablas calculadas en PHP (logica23.json), y las 1331 combinaciones de la pendiente (de 0 a 100 % de 10 en 10) coinciden con PHP en probabilidad y en personas. Encuadre 3D calculado con PHP (sin etiquetas encimadas ni postes tapados). Capturas revisadas a 1280 y 390 px.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px. Contraste: .k3 en #AD3A0B (antes 4.40:1) y .k-c en #166534 (antes 4.39:1).",
+       "aplicado": true
       }
      ],
      "verificaciones": [
@@ -10845,6 +11286,11 @@
       {
        "fecha": "2026-12-23",
        "descripcion": "Pruebas en Chrome sin interfaz a 1280, 768 y 390 px: 7/7 ejercicios, 0 errores, sin desbordes, selección 6/6 y 4/4, letra SVG mínima de 12.3 px y ningún texto SVG fuera de su caja ni encimado. Las 4096 combinaciones de pesos de la balanza coinciden con PHP (sumas, diferencia, ángulo, lado y veredicto); la viga 2D y la 3D giran el ángulo esperado en 7 casos, con platos, barras y etiquetas en su lugar. Encuadre 3D de las dos escenas calculado con PHP (sin etiquetas encimadas ni números tapados) y contraste de colores de texto de 4.5:1 o más, comprobado con PHP. Capturas revisadas a 1280 y 390 px.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px.",
        "aplicado": true
       }
      ],
@@ -10905,6 +11351,11 @@
       {
        "fecha": "2026-12-23",
        "descripcion": "Cotejo de citas y paráfrasis (LEC-028): 14 fragmentos de Sor Juana y 6 del programa, textuales; 93 frases en inglés localizadas en su fuente. Se corrigieron seis paráfrasis antes de publicar: el folleto de Lloyd (1833) y el sentido de «tragedia» según Whitehead; la «solución técnica» de Hardin; el argumento de generalización, reescrito sin género; la comparación con la lotería; el 1/N de Barnett (número de personas que votan), y los principios 5 y 6 de Ostrom.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px.",
        "aplicado": true
       }
      ],
@@ -11000,6 +11451,11 @@
        "fecha": "2026-12-23",
        "descripcion": "Cotejo de citas y paráfrasis contra la fuente descargada. Se corrigió antes de publicar: el latín de Cicerón dice «ethos» (no ἦθος); êthos es «carácter, naturaleza moral» (Wikipedia), en la tarjeta, el glosario y el ejercicio 1 (decía «modo de ser», que no está en las fuentes); Sartre: «a su hermano mayor lo habían matado» y se quitó «durante la ocupación alemana», que el texto no dice; la estrategia del programa va con el segundo aprendizaje y las temáticas 1.4 a 1.6; datos de Sánchez Vázquez (Algeciras, 1915-Ciudad de México, 2011; exiliado en México desde 1939; el programa lo incluye en la bibliografía complementaria, Grijalbo, 1979); los distractores de Maffie ya no atribuyen nada a Kant ni a los griegos; cronología con fechas (República hacia 375 a. C., Ética nicomáquea hacia 322 a. C., De fato 44 a. C.); Eutifrón acusa a su propio padre de homicidio; la entrada de la SEP sobre la moralidad es de J. Gert y B. Gert, y «Metaethics» de la IEP es de K. M. DeLapp.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px. Botones Sí / No de las preguntas del dilema de 41.6 a 44 px.",
+       "aplicado": true
       }
      ],
      "verificaciones": [
@@ -11054,6 +11510,11 @@
       {
        "fecha": "2026-12-23",
        "descripcion": "Cierre (paso 5 de 5): cotejo final del texto con las fuentes descargadas (programa 2024, línea del aprendizaje 1; SEP: «cannot be justified by their effects», «the Right is said to have priority over the Good», deon, «depend only on consequences», fechas de Kant; Wikipedia: Historia, c. 440 a. C.; IEP: «custom is lord of all»): todo coincide. Auditoría AUD-027, conflictos CNF-020 (fetch sin credenciales; revisión local sin conflictos) y lección LEC-036 en AUDITORIAS-Y-CONFLICTOS.md. Página terminada.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px. Id repetido «posturas» corregido (figura23.js).",
        "aplicado": true
       }
      ],
@@ -11120,6 +11581,11 @@
        "fecha": "2026-12-23",
        "descripcion": "Paso 5 de 5: auditoría anotada en AUDITORIAS-Y-CONFLICTOS.md (AUD-028; lecciones LEC-037, el IntersectionObserver avisa tarde en Chrome sin pantalla, y LEC-038, rótulos que parecen nombrar otra pieza). git fetch sin credenciales guardadas (CNF-021): HEAD = origin/main = d97948f, sin marcadores de conflicto en html, js, css, json ni md; stash@{0} y stash@{1} se conservan. Página terminada.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px.",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -11137,30 +11603,59 @@
      "numeracion": "1.4",
      "titulo": "Ética y diversidad cultural",
      "archivo": "materias/fil2/u1-04-etica-y-diversidad-cultural.html",
-     "estado": "pendiente",
+     "estado": "hecho",
      "bloques": {
       "1": "hecho",
-      "2": "pendiente",
-      "3": "pendiente",
-      "4": "pendiente",
-      "5": "pendiente",
-      "6": "pendiente",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "hecho",
+      "5": "hecho",
+      "6": "hecho",
       "7": "hecho"
      },
      "cambios": [
       {
        "fecha": "2026-12-22",
        "descripcion": "Página creada vacía con header y footer compartidos; el diseño se hará cuando el autor lo indique (verificación 111).",
-       "aplicado": false
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-23",
+       "descripcion": "Investigación cerrada y diseño definido (paso 1 de 5). Pasajes comprobados en sus fuentes: programa 2024 (aprendizaje 2, «Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo»; temática 1.4; bibliografía: Villoro 1999 para el alumnado, Olivé 2008 y Lugones 2008 para el profesorado, Taylor 2009 en la complementaria). Villoro, «Aproximaciones a una ética de la cultura» (Estado plural, pluralidad de culturas, pp. 110, 115, 118, 121, 125 y 128), por medio de Reyes Sáenz (CIALC-UNAM), M. T. Ramírez (Saberes 1(1), 2008, pp. 84-105: los cuatro principios, autonomía, autenticidad, finalidad y eficacia) y Beltrán García (Ideas y Valores 69(173), 2020: dos sentidos de autenticidad); El poder y el valor, pp. 147-148 (criterios de racionalidad internos), por medio de Reyes Sáenz; Mañón Garibay (sumario con los cuatro principios; «comparación denigrante» de Dascal y respuesta relativista). Olivé, «Un modelo multiculturalista más allá de la tolerancia» (Diánoia XLVIII(51), 2003, pp. 83-96: principio de justicia por necesidades básicas legítimas, aceptabilidad social, ejemplo de las pañoletas, prácticas racistas en salud o educación, responsabilidades del Estado) y «Multiculturalidad, justicia social y pueblos indígenas» (SIPIG-UNAM: cultura de la interculturalidad). SEP «Multiculturalism» (S. Song, rev. 2024: Taylor 1994, pp. 25, 33, 50, 58, 60 y 66; crítica de Coulthard 2007). Lugones, «Colonialidad y género» (Tabula Rasa 9, 2008, p. 82 y resumen). Sumner, Folkways (1906), §15 (Gutenberg 24253). Montaigne, Essais I 31 «Des cannibales» (Wikisource, ejemplar de Burdeos). Declaración Universal de la UNESCO sobre la Diversidad Cultural (2001), arts. 1, 2 y 4 (Cátedra UNESCO de Derechos Humanos, UNAM). CPEUM art. 2 (párrafos reformados DOF 30-09-2024; última reforma DOF 07-10-2026). INEGI, comunicado 24/21 (Censo 2020: 7 364 645 hablantes de lengua indígena de 3 años y más, 6.1 %; 2 576 213 personas afromexicanas o afrodescendientes, 2 %). INALI (68 pueblos, 11 familias y 364 variantes). No se abrieron: archivos.juridicas.unam.mx (certificado vencido, no se forzó), OHCHR y congreso.es (403), RU-DGB (sin conexión). Diseño: 4 secciones (La diversidad y el etnocentrismo; Villoro: una ética de la cultura; Reconocimiento y justicia: Taylor y Olivé; Colonialidad y diálogo intercultural). Figura 1 «Tres maneras de mirar la diversidad» (etnocentrismo, relativismo y pluralismo; cinco culturas en 2D y 3D: podio escalonado, muros, piso común y arcos de diálogo) con laboratorio de 9 afirmaciones y pregunta final (UNESCO, art. 4). Figura 2 «Cuatro principios para juzgar una cultura» (Villoro: cuatro columnas que sostienen las funciones de una cultura) con laboratorio de 8 casos de práctica. Clasificador con el criterio de aceptabilidad social de Olivé, diálogos, actividad, 10 ejercicios, glosario y fuentes.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-23",
+       "descripcion": "Página escrita y generada (paso 2 de 5): js/labs/fil/fil2-u1-t04.js, materias/fil2/u1-04-etica-y-diversidad-cultural.html (tools/paginas_fil.php) y reglas nuevas en css/fil/fil.css (.fil-pi__ops--3 y .fil-vi). Cuatro secciones (La diversidad cultural y el etnocentrismo; Villoro: una ética de la cultura; Reconocimiento y justicia: Taylor y Olivé; Colonialidad y diálogo intercultural), dos figuras 2D con botón 2D/3D («Tres maneras de mirar la diversidad cultural» y «Cuatro principios para juzgar una cultura»), laboratorio de 9 afirmaciones con pregunta final (UNESCO, art. 4), laboratorio de 8 casos en dos pasos con panel datos/fórmula/cálculo/comprobación/resultado y resultado en rojo, clasificador con la prueba de aceptabilidad social de Olivé, 3 tarjetas que giran, 2 diálogos con papeles sin nombre, 2 actividades, 10 ejercicios, glosario de 19 términos y 14 fuentes. El cotejo de citas corrigió antes de publicar: «por primera vez» del censo (el INEGI lo dice de otro dato), «navegante» y «en lo que hoy es Brasil» (no están en Montaigne), una cita de Villoro que era paráfrasis de Reyes Sáenz, y las paráfrasis de la autonomía y la eficacia, que ahora se atribuyen a M. T. Ramírez.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-23",
+       "descripcion": "Paso 3 de 5: encuadre, rótulos y choques 3D comprobados con PHP (marco14.php, con la proyección y la colocación de rótulos de js/3d/motor3d.js) en PC 708×425, tableta 654×392, celular 328×262 y pantalla completa 1280×648, en todos los estados: figura 1 neutra, con etnocentrismo, relativismo y pluralismo; figura 2 sin caso y con cada principio que se cumple o no se cumple. Correcciones: en celular «Los otros» tapaba cuerpos y la plataforma C (se corre 0.2 hacia fuera y 0.1 abajo, y «Nosotros» sube 0.1) y «Derechos humanos: piso común» tapaba las plataformas D y E (va más al frente); los nombres de los postes tapaban la base y, en celular, chocaban entre sí: ahora van en dos renglones parejos frente a la base (la altura sube 0.15 por unidad de x, por la perspectiva) y en celular el objetivo de la cámara baja a 0.6; en celular el nombre del techo, de unos 6 px como texto de la cara, pasa a un rótulo encima; el piso común y la base van en la capa −1 (el orden de pintor dibujaba el piso sobre las plataformas A y B); letras de las plataformas más grandes en celular. Resultado: ningún rótulo oculto, encimado, recortado, movido ni tapando piezas, y márgenes de 28 px o más. Contraste: 65 parejas con 4.5:1 o más (mínimo 4.71), tras oscurecer las letras B, C y E de las caras 3D y el texto del techo.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-23",
+       "descripcion": "Paso 4 de 5: arnés en Chrome a 1280, 768 y 390 px con un bloque propio de 1.4. Las 9 afirmaciones (3 con un error antes: 6 de 9 al primer intento), cada ficha en su tarjeta y la pregunta final; cada estado 2D y 3D coincide con estadoEn (alturas, muros, piso, arcos, rótulos e ids); un cambio entre actitudes pasa por el estado neutro, elegir la misma actitud la repite desde el neutro y un cambio a media animación deshace primero la actitud anterior. Los 8 casos en dos pasos (2 de 8 sin error), las píldoras, los postes, la grieta y el panel con el resultado en rojo; en 3D, el poste que falla baja a 0.48, se pone rojo y se agrieta, y vuelve al pasar al siguiente caso. 9/9 ejercicios, 0 errores y sin desbordes. La letra mínima del SVG en celular subió de 12.3 a 13.1 px (las píldoras de los casos medían 11.5 px). Cotejo final: el INEGI escribe «6.1% de la población total», pero con 126 014 024 habitantes daría 5.8 % (PHP); el CONAPO (Lara Castañeda, 2024) precisa «de la población de tres años y más»: la tarjeta dice ahora «de la población de esa edad» y se añadió esa fuente. 451 283 hablantes más que en 2010 (PHP). Bibliografía del programa cotejada: Villoro, para el alumnado; Olivé y Lugones, básicas para el profesorado; Taylor, complementaria. Capturas revisadas en PC y celular: figuras en 2D y 3D, laboratorios y secciones 3 y 4.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-23",
+       "descripcion": "Paso 5 de 5: auditoría anotada en AUDITORIAS-Y-CONFLICTOS.md (AUD-029; CNF-022, git fetch sin credenciales: HEAD = origin/main = 566db1b, sin marcadores de conflicto; lecciones LEC-039, porcentajes oficiales con denominador implícito, y LEC-040, piezas grandes y orden de pintor). Inventario de figuras (G23): 2 figuras grandes, las 2 con versión 3D.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Áreas táctiles de 44 px a 390 px (V-24; V-129): opciones, listas, campos, interruptor 2D | 3D, chips y botones del visor 3D pasaron de 40 a 44 px. Id repetido «diversidad» corregido (figura23.js).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 0,
+      "estado": "hecho",
+      "figuras": 2,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Página por construir (G20): se hará con sus figuras 2D y la versión 3D acoplada."
+      "con3d": 2,
+      "revisado": "2026-12-23"
      }
     },
     {
@@ -12281,7 +12776,8 @@
     "correcciones": [
      "css/main.css: .code-btn, .jtext, .jbutton, menús Swing simulados y .jf-form input a min-height 44px; .navbar-toggler 44×44; etiquetas de casillas y radios de 44 px.",
      "css/anexo-circuitos.css: .dot y .swatch de 44 px; .btn, .form-control, .form-select y .form-check de 44 px.",
-     "js/labs/cib2-u4.js: la vista previa escalada de setBounds (4.4) queda de solo lectura y fuera del orden de tabulación (no es un control)."
+     "js/labs/cib2-u4.js: la vista previa escalada de setBounds (4.4) queda de solo lectura y fuera del orden de tabulación (no es un control).",
+     "css/anexo-swing.css (2026-12-23, AUD-030, Cib II A.1): puntos del modal de la referencia de 40 a 44 px de alto; botón Cerrar de los dos modales de 32 × 32 a 44 × 44 px (márgenes negativos: el encabezado no crece y la cruz no se mueve); filtros del catálogo de componentes de 40 a 44 px; «X» de la ventana simulada de 44 × 36 a 44 × 44 px. Medido a 390 px en las cuatro vistas y los dos modales."
     ]
    },
    {
@@ -13368,7 +13864,8 @@
      "fil-motor.js: el marcador cuenta desde el inicio solo los ejercicios con comprobación automática (antes «0 de 8» y después «de 7»).",
      "fil.css: fracciones apiladas, pasos de colores y estilos de los laboratorios de 1.5 y 1.6.",
      "1.6: en 3D, tu celda del panóptico tiene piso rojo y la cámara la muestra de frente; en celular, las seis losetas se separan más y cada etiqueta va frente a su loseta.",
-     "Datos que no se pudieron comprobar se quitaron o se corrigieron (por ejemplo, el año del reloj de Russell, las fechas de Marx y el año de nacimiento de Bentham)."
+     "Datos que no se pudieron comprobar se quitaron o se corrigieron (por ejemplo, el año del reloj de Russell, las fechas de Marx y el año de nacimiento de Bentham).",
+     "js/3d/motor3d.js (2026-12-24, AUD-031, Cib II A.1): opciones nuevas y compatibles. etqDy y etqLado indican dónde va un rótulo respecto a su punto; con lado, también se prueba el lado contrario. rotulosEvitanTexto hace que los rótulos esquiven los textos de las caras. recorte es un polígono fuera del cual no se pinta el texto de una cara. Sin ellas el dibujo no cambia: las 15 páginas de Filosofía con 3D se probaron en 3D a 390 y 1280 px y se dibujan, eligen sus piezas y no dan errores de JS."
     ]
    },
    {
@@ -13439,6 +13936,51 @@
     "alcance": "Todas las asignaturas; tarea G21",
     "regla": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos»",
     "como": "Revisión por asignatura y unidad: contenido contra el programa, cifras con PHP, consola, desborde a 390/768/1280 px y escenas 3D que se vean bien.",
+    "estado": "pendiente"
+   },
+   {
+    "n": 129,
+    "titulo": "Auditoría general del proyecto: faltantes y mejoras de código y contenido",
+    "alcance": "Todo el sitio: portal, 12 índices, temáticas y anexos de las 12 asignaturas, infografías, datos (catálogo, programa y checklist), recursos compartidos y herramientas",
+    "regla": "Solicitudes del autor (2026-12-24): «auditA todos el proyecto y revisa faltantes» y «revisa que se puede mejorar en todo el proyecto asi como contenido»",
+    "como": "(1) Estática con PHP: enlaces y anclas, JSON válidos, marcadores de conflicto, catálogo contra programa 2024 y checklist, infografías, versiones ?v= y texto provisional. (2) Chrome sin pantalla en cada página a 390, 768 y 1280 px: errores de JS, recursos que fallan, katex-error, desborde horizontal, imágenes rotas, ids repetidos, controles sin nombre accesible y letra SVG mínima. (3) Contenido contra el programa 2024 por asignatura y unidad: aprendizajes, bloques 1 a 7, actividades y autoevaluación, anexos y figuras 2D | 3D. (4) Lista priorizada de faltantes y de mejoras (código, diseño y contenido) registrada aquí y en AUDITORIAS-Y-CONFLICTOS.md.",
+    "estado": "hecho",
+    "correcciones": [
+     "js/labs/mat3-u1-t01.js (Mat III 1.1): el botón «¿Cómo se calcula el ángulo A?» abría #modal-calculo-angulo-a, que no existía, y Bootstrap marcaba error al tocarlo. Ahora el modal se crea una vez y se llena con el ejemplo del momento: catetos opuesto y adyacente, tan A = a/b, A = tan⁻¹(a/b) (SHIFT y luego tan, en modo DEG), grados, minutos y segundos, comprobación con el seno, «k no cambia A» y la respuesta en rojo. PHP coincide en 4 casos: 3 y 4 → 36.8699° = 36° 52′ 12″; 5 y 12 → 22.6199° = 22° 37′ 12″; 1 y 1 → 45° exacto (se escribe «=»); 8 y 15 → 28.0725° = 28° 4′ 21″; el seno da el mismo ángulo. A 1280 y 390 px abre y cierra sin errores, sin katex-error y sin desborde.",
+     "js/labs/mat4-u2-t07.js (Mat IV 2.7): cono() guardaba la ventana de la gráfica en o.w y borraba el parámetro w (k en la circunferencia, b en la elipse): los pasos mostraban «(y − NaN)²». La ventana va ahora en o.vent. PHP coincide con la página: circunferencia, dominio [−2, 4], rangos [−2, 1] y [−5, −2], recta x = 2.5; elipse, y = ±(2/4)√(16 − x²), dominio [−4, 4], rangos [0, 2] y [−2, 0], x = 2; parábola, y = ±√(8x), dominio [0, ∞), x = 3. Prueba: 0 NaN, 0 katex-error y 4 trazos dibujados.",
+     "js/3d/figura23.js: si la página ya tiene un elemento con el id de la figura, la figura toma ese id + «-fig» (su clave en FIL.figs no cambia). Quita los ids repetidos «linea» (FIL1 1.5), «posturas» (FIL2 1.2) y «diversidad» (FIL2 1.4).",
+     "js/labs/motor-cib.js: umlCreaPop() crea #uml-pop (role=tooltip) antes de que umlPops() ponga aria-describedby. Antes, la referencia no tenía destino hasta el primer paso del cursor en 9 páginas de Cib II (1.1, 1.2, 1.3, 1.5, 2.2, 2.9, 3.1, 3.4 y 4.3). Repetición: 0 referencias rotas en ellas.",
+     "materias/mat1/u1-02 (Mat I 1.2): 2 ligas de LibreTexts que daban 404 (cada una aparece 2 veces) apuntan ahora a «4.1: Visualizar fracciones (Parte 1)» y «6.1: Entender por ciento»; las dos responden 200 con ese título.",
+     "Versiones ?v=: 167 referencias en 29 páginas (Estadística I y II, temáticas y anexos; anexos de Matemáticas I a IV) tenían huellas viejas; ahora llevan la huella md5 (8 caracteres) de cada archivo, como huella() de tools/paginas_est.py. Revisión en seco: 0 pendientes. tools/paginas_fil.php: $V = 20261224; antes del cambio, el generador reescribía las 15 páginas de Filosofía idénticas byte por byte.",
+     "materias/cib2/swing-sw.js: VERSION de swing-v6 a swing-v7, porque cambiaron motor-cib.js y css/3d.css, que están en su lista (regla del propio archivo: «al cambiar algo, sube VERSION»). Esta página no usa ?v=: su service worker trae primero la red y guarda la copia.",
+     "Contraste en Filosofía (LEC-026; css/fil/fil.css y js/labs/fil/fil1-u1-t02.js): .fil-cq y .fil-pe .k3 de #C2410C a #AD3A0B (4.40 → 5.27:1 o más sobre los fondos de los pasos, como ya estaba en FIL2 1.1); resultados en rojo con el token del sitio --c-res (#C62828) en .fil-tr__caras b, .fil-tr__n, .fil-hi__n y el «2» del ejercicio 7 de FIL1 1.2 (con #E03131 quedaban entre 3.82 y 4.51:1; ahora 4.76 o más); .fil-tr__cita span de #64748B a #475569 (4.03 → 6.42); .fil-pl__p b de #1C7ED6 a #1565C0 (3.67 → 5.03 sobre su fondo #E7F1FB); .fil-mu .k-c de #15803D a #166534 (4.39 → 6.24). Repetición en las 17 páginas de Filosofía a 390 y 1280 px: 0 textos bajo 4.5:1 (3:1 si es grande).",
+     "Áreas táctiles de 44 px en Filosofía (README §5, V-24): .fil-clas__op, .fil-vf select y .fil-hueco input (css/fil/fil.css) y .m3d__b, .f23__modo button y .f23__chip (css/3d.css) de 40 a 44 px; .fil-di__seg button (FIL2 1.1) de 41.6 a 44 px. A 390 px: de 38 a 113 controles bajo 44 px por página → 0 en las 15 páginas; a 390, 768 y 1280 px, 0 errores y 0 desbordes. Anexo de Swing, que comparte 3d.css: prueba 3D de _hsw.html con 30 de 30 en celular (390 × 844, 360 × 740 y 844 × 390) y 27 de 27 en PC (768 × 1024 y 1280 × 900), igual que en AUD-031; áreas táctiles sin cambios.",
+     "checklist.json: títulos de MAT1-AX01 a MAT4-AX01 iguales a los del catálogo."
+    ],
+    "resultado": "Hecho (2026-12-24). (1) Estática con PHP: 0 JSON inválidos, 0 marcadores de conflicto, 0 ids repetidos en el HTML, 0 enlaces con raíz absoluta y 0 url() rotas en CSS; 311 enlaces internos, ninguno roto; catálogo (263 páginas), programa 2024 (238 temas y 402 aprendizajes) y checklist (264 páginas, con el portal) sin diferencias, después de igualar al catálogo los títulos de los 4 anexos de Matemáticas. (2) Chrome sin pantalla en 272 páginas a 390, 768 y 1280 px (816 corridas, arnés _haud.html; segunda fase con todo lo plegable abierto): 0 errores de JS, 0 recursos que fallan, 0 katex-error, 0 imágenes rotas o sin alt, 0 desbordes horizontales, 0 controles sin nombre y 0 figuras ilegibles sin «Ampliar». Hallazgos corregidos: modal inexistente en Mat III 1.1, «NaN» en los pasos de Mat IV 2.7, ids repetidos en 3 páginas de Filosofía, aria-describedby sin destino en 9 de Cib II, 2 ligas 404 en Mat I 1.2, 167 ?v= viejos en 29 páginas, contraste y áreas táctiles de 44 px en las 15 páginas de Filosofía. Repetición: 0 ids repetidos, 0 «NaN» y solo las referencias del anexo de Swing que existen por diseño (rutas #figuras, #eventos y #componentes, y el título del modal, que se llena al abrir). (3) Contenido: los bloques 2 a 6 están completos en 227 de 251 temáticas y anexos; faltan las 24 páginas de FIL2 1.5 a 2.6, TSF I y TSF II (G20), que hoy se publican con el contenido vacío. Todas las temáticas construidas tienen ejercicios. 39 temáticas sin infografía (Filosofía y Temas Selectos), 20 páginas sin SVG ni lienzo (Mat I 4.5, 10 de Cib I y 9 de Cib II) y 3D en 16 de 251 páginas (G23). (4) Ligas externas: 577; responden 563 (554 a la primera y 9 de LibreTexts que el primer análisis cortó en un paréntesis); 2 daban 404 y se corrigieron; 11 quedan por revisar a mano (G28) y 1 es texto del programa, no liga. Para decisión del autor: paleta AA en 144 páginas (D11) y áreas táctiles de 44 px en 50 páginas fuera de Filosofía (D12). Mejoras registradas como tareas G24 a G28. Detalle en AUD-032."
+   },
+   {
+    "n": 130,
+    "titulo": "Contraste AA (D11) y áreas táctiles de 44 px (D12) en todo el sitio",
+    "alcance": "Las 144 páginas con texto bajo 4.5:1 y las 50 con controles de menos de 44 px a 390 px (fuera de Filosofía, que ya se corrigió en V-129): hojas compartidas (css/main.css, css/est-aula.css, css/est/*.css, anexos) y los laboratorios que ponen el color en línea",
+    "regla": "Respuesta del autor (2026-12-24): «si» a «¿Aplico la paleta de contraste (D11) en las 144 páginas y los 44 px (D12) en las 50, y con qué faltante sigo después, por ejemplo Filosofía II 1.5?». Reglas: WCAG 4.5:1 (3:1 en texto de 24 px, o de 18.66 px en negritas) contra el fondo real (LEC-026); el texto lleva un tono más oscuro que la figura y las figuras conservan su color; cada token se cambia en un solo lugar; README §5 y V-24 (44 px a 390 px); el diseño de PC no cambia.",
+    "como": "(1) Inventario completo con _haud.html (todas las fallas agrupadas por color, fondo y selector, no solo las primeras 8). (2) Tonos calculados con PHP (mismo matiz, menos luminosidad, 4.6:1 o más contra todos sus fondos). (3) Cambio en la regla o el token de cada texto. (4) 44 px en celular (max-width 576 px) para botones, campos, selects, summary y chips; en piezas SVG, área táctil mayor sin cambiar la figura donde se pueda. (5) Repetir _haud.html en las 272 páginas a 390, 768 y 1280 px: 0 fallas de contraste, 0 controles chicos, sin desborde ni errores.",
+    "estado": "en-progreso"
+   },
+   {
+    "n": 131,
+    "titulo": "Auditoría de Cibernética I con los modelos 3D de three.js",
+    "alcance": "Las 36 páginas de Cibernética I (temáticas y anexos) después de G29",
+    "regla": "Solicitud del autor (2026-12-24): «audtiroria al finalizar» (G29). Reglas de siempre: comprobar con código toda cifra, colores por elemento y resultados en rojo, sin desborde a 390, 768 y 1280 px, 44 px táctiles, contraste AA.",
+    "como": "Arnés en Chrome sin pantalla a 390, 768 y 1280 px en modo 2D y 3D: errores de JS, WebGL disponible y respaldo 2D si falta, encuadre y rótulos legibles, choques entre piezas, rendimiento (sin bucles de dibujo cuando no hay cambios), contraste, áreas táctiles y desborde; contenido de cada modelo contra el programa 2024 y las fuentes.",
+    "estado": "pendiente"
+   },
+   {
+    "n": 132,
+    "titulo": "Auditoría del anexo «Todo Estadística I» con gráficas y modelos 3D de three.js",
+    "alcance": "materias/est1/anexo-02-todo-estadistica-1.html y js/labs/est1-anexo-02.js después de G30",
+    "regla": "Solicitud del autor (2026-12-24): «lo miusmo […] agrega tree.js para las graficas y modelos» (auditoría al terminar, como en G29). Siempre comprobar resultados con código.",
+    "como": "Cifras de cada gráfica 3D contra su versión 2D y contra PHP; arnés en Chrome sin pantalla a 390, 768 y 1280 px en 2D y 3D: errores de JS, WebGL y respaldo 2D, rótulos legibles, contraste, áreas táctiles y desborde.",
     "estado": "pendiente"
    }
   ]
@@ -13747,6 +14289,62 @@
   {
    "fecha": "2026-12-23",
    "descripcion": "G23: inventario de figuras de las 251 temáticas y anexos (12 asignaturas) con _hfig.html a 1280 px: 780 figuras grandes (SVG, canvas o imágenes de 300 px o más), 328 pequeñas y 28 con 3D (Filosofía I y II terminadas). Cada página lleva su campo fig3d con estado; el avance por asignatura queda en la tarea G23."
+  },
+  {
+   "fecha": "2026-12-23",
+   "descripcion": "Cib II A.1 «Swing en tu celular»: pendiente agregado para la sección «Los métodos de cada figura»: plegada por defecto, modal con pasos en celular y dos o tres columnas en PC."
+  },
+  {
+   "fecha": "2026-12-23",
+   "descripcion": "FIL2 1.4: investigación cerrada y diseño definido (paso 1 de 5)."
+  },
+  {
+   "fecha": "2026-12-23",
+   "descripcion": "FIL2 1.4: página escrita y generada (paso 2 de 5)."
+  },
+  {
+   "fecha": "2026-12-23",
+   "descripcion": "FIL2 1.4: encuadre, rótulos y contraste 3D comprobados con PHP (paso 3 de 5)."
+  },
+  {
+   "fecha": "2026-12-23",
+   "descripcion": "FIL2 1.4: arnés a 390, 768 y 1280 px y cotejo final de cifras (paso 4 de 5)."
+  },
+  {
+   "fecha": "2026-12-23",
+   "descripcion": "G23: FIL2 1.4 con sus 2 figuras en 2D y 3D (inventario de _hfig.html)."
+  },
+  {
+   "fecha": "2026-12-23",
+   "descripcion": "FIL2 1.4 «Ética y diversidad cultural» terminada (5 de 5): AUD-029, CNF-022, LEC-039 y LEC-040; fig3d hecho (2 de 2 con 3D)."
+  },
+  {
+   "fecha": "2026-12-23",
+   "descripcion": "Cib II A.1 «Swing en tu celular»: sección «Los métodos de cada figura» terminada (plegada por defecto, modal con pasos en celular, 2 o 3 columnas en PC); AUD-030, CNF-023 y LEC-041 a LEC-044. fig3d: 9 figuras grandes en 2D, con la propuesta de dejarlas así."
+  },
+  {
+   "fecha": "2026-12-23",
+   "descripcion": "Cib II A.1 «Swing en tu celular»: el autor pide versión 3D de las figuras del anexo, con botón para alternar 2D/3D (G23)."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "CIB2-AX01 (G23): versión 3D del anexo «Swing en tu celular», con interruptor 2D | 3D (2D por defecto) en el lienzo del laboratorio y en los 8 ejemplos. Se agregaron opciones compatibles al motor 3D (rótulos y recorte de texto). Corregido el aria-pressed de las herramientas del modo libre. Inventario fig3d: 9 de 9 con 3D (hecho). Pruebas 3D: 30 de 30 en celular y 27 de 27 en PC; regresión del 2D sin cambios. AUD-031 y CNF-024."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "Solicitudes del autor: «auditA todos el proyecto y revisa faltantes» y, durante el trabajo, «revisa que se puede mejorar en todo el proyecto asi como contenido». Se abre la verificación 129 (auditoría general, faltantes y mejoras). Antes de empezar se revisó AUDITORIAS-Y-CONFLICTOS.md (AUD-001 a AUD-031): la última auditoría general fue la verificación 100 (2026-12-21, 213 páginas) y AUD-006 (216 páginas); desde entonces se agregaron páginas de Filosofía y anexos."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "V-129 hecho: auditoría general del sitio (estática con PHP, 816 corridas en Chrome a 390, 768 y 1280 px, contenido contra el programa 2024 y 577 ligas externas). Correcciones: modal de Mat III 1.1, «NaN» de Mat IV 2.7, ids repetidos en 3 páginas de Filosofía, aria-describedby de los diagramas UML en 9 de Cib II, 2 ligas de Mat I 1.2, ?v= de 29 páginas, contraste y áreas táctiles de 44 px en las 15 páginas de Filosofía y service worker swing-v7. Propuestas para el autor: D11 (paleta AA) y D12 (44 px fuera de Filosofía). Mejoras nuevas: G24 a G28. AUD-032, LEC-049 a LEC-056 y CNF-025."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "Solicitud del autor durante V-130: agendar G29 (Cibernética I con modelos 3D de three.js construidos desde cero y versión 3D de cada figura SVG) y su auditoría al terminar (verificación 131). Se hace después de D11 y D12."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "Solicitud del autor durante V-130: agendar G30 (anexo «Todo Estadística I» con gráficas y modelos 3D de three.js) y su auditoría (verificación 132), igual que G29."
   }
  ]
 }

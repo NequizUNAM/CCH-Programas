@@ -35,6 +35,10 @@
   var ARG = { x: '#0d6efd', y: '#198754', x1: '#0d6efd', y1: '#198754', x2: '#6f42c1', y2: '#c2185b',
     ancho: '#e8590c', alto: '#7b3fa0', arcAncho: '#0f766e', arcAlto: '#a16207', inicio: '#c2185b', arco: '#0f766e',
     lados: '#a16207', radio: '#e8590c', tam: '#7b3fa0' };
+  /* Texto con el color de su argumento: los cuatro tonos más claros se oscurecen un poco para llegar a 4.5:1 sobre blanco
+     y sobre el tinte de las fichas (comprobado con PHP); las líneas y guías del lienzo conservan el color original. */
+  var TINTA = { '#0d6efd': '#0C62E1', '#198754': '#16784B', '#e8590c': '#B74609', '#a16207': '#975C07' };
+  function tinta(c) { return TINTA[c] || c; }
 
   var COLORES = [
     { n: 'Azul', rgb: [13, 110, 253] }, { n: 'Rojo', rgb: [220, 53, 69] }, { n: 'Verde', rgb: [25, 135, 84] },
@@ -143,6 +147,374 @@
     return { texto: L.join('\n'), lineas: L, mapa: mapa };
   }
 
+  /* ---------------- dibujo en SVG (laboratorio y ejemplos de la referencia) ---------------- */
+  /* fondo: rejilla cada 50 px con números, como un JPanel blanco */
+  function fondoSvg(W, H) {
+    var g = svg('g', { class: 'sw-fondo', 'aria-hidden': 'true' });
+    g.appendChild(svg('rect', { x: 0, y: 0, width: W, height: H, class: 'sw-panel-bg' }));
+    for (var x = 50; x < W; x += 50) g.appendChild(svg('line', { x1: x, y1: 0, x2: x, y2: H, class: 'sw-rej' }));
+    for (var y = 50; y < H; y += 50) g.appendChild(svg('line', { x1: 0, y1: y, x2: W, y2: y, class: 'sw-rej' }));
+    g.appendChild(svg('line', { x1: 0, y1: H + 8, x2: W, y2: H + 8, class: 'sw-dim sw-dim--w' }));
+    g.appendChild(svg('line', { x1: W + 8, y1: 0, x2: W + 8, y2: H, class: 'sw-dim sw-dim--h' }));
+    for (x = 0; x <= W; x += 100) { var t = svg('text', { x: x, y: -4, class: 'sw-num', 'text-anchor': 'middle' }); t.textContent = x; g.appendChild(t); }
+    for (y = 100; y <= H; y += 100) { var u = svg('text', { x: -4, y: y + 3, class: 'sw-num', 'text-anchor': 'end' }); u.textContent = y; g.appendChild(u); }
+    g.appendChild(svg('circle', { cx: 0, cy: 0, r: 3, class: 'sw-origen' }));
+    return g;
+  }
+
+  function figSvg(f, i, elegida) {
+    var g = svg('g', { class: 'sw-fig' + (elegida ? ' sw-fig--sel' : ''), 'data-i': i }), col = rgb(f.color), lleno = f.relleno && FIG[f.tipo].fill;
+    var est = lleno ? { fill: col, stroke: 'none' } : { fill: 'none', stroke: col, 'stroke-width': 3 };
+    var e;
+    switch (f.tipo) {
+      case 'linea': e = svg('line', { x1: f.x1, y1: f.y1, x2: f.x2, y2: f.y2, stroke: col, 'stroke-width': 3, 'stroke-linecap': 'round' });
+        g.appendChild(svg('line', { x1: f.x1, y1: f.y1, x2: f.x2, y2: f.y2, class: 'sw-toque', 'stroke-width': 26 })); break;
+      case 'rect': e = svg('rect', Object.assign({ x: f.x, y: f.y, width: f.ancho, height: f.alto }, est)); break;
+      case 'redondo': e = svg('rect', Object.assign({ x: f.x, y: f.y, width: f.ancho, height: f.alto, rx: Math.min(f.arcAncho / 2, f.ancho / 2), ry: Math.min(f.arcAlto / 2, f.alto / 2) }, est)); break;
+      case 'ovalo': e = svg('ellipse', Object.assign({ cx: f.x + f.ancho / 2, cy: f.y + f.alto / 2, rx: f.ancho / 2, ry: f.alto / 2 }, est)); break;
+      case 'arco':
+        var a0 = f.inicio, a1 = f.inicio + f.arco, p0 = punto(f, a0), p1 = punto(f, a1), grande = f.arco > 180 ? 1 : 0, cx = f.x + f.ancho / 2, cy = f.y + f.alto / 2, d;
+        if (f.arco >= 360) d = 'M' + (f.x + f.ancho) + ' ' + cy + 'A' + f.ancho / 2 + ' ' + f.alto / 2 + ' 0 1 0 ' + f.x + ' ' + cy + 'A' + f.ancho / 2 + ' ' + f.alto / 2 + ' 0 1 0 ' + (f.x + f.ancho) + ' ' + cy;
+        else d = 'M' + p0[0] + ' ' + p0[1] + 'A' + f.ancho / 2 + ' ' + f.alto / 2 + ' 0 ' + grande + ' 0 ' + p1[0] + ' ' + p1[1];
+        if (lleno && f.arco < 360) d = 'M' + cx + ' ' + cy + 'L' + p0[0] + ' ' + p0[1] + d.slice(d.indexOf('A')) + 'Z';
+        e = svg('path', Object.assign({ d: d }, est));
+        if (!lleno) g.appendChild(svg('ellipse', { cx: cx, cy: cy, rx: f.ancho / 2, ry: f.alto / 2, class: 'sw-toque', 'stroke-width': 26 }));
+        break;
+      case 'poligono': e = svg('polygon', Object.assign({ points: vertices(f).map(function (p) { return p.join(','); }).join(' ') }, est)); break;
+      case 'trazo':
+        if (f.pts.length === 1) { e = svg('circle', { cx: f.pts[0][0], cy: f.pts[0][1], r: 3, fill: col }); g.appendChild(svg('circle', { cx: f.pts[0][0], cy: f.pts[0][1], r: 12, class: 'sw-toque-lleno' })); break; }
+        var pts = f.pts.map(function (p) { return p.join(','); }).join(' ');
+        e = svg('polyline', { points: pts, fill: 'none', stroke: col, 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
+        g.appendChild(svg('polyline', { points: pts, class: 'sw-toque', 'stroke-width': 24 })); break;
+      case 'texto': e = svg('text', { x: f.x, y: f.y, fill: col, 'font-size': f.tam, 'font-weight': 700, 'font-family': 'Arial, Helvetica, sans-serif' }); e.textContent = f.texto || ' '; break;
+    }
+    if (!lleno && f.tipo !== 'linea' && f.tipo !== 'texto' && f.tipo !== 'arco' && f.tipo !== 'trazo') {
+      /* área de toque invisible para tomar figuras de contorno por dentro */
+      var t = e.cloneNode(true); t.setAttribute('class', 'sw-toque-lleno'); g.appendChild(t);
+    }
+    g.appendChild(e);
+    return g;
+  }
+
+  /* guías como datos (las usan el 2D y el 3D): cada tramo con su argumento, la etiqueta del 2D (posición y anclaje) y su texto;
+     caja punteada alrededor de las figuras que no son rectángulos. e escala la separación de las etiquetas (1 en el laboratorio,
+     1.5 en los ejemplos) */
+  function guiasDatos(f, W, H, e) {
+    e = e || 1;
+    var L = [], R = { segs: L, caja: null };
+    function seg(x1, y1, x2, y2, k, lx, ly, anc) {
+      var v = f[k] !== undefined ? f[k] : (k === 'x' ? x2 : y2);
+      L.push({ x1: x1, y1: y1, x2: x2, y2: y2, k: k, lx: lx, ly: ly, anc: anc || 'middle', texto: (f.tipo === 'trazo' ? k + '[0]' : k) + ' = ' + v });
+    }
+    if (f.tipo === 'linea') {
+      seg(0, f.y1, f.x1, f.y1, 'x1', f.x1 / 2, f.y1 - 5 * e); seg(f.x1, 0, f.x1, f.y1, 'y1', f.x1 + 4 * e, f.y1 / 2, 'start');
+      seg(0, f.y2, f.x2, f.y2, 'x2', f.x2 / 2, f.y2 + 13 * e); seg(f.x2, 0, f.x2, f.y2, 'y2', f.x2 + 4 * e, f.y2 / 2 + 12 * e, 'start');
+      return R;
+    }
+    if (f.tipo === 'trazo') { var q = f.pts[0]; seg(0, q[1], q[0], q[1], 'x', q[0] / 2, q[1] - 5 * e); seg(q[0], 0, q[0], q[1], 'y', q[0] + 4 * e, Math.max(12 * e, q[1] / 2), 'start'); return R; }
+    if (f.tipo === 'poligono' || f.tipo === 'texto') {
+      seg(0, f.y, f.x, f.y, 'x', f.x / 2, f.y - 5 * e); seg(f.x, 0, f.x, f.y, 'y', f.x + 4 * e, Math.max(12 * e, f.y / 2), 'start');
+      if (f.tipo === 'poligono') { var v = vertices(f)[0]; seg(f.x, f.y, v[0], v[1], 'radio', f.x + 4 * e, (f.y + v[1]) / 2, 'start'); }
+      return R;
+    }
+    seg(0, f.y, f.x, f.y, 'x', f.x / 2, f.y - 5 * e); seg(f.x, 0, f.x, f.y, 'y', f.x + 4 * e, Math.max(12 * e, f.y / 2), 'start');
+    var by = f.y + f.alto + 12 + 16 * (e - 1) > H ? f.y - 10 : f.y + f.alto + 12;
+    /* la etiqueta del alto va a la derecha si cabe antes del borde (W + 14), contando 0.6 em por carácter;
+       si no cabe, va del lado con más espacio (antes podía cortarse cerca del borde derecho) */
+    var nec = 4 * e + 6 * e * ('alto = ' + f.alto).length, der = W + 14 - (f.x + f.ancho + 6), izq = f.x - 6 + 14;
+    var bx = der >= nec || der >= izq ? f.x + f.ancho + 6 : f.x - 6;
+    seg(f.x, by, f.x + f.ancho, by, 'ancho', f.x + f.ancho / 2, by + (by > f.y ? 12 * e : -4 * e));
+    seg(bx, f.y, bx, f.y + f.alto, 'alto', bx + (bx > f.x ? 4 * e : -4 * e), f.y + f.alto / 2, bx > f.x ? 'start' : 'end');
+    if (f.tipo !== 'rect') R.caja = { x: f.x, y: f.y, w: f.ancho, h: f.alto };
+    return R;
+  }
+  /* guías en SVG con el color de cada argumento */
+  function guiasSvg(f, W, H, e) {
+    var d = guiasDatos(f, W, H, e), g = svg('g', { class: 'sw-guias', 'aria-hidden': 'true' });
+    d.segs.forEach(function (s) {
+      g.appendChild(svg('line', { x1: s.x1, y1: s.y1, x2: s.x2, y2: s.y2, stroke: ARG[s.k], class: 'sw-guia' }));
+      var t = svg('text', { x: s.lx, y: s.ly, fill: tinta(ARG[s.k]), class: 'sw-guia-txt', 'text-anchor': s.anc }); t.textContent = s.texto; g.appendChild(t);
+    });
+    if (d.caja) g.appendChild(svg('rect', { x: d.caja.x, y: d.caja.y, width: d.caja.w, height: d.caja.h, class: 'sw-caja' }));
+    return g;
+  }
+
+  /* Llamada al método con una ficha por argumento: nombre arriba y valor abajo, en el color del argumento */
+  function chipsLlamada(ll) {
+    return '<span class="sw-llamada__g">g.</span><b>' + ll.m + '</b>(' + ll.a.map(function (a) {
+      return '<span class="sw-arg"' + (a.c ? ' style="--a:' + a.c + ';--at:' + tinta(a.c) + '"' : '') + '><small>' + esc(a.k) + '</small>' + esc(a.v) + '</span>'; }).join('<span class="sw-coma">,</span>') + ');';
+  }
+
+  /* ---------------- vista 3D (motor propio del sitio: js/3d/motor3d.js) ----------------
+     Regla del sitio (G23): la figura 2D queda por defecto y el botón «2D | 3D» la cambia a su modelo 3D.
+     Es el mismo panel en perspectiva: el JPanel es una placa blanca con su marco, su rejilla y sus números; cada relleno (fill)
+     es una placa gruesa y cada contorno (draw), un tubo del mismo color; las guías y sus valores son los del 2D. Si una figura se
+     encima a otra pintada antes, se apoya sobre ella: en Java, lo último que se pinta queda encima. Java dibuja en 2D: la vista 3D
+     no cambia el código. El lado mayor del panel mide 5 unidades del mundo; el grosor, los tubos, el marco y la letra se dan en
+     unidades del mundo para que se vean igual con cualquier tamaño de panel. */
+  var M3 = { lado: 5, fondo: 0.22, tubo: 0.04, toque: 0.17, letra: 0.4, etq: 13, guias: 100, yaw: 1.25 };
+  /* marco alrededor del panel (unidades del mundo): a la izquierda caben los números del eje y («300») y arriba los del eje x */
+  function marco3d(le) { return { iz: 0.14 + 2 * le, ar: 0.2 + le, de: 0.36, ab: 0.34 }; }
+  var FUENTE3D = '700 100px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';   /* la del motor para el texto de las caras */
+  var ctxMide = null;
+  function anchoTexto(t) {
+    if (!ctxMide) { var c = document.createElement('canvas'); ctxMide = c.getContext ? c.getContext('2d') : null; }
+    if (!ctxMide) return 60 * String(t).length;
+    ctxMide.font = FUENTE3D; return ctxMide.measureText(String(t)).width;
+  }
+  function hay3d() { var c = document.createElement('canvas'); return !!(window.M3D && c.getContext && c.getContext('2d')); }
+  /* de coordenadas de Java (x a la derecha, y hacia abajo, z hacia quien mira; en píxeles del panel) al mundo del motor (y hacia arriba) */
+  function mundo(W, H) {
+    var k = M3.lado / Math.max(W, H);
+    return { k: k, W: W, H: H, p: function (x, y, z) { return [(x - W / 2) * k, (H / 2 - y) * k, (z || 0) * k]; } };
+  }
+  /* recorte al panel: en Java, lo que queda fuera del panel no se ve (el 2D lo recorta igual). Polígonos con Sutherland–Hodgman */
+  function recortaPol(p, W, H) {
+    [[0, 1, 0], [0, -1, W], [1, 1, 0], [1, -1, H]].forEach(function (c) {   /* eje, signo, límite: dentro si signo · (v[eje] − límite) ≥ 0 */
+      var q = [], i, a, b, da, db;
+      for (i = 0; i < p.length; i++) {
+        a = p[i]; b = p[(i + 1) % p.length]; da = c[1] * (a[c[0]] - c[2]); db = c[1] * (b[c[0]] - c[2]);
+        if (da >= 0) q.push(a);
+        if ((da >= 0) !== (db >= 0)) { var u = da / (da - db); q.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]); }
+      }
+      p = q;
+    });
+    return p;
+  }
+  function enPanel(q, W, H) { return q[0] >= 0 && q[0] <= W && q[1] >= 0 && q[1] <= H; }
+  /* contornos y trazos con Liang–Barsky: devuelve los tramos que quedan dentro ({pts, cerrado}) */
+  function recortaLinea(p, cerrado, W, H) {
+    if (p.every(function (q) { return enPanel(q, W, H); })) return [{ pts: p, cerrado: cerrado }];
+    var tramos = [], act = null, n = p.length, m = cerrado ? n : n - 1, i;
+    for (i = 0; i < m; i++) {
+      var a = p[i], b = p[(i + 1) % n], dx = b[0] - a[0], dy = b[1] - a[1], t0 = 0, t1 = 1, ok = true;
+      [[-dx, a[0]], [dx, W - a[0]], [-dy, a[1]], [dy, H - a[1]]].forEach(function (c) {
+        if (!ok) return;
+        if (c[0] === 0) { if (c[1] < 0) ok = false; return; }
+        var r = c[1] / c[0];
+        if (c[0] < 0) { if (r > t1) ok = false; else if (r > t0) t0 = r; } else { if (r < t0) ok = false; else if (r < t1) t1 = r; }
+      });
+      if (!ok) { act = null; continue; }
+      var A = [a[0] + dx * t0, a[1] + dy * t0], B = [a[0] + dx * t1, a[1] + dy * t1];
+      if (act && t0 === 0) act.push(B); else { act = [A, B]; tramos.push(act); }
+      if (t1 < 1) act = null;
+    }
+    /* figura cerrada que empieza dentro del panel: el último tramo termina donde empieza el primero y se unen */
+    if (cerrado && tramos.length > 1 && enPanel(p[0], W, H)) { var u = tramos.pop(); tramos[0] = u.concat(tramos[0].slice(1)); }
+    return tramos.map(function (r) { return { pts: r, cerrado: false }; });
+  }
+  /* quita puntos repetidos seguidos (y el último si repite al primero en una figura cerrada) */
+  function limpia(p, cerrado) {
+    var q = [];
+    p.forEach(function (a) { var b = q[q.length - 1]; if (!b || Math.abs(a[0] - b[0]) > 1e-6 || Math.abs(a[1] - b[1]) > 1e-6) q.push(a); });
+    if (cerrado && q.length > 2) { var u = q[q.length - 1], v = q[0]; if (Math.abs(u[0] - v[0]) < 1e-6 && Math.abs(u[1] - v[1]) < 1e-6) q.pop(); }
+    return q;
+  }
+  function elipse(cx, cy, rx, ry, n) { var p = [], i, a; for (i = 0; i < n; i++) { a = 2 * Math.PI * i / n; p.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]); } return p; }
+  /* contorno de drawRoundRect: rx y ry son la mitad de arcAncho y arcAlto, sin pasar de la mitad del ancho y del alto (como el 2D) */
+  function redondeado(x, y, w, h, rx, ry) {
+    if (rx <= 0 || ry <= 0) return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+    var p = [];
+    [[x + w - rx, y + ry, -90], [x + w - rx, y + h - ry, 0], [x + rx, y + h - ry, 90], [x + rx, y + ry, 180]].forEach(function (c) {
+      for (var j = 0; j <= 8; j++) { var a = (c[2] + 90 * j / 8) * Math.PI / 180; p.push([c[0] + rx * Math.cos(a), c[1] + ry * Math.sin(a)]); }
+    });
+    return limpia(p, true);
+  }
+  /* puntos del arco con los ángulos de Java (contra las manecillas desde las 3), los mismos del 2D */
+  function arcoPts(f) { var n = Math.max(6, Math.ceil(f.arco / 6)), p = [], i; for (i = 0; i <= n; i++) p.push(punto(f, f.inicio + f.arco * i / n)); return p; }
+  /* placa: polígono de Java extruido hacia quien mira, de z0 a z0 + d (en píxeles del panel). El prisma del motor extruye en y;
+     al girarlo 90° en x, la z local pasa a ser −y del mundo, así que la figura no se refleja */
+  function placa3d(M, w, pol, d, z0, o) {
+    o = o || {}; o.rot = [Math.PI / 2, 0, 0]; o.pos = [0, 0, (z0 + d / 2) * w.k];
+    return M.prisma(pol.map(function (q) { var p = w.p(q[0], q[1]); return [p[0], -p[1]]; }), d * w.k, o);
+  }
+  /* rectángulo de color uniforme (sin sombra) frente a quien mira */
+  function plano3d(M, w, x0, y0, x1, y1, z, o) {
+    var a = w.p(x0, y0, z), b = w.p(x1, y1, z);
+    o = o || {}; o.rot = [Math.PI / 2, 0, 0]; o.pos = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, a[2]]; o.plano = true;
+    return M.plano(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]), o);
+  }
+  /* texto sobre una placa invisible (el motor lo pinta en la cara de enfrente). alto: tamaño de la letra en unidades del mundo.
+     ancla 'i' (empieza en x), 'd' (termina en x) o centrado; base: y es la línea base, como en drawString (el centro de la letra
+     queda 0.3 em arriba). El motor ajusta el texto al 85 % del ancho de la cara: la placa es un poco más ancha que el texto. */
+  function texto3d(M, w, txt, x, y, alto, color, op) {
+    op = op || {};
+    var em = alto / w.k, ancho = anchoTexto(txt) / 100 * em, pw = ancho / 0.85 + 2, ph = em * 1.25;
+    var cx = op.ancla === 'i' ? x + ancho / 2 : op.ancla === 'd' ? x - ancho / 2 : x, cy = op.base ? y - 0.3 * em : y;
+    var z = op.z == null ? 0.6 : op.z, zc = z + 0.002 / w.k;   /* la cara de enfrente: 0.002 del mundo arriba del centro */
+    return M.caja(pw * w.k, ph * w.k, 0.004, { pos: w.p(cx, cy, z), alfa: 0, textos: [null, null, null, null, String(txt), null],
+      textoColor: color, textoAlto: alto, capa: op.capa || 0, selec: false,
+      recorte: op.recorte ? [w.p(0, 0, zc), w.p(w.W, 0, zc), w.p(w.W, w.H, zc), w.p(0, w.H, zc)] : null });
+  }
+  /* el JPanel: placa con grosor, marco claro, panel blanco con rejilla cada 50 px, borde, medidas (azul el ancho, verde el alto),
+     números cada 100 px y el origen (0, 0), como en el 2D */
+  function panel3d(M, w, W, H, le) {
+    var k = w.k, m = marco3d(le), L = [], x, y, z = 0.5;
+    var x0 = -m.iz / k, y0 = -m.ar / k, x1 = W + m.de / k, y1 = H + m.ab / k, c = w.p((x0 + x1) / 2, (y0 + y1) / 2);
+    function linea(pts, color, ancho, cerrada) { L.push(M.linea(pts, { color: color, ancho: ancho, cerrada: !!cerrada, capa: -2, selec: false })); }
+    L.push(M.caja((x1 - x0) * k, (y1 - y0) * k, 0.12, { pos: [c[0], c[1], -0.06], color: '#CBD5E1', capa: -5, selec: false }));
+    L.push(plano3d(M, w, x0, y0, x1, y1, 0, { color: '#EEF2F7', capa: -4, selec: false }));
+    L.push(plano3d(M, w, 0, 0, W, H, 0.3, { color: '#FFFFFF', capa: -3, selec: false }));
+    for (x = 50; x < W; x += 50) linea([w.p(x, 0, z), w.p(x, H, z)], '#E2E8F0', 1);
+    for (y = 50; y < H; y += 50) linea([w.p(0, y, z), w.p(W, y, z)], '#E2E8F0', 1);
+    linea([w.p(0, 0, z), w.p(W, 0, z), w.p(W, H, z), w.p(0, H, z)], '#CBD5E1', 1, true);
+    linea([w.p(0, H + 8, z), w.p(W, H + 8, z)], '#0d6efd', 2);
+    linea([w.p(W + 8, 0, z), w.p(W + 8, H, z)], '#198754', 2);
+    for (x = 0; x <= W; x += 100) L.push(texto3d(M, w, x, x, y0 / 2, le, '#475569', { capa: -2 }));
+    for (y = 100; y <= H; y += 100) L.push(texto3d(M, w, y, -0.12 / k, y, le, '#475569', { capa: -2, ancla: 'd' }));
+    L.push(M.punto(w.p(0, 0, 1.5), 0.06, { color: '#C2185B', capa: -1, selec: false }));
+    return L;
+  }
+  /* caja de cada figura en píxeles del panel, para saber cuáles se enciman */
+  function caja2d(f) {
+    var xs, ys, v;
+    switch (f.tipo) {
+      case 'linea': xs = [f.x1, f.x2]; ys = [f.y1, f.y2]; break;
+      case 'poligono': v = vertices(f); xs = v.map(function (p) { return p[0]; }); ys = v.map(function (p) { return p[1]; }); break;
+      case 'trazo': xs = f.pts.map(function (p) { return p[0]; }); ys = f.pts.map(function (p) { return p[1]; }); if (f.pts.length === 1) { xs = [xs[0] - 3, xs[0] + 3]; ys = [ys[0] - 3, ys[0] + 3]; } break;
+      case 'texto': xs = [f.x, f.x + anchoTexto(f.texto || ' ') / 100 * f.tam]; ys = [f.y - f.tam, f.y + 0.25 * f.tam]; break;
+      default: xs = [f.x, f.x + f.ancho]; ys = [f.y, f.y + f.alto];
+    }
+    return [Math.min.apply(null, xs), Math.min.apply(null, ys), Math.max.apply(null, xs), Math.max.apply(null, ys)];
+  }
+  /* grosor de cada figura en píxeles del panel: placa (relleno), tubo (contorno, trazo y punto) o lámina (texto) */
+  function grosor3d(f, k) { return (f.relleno && FIG[f.tipo].fill) ? M3.fondo / k : f.tipo === 'texto' ? 1 : 2 * M3.tubo / k; }
+  /* altura de la base de cada figura: si su caja se encima a la de figuras anteriores, se apoya sobre la más alta de ellas */
+  function bases3d(figs, k) {
+    var r = M3.tubo / k, cs = figs.map(caja2d), base = [], tope = [];
+    figs.forEach(function (f, i) {
+      var b = 0, c = cs[i];
+      for (var j = 0; j < i; j++) { var d = cs[j]; if (c[0] - r < d[2] + r && c[2] + r > d[0] - r && c[1] - r < d[3] + r && c[3] + r > d[1] - r) b = Math.max(b, tope[j]); }
+      base.push(b); tope.push(b + grosor3d(f, k));
+    });
+    return base;
+  }
+  /* una figura: relleno = placa gruesa; contorno = tubo (con esferas en las esquinas y en las puntas); un área invisible para
+     tocarla, como en el 2D (por dentro en las figuras cerradas, a lo largo del trazo en las abiertas). op.base: altura de su base;
+     op.capa: orden de pintado (el de las llamadas de Java) */
+  function fig3d(M, w, f, i, op) {
+    op = op || {};
+    var d = FIG[f.tipo], col = f.color, lleno = !!(f.relleno && d.fill), z0 = op.base || 0, capa = op.capa || 0;
+    var R = M3.tubo / w.k, Z = z0 + R, fondo = M3.fondo / w.k;
+    var g = M.grupo([], { id: 'f' + i, nombre: d.nombre, selec: op.selec !== false });
+    function esfera(q) { g.agrega(M.esfera(M3.tubo, 4, 6, { pos: w.p(q[0], q[1], Z), color: col, capa: capa })); }
+    function camino(pts, cerrado) { return (cerrado ? pts.concat([pts[0]]) : pts).map(function (q) { return w.p(q[0], q[1], Z); }); }
+    /* todo se recorta al panel, como en Java y en el 2D */
+    function tubo(pts, cerrado, todas) {
+      recortaLinea(limpia(pts, cerrado), cerrado, w.W, w.H).forEach(function (r) {
+        var q = limpia(r.pts, r.cerrado);
+        if (q.length < 2) { if (q.length) esfera(q[0]); return; }
+        g.agrega(M.tubo(camino(q, r.cerrado), M3.tubo, 6, { color: col, capa: capa }));
+        if (todas) q.forEach(esfera); else if (r.cerrado) esfera(q[0]); else { esfera(q[0]); esfera(q[q.length - 1]); }
+      });
+    }
+    function toque(pts, cerrado) {
+      recortaLinea(limpia(pts, cerrado), cerrado, w.W, w.H).forEach(function (r) { var q = limpia(r.pts, r.cerrado); if (q.length > 1) g.agrega(M.tubo(camino(q, r.cerrado), M3.toque, 4, { color: col, alfa: 0, capa: capa })); });
+    }
+    function placa(pol, d, o) { var q = limpia(recortaPol(limpia(pol, true), w.W, w.H), true); if (q.length >= 3) g.agrega(placa3d(M, w, q, d, z0, o)); }
+    function relleno(pol) { placa(pol, fondo, { color: col, capa: capa }); }
+    function dentro(pol) { placa(pol, 1, { color: col, alfa: 0, capa: capa }); }
+    var cx, cy, q, p4;
+    switch (f.tipo) {
+      case 'linea': p4 = [[f.x1, f.y1], [f.x2, f.y2]]; tubo(p4, false); toque(p4, false); break;
+      case 'rect': p4 = [[f.x, f.y], [f.x + f.ancho, f.y], [f.x + f.ancho, f.y + f.alto], [f.x, f.y + f.alto]];
+        if (lleno) relleno(p4); else { tubo(p4, true, true); dentro(p4); } break;
+      case 'redondo':
+        var rx = Math.min(f.arcAncho / 2, f.ancho / 2), ry = Math.min(f.arcAlto / 2, f.alto / 2), rr = redondeado(f.x, f.y, f.ancho, f.alto, rx, ry);
+        if (lleno) relleno(rr); else { tubo(rr, true, !(rx > 0 && ry > 0)); dentro(rr); } break;
+      case 'ovalo': var el = elipse(f.x + f.ancho / 2, f.y + f.alto / 2, f.ancho / 2, f.alto / 2, 48);
+        if (lleno) relleno(el); else { tubo(el, true); dentro(el); } break;
+      case 'arco':
+        /* como en el 2D, el área para tocar un arco de contorno es el óvalo completo */
+        cx = f.x + f.ancho / 2; cy = f.y + f.alto / 2;
+        var ov = elipse(cx, cy, f.ancho / 2, f.alto / 2, 48);
+        if (f.arco >= 360) { if (lleno) relleno(ov); else { tubo(ov, true); toque(ov, true); } }
+        else { var ap = arcoPts(f); if (lleno) relleno([[cx, cy]].concat(ap)); else { tubo(ap, false); toque(ov, true); } }
+        break;
+      case 'poligono': var vs = vertices(f); if (lleno) relleno(vs); else { tubo(vs, true, true); dentro(vs); } break;
+      case 'trazo':
+        if (f.pts.length === 1) {
+          /* un toque sin arrastrar es g.fillOval(x − 3, y − 3, 6, 6): un disco de 6 px, del grosor de los trazos */
+          q = f.pts[0]; if (!enPanel(q, w.W, w.H)) break;
+          g.agrega(M.cilindro(3 * w.k, 3 * w.k, 2 * M3.tubo, 16, { color: col, rot: [Math.PI / 2, 0, 0], pos: w.p(q[0], q[1], Z), capa: capa }));
+          g.agrega(M.cilindro(12 * w.k, 12 * w.k, 0.02, 8, { color: col, alfa: 0, rot: [Math.PI / 2, 0, 0], pos: w.p(q[0], q[1], z0 + 1), capa: capa }));
+        } else { tubo(f.pts, false); toque(f.pts, false); }
+        break;
+      case 'texto': q = caja2d(f); if (q[2] < 0 || q[0] > w.W || q[3] < 0 || q[1] > w.H) break;   /* fuera del panel: no se ve */
+        g.agrega(texto3d(M, w, f.texto || ' ', f.x, f.y, f.tam * w.k, col, { ancla: 'i', base: true, z: z0 + 1, capa: capa, recorte: true })); break;
+    }
+    return g;
+  }
+  /* guías del 2D sobre el panel (a la altura de la figura): líneas punteadas con el color de cada argumento y su valor en una etiqueta */
+  function guias3d(M, w, f, W, H, e, z0) {
+    var d = guiasDatos(f, W, H, e), L = [], z = (z0 || 0) + 0.8;
+    d.segs.forEach(function (s) {
+      L.push(M.linea([w.p(s.x1, s.y1, z), w.p(s.x2, s.y2, z)], { color: ARG[s.k], ancho: 2, guion: [5, 4], capa: M3.guias, selec: false }));
+      /* como en el 2D: el valor de una guía horizontal va arriba o abajo de ella; el de una vertical, a su derecha o a su izquierda */
+      var hor = Math.abs(s.y2 - s.y1) <= Math.abs(s.x2 - s.x1), o = { color: ARG[s.k], etqColor: ARG[s.k], etqTexto: tinta(ARG[s.k]), etqTam: M3.etq, siempre: true, selec: false };
+      if (hor) o.etqDy = s.ly > s.y1 ? 14 : -14; else { o.etqDy = 0; o.etqLado = s.anc === 'end' ? -1 : 1; }
+      /* las guías que salen del borde izquierdo (x, x1, x2) llevan el valor desde ese borde: así no tapa los números del eje y */
+      var izq = hor && Math.min(s.x1, s.x2) <= 0.5; if (izq) o.etqLado = 1;
+      L.push(M.etiqueta(hor ? w.p(izq ? 0 : s.lx, s.y1, z) : w.p(s.x1, s.ly, z), s.texto, o));
+    });
+    if (d.caja) { var c = d.caja; L.push(M.linea([w.p(c.x, c.y, z), w.p(c.x + c.w, c.y, z), w.p(c.x + c.w, c.y + c.h, z), w.p(c.x, c.y + c.h, z)], { color: '#94A3B8', ancho: 1, guion: [2, 3], cerrada: true, capa: M3.guias, selec: false })); }
+    return L;
+  }
+  /* cámara: mira al centro del marco desde una distancia proporcional a su lado mayor */
+  function encuadre3d(w, W, H, le) {
+    var k = w.k, m = marco3d(le), x0 = -m.iz / k, y0 = -m.ar / k, x1 = W + m.de / k, y1 = H + m.ab / k;
+    return { obj: w.p((x0 + x1) / 2, (y0 + y1) / 2, 0), dist: 1.55 * Math.max((x1 - x0) * k, (y1 - y0) * k) };
+  }
+  /* letra de los números de los ejes: 0.4 del mundo o más, para que midan al menos 12.5 px en la esquina más lejana (abajo a la
+     izquierda) con la cámara inicial; en lienzos chicos (celular acostado, tarjetas angostas) crece hasta 0.75. Se mide con las
+     mismas fórmulas del motor (giro, inclinación, perspectiva y f = píxeles por unidad a la distancia 1) */
+  function letra3d(e, W, H) {
+    if (!e.W || !e.H) return M3.letra;
+    var w = mundo(W, H), f = Math.min(e.W, e.H * 1.25) * 0.5 / Math.tan(e.cam.fov / 2), c = e.ini, le = M3.letra, i;
+    var cy = Math.cos(c.yaw), sy = Math.sin(c.yaw), cp = Math.cos(c.pitch), sp = Math.sin(c.pitch);
+    for (i = 0; i < 3; i++) {
+      /* número más bajo del eje y: a la izquierda del panel; se mide un trazo vertical de una unidad con la proyección del motor */
+      var en = encuadre3d(w, W, H, le), T = en.obj, D = en.dist, P = w.p(0, Math.floor(H / 100) * 100);
+      P[0] -= 0.12 + 0.87 * le;
+      var pr = function (v) { var x = v[0] - T[0], y = v[1] - T[1], z = v[2] - T[2], x1 = x * cy - z * sy, z1 = x * sy + z * cy, y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp, zc = Math.max(0.15, D - z2); return [f * x1 / zc, -f * y2 / zc]; };
+      var a = pr([P[0], P[1] + 0.5, P[2]]), b = pr([P[0], P[1] - 0.5, P[2]]);
+      le = lim(12.5 / Math.sqrt((a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1])), M3.letra, 0.75);
+    }
+    return le;
+  }
+  /* visor del motor (lienzo, botones y ayuda) con tope de giro: el panel se ve de frente o de lado, nunca por detrás */
+  function visor3d(cont, op) {
+    if (!hay3d()) return null;
+    var e = window.M3D.visor(cont, { desc: op.desc, yaw: 0.4, pitch: 0.32, dist: 9, fov: 0.82, pitchMin: -0.9, pitchMax: 1.0, zoomMin: 0.6, zoomMax: 2.5,
+      atenua: false, rotulosEvitanTexto: true, aspectoMovil: op.aspecto, aspectoTableta: op.aspecto, aspecto: op.aspecto, alSeleccionar: op.alSeleccionar });
+    if (!e) return null;
+    var dib = e.dibuja;
+    e.dibuja = function () { var c = this.cam, y = lim(c.yaw, -M3.yaw, M3.yaw); if (y !== c.yaw) { c.yaw = y; this.vel[0] = 0; } return dib.call(this); };
+    var v = e.envoltura, r = v.querySelector('.m3d__raton'), t = v.querySelector('.m3d__tactil');
+    v.classList.add('sw-m3d'); if (op.ejemplo) v.classList.add('sw-m3d--ej');
+    if (r) r.textContent = op.ejemplo ? 'Arrastra para girar · teclado: flechas · ◎ vuelve a la vista inicial' : 'Arrastra para girar · haz clic en una figura para elegirla · teclado: flechas, + y −, Intro';
+    if (t) t.textContent = op.ejemplo ? 'Desliza de lado para girar · usa ▲ ▼ para inclinar · ◎ vuelve a la vista inicial' : 'Desliza de lado para girar · toca una figura para elegirla · usa ▲ ▼ para inclinar';
+    return e;
+  }
+  /* arma la escena: panel, figuras (en el orden de las llamadas) y, si se pide, las guías de una figura (op.guia); el encuadre
+     cambia solo si cambia el tamaño del panel */
+  function llena3d(e, figs, sel, W, H, op) {
+    var M = window.M3D, w = mundo(W, H), le = letra3d(e, W, H), L = panel3d(M, w, W, H, le), base = bases3d(figs, w.k);
+    figs.forEach(function (f, i) { L.push(fig3d(M, w, f, i, { base: base[i], capa: i, selec: op.selec })); });
+    if (op.guia >= 0 && figs[op.guia]) L = L.concat(guias3d(M, w, figs[op.guia], W, H, op.e, base[op.guia]));
+    e.raiz.hijos = []; e.agrega(L);
+    var clave = W + 'x' + H + ':' + le.toFixed(3);
+    if (e._swClave !== clave) { e._swClave = clave; var c = encuadre3d(w, W, H, le); e.cam.obj = c.obj.slice(); e.cam.dist = c.dist; e.ini.obj = c.obj.slice(); e.ini.dist = c.dist; }
+    e.selecciona(op.selec !== false && sel >= 0 ? 'f' + sel : null, true);
+    if (op.desc) e.cv.setAttribute('aria-label', op.desc);
+    e.pide();
+  }
+  /* interruptor 2D | 3D (el mismo de Filosofía, css/3d.css) */
+  function modoBotones(et, cls) {
+    return '<div class="f23__modo' + (cls ? ' ' + cls : '') + '" role="group" aria-label="' + et + '"><button type="button" data-m="2d" aria-pressed="true">2D</button>' +
+      '<button type="button" data-m="3d" aria-pressed="false"' + (hay3d() ? '' : ' disabled title="Tu navegador no puede mostrar la vista 3D"') + '>3D</button></div>';
+  }
+
   /* ---------------- componente ---------------- */
   function crear(host, op) {
     op = op || {};
@@ -163,10 +535,12 @@
             return '<button type="button" class="sw-color sw-color-libre" data-c="' + i + '" style="--sw:' + rgb(c.rgb) + '" aria-label="Lápiz ' + c.n + '" aria-pressed="' + (i === 5 ? 'true' : 'false') + '"></button>'; }).join('') + '</div>' +
           '<p class="sw-libre__cuenta" aria-live="polite"></p></div></div>' +
       '<div class="sw-area">' +
-        '<div class="sw-lienzo-col">' +
+        '<div class="sw-lienzo-col" data-f23>' +
+          '<div class="sw-vista"><span class="sw-vista__txt" aria-hidden="true">Vista del panel</span>' + modoBotones('Vista del panel', 'sw-vista3d') + '</div>' +
           '<div class="sw-ventana"><div class="sw-ventana__barra"><span class="sw-ventana__tit">JPanel</span><span class="sw-medida" aria-live="polite"></span></div>' +
-          '<div class="sw-lienzo-wrap"><svg class="sw-lienzo" viewBox="-14 -14 ' + (W + 28) + ' ' + (H + 28) + '" role="application" tabindex="0" aria-label="Lienzo de ' + W + ' por ' + H + ' píxeles. Toca una figura para elegirla; arrástrala para moverla y arrastra el punto naranja para cambiar su tamaño. Con el teclado, las flechas la mueven."></svg></div></div>' +
+          '<div class="sw-lienzo-wrap"><svg class="sw-lienzo" viewBox="-14 -14 ' + (W + 28) + ' ' + (H + 28) + '" role="application" tabindex="0" aria-label="Lienzo de ' + W + ' por ' + H + ' píxeles. Toca una figura para elegirla; arrástrala para moverla y arrastra el punto naranja para cambiar su tamaño. Con el teclado, las flechas la mueven."></svg></div><div class="sw-3d" hidden></div></div>' +
           '<p class="sw-coord" aria-live="off"><span>(0, 0) arriba a la izquierda · 1 unidad = 1 píxel de tu pantalla</span><span class="sw-dedo"></span></p>' +
+          '<p class="sw-nota3d" hidden><i class="bi bi-box" aria-hidden="true"></i> Vista 3D del mismo panel: cada relleno (<code>fill</code>) es una placa y cada contorno (<code>draw</code>), un tubo. Lo que Java pinta después queda encima. Toca una figura para elegirla; para moverla o dibujar, vuelve a 2D.</p>' +
           '<p class="sw-giro">Gira el celular: el panel cambia su <b class="sw-w">ancho</b> y su <b class="sw-h">alto</b>, como cuando alguien redimensiona la ventana. Las figuras conservan sus coordenadas y lo que queda fuera del panel no se ve.</p>' +
         '</div>' +
         '<div class="sw-lado">' +
@@ -196,80 +570,34 @@
 
     var $ = function (s) { return host.querySelector(s); };
     var lienzo = $('.sw-lienzo'), codeEl = $('.sw-ide code'), pre = $('.sw-ide__pre');
+    var vista3d = false, esc3 = null, c3 = $('.sw-3d'), nota3 = $('.sw-nota3d');   /* vista 3D del panel: el visor se crea al pedirla */
 
-    /* fondo: rejilla cada 50 px con números, como un JPanel blanco */
-    function fondo() {
-      var g = svg('g', { class: 'sw-fondo', 'aria-hidden': 'true' });
-      g.appendChild(svg('rect', { x: 0, y: 0, width: W, height: H, class: 'sw-panel-bg' }));
-      for (var x = 50; x < W; x += 50) g.appendChild(svg('line', { x1: x, y1: 0, x2: x, y2: H, class: 'sw-rej' }));
-      for (var y = 50; y < H; y += 50) g.appendChild(svg('line', { x1: 0, y1: y, x2: W, y2: y, class: 'sw-rej' }));
-      g.appendChild(svg('line', { x1: 0, y1: H + 8, x2: W, y2: H + 8, class: 'sw-dim sw-dim--w' }));
-      g.appendChild(svg('line', { x1: W + 8, y1: 0, x2: W + 8, y2: H, class: 'sw-dim sw-dim--h' }));
-      for (x = 0; x <= W; x += 100) { var t = svg('text', { x: x, y: -4, class: 'sw-num', 'text-anchor': 'middle' }); t.textContent = x; g.appendChild(t); }
-      for (y = 100; y <= H; y += 100) { var u = svg('text', { x: -4, y: y + 3, class: 'sw-num', 'text-anchor': 'end' }); u.textContent = y; g.appendChild(u); }
-      g.appendChild(svg('circle', { cx: 0, cy: 0, r: 3, class: 'sw-origen' }));
-      return g;
+    function fondo() { return fondoSvg(W, H); }
+    function dibujaFig(f, i) { return figSvg(f, i, i === sel); }
+    function guiasDe(f) { return guiasSvg(f, W, H); }
+    /* vista 3D: la misma escena que el 2D (figuras, figura elegida y sus guías); tocar una figura la elige */
+    function desc3d() {
+      var n = figs.length, t = 'Vista 3D del panel de ' + W + ' por ' + H + ' píxeles con ' + n + (n === 1 ? ' figura' : ' figuras');
+      if (sel >= 0 && figs[sel]) t += '; elegida: figura ' + (sel + 1) + ', ' + FIG[figs[sel].tipo].nombre.toLowerCase();
+      return t + '. Arrastra para girarla; toca una figura para elegirla.';
     }
-
-    function dibujaFig(f, i) {
-      var g = svg('g', { class: 'sw-fig' + (i === sel ? ' sw-fig--sel' : ''), 'data-i': i }), col = rgb(f.color), lleno = f.relleno && FIG[f.tipo].fill;
-      var est = lleno ? { fill: col, stroke: 'none' } : { fill: 'none', stroke: col, 'stroke-width': 3 };
-      var e;
-      switch (f.tipo) {
-        case 'linea': e = svg('line', { x1: f.x1, y1: f.y1, x2: f.x2, y2: f.y2, stroke: col, 'stroke-width': 3, 'stroke-linecap': 'round' });
-          g.appendChild(svg('line', { x1: f.x1, y1: f.y1, x2: f.x2, y2: f.y2, class: 'sw-toque', 'stroke-width': 26 })); break;
-        case 'rect': e = svg('rect', Object.assign({ x: f.x, y: f.y, width: f.ancho, height: f.alto }, est)); break;
-        case 'redondo': e = svg('rect', Object.assign({ x: f.x, y: f.y, width: f.ancho, height: f.alto, rx: Math.min(f.arcAncho / 2, f.ancho / 2), ry: Math.min(f.arcAlto / 2, f.alto / 2) }, est)); break;
-        case 'ovalo': e = svg('ellipse', Object.assign({ cx: f.x + f.ancho / 2, cy: f.y + f.alto / 2, rx: f.ancho / 2, ry: f.alto / 2 }, est)); break;
-        case 'arco':
-          var a0 = f.inicio, a1 = f.inicio + f.arco, p0 = punto(f, a0), p1 = punto(f, a1), grande = f.arco > 180 ? 1 : 0, cx = f.x + f.ancho / 2, cy = f.y + f.alto / 2, d;
-          if (f.arco >= 360) d = 'M' + (f.x + f.ancho) + ' ' + cy + 'A' + f.ancho / 2 + ' ' + f.alto / 2 + ' 0 1 0 ' + f.x + ' ' + cy + 'A' + f.ancho / 2 + ' ' + f.alto / 2 + ' 0 1 0 ' + (f.x + f.ancho) + ' ' + cy;
-          else d = 'M' + p0[0] + ' ' + p0[1] + 'A' + f.ancho / 2 + ' ' + f.alto / 2 + ' 0 ' + grande + ' 0 ' + p1[0] + ' ' + p1[1];
-          if (lleno && f.arco < 360) d = 'M' + cx + ' ' + cy + 'L' + p0[0] + ' ' + p0[1] + d.slice(d.indexOf('A')) + 'Z';
-          e = svg('path', Object.assign({ d: d }, est));
-          if (!lleno) g.appendChild(svg('ellipse', { cx: cx, cy: cy, rx: f.ancho / 2, ry: f.alto / 2, class: 'sw-toque', 'stroke-width': 26 }));
-          break;
-        case 'poligono': e = svg('polygon', Object.assign({ points: vertices(f).map(function (p) { return p.join(','); }).join(' ') }, est)); break;
-        case 'trazo':
-          if (f.pts.length === 1) { e = svg('circle', { cx: f.pts[0][0], cy: f.pts[0][1], r: 3, fill: col }); g.appendChild(svg('circle', { cx: f.pts[0][0], cy: f.pts[0][1], r: 12, class: 'sw-toque-lleno' })); break; }
-          var pts = f.pts.map(function (p) { return p.join(','); }).join(' ');
-          e = svg('polyline', { points: pts, fill: 'none', stroke: col, 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
-          g.appendChild(svg('polyline', { points: pts, class: 'sw-toque', 'stroke-width': 24 })); break;
-        case 'texto': e = svg('text', { x: f.x, y: f.y, fill: col, 'font-size': f.tam, 'font-weight': 700, 'font-family': 'Arial, Helvetica, sans-serif' }); e.textContent = f.texto || ' '; break;
+    function pinta3d() { if (vista3d && esc3) llena3d(esc3, figs, sel, W, H, { guia: guias ? sel : -1, e: 1, desc: desc3d() }); }
+    function horizontal() { return !!(window.matchMedia && window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches); }
+    /* lienzo 3D cuadrado; con el celular acostado, algo más bajo (0.8) para que quepa más de la vista */
+    function aspecto3d() { return horizontal() ? 0.8 : 1; }
+    function cambiaVista(m) {
+      var a3 = m === '3d' && hay3d();
+      host.querySelectorAll('.sw-vista3d button').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.m === '3d') === a3 ? 'true' : 'false'); });
+      if (a3 === vista3d) return;
+      vista3d = a3; host.classList.toggle('sw--3d', a3);
+      wrap.hidden = a3; c3.hidden = !a3; $('.sw-coord').hidden = a3; nota3.hidden = !a3;
+      if (a3 && !esc3) {
+        esc3 = visor3d(c3, { aspecto: 1, desc: desc3d(), alSeleccionar: function (id) { var i = id ? +id.slice(1) : -1; if (i !== sel && (i < 0 || figs[i])) { sel = i; todo(); } } });
+        if (!esc3) c3.innerHTML = '<p class="m3d__sin">Tu navegador no puede dibujar la vista 3D; usa la vista 2D.</p>';
       }
-      if (!lleno && f.tipo !== 'linea' && f.tipo !== 'texto' && f.tipo !== 'arco' && f.tipo !== 'trazo') {
-        /* área de toque invisible para tomar figuras de contorno por dentro */
-        var t = e.cloneNode(true); t.setAttribute('class', 'sw-toque-lleno'); g.appendChild(t);
-      }
-      g.appendChild(e);
-      return g;
-    }
-
-    /* guías con el color de cada argumento */
-    function guiasDe(f) {
-      var g = svg('g', { class: 'sw-guias', 'aria-hidden': 'true' });
-      function seg(x1, y1, x2, y2, k, lx, ly, anc) {
-        g.appendChild(svg('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: ARG[k], class: 'sw-guia' }));
-        var v = f[k] !== undefined ? f[k] : (k === 'x' ? x2 : y2);
-        var t = svg('text', { x: lx, y: ly, fill: ARG[k], class: 'sw-guia-txt', 'text-anchor': anc || 'middle' }); t.textContent = (f.tipo === 'trazo' ? k + '[0]' : k) + ' = ' + v; g.appendChild(t);
-      }
-      if (f.tipo === 'linea') {
-        seg(0, f.y1, f.x1, f.y1, 'x1', f.x1 / 2, f.y1 - 5); seg(f.x1, 0, f.x1, f.y1, 'y1', f.x1 + 4, f.y1 / 2, 'start');
-        seg(0, f.y2, f.x2, f.y2, 'x2', f.x2 / 2, f.y2 + 13); seg(f.x2, 0, f.x2, f.y2, 'y2', f.x2 + 4, f.y2 / 2 + 12, 'start');
-        return g;
-      }
-      if (f.tipo === 'trazo') { var q = f.pts[0]; seg(0, q[1], q[0], q[1], 'x', q[0] / 2, q[1] - 5); seg(q[0], 0, q[0], q[1], 'y', q[0] + 4, Math.max(12, q[1] / 2), 'start'); return g; }
-      if (f.tipo === 'poligono' || f.tipo === 'texto') {
-        seg(0, f.y, f.x, f.y, 'x', f.x / 2, f.y - 5); seg(f.x, 0, f.x, f.y, 'y', f.x + 4, Math.max(12, f.y / 2), 'start');
-        if (f.tipo === 'poligono') { var v = vertices(f)[0]; seg(f.x, f.y, v[0], v[1], 'radio', f.x + 4, (f.y + v[1]) / 2, 'start'); }
-        return g;
-      }
-      seg(0, f.y, f.x, f.y, 'x', f.x / 2, f.y - 5); seg(f.x, 0, f.x, f.y, 'y', f.x + 4, Math.max(12, f.y / 2), 'start');
-      var by = f.y + f.alto + 12 > H ? f.y - 10 : f.y + f.alto + 12, bx = f.x + f.ancho + 6 > W - 30 ? f.x - 6 : f.x + f.ancho + 6;
-      seg(f.x, by, f.x + f.ancho, by, 'ancho', f.x + f.ancho / 2, by + (by > f.y ? 12 : -4));
-      seg(bx, f.y, bx, f.y + f.alto, 'alto', bx + (bx > f.x ? 4 : -4), f.y + f.alto / 2, bx > f.x ? 'start' : 'end');
-      if (f.tipo !== 'rect') g.appendChild(svg('rect', { x: f.x, y: f.y, width: f.ancho, height: f.alto, class: 'sw-caja' }));
-      return g;
+      if (esc3) esc3.visible = a3;
+      medir();
+      if (a3) pinta3d();
     }
 
     /* asas: puntos que se arrastran para cambiar el tamaño */
@@ -289,6 +617,7 @@
       lienzo.innerHTML = ''; lienzo.appendChild(fondo());
       figs.forEach(function (f, i) { lienzo.appendChild(dibujaFig(f, i)); });
       if (sel >= 0) { if (guias) lienzo.appendChild(guiasDe(figs[sel])); lienzo.appendChild(asas(figs[sel])); }
+      pinta3d();
     }
 
     function codigo() {
@@ -307,19 +636,17 @@
       var f = figs[sel], d = FIG[f.tipo], cont = $('.sw-sliders'), lista = (d.ctl || d.args).filter(function (a) { return f[a[0]] !== undefined; });
       cont.innerHTML = lista.map(function (a) {
         var r = rango(a[0], W, H), id = host.id + '-s-' + a[0];
-        return '<div class="sw-sl" style="--a:' + ARG[a[0]] + '"><label for="' + id + '"><code>' + a[0] + '</code> <span class="sw-sl-v">' + f[a[0]] + '</span></label>' +
+        return '<div class="sw-sl" style="--a:' + ARG[a[0]] + ';--at:' + tinta(ARG[a[0]] || '#334155') + '"><label for="' + id + '"><code>' + a[0] + '</code> <span class="sw-sl-v">' + f[a[0]] + '</span></label>' +
           '<input type="range" id="' + id + '" data-k="' + a[0] + '" min="' + r[0] + '" max="' + r[1] + '" step="1" value="' + f[a[0]] + '"></div>';
       }).join('');
-      $('.sw-args').innerHTML = d.args.map(function (a) { return '<li><code style="color:' + (ARG[a[0]] || '#334155') + '">' + esc(a[0]) + '</code>: ' + esc(a[1]) + '.</li>'; }).join('') +
+      $('.sw-args').innerHTML = d.args.map(function (a) { return '<li><code style="color:' + tinta(ARG[a[0]] || '#334155') + '">' + esc(a[0]) + '</code>: ' + esc(a[1]) + '.</li>'; }).join('') +
         (f.tipo === 'poligono' ? '<li>Los vértices se calculan a partir del centro, el radio y el número de lados; en el código quedan en los arreglos <code>xs</code> y <code>ys</code>.</li>' : '') +
         (f.tipo === 'texto' ? '<li><code>setFont</code> cambia la letra y su tamaño antes de <code>drawString</code>.</li>' : '') +
         '<li><code>setColor</code> elige el color con sus componentes rojo, verde y azul (0 a 255).</li>';
     }
 
     function llamadaHtml() {
-      var f = figs[sel], ll = llamada(f, sel + 1);
-      $('.sw-llamada').innerHTML = '<span class="sw-llamada__g">g.</span><b>' + ll.m + '</b>(' + ll.a.map(function (a) {
-        return '<span class="sw-arg"' + (a.c ? ' style="--a:' + a.c + '"' : '') + '><small>' + esc(a.k) + '</small>' + esc(a.v) + '</span>'; }).join('<span class="sw-coma">,</span>') + ');';
+      $('.sw-llamada').innerHTML = chipsLlamada(llamada(figs[sel], sel + 1));
     }
 
     function panel() {
@@ -328,7 +655,7 @@
       if (!hay) return;
       var f = figs[sel], d = FIG[f.tipo];
       $('.sw-modo').hidden = !d.fill;
-      host.querySelectorAll('.sw-tog').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.modo === 'fill') === !!f.relleno ? 'true' : 'false'); });
+      host.querySelectorAll('.sw-modo .sw-tog').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.modo === 'fill') === !!f.relleno ? 'true' : 'false'); });
       $('.sw-circ').hidden = !d.circulo; $('.sw-bloqueo').checked = !!f.bloqueo;
       $('.sw-texto').hidden = f.tipo !== 'texto'; if (f.tipo === 'texto') $('.sw-texto-in').value = f.texto;
       host.querySelectorAll('.sw-colores .sw-color').forEach(function (b, i) { b.setAttribute('aria-pressed', COLORES[i].rgb.join() === f.color.join() ? 'true' : 'false'); });
@@ -346,6 +673,7 @@
     function todo() { pintar(); codigo(); panel(); $('.sw-colocar').disabled = nFig() >= MAXFIG; cuentaLibre(); }
     var libre = false, herr = 'lapiz', colorLibre = COLORES[5].rgb.slice();
     function modoLibre(on) {
+      if (on && vista3d) cambiaVista('2d');   /* se dibuja con el dedo sobre el panel 2D */
       libre = on; host.classList.toggle('sw--libre', on); host.classList.toggle('sw--borrar', on && herr === 'borrador');
       $('.sw-libre').hidden = !on; $('.sw-colocar').hidden = on;
       sel = -1; todo();
@@ -380,8 +708,10 @@
     /* ---------------- eventos del panel ---------------- */
     host.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b || !host.contains(b)) return;
+      if (b.closest('.m3d')) return;   /* botones de la vista 3D: los atiende el motor */
+      if (b.closest('.sw-vista3d')) { cambiaVista(b.dataset.m); return; }
       if (b.classList.contains('sw-colocar')) return agregar($('.sw-sel').value);
-      if (b.classList.contains('sw-herr')) { herr = b.dataset.h; host.querySelectorAll('.sw-herr').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); host.classList.toggle('sw--borrar', herr === 'borrador'); return; }
+      if (b.classList.contains('sw-herr')) { if (vista3d) cambiaVista('2d'); herr = b.dataset.h; host.querySelectorAll('.sw-herr').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); host.classList.toggle('sw--borrar', herr === 'borrador'); return; }
       if (b.classList.contains('sw-deshacer')) { for (var j = figs.length - 1; j >= 0; j--) if (figs[j].tipo === 'trazo') { figs.splice(j, 1); sel = -1; todo(); break; } return; }
       if (b.classList.contains('sw-color-libre')) { colorLibre = COLORES[+b.dataset.c].rgb.slice(); host.querySelectorAll('.sw-color-libre').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); return; }
       if (sel < 0 && !b.matches('.sw-completo,.sw-copiar,.sw-limpiar,.sw-tema')) return;
@@ -507,22 +837,24 @@
     /* El panel mide lo que mide en tu pantalla: en vertical es un poco más alto que ancho; en horizontal usa el alto disponible */
     var wrap = $('.sw-lienzo-wrap');
     function medir() {
-      var w = wrap.clientWidth; if (!w) { medida(); return; }
-      var horiz = window.matchMedia && window.matchMedia('(orientation: landscape) and (max-height: 520px)').matches;
-      var nw = Math.max(160, Math.round(w) - 28), nh = horiz ? Math.max(140, Math.round(window.innerHeight - 150)) : Math.round(nw * 1.15);
+      var w = (vista3d ? c3 : wrap).clientWidth; if (!w) { medida(); return; }
+      var horiz = horizontal(), fila = $('.sw-vista'), extra = horiz && fila ? fila.offsetHeight + 6 : 0;
+      var nw = Math.max(160, Math.round(w) - 28), nh = horiz ? Math.max(140, Math.round(window.innerHeight - 150 - extra)) : Math.round(nw * 1.15);
       if (nw !== W || nh !== H) {
         W = nw; H = nh; lienzo.setAttribute('viewBox', '-14 -14 ' + (W + 28) + ' ' + (H + 28));
         lienzo.setAttribute('aria-label', 'Lienzo de ' + W + ' por ' + H + ' píxeles. Toca una figura para elegirla; arrástrala para moverla y arrastra el punto naranja para cambiar su tamaño. Con el teclado, las flechas la mueven.');
         todo();
       }
       medida();
+      if (vista3d && esc3) { var a = aspecto3d(); esc3.o.aspectoMovil = esc3.o.aspectoTableta = esc3.o.aspecto = a; esc3.medir(); pinta3d(); }
     }
-    if (window.ResizeObserver) new ResizeObserver(function () { medir(); }).observe(wrap);
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { medir(); }); ro.observe(wrap); ro.observe(c3); }
     window.addEventListener('orientationchange', function () { setTimeout(medir, 250); });
     var guardado = null; try { guardado = localStorage.getItem('nequiz:tema-codigo'); } catch (e) { /* sin almacenamiento */ }
     aplicarTema(guardado === 'claro' ? 'claro' : 'oscuro');
     todo(); medir();
-    host._sw = { agregar: agregar, figuras: function () { return figs; }, codigo: function () { return programa(figs, completo, W, H).texto; }, seleccionar: function (i) { sel = i; todo(); } };
+    host._sw = { agregar: agregar, figuras: function () { return figs; }, codigo: function () { return programa(figs, completo, W, H).texto; }, seleccionar: function (i) { sel = i; todo(); },
+      vista: function (m) { if (m) cambiaVista(m); return vista3d ? '3d' : '2d'; }, escena3d: function () { return esc3; } };
     return host._sw;
   }
 
@@ -554,7 +886,7 @@
       if (history.state && history.state.sw) history.back();
       else { history.replaceState(null, '', location.pathname + location.search); mostrar('inicio', true); }
     });
-    window.addEventListener('popstate', function () { mostrar(actual(), true); });
+    window.addEventListener('popstate', function () { if (alVolver && alVolver()) return; mostrar(actual(), true); });
     mostrar(actual(), false);
   }
 
@@ -578,6 +910,192 @@
     window.addEventListener('appinstalled', function () { caja.hidden = true; });
   }
 
+  /* Botón Atrás con un modal abierto (sobre todo en celular): cierra el modal y la vista no cambia ni sube al inicio.
+     Al abrir un modal se agrega una entrada al historial con la misma dirección; al cerrarlo con la X, Esc o «Terminar»
+     se quita esa entrada. vistas() pregunta primero a alVolver() en cada popstate. */
+  var alVolver = null;
+  function modalesConHistorial() {
+    if (!window.bootstrap || !window.bootstrap.Modal || alVolver) return;
+    var abierto = null, ignora = false;
+    alVolver = function () {
+      if (ignora) { ignora = false; return true; }
+      if (abierto) { var m = abierto; abierto = null; window.bootstrap.Modal.getOrCreateInstance(m).hide(); return true; }
+      return false;
+    };
+    function dentro(m) { var c = document.getElementById('contenido'); return m && m.classList && m.classList.contains('modal') && (!c || c.contains(m)); }
+    document.addEventListener('show.bs.modal', function (e) {
+      var m = e.target; if (!dentro(m) || abierto) return;
+      try { history.pushState({ sw: 1, swModal: m.id || 1 }, '', location.href); abierto = m; } catch (x) { /* sin historial */ }
+    });
+    document.addEventListener('hide.bs.modal', function (e) {
+      if (!abierto || e.target !== abierto) return;
+      abierto = null; ignora = true; setTimeout(function () { ignora = false; }, 1500); history.back();
+    });
+    if (!document.getElementById('sw-volver')) window.addEventListener('popstate', function () { alVolver(); });
+  }
+
+  /* ---------------- referencia de métodos (sección 4) ----------------
+     Plegada por defecto. En celular (menos de 768 px, o celular en horizontal) cada figura es un botón que abre un modal
+     a pantalla completa con un paso por figura: Anterior y Siguiente, puntos para saltar, deslizar con el dedo y flechas
+     del teclado. En PC y tableta son tarjetas plegables en dos columnas (tres desde 1200 px), con «Abrir todas».
+     Cada figura trae sus métodos, qué es cada argumento y un ejemplo dibujado con las mismas funciones del laboratorio. */
+  var MOVIL = '(max-width: 767.98px), (orientation: landscape) and (max-height: 520px)';
+  var REF_W = 300, REF_H = 300;
+  /* valores de ejemplo: caben con sus etiquetas dentro del panel de 300 × 300, por eso el rectángulo, el óvalo y el arco
+     son algo más angostos que al colocarlos en el laboratorio (el óvalo, con ancho distinto del alto); el trazo libre,
+     que en el laboratorio empieza vacío, trae seis puntos. La línea, el polígono y el texto usan los del laboratorio. */
+  var EJEMPLO = { rect: { x: 40, y: 70, ancho: 150, alto: 100 }, redondo: { x: 40, y: 70, ancho: 150, alto: 110, arcAncho: 40, arcAlto: 40 },
+    ovalo: { x: 40, y: 85, ancho: 150, alto: 110 }, arco: { x: 40, y: 60, ancho: 150, alto: 150, inicio: 30, arco: 270 },
+    trazo: { pts: [[60, 170], [100, 120], [140, 160], [180, 90], [220, 140], [260, 70]] } };
+  var NOTA = {
+    poligono: 'Los vértices se calculan a partir del centro, el radio y el número de lados; en el código quedan en los arreglos <code>xs</code> y <code>ys</code>.',
+    texto: '<code>setFont</code> cambia la letra y su tamaño antes de <code>drawString</code>.',
+    trazo: 'En el modo libre, cada trazo del dedo se escribe como <code>g.drawPolyline(...)</code> y un toque sin arrastrar, como <code>g.fillOval(...)</code>.' };
+  function ejemploDe(k, i) {
+    var f = EJEMPLO[k] ? JSON.parse(JSON.stringify(EJEMPLO[k])) : FIG[k].nuevo();
+    f.tipo = k; f.relleno = false; f.color = COLORES[i % COLORES.length].rgb.slice(); delete f.bloqueo;
+    return f;
+  }
+  function firmaRef(d, m, tipo) {
+    return '<p class="sw-ref__firma">' + (tipo ? '<span class="sw-ref__tipo">' + tipo + '</span>' : '') + '<code>g.' + m + '(' + d.args.map(function (a) {
+      return '<span style="color:' + tinta(ARG[a[0]] || '#334155') + '">' + esc(a[0]) + '</span>'; }).join(', ') + ')</code></p>';
+  }
+  function cuerpoRef(k, i) {
+    var d = FIG[k], f = ejemploDe(k, i), ll = llamada(f, 1), L = lineasFigura(f, 1);
+    var s = svg('svg', { class: 'sw-ref__svg', viewBox: '-30 -18 346 330', role: 'img',
+      'aria-label': 'Ejemplo en un panel de ' + REF_W + ' por ' + REF_H + ' píxeles: g.' + ll.m + '(' + ll.a.map(function (a) { return a.v; }).join(', ') + ')' });
+    s.appendChild(fondoSvg(REF_W, REF_H)); s.appendChild(figSvg(f, 0, false)); s.appendChild(guiasSvg(f, REF_W, REF_H, 1.5));
+    return '<div class="sw-ref__cuerpo"><div class="sw-ref__met">' +
+        '<h4 class="sw-ref__sub">Métodos</h4>' + firmaRef(d, d.draw, d.fill ? 'Contorno' : '') + (d.fill ? firmaRef(d, d.fill, 'Relleno') : '') +
+        '<h4 class="sw-ref__sub">Qué es cada argumento</h4><ul class="sw-ref__args">' + d.args.map(function (a) {
+          return '<li><code style="color:' + tinta(ARG[a[0]] || '#334155') + '">' + esc(a[0]) + '</code>: ' + esc(a[1]) + '.</li>'; }).join('') + '</ul>' +
+        (NOTA[k] ? '<p class="sw-ref__nota">' + NOTA[k] + '</p>' : '') + '</div>' +
+      '<figure class="sw-ref__ej" data-f23 data-k="' + k + '" data-i="' + i + '"><figcaption class="sw-ref__ejcab"><span class="sw-ref__sub">Ejemplo en un panel de ' + REF_W + ' × ' + REF_H + '</span>' +
+        modoBotones('Vista del ejemplo') + '</figcaption>' + s.outerHTML + '<div class="sw-ref__3d" hidden></div>' +
+        '<pre class="sw-ref__pre"><code>' + L.slice(1, -1).map(function (l) { return esc(l.trim()); }).join('\n') + '</code></pre>' +
+        '<div class="sw-llamada sw-ref__llamada">' + chipsLlamada(ll) + '</div></figure></div>';
+  }
+  function cabezaRef(d) {
+    return '<i class="bi ' + d.icono + ' sw-ref__ico" aria-hidden="true"></i><span class="sw-ref__nom"><b>' + d.nombre + '</b><span class="sw-ref__mets"><code>' + d.draw + '</code>' + (d.fill ? '<code>' + d.fill + '</code>' : '') + '</span></span>';
+  }
+  function referencia() {
+    var cont = document.getElementById('sw-ref'); if (!cont || cont.dataset.listo) return; cont.dataset.listo = '1';
+    var K = Object.keys(FIG), mq = window.matchMedia ? window.matchMedia(MOVIL) : null, paso = 0, vistos = {}, modo = null;
+    var barra = document.createElement('div'); barra.className = 'sw-ref-barra'; cont.parentNode.insertBefore(barra, cont);
+    var el = null, M = null, cuerpo, mb, puntos, ant, sig, cuenta, vivo;
+    /* vista 3D de los ejemplos: el último modo elegido vale para los que se abran después; el modal reutiliza un solo visor */
+    var refModo = '2d', escM = null;
+    function ponModoEj(fig, m) {
+      if (!fig) return;
+      var a3 = m === '3d' && hay3d(), c = fig.querySelector('.sw-ref__3d'), enModal = !!(el && el.contains(fig)), e = enModal ? escM : fig._esc;
+      fig.querySelectorAll('.f23__modo button').forEach(function (b) { b.setAttribute('aria-pressed', (b.dataset.m === '3d') === a3 ? 'true' : 'false'); });
+      fig.classList.toggle('sw-ref__ej--3d', a3); c.hidden = !a3;
+      if (!a3) { if (e) e.visible = false; return; }
+      var f = ejemploDe(fig.dataset.k, +fig.dataset.i), ll = llamada(f, 1);
+      var desc = 'Vista 3D del ejemplo en un panel de ' + REF_W + ' por ' + REF_H + ' píxeles: g.' + ll.m + '(' + ll.a.map(function (a) { return a.v; }).join(', ') + '). Arrastra para girarla.';
+      if (!e) { e = visor3d(c, { aspecto: 1, ejemplo: true, desc: desc }); if (enModal) escM = e; else fig._esc = e; }
+      else if (e.envoltura.parentNode !== c) c.appendChild(e.envoltura);
+      if (!e) { c.innerHTML = '<p class="m3d__sin">Tu navegador no puede dibujar la vista 3D; usa la vista 2D.</p>'; return; }
+      e.visible = true; e.medir();
+      llena3d(e, [f], -1, REF_W, REF_H, { guia: 0, e: 1.5, selec: false, desc: desc });
+    }
+    function alModoEj(ev) {
+      var b = ev.target.closest && ev.target.closest('.sw-ref__ej .f23__modo button'); if (!b || b.disabled) return;
+      refModo = b.dataset.m; ponModoEj(b.closest('.sw-ref__ej'), refModo);
+    }
+    if (window.bootstrap && window.bootstrap.Modal) {
+      el = document.createElement('div'); el.className = 'modal fade sw-refm'; el.id = 'modal-ref'; el.tabIndex = -1;
+      el.setAttribute('aria-labelledby', 'modal-ref-t'); el.setAttribute('aria-hidden', 'true');
+      el.innerHTML = '<div class="modal-dialog modal-dialog-scrollable modal-fullscreen-md-down modal-lg"><div class="modal-content">' +
+        '<div class="modal-header"><h2 class="modal-title h6" id="modal-ref-t"><i class="bi bi-list-ol" aria-hidden="true"></i> Los métodos de cada figura</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>' +
+        '<div class="modal-body"><article class="sw-refm__paso" aria-labelledby="sw-refm-tit"></article></div>' +
+        /* pie: puntos para saltar (abajo, al alcance del pulgar) y Anterior / Siguiente */
+        '<div class="modal-footer sw-refm__pie"><div class="sw-refm__pasos" role="group" aria-label="Ir a una figura">' + K.map(function (k, i) {
+          return '<button type="button" class="sw-refm__dot" data-i="' + i + '" aria-label="Paso ' + (i + 1) + ' de ' + K.length + ': ' + FIG[k].nombre + '"><i class="bi ' + FIG[k].icono + '" aria-hidden="true"></i></button>'; }).join('') + '</div>' +
+          '<button type="button" class="btn-lab btn-lab--sec sw-refm__ant"><i class="bi bi-chevron-left" aria-hidden="true"></i> Anterior</button>' +
+          '<span class="sw-refm__cuenta" aria-hidden="true"></span><button type="button" class="btn-lab sw-refm__sig"></button>' +
+          '<span class="visually-hidden sw-refm__vivo" aria-live="polite"></span></div></div></div>';
+      (document.getElementById('contenido') || document.body).appendChild(el);
+      M = window.bootstrap.Modal.getOrCreateInstance(el);
+      cuerpo = el.querySelector('.sw-refm__paso'); mb = el.querySelector('.modal-body'); puntos = el.querySelectorAll('.sw-refm__dot');
+      ant = el.querySelector('.sw-refm__ant'); sig = el.querySelector('.sw-refm__sig'); cuenta = el.querySelector('.sw-refm__cuenta'); vivo = el.querySelector('.sw-refm__vivo');
+    }
+    function ir(i, dir) {
+      if (!M) return;
+      paso = lim(i, 0, K.length - 1); vistos[paso] = 1;
+      var k = K[paso], d = FIG[k], ult = paso === K.length - 1, tenia = document.activeElement === ant;
+      cuerpo.innerHTML = '<h3 class="sw-refm__tit" id="sw-refm-tit"><i class="bi ' + d.icono + '" aria-hidden="true"></i> ' + d.nombre + '</h3>' + cuerpoRef(k, paso);
+      if (refModo === '3d') ponModoEj(cuerpo.querySelector('.sw-ref__ej'), '3d');
+      cuerpo.classList.remove('sw-refm__paso--der', 'sw-refm__paso--izq');
+      if (dir) { void cuerpo.offsetWidth; cuerpo.classList.add(dir > 0 ? 'sw-refm__paso--der' : 'sw-refm__paso--izq'); }
+      puntos.forEach(function (b, j) { if (j === paso) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('visto', !!vistos[j]); });
+      ant.disabled = paso === 0; if (tenia && ant.disabled) sig.focus();
+      sig.innerHTML = ult ? '<i class="bi bi-check2" aria-hidden="true"></i> Terminar' : 'Siguiente <i class="bi bi-chevron-right" aria-hidden="true"></i>';
+      cuenta.textContent = (paso + 1) + ' de ' + K.length;
+      vivo.textContent = 'Paso ' + (paso + 1) + ' de ' + K.length + ': ' + d.nombre;
+      mb.scrollTop = 0;
+    }
+    function abrir(i) { if (!M) return; ir(i, 0); M.show(); }
+    function avanza(dd) { if (paso + dd >= 0 && paso + dd < K.length) ir(paso + dd, dd); }
+    if (M) {
+      ant.addEventListener('click', function () { avanza(-1); });
+      sig.addEventListener('click', function () { if (paso === K.length - 1) M.hide(); else avanza(1); });
+      puntos.forEach(function (b) { b.addEventListener('click', function () { var j = +b.dataset.i; if (j !== paso) ir(j, j > paso ? 1 : -1); }); });
+      el.addEventListener('keydown', function (e) {
+        if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.defaultPrevented || (e.target.closest && e.target.closest('.m3d'))) return;   /* en la vista 3D las flechas la giran */
+        e.preventDefault(); avanza(e.key === 'ArrowRight' ? 1 : -1);
+      });
+      /* deslizar con el dedo: más de 60 px a lo ancho, sobre todo horizontal y en menos de 0.9 s */
+      var x0 = null, y0 = 0, t0 = 0;
+      mb.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || (e.target.closest && e.target.closest('.m3d'))) { x0 = null; return; } x0 = e.clientX; y0 = e.clientY; t0 = Date.now(); });
+      mb.addEventListener('pointerup', function (e) {
+        if (x0 === null) return; var dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+        if (Math.abs(dx) >= 60 && Math.abs(dx) > 1.5 * Math.abs(dy) && Date.now() - t0 < 900) avanza(dx < 0 ? 1 : -1);
+      });
+      mb.addEventListener('pointercancel', function () { x0 = null; });
+    }
+    function movil() { return !!(M && mq && mq.matches); }
+    function etiquetaTodas() {
+      var b = barra.querySelector('.sw-ref-todas'); if (!b) return;
+      var ds = cont.querySelectorAll('details'), n = [].filter.call(ds, function (x) { return x.open; }).length, todas = ds.length > 0 && n === ds.length;
+      b.innerHTML = todas ? '<i class="bi bi-arrows-collapse" aria-hidden="true"></i> Cerrar todas' : '<i class="bi bi-arrows-expand" aria-hidden="true"></i> Abrir todas';
+      b.dataset.todas = todas ? '1' : ''; b.setAttribute('aria-expanded', todas ? 'true' : 'false');
+    }
+    function pinta() {
+      var m = movil(); if (m === modo) return; modo = m;
+      cont.querySelectorAll('.sw-ref__ej').forEach(function (x) { if (x._esc) { x._esc.destruye(); x._esc = null; } });
+      cont.classList.toggle('sw-ref--movil', m);
+      cont.innerHTML = K.map(function (k, i) {
+        var d = FIG[k];
+        return m ? '<button type="button" class="sw-ref__item sw-ref__btn" data-i="' + i + '" aria-haspopup="dialog">' + cabezaRef(d) + '<i class="bi bi-chevron-right sw-ref__flecha" aria-hidden="true"></i></button>'
+          : '<details class="sw-ref__item" data-i="' + i + '"><summary class="sw-ref__sum">' + cabezaRef(d) + '<i class="bi bi-chevron-down sw-ref__flecha" aria-hidden="true"></i></summary>' + cuerpoRef(k, i) + '</details>';
+      }).join('');
+      barra.innerHTML = m ? '<p class="sw-ref-barra__txt">Toca una figura: cada una es un paso y avanzas con <b>Siguiente</b> o deslizando el dedo.</p>' +
+          '<button type="button" class="btn-lab sw-ref-pasos" aria-haspopup="dialog"><i class="bi bi-collection-play" aria-hidden="true"></i> Ver paso a paso</button>'
+        : '<p class="sw-ref-barra__txt">Abre una figura para ver sus métodos, qué es cada argumento y un ejemplo.</p>' +
+          '<button type="button" class="btn-lab btn-lab--sec sw-ref-todas" aria-controls="sw-ref"></button>';
+      etiquetaTodas();
+    }
+    cont.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.sw-ref__btn'); if (b && cont.contains(b)) abrir(+b.dataset.i); });
+    cont.addEventListener('toggle', etiquetaTodas, true);
+    /* al abrir una tarjeta, su ejemplo toma la última vista elegida */
+    cont.addEventListener('toggle', function (e) { var fg = e.target.open && e.target.querySelector && e.target.querySelector('.sw-ref__ej'); if (fg && fg.classList.contains('sw-ref__ej--3d') !== (refModo === '3d')) ponModoEj(fg, refModo); }, true);
+    cont.addEventListener('click', alModoEj); if (el) el.addEventListener('click', alModoEj);
+    barra.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      if (e.target.closest('.sw-ref-pasos')) { abrir(0); return; }
+      var t = e.target.closest('.sw-ref-todas'); if (!t) return;
+      var abre = !t.dataset.todas; cont.querySelectorAll('details').forEach(function (x) { x.open = abre; }); etiquetaTodas();
+    });
+    pinta();
+    /* cambio de celular a PC (o al revés) al girar o redimensionar; resize es un respaldo: pinta() no hace nada si el modo no cambió */
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', pinta); else if (mq.addListener) mq.addListener(pinta); }
+    window.addEventListener('resize', pinta);
+    window.SwingMovil.ref = { abrir: abrir, ir: ir, paso: function () { return paso; }, movil: movil, actualiza: pinta,
+      modo3d: function () { return refModo; }, escModal: function () { return escM; } };
+  }
+
   /* Arranque en la página del anexo */
   document.addEventListener('DOMContentLoaded', function () {
     var h = document.getElementById('sw-lab'); if (!h || h.dataset.swListo) return;
@@ -585,12 +1103,7 @@
     lab.agregar('ovalo');
     instalable();
     vistas();
-    /* referencia de métodos (sección 3) generada desde el mismo catálogo */
-    var tb = document.getElementById('sw-ref');
-    if (tb) tb.innerHTML = Object.keys(FIG).map(function (k) {
-      var d = FIG[k], firma = function (m) { return m ? '<code>g.' + m + '(' + d.args.map(function (a) { return '<span style="color:' + (ARG[a[0]] || '#334155') + '">' + esc(a[0]) + '</span>'; }).join(', ') + ')</code>' : ''; };
-      return '<article class="sw-ref__item"><h3><i class="bi ' + d.icono + '" aria-hidden="true"></i> ' + d.nombre + '</h3><p>' + firma(d.draw) + (d.fill ? '<br>' + firma(d.fill) : '') + '</p>' +
-        '<ul>' + d.args.map(function (a) { return '<li><code style="color:' + (ARG[a[0]] || '#334155') + '">' + esc(a[0]) + '</code>: ' + esc(a[1]) + '.</li>'; }).join('') + '</ul></article>';
-    }).join('');
+    referencia();
+    modalesConHistorial();
   });
 })();
