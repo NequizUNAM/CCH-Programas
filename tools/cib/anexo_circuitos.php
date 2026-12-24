@@ -54,7 +54,7 @@ $p = strrpos($h, '<script>'); $q = strrpos($h, '</script>');
 $js = substr($h, $p + 8, $q - $p - 8);
 $js = preg_replace('#function buildNav\(\) \{.*?\n    \}\n#s', "function buildNav() { /* la barra de secciones la arma js/views/tema-view.js */ }\n", $js, 1, $n1);
 $js = "/* LABORATORIOS · CIB1-AX01 (Anexo: Circuitos eléctricos básicos).\n   Lógica tomada de la página del Aula circuitos.html (simuladores en canvas/SVG, calculadoras y quiz).\n   Generado por tools/cib/anexo_circuitos.php; la navegación lateral se sustituye por la barra del sitio. */\n(function () {\n" . $js . "\n})();\n";
-file_put_contents("$R/js/labs/cib1-anexo-circuitos.js", nivelH($js));
+file_put_contents("$R/js/labs/cib1-anexo-circuitos.js", a11y(nivelH($js)));
 echo "buildNav reemplazado: $n1\n";
 
 $fuentes = [
@@ -114,5 +114,18 @@ $fhtml
 </html>
 
 HTML;
-file_put_contents("$R/materias/cib1/anexo-01-circuitos-electricos.html", nivelH($page));
+file_put_contents("$R/materias/cib1/anexo-01-circuitos-electricos.html", a11y(nivelH($page)));
 echo "ok\n";
+
+/* Accesibilidad (auditoría 2026-12-21): nombre accesible en las figuras SVG, símbolos decorativos ocultos
+   (su nombre ya está en el texto de la tarjeta) y zonas del triángulo de Ohm operables con teclado. */
+function a11y($t) {
+  $t = str_replace('<svg id="ohm-tri" viewBox="0 0 300 180" style="width:100%;max-width:320px">', '<svg id="ohm-tri" viewBox="0 0 300 180" style="width:100%;max-width:320px" role="group" aria-label="Triángulo de la ley de Ohm: V = I × R. Elige V, I o R para calcularla">', $t);
+  $t = preg_replace('#<g class="tri-zone" data-v="([VIR])">#', '<g class="tri-zone" data-v="$1" tabindex="0" role="button" aria-label="Calcular $1">', $t);
+  $t = str_replace('<svg id="rc-svg" viewBox="0 0 300 100" style="width:100%;max-width:420px">', '<svg id="rc-svg" viewBox="0 0 300 100" style="width:100%;max-width:420px" role="img" aria-label="Resistencia con las franjas de colores elegidas">', $t);
+  $t = str_replace('<svg viewBox="0 0 120 150" style="width:110px">', '<svg viewBox="0 0 120 150" style="width:110px" role="img" aria-label="LED: la pata larga es el ánodo (+); la pata corta, del lado plano, es el cátodo (−)">', $t);
+  $t = str_replace('<svg viewBox="0 0 80 50" style="width:100%;max-width:110px;height:56px">', '<svg viewBox="0 0 80 50" style="width:100%;max-width:110px;height:56px" aria-hidden="true">', $t);
+  $t = str_replace("\$('#ohm-tri').addEventListener('click', e => { const z = e.target.closest('.tri-zone'); if (z) { ohm.target = z.dataset.v; renderOhmInputs(); } });",
+    "\$('#ohm-tri').addEventListener('click', e => { const z = e.target.closest('.tri-zone'); if (z) { ohm.target = z.dataset.v; renderOhmInputs(); } });\n      \$('#ohm-tri').addEventListener('keydown', e => { const z = e.target.closest('.tri-zone'); if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ohm.target = z.dataset.v; renderOhmInputs(); } });", $t);
+  return $t;
+}

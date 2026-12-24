@@ -6,9 +6,11 @@
   var AREAS = [
     { id: 'MAT', nombre: 'Matemáticas', icono: 'bi-calculator' },
     { id: 'EST', nombre: 'Estadística y Probabilidad', icono: 'bi-bar-chart-line' },
-    { id: 'CIB', nombre: 'Cibernética y Computación', icono: 'bi-cpu' }
+    { id: 'CIB', nombre: 'Cibernética y Computación', icono: 'bi-cpu' },
+    { id: 'FIL', nombre: 'Filosofía', icono: 'bi-lightbulb' },
+    { id: 'TSF', nombre: 'Temas Selectos de Filosofía', icono: 'bi-bank2' }
   ];
-  var ICONO = { MAT: 'bi-calculator', EST: 'bi-bar-chart-line', CIB: 'bi-cpu' };
+  var ICONO = { MAT: 'bi-calculator', EST: 'bi-bar-chart-line', CIB: 'bi-cpu', FIL: 'bi-lightbulb', TSF: 'bi-bank2' };
 
   var T_MATERIA = jsrender.templates(
     '<section class="materia rv" data-area="{{:area}}" style="animation-delay:{{:retraso}}ms" aria-labelledby="h-{{:carpeta}}">' +

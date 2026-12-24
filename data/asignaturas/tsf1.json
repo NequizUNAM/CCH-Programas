@@ -1,0 +1,334 @@
+{
+ "proyecto": "0056 Pagina Web CCH",
+ "programa": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+ "escuela": "ENCCH-UNAM, Plantel Oriente",
+ "autor": "Pedro Ernesto Nequiz Medina (NEQUIZ)",
+ "nomenclatura": "Código interno ASIG-U{unidad}-T{tema:02d} (uso interno: JSON, data-*; nunca visible al alumnado). Numeración visible {unidad}.{consecutivo}. Tema = renglón de la carta con temática; filas sin temática se anexan a la temática previa; encabezados de bloque (Mat IV) agrupan temas. Cada aprendizaje individual (una frase o viñeta de la columna «Aprendizajes») lleva código ASIG-U{n}-A{nn} y los campos numero (en la unidad), numeroMateria (en la asignatura) y numeroGlobal (en el programa, orden MAT1-4, EST1-2, CIB1-2). Cada unidad lleva numeroEnMateria y numeroGlobal; cada asignatura lleva orden. «El alumnado:» no es aprendizaje.",
+ "codigo": "TSF1",
+ "slug": "temas-selectos-de-filosofia-i",
+ "nombre": "Temas Selectos de Filosofía I",
+ "subtitulo": "Teoría del conocimiento · Humanidades, ciencias y tecnología",
+ "semestre": "Quinto semestre",
+ "caracter": "Optativa",
+ "area": "Histórico-Social",
+ "unidades": [
+  {
+   "codigo": "TSF1-U1",
+   "numero": 1,
+   "titulo": "Teoría del conocimiento",
+   "horas": "32 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nJustificará la diferencia entre los diversos tipos de conocimiento y su relación con los supuestos epistemológicos que la sostienen, por medio de la reflexión, el análisis y valoración de sus características y componentes para aplicarlos en la vida social e individual.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\n1. Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.\n2. Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+     "tematica": "• Tipos de conocimiento.\n• Diferencia entre conocimiento, creencia y opinión.\n• Construcción de la verdad y la posverdad.\n• Fundamentación de los diversos tipos de conocimiento en las ciencias naturales y sociales."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "TSF1-U1-T01",
+     "numeracion": "1.1",
+     "titulo": "Tipos de conocimiento",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Tipos de conocimiento.",
+     "aprendizajesLiteral": "1. Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.\n2. Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF1-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 333,
+       "texto": "Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.",
+       "numeroOficial": 1,
+       "tema": "TSF1-U1-T01"
+      },
+      {
+       "codigo": "TSF1-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 334,
+       "texto": "Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+       "numeroOficial": 2,
+       "tema": "TSF1-U1-T01"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "tipos-de-conocimiento",
+     "archivo": "materias/tsf1/u1-01-tipos-de-conocimiento.html"
+    },
+    {
+     "codigo": "TSF1-U1-T02",
+     "numeracion": "1.2",
+     "titulo": "Conocimiento, creencia y opinión",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Diferencia entre conocimiento, creencia y opinión.",
+     "aprendizajesLiteral": "1. Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.\n2. Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF1-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 333,
+       "texto": "Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.",
+       "numeroOficial": 1,
+       "tema": "TSF1-U1-T02"
+      },
+      {
+       "codigo": "TSF1-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 334,
+       "texto": "Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+       "numeroOficial": 2,
+       "tema": "TSF1-U1-T02"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "conocimiento-creencia-y-opinion",
+     "archivo": "materias/tsf1/u1-02-conocimiento-creencia-y-opinion.html"
+    },
+    {
+     "codigo": "TSF1-U1-T03",
+     "numeracion": "1.3",
+     "titulo": "La verdad y la posverdad",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Construcción de la verdad y la posverdad.",
+     "aprendizajesLiteral": "1. Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.\n2. Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF1-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 333,
+       "texto": "Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.",
+       "numeroOficial": 1,
+       "tema": "TSF1-U1-T03"
+      },
+      {
+       "codigo": "TSF1-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 334,
+       "texto": "Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+       "numeroOficial": 2,
+       "tema": "TSF1-U1-T03"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "la-verdad-y-la-posverdad",
+     "archivo": "materias/tsf1/u1-03-la-verdad-y-la-posverdad.html"
+    },
+    {
+     "codigo": "TSF1-U1-T04",
+     "numeracion": "1.4",
+     "titulo": "Fundamentación del conocimiento en las ciencias",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Fundamentación de los diversos tipos de conocimiento en las ciencias naturales y sociales.",
+     "aprendizajesLiteral": "1. Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.\n2. Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF1-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 333,
+       "texto": "Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.",
+       "numeroOficial": 1,
+       "tema": "TSF1-U1-T04"
+      },
+      {
+       "codigo": "TSF1-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 334,
+       "texto": "Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+       "numeroOficial": 2,
+       "tema": "TSF1-U1-T04"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "fundamentacion-del-conocimiento-en-las-ciencias",
+     "archivo": "materias/tsf1/u1-04-fundamentacion-del-conocimiento-en-las-ciencias.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 1,
+   "numeroGlobal": 35,
+   "numeroTemas": 4,
+   "numeroAprendizajes": 2
+  },
+  {
+   "codigo": "TSF1-U2",
+   "numero": 2,
+   "titulo": "Humanidades, ciencias y tecnología",
+   "horas": "32 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nValorará filosóficamente la relación entre las humanidades y las ciencias, a partir de la discusión en torno a las posibilidades, límites, métodos y significado de las actividades científicas y tecnológicas, para darles sentido y participar en acciones que orienten, de forma ética, las alternativas de optimización de su entorno ecológico, social y cultural en lo individual y colectivo.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\n1. Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida\n2. Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+     "tematica": "• Diferencia entre ciencia, tecnología y humanidades.\n• Fines, consecuencias y límites éticos de la racionalidad instrumental en la ciencia y la tecnología.\n• Controversias éticas en la aplicación y desarrollo de la ciencia y la tecnología en la actualidad.\n• Buenas prácticas para el desarrollo sostenible y la dignidad humana en el ámbito local y regional."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "TSF1-U2-T01",
+     "numeracion": "2.1",
+     "titulo": "Ciencia, tecnología y humanidades",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Diferencia entre ciencia, tecnología y humanidades.",
+     "aprendizajesLiteral": "1. Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida\n2. Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF1-U2-A01",
+       "numero": 1,
+       "numeroMateria": 3,
+       "numeroGlobal": 335,
+       "texto": "Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida",
+       "numeroOficial": 1,
+       "tema": "TSF1-U2-T01"
+      },
+      {
+       "codigo": "TSF1-U2-A02",
+       "numero": 2,
+       "numeroMateria": 4,
+       "numeroGlobal": 336,
+       "texto": "Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+       "numeroOficial": 2,
+       "tema": "TSF1-U2-T01"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "ciencia-tecnologia-y-humanidades",
+     "archivo": "materias/tsf1/u2-01-ciencia-tecnologia-y-humanidades.html"
+    },
+    {
+     "codigo": "TSF1-U2-T02",
+     "numeracion": "2.2",
+     "titulo": "Límites éticos de la racionalidad instrumental",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Fines, consecuencias y límites éticos de la racionalidad instrumental en la ciencia y la tecnología.",
+     "aprendizajesLiteral": "1. Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida\n2. Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF1-U2-A01",
+       "numero": 1,
+       "numeroMateria": 3,
+       "numeroGlobal": 335,
+       "texto": "Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida",
+       "numeroOficial": 1,
+       "tema": "TSF1-U2-T02"
+      },
+      {
+       "codigo": "TSF1-U2-A02",
+       "numero": 2,
+       "numeroMateria": 4,
+       "numeroGlobal": 336,
+       "texto": "Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+       "numeroOficial": 2,
+       "tema": "TSF1-U2-T02"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "limites-eticos-de-la-racionalidad-instrumental",
+     "archivo": "materias/tsf1/u2-02-limites-eticos-de-la-racionalidad-instrumental.html"
+    },
+    {
+     "codigo": "TSF1-U2-T03",
+     "numeracion": "2.3",
+     "titulo": "Controversias éticas de la ciencia y la tecnología",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Controversias éticas en la aplicación y desarrollo de la ciencia y la tecnología en la actualidad.",
+     "aprendizajesLiteral": "1. Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida\n2. Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF1-U2-A01",
+       "numero": 1,
+       "numeroMateria": 3,
+       "numeroGlobal": 335,
+       "texto": "Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida",
+       "numeroOficial": 1,
+       "tema": "TSF1-U2-T03"
+      },
+      {
+       "codigo": "TSF1-U2-A02",
+       "numero": 2,
+       "numeroMateria": 4,
+       "numeroGlobal": 336,
+       "texto": "Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+       "numeroOficial": 2,
+       "tema": "TSF1-U2-T03"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "controversias-eticas-de-la-ciencia-y-la-tecnologia",
+     "archivo": "materias/tsf1/u2-03-controversias-eticas-de-la-ciencia-y-la-tecnologia.html"
+    },
+    {
+     "codigo": "TSF1-U2-T04",
+     "numeracion": "2.4",
+     "titulo": "Buenas prácticas para el desarrollo sostenible",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Buenas prácticas para el desarrollo sostenible y la dignidad humana en el ámbito local y regional.",
+     "aprendizajesLiteral": "1. Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida\n2. Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF1-U2-A01",
+       "numero": 1,
+       "numeroMateria": 3,
+       "numeroGlobal": 335,
+       "texto": "Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida",
+       "numeroOficial": 1,
+       "tema": "TSF1-U2-T04"
+      },
+      {
+       "codigo": "TSF1-U2-A02",
+       "numero": 2,
+       "numeroMateria": 4,
+       "numeroGlobal": 336,
+       "texto": "Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+       "numeroOficial": 2,
+       "tema": "TSF1-U2-T04"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "buenas-practicas-para-el-desarrollo-sostenible",
+     "archivo": "materias/tsf1/u2-04-buenas-practicas-para-el-desarrollo-sostenible.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 2,
+   "numeroGlobal": 36,
+   "numeroTemas": 4,
+   "numeroAprendizajes": 2
+  }
+ ],
+ "orden": 11,
+ "numeroUnidades": 2,
+ "numeroAprendizajes": 4,
+ "carpeta": "tsf1"
+}

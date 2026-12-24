@@ -342,7 +342,8 @@
     booth: ['Lenguaje ensamblador', 'Lenguaje en el que cada instrucción de máquina se escribe con una abreviatura (mnemónico) en lugar de números binarios; un traductor la convierte después en código de máquina. Kathleen Booth lo describió en «Coding for A.R.C.» (1947).']
   };
   function iniciales(n) { var w = n.split(' '); return w[0][0] + w[w.length - 1][0]; }
-  function redLab() {
+  function redLab(alElegir) {
+    alElegir = alElegir || function (k) { verPersona(k); };
     var svg = $('#red-svg'), chips = $('#red-chips'), info = $('#red-info'); if (!svg) return;
     var gL = el('g', { class: 'red-lineas' }, svg), gN = el('g', { class: 'red-nodos' }, svg), lin = [], nod = {};
     REL.forEach(function (r, i) {
@@ -362,8 +363,8 @@
       el('text', { x: p[0], y: p[1] + 7, 'text-anchor': 'middle', 'font-size': 21, 'font-weight': 800, fill: '#fff', text: iniciales(P[k].n) }, g);
       el('text', { x: p[0], y: p[1] + 56, 'text-anchor': 'middle', 'font-size': 17, 'font-weight': 700, fill: '#0f172a', class: 'red-n__t', text: P[k].n }, g);
       el('text', { x: p[0], y: p[1] + 75, 'text-anchor': 'middle', 'font-size': 14, fill: '#475569', class: 'red-n__t', text: P[k].a + ' · ' + P[k].pa }, g);
-      g.addEventListener('click', function () { verPersona(k); });
-      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); verPersona(k); } });
+      g.addEventListener('click', function () { alElegir(k); });
+      g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alElegir(k); } });
       nod[k] = g;
     });
     chips.innerHTML = REL.map(function (r, i) { return '<button type="button" class="chipx red-chip red-chip--' + r.tipo + '" data-r="' + i + '" aria-pressed="false"><b>' + (i + 1) + '</b> ' + P[r.a].n.split(' ').pop() + ' ↔ ' + P[r.b].n.split(' ').pop() + '</button>'; }).join('');
@@ -372,7 +373,7 @@
     var pers = $('#red-pers');
     if (pers) {
       pers.innerHTML = ORDEN.map(function (k) { return '<button type="button" class="chipx red-chip red-pchip" style="--pc:' + RED_C[k] + '" data-p="' + k + '" aria-pressed="false"><i aria-hidden="true">' + iniciales(P[k].n) + '</i>' + P[k].n + '</button>'; }).join('');
-      pers.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) verPersona(b.dataset.p); });
+      pers.addEventListener('click', function (e) { var b = e.target.closest('[data-p]'); if (b) alElegir(b.dataset.p); });
     }
     function marca(rs, ks, kp) {
       if (pers) $$('[data-p]', pers).forEach(function (b) { var on = b.dataset.p === kp; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
@@ -394,21 +395,54 @@
         rs.map(function (i) { var r = REL[i], o = r.a === k ? r.b : r.a; return '<li><button type="button" class="btn-lab btn-lab--sec" data-ir="' + i + '">' + (i + 1) + '. Con ' + P[o].n + ': ' + RED_T[r.tipo][0].toLowerCase() + '</button></li>'; }).join('') + '</ul></article>';
     }
     info.addEventListener('click', function (e) { var b = e.target.closest('[data-ir]'); if (b) { ver(+b.dataset.ir); var c = chips.querySelector('[data-r="' + b.dataset.ir + '"]'); if (c) c.focus(); } });
-    ver(0);
+    return { verPersona: verPersona };
   }
   function ficha(k) { var p = P[k]; return '<article class="tarjeta tarjeta--def persona"><h4>' + p.n + ' <small class="text-muted">(' + p.v + ', ' + p.pa + ')</small></h4><p><b>' + p.a + '.</b> ' + p.o + '</p><p class="mb-1"><b>Relación con la cibernética:</b> ' + p.r + '</p><p class="cita mb-0"><a href="' + p.f + '" target="_blank" rel="noopener">Fuente biográfica</a></p></article>'; }
   C.pagina('CIB1-U1-T02', function () {
-    var lt = $('#ltiempo'), pe = $('#persona');
-    lt.innerHTML = ORDEN.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="false"><span>' + P[k].a + '</span>' + P[k].n + '</button>'; }).join('');
-    lt.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; $$('button', lt).forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); pe.innerHTML = ficha(b.dataset.k); });
-    lt.querySelector('button').click();
-    redLab();
-    X.ejemplo({
-      raiz: '#ej-autor', id: 'CIB1-U1-T02-autor', propuesta: { quien: 'rosenblueth' },
-      preparar: function (d) { return P[d.quien] || P.wiener; },
-      resumen: function (p) { return '<b>' + p.n + '</b> · ' + p.v + ' · ' + p.pa; },
-      pasos: function (p) { return [['Contexto', 'Vivió entre ' + p.v.replace('–', ' y ') + ' (' + p.pa + ').'], ['Obra principal (' + p.a + ')', p.o], ['Relación con la cibernética', p.r], ['Fuente', '<a href="' + p.f + '" target="_blank" rel="noopener">Consulta la biografía completa</a>.']]; }
+    /* Verificación 102: una sola ficha por persona con tres vistas (Ficha · Relaciones · Su obra e historia).
+       elegir(k) sincroniza la línea de tiempo, la ficha, la red y el visual de su obra. */
+    var lt = $('#ltiempo'), pe = $('#persona'), CLAVE = 'nequiz:cib1-u1-t02:persona', actual = null, paso = 0, obraPend = true;
+    var red = redLab(function (k) { elegir(k); });
+    lt.innerHTML = ORDEN.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="false" style="--pc:' + RED_C[k] + '"><span>' + P[k].a + '</span>' + P[k].n + '</button>'; }).join('');
+    function pasosDe(k) {
+      var p = P[k], d = RED_D[k];
+      return [
+        ['Contexto', 'Vivió entre ' + p.v.replace('–', ' y ') + ' (' + p.pa + ').'],
+        ['Obra principal (' + p.a + ')', p.o],
+        ['Concepto clave: ' + d[0], '<span class="pp-formal">Descripción formal.</span> ' + d[1]],
+        ['Relación con la cibernética', p.r],
+        ['Fuente', '<a href="' + p.f + '" target="_blank" rel="noopener">Consulta la biografía completa</a>.']
+      ];
+    }
+    function pintaFicha() {
+      var k = actual, p = P[k], L = pasosDe(k);
+      pe.innerHTML = '<article class="pp-ficha" style="--pc:' + RED_C[k] + '"><header class="pp-ficha__h"><span class="pp-ficha__ini" aria-hidden="true">' + iniciales(p.n) + '</span><div><h4>' + p.n + '</h4><p>' + p.v + ' · ' + p.pa + ' · <i class="bi ' + RED_I[k] + '" aria-hidden="true"></i> ' + RED_D[k][0] + '</p></div></header>' +
+        '<ol class="pp-pasos">' + L.slice(0, paso).map(function (s, i) { return '<li class="pp-paso"><b class="pp-paso__n">' + (i + 1) + '</b><div><h5>' + s[0] + '</h5><p>' + s[1] + '</p></div></li>'; }).join('') + '</ol>' +
+        '<div class="pp-ctl">' + (paso < L.length ? '<button type="button" class="btn-lab" data-pp="sig"><i class="bi bi-hammer" aria-hidden="true"></i> ' + (paso ? 'Siguiente paso (' + (paso + 1) + ' de ' + L.length + ')' : 'Construir ficha') + '</button><button type="button" class="btn-lab btn-lab--sec" data-pp="todo"><i class="bi bi-list-check" aria-hidden="true"></i> Mostrar todo</button>' : '<button type="button" class="btn-lab btn-lab--sec" data-pp="rei"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Construir de nuevo</button>') +
+        '<button type="button" class="btn-lab btn-lab--sec" data-pp-ir="red"><i class="bi bi-diagram-3" aria-hidden="true"></i> Ver sus relaciones</button><button type="button" class="btn-lab btn-lab--sec" data-pp-ir="obra"><i class="bi bi-easel2" aria-hidden="true"></i> Ver su obra</button></div></article>';
+    }
+    function obraActiva() { var t = $('#pp-obra'); return t && t.classList.contains('active'); }
+    function elegir(k) {
+      if (!P[k]) k = ORDEN[0];
+      var nueva = k !== actual; actual = k;
+      $$('button', lt).forEach(function (x) { var on = x.dataset.k === k; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); if (on && lt.scrollWidth > lt.clientWidth) lt.scrollLeft = x.offsetLeft - (lt.clientWidth - x.offsetWidth) / 2; });
+      if (nueva) paso = 0;
+      pintaFicha();
+      red.verPersona(k);
+      obraPend = true; if (obraActiva() && window.FV_ABRE) { window.FV_ABRE(k, 0); obraPend = false; }
+      try { localStorage.setItem(CLAVE, k); } catch (e) { /* sin almacenamiento: no se recuerda la elección */ }
+    }
+    lt.addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (b) elegir(b.dataset.k); });
+    pe.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-pp]'), L = actual ? pasosDe(actual).length : 0;
+      if (b) { var a = b.dataset.pp; paso = a === 'sig' ? Math.min(L, paso + 1) : a === 'todo' ? L : 0; pintaFicha(); var s = pe.querySelector('[data-pp="sig"]'); if (s && a === 'sig') s.focus(); return; }
+      var ir = e.target.closest('[data-pp-ir]'); if (ir && window.bootstrap) window.bootstrap.Tab.getOrCreateInstance($('#pp-t-' + ir.dataset.ppIr)).show();
     });
+    /* el visual de la obra se arma al mostrar su pestaña (sus animaciones miden el espacio visible) */
+    var tObra = $('#pp-t-obra');
+    if (tObra) tObra.addEventListener('shown.bs.tab', function () { if (obraPend && window.FV_ABRE) { window.FV_ABRE(actual, 0); obraPend = false; } });
+    var guardada = null; try { guardada = localStorage.getItem(CLAVE); } catch (e) { guardada = null; }
+    elegir(guardada && P[guardada] ? guardada : ORDEN[0]);
     var cc = $('#conex-chips'), cm = $('#conex-msg'), sel = [];
     cc.innerHTML = ORDEN.map(function (k) { return '<button type="button" class="chipx" data-k="' + k + '">' + P[k].n + '</button>'; }).join('');
     cc.addEventListener('click', function (e) {

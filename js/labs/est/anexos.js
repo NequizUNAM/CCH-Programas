@@ -7,7 +7,9 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   function tex(s, blk) { try { return window.katex ? katex.renderToString(s, { throwOnError: false, displayMode: !!blk }) : esc(s); } catch (e) { return esc(s); } }
   function texAll(r) { $$('[data-tex]', r).forEach(function (e) { e.innerHTML = tex(e.getAttribute('data-tex'), e.hasAttribute('data-blk')); }); }
-  var SVGH = '<defs><marker id="anx-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>';
+  /* La flecha se define una sola vez en la página (antes se repetía en cada SVG y duplicaba el id «anx-fl»). */
+  var DEFS_FL = '<defs><marker id="anx-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>', SVGH = '';
+  function defsFl() { if (document.getElementById('anx-fl')) return; var d = document.createElement('div'); d.setAttribute('aria-hidden', 'true'); d.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden'; d.innerHTML = '<svg width="0" height="0" focusable="false">' + DEFS_FL + '</svg>'; document.body.prepend(d); }
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
   function fr(n, d) { if (d < 0) { n = -n; d = -d; } var g = gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : n + '/' + d; }
   function frTex(n, d) { if (d < 0) { n = -n; d = -d; } var g = gcd(n, d); n /= g; d /= g; return d === 1 ? String(n) : (n < 0 ? '-' : '') + '\\frac{' + Math.abs(n) + '}{' + d + '}'; }
@@ -166,7 +168,7 @@
       if (k >= 4) t += '<div class="anx-set">R<sub>X</sub> = { <span class="el o">0</span>, <span class="el o">1</span>, <span class="el o">2</span> }</div>';
       $('#hv-sets').innerHTML = t;
     }
-    pasos($('#hv-pasos'), ['El <b>experimento</b>: en la canasta hay dos huevos de gallina y se revisan <b>uno tras otro</b>; cada uno puede ser <b>blanco (B)</b> o <b>rojo (R)</b>.', 'Diagrama de árbol: 2 posibilidades para el 1.º huevo y, para cada una, 2 para el 2.º: 2 · 2 = 4 resultados.', '<b>Espacio muestral</b> (todos los resultados, con orden): S = {BB, BR, RB, RR}. Se escribe entre llaves, separado por comas. Es el <b>dominio</b> de la variable aleatoria.', '<b>Regla</b>: X = número de huevos rojos. A cada resultado le toca <b>un solo</b> número (por eso X es una función): BB → 0, BR → 1, RB → 1, RR → 2.', '<b>Recorrido o rango</b> de X: R<sub>X</sub> = {0, 1, 2}. Son valores que se cuentan, así que X es una <b>variable aleatoria discreta</b>.'], function (k, a) { pinta5(k, a); });
+    pasos($('#hv-pasos'), ['El <b>experimento</b>: en la canasta hay dos huevos de gallina y se revisan <b>uno tras otro</b>; cada uno puede ser <b>blanco (B)</b> o <b>rojo (R)</b>.', 'Diagrama de árbol: 2 posibilidades para el 1.º huevo y, para cada una, 2 para el 2.º: 2 · 2 = 4 resultados.', '<b>Espacio muestral</b> (todos los resultados, con orden): S = {BB, BR, RB, RR}. Se escribe entre llaves, separado por comas. Es el <b>dominio</b> de la variable aleatoria.', 'Regla: <b>X = número de huevos rojos</b>. A cada resultado le toca <b>un solo</b> número (por eso X es una función): BB → 0, BR → 1, RB → 1, RR → 2.', '<b>Recorrido o rango</b> de X: R<sub>X</sub> = {0, 1, 2}. Son valores que se cuentan, así que X es una <b>variable aleatoria discreta</b>.'], function (k, a) { pinta5(k, a); });
     $('#hv-prueba').innerHTML = SM.map(function (w) { return '<button type="button" data-w="' + w + '" style="--c:#d9480f">' + w + '</button>'; }).join('');
     $('#hv-prueba').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; sel = b.dataset.w; $$('#hv-prueba button').forEach(function (x) { x.classList.toggle('on', x === b); }); var x = (sel.match(/R/g) || []).length; $('#hv-x').innerHTML = 'Resultado <b>' + sel + '</b>: 1.º ' + (sel[0] === 'R' ? 'rojo' : 'blanco') + ', 2.º ' + (sel[1] === 'R' ? 'rojo' : 'blanco') + ' → <span class="anx-res">X(' + sel + ') = ' + x + '</span>'; pinta5(4, false); });
   }
@@ -279,7 +281,7 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    var c = document.body.dataset.codigo; texAll(document); nav();
+    var c = document.body.dataset.codigo; defsFl(); texAll(document); nav();
     try { if (c === 'EST2-AX01') anexo1(); if (c === 'EST2-AX02') anexo2(); } catch (e) { if (window.console) console.error(e); }
   });
 })();

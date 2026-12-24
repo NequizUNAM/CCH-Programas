@@ -1,0 +1,48 @@
+/* Cib II · Anexo A.2 «Ejercicios: Java desde cero» (CIB2-AX02, verificación 106) */
+.anexo-ejercicios .ej-java{background:#fff;border:1px solid #e2e8f0;border-top:5px solid var(--c,#0d6efd);border-radius:16px;box-shadow:var(--sombra-sm);padding:1rem 1.1rem;margin:0 0 1.2rem;min-width:0}
+.ej-java__cab{display:flex;align-items:flex-start;gap:.8rem;flex-wrap:wrap}
+.ej-java__n{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--c,#0d6efd);color:#fff;font-weight:800;font-size:1.05rem}
+.ej-java__tit{flex:1 1 240px;min-width:0}
+.ej-java__tit h3{margin:0 0 .3rem;font-size:1.12rem;font-weight:800;color:#0f172a}
+.ej-java__tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.ej-tag{display:inline-flex;align-items:center;border-radius:999px;padding:.1rem .6rem;font-size:.75rem;font-weight:700;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0}
+.ej-tag--bas{background:#e6f6ea;color:#1b6b30;border-color:#b4e1bf}
+.ej-tag--int{background:#fff4e0;color:#8a4b00;border-color:#fbd49c}
+.ej-tag--ret{background:#fdeaea;color:#a51d1d;border-color:#f5b8b8}
+.ej-java__hecho{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:700;color:#334155;min-height:44px;cursor:pointer;margin-left:auto}
+.ej-java__hecho input{width:20px;height:20px;accent-color:#198754}
+.ej-java.hecho{border-top-color:#198754}
+.ej-java.hecho .ej-java__n{background:#198754}
+.ej-java h4{font-size:.92rem;font-weight:800;color:#0f172a;margin:.8rem 0 .35rem}
+.ej-java__plan p:last-child{margin-bottom:0}
+.ej-java__ejemplo pre,.ej-java__salida pre{background:#0f172a;color:#e2e8f0;border-radius:10px;padding:.6rem .8rem;font-size:.85rem;margin:0;white-space:pre;overflow-x:auto;max-width:100%}
+.ej-java__pistas{background:#fff8e1;border-left:4px solid #f08c00;border-radius:0 10px 10px 0;padding:.2rem .8rem .5rem;margin-top:.8rem}
+.ej-java__pistas ul{margin:0;padding-left:1.1rem;font-size:.9rem}
+.ej-java__sol{margin-top:.9rem;border:1px dashed #94a3b8;border-radius:12px;background:#f8fafc}
+.ej-java__sol>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;min-height:44px;padding:.5rem .9rem;font-weight:800;color:#0d6efd}
+.ej-java__sol>summary::-webkit-details-marker{display:none}
+.ej-java__sol>summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);transition:transform .2s}
+.ej-java__sol[open]>summary::after{transform:rotate(-135deg)}
+.ej-java__sol>summary small{font-weight:500;color:#64748b}
+.ej-java__sol>summary:focus-visible{outline:3px solid #f08c00;outline-offset:2px;border-radius:12px}
+.ej-java__solbody{padding:0 .9rem .9rem;min-width:0}
+.ej-java__solbody .code-card{margin:.6rem 0}
+.ej-java__salida{margin-top:.4rem}
+.ej-java__como{background:#e7f1fb;border-left:4px solid #1c7ed6;border-radius:0 10px 10px 0;padding:.1rem .8rem .5rem;margin-top:.7rem}
+.ej-java__como p{margin:0;font-size:.92rem}
+.uml-mini{border-collapse:collapse;margin:.4rem 0;font-family:Consolas,"Courier New",monospace;font-size:.85rem;max-width:100%}
+.uml-mini th,.uml-mini td{border:1.5px solid #334155;padding:.3rem .6rem;text-align:left}
+.uml-mini th{background:#e7f1fb;text-align:center}
+.ej-progreso{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin:1rem 0 .6rem}
+.ej-progreso__barra{flex:1 1 200px;height:12px;border-radius:999px;background:#e2e8f0;overflow:hidden}
+.ej-progreso__barra span{display:block;height:100%;width:0;background:linear-gradient(90deg,#198754,#20c997);transition:width .4s}
+#ej-cuenta{font-weight:800;color:#0f172a}
+.ej-lista>summary{cursor:pointer;font-weight:700;color:#0d6efd;min-height:44px;display:flex;align-items:center}
+.ej-indice{columns:2 280px;padding-left:0;list-style:none;margin:.4rem 0 0}
+.ej-indice li{break-inside:avoid;margin:.15rem 0}
+.ej-indice a{display:flex;align-items:center;gap:.5rem;text-decoration:none;color:#0f172a;padding:.2rem 0}
+.ej-indice a:hover{text-decoration:underline}
+.ej-indice__n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--c);color:#fff;font-size:.78rem;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.ej-indice li.hecho .ej-indice__n{background:#198754}
+@media (max-width:575.98px){.anexo-ejercicios .ej-java{padding:.8rem .7rem}.ej-java__hecho{margin-left:0}}
+@media (prefers-reduced-motion:reduce){.ej-progreso__barra span,.ej-java__sol>summary::after{transition:none}}

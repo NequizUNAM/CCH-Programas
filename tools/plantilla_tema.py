@@ -6,7 +6,7 @@ Funciones para armar el HTML estático de una temática; los textos literales de
 Los laboratorios los monta js/labs/motor-mat.js + js/labs/{asig}-u{n}-t{nn}.js.
 Sirve para cualquier asignatura: ver tools/paginas_mat1.py como ejemplo de uso.
 """
-import html, json, pathlib
+import collections, html, json, pathlib, re
 
 R = pathlib.Path(__file__).resolve().parent.parent
 
@@ -171,5 +171,22 @@ def pagina(archivo, codigo, titulo_doc, tema_tit, asig_nombre, sub, sub_aria, cu
 </body>
 </html>
 '''
+    h = ids_unicos(h)
     (R / archivo).write_text(h, encoding='utf-8')
     return archivo
+
+
+def ids_unicos(h):
+    """Accesibilidad (auditoría 2026-12-21): si dos campos de la página comparten id (p. ej. dos ejemplos con «a»),
+    el <label for> del segundo apuntaba al primero. El primero conserva su id (los labs que usan #id lo siguen
+    encontrando) y los siguientes reciben un sufijo -2, -3… en el id y en su label."""
+    vistos = collections.Counter()
+
+    def ren(m):
+        fid = m.group(1)
+        vistos[fid] += 1
+        if vistos[fid] == 1:
+            return m.group(0)
+        nuevo = f'{fid}-{vistos[fid]}'
+        return f'<label for="{nuevo}"{m.group(2)}<{m.group(3)}{m.group(4)}id="{nuevo}"'
+    return re.sub(r'<label\s+for="([^"]+)"((?:(?!</label>).)*?)<(input|select)(\s+)id="\1"', ren, h, flags=re.S)

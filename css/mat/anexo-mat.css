@@ -1,0 +1,29 @@
+/* Anexos de repaso de Matemáticas I-IV (MAT1-AX01 … MAT4-AX01), 2026-12-22. Se carga después de css/est/anexo-todo.css. */
+.ax-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.5rem .9rem;margin-bottom:.4rem}
+.ax-rng{display:flex;flex-direction:column;gap:.15rem;min-width:0;background:#fff;border:1px solid #e2e8f0;border-left:5px solid var(--c);border-radius:0 12px 12px 0;padding:.35rem .6rem;font-size:.85rem;font-weight:700;color:var(--c)}
+.ax-rng output{font-variant-numeric:tabular-nums;color:#0f172a}
+.ax-rng input{width:100%;accent-color:var(--c)}
+.ax-chipb{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:.25rem .75rem;font-size:.85rem;font-weight:700;color:#334155;transition:transform .15s,background .15s}
+.ax-chipb:hover{transform:translateY(-2px)}
+.ax-chipb.on{background:#1e293b;border-color:#1e293b;color:#fff}
+.ax-ley-f{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;border:1px solid #e2e8f0;border-left:5px solid var(--c);border-radius:0 12px 12px 0;padding:.3rem .6rem;margin-bottom:.35rem;background:#fff;min-width:0;max-width:100%;overflow-x:auto;transition:background .3s,box-shadow .3s}
+.ax-vis>.w-100{min-width:0}
+.ax-ley-f .ax-ln{font-size:.78rem;font-weight:800;color:var(--c);min-width:9.5rem}
+.ax-ley-f.on{background:color-mix(in srgb,var(--c) 12%,#fff);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 35%,transparent)}
+.ax-mat{border-collapse:separate;border-spacing:0;border-left:2.5px solid #334155;border-right:2.5px solid #334155;border-radius:6px;margin:0 auto}
+.ax-mat td{padding:.2rem .65rem;font-weight:800;font-size:1rem;text-align:center;font-variant-numeric:tabular-nums}
+.ax-not{display:inline-flex;border:1.5px solid #cbd5e1;border-radius:999px;overflow:hidden}
+.ax-not button{border:0;background:#fff;padding:.25rem .8rem;font-weight:800;font-size:.85rem;color:#334155}
+.ax-not button.on{background:#1e293b;color:#fff}
+.ax-kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.4rem}
+.ax-kp>div{background:#fff;border:1px solid #e2e8f0;border-top:4px solid var(--c);border-radius:12px;padding:.35rem .55rem;font-size:.78rem;color:#475569;min-width:0}
+.ax-kp b{display:block;font-size:1.05rem;color:var(--c);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ax-svg .ax-hl{animation:axHl 1.4s ease-in-out infinite alternate}
+@keyframes axHl{from{opacity:.55}to{opacity:1}}
+.ax-svg text{paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round}
+@media (max-width:575.98px){.ax-ley-f .ax-ln{min-width:0;width:100%}.ax-ctl{grid-template-columns:1fr 1fr}}
+@media (prefers-reduced-motion:reduce){.ax-svg .ax-hl{animation:none}.ax-ley-f,.ax-chipb{transition:none}}
+.ax-t{border-collapse:separate;border-spacing:0;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums;margin:.3rem 0}
+.ax-t th{background:#1e293b;color:#fff;padding:.3rem .65rem;font-size:.78rem}
+.ax-t td{padding:.28rem .65rem;border-top:1px solid #eef2f7}
+.ax-t tr:nth-child(odd) td{background:#f8fafc}

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.3 Todo Estadística II: un caso del CCH Oriente · Estadística y Probabilidad II · NEQUIZ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/est-aula.css?v=c801270f" rel="stylesheet">
+  <link href="../../css/est/normal.css?v=e3cb8e75" rel="stylesheet">
+  <link href="../../css/est/nuevas.css?v=020afd32" rel="stylesheet">
+  <link href="../../css/est/extras.css?v=20261222b" rel="stylesheet">
+  <link href="../../css/est/anexo-todo.css?v=20261222b" rel="stylesheet">
+</head>
+<body class="est-aula" data-base="../../" data-codigo="EST2-AX03">
+  <div id="site-header"></div>
+  <main id="contenido"><header class="hero-header text-center mb-0"><span class="sym" style="left:6%;top:18%;font-size:4rem">🥤</span><span class="sym" style="left:20%;bottom:6%;font-size:3.4rem;animation-delay:1s">B(n, p)</span><span class="sym" style="right:8%;top:14%;font-size:4rem;animation-delay:2s">x̄ ± E</span><span class="sym" style="right:22%;bottom:8%;font-size:3.2rem;animation-delay:3s">H₀</span><div class="container">
+    <div class="est-unidad">Anexo complementario · Estadística y Probabilidad II</div>
+    <h1 class="display-5 fw-bold"><i class="bi bi-cup-straw text-info me-2" aria-hidden="true"></i>A.3 Todo Estadística II: un caso del CCH Oriente</h1>
+    <p class="lead mb-1">Refrescos, tortas del edificio I, tortas Tony y ensaladas: un solo estudio que recorre las tres unidades</p>
+    <p class="mb-3 text-light opacity-75">FDP · binomial · normal · distribuciones muestrales · intervalos de confianza · contraste de hipótesis</p>
+    <div class="hero-btns d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-info rounded-pill px-4 fw-semibold mb-1" href="#c1"><i class="bi bi-play-fill me-1"></i>Empezar</a><a class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" href="#tf"><i class="bi bi-clipboard2-data-fill me-1"></i>Informe final</a><button type="button" class="btn btn-success rounded-pill px-4 fw-semibold mb-1" data-a="tabOpen"><i class="bi bi-table me-1"></i>Tabla Z</button><button type="button" class="btn btn-warning rounded-pill px-4 fw-semibold mb-1" data-a="binOpen"><i class="bi bi-grid-3x3 me-1"></i>Tabla binomial</button></div>
+  </div></header>
+  <div class="ctl" id="ctl"><div class="container"><div class="ctl-row"><div class="grp-bar" id="grp-bar"></div><div class="d-flex gap-2 ms-auto flex-wrap align-items-center"><button type="button" class="btn btn-sm btn-success rounded-pill fw-bold" data-a="tabOpen"><i class="bi bi-table me-1"></i>Tabla Z</button><button type="button" class="btn btn-sm btn-warning rounded-pill fw-bold" data-a="binOpen"><i class="bi bi-grid-3x3 me-1"></i>Binomial</button><button class="btn btn-sm btn-outline-dark rounded-pill fw-bold manb" data-man="" title="Definiciones y fórmulas"><i class="bi bi-book-half me-1"></i>Manual</button></div></div><nav class="sec-nav" id="sec-nav" aria-label="Secciones del anexo"></nav></div></div>
+  <div class="container mt-4 mb-5" id="content">
+
+<section class="sec" id="c1" data-g="c" data-s="El caso y los datos"><div class="sec-h"><span class="num">0</span><h2>El caso: ¿qué comen los alumnos del CCH Oriente en el receso?</h2><span class="lvtag lt1">Inicio</span></div>
+<div class="intro-box"><b><i class="bi bi-lightbulb-fill text-warning me-1"></i>Un estudio completo, de principio a fin.</b> La cooperativa del plantel y los puestos cercanos quieren saber qué compran los alumnos en el receso: refresco, torta del edificio I, torta Tony o ensalada. Con una sola encuesta se usa <b>todo</b> lo de Estadística II: variables aleatorias, modelos de probabilidad, muestreo e inferencia. <span class="text-muted">Los números son inventados con fines didácticos.</span></div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="ex-card h-100"><div class="fw-bold mb-2"><i class="bi bi-clipboard-data me-1"></i>La encuesta de este año (muestra aleatoria de n = 200 alumnos)</div>
+    <div class="small fw-bold mb-1">¿Qué compraste hoy para comer?</div><div id="ax-compra"></div>
+    <ul class="small mb-0 mt-2"><li>Toman al menos un refresco al día: <b>120 de 200</b> (60 %).</li><li>Refrescos en un día: 0 → 80, 1 → 76, 2 → 34, 3 → 10.</li><li>Gasto diario en el receso: <b>x̄ = 61.2 pesos</b>, <b>s = 16 pesos</b>.</li></ul></div></div>
+  <div class="col-lg-6"><div class="ex-card h-100"><div class="fw-bold mb-2"><i class="bi bi-archive me-1"></i>Lo que se sabe del año pasado (todos los alumnos)</div>
+    <ul class="small mb-2"><li>Gasto diario aproximadamente normal con <b>μ = 58</b> y <b>σ = 15</b> pesos (parámetros).</li><li>Proporción que toma refresco: <b>p = 0.60</b>.</li></ul>
+    <div class="small fw-bold mb-1">Ruta del estudio</div>
+    <ol class="ax-ruta small mb-0"><li><b>Unidad 1</b> · describir con modelos: FDP, binomial, normal.</li><li><b>Unidad 2</b> · entender cómo varían x̄ y p̂ de muestra en muestra.</li><li><b>Unidad 3</b> · estimar (intervalos) y decidir (hipótesis).</li><li><b>Informe final</b> · todo junto y conclusiones.</li></ol></div></div>
+</div>
+<div class="tip-box mt-3" style="--c:#e8590c"><b><i class="bi bi-type-bold me-1"></i>Regla de lectura:</b> en cada enunciado la variable aleatoria va en <b>negritas</b> (por ejemplo, <b>X = gasto diario de un alumno</b>): es lo que el problema pide medir.</div>
+</section>
+
+<section class="sec" id="u1a" data-g="u1" data-s="FDP de refrescos"><div class="sec-h"><span class="num">0</span><h2>Variable aleatoria discreta y FDP: los refrescos</h2><span class="lvtag lt1">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temática 1.1.</b> Una variable aleatoria convierte cada resultado en un número; su FDP dice qué tan probable es cada valor.</div>
+<div class="demo ax-prob"><div id="p-fdp"></div></div></section>
+
+<section class="sec" id="u1b" data-g="u1" data-s="Binomial"><div class="sec-h"><span class="num">0</span><h2>Distribución binomial: un grupo de amigos</h2><span class="lvtag lt2">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temática 1.2.</b> Cuando se repite n veces un ensayo de dos resultados con la misma p, el número de éxitos es binomial. Abre la <button type="button" class="btn btn-link p-0 align-baseline" data-a="binOpen">tabla binomial</button> para comprobar.</div>
+<div class="demo ax-prob"><div id="p-bin"></div></div></section>
+
+<section class="sec" id="u1c" data-g="u1" data-s="Normal"><div class="sec-h"><span class="num">0</span><h2>Distribución normal: el gasto diario</h2><span class="lvtag lt2">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temáticas 1.3 y 1.4.</b> El gasto es una variable continua: la probabilidad es un <b>área</b> bajo la curva. Se estandariza y se lee la <button type="button" class="btn btn-link p-0 align-baseline" data-a="tabOpen">tabla Z</button>.</div>
+<div class="demo ax-prob"><div id="p-nor"></div></div></section>
+
+<section class="sec" id="u1d" data-g="u1" data-s="Aproximación normal"><div class="sec-h"><span class="num">0</span><h2>Aproximación normal a la binomial: ¿alcanzan las tortas Tony?</h2><span class="lvtag lt3">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temática 1.4.</b> Con n grande, la binomial se parece a una normal con μ = np y σ = √(npq), corrigiendo ±0.5.</div>
+<div class="demo ax-prob"><div id="p-apx"></div></div></section>
+
+<section class="sec" id="u2a" data-g="u2" data-s="Distribución de x̄"><div class="sec-h"><span class="num">0</span><h2>Población, muestra y la distribución de x̄</h2><span class="lvtag lt2">Unidad 2</span></div>
+<div class="intro-box"><b><i class="bi bi-2-circle-fill text-primary me-1"></i>Temáticas 2.1 y 2.2.</b> <b>Población</b>: todos los alumnos del plantel (sus valores μ, σ y p son <b>parámetros</b>). <b>Muestra</b>: los alumnos encuestados (x̄, s y p̂ son <b>estadísticos</b>, y cambian de muestra en muestra).</div>
+<div class="demo ax-prob"><div id="p-dxm"></div></div></section>
+
+<section class="sec" id="u2b" data-g="u2" data-s="Distribución de p̂"><div class="sec-h"><span class="num">0</span><h2>La distribución de la proporción muestral p̂</h2><span class="lvtag lt2">Unidad 2</span></div>
+<div class="intro-box"><b><i class="bi bi-2-circle-fill text-primary me-1"></i>Temática 2.2.</b> Igual que x̄, la proporción de la muestra es una variable aleatoria con media p y error estándar √(pq/n).</div>
+<div class="demo ax-prob"><div id="p-dpp"></div></div></section>
+
+<section class="sec" id="u3a" data-g="u3" data-s="¿Estimar o contrastar?"><div class="sec-h"><span class="num">0</span><h2>¿Estimar o contrastar? Las preguntas del estudio</h2><span class="lvtag lt1">Unidad 3</span></div>
+<div class="intro-box"><b><i class="bi bi-3-circle-fill me-1" style="color:#7048e8"></i>Temática 3.1.</b> Si la pregunta es «¿cuánto?», se <b>estima</b>; si hay una afirmación que revisar, se <b>contrasta</b>. Clasifica cada pregunta.</div>
+<div class="row g-2" id="ax-tq"></div></section>
+
+<section class="sec" id="u3b" data-g="u3" data-s="Intervalo para μ"><div class="sec-h"><span class="num">0</span><h2>Intervalo de confianza para el gasto medio</h2><span class="lvtag lt2">Unidad 3</span></div>
+<div class="demo ax-prob"><div id="p-icm"></div></div></section>
+
+<section class="sec" id="u3c" data-g="u3" data-s="Intervalo para p"><div class="sec-h"><span class="num">0</span><h2>Intervalo de confianza para la proporción de ensaladas</h2><span class="lvtag lt2">Unidad 3</span></div>
+<div class="demo ax-prob"><div id="p-icp"></div></div></section>
+
+<section class="sec" id="u3d" data-g="u3" data-s="Hipótesis para μ"><div class="sec-h"><span class="num">0</span><h2>Contraste de hipótesis: ¿subió el gasto?</h2><span class="lvtag lt3">Unidad 3</span></div>
+<div class="demo ax-prob"><div id="p-hm"></div></div></section>
+
+<section class="sec" id="u3e" data-g="u3" data-s="Hipótesis para p"><div class="sec-h"><span class="num">0</span><h2>Contraste de hipótesis: ¿más del 25 % compra torta Tony?</h2><span class="lvtag lt3">Unidad 3</span></div>
+<div class="demo ax-prob"><div id="p-hp"></div></div></section>
+
+<section class="sec" id="tf" data-g="t" data-s="Informe final: todo junto"><div class="sec-h"><span class="num">0</span><h2>Informe final: todo el estudio en una sola vista</h2><span class="lvtag lt4">Síntesis</span></div>
+<div class="intro-box"><b><i class="bi bi-clipboard2-data-fill text-danger me-1"></i>Del dato a la decisión.</b> Cada pregunta del estudio, la herramienta de Estadística II que la responde, su fórmula y lo que se concluye. Para ver todos los procedimientos a la vez, elige el grupo <b>Todo</b> y pulsa <button type="button" class="btn btn-sm btn-dark rounded-pill py-0" data-a="axTodos">Mostrar todos los pasos</button>.</div>
+<div class="ax-flujo" aria-label="Flujo del análisis"><span style="--c:#e8590c"><i class="bi bi-clipboard-data"></i>Datos</span><i class="bi bi-arrow-right"></i><span style="--c:#2f9e44"><i class="bi bi-bar-chart"></i>Modelos (U1)</span><i class="bi bi-arrow-right"></i><span style="--c:#1c7ed6"><i class="bi bi-shuffle"></i>Muestreo (U2)</span><i class="bi bi-arrow-right"></i><span style="--c:#7048e8"><i class="bi bi-arrows-expand"></i>Estimar (U3)</span><i class="bi bi-arrow-right"></i><span style="--c:#c2255c"><i class="bi bi-check2-square"></i>Decidir (U3)</span></div>
+<div class="table-responsive"><table class="ntb ax-inf"><tr><th>Pregunta</th><th>Herramienta</th><th>Fórmula</th><th>Resultado</th><th>Conclusión</th></tr>
+<tr><td>¿Cuántos refrescos toma un alumno al día?</td><td>FDP y esperanza</td><td>E(X) = Σ x P(x)</td><td class="ax-r">E(X) = 0.87 · σ = 0.8678</td><td>Casi uno al día; el 22 % toma dos o más.</td></tr>
+<tr><td>De 8 amigos, ¿cuántos toman refresco?</td><td>Binomial B(8, 0.6)</td><td>C(n, x) pˣ qⁿ⁻ˣ</td><td class="ax-r">P(X = 5) = 0.2787 · P(X ≥ 6) = 0.3154</td><td>Lo típico son 4 o 5 (μ = 4.8).</td></tr>
+<tr><td>¿Qué tan común es gastar más de 80 pesos?</td><td>Normal N(58, 15)</td><td>z = (x − μ)/σ</td><td class="ax-r">P(X &gt; 80) = 0.0708 · P90 = 77.20</td><td>Solo 7 de cada 100 alumnos.</td></tr>
+<tr><td>¿Alcanzan 49 tortas Tony para 150 alumnos?</td><td>Aproximación normal</td><td>z = (x ± 0.5 − np)/√(npq)</td><td class="ax-r">P(X ≥ 50) ≈ 0.0869</td><td>Faltarían cerca de 9 de cada 100 días.</td></tr>
+<tr><td>¿Cuánto varía el gasto medio de 36 alumnos?</td><td>Distribución de x̄ (TLC)</td><td>σ/√n</td><td class="ax-r">σ<sub>x̄</sub> = 2.5 · P(x̄ &gt; 62) = 0.0548</td><td>Los promedios varían mucho menos que los datos.</td></tr>
+<tr><td>¿Puede salir p̂ &lt; 0.55 si p = 0.6?</td><td>Distribución de p̂</td><td>√(pq/n)</td><td class="ax-r">P(p̂ &lt; 0.55) = 0.0749</td><td>Sería poco común.</td></tr>
+<tr><td>¿Cuánto gasta en promedio el plantel?</td><td>Intervalo para μ (95 %)</td><td>x̄ ± z s/√n</td><td class="ax-r">[58.98, 63.42] pesos</td><td>El gasto actual ronda 61 pesos.</td></tr>
+<tr><td>¿Qué proporción compra ensalada?</td><td>Intervalo para p (95 %)</td><td>p̂ ± z √(p̂q̂/n)</td><td class="ax-r">[0.075, 0.165] · n = 451 para E = 0.03</td><td>Entre 7.5 % y 16.5 %: la ensalada es minoritaria.</td></tr>
+<tr><td>¿Subió el gasto respecto a 58 pesos?</td><td>Hipótesis para μ (cola derecha)</td><td>z = (x̄ − μ₀)/(s/√n)</td><td class="ax-r">z = 2.83 &gt; 1.645 · valor-p = 0.0023</td><td>Sí: se rechaza H₀.</td></tr>
+<tr><td>¿Más del 25 % compra torta Tony?</td><td>Hipótesis para p (cola derecha)</td><td>z = (p̂ − p₀)/√(p₀q₀/n)</td><td class="ax-r">z = 0.98 &lt; 1.645 · valor-p = 0.1635</td><td>No hay evidencia suficiente.</td></tr>
+</table></div>
+<div class="row g-3 mt-1">
+  <div class="col-md-6"><div class="tip-box h-100" style="--c:#2f9e44"><b><i class="bi bi-shop me-1"></i>Recomendaciones para la cooperativa y los puestos</b><ul class="small mb-0 mt-1"><li>Planear con un gasto medio de unos 61 pesos (no 58): el aumento es estadísticamente significativo.</li><li>Las tortas Tony deberían preparar al menos 50 tortas si atienden a 150 alumnos, para reducir los días sin producto.</li><li>La ensalada tiene demanda baja (7.5 %–16.5 %): conviene una campaña y volver a medir con n = 451.</li></ul></div></div>
+  <div class="col-md-6"><div class="tip-box h-100" style="--c:#7048e8"><b><i class="bi bi-mortarboard me-1"></i>Lo que muestra el caso sobre Estadística II</b><ul class="small mb-0 mt-1"><li><b>Unidad 1</b>: los modelos (FDP, binomial, normal) describen la variabilidad de un alumno o de un grupo.</li><li><b>Unidad 2</b>: x̄ y p̂ son variables aleatorias; su error estándar mide cuánto cambian.</li><li><b>Unidad 3</b>: con una sola muestra se estima con un margen de error y se decide con un riesgo α controlado.</li><li>Una afirmación puede «verse» en la muestra (28 % &gt; 25 %) y aun así no tener evidencia suficiente.</li></ul></div></div>
+</div>
+</section>
+
+<section class="sec" id="sF" data-g="t" data-s="Formulario"><div class="sec-h"><span class="num">0</span><h2>Formulario</h2><span class="lvtag lt4">Referencia</span></div><div class="intro-box"><b><i class="bi bi-journal-richtext text-warning me-1"></i>Todas las fórmulas del caso</b>, por unidad. Abre la ficha completa en el Manual.</div><div class="fcat" id="fm-cat"></div><div class="row g-3" id="fm-grid"></div></section>
+
+  </div>
+  <div class="container"><section class="est-fuentes" id="fuentes" aria-labelledby="fuentes-t"><h2 id="fuentes-t"><i class="bi bi-bookmarks-fill text-warning me-2"></i>Fuentes</h2><ol><li>Escuela Nacional Colegio de Ciencias y Humanidades (2024). <i>Programas de Estudio. Estadística y Probabilidad I y II</i>. Primera edición. UNAM.</li><li>Illowsky, B. y Dean, S. (2022). <i>Introducción a la estadística</i>. OpenStax. <a href="https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-introduccion" target="_blank" rel="noopener">openstax.org</a> (acceso libre, en español). Caps. 4 (binomial), 6 (normal), 7 (TLC), 8 (intervalos) y 9 (hipótesis).</li><li>Los datos del caso son ficticios; las cifras se calcularon y verificaron con código.</li></ol></section></div>
+  </main>
+  <button class="to-top" id="to-top" aria-label="Subir"><i class="bi bi-arrow-up"></i></button>
+  <div class="modal fade" id="manualModal" tabindex="-1" aria-labelledby="manualTitle" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="manualTitle"><i class="bi bi-book-half me-2 text-warning"></i>Manual: todo Estadística II</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><div class="row g-3"><div class="col-md-3"><input class="form-control form-control-sm mb-2" id="man-q" placeholder="Buscar concepto…" autocomplete="off" aria-label="Buscar concepto"><div class="man-nav" id="man-nav"></div></div><div class="col-md-9" id="man-body"></div></div></div></div></div></div>
+  <div class="modal fade" id="tableModal" tabindex="-1" aria-labelledby="tableTitle" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="tableTitle"><i class="bi bi-table me-2 text-success"></i>Tabla de la distribución normal estándar</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><div class="row g-3 mb-2 align-items-end"><div class="col-lg-5"><div class="tabs3 mb-0" id="tb-tabs"></div></div><div class="col-lg-3"><label class="small fw-bold" for="tb-z">Buscar z</label><input class="form-control form-control-sm" id="tb-z" type="number" step="0.01" min="-3.99" max="3.99" placeholder="p. ej. 1.25" data-in="tbZ"></div><div class="col-lg-4"><div id="tb-read" class="tbox m-0"></div></div></div><div class="row g-3"><div class="col-lg-9"><div class="tbwrap"><div id="tb-body"></div></div></div><div class="col-lg-3"><div id="tb-mini"></div><div class="small text-muted mt-2" id="tb-how"></div></div></div></div></div></div></div>
+  <div class="modal fade" id="binModal" tabindex="-1" aria-labelledby="binTitle" aria-hidden="true"><div class="modal-dialog modal-lg modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="binTitle"><i class="bi bi-grid-3x3 me-2 text-warning"></i>Tabla de la distribución binomial</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><div class="row g-2 mb-2 align-items-end"><div class="col-4 col-md-3"><label class="small fw-bold" for="bm-n">n</label><select class="form-select form-select-sm" id="bm-n"></select></div><div class="col-4 col-md-3"><label class="small fw-bold" for="bm-p">p</label><select class="form-select form-select-sm" id="bm-p"></select></div><div class="col-12 col-md-6"><div class="tbox m-0 small" id="bm-info"></div></div></div><div class="table-responsive" id="bm-body"></div><div class="small text-muted mt-2">P(X = x) = C(n, x) pˣ qⁿ⁻ˣ. La fila resaltada es la que pide el problema.</div></div></div></div></div>
+
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/model/data.js"></script>
+  <script src="../../js/views/header.js"></script>
+  <script src="../../js/views/footer.js"></script>
+  <script src="../../js/views/util.js"></script>
+  <script src="../../js/views/asignatura-view.js"></script>
+  <script src="../../js/views/tema-view.js"></script>
+  <script src="../../js/controllers/app.js"></script>
+  <script>window.EST_DEC = 2;</script>
+  <script src="../../js/labs/est/motor-est.js?v=fe63661a"></script>
+  <script src="../../js/labs/est2-anexo-03.js?v=20261222"></script>
+</body>
+</html>

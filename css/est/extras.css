@@ -283,3 +283,47 @@ div:has(> .stchips):has(> [data-a="exGo"]){display:grid!important;grid-template-
 div:has(> .stchips):has(> [data-a="exGo"]) > .stchips{flex-wrap:nowrap;overflow-x:auto;padding:.2rem .1rem;scrollbar-width:thin}
 div:has(> .stchips):has(> [data-a="exGo"]) > .stchips button{flex:0 0 auto}
 div:has(> .stchips):has(> [data-a="exGo"]) > span:last-child{grid-column:1 / -1}
+
+/* Est II 1.2 · Ejemplo resuelto con Pascal y con la fórmula binomial (verificación 105) */
+.pe-enun{margin:.8rem 0}
+.pe-ctl{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}
+.pe-m{border:2px solid #f08c00;background:#fff;color:#b35c00;font-weight:700;border-radius:999px;padding:.35rem .9rem;min-height:40px}
+.pe-m.on{background:#f08c00;color:#fff;box-shadow:0 4px 10px rgba(240,140,0,.3)}
+.pe-m:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.pe-tri .pa-c{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px}
+.pe-svg{width:100%;max-width:460px;display:block;margin:.4rem auto}
+.pe-tb td,.pe-tb th{white-space:nowrap;text-align:center}
+.pe-tb tr.pe-hot td{background:#fdeaea;color:#c92a2a;font-weight:700}
+#pe-body .stp{animation:peIn .35s both}
+@keyframes peIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#pe-body .stp{animation:none}}
+/* ---- Población vs. muestra (est2 2.1, verificación 109) ---- */
+.pm-steps{display:flex;flex-wrap:wrap;gap:.35rem;margin:.25rem 0 .9rem}
+.pm-steps button{border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:.25rem .7rem .25rem .3rem;font-size:.82rem;font-weight:600;color:#334155;display:inline-flex;align-items:center;gap:.35rem;min-height:36px;transition:all .2s}
+.pm-steps button span{width:24px;height:24px;border-radius:50%;background:#e2e8f0;display:inline-grid;place-items:center;font-size:.75rem;font-weight:800}
+.pm-steps button.vis span{background:#d3c8f6;color:#5f3dc4}
+.pm-steps button.on{background:#1e293b;color:#fff;border-color:#1e293b}
+.pm-steps button.on span{background:#f08c00;color:#fff}
+.pm-col{background:#fff;border:1px solid #e2e8f0;border-top:5px solid var(--c);border-radius:16px;padding:.75rem;box-shadow:0 4px 10px rgba(15,23,42,.06);height:100%;min-width:0}
+.pm-colh{font-weight:800;color:var(--c);margin-bottom:.5rem}
+.pm-colh span{font-weight:600;color:#64748b;font-size:.8rem;margin-left:.25rem}
+.pm-blk{animation:peIn .35s both}
+.pm-blk+.pm-blk{margin-top:.75rem;padding-top:.6rem;border-top:1px dashed #cbd5e1}
+.pm-bt{font-weight:800;font-size:.85rem;color:#0f172a;margin-bottom:.25rem}
+.pm-tb{font-size:.8rem}
+.pm-tb tr.pm-hl td{background:#fff4e0;border-color:#fbd49c;font-weight:700}
+.pm-nota{margin-top:.75rem;background:#fff4e0;border:1px solid #fbd49c;border-left:5px solid #f08c00;border-radius:0 12px 12px 0;padding:.55rem .8rem;font-size:.9rem}
+.pm-con{margin:0;padding-left:1.1rem;font-size:.9rem}
+.pm-con li{margin-bottom:.3rem}
+.pm-svg{width:100%;height:auto;background:#fff;border:1px solid #e2e8f0;border-radius:14px}
+.pm-svg .pm-bar{transition:y .4s,height .4s}
+.pm-leg{display:flex;gap:1rem;justify-content:center;font-size:.8rem;margin-top:.3rem}
+.pm-leg span::before{content:'';display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:.3rem;vertical-align:-1px}
+.pm-cmp{font-size:.8rem}
+.pm-cmp td.pm-dif{color:#e03131;font-weight:700}
+.pm-cmp tr.pm-new td{background:#fdeaea;animation:peIn .4s both}
+#pm .tip-box{background:#fff;border:1px solid #e2e8f0;border-left:5px solid var(--c);border-radius:0 14px 14px 0;padding:.7rem .9rem}
+@media (prefers-reduced-motion:reduce){.pm-blk,.pm-cmp tr.pm-new td{animation:none}}
+.pm-tb{border-spacing:0 2px}
+.pm-tb th{background:#1e293b;color:#fff;padding:.25rem .5rem;font-size:.72rem;text-transform:none}
+.pm-tb td{padding:.2rem .5rem}

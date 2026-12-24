@@ -206,10 +206,10 @@
                   <div class="col-lg-5">
                     <div class="panel text-center">
                       <h3 class="h6 fw-bold"><i class="bi bi-hand-index-thumb me-1"></i>Triángulo de Ohm: toca lo que quieres calcular</h3>
-                      <svg id="ohm-tri" viewBox="0 0 300 180" style="width:100%;max-width:320px">
-                        <g class="tri-zone" data-v="V"><polygon points="150,10 220,90 80,90" fill="#f08c00"/><text x="150" y="76" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">V</text></g>
-                        <g class="tri-zone" data-v="I"><polygon points="80,90 150,90 150,170 10,170" fill="#1c7ed6"/><text x="82" y="152" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">I</text></g>
-                        <g class="tri-zone" data-v="R"><polygon points="150,90 220,90 290,170 150,170" fill="#e03131"/><text x="218" y="152" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">R</text></g>
+                      <svg id="ohm-tri" viewBox="0 0 300 180" style="width:100%;max-width:320px" role="group" aria-label="Triángulo de la ley de Ohm: V = I × R. Elige V, I o R para calcularla">
+                        <g class="tri-zone" data-v="V" tabindex="0" role="button" aria-label="Calcular V"><polygon points="150,10 220,90 80,90" fill="#f08c00"/><text x="150" y="76" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">V</text></g>
+                        <g class="tri-zone" data-v="I" tabindex="0" role="button" aria-label="Calcular I"><polygon points="80,90 150,90 150,170 10,170" fill="#1c7ed6"/><text x="82" y="152" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">I</text></g>
+                        <g class="tri-zone" data-v="R" tabindex="0" role="button" aria-label="Calcular R"><polygon points="150,90 220,90 290,170 150,170" fill="#e03131"/><text x="218" y="152" text-anchor="middle" font-size="46" font-weight="800" fill="#fff">R</text></g>
                         <path d="M80,90 H220 M150,90 V170" stroke="#fff" stroke-width="4" fill="none"/>
                       </svg>
                       <div class="btn-group mt-2" role="group" aria-label="Qué calcular">
@@ -252,7 +252,7 @@
                 </div>
                 <div class="row g-3">
                   <div class="col-lg-6">
-                    <div class="panel text-center mb-3"><svg id="rc-svg" viewBox="0 0 300 100" style="width:100%;max-width:420px"></svg></div>
+                    <div class="panel text-center mb-3"><svg id="rc-svg" viewBox="0 0 300 100" style="width:100%;max-width:420px" role="img" aria-label="Resistencia con las franjas de colores elegidas"></svg></div>
                     <div id="rc-result"></div>
                   </div>
                   <div class="col-lg-6"><div class="panel" id="rc-rows"></div></div>
@@ -313,7 +313,7 @@
                   <div class="col-md-6">
                     <div class="panel h-100"><h3 class="h6 fw-bold"><i class="bi bi-compass me-1"></i>¿Cómo sé cuál pata es cuál?</h3>
                       <div class="d-flex align-items-center gap-3 flex-wrap">
-                        <svg viewBox="0 0 120 150" style="width:110px">
+                        <svg viewBox="0 0 120 150" style="width:110px" role="img" aria-label="LED: la pata larga es el ánodo (+); la pata corta, del lado plano, es el cátodo (−)">
                           <path d="M30,70 V40 a30,30 0 0 1 60,0 V70 Z" fill="#ffc9c9" stroke="#e03131" stroke-width="3"/>
                           <path d="M90,60 V70 H96" fill="none" stroke="none"/>
                           <line x1="38" y1="70" x2="38" y2="145" stroke="#495057" stroke-width="4" stroke-linecap="round"/>

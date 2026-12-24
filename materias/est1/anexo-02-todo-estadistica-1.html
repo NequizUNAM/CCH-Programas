@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.2 Todo Estadística I: ¿cuántas horas duermen los alumnos del CCH? · Estadística y Probabilidad I · NEQUIZ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/est-aula.css?v=c801270f" rel="stylesheet">
+  <link href="../../css/est/normal.css?v=e3cb8e75" rel="stylesheet">
+  <link href="../../css/est/nuevas.css?v=020afd32" rel="stylesheet">
+  <link href="../../css/est/extras.css?v=20261222b" rel="stylesheet">
+  <link href="../../css/est/anexo-todo.css?v=20261222b" rel="stylesheet">
+</head>
+<body class="est-aula" data-base="../../" data-codigo="EST1-AX02">
+  <div id="site-header"></div>
+  <main id="contenido"><header class="hero-header text-center mb-0"><span class="sym" style="left:6%;top:18%;font-size:4rem">🌙</span><span class="sym" style="left:20%;bottom:6%;font-size:3.4rem;animation-delay:1s">x̄ = 6.87</span><span class="sym" style="right:8%;top:14%;font-size:4rem;animation-delay:2s">r</span><span class="sym" style="right:22%;bottom:8%;font-size:3.2rem;animation-delay:3s">P(A | B)</span><div class="container">
+    <div class="est-unidad">Anexo de repaso · Estadística y Probabilidad I</div>
+    <h1 class="display-5 fw-bold"><i class="bi bi-moon-stars-fill text-info me-2" aria-hidden="true"></i>A.2 Todo Estadística I: ¿cuántas horas duermen los alumnos del CCH?</h1>
+    <p class="lead mb-1">Un solo muestreo que recorre las tres unidades, de la pregunta a las conclusiones</p>
+    <p class="mb-3 text-light opacity-75">Muestreo · tablas · gráficas · medidas · contingencia · correlación y regresión · probabilidad</p>
+    <div class="hero-btns d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-info rounded-pill px-4 fw-semibold mb-1" href="#c1"><i class="bi bi-play-fill me-1"></i>Empezar</a><a class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" href="#tf"><i class="bi bi-clipboard2-data-fill me-1"></i>Informe final</a><button type="button" class="btn btn-warning rounded-pill px-4 fw-semibold mb-1" data-man=""><i class="bi bi-journal-richtext me-1"></i>Fórmulas y teoremas</button></div>
+  </div></header>
+  <div class="ctl" id="ctl"><div class="container"><div class="ctl-row"><div class="grp-bar" id="grp-bar"></div><div class="d-flex gap-2 ms-auto flex-wrap align-items-center"><button type="button" class="btn btn-sm btn-warning rounded-pill fw-bold" data-man=""><i class="bi bi-journal-richtext me-1"></i>Fórmulas</button><button type="button" class="btn btn-sm btn-outline-dark rounded-pill fw-bold manb" data-man="" title="Definiciones, teoremas y fórmulas"><i class="bi bi-book-half me-1"></i>Manual</button></div></div><nav class="sec-nav" id="sec-nav" aria-label="Secciones del anexo"></nav></div></div>
+  <div class="container mt-4 mb-5" id="content">
+
+<section class="sec" id="c1" data-g="c" data-s="El estudio"><div class="sec-h"><span class="num">0</span><h2>El estudio: ¿cuántas horas duermen los alumnos del CCH?</h2><span class="lvtag lt1">Inicio</span></div>
+<div class="intro-box"><b><i class="bi bi-lightbulb-fill text-warning me-1"></i>Una investigación estadística completa.</b> El grupo quiere saber cuánto duermen los alumnos del plantel antes de un día de clases y si eso se relaciona con el uso del celular en la cama y con su promedio. Con una sola encuesta se repasa <b>todo</b> Estadística I. <span class="text-muted">Los datos son ficticios, inventados con fines didácticos; todas las cifras se calcularon y comprobaron con código.</span></div>
+<div class="row g-3">
+  <div class="col-lg-6"><div class="ex-card h-100"><div class="fw-bold mb-2"><i class="bi bi-people-fill me-1"></i>Población, muestra y variables</div>
+    <ul class="small mb-0"><li><b>Población</b>: los <b>N = 2 400</b> alumnos de un semestre del plantel (1 320 del turno matutino y 1 080 del vespertino; cifras ficticias).</li><li><b>Muestra</b>: <b>n = 40</b> alumnos elegidos al azar (22 del matutino y 18 del vespertino).</li><li><b>Variable principal</b>: <b>X = horas que durmió un alumno la noche anterior a un día de clases</b>.</li><li>Otras variables: turno, si usa el celular en la cama antes de dormir y, para 10 alumnos, su promedio de calificaciones.</li></ul></div></div>
+  <div class="col-lg-6"><div class="ex-card h-100"><div class="fw-bold mb-2"><i class="bi bi-diagram-3-fill me-1"></i>Etapas de la investigación estadística</div>
+    <div class="ax-flujo" aria-label="Etapas de la investigación"><span style="--c:#e8590c"><i class="bi bi-question-circle"></i>Pregunta</span><i class="bi bi-arrow-right"></i><span style="--c:#c2255c"><i class="bi bi-shuffle"></i>Muestreo</span><i class="bi bi-arrow-right"></i><span style="--c:#2f9e44"><i class="bi bi-table"></i>Organizar</span><i class="bi bi-arrow-right"></i><span style="--c:#1c7ed6"><i class="bi bi-calculator"></i>Analizar</span><i class="bi bi-arrow-right"></i><span style="--c:#7048e8"><i class="bi bi-chat-square-text"></i>Concluir</span></div>
+    <div class="small">Los datos se obtienen por <b>levantamiento</b> (encuesta a alumnos), no por experimentación: no se controla cuánto duerme cada quien.</div></div></div>
+</div>
+<div class="tip-box mt-3" style="--c:#e8590c"><b><i class="bi bi-palette-fill me-1"></i>Código de colores de este anexo:</b> cada elemento tiene su color en fórmulas, tablas y figuras, y lo que interviene en cada paso se resalta.<div class="ax-colores mt-2"><span style="--c:#e8590c">n (tamaño)</span><span style="--c:#1c7ed6">datos x y Σx</span><span style="--c:#2f9e44">medias x̄</span><span style="--c:#7048e8">desviaciones y s²</span><span style="--c:#c2255c">frecuencias f</span><span style="--c:#0c8599">clases y amplitud c</span><span style="--c:#e03131">resultado</span></div></div>
+<h3 class="h6 fw-bold mt-4 mb-2"><i class="bi bi-ui-checks me-1"></i>¿Qué tipo de variable es cada una?</h3>
+<div class="row g-2" id="ax-tv"></div></section>
+
+<section class="sec" id="c2" data-g="c" data-s="Muestreo y azar"><div class="sec-h"><span class="num">0</span><h2>Muestreo: ¿cómo se eligen los 40 alumnos?</h2><span class="lvtag lt2">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temática 1.1.</b> La muestra debe elegirse <b>al azar</b> para que represente a la población. Aun así, cada muestra da un promedio distinto: el azar es una causa de la variabilidad.</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="ax-met" style="--c:#1c7ed6"><h3>Aleatorio simple</h3><div class="small">Se numeran los 2 400 alumnos y se sortean 40 números distintos: todos tienen la misma probabilidad de salir.</div></div></div>
+  <div class="col-md-4"><div class="ax-met" style="--c:#e8590c"><h3>Sistemático</h3><div class="small">Se calcula k = N/n = 2 400/40 = <b>60</b>, se sortea un arranque entre 1 y 60 y se toma un alumno cada 60.</div></div></div>
+  <div class="col-md-4"><div class="ax-met" style="--c:#2f9e44"><h3>Estratificado</h3><div class="small">Se respeta la proporción de cada turno: 40 × 1 320/2 400 = <b>22</b> del matutino y 40 × 1 080/2 400 = <b>18</b> del vespertino.</div></div></div>
+</div>
+<div class="demo"><div class="fw-bold mb-2"><i class="bi bi-dice-5-fill me-1"></i>Laboratorio: toma muestras de la población ficticia y compara x̄ con μ</div>
+<div class="d-flex flex-wrap gap-2 mb-2"><button type="button" class="btn btn-sm btn-primary rounded-pill" data-a="mSimple"><i class="bi bi-shuffle me-1"></i>Aleatorio simple</button><button type="button" class="btn btn-sm btn-warning rounded-pill" data-a="mSist"><i class="bi bi-list-ol me-1"></i>Sistemático</button><button type="button" class="btn btn-sm btn-success rounded-pill" data-a="mEstr"><i class="bi bi-layers me-1"></i>Estratificado</button><button type="button" class="btn btn-sm btn-outline-dark rounded-pill" data-a="m20"><i class="bi bi-fast-forward-fill me-1"></i>20 muestras simples</button><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" data-a="mBorra"><i class="bi bi-arrow-counterclockwise me-1"></i>Borrar</button></div>
+<div id="ax-muestreo"></div>
+<div class="small text-muted mt-2">μ es un <b>parámetro</b> (de toda la población, casi nunca se conoce); x̄ es un <b>estadístico</b> (de la muestra, cambia de muestra en muestra). Las medias se acumulan alrededor de μ.</div></div></section>
+
+<section class="sec" id="u1a" data-g="u1" data-s="Los datos"><div class="sec-h"><span class="num">0</span><h2>Los 40 datos: en bruto y ordenados</h2><span class="lvtag lt1">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temáticas 1.1 y 1.2.</b> Así llegan las respuestas de la encuesta (en el orden en que se capturaron). Ordenarlas es el primer paso para describirlas.</div>
+<div class="demo" id="ax-bruto"></div></section>
+
+<section class="sec" id="u1b" data-g="u1" data-s="Tabla de frecuencias"><div class="sec-h"><span class="num">0</span><h2>Representación tabular: tabla de frecuencias</h2><span class="lvtag lt2">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temática 1.2.</b> Con 40 datos distintos conviene agrupar en clases. Avanza paso a paso: los datos que intervienen se resaltan en la figura.</div>
+<div class="demo ax-prob"><div id="p-tab"></div></div></section>
+
+<section class="sec" id="u1c" data-g="u1" data-s="Gráficas"><div class="sec-h"><span class="num">0</span><h2>Representación gráfica: seis maneras de ver los mismos datos</h2><span class="lvtag lt2">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temática 1.3.</b> La gráfica depende del tipo de variable: histograma, polígono, ojiva y tallo y hoja para la cuantitativa; barras y circular para las cualitativas.</div>
+<div class="demo ax-prob"><div id="ax-graf"></div></div></section>
+
+<section class="sec" id="u1d" data-g="u1" data-s="Tendencia central"><div class="sec-h"><span class="num">0</span><h2>Medidas de tendencia central</h2><span class="lvtag lt2">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temática 1.4.</b> ¿Cuánto duerme un alumno «típico»? Media, mediana y moda responden de tres maneras.</div>
+<div class="demo ax-prob"><div id="p-tc"></div></div></section>
+
+<section class="sec" id="u1e" data-g="u1" data-s="Dispersión"><div class="sec-h"><span class="num">0</span><h2>Medidas de dispersión</h2><span class="lvtag lt3">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temática 1.4.</b> Dos grupos pueden tener la misma media y ser muy distintos: la dispersión mide qué tanto se alejan los datos de la media.</div>
+<div class="demo ax-prob"><div id="p-disp"></div></div></section>
+
+<section class="sec" id="u1f" data-g="u1" data-s="Posición y caja"><div class="sec-h"><span class="num">0</span><h2>Medidas de posición y diagrama de caja</h2><span class="lvtag lt3">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temática 1.4.</b> Los cuartiles parten los datos ordenados en cuatro partes con el mismo número de alumnos.</div>
+<div class="demo ax-prob"><div id="p-pos"></div></div></section>
+
+<section class="sec" id="u1g" data-g="u1" data-s="Datos agrupados"><div class="sec-h"><span class="num">0</span><h2>Medidas con datos agrupados</h2><span class="lvtag lt3">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-success me-1"></i>Temática 1.4.</b> Si solo se tuviera la tabla, las medidas se estiman con las marcas de clase y las fronteras.</div>
+<div class="demo ax-prob"><div id="p-agr"></div></div></section>
+
+<section class="sec" id="u2a" data-g="u2" data-s="Dos cualitativas"><div class="sec-h"><span class="num">0</span><h2>Relación entre dos variables cualitativas: celular y sueño</h2><span class="lvtag lt2">Unidad 2</span></div>
+<div class="intro-box"><b><i class="bi bi-2-circle-fill text-primary me-1"></i>Temáticas 2.1 y 2.2.</b> Dos variables están <b>relacionadas</b> si conocer el valor de una cambia lo que se espera de la otra. Con variables cualitativas se usa una tabla de contingencia.</div>
+<div class="demo ax-prob"><div id="p-cont"></div></div></section>
+
+<section class="sec" id="u2b" data-g="u2" data-s="Dos cuantitativas"><div class="sec-h"><span class="num">0</span><h2>Relación entre dos variables cuantitativas: sueño y promedio</h2><span class="lvtag lt3">Unidad 2</span></div>
+<div class="intro-box"><b><i class="bi bi-2-circle-fill text-primary me-1"></i>Temática 2.3.</b> El diagrama de dispersión muestra la forma de la relación; el coeficiente de Pearson mide su fuerza y la recta de regresión permite estimar.</div>
+<div class="demo ax-prob"><div id="p-reg"></div></div></section>
+
+<section class="sec" id="u3a" data-g="u3" data-s="Enfoques de la probabilidad"><div class="sec-h"><span class="num">0</span><h2>Enfoques de la probabilidad: elegir a un alumno al azar</h2><span class="lvtag lt1">Unidad 3</span></div>
+<div class="intro-box"><b><i class="bi bi-3-circle-fill me-1" style="color:#7048e8"></i>Temáticas 3.1 y 3.2.</b> Se elige al azar a un alumno de los 40. ¿Qué probabilidad hay de que haya dormido 7 horas o más? Tres maneras de responder.</div>
+<div class="row g-3 mb-3">
+  <div class="col-md-4"><div class="ax-met" style="--c:#2f9e44"><h3>Clásico</h3><div class="small">Los 40 resultados son equiprobables: P = casos favorables / casos posibles = <b>19/40 = 0.475</b>.</div></div></div>
+  <div class="col-md-4"><div class="ax-met" style="--c:#1c7ed6"><h3>Frecuencial</h3><div class="small">Se repite la elección muchas veces y se calcula la frecuencia relativa: se acerca a 0.475 (ley de los grandes números).</div></div></div>
+  <div class="col-md-4"><div class="ax-met" style="--c:#c2255c"><h3>Subjetivo</h3><div class="small">Sin datos, alguien podría opinar «la mitad duerme bien». Es un grado de creencia: útil, pero hay que contrastarlo con datos.</div></div></div>
+</div>
+<div class="demo"><div class="fw-bold mb-2"><i class="bi bi-dice-3-fill me-1"></i>Laboratorio: elige alumnos al azar (con reemplazo) y observa la frecuencia relativa</div>
+<div class="d-flex flex-wrap gap-2 mb-2"><button type="button" class="btn btn-sm btn-primary rounded-pill" data-a="fq1">1 vez</button><button type="button" class="btn btn-sm btn-primary rounded-pill" data-a="fq10">10 veces</button><button type="button" class="btn btn-sm btn-primary rounded-pill" data-a="fq100">100 veces</button><button type="button" class="btn btn-sm btn-dark rounded-pill" data-a="fq1000">1 000 veces</button><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill" data-a="fqB"><i class="bi bi-arrow-counterclockwise me-1"></i>Reiniciar</button></div>
+<div id="ax-frec"></div></div></section>
+
+<section class="sec" id="u3b" data-g="u3" data-s="Eventos simples y compuestos"><div class="sec-h"><span class="num">0</span><h2>Eventos simples y compuestos</h2><span class="lvtag lt2">Unidad 3</span></div>
+<div class="intro-box"><b><i class="bi bi-3-circle-fill me-1" style="color:#7048e8"></i>Temática 3.3.</b> El diagrama de Venn sale de la tabla de contingencia: cada región es una celda.</div>
+<div class="demo ax-prob"><div id="p-ev"></div></div></section>
+
+<section class="sec" id="u3c" data-g="u3" data-s="Condicional e independencia"><div class="sec-h"><span class="num">0</span><h2>Probabilidad condicional y eventos independientes</h2><span class="lvtag lt3">Unidad 3</span></div>
+<div class="intro-box"><b><i class="bi bi-3-circle-fill me-1" style="color:#7048e8"></i>Temática 3.4.</b> Saber algo de un alumno (que usa el celular) cambia la probabilidad de lo demás: eso es la probabilidad condicional.</div>
+<div class="demo ax-prob"><div id="p-cond"></div></div></section>
+
+<section class="sec" id="tf" data-g="t" data-s="Informe final"><div class="sec-h"><span class="num">0</span><h2>Informe final: todo el estudio en una sola vista</h2><span class="lvtag lt4">Síntesis</span></div>
+<div class="intro-box"><b><i class="bi bi-clipboard2-data-fill text-danger me-1"></i>Del dato a la conclusión.</b> Cada pregunta, la herramienta de Estadística I que la responde, su fórmula y lo que se concluye. Para ver todos los procedimientos, elige el grupo <b>Todo</b> y pulsa <button type="button" class="btn btn-sm btn-dark rounded-pill py-0" data-a="axTodos">Mostrar todos los pasos</button>.</div>
+<div class="table-responsive"><table class="ntb ax-inf"><tr><th>Pregunta</th><th>Herramienta</th><th>Fórmula</th><th>Resultado</th><th>Conclusión</th></tr>
+<tr><td>¿Cómo se eligió a quién preguntar?</td><td>Muestreo aleatorio</td><td>k = N/n · nᵢ = n·Nᵢ/N</td><td class="ax-r">n = 40 · k = 60 · 22 M y 18 V</td><td>Cada muestra da un x̄ distinto, pero alrededor de μ.</td></tr>
+<tr><td>¿Cómo se reparten las horas?</td><td>Tabla de frecuencias (Sturges)</td><td>k = 1 + 3.322 log n · c = R/k</td><td class="ax-r">6 clases de 0.9 h · clase modal 6.3–7.1 (30 %)</td><td>La mayoría duerme entre 5.4 y 8 horas.</td></tr>
+<tr><td>¿Cuánto duerme un alumno típico?</td><td>Media, mediana y moda</td><td>x̄ = Σx/n</td><td class="ax-r">x̄ = 6.865 · Me = 6.85 · Mo = 7</td><td>Unas 6.9 horas: menos de las 8 a 10 recomendadas.</td></tr>
+<tr><td>¿Qué tanto varía?</td><td>Varianza, desviación y CV</td><td>s² = Σ(x − x̄)²/(n − 1)</td><td class="ax-r">s = 1.2295 · CV = 17.91 % · R = 5</td><td>Dispersión moderada; 26 de 40 (65 %) entre 5.64 y 8.09 h.</td></tr>
+<tr><td>¿Dónde está la mitad central?</td><td>Cuartiles y caja</td><td>pos = p(n + 1)</td><td class="ax-r">Q₁ = 6 · Q₃ = 7.75 · RIC = 1.75</td><td>Sin datos atípicos (cercas 3.375 y 10.375).</td></tr>
+<tr><td>¿Y si solo hubiera la tabla?</td><td>Medidas agrupadas</td><td>x̄ = Σfm/n · Me = L + (n/2 − F)c/f</td><td class="ax-r">x̄ = 6.88 · Me = 6.775 · Mo = 6.6357</td><td>Buenas aproximaciones; la moda cambia más.</td></tr>
+<tr><td>¿El celular se asocia con dormir menos?</td><td>Tabla de contingencia</td><td>% por fila</td><td class="ax-r">≥ 7 h: 33.33 % con celular · 68.75 % sin celular</td><td>Sí hay asociación (no prueba causa).</td></tr>
+<tr><td>¿Dormir más se relaciona con el promedio?</td><td>Pearson y regresión</td><td>r · ŷ = a + bx</td><td class="ax-r">r = 0.9525 · ŷ = 4.2548 + 0.5448x</td><td>Relación positiva fuerte (10 datos ficticios).</td></tr>
+<tr><td>Al elegir a un alumno al azar…</td><td>Probabilidad clásica, suma y complemento</td><td>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</td><td class="ax-r">P(B) = 0.475 · P(A ∪ B) = 0.875</td><td>Casi la mitad duerme 7 h o más.</td></tr>
+<tr><td>¿Usar celular cambia esa probabilidad?</td><td>Condicional e independencia</td><td>P(B | A) = P(A ∩ B)/P(A)</td><td class="ax-r">P(B | A) = 0.3333 · P(A)P(B) = 0.285 ≠ 0.2</td><td>A y B son dependientes.</td></tr>
+</table></div>
+<div class="row g-3 mt-1">
+  <div class="col-md-6"><div class="tip-box h-100" style="--c:#2f9e44"><b><i class="bi bi-moon-stars me-1"></i>Recomendaciones (para este caso ficticio)</b><ul class="small mb-0 mt-1"><li>Una campaña para dejar el celular fuera de la cama: el grupo sin celular duerme 7 h o más el doble de veces.</li><li>Repetir el estudio con una muestra mayor y en varios días para confirmar la relación con el promedio.</li><li>Medir también variables que puedan influir: tareas, traslado y trabajo.</li></ul></div></div>
+  <div class="col-md-6"><div class="tip-box h-100" style="--c:#7048e8"><b><i class="bi bi-mortarboard me-1"></i>Lo que muestra el caso sobre Estadística I</b><ul class="small mb-0 mt-1"><li><b>Unidad 1</b>: organizar (tablas), ver (gráficas) y resumir (medidas) una variable.</li><li><b>Unidad 2</b>: la relación entre dos variables se analiza con tablas de contingencia o con dispersión y Pearson.</li><li><b>Unidad 3</b>: la tabla de contingencia también sirve para calcular probabilidades simples, compuestas y condicionales.</li><li>Asociación o correlación no significan causalidad.</li></ul></div></div>
+</div>
+</section>
+
+<section class="sec" id="sF" data-g="t" data-s="Formulario"><div class="sec-h"><span class="num">0</span><h2>Formulario y teoremas</h2><span class="lvtag lt4">Referencia</span></div><div class="intro-box"><b><i class="bi bi-journal-richtext text-warning me-1"></i>Todas las fórmulas y teoremas del caso</b>, por unidad. Abre la ficha completa en el modal (también con el botón «Fórmulas» de la barra).</div><div class="fcat" id="fm-cat"></div><div class="row g-3" id="fm-grid"></div></section>
+
+  </div>
+  <div class="container"><section class="est-fuentes" id="fuentes" aria-labelledby="fuentes-t"><h2 id="fuentes-t"><i class="bi bi-bookmarks-fill text-warning me-2"></i>Fuentes</h2><ol><li>Escuela Nacional Colegio de Ciencias y Humanidades (2024). <i>Programas de Estudio. Estadística y Probabilidad I y II</i>. Primera edición. UNAM.</li><li>Illowsky, B. y Dean, S. (2022). <i>Introducción a la estadística</i>. OpenStax. <a href="https://openstax.org/books/introducci%C3%B3n-estad%C3%ADstica/pages/1-introduccion" target="_blank" rel="noopener">openstax.org</a> (acceso libre, en español). Caps. 1 (muestreo), 2 (estadística descriptiva), 3 (probabilidad) y 12 (regresión lineal y correlación).</li><li>Paruthi, S. et al. (2016). Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement of the American Academy of Sleep Medicine. <i>Journal of Clinical Sleep Medicine</i>, 12(6), 785–786 (de 13 a 18 años: de 8 a 10 horas).</li><li>Los datos del caso son ficticios; las cifras se calcularon y verificaron con código.</li></ol></section></div>
+  </main>
+  <button class="to-top" id="to-top" aria-label="Subir"><i class="bi bi-arrow-up"></i></button>
+  <div class="modal fade" id="manualModal" tabindex="-1" aria-labelledby="manualTitle" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="manualTitle"><i class="bi bi-book-half me-2 text-warning"></i>Fórmulas y teoremas: todo Estadística I</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><div class="row g-3"><div class="col-md-3"><input class="form-control form-control-sm mb-2" id="man-q" placeholder="Buscar concepto…" autocomplete="off" aria-label="Buscar concepto"><div class="man-nav" id="man-nav"></div></div><div class="col-md-9" id="man-body"></div></div></div></div></div></div>
+
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/model/data.js"></script>
+  <script src="../../js/views/header.js"></script>
+  <script src="../../js/views/footer.js"></script>
+  <script src="../../js/views/util.js"></script>
+  <script src="../../js/views/asignatura-view.js"></script>
+  <script src="../../js/views/tema-view.js"></script>
+  <script src="../../js/controllers/app.js"></script>
+  <script>window.EST_DEC = 2;</script>
+  <script src="../../js/labs/est/motor-est.js?v=fe63661a"></script>
+  <script src="../../js/labs/est1-anexo-02.js?v=20261222"></script>
+</body>
+</html>

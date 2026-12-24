@@ -1,0 +1,64 @@
+/* EST2-AX03 · Todo Estadística II (anexo) */
+.ax-vis{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:.4rem;height:100%;display:flex;align-items:center}
+.ax-svg{width:100%;height:auto;display:block}
+.ax-dots{display:flex;flex-wrap:wrap;gap:.35rem;margin:.8rem 0 .5rem}
+.ax-dots button{width:36px;height:36px;border-radius:50%;border:2px solid #cbd5e1;background:#fff;font-weight:800;color:#64748b}
+.ax-dots button.on{background:#1e293b;border-color:#1e293b;color:#fff}
+.ax-pasos .stp{animation:peIn .35s both}
+.ax-pasos .stp:not(:last-child){animation:none}
+.ax-tb{vertical-align:middle;margin:.2rem 0}
+.ax-row{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) 2.2rem 2.6rem;gap:.5rem;align-items:center;font-size:.9rem;margin-bottom:.35rem}
+.ax-lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ax-bar{background:#f1f5f9;border-radius:999px;height:14px;overflow:hidden}
+.ax-bar i{display:block;height:100%;border-radius:999px;transition:width .6s}
+.ax-ruta li{margin-bottom:.2rem}
+.ax-flujo{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.6rem 0 1rem}
+.ax-flujo span{border:2px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:.25rem .75rem;font-weight:700;font-size:.85rem;display:inline-flex;gap:.35rem;align-items:center}
+.ax-flujo>i{color:#94a3b8}
+.ax-inf{font-size:.82rem}
+.ax-inf td{white-space:normal;text-align:left;vertical-align:top;min-width:7.5rem}
+.ax-inf td.ax-r{color:#e03131;font-weight:700;background:#fdeaea}
+#content .tip-box{background:#fff;border:1px solid #e2e8f0;border-left:5px solid var(--c);border-radius:0 14px 14px 0;padding:.7rem .9rem}
+#bm-body .ntb td{font-variant-numeric:tabular-nums}
+@media (max-width:575.98px){.ax-row{grid-template-columns:minmax(0,8.5rem) minmax(0,1fr) 2rem 2.4rem;font-size:.82rem}}
+@media (prefers-reduced-motion:reduce){.ax-pasos .stp{animation:none}.ax-bar i{transition:none}}
+.ax-prob .ntb th{background:#1e293b;color:#fff;padding:.25rem .55rem;font-size:.75rem}
+.ax-prob .ntb td{padding:.25rem .55rem}
+.ax-inf th{background:#1e293b;color:#fff;padding:.3rem .55rem;font-size:.75rem;text-align:left}
+@media (max-width:991.98px){.ax-prob>.amp-btn{float:none;display:flex;width:max-content;margin:0 0 .6rem auto}}
+/* EST1-AX02 · Todo Estadística I (horas de sueño): fichas de datos, leyendas, pestañas de gráficas y animaciones */
+.ax-chips{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.3rem;width:100%}
+.ax-chip{display:flex;flex-direction:column;align-items:center;border:1.5px solid #e2e8f0;border-radius:10px;background:#fff;padding:.15rem 0;font-weight:800;font-size:.82rem;color:#334155;font-variant-numeric:tabular-nums;animation:axPop .35s both;animation-delay:calc(var(--i,0)*12ms)}
+.ax-chip small{font-size:.6rem;font-weight:600;color:#94a3b8;line-height:1}
+.ax-chip.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent)}
+.ax-vis .ax-chips{padding:.2rem}
+.ax-vis:has(.ax-chips){flex-direction:column;justify-content:center}
+.ax-ley{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin-top:.45rem;font-size:.78rem;font-weight:700}
+.ax-ley span{display:inline-flex;align-items:center;gap:.3rem;color:var(--c)}
+.ax-ley span::before{content:"";width:.8rem;height:.8rem;border-radius:4px;background:var(--c)}
+.ax-t td,.ax-t th{text-align:center;white-space:nowrap}
+.ax-t tr.ax-sum td{background:#fdeaea;color:#e03131;font-weight:800}
+.ax-tabs{display:flex;flex-wrap:wrap;gap:.35rem}
+.ax-tabs button{border:1.5px solid #cbd5e1;background:#fff;border-radius:999px;padding:.3rem .8rem;font-weight:700;font-size:.85rem;color:#334155;min-height:36px}
+.ax-tabs button.on{background:#1e293b;border-color:#1e293b;color:#fff}
+.ax-th{font-family:'Courier New',monospace;font-size:1.05rem;width:100%}
+.ax-th>div{display:grid;grid-template-columns:2rem 1fr 2rem;align-items:center;border-bottom:1px dashed #e2e8f0;padding:.15rem 0}
+.ax-th>div b{color:#1c7ed6;text-align:right;padding-right:.5rem;border-right:3px solid #334155}
+.ax-th>div span{display:flex;flex-wrap:wrap;gap:.1rem .45rem;padding-left:.6rem}
+.ax-th>div i{font-style:normal;font-weight:800;color:#2f9e44;animation:axPop .3s both;animation-delay:calc(var(--i)*40ms)}
+.ax-th>div small{color:#c2255c;font-weight:800;text-align:right}
+.ax-th>div.small{display:block;border:0;font-family:inherit}
+.ax-svg .ax-dot{animation:axPop .35s both;animation-delay:calc(var(--i)*15ms);transform-box:fill-box;transform-origin:center}
+.ax-svg .ax-bar-g{animation:axGrow .55s both;animation-delay:calc(var(--i)*70ms);transform-box:fill-box;transform-origin:bottom}
+.ax-svg .ax-bar-h{animation:axGrowH .6s both;transform-box:fill-box;transform-origin:left}
+.ax-svg .ax-draw{stroke-dasharray:1200;stroke-dashoffset:1200;animation:axDraw 1.2s .2s forwards}
+.ax-met{border:1px solid #e2e8f0;border-top:5px solid var(--c);border-radius:14px;background:#fff;padding:.7rem .85rem;height:100%}
+.ax-met h3{font-size:1rem;font-weight:800;color:var(--c);margin:0 0 .3rem}
+.ax-colores{display:flex;flex-wrap:wrap;gap:.35rem}
+.ax-colores span{border:2px solid var(--c);color:var(--c);background:#fff;border-radius:999px;padding:.15rem .65rem;font-weight:800;font-size:.8rem}
+@keyframes axPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes axGrow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes axGrowH{from{transform:scaleX(0)}to{transform:none}}
+@keyframes axDraw{to{stroke-dashoffset:0}}
+@media (max-width:575.98px){.ax-chips{grid-template-columns:repeat(5,minmax(0,1fr))}.ax-chip{font-size:.8rem}}
+@media (prefers-reduced-motion:reduce){.ax-chip,.ax-th>div i,.ax-svg .ax-dot,.ax-svg .ax-bar-g,.ax-svg .ax-bar-h{animation:none}.ax-svg .ax-draw{animation:none;stroke-dashoffset:0}}

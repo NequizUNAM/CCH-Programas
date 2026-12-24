@@ -8165,6 +8165,1560 @@
    "numeroUnidades": 4,
    "numeroAprendizajes": 30,
    "carpeta": "cib2"
+  },
+  {
+   "codigo": "FIL1",
+   "slug": "filosofia-i",
+   "nombre": "Filosofía I",
+   "subtitulo": "Introducción al pensamiento filosófico y la argumentación",
+   "semestre": "Quinto semestre",
+   "caracter": "Obligatoria",
+   "area": "Histórico-Social",
+   "unidades": [
+    {
+     "codigo": "FIL1-U1",
+     "numero": 1,
+     "titulo": "La filosofía y el ser humano",
+     "horas": "32 hrs.",
+     "proposito": "Al finalizar la unidad, el alumnado:\nComprenderá las características generales del quehacer filosófico desde sus diferentes tradiciones, áreas y problemas, mediante el análisis de preguntas y cuestiones relacionadas con las vivencias, las experiencias, la búsqueda de información, la comprensión lectora, la discusión grupal y en equipos, con la finalidad de desarrollar un pensamiento crítico, incluyente, reflexivo y con perspectiva de género que fomente el desarrollo de actitudes filosóficas y conductas responsables con el cuidado del entorno social y natural.",
+     "cartaDescriptiva": [
+      {
+       "fila": 0,
+       "aprendizaje": "El alumnado:\n1. Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.\n2. Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+       "tematica": "• La filosofía: especificidad, áreas y problemas.\n• Origen e historicidad.\n• Naturaleza y/o condición humana: elementos constitutivos, relaciones e identidades.\n• Estética de la existencia: el cuidado de sí, la alteridad y el arte de vivir.\n• Problemas del conocimiento y la verdad: pluralidad de criterios y métodos.\n• La dimensión política de la vida humana: praxis, ciudadanía, bien común y ejercicio del poder."
+      }
+     ],
+     "temas": [
+      {
+       "codigo": "FIL1-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "La filosofía: especificidad, áreas y problemas",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "La filosofía: especificidad, áreas y problemas.",
+       "aprendizajesLiteral": "1. Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.\n2. Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 325,
+         "texto": "Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U1-T01"
+        },
+        {
+         "codigo": "FIL1-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 326,
+         "texto": "Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U1-T01"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "la-filosofia-especificidad-areas-y-problemas",
+       "archivo": "materias/fil1/u1-01-la-filosofia-especificidad-areas-y-problemas.html"
+      },
+      {
+       "codigo": "FIL1-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Origen e historicidad de la filosofía",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Origen e historicidad.",
+       "aprendizajesLiteral": "1. Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.\n2. Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 325,
+         "texto": "Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U1-T02"
+        },
+        {
+         "codigo": "FIL1-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 326,
+         "texto": "Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U1-T02"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "origen-e-historicidad-de-la-filosofia",
+       "archivo": "materias/fil1/u1-02-origen-e-historicidad-de-la-filosofia.html"
+      },
+      {
+       "codigo": "FIL1-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Naturaleza y condición humana",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Naturaleza y/o condición humana: elementos constitutivos, relaciones e identidades.",
+       "aprendizajesLiteral": "1. Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.\n2. Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 325,
+         "texto": "Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U1-T03"
+        },
+        {
+         "codigo": "FIL1-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 326,
+         "texto": "Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U1-T03"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "naturaleza-y-condicion-humana",
+       "archivo": "materias/fil1/u1-03-naturaleza-y-condicion-humana.html"
+      },
+      {
+       "codigo": "FIL1-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Estética de la existencia",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Estética de la existencia: el cuidado de sí, la alteridad y el arte de vivir.",
+       "aprendizajesLiteral": "1. Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.\n2. Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 325,
+         "texto": "Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U1-T04"
+        },
+        {
+         "codigo": "FIL1-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 326,
+         "texto": "Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U1-T04"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "estetica-de-la-existencia",
+       "archivo": "materias/fil1/u1-04-estetica-de-la-existencia.html"
+      },
+      {
+       "codigo": "FIL1-U1-T05",
+       "numeracion": "1.5",
+       "titulo": "Problemas del conocimiento y la verdad",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Problemas del conocimiento y la verdad: pluralidad de criterios y métodos.",
+       "aprendizajesLiteral": "1. Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.\n2. Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 325,
+         "texto": "Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U1-T05"
+        },
+        {
+         "codigo": "FIL1-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 326,
+         "texto": "Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U1-T05"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "problemas-del-conocimiento-y-la-verdad",
+       "archivo": "materias/fil1/u1-05-problemas-del-conocimiento-y-la-verdad.html"
+      },
+      {
+       "codigo": "FIL1-U1-T06",
+       "numeracion": "1.6",
+       "titulo": "La dimensión política de la vida humana",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "La dimensión política de la vida humana: praxis, ciudadanía, bien común y ejercicio del poder.",
+       "aprendizajesLiteral": "1. Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.\n2. Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 325,
+         "texto": "Identifica el quehacer filosófico mediante el estudio del origen, historicidad, áreas y problemas filosóficos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U1-T06"
+        },
+        {
+         "codigo": "FIL1-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 326,
+         "texto": "Comprende elementos fundamentales de la condición humana, a través del análisis de los problemas del conocimiento, la existencia y su dimensión política.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U1-T06"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "la-dimension-politica-de-la-vida-humana",
+       "archivo": "materias/fil1/u1-06-la-dimension-politica-de-la-vida-humana.html"
+      }
+     ],
+     "introAprendizajes": "El alumnado:",
+     "numeroEnMateria": 1,
+     "numeroGlobal": 31,
+     "numeroTemas": 6,
+     "numeroAprendizajes": 2
+    },
+    {
+     "codigo": "FIL1-U2",
+     "numero": 2,
+     "titulo": "Argumentación filosófica",
+     "horas": "32 hrs.",
+     "proposito": "Al finalizar la unidad, el alumnado:\nExaminará la validez de argumentos mediante distintas situaciones de aprendizaje como la lectura analítica, la elaboración de argumentos, el diálogo argumentativo (con base en reglas de procedimiento), la discusión crítica, el debate y la deliberación, con el fin de que pueda fundamentar sus creencias y acciones, la toma de decisiones razonables, posibilitar el diálogo y la construcción de acuerdos en la resolución razonada y pacífica de conflictos.",
+     "cartaDescriptiva": [
+      {
+       "fila": 0,
+       "aprendizaje": "El alumnado:\n1. Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.\n2. Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+       "tematica": "• Lenguaje y argumentación\n• Elementos y estructura de los argumentos.\n• Producción y evaluación de argumentos correctos y falaces.\n• Argumentación filosófica y toma de decisiones razonables.\n• Argumentación filosófica sobre problemáticas contemporáneas tales como desigualdad de género, participación ciudadana, crisis socioambiental o usos de las tecnologías."
+      }
+     ],
+     "temas": [
+      {
+       "codigo": "FIL1-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Lenguaje y argumentación",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Lenguaje y argumentación",
+       "aprendizajesLiteral": "1. Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.\n2. Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 327,
+         "texto": "Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U2-T01"
+        },
+        {
+         "codigo": "FIL1-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 328,
+         "texto": "Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U2-T01"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "lenguaje-y-argumentacion",
+       "archivo": "materias/fil1/u2-01-lenguaje-y-argumentacion.html"
+      },
+      {
+       "codigo": "FIL1-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Elementos y estructura de los argumentos",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Elementos y estructura de los argumentos.",
+       "aprendizajesLiteral": "1. Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.\n2. Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 327,
+         "texto": "Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U2-T02"
+        },
+        {
+         "codigo": "FIL1-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 328,
+         "texto": "Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U2-T02"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "elementos-y-estructura-de-los-argumentos",
+       "archivo": "materias/fil1/u2-02-elementos-y-estructura-de-los-argumentos.html"
+      },
+      {
+       "codigo": "FIL1-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Argumentos correctos y falaces",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Producción y evaluación de argumentos correctos y falaces.",
+       "aprendizajesLiteral": "1. Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.\n2. Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 327,
+         "texto": "Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U2-T03"
+        },
+        {
+         "codigo": "FIL1-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 328,
+         "texto": "Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U2-T03"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "argumentos-correctos-y-falaces",
+       "archivo": "materias/fil1/u2-03-argumentos-correctos-y-falaces.html"
+      },
+      {
+       "codigo": "FIL1-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Argumentación y toma de decisiones razonables",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Argumentación filosófica y toma de decisiones razonables.",
+       "aprendizajesLiteral": "1. Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.\n2. Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 327,
+         "texto": "Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U2-T04"
+        },
+        {
+         "codigo": "FIL1-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 328,
+         "texto": "Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U2-T04"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "argumentacion-y-toma-de-decisiones-razonables",
+       "archivo": "materias/fil1/u2-04-argumentacion-y-toma-de-decisiones-razonables.html"
+      },
+      {
+       "codigo": "FIL1-U2-T05",
+       "numeracion": "2.5",
+       "titulo": "Argumentación sobre problemáticas contemporáneas",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Argumentación filosófica sobre problemáticas contemporáneas tales como desigualdad de género, participación ciudadana, crisis socioambiental o usos de las tecnologías.",
+       "aprendizajesLiteral": "1. Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.\n2. Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL1-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 327,
+         "texto": "Conoce elementos de la argumentación filosófica, mediante el análisis de la relación del lenguaje con la argumentación, así como el examen, la revisión y la evaluación de argumentos.",
+         "numeroOficial": 1,
+         "tema": "FIL1-U2-T05"
+        },
+        {
+         "codigo": "FIL1-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 328,
+         "texto": "Elabora argumentos sobre problemas contemporáneos a través de la deliberación, el diálogo, el debate y la disertación.",
+         "numeroOficial": 2,
+         "tema": "FIL1-U2-T05"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "argumentacion-sobre-problematicas-contemporaneas",
+       "archivo": "materias/fil1/u2-05-argumentacion-sobre-problematicas-contemporaneas.html"
+      }
+     ],
+     "introAprendizajes": "El alumnado:",
+     "numeroEnMateria": 2,
+     "numeroGlobal": 32,
+     "numeroTemas": 5,
+     "numeroAprendizajes": 2
+    }
+   ],
+   "orden": 9,
+   "numeroUnidades": 2,
+   "numeroAprendizajes": 4,
+   "carpeta": "fil1"
+  },
+  {
+   "codigo": "FIL2",
+   "slug": "filosofia-ii",
+   "nombre": "Filosofía II",
+   "subtitulo": "Ética y Estética",
+   "semestre": "Sexto semestre",
+   "caracter": "Obligatoria",
+   "area": "Histórico-Social",
+   "unidades": [
+    {
+     "codigo": "FIL2-U1",
+     "numero": 1,
+     "titulo": "Introducción a la Ética",
+     "horas": "32 hrs.",
+     "proposito": "Al finalizar la unidad, el alumnado:\nConocerá conceptos y principios provenientes de perspectivas éticas, mediante la investigación, discusión y análisis de problemáticas contemporáneas como lo son las desigualdades de género, la crisis socioambiental, la falta de participación ciudadana y el uso de las tecnologías, y los aplicará para construir posturas razonables, afectivas y empáticas en la búsqueda del bien individual y el común.",
+     "cartaDescriptiva": [
+      {
+       "fila": 0,
+       "aprendizaje": "El alumnado:\n1. Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.\n2. Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+       "tematica": "• Introducción a la ética: problemas éticos y morales.\n• Posturas éticas y pluralidad de morales.\n• La libertad, conciencia y responsabilidad moral.\n• Ética y diversidad cultural.\n• Ética aplicada y bioética.\n• Problemas éticos de la sociedad contemporánea."
+      }
+     ],
+     "temas": [
+      {
+       "codigo": "FIL2-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Problemas éticos y morales",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Introducción a la ética: problemas éticos y morales.",
+       "aprendizajesLiteral": "1. Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.\n2. Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 329,
+         "texto": "Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U1-T01"
+        },
+        {
+         "codigo": "FIL2-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 330,
+         "texto": "Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U1-T01"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "problemas-eticos-y-morales",
+       "archivo": "materias/fil2/u1-01-problemas-eticos-y-morales.html"
+      },
+      {
+       "codigo": "FIL2-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Posturas éticas y pluralidad de morales",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Posturas éticas y pluralidad de morales.",
+       "aprendizajesLiteral": "1. Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.\n2. Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 329,
+         "texto": "Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U1-T02"
+        },
+        {
+         "codigo": "FIL2-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 330,
+         "texto": "Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U1-T02"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "posturas-eticas-y-pluralidad-de-morales",
+       "archivo": "materias/fil2/u1-02-posturas-eticas-y-pluralidad-de-morales.html"
+      },
+      {
+       "codigo": "FIL2-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Libertad, conciencia y responsabilidad moral",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "La libertad, conciencia y responsabilidad moral.",
+       "aprendizajesLiteral": "1. Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.\n2. Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 329,
+         "texto": "Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U1-T03"
+        },
+        {
+         "codigo": "FIL2-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 330,
+         "texto": "Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U1-T03"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "libertad-conciencia-y-responsabilidad-moral",
+       "archivo": "materias/fil2/u1-03-libertad-conciencia-y-responsabilidad-moral.html"
+      },
+      {
+       "codigo": "FIL2-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Ética y diversidad cultural",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Ética y diversidad cultural.",
+       "aprendizajesLiteral": "1. Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.\n2. Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 329,
+         "texto": "Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U1-T04"
+        },
+        {
+         "codigo": "FIL2-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 330,
+         "texto": "Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U1-T04"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "etica-y-diversidad-cultural",
+       "archivo": "materias/fil2/u1-04-etica-y-diversidad-cultural.html"
+      },
+      {
+       "codigo": "FIL2-U1-T05",
+       "numeracion": "1.5",
+       "titulo": "Ética aplicada y bioética",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Ética aplicada y bioética.",
+       "aprendizajesLiteral": "1. Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.\n2. Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 329,
+         "texto": "Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U1-T05"
+        },
+        {
+         "codigo": "FIL2-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 330,
+         "texto": "Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U1-T05"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "etica-aplicada-y-bioetica",
+       "archivo": "materias/fil2/u1-05-etica-aplicada-y-bioetica.html"
+      },
+      {
+       "codigo": "FIL2-U1-T06",
+       "numeracion": "1.6",
+       "titulo": "Problemas éticos de la sociedad contemporánea",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Problemas éticos de la sociedad contemporánea.",
+       "aprendizajesLiteral": "1. Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.\n2. Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 329,
+         "texto": "Examina problemas éticos y morales planteados desde diversas tradiciones filosóficas mediante el diálogo reflexivo.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U1-T06"
+        },
+        {
+         "codigo": "FIL2-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 330,
+         "texto": "Comprende los dilemas éticos, bioéticos y socioambientales mediante el análisis crítico de las prácticas sociales de nuestro tiempo.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U1-T06"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "problemas-eticos-de-la-sociedad-contemporanea",
+       "archivo": "materias/fil2/u1-06-problemas-eticos-de-la-sociedad-contemporanea.html"
+      }
+     ],
+     "introAprendizajes": "El alumnado:",
+     "numeroEnMateria": 1,
+     "numeroGlobal": 33,
+     "numeroTemas": 6,
+     "numeroAprendizajes": 2
+    },
+    {
+     "codigo": "FIL2-U2",
+     "numero": 2,
+     "titulo": "Introducción a la Estética",
+     "horas": "32 hrs.",
+     "proposito": "Al finalizar la unidad, el alumnado:\nComprenderá a la Estética como disciplina filosófica y algunos de sus problemas, mediante la reflexión y argumentación en torno a la experiencia y juicios estéticos, para vincular su sensibilidad, imaginación, creatividad y pensamiento crítico, desde diversos contextos socioambientales, experiencias artísticas, contemplativas, creativas, y así valorar la importancia del arte y la cultura en la formación de sí.",
+     "cartaDescriptiva": [
+      {
+       "fila": 0,
+       "aprendizaje": "El alumnado:\n1. Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.\n2. Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+       "tematica": "• Introducción a la estética: génesis, historicidad y vinculación con otras disciplinas.\n• Categorías estéticas en torno a lo artístico, lo cultural y lo natural.\n• Concepciones sobre el arte y la obra de arte.\n• Experiencia estética y juicio estético.\n• Dimensiones morales y políticas del arte y la cultura.\n• Problemas contemporáneos del arte y la estética."
+      }
+     ],
+     "temas": [
+      {
+       "codigo": "FIL2-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Génesis e historicidad de la estética",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Introducción a la estética: génesis, historicidad y vinculación con otras disciplinas.",
+       "aprendizajesLiteral": "1. Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.\n2. Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 331,
+         "texto": "Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U2-T01"
+        },
+        {
+         "codigo": "FIL2-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 332,
+         "texto": "Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U2-T01"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "genesis-e-historicidad-de-la-estetica",
+       "archivo": "materias/fil2/u2-01-genesis-e-historicidad-de-la-estetica.html"
+      },
+      {
+       "codigo": "FIL2-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Categorías estéticas",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Categorías estéticas en torno a lo artístico, lo cultural y lo natural.",
+       "aprendizajesLiteral": "1. Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.\n2. Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 331,
+         "texto": "Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U2-T02"
+        },
+        {
+         "codigo": "FIL2-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 332,
+         "texto": "Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U2-T02"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "categorias-esteticas",
+       "archivo": "materias/fil2/u2-02-categorias-esteticas.html"
+      },
+      {
+       "codigo": "FIL2-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "El arte y la obra de arte",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Concepciones sobre el arte y la obra de arte.",
+       "aprendizajesLiteral": "1. Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.\n2. Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 331,
+         "texto": "Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U2-T03"
+        },
+        {
+         "codigo": "FIL2-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 332,
+         "texto": "Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U2-T03"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "el-arte-y-la-obra-de-arte",
+       "archivo": "materias/fil2/u2-03-el-arte-y-la-obra-de-arte.html"
+      },
+      {
+       "codigo": "FIL2-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Experiencia estética y juicio estético",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Experiencia estética y juicio estético.",
+       "aprendizajesLiteral": "1. Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.\n2. Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 331,
+         "texto": "Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U2-T04"
+        },
+        {
+         "codigo": "FIL2-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 332,
+         "texto": "Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U2-T04"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "experiencia-estetica-y-juicio-estetico",
+       "archivo": "materias/fil2/u2-04-experiencia-estetica-y-juicio-estetico.html"
+      },
+      {
+       "codigo": "FIL2-U2-T05",
+       "numeracion": "2.5",
+       "titulo": "Dimensiones morales y políticas del arte",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Dimensiones morales y políticas del arte y la cultura.",
+       "aprendizajesLiteral": "1. Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.\n2. Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 331,
+         "texto": "Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U2-T05"
+        },
+        {
+         "codigo": "FIL2-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 332,
+         "texto": "Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U2-T05"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "dimensiones-morales-y-politicas-del-arte",
+       "archivo": "materias/fil2/u2-05-dimensiones-morales-y-politicas-del-arte.html"
+      },
+      {
+       "codigo": "FIL2-U2-T06",
+       "numeracion": "2.6",
+       "titulo": "Problemas contemporáneos del arte y la estética",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Problemas contemporáneos del arte y la estética.",
+       "aprendizajesLiteral": "1. Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.\n2. Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+       "aprendizajes": [
+        {
+         "codigo": "FIL2-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 331,
+         "texto": "Valora sensiblemente lo natural, lo artístico y lo cultural, mediante el conocimiento de conceptos y problemas de la estética.",
+         "numeroOficial": 1,
+         "tema": "FIL2-U2-T06"
+        },
+        {
+         "codigo": "FIL2-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 332,
+         "texto": "Elabora juicios estéticos a partir de la fundamentación de una postura crítica frente al ámbito sociocultural y artístico.",
+         "numeroOficial": 2,
+         "tema": "FIL2-U2-T06"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "problemas-contemporaneos-del-arte-y-la-estetica",
+       "archivo": "materias/fil2/u2-06-problemas-contemporaneos-del-arte-y-la-estetica.html"
+      }
+     ],
+     "introAprendizajes": "El alumnado:",
+     "numeroEnMateria": 2,
+     "numeroGlobal": 34,
+     "numeroTemas": 6,
+     "numeroAprendizajes": 2
+    }
+   ],
+   "orden": 10,
+   "numeroUnidades": 2,
+   "numeroAprendizajes": 4,
+   "carpeta": "fil2"
+  },
+  {
+   "codigo": "TSF1",
+   "slug": "temas-selectos-de-filosofia-i",
+   "nombre": "Temas Selectos de Filosofía I",
+   "subtitulo": "Teoría del conocimiento · Humanidades, ciencias y tecnología",
+   "semestre": "Quinto semestre",
+   "caracter": "Optativa",
+   "area": "Histórico-Social",
+   "unidades": [
+    {
+     "codigo": "TSF1-U1",
+     "numero": 1,
+     "titulo": "Teoría del conocimiento",
+     "horas": "32 hrs.",
+     "proposito": "Al finalizar la unidad, el alumnado:\nJustificará la diferencia entre los diversos tipos de conocimiento y su relación con los supuestos epistemológicos que la sostienen, por medio de la reflexión, el análisis y valoración de sus características y componentes para aplicarlos en la vida social e individual.",
+     "cartaDescriptiva": [
+      {
+       "fila": 0,
+       "aprendizaje": "El alumnado:\n1. Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.\n2. Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+       "tematica": "• Tipos de conocimiento.\n• Diferencia entre conocimiento, creencia y opinión.\n• Construcción de la verdad y la posverdad.\n• Fundamentación de los diversos tipos de conocimiento en las ciencias naturales y sociales."
+      }
+     ],
+     "temas": [
+      {
+       "codigo": "TSF1-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Tipos de conocimiento",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Tipos de conocimiento.",
+       "aprendizajesLiteral": "1. Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.\n2. Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF1-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 333,
+         "texto": "Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.",
+         "numeroOficial": 1,
+         "tema": "TSF1-U1-T01"
+        },
+        {
+         "codigo": "TSF1-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 334,
+         "texto": "Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+         "numeroOficial": 2,
+         "tema": "TSF1-U1-T01"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "tipos-de-conocimiento",
+       "archivo": "materias/tsf1/u1-01-tipos-de-conocimiento.html"
+      },
+      {
+       "codigo": "TSF1-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Conocimiento, creencia y opinión",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Diferencia entre conocimiento, creencia y opinión.",
+       "aprendizajesLiteral": "1. Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.\n2. Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF1-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 333,
+         "texto": "Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.",
+         "numeroOficial": 1,
+         "tema": "TSF1-U1-T02"
+        },
+        {
+         "codigo": "TSF1-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 334,
+         "texto": "Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+         "numeroOficial": 2,
+         "tema": "TSF1-U1-T02"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "conocimiento-creencia-y-opinion",
+       "archivo": "materias/tsf1/u1-02-conocimiento-creencia-y-opinion.html"
+      },
+      {
+       "codigo": "TSF1-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "La verdad y la posverdad",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Construcción de la verdad y la posverdad.",
+       "aprendizajesLiteral": "1. Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.\n2. Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF1-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 333,
+         "texto": "Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.",
+         "numeroOficial": 1,
+         "tema": "TSF1-U1-T03"
+        },
+        {
+         "codigo": "TSF1-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 334,
+         "texto": "Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+         "numeroOficial": 2,
+         "tema": "TSF1-U1-T03"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "la-verdad-y-la-posverdad",
+       "archivo": "materias/tsf1/u1-03-la-verdad-y-la-posverdad.html"
+      },
+      {
+       "codigo": "TSF1-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Fundamentación del conocimiento en las ciencias",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Fundamentación de los diversos tipos de conocimiento en las ciencias naturales y sociales.",
+       "aprendizajesLiteral": "1. Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.\n2. Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF1-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 333,
+         "texto": "Analiza las bases epistemológicas de los diversos tipos de conocimiento, su aplicación en los ámbitos personal y comunitario a través de la lectura de textos, análisis filosófico y el diálogo colaborativo.",
+         "numeroOficial": 1,
+         "tema": "TSF1-U1-T04"
+        },
+        {
+         "codigo": "TSF1-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 334,
+         "texto": "Aplica criterios de justificación de las creencias en la construcción del conocimiento a través del diálogo, la reflexión, escritura y lectura de textos filosóficos.",
+         "numeroOficial": 2,
+         "tema": "TSF1-U1-T04"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "fundamentacion-del-conocimiento-en-las-ciencias",
+       "archivo": "materias/tsf1/u1-04-fundamentacion-del-conocimiento-en-las-ciencias.html"
+      }
+     ],
+     "introAprendizajes": "El alumnado:",
+     "numeroEnMateria": 1,
+     "numeroGlobal": 35,
+     "numeroTemas": 4,
+     "numeroAprendizajes": 2
+    },
+    {
+     "codigo": "TSF1-U2",
+     "numero": 2,
+     "titulo": "Humanidades, ciencias y tecnología",
+     "horas": "32 hrs.",
+     "proposito": "Al finalizar la unidad, el alumnado:\nValorará filosóficamente la relación entre las humanidades y las ciencias, a partir de la discusión en torno a las posibilidades, límites, métodos y significado de las actividades científicas y tecnológicas, para darles sentido y participar en acciones que orienten, de forma ética, las alternativas de optimización de su entorno ecológico, social y cultural en lo individual y colectivo.",
+     "cartaDescriptiva": [
+      {
+       "fila": 0,
+       "aprendizaje": "El alumnado:\n1. Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida\n2. Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+       "tematica": "• Diferencia entre ciencia, tecnología y humanidades.\n• Fines, consecuencias y límites éticos de la racionalidad instrumental en la ciencia y la tecnología.\n• Controversias éticas en la aplicación y desarrollo de la ciencia y la tecnología en la actualidad.\n• Buenas prácticas para el desarrollo sostenible y la dignidad humana en el ámbito local y regional."
+      }
+     ],
+     "temas": [
+      {
+       "codigo": "TSF1-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Ciencia, tecnología y humanidades",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Diferencia entre ciencia, tecnología y humanidades.",
+       "aprendizajesLiteral": "1. Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida\n2. Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF1-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 335,
+         "texto": "Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida",
+         "numeroOficial": 1,
+         "tema": "TSF1-U2-T01"
+        },
+        {
+         "codigo": "TSF1-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 336,
+         "texto": "Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+         "numeroOficial": 2,
+         "tema": "TSF1-U2-T01"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "ciencia-tecnologia-y-humanidades",
+       "archivo": "materias/tsf1/u2-01-ciencia-tecnologia-y-humanidades.html"
+      },
+      {
+       "codigo": "TSF1-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Límites éticos de la racionalidad instrumental",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Fines, consecuencias y límites éticos de la racionalidad instrumental en la ciencia y la tecnología.",
+       "aprendizajesLiteral": "1. Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida\n2. Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF1-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 335,
+         "texto": "Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida",
+         "numeroOficial": 1,
+         "tema": "TSF1-U2-T02"
+        },
+        {
+         "codigo": "TSF1-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 336,
+         "texto": "Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+         "numeroOficial": 2,
+         "tema": "TSF1-U2-T02"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "limites-eticos-de-la-racionalidad-instrumental",
+       "archivo": "materias/tsf1/u2-02-limites-eticos-de-la-racionalidad-instrumental.html"
+      },
+      {
+       "codigo": "TSF1-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Controversias éticas de la ciencia y la tecnología",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Controversias éticas en la aplicación y desarrollo de la ciencia y la tecnología en la actualidad.",
+       "aprendizajesLiteral": "1. Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida\n2. Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF1-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 335,
+         "texto": "Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida",
+         "numeroOficial": 1,
+         "tema": "TSF1-U2-T03"
+        },
+        {
+         "codigo": "TSF1-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 336,
+         "texto": "Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+         "numeroOficial": 2,
+         "tema": "TSF1-U2-T03"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "controversias-eticas-de-la-ciencia-y-la-tecnologia",
+       "archivo": "materias/tsf1/u2-03-controversias-eticas-de-la-ciencia-y-la-tecnologia.html"
+      },
+      {
+       "codigo": "TSF1-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Buenas prácticas para el desarrollo sostenible",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Buenas prácticas para el desarrollo sostenible y la dignidad humana en el ámbito local y regional.",
+       "aprendizajesLiteral": "1. Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida\n2. Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF1-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 335,
+         "texto": "Problematiza y profundiza la relación entre ciencia, tecnología y humanidades, a través de la valoración de sus límites éticos, sus alcances y métodos para el bienestar humano y la calidad de vida",
+         "numeroOficial": 1,
+         "tema": "TSF1-U2-T04"
+        },
+        {
+         "codigo": "TSF1-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 336,
+         "texto": "Crítica, participa e influye, desde un punto de vista ético, en los usos de la ciencia y la tecnología vinculados con los entornos ecológicos, económicos, sociales y culturales a través del análisis, reflexión, propuesta o aplicación en entornos políticos y cotidianos.",
+         "numeroOficial": 2,
+         "tema": "TSF1-U2-T04"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "buenas-practicas-para-el-desarrollo-sostenible",
+       "archivo": "materias/tsf1/u2-04-buenas-practicas-para-el-desarrollo-sostenible.html"
+      }
+     ],
+     "introAprendizajes": "El alumnado:",
+     "numeroEnMateria": 2,
+     "numeroGlobal": 36,
+     "numeroTemas": 4,
+     "numeroAprendizajes": 2
+    }
+   ],
+   "orden": 11,
+   "numeroUnidades": 2,
+   "numeroAprendizajes": 4,
+   "carpeta": "tsf1"
+  },
+  {
+   "codigo": "TSF2",
+   "slug": "temas-selectos-de-filosofia-ii",
+   "nombre": "Temas Selectos de Filosofía II",
+   "subtitulo": "Filosofía política",
+   "semestre": "Sexto semestre",
+   "caracter": "Optativa",
+   "area": "Histórico-Social",
+   "unidades": [
+    {
+     "codigo": "TSF2-U1",
+     "numero": 1,
+     "titulo": "Filosofía política",
+     "horas": "32 hrs.",
+     "proposito": "Al finalizar la unidad, el alumnado:\nJustificará las diferencias entre ciencia política y filosofía política para identificar, explicar e interpretar los rasgos normativos y valorativos de la filosofía política, para entender la dimensión política en la que se desenvuelve el ser humano como individuo de una comunidad.",
+     "cartaDescriptiva": [
+      {
+       "fila": 0,
+       "aprendizaje": "El alumnado:\n1. Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.\n2. Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+       "tematica": "• Diferencia entre Ciencia y Filosofía política.\n• El ser humano como sujeto político.\n• Estado, Nación y ciudadanía.\n• Filosofía iberoamericana y movimientos sociales en la construcción de nuevas realidades sociales."
+      }
+     ],
+     "temas": [
+      {
+       "codigo": "TSF2-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Ciencia política y filosofía política",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Diferencia entre Ciencia y Filosofía política.",
+       "aprendizajesLiteral": "1. Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.\n2. Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF2-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 337,
+         "texto": "Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.",
+         "numeroOficial": 1,
+         "tema": "TSF2-U1-T01"
+        },
+        {
+         "codigo": "TSF2-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 338,
+         "texto": "Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+         "numeroOficial": 2,
+         "tema": "TSF2-U1-T01"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "ciencia-politica-y-filosofia-politica",
+       "archivo": "materias/tsf2/u1-01-ciencia-politica-y-filosofia-politica.html"
+      },
+      {
+       "codigo": "TSF2-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "El ser humano como sujeto político",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "El ser humano como sujeto político.",
+       "aprendizajesLiteral": "1. Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.\n2. Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF2-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 337,
+         "texto": "Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.",
+         "numeroOficial": 1,
+         "tema": "TSF2-U1-T02"
+        },
+        {
+         "codigo": "TSF2-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 338,
+         "texto": "Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+         "numeroOficial": 2,
+         "tema": "TSF2-U1-T02"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "el-ser-humano-como-sujeto-politico",
+       "archivo": "materias/tsf2/u1-02-el-ser-humano-como-sujeto-politico.html"
+      },
+      {
+       "codigo": "TSF2-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Estado, Nación y ciudadanía",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Estado, Nación y ciudadanía.",
+       "aprendizajesLiteral": "1. Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.\n2. Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF2-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 337,
+         "texto": "Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.",
+         "numeroOficial": 1,
+         "tema": "TSF2-U1-T03"
+        },
+        {
+         "codigo": "TSF2-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 338,
+         "texto": "Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+         "numeroOficial": 2,
+         "tema": "TSF2-U1-T03"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "estado-nacion-y-ciudadania",
+       "archivo": "materias/tsf2/u1-03-estado-nacion-y-ciudadania.html"
+      },
+      {
+       "codigo": "TSF2-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Filosofía iberoamericana y movimientos sociales",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Filosofía iberoamericana y movimientos sociales en la construcción de nuevas realidades sociales.",
+       "aprendizajesLiteral": "1. Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.\n2. Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF2-U1-A01",
+         "numero": 1,
+         "numeroMateria": 1,
+         "numeroGlobal": 337,
+         "texto": "Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.",
+         "numeroOficial": 1,
+         "tema": "TSF2-U1-T04"
+        },
+        {
+         "codigo": "TSF2-U1-A02",
+         "numero": 2,
+         "numeroMateria": 2,
+         "numeroGlobal": 338,
+         "texto": "Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+         "numeroOficial": 2,
+         "tema": "TSF2-U1-T04"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "filosofia-iberoamericana-y-movimientos-sociales",
+       "archivo": "materias/tsf2/u1-04-filosofia-iberoamericana-y-movimientos-sociales.html"
+      }
+     ],
+     "introAprendizajes": "El alumnado:",
+     "numeroEnMateria": 1,
+     "numeroGlobal": 37,
+     "numeroTemas": 4,
+     "numeroAprendizajes": 2
+    },
+    {
+     "codigo": "TSF2-U2",
+     "numero": 2,
+     "titulo": "Repercusiones de la filosofía política en el mundo actual",
+     "horas": "32 hrs.",
+     "proposito": "Al finalizar la unidad, el alumnado:\nValorará la importancia de la construcción ciudadana a través de la reflexión, análisis y argumentación de la política actual y de la convivencia en la diversidad cultural, con la finalidad de lograr una mejor forma de vida en comunidad.",
+     "cartaDescriptiva": [
+      {
+       "fila": 0,
+       "aprendizaje": "El alumnado:\n1. Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.\n2. Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+       "tematica": "• Poder, biopolítica, necropolítica y geopolítica.\n• Democracia y gobernanza.\n• Valores de la democracia y cultura de la paz.\n• Género y política."
+      }
+     ],
+     "temas": [
+      {
+       "codigo": "TSF2-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Poder, biopolítica, necropolítica y geopolítica",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Poder, biopolítica, necropolítica y geopolítica.",
+       "aprendizajesLiteral": "1. Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.\n2. Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF2-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 339,
+         "texto": "Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.",
+         "numeroOficial": 1,
+         "tema": "TSF2-U2-T01"
+        },
+        {
+         "codigo": "TSF2-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 340,
+         "texto": "Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+         "numeroOficial": 2,
+         "tema": "TSF2-U2-T01"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "poder-biopolitica-necropolitica-y-geopolitica",
+       "archivo": "materias/tsf2/u2-01-poder-biopolitica-necropolitica-y-geopolitica.html"
+      },
+      {
+       "codigo": "TSF2-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Democracia y gobernanza",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Democracia y gobernanza.",
+       "aprendizajesLiteral": "1. Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.\n2. Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF2-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 339,
+         "texto": "Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.",
+         "numeroOficial": 1,
+         "tema": "TSF2-U2-T02"
+        },
+        {
+         "codigo": "TSF2-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 340,
+         "texto": "Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+         "numeroOficial": 2,
+         "tema": "TSF2-U2-T02"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "democracia-y-gobernanza",
+       "archivo": "materias/tsf2/u2-02-democracia-y-gobernanza.html"
+      },
+      {
+       "codigo": "TSF2-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Valores de la democracia y cultura de la paz",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Valores de la democracia y cultura de la paz.",
+       "aprendizajesLiteral": "1. Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.\n2. Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF2-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 339,
+         "texto": "Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.",
+         "numeroOficial": 1,
+         "tema": "TSF2-U2-T03"
+        },
+        {
+         "codigo": "TSF2-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 340,
+         "texto": "Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+         "numeroOficial": 2,
+         "tema": "TSF2-U2-T03"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "valores-de-la-democracia-y-cultura-de-la-paz",
+       "archivo": "materias/tsf2/u2-03-valores-de-la-democracia-y-cultura-de-la-paz.html"
+      },
+      {
+       "codigo": "TSF2-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Género y política",
+       "bloque": null,
+       "filas": [
+        0
+       ],
+       "tematicaLiteral": "Género y política.",
+       "aprendizajesLiteral": "1. Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.\n2. Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+       "aprendizajes": [
+        {
+         "codigo": "TSF2-U2-A01",
+         "numero": 1,
+         "numeroMateria": 3,
+         "numeroGlobal": 339,
+         "texto": "Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.",
+         "numeroOficial": 1,
+         "tema": "TSF2-U2-T04"
+        },
+        {
+         "codigo": "TSF2-U2-A02",
+         "numero": 2,
+         "numeroMateria": 4,
+         "numeroGlobal": 340,
+         "texto": "Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+         "numeroOficial": 2,
+         "tema": "TSF2-U2-T04"
+        }
+       ],
+       "tituloDerivado": true,
+       "slug": "genero-y-politica",
+       "archivo": "materias/tsf2/u2-04-genero-y-politica.html"
+      }
+     ],
+     "introAprendizajes": "El alumnado:",
+     "numeroEnMateria": 2,
+     "numeroGlobal": 38,
+     "numeroTemas": 4,
+     "numeroAprendizajes": 2
+    }
+   ],
+   "orden": 12,
+   "numeroUnidades": 2,
+   "numeroAprendizajes": 4,
+   "carpeta": "tsf2"
   }
  ],
  "notas": [
@@ -8173,7 +9727,8 @@
   "Matemáticas I–IV revisadas contra el PDF oficial «Matemáticas I a IV» (ago. 2024): se transcribieron fórmulas ausentes (tematicaLiteral lineal + tematicaLatex para KaTeX), se quitaron los pies «Programa, p. N» (no son texto del programa) y se añadió Mat III U5. En Mat I U2 filas 2, 7 y 8 la celda de estrategias del PDF está combinada (vacía en esa fila).",
   "Estadística I y II reconstruidas desde el PDF oficial «Estadística y Probabilidad I y II» (ed. 2024); sustituye la «Propuesta» de ajuste en EST1 U1–U2. Los aprendizajes del PDF ya vienen numerados por unidad (numeroOficial). Estrategias sugeridas de Estadística NO incluidas (el PDF mezcla figuras y gráficas en esa columna; transcribir aparte si se requieren).",
   "Cibernética I y II reconstruidas desde el PDF oficial «Cibernética y Computación I y II» (ed. 2024), con estrategias; incluye erratas del original.",
-  "Numeración de aprendizajes completa para las 8 asignaturas: numero (unidad), numeroMateria (asignatura), numeroGlobal (programa, en el orden MAT1-4, EST1-2, CIB1-2)."
+  "Numeración de aprendizajes completa para las 8 asignaturas: numero (unidad), numeroMateria (asignatura), numeroGlobal (programa, en el orden MAT1-4, EST1-2, CIB1-2).",
+  "Filosofía I-II y Temas Selectos de Filosofía I-II (Área Histórico-Social) transcritas del PDF oficial (ed. 2024, primera edición julio de 2024) el 2026-12-22. Cada unidad tiene dos aprendizajes en una sola celda que abarca todas sus temáticas, por eso cada temática lleva los dos. El «titulo» de cada temática es etiqueta editorial corta; la temática literal va en tematicaLiteral. Se conserva la errata del original «Crítica, participa e influye» (TSF1 U2, aprendizaje 2). Estrategias sugeridas no incluidas (en Temas Selectos son enlaces a Google Docs)."
  ],
- "numeroTotalAprendizajes": 324
+ "numeroTotalAprendizajes": 340
 }

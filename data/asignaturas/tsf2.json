@@ -1,0 +1,334 @@
+{
+ "proyecto": "0056 Pagina Web CCH",
+ "programa": "Programas de Estudio 2024 (Primera edición, julio de 2024)",
+ "escuela": "ENCCH-UNAM, Plantel Oriente",
+ "autor": "Pedro Ernesto Nequiz Medina (NEQUIZ)",
+ "nomenclatura": "Código interno ASIG-U{unidad}-T{tema:02d} (uso interno: JSON, data-*; nunca visible al alumnado). Numeración visible {unidad}.{consecutivo}. Tema = renglón de la carta con temática; filas sin temática se anexan a la temática previa; encabezados de bloque (Mat IV) agrupan temas. Cada aprendizaje individual (una frase o viñeta de la columna «Aprendizajes») lleva código ASIG-U{n}-A{nn} y los campos numero (en la unidad), numeroMateria (en la asignatura) y numeroGlobal (en el programa, orden MAT1-4, EST1-2, CIB1-2). Cada unidad lleva numeroEnMateria y numeroGlobal; cada asignatura lleva orden. «El alumnado:» no es aprendizaje.",
+ "codigo": "TSF2",
+ "slug": "temas-selectos-de-filosofia-ii",
+ "nombre": "Temas Selectos de Filosofía II",
+ "subtitulo": "Filosofía política",
+ "semestre": "Sexto semestre",
+ "caracter": "Optativa",
+ "area": "Histórico-Social",
+ "unidades": [
+  {
+   "codigo": "TSF2-U1",
+   "numero": 1,
+   "titulo": "Filosofía política",
+   "horas": "32 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nJustificará las diferencias entre ciencia política y filosofía política para identificar, explicar e interpretar los rasgos normativos y valorativos de la filosofía política, para entender la dimensión política en la que se desenvuelve el ser humano como individuo de una comunidad.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\n1. Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.\n2. Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+     "tematica": "• Diferencia entre Ciencia y Filosofía política.\n• El ser humano como sujeto político.\n• Estado, Nación y ciudadanía.\n• Filosofía iberoamericana y movimientos sociales en la construcción de nuevas realidades sociales."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "TSF2-U1-T01",
+     "numeracion": "1.1",
+     "titulo": "Ciencia política y filosofía política",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Diferencia entre Ciencia y Filosofía política.",
+     "aprendizajesLiteral": "1. Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.\n2. Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF2-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 337,
+       "texto": "Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.",
+       "numeroOficial": 1,
+       "tema": "TSF2-U1-T01"
+      },
+      {
+       "codigo": "TSF2-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 338,
+       "texto": "Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+       "numeroOficial": 2,
+       "tema": "TSF2-U1-T01"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "ciencia-politica-y-filosofia-politica",
+     "archivo": "materias/tsf2/u1-01-ciencia-politica-y-filosofia-politica.html"
+    },
+    {
+     "codigo": "TSF2-U1-T02",
+     "numeracion": "1.2",
+     "titulo": "El ser humano como sujeto político",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "El ser humano como sujeto político.",
+     "aprendizajesLiteral": "1. Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.\n2. Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF2-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 337,
+       "texto": "Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.",
+       "numeroOficial": 1,
+       "tema": "TSF2-U1-T02"
+      },
+      {
+       "codigo": "TSF2-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 338,
+       "texto": "Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+       "numeroOficial": 2,
+       "tema": "TSF2-U1-T02"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "el-ser-humano-como-sujeto-politico",
+     "archivo": "materias/tsf2/u1-02-el-ser-humano-como-sujeto-politico.html"
+    },
+    {
+     "codigo": "TSF2-U1-T03",
+     "numeracion": "1.3",
+     "titulo": "Estado, Nación y ciudadanía",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Estado, Nación y ciudadanía.",
+     "aprendizajesLiteral": "1. Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.\n2. Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF2-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 337,
+       "texto": "Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.",
+       "numeroOficial": 1,
+       "tema": "TSF2-U1-T03"
+      },
+      {
+       "codigo": "TSF2-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 338,
+       "texto": "Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+       "numeroOficial": 2,
+       "tema": "TSF2-U1-T03"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "estado-nacion-y-ciudadania",
+     "archivo": "materias/tsf2/u1-03-estado-nacion-y-ciudadania.html"
+    },
+    {
+     "codigo": "TSF2-U1-T04",
+     "numeracion": "1.4",
+     "titulo": "Filosofía iberoamericana y movimientos sociales",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Filosofía iberoamericana y movimientos sociales en la construcción de nuevas realidades sociales.",
+     "aprendizajesLiteral": "1. Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.\n2. Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF2-U1-A01",
+       "numero": 1,
+       "numeroMateria": 1,
+       "numeroGlobal": 337,
+       "texto": "Explica las características de la filosofía política, de la ciencia política y de la dimensión política del ser humano a través de la exposición de textos, escenarios y situaciones cotidianas propias de la filosofía política occidental y/o iberoamericana.",
+       "numeroOficial": 1,
+       "tema": "TSF2-U1-T04"
+      },
+      {
+       "codigo": "TSF2-U1-A02",
+       "numero": 2,
+       "numeroMateria": 2,
+       "numeroGlobal": 338,
+       "texto": "Participa activamente en la construcción de su realidad social, de su vida en comunidad y su práctica ciudadana mediante el diálogo y la aplicación de valores morales que favorecen la construcción de una cultura de la paz.",
+       "numeroOficial": 2,
+       "tema": "TSF2-U1-T04"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "filosofia-iberoamericana-y-movimientos-sociales",
+     "archivo": "materias/tsf2/u1-04-filosofia-iberoamericana-y-movimientos-sociales.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 1,
+   "numeroGlobal": 37,
+   "numeroTemas": 4,
+   "numeroAprendizajes": 2
+  },
+  {
+   "codigo": "TSF2-U2",
+   "numero": 2,
+   "titulo": "Repercusiones de la filosofía política en el mundo actual",
+   "horas": "32 hrs.",
+   "proposito": "Al finalizar la unidad, el alumnado:\nValorará la importancia de la construcción ciudadana a través de la reflexión, análisis y argumentación de la política actual y de la convivencia en la diversidad cultural, con la finalidad de lograr una mejor forma de vida en comunidad.",
+   "cartaDescriptiva": [
+    {
+     "fila": 0,
+     "aprendizaje": "El alumnado:\n1. Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.\n2. Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+     "tematica": "• Poder, biopolítica, necropolítica y geopolítica.\n• Democracia y gobernanza.\n• Valores de la democracia y cultura de la paz.\n• Género y política."
+    }
+   ],
+   "temas": [
+    {
+     "codigo": "TSF2-U2-T01",
+     "numeracion": "2.1",
+     "titulo": "Poder, biopolítica, necropolítica y geopolítica",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Poder, biopolítica, necropolítica y geopolítica.",
+     "aprendizajesLiteral": "1. Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.\n2. Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF2-U2-A01",
+       "numero": 1,
+       "numeroMateria": 3,
+       "numeroGlobal": 339,
+       "texto": "Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.",
+       "numeroOficial": 1,
+       "tema": "TSF2-U2-T01"
+      },
+      {
+       "codigo": "TSF2-U2-A02",
+       "numero": 2,
+       "numeroMateria": 4,
+       "numeroGlobal": 340,
+       "texto": "Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+       "numeroOficial": 2,
+       "tema": "TSF2-U2-T01"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "poder-biopolitica-necropolitica-y-geopolitica",
+     "archivo": "materias/tsf2/u2-01-poder-biopolitica-necropolitica-y-geopolitica.html"
+    },
+    {
+     "codigo": "TSF2-U2-T02",
+     "numeracion": "2.2",
+     "titulo": "Democracia y gobernanza",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Democracia y gobernanza.",
+     "aprendizajesLiteral": "1. Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.\n2. Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF2-U2-A01",
+       "numero": 1,
+       "numeroMateria": 3,
+       "numeroGlobal": 339,
+       "texto": "Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.",
+       "numeroOficial": 1,
+       "tema": "TSF2-U2-T02"
+      },
+      {
+       "codigo": "TSF2-U2-A02",
+       "numero": 2,
+       "numeroMateria": 4,
+       "numeroGlobal": 340,
+       "texto": "Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+       "numeroOficial": 2,
+       "tema": "TSF2-U2-T02"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "democracia-y-gobernanza",
+     "archivo": "materias/tsf2/u2-02-democracia-y-gobernanza.html"
+    },
+    {
+     "codigo": "TSF2-U2-T03",
+     "numeracion": "2.3",
+     "titulo": "Valores de la democracia y cultura de la paz",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Valores de la democracia y cultura de la paz.",
+     "aprendizajesLiteral": "1. Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.\n2. Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF2-U2-A01",
+       "numero": 1,
+       "numeroMateria": 3,
+       "numeroGlobal": 339,
+       "texto": "Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.",
+       "numeroOficial": 1,
+       "tema": "TSF2-U2-T03"
+      },
+      {
+       "codigo": "TSF2-U2-A02",
+       "numero": 2,
+       "numeroMateria": 4,
+       "numeroGlobal": 340,
+       "texto": "Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+       "numeroOficial": 2,
+       "tema": "TSF2-U2-T03"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "valores-de-la-democracia-y-cultura-de-la-paz",
+     "archivo": "materias/tsf2/u2-03-valores-de-la-democracia-y-cultura-de-la-paz.html"
+    },
+    {
+     "codigo": "TSF2-U2-T04",
+     "numeracion": "2.4",
+     "titulo": "Género y política",
+     "bloque": null,
+     "filas": [
+      0
+     ],
+     "tematicaLiteral": "Género y política.",
+     "aprendizajesLiteral": "1. Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.\n2. Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+     "aprendizajes": [
+      {
+       "codigo": "TSF2-U2-A01",
+       "numero": 1,
+       "numeroMateria": 3,
+       "numeroGlobal": 339,
+       "texto": "Analiza y argumenta las condiciones políticas e ideológicas, entre otras, para la construcción de la ciudadanía hacia y desde una cultura de la paz como una alternativa contra la violencia generalizada actual.",
+       "numeroOficial": 1,
+       "tema": "TSF2-U2-T04"
+      },
+      {
+       "codigo": "TSF2-U2-A02",
+       "numero": 2,
+       "numeroMateria": 4,
+       "numeroGlobal": 340,
+       "texto": "Practica los valores de la democracia para una participación crítica y responsable en su contexto local, regional y global a través de la reflexión, el análisis y la discusión de proyectos de carácter político, comunitario y de expresión de la ciudadanía presentes en su vida cotidiana.",
+       "numeroOficial": 2,
+       "tema": "TSF2-U2-T04"
+      }
+     ],
+     "tituloDerivado": true,
+     "slug": "genero-y-politica",
+     "archivo": "materias/tsf2/u2-04-genero-y-politica.html"
+    }
+   ],
+   "introAprendizajes": "El alumnado:",
+   "numeroEnMateria": 2,
+   "numeroGlobal": 38,
+   "numeroTemas": 4,
+   "numeroAprendizajes": 2
+  }
+ ],
+ "orden": 12,
+ "numeroUnidades": 2,
+ "numeroAprendizajes": 4,
+ "carpeta": "tsf2"
+}

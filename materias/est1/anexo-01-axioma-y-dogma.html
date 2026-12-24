@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.1 Axioma y dogma: el axioma de Kolmogorov · Estadística y Probabilidad I · NEQUIZ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/est-aula.css?v=c801270f" rel="stylesheet">
+  <link href="../../css/est/probabilidad.css?v=0b7d3972" rel="stylesheet">
+  <link href="../../css/est/extras.css?v=20261222b" rel="stylesheet">
+  <link href="../../css/est/anexos.css?v=0e55f1e2" rel="stylesheet">
+  <link href="../../css/est/axioma.css?v=1" rel="stylesheet">
+</head>
+<body class="est-aula" data-base="../../" data-codigo="EST1-AX01">
+  <div id="site-header"></div>
+  <main id="contenido" class="anx">
+    <header class="hero-header text-center mb-0"><span class="sym" style="left:6%;top:18%;font-size:3.6rem">Ω</span><span class="sym" style="left:20%;bottom:6%;font-size:3rem;animation-delay:1s">P(Ω) = 1</span><span class="sym" style="right:8%;top:14%;font-size:3.6rem;animation-delay:2s">🐎</span><span class="sym" style="right:22%;bottom:8%;font-size:3rem;animation-delay:3s">6p + 3p + p</span><div class="container">
+      <div class="est-unidad">Anexo complementario · Estadística y Probabilidad I</div>
+      <h1 class="display-5 fw-bold"><i class="bi bi-bricks text-info me-2" aria-hidden="true"></i>A.1 Axioma y dogma</h1>
+      <p class="lead mb-1">El axioma de Kolmogorov · el espacio muestral vale 1 · la carrera de tres caballos</p>
+      <p class="mb-3 text-light opacity-75">Un ejercicio de abstracción: de las palabras a las ecuaciones</p>
+      <div class="hero-btns d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-info rounded-pill px-4 fw-semibold mb-1" href="#x1"><i class="bi bi-play-fill me-1"></i>Empezar</a><a class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" href="#x4"><i class="bi bi-flag-fill me-1"></i>La carrera</a><a class="btn btn-light rounded-pill px-4 fw-semibold mb-1" href="#x5"><i class="bi bi-pencil-square me-1"></i>Prueba tú</a></div>
+    </div></header>
+
+    <div class="ctl" id="ctl"><div class="container"><nav class="sec-nav" id="sec-nav" aria-label="Secciones de este anexo"></nav></div></div>
+
+    <div class="container mt-4 mb-5" id="content">
+      <div class="anx-por"><b>¿Por qué este anexo?</b> Es un apoyo para las temáticas <a href="u3-02-enfoques-de-la-probabilidad.html">3.2 Enfoques de la probabilidad</a> y <a href="u3-03-calculo-de-la-probabilidad-de-eventos-simples-y-compuestos.html">3.3 Cálculo de la probabilidad de eventos simples y compuestos</a>. El enfoque <b>axiomático</b> no dice <i>cómo medir</i> una probabilidad: dice qué reglas debe cumplir <i>cualquier</i> probabilidad. Con una sola de ellas, <span data-tex="P(\Omega)=1"></span>, se resuelve un problema que parece no tener datos suficientes.</div>
+
+      <!-- 1 · Axioma y dogma -->
+      <section class="sec" id="x1" data-s="Axioma y dogma"><div class="sec-h"><span class="num">1</span><h2>Axioma y dogma: dos formas de aceptar algo sin demostrarlo</h2></div>
+        <div class="row g-3">
+          <div class="col-lg-6"><div class="anx-card ax-card ax-card--ax"><h3><i class="bi bi-bricks me-1" aria-hidden="true"></i>Axioma</h3>
+            <p class="mb-1">Enunciado que se <b>acepta sin demostración</b> como <b>punto de partida</b> de una teoría. A partir de los axiomas se <b>demuestran</b> todos los demás resultados (teoremas).</p>
+            <p class="small mb-0">Se elige porque es sencillo, no se contradice con los otros axiomas y lo que se deduce de él sirve para describir la realidad. <b>Se puede revisar:</b> si se cambia un axioma, se obtiene <i>otra</i> teoría (al cambiar el quinto postulado de Euclides nacieron las geometrías no euclidianas).</p></div></div>
+          <div class="col-lg-6"><div class="anx-card ax-card ax-card--dg"><h3><i class="bi bi-lock-fill me-1" aria-hidden="true"></i>Dogma</h3>
+            <p class="mb-1">Afirmación que se presenta como <b>verdad indiscutible</b> y se acepta <b>por autoridad</b> (de una persona, un grupo o una tradición), no porque se pueda comprobar.</p>
+            <p class="small mb-0">No se propone como hipótesis de trabajo: <b>no se admite revisarla</b> y quien la cuestiona «está equivocado». En ciencia y en matemáticas, en cambio, todo resultado se justifica a partir de axiomas explícitos y de reglas de la lógica.</p></div></div>
+        </div>
+        <h3 class="h6 fw-bold mt-3">Comparativa</h3>
+        <div class="anx-tw"><table class="anx-tabla ax-comp">
+          <thead><tr><th scope="col">Pregunta</th><th scope="col">Axioma</th><th scope="col">Dogma</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">¿Se demuestra?</th><td>No: es el punto de partida.</td><td>No: se acepta por autoridad.</td></tr>
+            <tr><th scope="row">¿Por qué se acepta?</th><td>Porque es útil, sencillo y coherente con los demás axiomas.</td><td>Porque lo afirma una autoridad.</td></tr>
+            <tr><th scope="row">¿Se puede cambiar?</th><td>Sí; al cambiarlo se obtiene otra teoría.</td><td>No se admite cambiarlo.</td></tr>
+            <tr><th scope="row">¿Qué se hace con él?</th><td>Se <b>deducen</b> teoremas con lógica.</td><td>Se <b>obedece</b> o se cree.</td></tr>
+            <tr><th scope="row">Ejemplo</th><td><span data-tex="P(\Omega)=1"></span> (Kolmogorov, 1933)</td><td>«Es así porque siempre se ha dicho así».</td></tr>
+          </tbody></table></div>
+        <h3 class="h6 fw-bold mt-3">Prueba tú: ¿axioma o dogma?</h3>
+        <div class="anx-quiz" id="ax-quiz"></div>
+      </section>
+
+      <!-- 2 · Kolmogorov -->
+      <section class="sec" id="x2" data-s="Kolmogorov"><div class="sec-h"><span class="num">2</span><h2>Los axiomas de Kolmogorov</h2></div>
+        <p>En 1933 el matemático ruso <b>Andréi N. Kolmogórov</b> publicó <i>Grundbegriffe der Wahrscheinlichkeitsrechnung</i> («Fundamentos de la teoría de la probabilidad»), donde construyó toda la probabilidad a partir de tres axiomas. Si <span data-tex="\Omega"></span> es el espacio muestral (todos los resultados posibles) y <span data-tex="E"></span> es cualquier evento:</p>
+        <div class="ax-axs">
+          <div class="ax-a"><span class="ax-a__n">Axioma 1</span><div data-tex="P(E)\ge 0" data-blk></div><p>Ninguna probabilidad es negativa.</p></div>
+          <div class="ax-a ax-a--key"><span class="ax-a__n">Axioma 2 · el de este anexo</span><div data-tex="P(\Omega)=1" data-blk></div><p>Es <b>seguro</b> que ocurre alguno de los resultados del espacio muestral: el espacio completo vale 1.</p></div>
+          <div class="ax-a"><span class="ax-a__n">Axioma 3</span><div data-tex="\begin{gathered}E_1\cap E_2=\varnothing\\ \Downarrow\\ P(E_1\cup E_2)=P(E_1)+P(E_2)\end{gathered}" data-blk></div><p>Si dos eventos son <b>mutuamente excluyentes</b> (no pueden ocurrir a la vez), la probabilidad de que ocurra uno u otro es la suma. Kolmogorov lo enunció para una sucesión infinita de eventos excluyentes; aquí basta con dos o tres.</p></div>
+        </div>
+        <div class="anx-tip small"><b>Lo que se deduce</b> (ya son teoremas, no axiomas): <span data-tex="0\le P(E)\le 1"></span>, la regla del complemento <span data-tex="P(E^{c})=1-P(E)"></span> y que el evento imposible vale cero, <span data-tex="P(\varnothing)=0"></span>. Ninguno se acepta «porque sí»: todos se demuestran con los tres axiomas.</div>
+      </section>
+
+      <!-- 3 · La hoja -->
+      <section class="sec" id="x3" data-s="La hoja Ω = 1"><div class="sec-h"><span class="num">3</span><h2>Una hoja entera: el espacio muestral vale 1</h2></div>
+        <p>Imagina el espacio muestral como <b>una hoja completa</b>: toda la hoja vale 1. Si la cortas en pedazos iguales y los repartes entre los eventos, al juntar los montones <b>siempre</b> vuelves a tener la hoja entera. Eso es el axioma 2 junto con el 3. Avanza paso a paso; la hoja corresponde a la carrera de la sección 4 (<span class="ax-A">A</span>, <span class="ax-B">B</span> y <span class="ax-C">C</span>).</p>
+        <div id="hj-fig"></div>
+        <div id="hj-pasos"></div>
+      </section>
+
+      <!-- 4 · Caballos -->
+      <section class="sec" id="x4" data-s="La carrera"><div class="sec-h"><span class="num">4</span><h2>Ejemplo: la carrera de tres caballos</h2></div>
+        <div class="ax-enun" id="cb-enun"></div>
+        <p class="small text-secondary mb-2">El desarrollo no se brinca ningún paso, aunque el proceso se repita en cada evento. Cada caballo tiene un color fijo: <span class="ax-A">A azul</span>, <span class="ax-B">B verde</span> y <span class="ax-C">C violeta</span>; el <span class="ax-R">rojo</span> se usa solo para los resultados.</p>
+        <div class="anx-pasos" id="cb-ctl"><button type="button" class="anx-btn anx-btn--p" data-p="sig"><i class="bi bi-skip-forward-fill me-1" aria-hidden="true"></i>Siguiente paso</button><button type="button" class="anx-btn" data-p="todo"><i class="bi bi-list-check me-1" aria-hidden="true"></i>Mostrar todo</button><button type="button" class="anx-btn" data-p="rei"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reiniciar</button><span class="cnt" aria-live="polite"></span></div>
+        <ol class="ax-steps" id="cb-steps" aria-live="polite"></ol>
+      </section>
+
+      <!-- 5 · Prueba tú -->
+      <section class="sec" id="x5" data-s="Prueba tú"><div class="sec-h"><span class="num">5</span><h2>Prueba tú: otra carrera</h2></div>
+        <p>Cambia las razones entre los caballos. Calcula las probabilidades en tu cuaderno y escríbelas como fracción (<code>2/7</code>) o como decimal (<code>0.286</code>).</p>
+        <div class="anx-ctl">
+          <label for="pt-m">A tiene <select id="pt-m"><option value="2">el doble</option><option value="3">el triple</option><option value="4">el cuádruple</option></select> de probabilidad que B</label>
+          <label for="pt-n">y B <select id="pt-n"><option value="2">el doble</option><option value="3" selected>el triple</option><option value="4">el cuádruple</option></select> que C.</label>
+          <button type="button" class="anx-btn" id="pt-azar"><i class="bi bi-shuffle me-1" aria-hidden="true"></i>Al azar</button>
+        </div>
+        <div class="ax-enun" id="pt-enun"></div>
+        <div class="ax-fill" id="pt-fill"></div>
+        <div class="anx-pasos"><button type="button" class="anx-btn anx-btn--p" id="pt-ok"><i class="bi bi-check2-circle me-1" aria-hidden="true"></i>Comprobar</button><button type="button" class="anx-btn" id="pt-sol"><i class="bi bi-eye me-1" aria-hidden="true"></i>Ver solución paso a paso</button><button type="button" class="anx-btn" id="pt-rei"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Borrar</button></div>
+        <p class="anx-msg" id="pt-fb" aria-live="polite"></p>
+        <div id="pt-hoja"></div>
+        <ol class="ax-steps" id="pt-steps" hidden></ol>
+      </section>
+    </div>
+  <div class="container"><section class="est-fuentes" id="fuentes" aria-labelledby="fuentes-t"><h2 id="fuentes-t"><i class="bi bi-bookmarks-fill text-warning me-2"></i>Fuentes</h2><ol>
+    <li>Escuela Nacional Colegio de Ciencias y Humanidades (2024). <i>Programa de Estudio de Estadística y Probabilidad I y II</i>. UNAM.</li>
+    <li>Kolmogórov, A. N. (1933). <i>Grundbegriffe der Wahrscheinlichkeitsrechnung</i>. Springer. Traducción al inglés: <i>Foundations of the Theory of Probability</i> (1950). Chelsea.</li>
+    <li>Walpole, R. E., Myers, R. H., Myers, S. L. y Ye, K. (2012). <i>Probabilidad y estadística para ingeniería y ciencias</i> (9.ª ed.). Pearson. Capítulo 2: probabilidad y reglas aditivas.</li>
+  </ol></section></div>
+  <button class="to-top" id="to-top" aria-label="Subir"><i class="bi bi-arrow-up"></i></button>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/model/data.js"></script>
+  <script src="../../js/views/header.js"></script>
+  <script src="../../js/views/footer.js"></script>
+  <script src="../../js/views/util.js"></script>
+  <script src="../../js/views/asignatura-view.js"></script>
+  <script src="../../js/views/tema-view.js"></script>
+  <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/est/axioma.js?v=1"></script>
+</body>
+</html>

@@ -85,6 +85,35 @@
           secs.forEach(function (s) { io.observe(s); });
         }
       }
+      /* REGLA (verificación 103): «Actividades y autoevaluación» empieza plegada; solo se ve el título.
+         Se abre con su botón, con el enlace de la barra de secciones o al llegar con #ejercicios (o un ancla interna). */
+      var ej = document.getElementById('ejercicios');
+      var ejTit = ej && ej.querySelector('.leccion__tit'), ejCuerpo = ej && ej.querySelector('.leccion__body');
+      if (ejTit && ejCuerpo && !ej.classList.contains('plegable')) {
+        var ejNota = ej.querySelector('.leccion__head small'), bt = document.createElement('button');
+        ej.classList.add('plegable');
+        if (!ejCuerpo.id) ejCuerpo.id = 'ejercicios-cuerpo';
+        bt.type = 'button'; bt.className = 'plegable__btn'; bt.setAttribute('aria-controls', ejCuerpo.id);
+        while (ejTit.firstChild) bt.appendChild(ejTit.firstChild);
+        bt.insertAdjacentHTML('beforeend', '<span class="plegable__ico" aria-hidden="true"></span><span class="visually-hidden plegable__est"></span>');
+        ejTit.appendChild(bt);
+        var poner = function (ab) {
+          bt.setAttribute('aria-expanded', ab ? 'true' : 'false');
+          bt.querySelector('.plegable__est').textContent = ab ? '' : ' (plegado: pulsa para desplegar)';
+          ejCuerpo.hidden = !ab; if (ejNota) ejNota.hidden = !ab; ej.classList.toggle('abierta', ab);
+          /* los laboratorios que miden su ancho se redibujan al hacerse visibles */
+          if (ab) setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 30);
+        };
+        poner(false);
+        bt.addEventListener('click', function () { poner(bt.getAttribute('aria-expanded') !== 'true'); });
+        var porHash = function (ini) {
+          var h = location.hash.slice(1), dest = null;
+          try { dest = h && document.getElementById(decodeURIComponent(h)); } catch (e) { dest = null; }
+          if (dest && (dest === ej || ejCuerpo.contains(dest))) { poner(true); if (ini === true || dest !== ej) setTimeout(function () { dest.scrollIntoView({ block: 'start', behavior: ini === true ? 'instant' : 'smooth' }); }, 350); }
+        };
+        window.addEventListener('hashchange', porHash); porHash(true);
+        document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href="#ejercicios"]')) poner(true); });
+      }
       var rv = document.querySelectorAll('.revela');
       if (reduce || !('IntersectionObserver' in window)) return;
       /* solo se ocultan si este código corre: sin JS el contenido queda visible */

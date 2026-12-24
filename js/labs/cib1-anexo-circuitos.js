@@ -601,7 +601,7 @@
     ];
     function renderSymbols() {
       $('#symbols').innerHTML = SYMBOLS.map(s => `<div class="col-6 col-md-3"><div class="symbol-card" tabindex="0" data-bs-toggle="popover" data-bs-trigger="hover focus" data-bs-placement="top" data-bs-title="${s.n}" data-bs-content="${s.d}">
-        <svg viewBox="0 0 80 50" style="width:100%;max-width:110px;height:56px">${s.svg}</svg><div class="small fw-semibold mt-1">${s.n}</div></div></div>`).join('');
+        <svg viewBox="0 0 80 50" style="width:100%;max-width:110px;height:56px" aria-hidden="true">${s.svg}</svg><div class="small fw-semibold mt-1">${s.n}</div></div></div>`).join('');
     }
 
     /* ================== 9. QUIZ ================== */
@@ -678,6 +678,7 @@
 
       // 4. Ohm
       $('#ohm-tri').addEventListener('click', e => { const z = e.target.closest('.tri-zone'); if (z) { ohm.target = z.dataset.v; renderOhmInputs(); } });
+      $('#ohm-tri').addEventListener('keydown', e => { const z = e.target.closest('.tri-zone'); if (z && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); ohm.target = z.dataset.v; renderOhmInputs(); } });
       $$('.btn-target').forEach(b => b.addEventListener('click', () => { ohm.target = b.dataset.t; renderOhmInputs(); }));
       $('#ohm-inputs').addEventListener('input', e => {
         const k = e.target.dataset.ov, u = e.target.dataset.ou;

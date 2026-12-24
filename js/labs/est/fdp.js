@@ -354,7 +354,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         opts: uno([[1, F(2, 7), BLU], [3, F(4, 7), ORG], [5, F(1, 7), PUR]]),
         xf: nX,
         exp: 'La FDP tiene <b>tres valores</b>: f(1) = k, f(3) = 2k y f(5) = 0.5k. Como las probabilidades suman 1: $k+2k+0.5k=3.5k=1$, así que $k=\\frac{1}{3.5}=\\frac{2}{7}$.',
-        enun: `Encuentra el valor de <span class="hl hl-e">k</span> para que la tabla represente una distribución de probabilidad de la VAD X: <b>f(1) = k</b>, <b>f(3) = 2k</b>, <b>f(5) = 0.5k</b>. Después grafica la FDP con segmentos verticales.<br><span class="small text-muted">(Cuaderno, Ejemplo 8. La gráfica correcta va en x = 1, 3, 5 con alturas 2/7, 4/7 y 1/7.)</span>`,
+        enun: `Encuentra el valor de <span class="hl hl-e">k</span> para que la tabla represente una distribución de probabilidad de la <span class="hl hl-v">VAD X</span>: <b>f(1) = k</b>, <b>f(3) = 2k</b>, <b>f(5) = 0.5k</b>. Después grafica la FDP con segmentos verticales.<br><span class="small text-muted">(Cuaderno, Ejemplo 8. La gráfica correcta va en x = 1, 3, 5 con alturas 2/7, 4/7 y 1/7.)</span>`,
         va: 'X ∈ {1, 3, 5} con f(1) = 2/7, f(3) = 4/7, f(5) = 1/7.',
         rule: 'k = 2/7: f(1) = k, f(3) = 2k, f(5) = 0.5k',
         asks: ['Encontrar k', 'FDP y su gráfica', 'E(X)'],
@@ -384,7 +384,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         opts: uno([[0, F(1, 4), BLU], [1, F(1, 2), ORG], [2, F(1, 4), PUR]]),
         xf: nX,
         exp: 'La tabla da f(0) = 0.25 y f(1) = 0.50; falta f(2). Como las probabilidades suman 1: f(2) = 1 − 0.25 − 0.50 = 0.25.',
-        enun: `Calcula la media, la varianza y la desviación estándar de X con <b>f(0) = 0.25</b>, <b>f(1) = 0.50</b> y f(2) sin dato.<br><span class="small text-muted">(Cuaderno, Repaso de la Unidad 1, ejercicio 2: σ = √0.5 ≈ 0.7071, no 0.7.)</span>`,
+        enun: `Calcula la media, la varianza y la desviación estándar de <span class="hl hl-v">X</span> con <b>f(0) = 0.25</b>, <b>f(1) = 0.50</b> y f(2) sin dato.<br><span class="small text-muted">(Cuaderno, Repaso de la Unidad 1, ejercicio 2: σ = √0.5 ≈ 0.7071, no 0.7.)</span>`,
         va: 'X ∈ {0, 1, 2} con f(2) = 0.25.',
         rule: 'f(2) = 1 − 0.25 − 0.50',
         asks: ['Completar f(2)', 'μ, σ² y σ'],
@@ -394,7 +394,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         opts: uno([[-2, F(1, 2), BLU], [0, F(1, 4), ORG], [8, F(3, 16), PUR], [12, F(1, 16), BAD]]),
         xf: nX,
         exp: 'Se conocen f(−2) = 1/2, f(0) = 1/4 y f(12) = 1/16, y <b>E(X) = 5/4</b>. Faltan $P_3$ y $X_3$.',
-        enun: `X tiene los valores −2, 0, <b>X₃</b> y 12 con probabilidades 1/2, 1/4, <b>P₃</b> y 1/16. Si <b>E(X) = 5/4</b>, encuentra P₃ y X₃.<br><span class="small text-muted">(Cuaderno, Repaso de la Unidad 1, ejercicio 3; el dato E(X) = 5/4 se agrega al enunciado porque la solución lo usa.)</span>`,
+        enun: `<span class="hl hl-v">X</span> tiene los valores −2, 0, <b>X₃</b> y 12 con probabilidades 1/2, 1/4, <b>P₃</b> y 1/16. Si <b>E(X) = 5/4</b>, encuentra P₃ y X₃.<br><span class="small text-muted">(Cuaderno, Repaso de la Unidad 1, ejercicio 3; el dato E(X) = 5/4 se agrega al enunciado porque la solución lo usa.)</span>`,
         va: 'P₃ = 3/16 y X₃ = 8.',
         rule: 'Σp = 1 da P₃; E(X) = 5/4 da X₃',
         asks: ['P₃ con Σp = 1', 'X₃ con E(X) = 5/4', 'Comprobar E(X)'],
@@ -618,7 +618,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     const labNext = () => { const ns = NS[S.step](M); if (S.stage < ns) S.stage++; else if (S.step < STEPS.length - 1) { S.step++; S.stage = 1; S.hx = null; } else { labStop(); return; } labR(); };
     const labPrev = () => { if (S.stage > 1) S.stage--; else if (S.step > 0) { S.step--; S.stage = NS[S.step](M); } labR(); };
     function labStop() { if (S.timer) { clearInterval(S.timer); S.timer = null; } const b = $('#lab-play'); if (b) b.innerHTML = '<i class="bi bi-play-fill me-1"></i>Reproducir'; }
-    ACT.all = () => { labStop(); S.all = !S.all; labR(); const b = $('#modal-pasos .modal-body'); if (b) b.scrollTop = 0; };
+    ACT.all = () => { labStop(); S.all = !S.all; labR(); const lab = $('#lab'); if (lab) lab.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
     ACT.next = labNext; ACT.prev = labPrev;
     ACT.play = () => { if (S.timer) { labStop(); return; } $('#lab-play').innerHTML = '<i class="bi bi-pause-fill me-1"></i>Pausa'; if (S.step === STEPS.length - 1 && S.stage >= NS[S.step](M)) { S.step = 0; S.stage = 1; labR(); } S.timer = setInterval(() => { const last = S.step === STEPS.length - 1 && S.stage >= NS[S.step](M); if (last) { labStop(); return; } labNext(); }, 2000); };
     ACT.step = el => { labStop(); S.step = +el.dataset.v; S.stage = 1; S.hx = null; labR(); };
@@ -626,16 +626,42 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     ACT.hx = el => { const x = +el.dataset.v; S.hx = S.hx === x ? null : x; labR(); };
     ACT.setp = el => { EXS[S.ex].par.p = F(+el.dataset.n, +el.dataset.d); S.ans = {}; renderAll(); };
     ACT.ex = el => { labStop(); S.ex = +el.dataset.v; S.step = 0; S.stage = 1; S.leaf = 0; S.hx = null; renderAll();
-      /* SITIO: el paso a paso vive en un modal («Paso a Paso», junto a Manual); al elegir un ejercicio en la hoja se abre con él */
-      const mp = $('#modal-pasos'); if (mp && el.dataset.scroll && window.bootstrap) { const b = mp.querySelector('.modal-body'); if (b) b.scrollTop = 0; bootstrap.Modal.getOrCreateInstance(mp).show(); } };
+      /* verificación 107: el procedimiento está en la misma página (sin modal) */ };
     function exCards() {
-      /* SITIO: botones compactos (número, icono y título) agrupados; el nivel va en el color del borde y del número */
-      const NV = ['', 'Básico', 'Intermedio', 'Avanzado'];
-      const boton = (e, i) => `<button type="button" class="exb lv${e.lv}${S.ex === i ? ' on' : ''}" data-a="ex" data-v="${i}" data-scroll="1" aria-pressed="${S.ex === i}" title="${e.tit} · ${NV[e.lv]}"><span class="exn">${e.num}</span><span class="exi" aria-hidden="true">${e.ico}</span><span class="ext">${e.tit}</span><span class="visually-hidden">, nivel ${NV[e.lv]}</span></button>`;
-      const grupos = []; EXS.forEach((e, i) => { let g = grupos[grupos.length - 1]; if (!g || g.n !== e.grp) grupos.push(g = { n: e.grp, b: [] }); g.b.push(boton(e, i)); });
-      const ley = `<span class="exley">${[1, 2, 3].map(l => `<span class="lv${l}">${NV[l]}</span>`).join('')}</span>`;
-      $('#ex-cards').innerHTML = grupos.map((g, k) => `<div class="col-12"><div class="exg"><i class="bi ${g.n === 'Extras' ? 'bi-stars' : g.n === 'Ejemplos del cuaderno' ? 'bi-book' : 'bi-journal-check'} me-1"></i>${g.n} <span>${g.n === 'Extras' ? '(15–17: más ejemplos, incluidos de medicina)' : g.n === 'Ejemplos del cuaderno' ? '(18–28: ejemplos y repaso de la Unidad 1 del Cuaderno de Estadística 2, ya corregidos)' : '(1–14, en orden de dificultad creciente de los temas)'}</span>${k ? '' : ley}</div>
-        <div class="exbs" role="group" aria-label="${g.n}">${g.b.join('')}</div></div>`).join('');
+      /* checklist.json, verificación 107: un solo selector (lista desplegable con optgroups «Hoja de ejercicios», «Extras» y
+         «Ejemplos del cuaderno», con el ícono y el título de cada problema) y botones Anterior/Siguiente en la misma fila.
+         Al elegir un problema se ajusta toda la hoja; el procedimiento se muestra en la página (ya no en un modal). */
+      const NV = ['', 'Básico', 'Intermedio', 'Avanzado'], LVC = ['', '#2f9e44', '#f08c00', '#e03131'];
+      const GI = { 'Hoja de ejercicios': '📒', 'Extras': '✨', 'Ejemplos del cuaderno': '📘' };
+      const grupos = []; EXS.forEach((e, i) => { let g = grupos[grupos.length - 1]; if (!g || g.n !== e.grp) grupos.push(g = { n: e.grp, o: [] }); g.o.push(`<option value="${i}"${S.ex === i ? ' selected' : ''}>${e.num}. ${e.ico} ${e.tit} · ${NV[e.lv]}</option>`); });
+      const ex = EXS[S.ex];
+      $('#ex-cards').innerHTML = `<div class="exsel-row"><button type="button" class="btn btn-outline-dark rounded-pill exsel-nav" data-a="exGo" data-v="-1" ${S.ex === 0 ? 'disabled' : ''} aria-label="Problema anterior"><i class="bi bi-chevron-left"></i><span class="d-none d-sm-inline ms-1">Anterior</span></button>`
+        + `<label class="visually-hidden" for="ex-sel">Elegir problema</label><select class="form-select exsel-sel" id="ex-sel">${grupos.map(g => `<optgroup label="${GI[g.n] || ''} ${g.n}">${g.o.join('')}</optgroup>`).join('')}</select>`
+        + `<button type="button" class="btn btn-dark rounded-pill exsel-nav" data-a="exGo" data-v="1" ${S.ex === EXS.length - 1 ? 'disabled' : ''} aria-label="Problema siguiente"><span class="d-none d-sm-inline me-1">Siguiente</span><i class="bi bi-chevron-right"></i></button></div>`
+        + `<div class="exsel-info"><span class="exsel-num" style="--c:${LVC[ex.lv]}">${ex.num}</span><span>${GI[ex.grp] || ''} ${ex.grp} · <b style="color:${LVC[ex.lv]}">${NV[ex.lv]}</b> · problema ${ex.num} de ${EXS.length}</span></div>`;
+      $('#ex-sel').addEventListener('change', e => ACT.ex({ dataset: { v: e.target.value } }));
+      const vis = $('#ex-vis'); if (vis) { vis.innerHTML = exVis(ex); math(vis); }
+    }
+    /* Apoyo visual del problema (verificación 107): qué ocurre en el experimento, cuántos resultados hay y qué regla define a X */
+    function exVis(ex) {
+      const chip = q => `<span class="xv-op"><span class="xv-b" style="background:${q.c || '#64748b'}">${q.s}</span><span class="xv-t">${q.t || q.n || q.s}<br><small>$${ftx(q.p)}$</small></span></span>`;
+      let cuerpo = '', nota = '';
+      if (ex.kind === 'grid') {
+        const n = ex.grid.n, cara = k => `<span class="xv-cara">${k}</span>`, caras = Array.from({ length: n }, (_, k) => cara(k + 1)).join('');
+        const tot = ex.grid.skipEq ? n * (n - 1) : n * n;
+        cuerpo = `<div class="xv-fila"><div class="xv-caja"><div class="xv-cab">${ex.grid.rowL || '1.º'}</div><div class="xv-caras">${caras}</div></div><span class="xv-x">×</span><div class="xv-caja"><div class="xv-cab">${ex.grid.colL || '2.º'}</div><div class="xv-caras">${caras}</div></div><span class="xv-x">=</span><div class="xv-tot"><b>${tot}</b><small>pares${ex.grid.skipEq ? ' (sin repetir)' : ''}</small></div></div>`;
+      } else if (ex.L === 1 && ex.cuad) {
+        cuerpo = `<div class="xv-cab mb-1">Valores de X que da la tabla</div><div class="xv-ops">${ex.br([], ex).map(chip).join('')}</div>`;
+        nota = 'Aquí no hay árbol: la FDP ya viene dada y se trabaja con sus valores.';
+      } else {
+        const op = ex.br([], ex).filter(q => q.p.n > 0), L = ex.L || 1, niveles = ex.cond ? 1 : Math.min(L, 4);
+        const caja = k => `<div class="xv-caja"><div class="xv-cab">${ex.lev ? ex.lev[k] : (L === 1 ? 'Un ensayo' : `Ensayo ${k + 1}`)}</div><div class="xv-ops">${op.map(chip).join('')}</div></div>`;
+        cuerpo = `<div class="xv-fila">${Array.from({ length: niveles }, (_, k) => caja(k)).join('<span class="xv-x">×</span>')}${ex.cond && L > 1 ? `<span class="xv-x">→</span><div class="xv-tot"><b>${L}</b><small>extracciones</small></div>` : ''}</div>`;
+        if (ex.cond) nota = 'Sin remplazo: después de la primera extracción las probabilidades cambian (son condicionales).';
+        else if (ex.stop) nota = 'El experimento se detiene en cuanto ocurre el resultado que lo termina; por eso algunas ramas son más cortas.';
+        else if (L > 1) nota = `Cada ensayo es independiente: hay $${op.length}^{${L}} = ${op.length ** L}$ resultados en el árbol.`;
+      }
+      return `<div class="xv"><div class="xv-h"><span class="xv-ico" aria-hidden="true">${ex.ico}</span><b>Así es el problema</b></div>${cuerpo}${nota ? `<p class="xv-nota">${nota}</p>` : ''}<div class="xv-regla"><b>Variable aleatoria:</b> ${ex.va || ex.rule || ''}</div></div>`;
     }
     RENDERS.push(exCards, labR);
     /* Selector global de ejemplo para secciones de conceptos */
@@ -898,7 +924,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       const sx = i => l + (i / N) * (W - l - r), sy = v => t + (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * (H - t - b);
       let path = ''; const step = Math.max(1, Math.floor(LG.pts.length / 400)); LG.pts.forEach((v, i) => { if (i % step === 0 || i === LG.pts.length - 1) path += (path ? 'L' : 'M') + sx(i + 1).toFixed(1) + ' ' + sy(v).toFixed(1); });
       const tk = [lo, mu, hi].map(v => `<text class="ctx" x="${l - 6}" y="${sy(v) + 4}" text-anchor="end">${dec(v, 2)}</text>`).join('');
-      const svg = `<svg class="chs" viewBox="0 0 ${W} ${H}"><line class="cax" x1="${l}" x2="${l}" y1="${t}" y2="${H - b}"/><line class="cax" x1="${l}" x2="${W - r}" y1="${H - b}" y2="${H - b}"/><line x1="${l}" x2="${W - r}" y1="${sy(mu)}" y2="${sy(mu)}" stroke="${CE}" stroke-width="2.5" stroke-dasharray="6 4"/><text class="ctx b" x="${W - r}" y="${sy(mu) - 6}" text-anchor="end" style="fill:${CE}">μ = ${dec(mu, DEC)}</text>${path ? `<path d="${path}" fill="none" stroke="${CX}" stroke-width="2.2"/>` : ''}${tk}<text class="ctx" x="${W / 2}" y="${H - 6}" text-anchor="middle">número de jugadas n</text></svg>`;
+      const svg = `<svg class="chs" viewBox="0 0 ${W} ${H}" role="img" aria-label="Promedio de los resultados simulados frente a la esperanza E(X)"><line class="cax" x1="${l}" x2="${l}" y1="${t}" y2="${H - b}"/><line class="cax" x1="${l}" x2="${W - r}" y1="${H - b}" y2="${H - b}"/><line x1="${l}" x2="${W - r}" y1="${sy(mu)}" y2="${sy(mu)}" stroke="${CE}" stroke-width="2.5" stroke-dasharray="6 4"/><text class="ctx b" x="${W - r}" y="${sy(mu) - 6}" text-anchor="end" style="fill:${CE}">μ = ${dec(mu, DEC)}</text>${path ? `<path d="${path}" fill="none" stroke="${CX}" stroke-width="2.2"/>` : ''}${tk}<text class="ctx" x="${W / 2}" y="${H - 6}" text-anchor="middle">número de jugadas n</text></svg>`;
       const avg = LG.n ? LG.sum / LG.n : 0;
       $('#lg').innerHTML = `<div class="d-flex flex-wrap gap-1 mb-2 align-items-center"><b class="me-2">Repite el experimento:</b>${[1, 10, 100, 1000].map(n => `<button class="btn btn-sm btn-primary rounded-pill" data-a="lgPlay" data-v="${n}">+${n}</button>`).join('')}<button class="btn btn-sm btn-outline-secondary rounded-pill" data-a="lgRst">Reiniciar</button></div>${svg}
         <div class="d-flex flex-wrap gap-2 mt-2 align-items-center">${kpi('jugadas', LG.n, CX)}${kpi('último X', LG.last === null ? '—' : xs_(LG.last), CP, 1)}${kpi('promedio obtenido', LG.n ? dec(avg, DEC) : '—', CF, 2)}${kpi('E(X) teórica', dec(mu, DEC), CE, 3)}${LG.n ? kpi('diferencia', dec(Math.abs(avg - mu), DEC), CS, 4) : ''}</div>

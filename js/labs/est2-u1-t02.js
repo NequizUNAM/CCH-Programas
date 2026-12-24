@@ -1,7 +1,8 @@
 /* EST2-U1-T02 · Distribución binomial. Usa js/labs/est/motor-est.js (pmf, comb, CH, kpi, stk, fd, math…). */
 (() => {
   MOTOR.clave = 'est2-12';
-  MOTOR.grupos = [['b', 'Básico', '#2f9e44', 'bi-1-circle-fill'], ['m', 'El modelo', '#1c7ed6', 'bi-diagram-3-fill'], ['a', 'Aplicaciones', '#e8590c', 'bi-trophy-fill'], ['f', 'Formulario', '#c2255c', 'bi-journal-richtext'], ['all', 'Todo', '#0f172a', 'bi-grid-fill']];
+  MOTOR.formCats = [['b', 'Básico', '#2f9e44'], ['m', 'El modelo', '#1c7ed6'], ['a', 'Aplicaciones', '#e8590c']];
+  MOTOR.grupos = [['b', 'Básico', '#2f9e44', 'bi-1-circle-fill'], ['m', 'El modelo', '#1c7ed6', 'bi-diagram-3-fill'], ['p', 'Pascal', '#f08c00', 'bi-triangle-fill'], ['a', 'Aplicaciones', '#e8590c', 'bi-trophy-fill'], ['f', 'Formulario', '#c2255c', 'bi-journal-richtext'], ['all', 'Todo', '#0f172a', 'bi-grid-fill']];
   const n4 = v => +v.toFixed(4), dec = v => String(+v.toFixed(4)), pq = p => +(1 - p).toFixed(4);
   const ficha = (e, i) => `<span class="badge rounded-pill est-drop" style="--d:${(i * .04).toFixed(2)}s;background:${e ? '#2f9e44' : '#e03131'};font-size:.85rem;min-width:2rem">${e ? 'É' : 'F'}</span>`;
   const prob = v => v === 0 ? '0' : fR(v);   /* Regla 10.2 */
@@ -147,13 +148,13 @@
 
   /* ===================== 7. Problemas ===================== */
   const PB = [
-    { t: 'Examen adivinado', c: '#1c7ed6', e: 'Un examen tiene 10 preguntas de opción múltiple con 4 opciones cada una y solo una correcta. Un alumno contesta todas al azar.', n: 10, p: .25,
+    { t: 'Examen adivinado', c: '#1c7ed6', e: 'Un examen tiene 10 preguntas de opción múltiple con 4 opciones cada una y solo una correcta. Un alumno contesta todas al azar. Sea <b>X = número de aciertos</b>.', n: 10, p: .25,
       inc: [['¿Cuál es la probabilidad de acertar exactamente 5?', 'eq', 5], ['Se aprueba con 6 o más aciertos. ¿Qué probabilidad tiene de aprobar?', 'ge', 6], ['¿Cuántos aciertos se esperan y con qué desviación estándar?', 'mu']] },
-    { t: 'Tiros libres', c: '#2f9e44', e: 'Una jugadora encesta el 70 % de sus tiros libres; los tiros son independientes. En un partido lanza 8 tiros libres.', n: 8, p: .7,
+    { t: 'Tiros libres', c: '#2f9e44', e: 'Una jugadora encesta el 70 % de sus tiros libres; los tiros son independientes. En un partido lanza 8 tiros libres. Sea <b>X = número de canastas</b>.', n: 8, p: .7,
       inc: [['¿Cuál es la probabilidad de que enceste los 8?', 'eq', 8], ['¿Cuál es la probabilidad de que enceste a lo más 5?', 'le', 5], ['¿Cuántas canastas se esperan?', 'mu']] },
-    { t: 'Semillas', c: '#e8590c', e: 'El 90 % de las semillas de un paquete germina. Se siembran 12 semillas.', n: 12, p: .9,
+    { t: 'Semillas', c: '#e8590c', e: 'El 90 % de las semillas de un paquete germina. Se siembran 12 semillas. Sea <b>X = número de semillas que germinan</b>.', n: 12, p: .9,
       inc: [['¿Probabilidad de que germinen al menos 11?', 'ge', 11], ['¿Probabilidad de que germinen entre 9 y 10?', 'bt', 9, 10], ['Número esperado de semillas que germinan y su desviación estándar.', 'mu']] },
-    { t: 'Moneda', c: '#7048e8', e: 'Se lanza una moneda equilibrada 6 veces y se cuenta el número de águilas.', n: 6, p: .5,
+    { t: 'Moneda', c: '#7048e8', e: 'Se lanza una moneda equilibrada 6 veces. Sea <b>X = número de águilas</b>.', n: 6, p: .5,
       inc: [['¿Probabilidad de exactamente 3 águilas?', 'eq', 3], ['¿Probabilidad de al menos una águila?', 'ge', 1], ['¿Cuántas águilas se esperan?', 'mu']] }
   ];
   function s7R() {
@@ -264,31 +265,31 @@
   /* ---------- E. Banco: 25 ejercicios binomiales del cuaderno ---------- */
   /* inciso: [texto, tipo, a, b, {n, p, N}]  tipo: eq, le, ge, bt (resolver), dist (toda la FDP), mu (μ y σ), esp (N·p para una población) */
   const BK = [
-    { t: 'Cinco dados: caras 4, 5 o 6', e: 'Se lanzan 5 dados; éxito = que aparezca 4, 5 o 6.', n: 5, p: 1 / 2, pl: 'p = 3/6 = 1/2', inc: [['a) Distribución para x = 0, …, 5', 'dist'], ['b) ¿En cuántos dados se espera un 4, 5 o 6?', 'mu'], ['c) Desviación estándar', 'mu']] },
-    { t: 'Llegar en 30 minutos', e: 'La cuarta parte de los alumnos tarda a lo más 30 minutos en llegar al CCH. Se consulta a 10 estudiantes al azar.', n: 10, p: 1 / 4, pl: 'p = 1/4', inc: [['a) Distribución para x = 0, …, 10', 'dist'], ['b) ¿Cuántos se espera que tarden a lo más 30 min?', 'mu'], ['c) Desviación estándar', 'mu']] },
-    { t: 'Emparedados sin mayonesa', e: 'El 15 % de los emparedados se pide sin mayonesa. Siete personas ordenan. X = número sin mayonesa.', n: 7, p: .15, pl: 'p = 0.15', inc: [['i a) Todas los piden con mayonesa (X = 0)', 'eq', 0], ['i b) Dos los piden sin mayonesa', 'eq', 2], ['ii) De 250 personas, ¿cuántas se espera que los pidan con mayonesa?', 'esp', 0, 0, { N: 250, p: .85, q: 'con mayonesa' }]] },
-    { t: 'Alumnos que fuman', e: 'El 75 % de los alumnos del plantel fuma. Se eligen 6 alumnos.', n: 6, p: .75, pl: 'p = 0.75', inc: [['a) Ninguno fuma', 'eq', 0], ['b) Dos fuman', 'eq', 2], ['c) Por lo menos la mitad fuma (X ≥ 3)', 'ge', 3], ['d) De 44 alumnos, ¿cuántos se espera que no fumen?', 'esp', 0, 0, { N: 44, p: .25, q: 'no fuman' }]] },
-    { t: 'Personas inmunes', e: 'La tercera parte de una población es inmune a una enfermedad. Grupo de 5 personas.', n: 5, p: 1 / 3, pl: 'p = 1/3', inc: [['a) Exactamente 4 inmunes', 'eq', 4], ['b) Media y varianza', 'mu']] },
-    { t: 'Tasa de mortalidad', e: 'La tasa de mortalidad de una enfermedad es 35 %. La contraen 9 personas. X = número de muertes.', n: 9, p: .35, pl: 'p = 0.35', inc: [['a) Ninguna sobrevive (X = 9)', 'eq', 9], ['b) Mueren menos de la mitad (X ≤ 4)', 'le', 4], ['c) No muere ninguna', 'eq', 0], ['d) Al menos tres mueren', 'ge', 3]] },
-    { t: 'Refresco A', e: 'El 55 % de las familias toma el refresco A. Se escogen 15 familias.', n: 15, p: .55, pl: 'p = 0.55', inc: [['a) Por lo menos una lo toma', 'ge', 1], ['b) 10 familias NO lo toman (X = 5 lo toman)', 'eq', 5], ['c) ¿Cuántas se espera que lo consuman?', 'mu']] },
-    { t: 'Servicio de internet', e: 'El 35 % de las familias está suscrita a un servicio de internet. Muestra de 12 familias.', n: 12, p: .35, pl: 'p = 0.35', inc: [['a) Todas suscritas', 'eq', 12], ['b) A lo más dos suscritas', 'le', 2], ['c) Ninguna suscrita', 'eq', 0]] },
-    { t: 'Agua en la Agrícola Oriental', e: 'El 65 % de las casas tiene carencia de agua en temporada de calor. Se visitan 4 hogares. X = número de casas <b>con</b> agua (p = 0.35).', n: 4, p: .35, pl: 'p = 1 − 0.65 = 0.35', inc: [['a) En todas hay agua', 'eq', 4], ['b) En ninguna hay agua', 'eq', 0], ['c) Por lo menos en una hay agua', 'ge', 1]] },
-    { t: 'Empleados en metro', e: 'El 45 % de los empleados usa el metro. Salen 12 trabajadores.', n: 12, p: .45, pl: 'p = 0.45', inc: [['a) Cinco se van en metro', 'eq', 5], ['b) Por lo menos uno', 'ge', 1], ['c) ¿Cuántos se espera?', 'mu']] },
-    { t: 'Comentarista deportivo', e: 'Un comentarista acierta al ganador en 6 de 10 partidos. Si alguien solo adivina (p = 1/2), ¿cuál es la probabilidad de igualar o superar esa marca?', n: 10, p: .5, pl: 'p = 1/2', inc: [['P(X ≥ 6)', 'ge', 6]] },
-    { t: 'Urna con 10,000 canicas', e: '5,000 blancas, 3,000 verdes, 1,500 rojas y 500 negras. Se seleccionan 20. (Con 10,000 canicas, sacar 20 casi no cambia las proporciones: se usa la binomial.)', n: 20, p: .15, pl: 'p según el color', inc: [['a) Exactamente 2 rojas (p = 0.15)', 'eq', 2, 0, { p: .15 }], ['b) Ninguna blanca (p = 0.5)', 'eq', 0, 0, { p: .5 }], ['c) Por lo menos una verde (p = 0.3)', 'ge', 1, 0, { p: .3 }], ['d) Todas negras (p = 0.05)', 'eq', 20, 0, { p: .05 }]] },
-    { t: 'Facturas pagadas tarde', e: 'El 60 % de las facturas se paga después del vencimiento. Se envían 12.', n: 12, p: .6, pl: 'p = 0.6', inc: [['a) Ninguna se paga tarde', 'eq', 0], ['b) Exactamente 5', 'eq', 5], ['c) Por lo menos 3', 'ge', 3]] },
-    { t: 'Examen de 15 preguntas', e: '15 preguntas con 4 opciones; se aprueba con 9 o más. Un alumno adivina todas.', n: 15, p: .25, pl: 'p = 1/4', inc: [['P(aprobar) = P(X ≥ 9)', 'ge', 9]] },
-    { t: 'Autos regresados', e: 'Una tercera parte de los autos vendidos regresa a servicio por defectos. Se venden 5.', n: 5, p: 1 / 3, pl: 'p = 1/3', inc: [['a) Ninguno regresa', 'eq', 0], ['b) Solo uno regresa', 'eq', 1], ['c) Todos regresan', 'eq', 5]] },
-    { t: 'Fechas de nacimiento', e: 'Muestra de 4 personas.', n: 4, p: 1 / 7, pl: 'p según el inciso', inc: [['a) 2 nacieron en domingo (p = 1/7)', 'eq', 2, 0, { p: 1 / 7 }], ['b) 1 nació en diciembre (p = 1/12)', 'eq', 1, 0, { p: 1 / 12 }], ['c) Todas nacieron un día 20 (p = 1/30)', 'eq', 4, 0, { p: 1 / 30 }]] },
-    { t: 'Urna: bola roja', e: 'Una urna tiene 1 bola roja y 7 blancas. Se extraen 6 con reemplazo.', n: 6, p: 1 / 8, pl: 'p = 1/8', inc: [['Sale 2 veces la roja', 'eq', 2]] },
-    { t: 'Examen de 8 preguntas', e: '8 preguntas con 4 opciones; se aprueba con 5 o más. El alumno contesta al azar.', n: 8, p: .25, pl: 'p = 1/4', inc: [['a) Aprueba (X ≥ 5)', 'ge', 5], ['b) ¿Cuántas se espera que conteste bien?', 'mu'], ['c) 3 correctas de las primeras 6', 'eq', 3, 0, { n: 6 }], ['d) Desviación estándar', 'mu']] },
-    { t: 'Refacciones reutilizables', e: 'El 70 % de las refacciones desechadas puede reutilizarse. Se requieren 5.', n: 5, p: .7, pl: 'p = 0.7', inc: [['Las 5 se pueden reutilizar', 'eq', 5]] },
-    { t: 'Examen de 20 preguntas', e: '20 preguntas con 5 opciones; el alumno contesta al azar.', n: 20, p: .2, pl: 'p = 1/5', inc: [['a) Exactamente 12 correctas', 'eq', 12], ['b) ¿Cuántas se espera?', 'mu']] },
-    { t: 'Efectos de un fármaco', e: 'El 65 % sufre efectos negativos con un fármaco. Se receta a 9 pacientes.', n: 9, p: .65, pl: 'p = 0.65', inc: [['a) Ninguno los sufre', 'eq', 0], ['b) Todos los sufren', 'eq', 9], ['c) A lo más 1', 'le', 1], ['d) De 800 personas, ¿cuántas se espera que los sufran?', 'esp', 0, 0, { N: 800, p: .65, q: 'con efectos' }]] },
-    { t: 'Mesas de billar', e: 'Se sospecha que 1/9 de la producción está defectuosa. Muestra de 5 mesas.', n: 5, p: 1 / 9, pl: 'p = 1/9', inc: [['a) Por lo menos 1 defectuosa', 'ge', 1], ['b) Ninguna defectuosa', 'eq', 0], ['c) Todas defectuosas', 'eq', 5], ['d) Media y desviación estándar', 'mu']] },
-    { t: 'Vuelo en avioneta', e: 'El 10 % de quienes reservan no llega a tiempo. Capacidad: 15 pasajeros con reservación. X = número que no llega.', n: 15, p: .1, pl: 'p = 0.1', inc: [['a) Los 15 abordan (X = 0)', 'eq', 0], ['b) Se queda más de 1 (X ≥ 2)', 'ge', 2]] },
-    { t: 'Pozos de gas natural', e: 'El 95 % de los pozos que prueba una compañía tiene gas. Perfora 6.', n: 6, p: .95, pl: 'p = 0.95', inc: [['a) Al menos 1 con gas', 'ge', 1], ['b) Todos con gas', 'eq', 6], ['c) De 150 pozos, ¿en cuántos se espera gas?', 'esp', 0, 0, { N: 150, p: .95, q: 'con gas' }]] },
-    { t: 'Inspección de lotes', e: 'Un lote se rechaza si hay 2 o más defectuosos en una muestra de 10; el 5 % es defectuoso.', n: 10, p: .05, pl: 'p = 0.05', inc: [['a) El lote es aceptado (X ≤ 1)', 'le', 1], ['b) El lote es rechazado (X ≥ 2)', 'ge', 2], ['c) Cuando mucho 1 defectuoso', 'le', 1], ['d) Media y desviación estándar', 'mu']] }
+    { t: 'Cinco dados: caras 4, 5 o 6', e: 'Se lanzan 5 dados; éxito = que aparezca 4, 5 o 6. <b>X = número de dados con 4, 5 o 6</b>.', n: 5, p: 1 / 2, pl: 'p = 3/6 = 1/2', inc: [['a) Distribución para x = 0, …, 5', 'dist'], ['b) ¿En cuántos dados se espera un 4, 5 o 6?', 'mu'], ['c) Desviación estándar', 'mu']] },
+    { t: 'Llegar en 30 minutos', e: 'La cuarta parte de los alumnos tarda a lo más 30 minutos en llegar al CCH. Se consulta a 10 estudiantes al azar. <b>X = número que tarda a lo más 30 min</b>.', n: 10, p: 1 / 4, pl: 'p = 1/4', inc: [['a) Distribución para x = 0, …, 10', 'dist'], ['b) ¿Cuántos se espera que tarden a lo más 30 min?', 'mu'], ['c) Desviación estándar', 'mu']] },
+    { t: 'Emparedados sin mayonesa', e: 'El 15 % de los emparedados se pide sin mayonesa. Siete personas ordenan. <b>X = número sin mayonesa</b>.', n: 7, p: .15, pl: 'p = 0.15', inc: [['i a) Todas los piden con mayonesa (X = 0)', 'eq', 0], ['i b) Dos los piden sin mayonesa', 'eq', 2], ['ii) De 250 personas, ¿cuántas se espera que los pidan con mayonesa?', 'esp', 0, 0, { N: 250, p: .85, q: 'con mayonesa' }]] },
+    { t: 'Alumnos que fuman', e: 'El 75 % de los alumnos del plantel fuma. Se eligen 6 alumnos. <b>X = número de alumnos que fuman</b>.', n: 6, p: .75, pl: 'p = 0.75', inc: [['a) Ninguno fuma', 'eq', 0], ['b) Dos fuman', 'eq', 2], ['c) Por lo menos la mitad fuma (X ≥ 3)', 'ge', 3], ['d) De 44 alumnos, ¿cuántos se espera que no fumen?', 'esp', 0, 0, { N: 44, p: .25, q: 'no fuman' }]] },
+    { t: 'Personas inmunes', e: 'La tercera parte de una población es inmune a una enfermedad. Grupo de 5 personas. <b>X = número de personas inmunes</b>.', n: 5, p: 1 / 3, pl: 'p = 1/3', inc: [['a) Exactamente 4 inmunes', 'eq', 4], ['b) Media y varianza', 'mu']] },
+    { t: 'Tasa de mortalidad', e: 'La tasa de mortalidad de una enfermedad es 35 %. La contraen 9 personas. <b>X = número de muertes</b>.', n: 9, p: .35, pl: 'p = 0.35', inc: [['a) Ninguna sobrevive (X = 9)', 'eq', 9], ['b) Mueren menos de la mitad (X ≤ 4)', 'le', 4], ['c) No muere ninguna', 'eq', 0], ['d) Al menos tres mueren', 'ge', 3]] },
+    { t: 'Refresco A', e: 'El 55 % de las familias toma el refresco A. Se escogen 15 familias. <b>X = número de familias que toman el refresco A</b>.', n: 15, p: .55, pl: 'p = 0.55', inc: [['a) Por lo menos una lo toma', 'ge', 1], ['b) 10 familias NO lo toman (X = 5 lo toman)', 'eq', 5], ['c) ¿Cuántas se espera que lo consuman?', 'mu']] },
+    { t: 'Servicio de internet', e: 'El 35 % de las familias está suscrita a un servicio de internet. Muestra de 12 familias. <b>X = número de familias suscritas</b>.', n: 12, p: .35, pl: 'p = 0.35', inc: [['a) Todas suscritas', 'eq', 12], ['b) A lo más dos suscritas', 'le', 2], ['c) Ninguna suscrita', 'eq', 0]] },
+    { t: 'Agua en la Agrícola Oriental', e: 'El 65 % de las casas tiene carencia de agua en temporada de calor. Se visitan 4 hogares. <b>X = número de casas con agua</b> (p = 0.35).', n: 4, p: .35, pl: 'p = 1 − 0.65 = 0.35', inc: [['a) En todas hay agua', 'eq', 4], ['b) En ninguna hay agua', 'eq', 0], ['c) Por lo menos en una hay agua', 'ge', 1]] },
+    { t: 'Empleados en metro', e: 'El 45 % de los empleados usa el metro. Salen 12 trabajadores. <b>X = número que usa el metro</b>.', n: 12, p: .45, pl: 'p = 0.45', inc: [['a) Cinco se van en metro', 'eq', 5], ['b) Por lo menos uno', 'ge', 1], ['c) ¿Cuántos se espera?', 'mu']] },
+    { t: 'Comentarista deportivo', e: 'Un comentarista acierta al ganador en 6 de 10 partidos. Si alguien solo adivina (p = 1/2), ¿cuál es la probabilidad de igualar o superar esa marca? <b>X = número de aciertos al adivinar</b>.', n: 10, p: .5, pl: 'p = 1/2', inc: [['P(X ≥ 6)', 'ge', 6]] },
+    { t: 'Urna con 10,000 canicas', e: '5,000 blancas, 3,000 verdes, 1,500 rojas y 500 negras. Se seleccionan 20. <b>X = número de canicas del color pedido</b>. (Con 10,000 canicas, sacar 20 casi no cambia las proporciones: se usa la binomial.)', n: 20, p: .15, pl: 'p según el color', inc: [['a) Exactamente 2 rojas (p = 0.15)', 'eq', 2, 0, { p: .15 }], ['b) Ninguna blanca (p = 0.5)', 'eq', 0, 0, { p: .5 }], ['c) Por lo menos una verde (p = 0.3)', 'ge', 1, 0, { p: .3 }], ['d) Todas negras (p = 0.05)', 'eq', 20, 0, { p: .05 }]] },
+    { t: 'Facturas pagadas tarde', e: 'El 60 % de las facturas se paga después del vencimiento. Se envían 12. <b>X = número de facturas pagadas después del vencimiento</b>.', n: 12, p: .6, pl: 'p = 0.6', inc: [['a) Ninguna se paga tarde', 'eq', 0], ['b) Exactamente 5', 'eq', 5], ['c) Por lo menos 3', 'ge', 3]] },
+    { t: 'Examen de 15 preguntas', e: '15 preguntas con 4 opciones; se aprueba con 9 o más. Un alumno adivina todas. <b>X = número de aciertos</b>.', n: 15, p: .25, pl: 'p = 1/4', inc: [['P(aprobar) = P(X ≥ 9)', 'ge', 9]] },
+    { t: 'Autos regresados', e: 'Una tercera parte de los autos vendidos regresa a servicio por defectos. Se venden 5. <b>X = número de autos que regresan</b>.', n: 5, p: 1 / 3, pl: 'p = 1/3', inc: [['a) Ninguno regresa', 'eq', 0], ['b) Solo uno regresa', 'eq', 1], ['c) Todos regresan', 'eq', 5]] },
+    { t: 'Fechas de nacimiento', e: 'Muestra de 4 personas. <b>X = número de personas que cumplen la condición del inciso</b>.', n: 4, p: 1 / 7, pl: 'p según el inciso', inc: [['a) 2 nacieron en domingo (p = 1/7)', 'eq', 2, 0, { p: 1 / 7 }], ['b) 1 nació en diciembre (p = 1/12)', 'eq', 1, 0, { p: 1 / 12 }], ['c) Todas nacieron un día 20 (p = 1/30)', 'eq', 4, 0, { p: 1 / 30 }]] },
+    { t: 'Urna: bola roja', e: 'Una urna tiene 1 bola roja y 7 blancas. Se extraen 6 con reemplazo. <b>X = número de bolas rojas</b>.', n: 6, p: 1 / 8, pl: 'p = 1/8', inc: [['Sale 2 veces la roja', 'eq', 2]] },
+    { t: 'Examen de 8 preguntas', e: '8 preguntas con 4 opciones; se aprueba con 5 o más. El alumno contesta al azar. <b>X = número de aciertos</b>.', n: 8, p: .25, pl: 'p = 1/4', inc: [['a) Aprueba (X ≥ 5)', 'ge', 5], ['b) ¿Cuántas se espera que conteste bien?', 'mu'], ['c) 3 correctas de las primeras 6', 'eq', 3, 0, { n: 6 }], ['d) Desviación estándar', 'mu']] },
+    { t: 'Refacciones reutilizables', e: 'El 70 % de las refacciones desechadas puede reutilizarse. Se requieren 5. <b>X = número de refacciones reutilizables</b>.', n: 5, p: .7, pl: 'p = 0.7', inc: [['Las 5 se pueden reutilizar', 'eq', 5]] },
+    { t: 'Examen de 20 preguntas', e: '20 preguntas con 5 opciones; el alumno contesta al azar. <b>X = número de aciertos</b>.', n: 20, p: .2, pl: 'p = 1/5', inc: [['a) Exactamente 12 correctas', 'eq', 12], ['b) ¿Cuántas se espera?', 'mu']] },
+    { t: 'Efectos de un fármaco', e: 'El 65 % sufre efectos negativos con un fármaco. Se receta a 9 pacientes. <b>X = número de pacientes con efectos negativos</b>.', n: 9, p: .65, pl: 'p = 0.65', inc: [['a) Ninguno los sufre', 'eq', 0], ['b) Todos los sufren', 'eq', 9], ['c) A lo más 1', 'le', 1], ['d) De 800 personas, ¿cuántas se espera que los sufran?', 'esp', 0, 0, { N: 800, p: .65, q: 'con efectos' }]] },
+    { t: 'Mesas de billar', e: 'Se sospecha que 1/9 de la producción está defectuosa. Muestra de 5 mesas. <b>X = número de mesas defectuosas</b>.', n: 5, p: 1 / 9, pl: 'p = 1/9', inc: [['a) Por lo menos 1 defectuosa', 'ge', 1], ['b) Ninguna defectuosa', 'eq', 0], ['c) Todas defectuosas', 'eq', 5], ['d) Media y desviación estándar', 'mu']] },
+    { t: 'Vuelo en avioneta', e: 'El 10 % de quienes reservan no llega a tiempo. Capacidad: 15 pasajeros con reservación. <b>X = número que no llega</b>.', n: 15, p: .1, pl: 'p = 0.1', inc: [['a) Los 15 abordan (X = 0)', 'eq', 0], ['b) Se queda más de 1 (X ≥ 2)', 'ge', 2]] },
+    { t: 'Pozos de gas natural', e: 'El 95 % de los pozos que prueba una compañía tiene gas. Perfora 6. <b>X = número de pozos con gas</b>.', n: 6, p: .95, pl: 'p = 0.95', inc: [['a) Al menos 1 con gas', 'ge', 1], ['b) Todos con gas', 'eq', 6], ['c) De 150 pozos, ¿en cuántos se espera gas?', 'esp', 0, 0, { N: 150, p: .95, q: 'con gas' }]] },
+    { t: 'Inspección de lotes', e: 'Un lote se rechaza si hay 2 o más defectuosos en una muestra de 10; el 5 % es defectuoso. <b>X = número de defectuosos en la muestra</b>.', n: 10, p: .05, pl: 'p = 0.05', inc: [['a) El lote es aceptado (X ≤ 1)', 'le', 1], ['b) El lote es rechazado (X ≥ 2)', 'ge', 2], ['c) Cuando mucho 1 defectuoso', 'le', 1], ['d) Media y desviación estándar', 'mu']] }
   ];
   const BKS = { i: 0 };
   function sBR() {
@@ -342,4 +343,60 @@
     { k: 'bin', cat: 'm', t: 'Función de probabilidad binomial', c: '#7048e8', def: 'Probabilidad de obtener exactamente x éxitos en n ensayos.', thm: ['Hay C(n, x) caminos con x éxitos y cada uno tiene probabilidad p^x q^(n−x).', 'P(X ≥ a) = 1 − P(X ≤ a − 1).'], f: ['P(X = x) = \\binom{n}{x} p^x q^{n - x}', '\\binom{n}{x} = \\frac{n!}{x!\\,(n - x)!}'], dn: [['n', 'número de ensayos'], ['x', 'número de éxitos (0, 1, …, n)']], use: 'Para «a lo más» o «al menos» suma términos o usa el complemento.', ex: () => `n = 10, p = 0.25: P(X = 5) = 252 · 0.25⁵ · 0.75⁵ = ${fR(pmf(10, 5, .25))}.` },
     { k: 'forma', cat: 'm', t: 'Esperanza y desviación estándar', c: '#e8590c', def: 'Centro y dispersión de la distribución binomial.', thm: ['Con p = 0.5 la distribución es simétrica; si np ≥ 5 y nq ≥ 5 es aproximadamente normal.'], f: ['\\mu = E(X) = np', '\\sigma = \\sqrt{npq}'], use: 'μ es el número de éxitos que se espera en promedio; σ, cuánto suele alejarse el resultado de μ.', ex: () => 'n = 10, p = 0.25: μ = 2.5 y σ = √1.875 ≈ 1.3693.' }
   ];
+
+  /* ---------- Ejemplo resuelto con Pascal y con la fórmula binomial (checklist.json, verificación 105) ----------
+     X ~ B(5, 1/4). Cifras comprobadas con PHP: renglón 5 = 1, 5, 10, 10, 5, 1; numeradores 243, 405, 270, 90, 15, 1 (suma 1024). */
+  const PE = { m: 'pascal', k: 1 }, PN = 5, PROW = [1, 5, 10, 10, 5, 1], PNUM = PROW.map((c, x) => c * 3 ** (PN - x));
+  const pd = v => (v / 1024).toFixed(4), pp = v => `${(v / 1024 * 100).toFixed(2)} %`;
+  const peTri = () => {
+    let h = '<div class="pa-tri pe-tri" role="img" aria-label="Triángulo de Pascal hasta el renglón 5; el renglón 5 es 1, 5, 10, 10, 5, 1">';
+    for (let r = 0; r <= PN; r++) { h += `<div class="pa-row"><span class="pa-n">n = ${r}</span>`; for (let c = 0; c <= r; c++) h += `<span class="pa-c${r === PN ? ' on' : r === PN - 1 ? ' par' : ''}">${comb(r, c)}</span>`; h += '</div>'; }
+    return h + '</div>';
+  };
+  const peBarras = marca => {
+    const W = 360, H = 190, b = 34, top = 18, esc = (H - b - top) / 405, bw = 40, gap = (W - 30 - 6 * bw) / 6;
+    let s = `<svg viewBox="0 0 ${W} ${H}" class="pe-svg" role="img" aria-label="Gráfica de barras de P(X = x) para x = 0 a 5"><line x1="24" y1="${H - b}" x2="${W - 4}" y2="${H - b}" stroke="#334155"/>`;
+    PNUM.forEach((v, x) => { const xx = 30 + x * (bw + gap), hh = v * esc, on = marca.includes(x);
+      s += `<rect x="${xx}" y="${H - b - hh}" width="${bw}" height="${hh}" rx="4" fill="${on ? '#e03131' : '#1c7ed6'}" opacity="${on ? 1 : .55}"/><text x="${xx + bw / 2}" y="${H - b - hh - 4}" text-anchor="middle" font-size="11" fill="#0f172a">${v}/1024</text><text x="${xx + bw / 2}" y="${H - b + 15}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">${x}</text>`; });
+    return s + `<text x="${W / 2}" y="${H - 3}" text-anchor="middle" font-size="11" fill="#475569">x = número de respuestas correctas</text></svg>`;
+  };
+  const peTabla = (cols, hot) => `<div class="table-responsive"><table class="ntb ft pe-tb"><tr><th>x</th>${cols.map(c => `<th>${c[0]}</th>`).join('')}</tr>${PROW.map((_, x) => `<tr class="${hot.includes(x) ? 'pe-hot' : ''}"><td><b>${x}</b></td>${cols.map(c => `<td>${c[1](x)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  const DATOS = () => stk(1, 'd', 'Datos y por qué es binomial', `<ul class="small mb-1"><li><b>n = 5</b> preguntas (ensayos fijos).</li><li>Cada pregunta tiene dos resultados: correcta (éxito) o incorrecta (fracaso).</li><li>Al azar entre 4 opciones: <b>p = 1/4</b> en cada pregunta (constante) y <b>q = 3/4</b>.</li><li>Una respuesta no influye en otra (independientes).</li></ul>` + fd('X \\sim B\\left(n = 5,\\; p = \\frac{1}{4}\\right)'));
+  const PASOS = {
+    pascal: () => [
+      DATOS(),
+      stk(2, 'f', 'El renglón 5 del triángulo da los coeficientes', `${peTri()}<p class="small mt-2 mb-0">Cada número es la suma de los dos de arriba: 4 + 6 = 10, 1 + 4 = 5. El renglón <b>n = 5</b> dice cuántos caminos (acomodos de aciertos y errores) tienen 0, 1, 2, 3, 4 y 5 aciertos: <b>1, 5, 10, 10, 5, 1</b> (suman 2⁵ = 32 caminos).</p>`),
+      stk(3, 'f', 'Lo que vale un camino con x aciertos', fd('\\left(\\frac{1}{4}\\right)^{x}\\left(\\frac{3}{4}\\right)^{5 - x} = \\frac{3^{5 - x}}{4^{5}} = \\frac{3^{5 - x}}{1024}') + '<p class="small mb-0">Todos los caminos con el mismo número de aciertos valen lo mismo; solo cambia cuántos hay.</p>'),
+      stk(4, 'c', 'Tabla: coeficiente de Pascal × valor de un camino', peTabla([['Pascal', x => PROW[x]], ['3<sup>5−x</sup>', x => 3 ** (PN - x)], ['P(X = x)', x => `${PROW[x]} · ${3 ** (PN - x)} / 1024 = <b>${PNUM[x]}/1024</b>`], ['decimal', x => pd(PNUM[x])]], [])),
+      stk(5, 'v', 'Comprobación: la tabla suma 1', fd('\\frac{243 + 405 + 270 + 90 + 15 + 1}{1024} = \\frac{1024}{1024} = 1')),
+      stk(6, 'r', 'Respuestas leídas en la tabla', peBarras([2]) + `<ol type="a" class="small mb-1"><li>P(X = 2) = 270/1024 = 135/512 ≈ <b>${pd(270)}</b> (${pp(270)}).</li><li>P(X ≥ 1) = 1 − P(X = 0) = 1 − 243/1024 = 781/1024 ≈ <b>${pd(781)}</b> (${pp(781)}).</li><li>P(X ≥ 3) = (90 + 15 + 1)/1024 = 106/1024 = 53/512 ≈ <b>${pd(106)}</b> (${pp(106)}).</li><li>μ = np = 1.25 aciertos; σ = √(npq) = √0.9375 ≈ 0.9682.</li></ol>`) + ans('Contestando al azar, aprobar (3 o más aciertos) tiene apenas 10.35 % de probabilidad.')
+    ],
+    formula: () => [
+      DATOS(),
+      stk(2, 'f', 'La fórmula binomial', fd('P(X = x) = \\binom{n}{x}\\, p^{x}\\, q^{\\,n - x} \\qquad \\binom{n}{x} = \\frac{n!}{x!\\,(n - x)!}')),
+      stk(3, 'c', 'a) Exactamente 2 aciertos', fd('\\binom{5}{2} = \\frac{5!}{2!\\,3!} = \\frac{120}{2 \\cdot 6} = 10') + fd('P(X = 2) = 10 \\left(\\frac{1}{4}\\right)^{2}\\left(\\frac{3}{4}\\right)^{3} = 10 \\cdot \\frac{1}{16} \\cdot \\frac{27}{64} = \\frac{270}{1024} \\approx 0.2637')),
+      stk(4, 'c', 'b) Al menos un acierto (complemento)', fd('P(X \\ge 1) = 1 - P(X = 0) = 1 - \\binom{5}{0}\\left(\\frac{3}{4}\\right)^{5} = 1 - \\frac{243}{1024} = \\frac{781}{1024} \\approx 0.7627')),
+      stk(5, 'c', 'c) Aprobar: 3 aciertos o más', fd('P(X = 3) = \\binom{5}{3}\\left(\\frac{1}{4}\\right)^{3}\\left(\\frac{3}{4}\\right)^{2} = 10 \\cdot \\frac{1}{64} \\cdot \\frac{9}{16} = \\frac{90}{1024}') + fd('P(X = 4) = \\binom{5}{4}\\left(\\frac{1}{4}\\right)^{4}\\left(\\frac{3}{4}\\right) = 5 \\cdot \\frac{1}{256} \\cdot \\frac{3}{4} = \\frac{15}{1024}') + fd('P(X = 5) = \\binom{5}{5}\\left(\\frac{1}{4}\\right)^{5} = \\frac{1}{1024}') + fd('P(X \\ge 3) = \\frac{90 + 15 + 1}{1024} = \\frac{106}{1024} \\approx 0.1035')),
+      stk(6, 'c', 'd) Esperanza y desviación estándar', fd('\\mu = np = 5 \\cdot \\frac{1}{4} = 1.25 \\qquad \\sigma^{2} = npq = 5 \\cdot \\frac{1}{4} \\cdot \\frac{3}{4} = \\frac{15}{16} = 0.9375 \\qquad \\sigma = \\sqrt{0.9375} \\approx 0.9682')),
+      stk(7, 'r', 'Respuestas', peBarras([3, 4, 5]) + `<ol type="a" class="small mb-1"><li>${pd(270)} (${pp(270)})</li><li>${pd(781)} (${pp(781)})</li><li>${pd(106)} (${pp(106)}); en rojo las barras que se suman</li><li>μ = 1.25 aciertos, σ ≈ 0.9682</li></ol>`) + ans('Mismos resultados que con el triángulo de Pascal.')
+    ],
+    comparar: () => [
+      stk(1, 'v', 'Las dos tablas son la misma', peTabla([['Con Pascal', x => `${PROW[x]} × ${3 ** (PN - x)}/1024`], ['Con la fórmula', x => `C(5, ${x}) · (1/4)<sup>${x}</sup> (3/4)<sup>${PN - x}</sup>`], ['P(X = x)', x => `<b>${PNUM[x]}/1024 ≈ ${pd(PNUM[x])}</b>`]], [2])),
+      stk(2, 'd', '¿Cuál conviene?', '<ul class="small mb-0"><li><b>Triángulo de Pascal:</b> da de una vez todos los coeficientes; conviene cuando n es pequeño y se pide toda la tabla (o varias x).</li><li><b>Fórmula binomial:</b> calcula directamente la x que se pide; conviene con n grande (el renglón 30 de Pascal es largo) o cuando solo interesa un valor.</li><li>En los dos casos se multiplica <b>número de caminos × valor de un camino</b>: C(n, x) es justamente el número del triángulo.</li></ul>')
+    ]
+  };
+  function sER() {
+    const b = $('#pe-body'); if (!b) return;
+    $('#pe-enun').innerHTML = `<div class="ex-card"><div class="fw-bold mb-1"><i class="bi bi-pencil-square me-1"></i>Problema: el examen sorpresa</div><p class="mb-1">Un alumno del CCH Oriente no estudió para un examen sorpresa de <b>5 preguntas</b> de opción múltiple; cada pregunta tiene <b>4 opciones</b> y solo una es correcta, así que contesta todas al azar. Sea <b>X = número de respuestas correctas</b> en las 5 preguntas.</p><ol type="a" class="mb-0 small"><li>¿Qué probabilidad hay de que acierte exactamente 2?</li><li>¿De que acierte al menos una?</li><li>Si para aprobar necesita al menos 3 aciertos, ¿qué probabilidad tiene de aprobar?</li><li>¿Cuántos aciertos se esperan en promedio y con qué desviación estándar?</li></ol></div>`;
+    const ps = PASOS[PE.m](), todo = PE.m === 'comparar', k = todo ? ps.length : Math.min(PE.k, ps.length);
+    b.innerHTML = ps.slice(0, k).join('');
+    $$('.pe-ctl .pe-m').forEach(x => { const on = x.dataset.v === PE.m; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    $('#pe-nav').hidden = todo; $('#pe-cnt').textContent = `Paso ${k} de ${ps.length}`; $('#pe-nav [data-a="peSig"]').disabled = k >= ps.length;
+    math(b);
+  }
+  ACT.peM = el => { PE.m = el.dataset.v; PE.k = 1; sER(); };
+  ACT.peSig = () => { PE.k++; sER(); };
+  ACT.peTodo = () => { PE.k = 99; sER(); };
+  ACT.peRei = () => { PE.k = 1; sER(); };
+  RENDERS.push(sER);
 })();

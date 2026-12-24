@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.1 Todo Matemáticas II: ecuaciones y funciones cuadráticas, geometría plana y Pitágoras · Matemáticas II · NEQUIZ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/est-aula.css?v=c801270f" rel="stylesheet">
+  <link href="../../css/est/normal.css?v=e3cb8e75" rel="stylesheet">
+  <link href="../../css/est/nuevas.css?v=020afd32" rel="stylesheet">
+  <link href="../../css/est/extras.css?v=20261222b" rel="stylesheet">
+  <link href="../../css/est/anexo-todo.css?v=20261222b" rel="stylesheet">
+  <link href="../../css/mat/anexo-mat.css?v=20261222" rel="stylesheet">
+</head>
+<body class="est-aula" data-base="../../" data-codigo="MAT2-AX01">
+  <div id="site-header"></div>
+  <main id="contenido"><header class="hero-header text-center mb-0"><span class="sym" style="left:6%;top:18%;font-size:4rem">x²</span><span class="sym" style="left:20%;bottom:6%;font-size:3.4rem;animation-delay:1s">Δ = b² − 4ac</span><span class="sym" style="right:8%;top:14%;font-size:4rem;animation-delay:2s">α β γ</span><span class="sym" style="right:22%;bottom:8%;font-size:3.2rem;animation-delay:3s">a² + b² = c²</span><div class="container">
+    <div class="est-unidad">Anexo de repaso · Matemáticas II</div>
+    <h1 class="display-5 fw-bold"><i class="bi bi-triangle-fill text-info me-2" aria-hidden="true"></i>A.1 Todo Matemáticas II</h1>
+    <p class="lead mb-1">Ecuaciones y funciones cuadráticas, geometría plana, congruencia, semejanza, Tales y Pitágoras</p>
+    <p class="mb-3 text-light opacity-75">Laboratorios con deslizadores · problemas paso a paso · colores por elemento · fórmulas y teoremas</p>
+    <div class="hero-btns d-flex gap-2 justify-content-center flex-wrap"><a class="btn btn-info rounded-pill px-4 fw-semibold mb-1" href="#c0"><i class="bi bi-play-fill me-1"></i>Empezar</a><a class="btn btn-outline-light rounded-pill px-4 fw-semibold mb-1" href="#tf"><i class="bi bi-journal-check me-1"></i>Resumen</a><button type="button" class="btn btn-warning rounded-pill px-4 fw-semibold mb-1" data-man=""><i class="bi bi-journal-richtext me-1"></i>Fórmulas y teoremas</button></div>
+  </div></header>
+  <div class="ctl" id="ctl"><div class="container"><div class="ctl-row"><div class="grp-bar" id="grp-bar"></div><div class="d-flex gap-2 ms-auto flex-wrap align-items-center"><button type="button" class="btn btn-sm btn-outline-secondary rounded-pill fw-bold" data-a="axTodos" title="Mostrar todos los pasos de todos los problemas"><i class="bi bi-list-check me-1"></i>Ver soluciones</button><button type="button" class="btn btn-sm btn-warning rounded-pill fw-bold" data-man=""><i class="bi bi-journal-richtext me-1"></i>Fórmulas</button><button type="button" class="btn btn-sm btn-outline-dark rounded-pill fw-bold manb" data-man="" title="Definiciones, teoremas y fórmulas"><i class="bi bi-book-half me-1"></i>Manual</button></div></div><nav class="sec-nav" id="sec-nav" aria-label="Secciones del anexo"></nav></div></div>
+  <div class="container mt-4 mb-5" id="content">
+
+<section class="sec" id="c0" data-g="c" data-s="Mapa del curso"><div class="sec-h"><span class="num">0</span><h2>Mapa de Matemáticas II</h2><span class="lvtag lt1">Inicio</span></div>
+<div class="intro-box"><b><i class="bi bi-lightbulb-fill text-warning me-1"></i>Todo el curso en un solo lugar.</b> Usa la barra de grupos para ver una unidad a la vez o «Todo» para recorrerlo completo. Cada sección tiene un laboratorio o un problema resuelto paso a paso; el botón <b>Fórmulas y teoremas</b> abre la consulta en cualquier momento. <span class="text-muted">Los contextos de los problemas son ficticios; todas las cifras se comprobaron con código.</span></div>
+<div class="row g-3">
+  <div class="col-sm-6 col-lg-3"><div class="ax-met h-100" style="--c:#1c7ed6"><h3>Unidad 1</h3><div class="small">Ecuaciones cuadráticas: factorización, trinomio cuadrado perfecto, fórmula general y discriminante.</div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="ax-met h-100" style="--c:#2f9e44"><h3>Unidad 2</h3><div class="small">Funciones cuadráticas: parábola, vértice, eje de simetría, concavidad, raíces y problemas de máximos.</div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="ax-met h-100" style="--c:#7048e8"><h3>Unidad 3</h3><div class="small">Elementos básicos de geometría plana: ángulos entre paralelas, triángulos y polígonos.</div></div></div>
+  <div class="col-sm-6 col-lg-3"><div class="ax-met h-100" style="--c:#c2255c"><h3>Unidad 4</h3><div class="small">Congruencia, semejanza, teorema de Tales y teorema de Pitágoras.</div></div></div>
+</div>
+<div class="tip-box mt-3" style="--c:#e8590c"><b><i class="bi bi-palette-fill me-1"></i>Código de colores de este anexo:</b> cada elemento conserva su color en fórmulas, tablas y figuras, y lo que interviene en cada paso se resalta.<div class="ax-colores mt-2"><span style="--c:#1c7ed6">a · lado a · vértice A · α</span><span style="--c:#e8590c">b · lado b · vértice B · β</span><span style="--c:#2f9e44">c · lado c · vértice C · γ</span><span style="--c:#7048e8">parábola · modelo</span><span style="--c:#e03131">resultado</span></div></div></section>
+
+<section class="sec" id="u1a" data-g="u1" data-s="Fórmula general"><div class="sec-h"><span class="num">0</span><h2>Fórmula general y discriminante</h2><span class="lvtag lt1">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-primary me-1"></i>Temáticas de la unidad 1.</b> Mueve <b style="color:#1c7ed6">a</b>, <b style="color:#e8590c">b</b> y <b style="color:#2f9e44">c</b>: cada coeficiente conserva su color al sustituir en la fórmula. El discriminante dice cuántas veces la parábola corta al eje x.</div>
+<div class="demo"><div class="fw-bold mb-2"><i class="bi bi-calculator me-1"></i>Laboratorio: ax² + bx + c = 0</div><div id="lab-fg"></div></div></section>
+
+<section class="sec" id="u1b" data-g="u1" data-s="Factorizar y completar"><div class="sec-h"><span class="num">0</span><h2>Factorización y trinomio cuadrado perfecto</h2><span class="lvtag lt2">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-primary me-1"></i>Métodos de resolución.</b> El modelo de área muestra por qué «completar el cuadrado» consiste en sumar la esquina que falta.</div>
+<div class="demo ax-prob"><div id="p-comp"></div></div></section>
+
+<section class="sec" id="u1c" data-g="u1" data-s="Problema"><div class="sec-h"><span class="num">0</span><h2>Un problema con fórmula general</h2><span class="lvtag lt2">Unidad 1</span></div>
+<div class="intro-box"><b><i class="bi bi-1-circle-fill text-primary me-1"></i>Aplicación.</b> Al final se interpreta cada solución en el contexto: no toda solución algebraica tiene sentido.</div>
+<div class="demo ax-prob"><div id="p-jar"></div></div></section>
+
+<section class="sec" id="u2a" data-g="u2" data-s="La parábola"><div class="sec-h"><span class="num">0</span><h2>La función cuadrática y su parábola</h2><span class="lvtag lt1">Unidad 2</span></div>
+<div class="intro-box"><b><i class="bi bi-2-circle-fill text-success me-1"></i>Temáticas de la unidad 2.</b> Con la forma estándar y = <b style="color:#7048e8">a</b>(x − <b style="color:#1c7ed6">h</b>)² + <b style="color:#e8590c">k</b> se lee el vértice de inmediato. La tabla da también la forma general y las raíces.</div>
+<div class="demo"><div class="fw-bold mb-2"><i class="bi bi-graph-up me-1"></i>Laboratorio: y = a(x − h)² + k</div><div id="lab-cua"></div></div></section>
+
+<section class="sec" id="u2b" data-g="u2" data-s="Máximos"><div class="sec-h"><span class="num">0</span><h2>Problema de máximos</h2><span class="lvtag lt2">Unidad 2</span></div>
+<div class="intro-box"><b><i class="bi bi-2-circle-fill text-success me-1"></i>Modelación.</b> El vértice de una parábola que abre hacia abajo es el valor máximo de la función.</div>
+<div class="demo ax-prob"><div id="p-max"></div></div></section>
+
+<section class="sec" id="u3a" data-g="u3" data-s="Paralelas"><div class="sec-h"><span class="num">0</span><h2>Ángulos entre paralelas y una transversal</h2><span class="lvtag lt1">Unidad 3</span></div>
+<div class="intro-box"><b><i class="bi bi-3-circle-fill me-1" style="color:#7048e8"></i>Temáticas de la unidad 3.</b> Mueve el ángulo θ y elige un tipo de pareja: cada pareja se pinta del mismo color.</div>
+<div class="demo"><div class="fw-bold mb-2"><i class="bi bi-slash-lg me-1"></i>Laboratorio: los ocho ángulos</div><div id="lab-par"></div></div></section>
+
+<section class="sec" id="u3b" data-g="u3" data-s="Triángulos y polígonos"><div class="sec-h"><span class="num">0</span><h2>Ángulos interiores de triángulos y polígonos</h2><span class="lvtag lt2">Unidad 3</span></div>
+<div class="intro-box"><b><i class="bi bi-3-circle-fill me-1" style="color:#7048e8"></i>Suma de ángulos.</b> El triángulo es la pieza básica: todo polígono se divide en triángulos.</div>
+<div class="demo ax-prob"><div id="p-ang"></div></div></section>
+
+<section class="sec" id="u4a" data-g="u4" data-s="Pitágoras y triángulos"><div class="sec-h"><span class="num">0</span><h2>Teorema de Pitágoras, tipos de triángulo y notación</h2><span class="lvtag lt1">Unidad 4</span></div>
+<div class="intro-box"><b><i class="bi bi-4-circle-fill me-1" style="color:#c2255c"></i>Temáticas de la unidad 4.</b> Cambia los tres lados y alterna la notación de los ángulos entre <b>α, β, γ</b> y <b>A, B, C</b>. Cada lado, su vértice opuesto y su ángulo comparten color. Los cuadrados sobre los lados muestran el teorema: en un triángulo rectángulo, el área del cuadrado mayor es la suma de las otras dos.</div>
+<div class="demo"><div class="fw-bold mb-2"><i class="bi bi-triangle me-1"></i>Laboratorio: ¿qué triángulo es?</div><div id="lab-tri"></div></div></section>
+
+<section class="sec" id="u4b" data-g="u4" data-s="Problema de Pitágoras"><div class="sec-h"><span class="num">0</span><h2>Problema con el teorema de Pitágoras</h2><span class="lvtag lt2">Unidad 4</span></div>
+<div class="intro-box"><b><i class="bi bi-4-circle-fill me-1" style="color:#c2255c"></i>Aplicación.</b> Primero se identifica cuál lado es la hipotenusa.</div>
+<div class="demo ax-prob"><div id="p-pit"></div></div></section>
+
+<section class="sec" id="u4c" data-g="u4" data-s="Semejanza y Tales"><div class="sec-h"><span class="num">0</span><h2>Semejanza y teorema de Tales</h2><span class="lvtag lt2">Unidad 4</span></div>
+<div class="intro-box"><b><i class="bi bi-4-circle-fill me-1" style="color:#c2255c"></i>Proporcionalidad.</b> Los lados correspondientes de figuras semejantes guardan la misma razón.</div>
+<div class="demo ax-prob"><div id="p-sem"></div></div></section>
+
+<section class="sec" id="u4d" data-g="u4" data-s="Congruencia"><div class="sec-h"><span class="num">0</span><h2>Criterios de congruencia de triángulos</h2><span class="lvtag lt1">Unidad 4</span></div>
+<div class="intro-box"><b><i class="bi bi-4-circle-fill me-1" style="color:#c2255c"></i>Congruencia.</b> Dos triángulos son congruentes si se cumple cualquiera de estos criterios; los elementos de color son los que deben ser iguales.</div>
+<div class="row g-3" id="ax-crit"></div>
+<div class="tip-box mt-3" style="--c:#c2255c"><b>Ojo:</b> «tres ángulos iguales» (AAA) no basta para la congruencia: solo garantiza la <b>semejanza</b>, porque los triángulos pueden tener distinto tamaño.</div></section>
+
+<section class="sec" id="tf" data-g="t" data-s="Resumen"><div class="sec-h"><span class="num">0</span><h2>Resumen: los resultados del anexo</h2><span class="lvtag lt4">Síntesis</span></div>
+<div class="intro-box"><b><i class="bi bi-journal-check text-warning me-1"></i>Lo esencial de cada unidad</b>, con los resultados de los problemas resueltos.</div>
+<div class="ax-kp">
+  <div style="--c:#1c7ed6">Factorización<b>x = 2, x = 3</b></div>
+  <div style="--c:#1c7ed6">Completar el cuadrado<b>x = 1, x = −7</b></div>
+  <div style="--c:#1c7ed6">Huerto<b>5 m × 8 m</b></div>
+  <div style="--c:#2f9e44">Corral máximo<b>10 m × 10 m = 100 m²</b></div>
+  <div style="--c:#7048e8">Tercer ángulo<b>57°</b></div>
+  <div style="--c:#7048e8">Hexágono<b>720° · 120°</b></div>
+  <div style="--c:#c2255c">Escalera<b>6 m</b></div>
+  <div style="--c:#c2255c">Árbol<b>8 m</b></div>
+  <div style="--c:#c2255c">Tales<b>7.5 cm</b></div>
+</div>
+<div class="row g-3 mt-1">
+  <div class="col-md-6"><div class="tip-box h-100" style="--c:#1c7ed6"><b>Ecuaciones cuadráticas.</b> ax² + bx + c = 0 se resuelve por factorización, completando el cuadrado o con la fórmula general. Δ = b² − 4ac indica dos, una o ninguna solución real.</div></div>
+  <div class="col-md-6"><div class="tip-box h-100" style="--c:#2f9e44"><b>Funciones cuadráticas.</b> y = a(x − h)² + k tiene vértice (h, k) y eje x = h. Si a &gt; 0 hay mínimo; si a &lt; 0, máximo. h = −b/(2a).</div></div>
+  <div class="col-md-6"><div class="tip-box h-100" style="--c:#7048e8"><b>Geometría plana.</b> Entre paralelas, los ángulos correspondientes, alternos y opuestos por el vértice son iguales. Un triángulo suma 180°; un polígono de n lados, (n − 2)·180°.</div></div>
+  <div class="col-md-6"><div class="tip-box h-100" style="--c:#c2255c"><b>Congruencia, semejanza y Pitágoras.</b> LLL, LAL y ALA dan congruencia; AA da semejanza. Tales: paralelas forman segmentos proporcionales. a² + b² = c² si y solo si el triángulo es rectángulo.</div></div>
+</div></section>
+
+<section class="sec" id="sF" data-g="t" data-s="Formulario"><div class="sec-h"><span class="num">0</span><h2>Formulario y teoremas</h2><span class="lvtag lt4">Referencia</span></div><div class="intro-box"><b><i class="bi bi-journal-richtext text-warning me-1"></i>Todas las fórmulas y teoremas del anexo</b>, por unidad. Abre la ficha completa en el modal (también con el botón «Fórmulas» de la barra).</div><div class="fcat" id="fm-cat"></div><div class="row g-3" id="fm-grid"></div></section>
+
+  </div>
+  <div class="container"><section class="est-fuentes" id="fuentes" aria-labelledby="fuentes-t"><h2 id="fuentes-t"><i class="bi bi-bookmarks-fill text-warning me-2"></i>Fuentes</h2><ol><li>Escuela Nacional Colegio de Ciencias y Humanidades (2024). <i>Programas de Estudio. Matemáticas I a IV</i>. UNAM.</li><li>OpenStax (2022). <i>Elementary Algebra 2e</i> e <i>Intermediate Algebra 2e</i>. Rice University. <a href="https://openstax.org/subjects/math" target="_blank" rel="noopener">openstax.org</a> (acceso libre). Ecuaciones y funciones cuadráticas, teorema de Pitágoras.</li><li>Euclides. <i>Elementos</i>, libro I (proposiciones 4, 8, 26, 29, 32 y 47) y libro VI (proposición 2): congruencia, paralelas, suma de ángulos, Pitágoras y Tales.</li><li>Los contextos de los problemas son ficticios; las cifras se calcularon y verificaron con código.</li></ol></section></div>
+  </main>
+  <button class="to-top" id="to-top" aria-label="Subir"><i class="bi bi-arrow-up"></i></button>
+  <div class="modal fade" id="manualModal" tabindex="-1" aria-labelledby="manualTitle" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title fw-bold" id="manualTitle"><i class="bi bi-book-half me-2 text-warning"></i>Fórmulas y teoremas: todo Matemáticas II</h5><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body"><div class="row g-3"><div class="col-md-3"><input class="form-control form-control-sm mb-2" id="man-q" placeholder="Buscar concepto…" autocomplete="off" aria-label="Buscar concepto"><div class="man-nav" id="man-nav"></div></div><div class="col-md-9" id="man-body"></div></div></div></div></div></div>
+
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/model/data.js"></script>
+  <script src="../../js/views/header.js"></script>
+  <script src="../../js/views/footer.js"></script>
+  <script src="../../js/views/util.js"></script>
+  <script src="../../js/views/asignatura-view.js"></script>
+  <script src="../../js/views/tema-view.js"></script>
+  <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/labs/est/motor-est.js?v=fe63661a"></script>
+  <script src="../../js/labs/mat/anexo-mat.js?v=20261222"></script>
+  <script src="../../js/labs/mat2-anexo-01.js?v=20261222"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "actualizado": "2026-12-17",
+ "actualizado": "2026-12-22",
  "asignaturas": [
   {
    "codigo": "MAT1",
@@ -177,6 +177,14 @@
        "archivo": "materias/mat1/u4-06-sistemas-de-ecuaciones-lineales-3-3.html"
       }
      ]
+    }
+   ],
+   "anexos": [
+    {
+     "codigo": "MAT1-AX01",
+     "numeracion": "A.1",
+     "titulo": "Todo Matemáticas I: números, variación, ecuaciones y sistemas (repaso)",
+     "archivo": "materias/mat1/anexo-01-todo-matematicas-1.html"
     }
    ]
   },
@@ -421,6 +429,14 @@
        "archivo": "materias/mat2/u4-12-problemas-de-longitudes-y-areas-congruencia-semejanza-tales.html"
       }
      ]
+    }
+   ],
+   "anexos": [
+    {
+     "codigo": "MAT2-AX01",
+     "numeracion": "A.1",
+     "titulo": "Todo Matemáticas II: cuadráticas, geometría plana, Tales y Pitágoras (repaso)",
+     "archivo": "materias/mat2/anexo-01-todo-matematicas-2.html"
     }
    ]
   },
@@ -668,6 +684,14 @@
       }
      ]
     }
+   ],
+   "anexos": [
+    {
+     "codigo": "MAT3-AX01",
+     "numeracion": "A.1",
+     "titulo": "Todo Matemáticas III: trigonometría, recta y cónicas (repaso)",
+     "archivo": "materias/mat3/anexo-01-todo-matematicas-3.html"
+    }
    ]
   },
   {
@@ -882,6 +906,14 @@
       }
      ]
     }
+   ],
+   "anexos": [
+    {
+     "codigo": "MAT4-AX01",
+     "numeracion": "A.1",
+     "titulo": "Todo Matemáticas IV: funciones polinomiales, racionales, exponenciales, logarítmicas y trigonométricas (repaso)",
+     "archivo": "materias/mat4/anexo-01-todo-matematicas-4.html"
+    }
    ]
   },
   {
@@ -979,6 +1011,20 @@
        "archivo": "materias/est1/u3-04-probabilidad-condicional-y-de-eventos-independientes.html"
       }
      ]
+    }
+   ],
+   "anexos": [
+    {
+     "codigo": "EST1-AX01",
+     "numeracion": "A.1",
+     "titulo": "Axioma y dogma: el axioma de Kolmogorov y la carrera de tres caballos (complementario)",
+     "archivo": "materias/est1/anexo-01-axioma-y-dogma.html"
+    },
+    {
+     "codigo": "EST1-AX02",
+     "numeracion": "A.2",
+     "titulo": "Todo Estadística I: ¿cuántas horas duermen los alumnos del CCH? (repaso)",
+     "archivo": "materias/est1/anexo-02-todo-estadistica-1.html"
     }
    ]
   },
@@ -1079,6 +1125,12 @@
      "numeracion": "A.2",
      "titulo": "Función de distribución de probabilidad (FDP): del diagrama de árbol a la esperanza (complementario)",
      "archivo": "materias/est2/anexo-02-funcion-de-distribucion-de-probabilidad.html"
+    },
+    {
+     "codigo": "EST2-AX03",
+     "numeracion": "A.3",
+     "titulo": "Todo Estadística II: un caso del CCH Oriente (complementario)",
+     "archivo": "materias/est2/anexo-03-todo-estadistica-2.html"
     }
    ]
   },
@@ -1533,6 +1585,342 @@
      "numeracion": "A.1",
      "titulo": "Swing en tu celular (complementario)",
      "archivo": "materias/cib2/anexo-01-swing-en-tu-celular.html"
+    },
+    {
+     "codigo": "CIB2-AX02",
+     "numeracion": "A.2",
+     "titulo": "Ejercicios: Java desde cero (complementario)",
+     "archivo": "materias/cib2/anexo-02-ejercicios.html"
+    }
+   ]
+  },
+  {
+   "codigo": "FIL1",
+   "carpeta": "fil1",
+   "nombre": "Filosofía I",
+   "orden": 9,
+   "unidades": [
+    {
+     "codigo": "FIL1-U1",
+     "numero": 1,
+     "titulo": "La filosofía y el ser humano",
+     "horas": "32 hrs.",
+     "temas": [
+      {
+       "codigo": "FIL1-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "La filosofía: especificidad, áreas y problemas",
+       "archivo": "materias/fil1/u1-01-la-filosofia-especificidad-areas-y-problemas.html"
+      },
+      {
+       "codigo": "FIL1-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Origen e historicidad de la filosofía",
+       "archivo": "materias/fil1/u1-02-origen-e-historicidad-de-la-filosofia.html"
+      },
+      {
+       "codigo": "FIL1-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Naturaleza y condición humana",
+       "archivo": "materias/fil1/u1-03-naturaleza-y-condicion-humana.html"
+      },
+      {
+       "codigo": "FIL1-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Estética de la existencia",
+       "archivo": "materias/fil1/u1-04-estetica-de-la-existencia.html"
+      },
+      {
+       "codigo": "FIL1-U1-T05",
+       "numeracion": "1.5",
+       "titulo": "Problemas del conocimiento y la verdad",
+       "archivo": "materias/fil1/u1-05-problemas-del-conocimiento-y-la-verdad.html"
+      },
+      {
+       "codigo": "FIL1-U1-T06",
+       "numeracion": "1.6",
+       "titulo": "La dimensión política de la vida humana",
+       "archivo": "materias/fil1/u1-06-la-dimension-politica-de-la-vida-humana.html"
+      }
+     ]
+    },
+    {
+     "codigo": "FIL1-U2",
+     "numero": 2,
+     "titulo": "Argumentación filosófica",
+     "horas": "32 hrs.",
+     "temas": [
+      {
+       "codigo": "FIL1-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Lenguaje y argumentación",
+       "archivo": "materias/fil1/u2-01-lenguaje-y-argumentacion.html"
+      },
+      {
+       "codigo": "FIL1-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Elementos y estructura de los argumentos",
+       "archivo": "materias/fil1/u2-02-elementos-y-estructura-de-los-argumentos.html"
+      },
+      {
+       "codigo": "FIL1-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Argumentos correctos y falaces",
+       "archivo": "materias/fil1/u2-03-argumentos-correctos-y-falaces.html"
+      },
+      {
+       "codigo": "FIL1-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Argumentación y toma de decisiones razonables",
+       "archivo": "materias/fil1/u2-04-argumentacion-y-toma-de-decisiones-razonables.html"
+      },
+      {
+       "codigo": "FIL1-U2-T05",
+       "numeracion": "2.5",
+       "titulo": "Argumentación sobre problemáticas contemporáneas",
+       "archivo": "materias/fil1/u2-05-argumentacion-sobre-problematicas-contemporaneas.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "FIL2",
+   "carpeta": "fil2",
+   "nombre": "Filosofía II",
+   "orden": 10,
+   "unidades": [
+    {
+     "codigo": "FIL2-U1",
+     "numero": 1,
+     "titulo": "Introducción a la Ética",
+     "horas": "32 hrs.",
+     "temas": [
+      {
+       "codigo": "FIL2-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Problemas éticos y morales",
+       "archivo": "materias/fil2/u1-01-problemas-eticos-y-morales.html"
+      },
+      {
+       "codigo": "FIL2-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Posturas éticas y pluralidad de morales",
+       "archivo": "materias/fil2/u1-02-posturas-eticas-y-pluralidad-de-morales.html"
+      },
+      {
+       "codigo": "FIL2-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Libertad, conciencia y responsabilidad moral",
+       "archivo": "materias/fil2/u1-03-libertad-conciencia-y-responsabilidad-moral.html"
+      },
+      {
+       "codigo": "FIL2-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Ética y diversidad cultural",
+       "archivo": "materias/fil2/u1-04-etica-y-diversidad-cultural.html"
+      },
+      {
+       "codigo": "FIL2-U1-T05",
+       "numeracion": "1.5",
+       "titulo": "Ética aplicada y bioética",
+       "archivo": "materias/fil2/u1-05-etica-aplicada-y-bioetica.html"
+      },
+      {
+       "codigo": "FIL2-U1-T06",
+       "numeracion": "1.6",
+       "titulo": "Problemas éticos de la sociedad contemporánea",
+       "archivo": "materias/fil2/u1-06-problemas-eticos-de-la-sociedad-contemporanea.html"
+      }
+     ]
+    },
+    {
+     "codigo": "FIL2-U2",
+     "numero": 2,
+     "titulo": "Introducción a la Estética",
+     "horas": "32 hrs.",
+     "temas": [
+      {
+       "codigo": "FIL2-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Génesis e historicidad de la estética",
+       "archivo": "materias/fil2/u2-01-genesis-e-historicidad-de-la-estetica.html"
+      },
+      {
+       "codigo": "FIL2-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Categorías estéticas",
+       "archivo": "materias/fil2/u2-02-categorias-esteticas.html"
+      },
+      {
+       "codigo": "FIL2-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "El arte y la obra de arte",
+       "archivo": "materias/fil2/u2-03-el-arte-y-la-obra-de-arte.html"
+      },
+      {
+       "codigo": "FIL2-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Experiencia estética y juicio estético",
+       "archivo": "materias/fil2/u2-04-experiencia-estetica-y-juicio-estetico.html"
+      },
+      {
+       "codigo": "FIL2-U2-T05",
+       "numeracion": "2.5",
+       "titulo": "Dimensiones morales y políticas del arte",
+       "archivo": "materias/fil2/u2-05-dimensiones-morales-y-politicas-del-arte.html"
+      },
+      {
+       "codigo": "FIL2-U2-T06",
+       "numeracion": "2.6",
+       "titulo": "Problemas contemporáneos del arte y la estética",
+       "archivo": "materias/fil2/u2-06-problemas-contemporaneos-del-arte-y-la-estetica.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "TSF1",
+   "carpeta": "tsf1",
+   "nombre": "Temas Selectos de Filosofía I",
+   "orden": 11,
+   "unidades": [
+    {
+     "codigo": "TSF1-U1",
+     "numero": 1,
+     "titulo": "Teoría del conocimiento",
+     "horas": "32 hrs.",
+     "temas": [
+      {
+       "codigo": "TSF1-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Tipos de conocimiento",
+       "archivo": "materias/tsf1/u1-01-tipos-de-conocimiento.html"
+      },
+      {
+       "codigo": "TSF1-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "Conocimiento, creencia y opinión",
+       "archivo": "materias/tsf1/u1-02-conocimiento-creencia-y-opinion.html"
+      },
+      {
+       "codigo": "TSF1-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "La verdad y la posverdad",
+       "archivo": "materias/tsf1/u1-03-la-verdad-y-la-posverdad.html"
+      },
+      {
+       "codigo": "TSF1-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Fundamentación del conocimiento en las ciencias",
+       "archivo": "materias/tsf1/u1-04-fundamentacion-del-conocimiento-en-las-ciencias.html"
+      }
+     ]
+    },
+    {
+     "codigo": "TSF1-U2",
+     "numero": 2,
+     "titulo": "Humanidades, ciencias y tecnología",
+     "horas": "32 hrs.",
+     "temas": [
+      {
+       "codigo": "TSF1-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Ciencia, tecnología y humanidades",
+       "archivo": "materias/tsf1/u2-01-ciencia-tecnologia-y-humanidades.html"
+      },
+      {
+       "codigo": "TSF1-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Límites éticos de la racionalidad instrumental",
+       "archivo": "materias/tsf1/u2-02-limites-eticos-de-la-racionalidad-instrumental.html"
+      },
+      {
+       "codigo": "TSF1-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Controversias éticas de la ciencia y la tecnología",
+       "archivo": "materias/tsf1/u2-03-controversias-eticas-de-la-ciencia-y-la-tecnologia.html"
+      },
+      {
+       "codigo": "TSF1-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Buenas prácticas para el desarrollo sostenible",
+       "archivo": "materias/tsf1/u2-04-buenas-practicas-para-el-desarrollo-sostenible.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "codigo": "TSF2",
+   "carpeta": "tsf2",
+   "nombre": "Temas Selectos de Filosofía II",
+   "orden": 12,
+   "unidades": [
+    {
+     "codigo": "TSF2-U1",
+     "numero": 1,
+     "titulo": "Filosofía política",
+     "horas": "32 hrs.",
+     "temas": [
+      {
+       "codigo": "TSF2-U1-T01",
+       "numeracion": "1.1",
+       "titulo": "Ciencia política y filosofía política",
+       "archivo": "materias/tsf2/u1-01-ciencia-politica-y-filosofia-politica.html"
+      },
+      {
+       "codigo": "TSF2-U1-T02",
+       "numeracion": "1.2",
+       "titulo": "El ser humano como sujeto político",
+       "archivo": "materias/tsf2/u1-02-el-ser-humano-como-sujeto-politico.html"
+      },
+      {
+       "codigo": "TSF2-U1-T03",
+       "numeracion": "1.3",
+       "titulo": "Estado, Nación y ciudadanía",
+       "archivo": "materias/tsf2/u1-03-estado-nacion-y-ciudadania.html"
+      },
+      {
+       "codigo": "TSF2-U1-T04",
+       "numeracion": "1.4",
+       "titulo": "Filosofía iberoamericana y movimientos sociales",
+       "archivo": "materias/tsf2/u1-04-filosofia-iberoamericana-y-movimientos-sociales.html"
+      }
+     ]
+    },
+    {
+     "codigo": "TSF2-U2",
+     "numero": 2,
+     "titulo": "Repercusiones de la filosofía política en el mundo actual",
+     "horas": "32 hrs.",
+     "temas": [
+      {
+       "codigo": "TSF2-U2-T01",
+       "numeracion": "2.1",
+       "titulo": "Poder, biopolítica, necropolítica y geopolítica",
+       "archivo": "materias/tsf2/u2-01-poder-biopolitica-necropolitica-y-geopolitica.html"
+      },
+      {
+       "codigo": "TSF2-U2-T02",
+       "numeracion": "2.2",
+       "titulo": "Democracia y gobernanza",
+       "archivo": "materias/tsf2/u2-02-democracia-y-gobernanza.html"
+      },
+      {
+       "codigo": "TSF2-U2-T03",
+       "numeracion": "2.3",
+       "titulo": "Valores de la democracia y cultura de la paz",
+       "archivo": "materias/tsf2/u2-03-valores-de-la-democracia-y-cultura-de-la-paz.html"
+      },
+      {
+       "codigo": "TSF2-U2-T04",
+       "numeracion": "2.4",
+       "titulo": "Género y política",
+       "archivo": "materias/tsf2/u2-04-genero-y-politica.html"
+      }
+     ]
     }
    ]
   }

@@ -573,7 +573,7 @@
     function sync() { if (sel && sel.value !== actual) abre(sel.value, 0); }
     if (sel) { sel.addEventListener('change', sync); }
     if (form) { form.addEventListener('submit', function () { setTimeout(sync, 0); }); form.addEventListener('click', function (e) { if (e.target.closest('[data-accion="restablecer"]')) setTimeout(sync, 0); }); }
-    abre(sel ? sel.value : 'wiener', 0);
+    if (sel) abre(sel.value, 0);               /* en la 1.2 la página abre a la persona elegida al mostrar la pestaña «Su obra» (verificación 102) */
     window.FV_ABRE = abre;                         /* para pruebas */
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(init, 0); }); else setTimeout(init, 0);

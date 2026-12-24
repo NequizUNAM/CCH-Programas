@@ -29,7 +29,7 @@
     '</ol></div></nav>{{/if}}'
   );
 
-  var AREAS = { MAT: 'Matemáticas', EST: 'Estadística y Probabilidad', CIB: 'Cibernética y Computación' };
+  var AREAS = { MAT: 'Matemáticas', EST: 'Estadística y Probabilidad', CIB: 'Cibernética y Computación', FIL: 'Filosofía', TSF: 'Temas Selectos de Filosofía' };
 
   function grupos(cat, base, activa) {
     var out = [], mapa = {};
