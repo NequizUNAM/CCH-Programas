@@ -96,3 +96,4 @@
 .anexo-circ .t-volt{color:var(--volt-t)}.anexo-circ .t-amp{color:var(--amp-t)}.anexo-circ .t-res{color:var(--res-t)}
 .anexo-circ .b-volt{background:var(--volt-t)!important}.anexo-circ .b-amp{background:var(--amp-t)!important}.anexo-circ .b-res{background:var(--res-t)!important}
 .anexo-circ .dot.seen{color:#247834}
+.anexo-circ .result-big .opacity-75{opacity:.9!important}

@@ -664,7 +664,9 @@ button.chipx:hover{transform:translateY(-2px)}
 .escalera__t{border-collapse:collapse;font-family:Consolas,"Courier New",monospace;font-size:.95rem}
 .escalera__t th{font-family:system-ui,sans-serif;font-size:.78rem;color:var(--texto-suave);padding:.2rem .55rem;border-bottom:2px solid #7B3FA0}
 .escalera__t td{padding:.3rem .6rem;text-align:center;border-bottom:1px solid var(--borde)}
-.escalera__t tr{opacity:.15;transition:opacity .4s}
+/* V-130: solo los renglones de pasos que aún no llegan se atenúan (el encabezado siempre se ve) y su texto no se
+   adelanta: así no se lee la respuesta antes de tiempo ni queda texto de 1.25:1 */
+.escalera__t tbody tr{opacity:.15;transition:opacity .4s}.escalera__t tbody tr:not(.on) td{color:transparent}
 .escalera__t tr.on{opacity:1;animation:pop .45s both;animation-delay:calc(var(--i)*120ms)}
 .escalera__r{font-weight:900;color:#C62828;background:#FDECEC}
 .escalera__flecha{display:flex;flex-direction:column;align-items:center;color:#C62828;font-weight:700;font-size:.8rem;animation:floaty 2.2s ease-in-out infinite}
@@ -1997,7 +1999,18 @@ button.nb-chip{cursor:pointer;min-height:44px}button.nb-chip.on{background:var(-
 .amp-lienzo :has(> canvas){overflow-x:auto!important;max-width:100%}
 
 /* D10 · Pantallas táctiles: botones y listas de al menos 36 px de alto para tocarlos con el dedo */
-@media (pointer:coarse){main button:not(.btn-close):not(.dot):not(.amp-btn),main .btn,main select{min-height:36px}main .ed-del{min-width:36px}}
+@media (pointer:coarse) and (min-width:577px){main button:not(.btn-close):not(.dot):not(.amp-btn),main .btn,main select{min-height:36px}main .ed-del{min-width:36px}}
+/* V-130 (D12) · Celular (hasta 576 px): todo control mide al menos 44 × 44 px (README §5, V-24): botones, campos, listas,
+   pestañas, resúmenes y celdas que se tocan, también en los modales. En tableta y PC no cambia nada (arriba, D10 sigue con
+   36 px en pantallas táctiles más anchas). Las piezas de las figuras SVG se agrandan en sus motores (área invisible). */
+@media (max-width:576px){
+:is(main,.modal) :is(button,.btn,[role=button],[role=tab]):not(svg *){min-height:44px;min-width:44px}
+:is(main,.modal) :is(select,textarea,input:not([type=checkbox]):not([type=radio]):not([type=hidden])){min-height:44px}
+:is(main,.modal) a.btn:not(.d-block){display:inline-flex;align-items:center;justify-content:center}
+:is(main,.modal) :is(td,th)[role=button]{height:44px}
+:is(main,.modal) summary{min-height:44px}
+:where(main,.modal) summary{padding-block:11px}
+}
 /* V-130 (D11): componentes de Bootstrap con texto de color llevados a 4.6:1 (mismo matiz, menos luminosidad).
    .text-danger y .text-secondary toman el tono por sus variables -rgb; .btn-info con texto blanco pasa a texto oscuro
    (el cian claro se conserva, como los demás .btn-info del sitio); los botones de contorno usan el tono en texto y borde. */

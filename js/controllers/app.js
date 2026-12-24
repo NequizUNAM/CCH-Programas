@@ -104,7 +104,8 @@
       for (var x = s.parentElement; x && !x.matches('section, main, body'); x = x.parentElement)
         if (x.querySelector('input:not([type=hidden]), select, button:not(.amp-btn)')) return x;
     }
-    return s.closest('.tarjeta--lab, .demo, .ej-card, .explora') || s.closest('figure, .tarjeta') || s.parentElement;
+    /* G29: si la figura está dentro del envoltorio 2D|3D (js/3d/c3d.js), el bloque es el contenedor del envoltorio */
+    return s.closest('.tarjeta--lab, .demo, .ej-card, .explora') || s.closest('figure, .tarjeta') || (s.closest('.c3d') || s).parentElement;
   }
   function revisar() {
     pend = 0;

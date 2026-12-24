@@ -129,7 +129,7 @@
     .freq-table td.chg { background:#fff4e0; }
     .freq-table.anim td.chg { animation:flash 1s both; }
     @keyframes flash { 0% { background:#ffd8a8; transform:scale(1.08); } 100% { background:#fff4e0; transform:none; } }
-    .freq-table th small { display:block; font-weight:500; opacity:.75; font-size:.7rem; }
+    .freq-table th small { display:block; font-weight:500; opacity:.9; font-size:.7rem; }
     .real-banner { border:2px solid #f08c00; border-radius:16px; background:#fffaf0; padding:1rem 1.2rem; animation:pop .4s both; }
     .imp { display:inline-flex; align-items:center; gap:.3rem; border-radius:999px; font-size:.8rem; font-weight:700; padding:.15rem .7rem; margin:.15rem .2rem .15rem 0; }
     .imp.yes { background:#fff4e0; color:#A94E08; border:1.5px solid #f08c00; } .imp.no { background:#f1f5f9; color:#5B6A7F; border:1.5px solid #e2e8f0; }
@@ -244,7 +244,7 @@
     .form-tbl .badge-v { position:absolute; left:.5rem; top:.4rem; font-size:.7rem; font-weight:800; color:#fff; border-radius:999px; padding:.05rem .6rem; background:#626A71; }
     .form-tbl tr.vm .badge-v { background:#e8590c; } .form-tbl tr.vp .badge-v { background:#2f9e44; }
     .form-tbl tr { animation:pop .5s both; }
-    .strength { display:flex; gap:2px; margin:.4rem 0; } .strength span { flex:1; text-align:center; font-size:.7rem; font-weight:700; color:#fff; padding:.15rem 0; border-radius:4px; opacity:.35; } .strength span.on { opacity:1; transform:scaleY(1.15); box-shadow:var(--shadow-sm); }
+    .strength { display:flex; gap:2px; margin:.4rem 0; } .strength span { flex:1; text-align:center; font-size:.7rem; font-weight:700; color:var(--ct, var(--c,#475569)); background:color-mix(in srgb,var(--c,#94a3b8) 14%,#fff); padding:.15rem 0; border-radius:4px; } .strength span.on { background:var(--ct, var(--c,#475569)); color:#fff; transform:scaleY(1.15); box-shadow:var(--shadow-sm); }
     @media (prefers-reduced-motion:reduce) { .sc-pt,.sc-fade,.sc-line,.sc-res,.sstep,.tile,.tile::after { animation:none !important; opacity:1 !important; transform:none !important; stroke-dashoffset:0 !important; } .tile::after { transform:scaleX(1) !important; } }
     .noanim .sc-pt, .noanim .sc-fade, .noanim .sc-line, .noanim .sc-res { animation:none !important; opacity:1; transform:none; stroke-dashoffset:0; }
     .noanim .sc-res { transform:scaleY(1); }

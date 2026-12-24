@@ -166,6 +166,8 @@ function pagina($p) {
   $asig = $p['asig']; $nombre = $p['asig_nombre'];
   $archivo = $p['archivo'];
   $scripts = '';
+  /* G29 (verificación 131): figuras 2D | 3D con three.js en todo Cibernética I (css/c3d.css + js/3d/c3d.js) */
+  $c3d = strpos($p['codigo'], 'CIB1') === 0;
   foreach ($p['js'] as $j) $scripts .= "  <script src=\"{$base}js/labs/$j\"></script>\n";
   $cuerpo = preg_replace_callback('~<pre class="mini-pre">(.*?)</pre>~s', function ($m) { return '<pre class="mini-pre">' . str_replace(['\\n', '\\t'], ["\n", "\t"], $m[1]) . '</pre>'; }, $p['cuerpo']);
   $idx = indice_codigo();
@@ -180,7 +182,7 @@ function pagina($p) {
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="' . $base . 'css/main.css" rel="stylesheet">
-</head>
+' . ($c3d ? '  <link href="' . $base . 'css/c3d.css" rel="stylesheet">' . "\n" : '') . '</head>
 <body data-base="' . $base . '" data-codigo="' . $p['codigo'] . '">
   <div id="site-header"></div>
   <main id="contenido">
@@ -214,7 +216,7 @@ function pagina($p) {
   <script src="' . $base . 'js/controllers/app.js"></script>
   <script src="' . $base . 'js/labs/motor-mat.js"></script>
   <script src="' . $base . 'js/labs/motor-cib.js"></script>
-' . $scripts . '</body>
+' . $scripts . ($c3d ? '  <script src="' . $base . 'js/3d/c3d.js"></script>' . "\n" : '') . '</body>
 </html>
 ';
   file_put_contents(RAIZ . '/' . $archivo, $html);

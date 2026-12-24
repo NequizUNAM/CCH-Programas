@@ -203,9 +203,10 @@
           ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y - 14, w, 22, 8) : ctx.rect(x, y - 14, w, 22); ctx.fill();
           ctx.fillStyle = '#fff'; ctx.fillText(txt, x + 7, y + 2);
         };
-        lab('VOLTAJE = presión: ' + V + ' V', 165, 40, '#f08c00');
-        lab('RESISTENCIA = estrechamiento: ' + R + ' Ω', 235, 140, '#e03131');
-        lab('CORRIENTE = caudal', 440, 175, '#1c7ed6');
+        /* fondos más oscuros que la figura para el texto blanco (AA ≥ 4.5:1, LEC-026 · V-131) */
+        lab('VOLTAJE = presión: ' + V + ' V', 165, 40, '#A85200');
+        lab('RESISTENCIA = estrechamiento: ' + R + ' Ω', 235, 140, '#C62828');
+        lab('CORRIENTE = caudal', 440, 175, '#1864AB');
         lab('CARGA', 600, 282, '#495057');
       }
     }
@@ -250,7 +251,7 @@
         ctx.strokeStyle = '#212529'; ctx.lineWidth = 3;
         ctx.beginPath(); ctx.moveTo(28, 90); ctx.lineTo(52, 90); ctx.stroke();
         ctx.beginPath(); ctx.moveTo(33, 106); ctx.lineTo(47, 106); ctx.stroke();
-        ctx.fillStyle = '#e03131'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('+', 56, 94); ctx.fillStyle = '#212529'; ctx.fillText('−', 56, 112);
+        ctx.fillStyle = '#C62828'; ctx.font = 'bold 14px sans-serif'; ctx.fillText('+', 56, 94); ctx.fillStyle = '#212529'; ctx.fillText('−', 56, 112);
       } else {
         ctx.beginPath(); ctx.arc(40, 100, 16, 0, 6.283); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = '#212529'; ctx.stroke();
         ctx.beginPath(); for (let x = -9; x <= 9; x++) { const y = 100 - Math.sin(x / 9 * Math.PI) * 6; if (x === -9) ctx.moveTo(40 + x, y); else ctx.lineTo(40 + x, y); } ctx.stroke();
@@ -367,8 +368,10 @@
     function drawChart(d) {
       const cv = $('#ohm-chart'), ctx = setupCanvas(cv, 320, 200);
       ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 320, 200);
-      if (!d) { ctx.fillStyle = '#868e96'; ctx.font = '13px sans-serif'; ctx.fillText('Completa los datos para ver la gráfica', 40, 100); return; }
+      if (!d) { cv.__c3dDatos = null; ctx.fillStyle = '#64748b'; ctx.font = '13px sans-serif'; ctx.fillText('Completa los datos para ver la gráfica', 40, 100); return; }
       const L = 52, B = 160, Tt = 14, Rr = 304, Vmax = Math.max(d.V * 1.5, 1e-6), Imax = Vmax / d.R;
+      /* la vista 3D (js/3d/c3d-circuitos.js) dibuja lo mismo con estos datos */
+      cv.__c3dDatos = { V: d.V, I: d.I, R: d.R, Vmax: Vmax, Imax: Imax, tV: eng(d.V, 'V'), tI: eng(d.I, 'A'), tImax: eng(Imax, 'A'), tR: eng(d.R, 'Ω') };
       ctx.strokeStyle = '#dee2e6'; ctx.lineWidth = 1;
       for (let k = 0; k <= 4; k++) { const x = L + (Rr - L) * k / 4, y = B - (B - Tt) * k / 4; ctx.beginPath(); ctx.moveTo(x, Tt); ctx.lineTo(x, B); ctx.moveTo(L, y); ctx.lineTo(Rr, y); ctx.stroke(); }
       ctx.strokeStyle = '#212529'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(L, Tt); ctx.lineTo(L, B); ctx.lineTo(Rr, B); ctx.stroke();
@@ -380,7 +383,7 @@
       ctx.fillStyle = '#343a40'; ctx.font = '11px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText(eng(d.V, 'V'), Math.min(px, Rr - 18), B + 14); ctx.fillText('Voltaje (V) →', (L + Rr) / 2, 192);
       ctx.textAlign = 'right'; ctx.fillText(eng(d.I, 'A'), L - 4, py + 4); ctx.fillText(eng(Imax, 'A'), L - 4, Tt + 8);
-      ctx.textAlign = 'left'; ctx.fillStyle = '#e03131'; ctx.fillText('R = ' + eng(d.R, 'Ω'), L + 8, Tt + 14);
+      ctx.textAlign = 'left'; ctx.fillStyle = '#C62828'; ctx.fillText('R = ' + eng(d.R, 'Ω'), L + 8, Tt + 14);
       ctx.save(); ctx.translate(11, 95); ctx.rotate(-Math.PI / 2); ctx.fillStyle = '#343a40'; ctx.textAlign = 'center'; ctx.fillText('Corriente (I)', 0, 0); ctx.restore();
     }
 
@@ -723,8 +726,11 @@
       $('#water-canvas').dataset.vis = 'water'; io.observe($('#water-canvas'));
       $('#s3').dataset.vis = 'acdc'; io.observe($('#s3'));
       let prev = performance.now(), T = 0;
+      /* estado compartido con la vista 3D (js/3d/c3d-circuitos.js): mismo reloj, mismas partículas y mismos controles */
+      const c3dEst = { water: water, ac: ac, T: 0 };
+      ['#water-canvas', '#dc-loop', '#dc-wave', '#ac-loop', '#ac-wave'].forEach(s => { $(s).__c3dEst = c3dEst; });
       function frame(now) {
-        const dt = Math.min((now - prev) / 1000, 0.1); prev = now; if (!reduceMotion) T += dt;
+        const dt = Math.min((now - prev) / 1000, 0.1); prev = now; if (!reduceMotion) T += dt; c3dEst.T = T;
         if (vis.water) drawWater(wctx, T);
         if (vis.acdc) {
           drawLoop(ctxs.dcl, 'dc', T); drawWave(ctxs.dcw, 'dc', T); drawLoop(ctxs.acl, 'ac', T); drawWave(ctxs.acw, 'ac', T);

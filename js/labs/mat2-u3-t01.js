@@ -17,7 +17,9 @@
     [1830, 'No euclidianas', 'Lobachevski y Bolyai (y después Riemann) construyen geometrías coherentes sin el quinto postulado.']
   ];
   function labLinea() {
-    var raiz = $('#lab-linea'); if (!raiz) return; var svg = $('svg.mx-fig', raiz), res = $('.mx-resumen', raiz), G = X.geo(svg, 640, 200), x0 = 30, x1 = 610;
+    var raiz = $('#lab-linea'); if (!raiz) return; var svg = $('svg.mx-fig', raiz), res = $('.mx-resumen', raiz);
+    /* V-130 (D12): en el celular, espacio bajo los hitos de abajo para que su área táctil mida 46 px (entre la línea y el borde) */
+    var ut = Util.unidadesTactiles ? Util.unidadesTactiles(svg, 640) : 0, G = X.geo(svg, 640, Math.max(200, Math.ceil(110 + ut + 1))), x0 = 30, x1 = 610;
     var sx = function (a) { var t = a < 0 ? (a + 1900) / 2300 * 0.62 : 0.62 + a / 1900 * 0.38; return x0 + (x1 - x0) * t; };
     X.animatePath(G.seg([x0, 110], [x1, 110], { w: 3, col: '#002663' }), 1200);
     [[-1500, '1500 a. n. e.'], [-500, '500 a. n. e.'], [0, '0'], [1000, '1000'], [1800, '1800']].forEach(function (m) { G.seg([sx(m[0]), 104], [sx(m[0]), 116], { w: 1.5 }); G.txt([sx(m[0]), 132], m[1], { cls: 'mx-tick' }); });
@@ -28,6 +30,7 @@
       function ver() { res.innerHTML = '<p class="mb-0 tarjeta tarjeta--ctx"><b>' + h[1] + ' (' + (h[0] < 0 ? 'hacia ' + (-h[0]) + ' a. n. e.' : h[0] < 1000 ? 'hacia ' + h[0] : h[0]) + ').</b> ' + h[2] + '</p>'; }
       gg.addEventListener('click', ver); gg.addEventListener('focus', ver); gg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); ver(); } }); });
     res.innerHTML = '<p class="mb-0">Pulsa un hito para leer qué ocurrió.</p>';
+    if (Util.alCambiarAncho) Util.alCambiarAncho(svg, labLinea);
   }
 
   var V = V2.V;

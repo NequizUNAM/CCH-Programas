@@ -248,7 +248,15 @@
      A, B: etiquetas; fl: [[i, j]] flechas de A[i] a B[j].
      op: {W, H, nA, nB, sel:i (A seleccionado), marcaB:{j:true}, colF(i, j), clic(lado, índice)} */
   function sagital(svg, A, B, fl, op) {
-    op = op || {}; var W = op.W || 640, H = op.H || 300; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); X.clear(svg);
+    op = op || {}; var W = op.W || 640, H = op.H || 300;
+    /* V-130 (D12): si los nodos se tocan, en el celular hay al menos 46 px de alto por nodo para su área táctil; la
+       figura, más alta, deja desplazar la página con el dedo y se vuelve a trazar si cambia su ancho */
+    if (op.clic && window.Util && Util.unidadesTactiles) {
+      var ut = Util.unidadesTactiles(svg, W); if (ut) H = Math.max(H, Math.ceil(70 + Math.max(A.length, B.length, 1) * ut));
+      svg.style.touchAction = ut ? 'manipulation' : '';
+      svg.__sag = [svg, A, B, fl, op]; Util.alCambiarAncho(svg, function () { sagital.apply(null, svg.__sag); });
+    }
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); X.clear(svg);
     var top = 48, bot = H - 22, xa = W * 0.26, xb = W * 0.74, cy = (top + bot) / 2, ry = (bot - top) / 2 + 6;
     var yy = function (i, n) { return top + (bot - top) * (i + 0.5) / n; };
     el('ellipse', { cx: xa, cy: cy, rx: 78, ry: ry, fill: 'var(--pastel-azul)', stroke: '#90CAF9', 'stroke-width': 2 }, svg);

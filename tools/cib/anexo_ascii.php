@@ -114,6 +114,7 @@ $page = <<<HTML
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
   <link href="../../css/anexo-ascii.css" rel="stylesheet">
+  <link href="../../css/c3d.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB1-AX02">
   <div id="site-header"></div>
@@ -150,6 +151,7 @@ $fhtml
   <script src="../../js/labs/motor-mat.js"></script>
   <script src="../../js/labs/motor-cib.js"></script>
   <script src="../../js/labs/cib1-anexo-ascii.js"></script>
+  <script src="../../js/3d/c3d.js"></script>
 </body>
 </html>
 

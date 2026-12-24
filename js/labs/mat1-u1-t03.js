@@ -58,6 +58,10 @@
     function dibujar() {
       var N = +sl.value; lbl.textContent = N; X.clear(svg);
       var W = 640, x0 = 44, w = W - x0 - 10, h = Math.min(32, 400 / N), y0 = 8;
+      /* V-130 (D12): en el celular cada fila mide al menos 46 px de alto para tocarla (el ancho de cada pieza es la
+         fracción y no cambia); la figura, más alta, deja desplazar la página con el dedo */
+      var hc = Util.unidadesTactiles ? Util.unidadesTactiles(svg, W) : 0; if (hc) h = Math.max(h, hc + 2);
+      svg.style.touchAction = hc ? 'manipulation' : '';
       svg.setAttribute('viewBox', '0 0 640 ' + (y0 + N * h + 14));
       for (var d = 1; d <= N; d++) {
         el('text', { x: 6, y: y0 + (d - 1) * h + h / 2 + 4, class: 'mx-tick', text: '1/' + d }, svg);
@@ -79,6 +83,7 @@
     svg.addEventListener('keydown', function (e) { var t = e.target.closest('[data-k]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); sel = Q.F(+t.dataset.k, +t.dataset.d); dibujar(); var n = svg.querySelector('[data-k="' + t.dataset.k + '"][data-d="' + t.dataset.d + '"]'); if (n) n.focus(); } });
     sl.addEventListener('input', dibujar);
     sel = Q.F(2, 3); dibujar();
+    if (Util.alCambiarAncho) Util.alCambiarAncho(svg, dibujar);
   }
 
   /* ---------- 2. EJ: comparar dos cantidades ---------- */

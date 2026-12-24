@@ -368,6 +368,16 @@ Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre 
 - `scrollWidth === innerWidth` a 390 px y a 1280 px.
 - Resultados comprobados a mano contra la salida del código.
 
+### 11.5 Modelos 3D de Cibernética I con three.js (G29)
+
+- **Regla:** cada figura se ve en 2D por defecto y el interruptor «2D | 3D» la cambia (verificación 120). `?vista=3d` en la dirección abre todas en 3D (pruebas y clase).
+- **`js/3d/c3d.js` (`window.C3D`)** se carga en las 36 páginas de Cib I (lo agregan `tools/cib/plantilla.php`, `anexo_circuitos.php` y `anexo_ascii.php`) junto con `css/c3d.css`. Descarga three.js r188 (npm `three@0.188.0`, licencia MIT, jsDelivr) con `import()` solo cuando alguien pide 3D; no usa mapa de importación ni complementos (la órbita de la cámara es propia) y comparte un solo `WebGLRenderer` por página.
+- **Figuras SVG** (viewBox de 200 × 90 o más, dentro de `#contenido` o de un modal de consulta): la escena se arma desde cero leyendo la figura viva (rellenos extruidos, trazos como molduras, flechas y rótulos). La figura 2D es la fuente: lo que el laboratorio cambie se refleja en 3D y tocar una pieza 3D reenvía el clic a su elemento 2D. `data-c3d="no"` excluye una figura.
+- **Piezas físicas:** `C3D.pieza(figura, parte, fn)` sustituye el relieve de una parte por un modelo propio (foco, palanca, resistencia…), siempre con la posición, el color y el estado del SVG.
+- **Lienzos animados (canvas):** `C3D.lienzo(selector, {ancho, alto, titulo, construye, actualiza, anima})` registra una escena propia; la del anexo A.1 está en `js/3d/c3d-circuitos.js` y lee el mismo estado que el laboratorio (`canvas.__c3dEst`, `canvas.__c3dDatos`).
+- **Estadística I, anexo A.2 «Todo Estadística I» (G30):** carga `css/c3d.css`, `js/3d/c3d.js` y `js/3d/c3d-est.js` con `?v=` (huella md5 de 8 caracteres, como el resto de Estadística). `c3d-est.js` convierte las barras en prismas, los puntos en esferas y los sectores de la gráfica circular (`path.ax-sector`, con sus ángulos en `data-a0` y `data-a1`) en rebanadas de cilindro, siempre con la posición, el tamaño y el color del SVG. Si el laboratorio rehace todo el contenedor (los pasos de cada problema), la figura nueva conserva el modo 2D o 3D elegido en ese lugar. En figuras altas (más de 1.25 veces su ancho), el giro inicial es de −6°.
+- **No correr `tools/cib/anexo_circuitos.php`:** regenera `css/anexo-circuitos.css` y `js/labs/cib1-anexo-circuitos.js` desde CCH-Docs y borraría los cambios posteriores; se editan la página y el laboratorio directamente.
+
 ## 12. Flujo de trabajo y checklist
 
 1. Leer la temática en el JSON (`programa-2024-unificado.json`); el texto oficial manda.

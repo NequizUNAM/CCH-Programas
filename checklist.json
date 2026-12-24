@@ -21,8 +21,8 @@
  "resumen": {
   "paginas": {
    "total": 264,
-   "hecho": 240,
-   "pendiente": 24
+   "hecho": 241,
+   "pendiente": 23
   },
   "por_asignatura": {
    "mat1": {
@@ -53,8 +53,8 @@
     "hecho": 12
    },
    "fil2": {
-    "hecho": 5,
-    "pendiente": 8
+    "hecho": 6,
+    "pendiente": 7
    },
    "tsf1": {
     "hecho": 1,
@@ -66,16 +66,16 @@
    }
   },
   "tareas": {
-   "total": 42,
-   "en-progreso": 5,
-   "hecho": 27,
-   "pendiente": 10
+   "total": 43,
+   "en-progreso": 3,
+   "hecho": 31,
+   "pendiente": 9
   },
   "verificaciones": {
    "total": 132,
-   "en-progreso": 2,
-   "hecho": 122,
-   "pendiente": 8
+   "en-progreso": 1,
+   "hecho": 125,
+   "pendiente": 6
   },
   "infografias": {
    "total": 199,
@@ -83,15 +83,16 @@
   },
   "fig3d": {
    "paginas": 251,
-   "figuras": 790,
-   "con3d": 39,
+   "figuras": 791,
+   "con3d": 111,
    "por_estado": {
-    "hecho": 16,
-    "pendiente": 235
+    "hecho": 43,
+    "n/a": 11,
+    "pendiente": 197
    }
   },
   "por_revisar": [],
-  "bitacora": 76
+  "bitacora": 81
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -416,7 +417,7 @@
     "css/fil/fil.css",
     "js/labs/fil/"
    ],
-   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos)."
+   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6."
   },
   {
    "id": "G21",
@@ -456,17 +457,20 @@
    "archivos": [
     "js/3d/motor3d.js",
     "js/3d/figura23.js",
-    "css/3d.css"
+    "css/3d.css",
+    "js/3d/c3d.js",
+    "js/3d/c3d-circuitos.js",
+    "css/c3d.css"
    ],
-   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131.",
+   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131. Cibernética I terminada con G29 (2026-12-24): 25 páginas y 62 figuras con 3D (three.js r188, js/3d/c3d.js); sus 11 páginas sin figuras quedan en n/a. Total del sitio: 101 de 790 figuras con 3D. Estadística I, anexo A.2 (G30, 2026-12-24): sus 9 figuras tienen 3D (three.js, js/3d/c3d-est.js).",
    "avance": {
     "fecha": "2026-12-24",
     "total": {
      "paginas": 251,
-     "paginas_hechas": 16,
-     "figuras": 790,
-     "con3d": 39,
-     "pequenas": 328
+     "paginas_hechas": 43,
+     "figuras": 791,
+     "con3d": 111,
+     "pequenas": 327
     },
     "por_asignatura": {
      "mat1": {
@@ -499,9 +503,9 @@
      },
      "est1": {
       "paginas": 13,
-      "paginas_hechas": 0,
+      "paginas_hechas": 1,
       "figuras": 75,
-      "con3d": 0,
+      "con3d": 9,
       "pequenas": 27
      },
      "est2": {
@@ -513,10 +517,10 @@
      },
      "cib1": {
       "paginas": 36,
-      "paginas_hechas": 0,
+      "paginas_hechas": 25,
       "figuras": 62,
-      "con3d": 0,
-      "pequenas": 16
+      "con3d": 62,
+      "pequenas": 15
      },
      "cib2": {
       "paginas": 28,
@@ -534,9 +538,9 @@
      },
      "fil2": {
       "paginas": 12,
-      "paginas_hechas": 4,
-      "figuras": 8,
-      "con3d": 8,
+      "paginas_hechas": 5,
+      "figuras": 9,
+      "con3d": 9,
       "pequenas": 0
      },
      "tsf1": {
@@ -560,7 +564,7 @@
    "id": "D11",
    "grupo": "diseno",
    "titulo": "Contraste AA en todo el sitio (4.5:1; 3:1 en texto grande): paleta propuesta",
-   "estado": "en-progreso",
+   "estado": "hecho",
    "fecha": null,
    "archivos": [
     "css/main.css",
@@ -569,13 +573,13 @@
     "css/anexo-circuitos.css",
     "js/labs/cib1-u2.js"
    ],
-   "notas": "Propuesta de la auditoría V-129, para decisión del autor porque cambia tokens documentados. 144 páginas fuera de Filosofía (Filosofía ya se corrigió) tienen texto bajo 4.5:1 según _haud.html (fondo sólido efectivo; 3:1 para texto de 24 px, o de 18.66 px en negritas). Tonos calculados con PHP (mismo matiz, menos luminosidad, 4.6:1 o más contra todos sus fondos). TEXTO: .c-par #EF6C00 → #AD4E00 (2.61 → 4.60; 40 páginas de Mat y Cib I, sobre el lila de los pasos); .mx-campo--b y .c-y #2E7D32 → #2C7830 (4.35 → 4.64; 38); code de Bootstrap #D63384 → #C32775 (3.81 → 4.60; 42 de Cib I y II); enlaces, títulos y cifras en azul #1C7ED6 → #186EBB (3.67 → 4.61), verde #2F9E44 → #257E36 (3.14 → 4.66) y naranja #E8590C → #C84D0A (3.58 → 4.64) (25, 24 y 16 páginas de Mat y Est); .mx-campo--c #B45309 → #AA4F09 (4.26 → 4.65; 14); b.v-* y años de la línea del tiempo de Cib I 1.1 #00838F → #007580 (3.83 → 4.62; 5); gris .cnt #64748B → #5B6A7F (4.03 → 4.67); rojo de resultados de Aula Digital #E03131 → #C62828, que ya es el --c-res del sitio (de 3.82–4.51 a 4.76 o más, como ya se hizo en Filosofía); turquesa #0C8599 → #0C8093 (4.35 → 4.64); .nb-chip de Cib I #0D6EFD → #0261ED, #198754 → #177C4D y #C25E00 → #AE5400. FONDOS CON TEXTO BLANCO (insignias .aprendizaje__num, .lvtag, pestañas .active y botones .on): verde #2F9E44 → #28863A (3.45 → 4.60), azul #1C7ED6 → #1B77CB (4.20 → 4.62), naranja #E8590C → #C84D0A (3.58 → 4.64), naranja #F08C00 → #AB6400 (2.48 → 4.61), turquesa #0C8599 → #0C8093, .mbtn.on #EF6C00 → #BF5600 (3.08 → 4.62) y btn-info de Est I 1.2 a 1.4 #0DCAF0 → #088098 (1.96 → 4.61). .mx-nota en los encabezados azul marino de Cib I 2.6, 2.8 y 2.9: #475569 → #CBD5E1 (1.90 → 9.71). Regla (LEC-026): el texto lleva un tono más oscuro que la figura; las figuras pueden conservar su color. Al aplicar: cambiar cada token en un solo lugar, repetir _haud.html en las 272 páginas y actualizar el estándar de Aula Digital (rojo de resultados). Aprobada por el autor (2026-12-24, «si»); se aplica en V-130."
+   "notas": "Propuesta de la auditoría V-129, para decisión del autor porque cambia tokens documentados. 144 páginas fuera de Filosofía (Filosofía ya se corrigió) tienen texto bajo 4.5:1 según _haud.html (fondo sólido efectivo; 3:1 para texto de 24 px, o de 18.66 px en negritas). Tonos calculados con PHP (mismo matiz, menos luminosidad, 4.6:1 o más contra todos sus fondos). TEXTO: .c-par #EF6C00 → #AD4E00 (2.61 → 4.60; 40 páginas de Mat y Cib I, sobre el lila de los pasos); .mx-campo--b y .c-y #2E7D32 → #2C7830 (4.35 → 4.64; 38); code de Bootstrap #D63384 → #C32775 (3.81 → 4.60; 42 de Cib I y II); enlaces, títulos y cifras en azul #1C7ED6 → #186EBB (3.67 → 4.61), verde #2F9E44 → #257E36 (3.14 → 4.66) y naranja #E8590C → #C84D0A (3.58 → 4.64) (25, 24 y 16 páginas de Mat y Est); .mx-campo--c #B45309 → #AA4F09 (4.26 → 4.65; 14); b.v-* y años de la línea del tiempo de Cib I 1.1 #00838F → #007580 (3.83 → 4.62; 5); gris .cnt #64748B → #5B6A7F (4.03 → 4.67); rojo de resultados de Aula Digital #E03131 → #C62828, que ya es el --c-res del sitio (de 3.82–4.51 a 4.76 o más, como ya se hizo en Filosofía); turquesa #0C8599 → #0C8093 (4.35 → 4.64); .nb-chip de Cib I #0D6EFD → #0261ED, #198754 → #177C4D y #C25E00 → #AE5400. FONDOS CON TEXTO BLANCO (insignias .aprendizaje__num, .lvtag, pestañas .active y botones .on): verde #2F9E44 → #28863A (3.45 → 4.60), azul #1C7ED6 → #1B77CB (4.20 → 4.62), naranja #E8590C → #C84D0A (3.58 → 4.64), naranja #F08C00 → #AB6400 (2.48 → 4.61), turquesa #0C8599 → #0C8093, .mbtn.on #EF6C00 → #BF5600 (3.08 → 4.62) y btn-info de Est I 1.2 a 1.4 #0DCAF0 → #088098 (1.96 → 4.61). .mx-nota en los encabezados azul marino de Cib I 2.6, 2.8 y 2.9: #475569 → #CBD5E1 (1.90 → 9.71). Regla (LEC-026): el texto lleva un tono más oscuro que la figura; las figuras pueden conservar su color. Al aplicar: cambiar cada token en un solo lugar, repetir _haud.html en las 272 páginas y actualizar el estándar de Aula Digital (rojo de resultados). Aprobada por el autor (2026-12-24, «si»); se aplica en V-130. Resultado (V-130, 2026-12-24): páginas con texto bajo 4.5:1, de 150 a 0 fuera de Filosofía; quedan 2 excepciones de WCAG 1.4.3 (el interruptor deshabilitado «Ojiva» de Est I 1.3 y los emojis ☀️ 🦅 de Est I 3.3, que son imágenes). Método: tono AA = mismo matiz y saturación con menos luminosidad hasta 4.6:1 contra el blanco y contra #DFEDF9; rojo de resultados #C62828. (1) Hojas: dos pasadas automáticas (457 y 242 cambios) y unas 70 ediciones puntuales; cada acento definido en CSS trae su tono (--ct, --gt, --mct, --kt, --sct, --ut, --ect) y lo usan el texto y los fondos con texto blanco; bordes, muestras y figuras conservan su color. (2) js/views/util.js: Util.tono() y un observador que escribe el tono de los acentos en línea y lleva a su tono los colores en línea de texto (y los fondos con texto blanco) que ponen los laboratorios y KaTeX; no toca SVG, elementos sin texto, colores claros ni fondos oscuros o con degradado. (3) Bootstrap: .text-danger, .text-secondary, .btn-outline-primary, .btn-link, .btn-outline-warning y .btn-info con texto blanco (texto oscuro sobre el cian). (4) Errores que aparecieron: el encabezado de la escalera de divisiones (Cib I 2.1) quedaba siempre al 15 % de opacidad; la escala de fuerza de la correlación (Est I 2.3) tenía texto blanco al 35 %; el arnés no leía color-mix() (ahora usa un canvas). Comprobado con _haud.html en las 272 páginas a 390, 768 y 1280 px: 0 errores JS, 0 katex-error, 0 desbordes."
   },
   {
    "id": "D12",
    "grupo": "diseno",
    "titulo": "Áreas táctiles de 44 px a 390 px (V-24) fuera de Filosofía: propuesta",
-   "estado": "en-progreso",
+   "estado": "hecho",
    "fecha": null,
    "archivos": [
     "css/est-aula.css",
@@ -583,7 +587,7 @@
     "css/mat/anexo-mat.css",
     "css/main.css"
    ],
-   "notas": "Propuesta de la auditoría V-129, para decisión del autor porque cambia el aspecto compacto de varias tablas. El README §5 y V-24 piden 44 px, pero a 390 px hay 50 páginas con controles más bajos (Filosofía ya se corrigió): Estadística (btn-sm de 31 px; campos de tablas de 28.9 a 31.6 px; en Est I 2.1, las 272 filas del editor de datos con campos de 28.9 px y el botón ed-del de 27 × 21.6 px; summary de 24 px; chips de 30.8 px), anexos de Matemáticas (pestañas de 26.7 px y btn-sm de 31 px) y Cibernética (ide-btn y otros); además, 176 piezas SVG interactivas en 18 páginas. Opciones: (a) min-height de 44 px en celular, que alarga las tablas; (b) área táctil mayor con relleno o un ::after transparente sin cambiar el tamaño visible (recomendada para tablas y SVG; el arnés tendría que medir esa área). Al aplicar: medir con _haud.html a 390 px y revisar que las tablas sigan sin desborde. Aprobada por el autor (2026-12-24, «si»); se aplica en V-130, solo en celular (el diseño de PC no cambia)."
+   "notas": "Propuesta de la auditoría V-129, para decisión del autor porque cambia el aspecto compacto de varias tablas. El README §5 y V-24 piden 44 px, pero a 390 px hay 50 páginas con controles más bajos (Filosofía ya se corrigió): Estadística (btn-sm de 31 px; campos de tablas de 28.9 a 31.6 px; en Est I 2.1, las 272 filas del editor de datos con campos de 28.9 px y el botón ed-del de 27 × 21.6 px; summary de 24 px; chips de 30.8 px), anexos de Matemáticas (pestañas de 26.7 px y btn-sm de 31 px) y Cibernética (ide-btn y otros); además, 176 piezas SVG interactivas en 18 páginas. Opciones: (a) min-height de 44 px en celular, que alarga las tablas; (b) área táctil mayor con relleno o un ::after transparente sin cambiar el tamaño visible (recomendada para tablas y SVG; el arnés tendría que medir esa área). Al aplicar: medir con _haud.html a 390 px y revisar que las tablas sigan sin desborde. Aprobada por el autor (2026-12-24, «si»); se aplica en V-130, solo en celular (el diseño de PC no cambia). Resultado (V-130, 2026-12-24): a 390 px, los controles HTML de menos de 44 px pasaron de 2649 en 50 páginas a 0. (1) css/main.css, solo en celular (hasta 576 px): botones, .btn, role=button y role=tab de 44 × 44 px; campos, selects y textarea de 44 px de alto; summary de 44 px; las celdas de tabla con role=button, de 44 px. La regla de 36 px de D10 queda solo para pantallas táctiles de 577 px o más. (2) Piezas de figura (SVG): js/views/util.js agrega en celular, a cada grupo interactivo (role=button, slider…), un rectángulo transparente (rect.tt-hit) de al menos 46 px. Crece desde el centro de la pieza, no pasa de la mitad del hueco que la separa de la pieza vecina y no sale de la figura. Mide en unidades de la figura, sin las transformaciones CSS de los contenedores, y espera a que terminen las animaciones de entrada que cambian la geometría. Se recalcula si la figura cambia de tamaño o se vuelve a trazar, y el punto arrastrable de motor-mat.js lo actualiza al moverse. En la PC no se pone. Resultado: 105 áreas en celular, sin cruces entre vecinas. (3) Figuras cuyo trazo cambia solo en celular: el muro de fracciones (Mat I 1.3) tiene filas de 46 px de alto (el ancho de cada pieza es la fracción y no cambia); el diagrama sagital editable (Mat IV 1.1) da 46 px a cada nodo; la línea del tiempo de Mat II 3.1 deja espacio bajo los hitos de abajo. Las dos primeras dejan desplazar la página con el dedo (touch-action: manipulation). (4) Excepciones documentadas: las 12 piezas de «Explora parte de un todo» (Mat I 1.2), porque el campo p elige lo mismo y mide 44 px, y el ancho de cada pieza y sus sectores son la fracción (WCAG 2.5.5, control equivalente); los 2 campos del componente Swing simulado de Cib II (input.jtext.jabs, con pointer-events: none), que son parte de la figura y no controles. (5) El arnés ahora mide también role=slider, tab, checkbox, radio, switch, option y menuitem, y los elementos con tabindex=0 o los enlaces dentro de un SVG. Deja fuera lo que tiene pointer-events: none y los checkbox con role=switch (su etiqueta también se toca). Con eso aparecieron 109 renglones de los diagramas UML de Cib II, de 4 a 17 px, que se tocan para ver su explicación; pasan a D13. Filosofía (22 piezas f23-p) queda fuera, como se acordó."
   },
   {
    "id": "G24",
@@ -662,32 +666,50 @@
    "id": "G29",
    "grupo": "construccion",
    "titulo": "Cibernética I: elementos 3D construidos desde cero con three.js y versión 3D de cada figura SVG",
-   "estado": "pendiente",
-   "fecha": null,
+   "estado": "hecho",
+   "fecha": "2026-12-24",
    "archivos": [
+    "js/3d/c3d.js",
+    "js/3d/c3d-circuitos.js",
+    "css/c3d.css",
+    "tools/cib/plantilla.php",
+    "tools/cib/anexo_circuitos.php",
+    "tools/cib/anexo_ascii.php",
     "materias/cib1/",
-    "js/labs/cib1-u1.js",
-    "js/labs/cib1-u2.js",
-    "js/labs/cib1-u3.js",
+    "js/controllers/app.js",
     "js/labs/cib1-anexo-circuitos.js",
-    "js/labs/motor-cib.js",
-    "js/3d/"
+    "js/labs/cib1-u3.js",
+    "README.md"
    ],
-   "notas": "Solicitud del autor (2026-12-24, durante V-130): «agrega al checklist que todo cibernetica 1 los elementos que tenemos se cosntruyans desde cero con tree.js agendalo al checklist y cambia lso modelos 2d que hiciste con svg a tree.js para que sean 3D audtiroria al finalizar». Se entiende «tree.js» como three.js (biblioteca 3D de WebGL, licencia MIT). Alcance: las 36 páginas de Cibernética I (temáticas y anexos), con 62 figuras 2D (SVG) según el inventario fig3d; 0 tienen 3D. Las 11 páginas sin figuras (2.1, 2.3, 2.9, 2.10, 2.11, 2.15, 3.6, 3.10, 3.11, 3.12 y el anexo del código ASCII) se valoran una por una, como en G25. Método: (1) investigar antes la versión vigente de three.js, su carga por CDN con importmap y módulos, y su licencia, sin inventar; (2) cada modelo se arma desde cero con las geometrías y materiales de three.js (sin modelos descargados); (3) se mantiene la regla de G23 y Filosofía: la figura 2D queda por defecto y un botón la cambia a 3D («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»), salvo que el autor indique otra cosa; (4) se respetan las reglas de color y contraste (LEC-026, V-130), las áreas táctiles de 44 px y la ausencia de desborde a 390, 768 y 1280 px; (5) cada página convertida se anota en su fig3d. Orden: después de V-130 (D11 y D12). Al terminar, auditoría completa de Cibernética I (verificación 131)."
+   "notas": "Solicitud del autor (2026-12-24, durante V-130): «agrega al checklist que todo cibernetica 1 los elementos que tenemos se cosntruyans desde cero con tree.js agendalo al checklist y cambia lso modelos 2d que hiciste con svg a tree.js para que sean 3D audtiroria al finalizar». Se entiende «tree.js» como three.js (biblioteca 3D de WebGL, licencia MIT). Alcance: las 36 páginas de Cibernética I (temáticas y anexos), con 62 figuras 2D (SVG) según el inventario fig3d; 0 tienen 3D. Las 11 páginas sin figuras (2.1, 2.3, 2.9, 2.10, 2.11, 2.15, 3.6, 3.10, 3.11, 3.12 y el anexo del código ASCII) se valoran una por una, como en G25. Método: (1) investigar antes la versión vigente de three.js, su carga por CDN con importmap y módulos, y su licencia, sin inventar; (2) cada modelo se arma desde cero con las geometrías y materiales de three.js (sin modelos descargados); (3) se mantiene la regla de G23 y Filosofía: la figura 2D queda por defecto y un botón la cambia a 3D («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»), salvo que el autor indique otra cosa; (4) se respetan las reglas de color y contraste (LEC-026, V-130), las áreas táctiles de 44 px y la ausencia de desborde a 390, 768 y 1280 px; (5) cada página convertida se anota en su fig3d. Orden: después de V-130 (D11 y D12). Al terminar, auditoría completa de Cibernética I (verificación 131). Hecho (2026-12-24). Motor js/3d/c3d.js (window.C3D) con three.js r188 (npm three@0.188.0, licencia MIT, fijado en jsDelivr): el módulo se descarga con import() solo cuando alguien pide 3D, desde un script clásico y por su dirección completa, así que no hace falta mapa de importación ni complementos; la órbita de la cámara es propia y hay un solo WebGLRenderer por página. Cada escena se arma desde cero con primitivas de three.js usando la figura 2D viva como plano: rellenos extruidos con bisel, trazos como molduras, puntas de flecha y rótulos que miran a la cámara. Piezas con modelo propio (C3D.pieza): focos de vidrio sobre su casquillo (2.5, 2.6, 2.7, 2.8, 2.12 y 2.13), filamento y palanca del interruptor (2.5) y resistencia con franjas de color (anexo A.1). Los 6 lienzos animados del anexo A.1 tienen escena propia (js/3d/c3d-circuitos.js, C3D.lienzo) que lee el mismo estado que el dibujo 2D: analogía del agua, circuitos de CD y CA, voltaje contra tiempo de CD y CA, y gráfica V–I. Se mantiene la regla de la verificación 120: 2D por defecto y el interruptor «2D | 3D» (?vista=3d abre todo en 3D). Resultado: 62 figuras con 3D en 25 páginas (56 SVG y 6 lienzos); las 11 páginas sin figuras quedan en n/a en su fig3d y la valoración de figuras nuevas sigue en G25. Correcciones de paso: svg.hidden no existe en SVG (diagramas de 3.2 y 3.3, js/labs/cib1-u3.js) y rótulos del anexo A.1 en tonos AA. No correr tools/cib/anexo_circuitos.php (README §11.5). Auditoría: verificación 131 (AUD-034)."
   },
   {
    "id": "G30",
    "grupo": "construccion",
    "titulo": "Estadística I, anexo A.2 «Todo Estadística I»: gráficas y modelos 3D con three.js",
-   "estado": "pendiente",
-   "fecha": null,
+   "estado": "hecho",
+   "fecha": "2026-12-24",
    "archivos": [
     "materias/est1/anexo-02-todo-estadistica-1.html",
     "js/labs/est1-anexo-02.js",
-    "css/est/anexo-todo.css",
-    "js/3d/"
+    "js/3d/c3d.js",
+    "js/3d/c3d-est.js",
+    "css/c3d.css",
+    "README.md"
    ],
-   "notas": "Solicitud del autor (2026-12-24, durante V-130, después de G29): «lo miusmo para esta fistica 1  en el anexo que unifica todo agrega tree.js para las graficas  y modelos». Se entiende: igual que G29 (three.js, modelos hechos desde cero y auditoría al terminar), en el anexo que reúne Estadística I (EST1-AX02, «Todo Estadística I»). Inventario fig3d: 9 figuras 2D (SVG de js/labs/est1-anexo-02.js: gráfica de frecuencias, pastel, dispersión, diagrama de Venn, tallo y hoja, puntos y fichas, entre otras) y 0 en 3D. Método: el de G29; cada gráfica 3D usa los mismos datos y cifras de su versión 2D, comprobados con PHP (frecuencias, medias, porcentajes y probabilidades); la 2D queda por defecto con el botón 2D | 3D; colores por elemento, resultados en rojo y V.A. en negritas. Orden: después de V-130 y junto con G29 (comparten la carga de three.js). Al terminar, auditoría del anexo (verificación 132)."
+   "notas": "Solicitud del autor (2026-12-24, durante V-130, después de G29): «lo miusmo para esta fistica 1  en el anexo que unifica todo agrega tree.js para las graficas  y modelos». Se entiende: igual que G29 (three.js, modelos hechos desde cero y auditoría al terminar), en el anexo que reúne Estadística I (EST1-AX02, «Todo Estadística I»). Inventario fig3d: 9 figuras 2D (SVG de js/labs/est1-anexo-02.js: gráfica de frecuencias, pastel, dispersión, diagrama de Venn, tallo y hoja, puntos y fichas, entre otras) y 0 en 3D. Método: el de G29; cada gráfica 3D usa los mismos datos y cifras de su versión 2D, comprobados con PHP (frecuencias, medias, porcentajes y probabilidades); la 2D queda por defecto con el botón 2D | 3D; colores por elemento, resultados en rojo y V.A. en negritas. Orden: después de V-130 y junto con G29 (comparten la carga de three.js). Al terminar, auditoría del anexo (verificación 132). Hecho (2026-12-24). La página carga css/c3d.css, js/3d/c3d.js (el motor de G29) y js/3d/c3d-est.js con ?v= (huella md5). Las gráficas 2D quedan por defecto con el interruptor «2D | 3D» (regla de la verificación 120). js/3d/c3d-est.js arma desde cero con three.js r188 las piezas de las gráficas: barras como prismas (histograma, barras por turno y apiladas al 100 %), puntos como esferas (gráfica de puntos, que apila los datos repetidos, dispersión, medias de las muestras y frecuencia relativa) y sectores de la gráfica circular como rebanadas de cilindro (path.ax-sector, con sus ángulos en data-a0 y data-a1, que agrega js/labs/est1-anexo-02.js). El resto (ejes, rótulos, polígono, ojiva, caja, Venn y árbol) usa el relieve del motor. Todas toman del SVG la posición, el tamaño y el color, así que las cifras son las mismas que las de la 2D. Mejora del motor: si el laboratorio rehace todo el contenedor (los pasos de cada problema), la figura nueva conserva el modo elegido en ese lugar. Auditoría: verificación 132 (AUD-035)."
+  },
+  {
+   "id": "D13",
+   "grupo": "diseno",
+   "titulo": "Celular: renglones tocables de los diagramas UML (Cib II) y figuras que no dejan desplazar la página: propuesta",
+   "estado": "pendiente",
+   "fecha": null,
+   "archivos": [
+    "js/labs/motor-cib.js",
+    "css/main.css"
+   ],
+   "notas": "Hallazgo de V-130 (2026-12-24). Queda para decisión del autor porque cambia cómo se usan las figuras en el celular. (1) En 9 páginas de Cib II (1.1, 1.2, 1.3, 1.5, 2.2, 2.9, 3.1, 3.4 y 4.3), cada renglón de un diagrama UML (nombre de la clase, atributos y métodos: text.uml-nom y text.uml-txt con tabindex=0) se toca para ver su explicación. A 390 px esos renglones miden de 4 a 17 px de alto (109 en total) y están pegados, así que un área invisible no alcanza los 44 px. Opciones: (a) en celular, bajo cada diagrama, la lista de sus miembros como botones de 44 px que abren la misma explicación; (b) en celular, tocar una clase abre una ficha con sus miembros; (c) dejarlo a la vista ampliada (botón Ampliar), donde los renglones se ven más grandes. (2) .mx-fig lleva touch-action: none en todas las figuras de Matemáticas para que los puntos se puedan arrastrar. Eso impide desplazar la página cuando el dedo empieza sobre una figura que solo se toca o solo se mira. Propuesta: touch-action: none solo en las figuras con puntos arrastrables (role=slider) y manipulation en las demás. En V-130 ya se aplicó en el muro de fracciones (Mat I 1.3) y en el diagrama sagital (Mat IV 1.1)."
   }
  ],
  "portal": {
@@ -928,6 +950,11 @@
        "fecha": "2026-12-15",
        "descripcion": "Página completa: conceptos con fuentes, muro de fracciones equivalentes (SVG), EJ comparar en cualquier representación, EJ ordenar listas en la recta, banco de 5 ejercicios. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX, sin desborde).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "V-130 (D12): en el celular, las filas del muro de fracciones miden al menos 46 px de alto para tocarlas (el ancho de cada pieza no cambia), y la figura deja desplazar la página con el dedo. Se vuelve a trazar si cambia su ancho.",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -2389,6 +2416,11 @@
        "fecha": "2026-12-15",
        "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat2.py y js/labs/mat2-u3-t01.js. Probada en navegador (1280 y 390 px, sin errores de consola ni de KaTeX).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "V-130 (D12): en el celular, la línea del tiempo deja espacio bajo los hitos de abajo para que cada hito tenga un área táctil de 46 px. Se vuelve a trazar si cambia su ancho.",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -4977,6 +5009,11 @@
        "fecha": "2026-12-16",
        "descripcion": "Página completa con exploraciones SVG animadas, ejemplos interactivos paso a paso (guardados en localStorage), botón de formulario modal, banco de ejercicios y fuentes verificables. Generada con tools/paginas_mat4.py y js/labs/mat4-u1-t01.js. Probada en navegador (sin errores de consola ni de KaTeX; prueba de estrés de deslizadores, ejemplos, animaciones y banco).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "V-130 (D12): en el celular, el diagrama sagital editable da 46 px de alto a cada nodo (área táctil) y deja desplazar la página con el dedo. Se vuelve a trazar si cambia su ancho.",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6650,6 +6687,11 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "V-130 (D11): la escala de fuerza de la correlación usa el tono AA de cada nivel; antes tenía texto blanco al 35 % sobre colores claros.",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6995,11 +7037,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 9,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 9,
+      "revisado": "2026-12-24",
+      "nota": "Las 9 figuras (y las que cambian con los pasos y las pestañas del laboratorio de gráficas) tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G30, verificación 132): barras como prismas, puntos como esferas y sectores como rebanadas de cilindro."
      }
     }
    ]
@@ -7732,11 +7775,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 3,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 3,
+      "revisado": "2026-12-24",
+      "nota": "Las 3 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -7789,11 +7833,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131). La red de 1.2 (53 piezas tocables) responde igual en 3D: tocar una pieza reenvía el clic a su elemento 2D."
      }
     },
     {
@@ -7835,11 +7880,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -7882,11 +7928,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 5,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 5,
+      "revisado": "2026-12-24",
+      "nota": "Las 5 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131). Incluye la casa con su red eléctrica (#casa-svg), que está oculta hasta elegirla con su botón: su escena 3D se arma cuando aparece."
      }
     },
     {
@@ -7929,11 +7976,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 2,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 2,
+      "revisado": "2026-12-24",
+      "nota": "Las 2 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -7975,11 +8023,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 7,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 7,
+      "revisado": "2026-12-24",
+      "nota": "Las 7 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8021,11 +8070,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 3,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 3,
+      "revisado": "2026-12-24",
+      "nota": "Las 3 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8065,15 +8115,20 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "V-130 (D11): el encabezado de la escalera de divisiones quedaba siempre al 15 % de opacidad; ahora solo se atenúan las filas pendientes.",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: el único SVG es la flecha decorativa (aria-hidden) de la escalera de divisiones, que se dibuja al terminar. Figuras nuevas: G25."
      }
     },
     {
@@ -8115,11 +8170,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 1,
+      "estado": "n/a",
+      "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23"
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: el único SVG son las líneas decorativas (aria-hidden) de la actividad de relacionar. Figuras nuevas: G25."
      }
     },
     {
@@ -8158,12 +8214,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: tablas, código y texto (revisado en la página y en su laboratorio, 2026-12-24). Figuras nuevas: G25."
      }
     },
     {
@@ -8205,11 +8261,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8251,11 +8308,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 2,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 2,
+      "revisado": "2026-12-24",
+      "nota": "Las 2 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131). Piezas físicas: los focos son de vidrio sobre su casquillo; el del circuito lleva su filamento, y la palanca del interruptor A se levanta al abrirse."
      }
     },
     {
@@ -8297,11 +8355,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 7,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8343,11 +8402,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8389,11 +8449,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 2,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 2,
+      "revisado": "2026-12-24",
+      "nota": "Las 2 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131). Incluye la figura del modal «Datasheets: compuertas en circuitos integrados» (#ds-svg, Material de consulta), con sus 24 terminales tocables también en 3D."
      }
     },
     {
@@ -8432,12 +8493,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: tablas, código y texto (revisado en la página y en su laboratorio, 2026-12-24). Figuras nuevas: G25."
      }
     },
     {
@@ -8476,12 +8537,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: tablas, código y texto (revisado en la página y en su laboratorio, 2026-12-24). Figuras nuevas: G25."
      }
     },
     {
@@ -8520,12 +8581,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: tablas, código y texto (revisado en la página y en su laboratorio, 2026-12-24). Figuras nuevas: G25."
      }
     },
     {
@@ -8564,11 +8625,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8607,11 +8669,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 2,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 2,
+      "revisado": "2026-12-24",
+      "nota": "Las 2 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8650,11 +8713,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8693,12 +8757,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: tablas, código y texto (revisado en la página y en su laboratorio, 2026-12-24). Figuras nuevas: G25."
      }
     },
     {
@@ -8741,11 +8805,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 4,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 4,
+      "revisado": "2026-12-24",
+      "nota": "Las 4 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8787,11 +8852,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131). El diagrama de la metodología se oculta en los pasos 1 a 4 y aparece en «Representación» (antes nunca se ocultaba: svg.hidden no existe en SVG)."
      }
     },
     {
@@ -8830,11 +8896,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 3,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 3,
+      "revisado": "2026-12-24",
+      "nota": "Las 3 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131). El diagrama de «Celsius a Fahrenheit» aparece al acertar la actividad de símbolos (antes no aparecía: svg.hidden no existe en SVG)."
      }
     },
     {
@@ -8876,11 +8943,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8922,11 +8990,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 4,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 4,
+      "revisado": "2026-12-24",
+      "nota": "Las 4 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -8965,12 +9034,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 0,
-      "pequenas": 1,
-      "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "estado": "hecho",
+      "figuras": 1,
+      "pequenas": 0,
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131). El diagrama del ciclo Mientras (#fl-prom) es figura grande; el inventario del 2026-12-23 lo contó como pequeña."
      }
     },
     {
@@ -9012,11 +9081,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 3,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 3,
+      "revisado": "2026-12-24",
+      "nota": "Las 3 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -9055,11 +9125,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -9098,11 +9169,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 7,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Su figura grande tiene interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131)."
      }
     },
     {
@@ -9141,12 +9213,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: tablas, código y texto (revisado en la página y en su laboratorio, 2026-12-24). Figuras nuevas: G25."
      }
     },
     {
@@ -9185,12 +9257,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: tablas, código y texto (revisado en la página y en su laboratorio, 2026-12-24). Figuras nuevas: G25."
      }
     },
     {
@@ -9229,12 +9301,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: tablas, código y texto (revisado en la página y en su laboratorio, 2026-12-24). Figuras nuevas: G25."
      }
     }
    ],
@@ -9268,11 +9340,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 10,
       "pequenas": 1,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 10,
+      "revisado": "2026-12-24",
+      "nota": "Las 10 figuras grandes tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G29, verificación 131). 4 figuras SVG (triángulo de Ohm con sus 3 zonas tocables, resistencia con franjas, LED y circuito) y 6 lienzos animados con escena propia (js/3d/c3d-circuitos.js): analogía del agua, circuitos de CD y CA, voltaje contra tiempo de CD y CA y gráfica V–I. El LED de patas (viewBox 120 × 150) queda en 2D por ser pequeño."
      }
     },
     {
@@ -9309,12 +9382,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-24",
+      "nota": "Sin figuras que convertir: tablas, código y texto (revisado en la página y en su laboratorio, 2026-12-24). Figuras nuevas: G25."
      }
     }
    ],
@@ -11665,14 +11738,14 @@
      "numeracion": "1.5",
      "titulo": "Ética aplicada y bioética",
      "archivo": "materias/fil2/u1-05-etica-aplicada-y-bioetica.html",
-     "estado": "pendiente",
+     "estado": "hecho",
      "bloques": {
       "1": "hecho",
-      "2": "pendiente",
-      "3": "pendiente",
-      "4": "pendiente",
-      "5": "pendiente",
-      "6": "pendiente",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "hecho",
+      "5": "hecho",
+      "6": "hecho",
       "7": "hecho"
      },
      "cambios": [
@@ -11680,15 +11753,20 @@
        "fecha": "2026-12-22",
        "descripcion": "Página creada vacía con header y footer compartidos; el diseño se hará cuando el autor lo indique (verificación 111).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Investigación cerrada (sin inventar). Programa 2024: aprendizaje 2, temática 1.5, presentación («Dicha reflexión no se restringe únicamente al ámbito teórico, sino que tiene una finalidad práctica…»), estrategia «Consumo responsable» y bibliografía (Rivero 2021, Jonas 1995, Taylor 2005). Ley General de Salud (PDF oficial de la Cámara de Diputados, última reforma DOF 15-01-2026, texto extraído con PHP): arts. 41 Bis (comités, adicionado DOF 14-12-2011), 51 Bis 1, 51 Bis 2, 75 Ter (DOF 16-05-2022), 166 Bis 1 a 166 Bis 4 y 166 Bis 21 (DOF 05-01-2009). UNESCO, Declaración Universal sobre Bioética y Derechos Humanos (19-10-2005; títulos de los arts. 3 a 17 y textos de los arts. 3 y 6, sitio de la UNESCO en español). SEP «Bioethics and Moral Reasoning» § 1.2 (los cuatro principios de Beauchamp y Childress, 1979, y su límite, § 1.2.2). CDC (Tuskegee: 399 + 201 hombres, sin consentimiento informado, fin en 1972, 10 millones de dólares, disculpa de 1997). Wikipedia en español e inglés: «Experimento Tuskegee», «Código de Núremberg», «Informe Belmont», «Bioética», «Hans Jonas», «Van Rensselaer Potter», «Fritz Jahr» y «Paul W. Taylor». No se abrieron: HHS y NIH (403), USHMM (404), OHCHR (403), CONBIOÉTICA (página que se arma con JavaScript), unesco.org en inglés (conexión cortada). Página escrita y generada: js/labs/fil/fil2-u1-t05.js y materias/fil2/u1-05-etica-aplicada-y-bioetica.html (tools/paginas_fil.php). Seis secciones (Ética aplicada; Origen; Investigación: Núremberg, Tuskegee y Belmont; Cuatro principios; Normas: UNESCO y LGS; Naturaleza: Jonas y Taylor). Figura «La balanza de los principios» en 2D con botón 2D | 3D (motor propio): un principio en cada platillo; al resolver un caso, la norma cae como pesa roja y el brazo se inclina 0.22 rad hacia ese lado. Laboratorio de 6 casos en dos pasos (principio que pesa más y norma que lo respalda: LGS 51 Bis 2, LGS 166 Bis 4, Núremberg o Belmont) con panel datos, platillos, pesa, norma y resultado en rojo. Dos clasificadores, línea del tiempo, acordeón con los diez puntos de Núremberg, 6 tarjetas que giran, diálogo, 2 actividades, 9 ejercicios, glosario de 17 términos y 10 fuentes. El cotejo quitó antes de publicar: descripciones de las cuatro reglas de Taylor que la fuente no da, «duración y propósito» del punto 1 de Núremberg (no verificados) y una frase sobre los prisioneros de los campos (se dice ahora «experimentar con seres humanos durante el régimen nazi»). Verificación: geometría con PHP (12.605°, platillos a 1.829 y 2.571, punto más bajo 0.839 sobre el suelo; en 2D el brazo baja 50.2 px en PC y 27.9 px en celular); arnés a 1280, 768 y 390 px: 8/8 ejercicios, 5/5 selecciones, 0 errores y sin desbordes; laboratorio en tiempo real a 1280, 768 y 390 px: 6/6 casos con ángulo 2D de ±12.61°, rotación 3D de ±0.22, pesa en el lado correcto, ningún texto fuera de la figura, «Siguiente» devuelve la balanza a 0 y «Reiniciar» la limpia; botones de 44 px; contraste de 7.18:1 a 10.47:1. Correcciones de la prueba: la animación 2D medía el tiempo con la marca de requestAnimationFrame, que en Chrome sin ventana quedaba antes de t0 (ahora usa performance.now() con piso en 0); en celular la cámara 3D se acercó (distancia 7.6) y los nombres de los platillos bajan 0.78 para no tapar la pesa.",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 0,
+      "estado": "hecho",
+      "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Página por construir (G20): se hará con sus figuras 2D y la versión 3D acoplada."
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Una figura grande, «La balanza de los principios», con versión 3D del motor propio (G20)."
      }
     },
     {
@@ -13888,7 +13966,10 @@
     "alcance": "FIL2-U1-T01 a FIL2-U1-T06",
     "regla": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos»",
     "como": "Bloques 2 a 6 por página: hero con pregunta guía, desarrollo teórico con citas verificadas (autor, obra y pasaje), escena 3D del motor propio, laboratorio, actividades y autoevaluación plegadas con «Comprobar» y explicación, y Fuentes. Prueba en Chrome a 390, 768 y 1280 px: 0 errores de consola, 0 desbordes, escena 3D con píxeles dibujados.",
-    "estado": "en-progreso"
+    "estado": "en-progreso",
+    "avance": [
+     "2026-12-24 · FIL2-U1-T05 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 8/8 ejercicios, laboratorio 6/6 en 2D y 3D (tiempo real), contraste mínimo 7.18:1. Fuentes y cotejo en el registro de la página."
+    ]
    },
    {
     "n": 123,
@@ -13965,7 +14046,19 @@
     "alcance": "Las 144 páginas con texto bajo 4.5:1 y las 50 con controles de menos de 44 px a 390 px (fuera de Filosofía, que ya se corrigió en V-129): hojas compartidas (css/main.css, css/est-aula.css, css/est/*.css, anexos) y los laboratorios que ponen el color en línea",
     "regla": "Respuesta del autor (2026-12-24): «si» a «¿Aplico la paleta de contraste (D11) en las 144 páginas y los 44 px (D12) en las 50, y con qué faltante sigo después, por ejemplo Filosofía II 1.5?». Reglas: WCAG 4.5:1 (3:1 en texto de 24 px, o de 18.66 px en negritas) contra el fondo real (LEC-026); el texto lleva un tono más oscuro que la figura y las figuras conservan su color; cada token se cambia en un solo lugar; README §5 y V-24 (44 px a 390 px); el diseño de PC no cambia.",
     "como": "(1) Inventario completo con _haud.html (todas las fallas agrupadas por color, fondo y selector, no solo las primeras 8). (2) Tonos calculados con PHP (mismo matiz, menos luminosidad, 4.6:1 o más contra todos sus fondos). (3) Cambio en la regla o el token de cada texto. (4) 44 px en celular (max-width 576 px) para botones, campos, selects, summary y chips; en piezas SVG, área táctil mayor sin cambiar la figura donde se pueda. (5) Repetir _haud.html en las 272 páginas a 390, 768 y 1280 px: 0 fallas de contraste, 0 controles chicos, sin desborde ni errores.",
-    "estado": "en-progreso"
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-24): D11 y D12.",
+    "resultado": "Hecho (2026-12-24). D11: las páginas con texto bajo 4.5:1 pasaron de 150 a 0 fuera de Filosofía. Quedan 2 excepciones de WCAG 1.4.3: el interruptor deshabilitado «Ojiva» de Est I 1.3 y los emojis de Est I 3.3. D12: a 390 px, 0 controles HTML de menos de 44 px (antes, 2649 en 50 páginas) y 105 áreas táctiles en piezas de figura, sin cruces. Quedan las 12 piezas de Mat I 1.2 (excepción por control equivalente), los 109 renglones UML de Cib II (D13, pendiente) y las 22 piezas de Filosofía (fuera del alcance). Arnés _haud.html en las 272 páginas a 390, 768 y 1280 px (816 corridas): 0 errores de JS, 0 katex-error, 0 desbordes y 0 ids repetidos. La única referencia rota es la del anexo Swing, que es intencional, como en V-129. A 768 y 1280 px no se pone ninguna área táctil, así que el diseño de PC no cambia.",
+    "correcciones": [
+     "js/views/util.js: tonos AA de los acentos y de los colores en línea (D11) y áreas táctiles de las piezas de figura en celular (D12), con Util.tactil(), Util.unidadesTactiles() y Util.alCambiarAncho() para los laboratorios.",
+     "css/main.css: tokens y componentes de Bootstrap en AA; el encabezado de la escalera de divisiones (Cib I 2.1), que quedaba siempre al 15 % de opacidad; bloque de 44 px en celular; D10 solo en pantallas táctiles de 577 px o más.",
+     "css/est/*.css, css/est-aula.css y css/anexo-*.css: dos pasadas automáticas (457 y 242 cambios) y unas 70 ediciones puntuales. tools/cib/anexo_circuitos.php escribe el bloque de tonos al regenerar css/anexo-circuitos.css.",
+     "js/labs/est/correlacion.js (Est I 2.3): la escala de fuerza usa --c, con el texto en su tono, en vez de texto blanco al 35 % sobre colores claros.",
+     "js/labs/est/motor-est.js: los botones de grupo traen su tono (--gt) desde que se crean.",
+     "js/labs/motor-mat.js: el punto arrastrable actualiza su área táctil al moverse.",
+     "js/labs/mat1-u1-t03.js, js/labs/motor-mat4.js y js/labs/mat2-u3-t01.js: muro de fracciones, diagrama sagital y línea del tiempo con espacio táctil en celular.",
+     "materias/cib2/swing-sw.js: VERSION swing-v8 (D11) y swing-v9 (D12), para que el celular tome las hojas y los scripts nuevos."
+    ]
    },
    {
     "n": 131,
@@ -13973,7 +14066,15 @@
     "alcance": "Las 36 páginas de Cibernética I (temáticas y anexos) después de G29",
     "regla": "Solicitud del autor (2026-12-24): «audtiroria al finalizar» (G29). Reglas de siempre: comprobar con código toda cifra, colores por elemento y resultados en rojo, sin desborde a 390, 768 y 1280 px, 44 px táctiles, contraste AA.",
     "como": "Arnés en Chrome sin pantalla a 390, 768 y 1280 px en modo 2D y 3D: errores de JS, WebGL disponible y respaldo 2D si falta, encuadre y rótulos legibles, choques entre piezas, rendimiento (sin bucles de dibujo cuando no hay cambios), contraste, áreas táctiles y desborde; contenido de cada modelo contra el programa 2024 y las fuentes.",
-    "estado": "pendiente"
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-24).",
+    "resultado": "Hecho (2026-12-24). (1) Arnés 3D (_h3d131.html: Chrome sin pantalla en tiempo real, ?vista=3d) en las 36 páginas a 1280, 768 y 390 px: 62 vistas en cada ancho (56 SVG y 6 lienzos), las 62 armadas en 3D, con el lienzo cubierto en 28 % o más; 0 errores de JS, 0 avisos, 0 desbordes y 0 vistas en espera. Las figuras ocultas al cargar se arman al aparecer: la casa de 1.4 (botón), el diagrama de 3.3 (al acertar la actividad de símbolos) y el de «Datasheets» de 2.8 (modal de consulta). (2) Toques en 3D: llegan a su elemento 2D las 53 piezas de la red de 1.2, las 24 terminales de 2.8 y las 6 piezas del triángulo de Ohm (sus 3 zonas), a 1280 y a 390 px. (3) Rendimiento: con la figura quieta y a la vista, las 54 figuras SVG fijas dibujan 0 cuadros en 1.5 s (las escenas solo dibujan cuando algo cambia); las 2 que dibujan siguen una simulación que corre a propósito en 2D (la gráfica de V(t) de 1.6, cada 120 ms, y el tanque de 1.7, cada 100 ms mientras no se pausa): 10 y 14 cuadros. La gráfica V–I dibuja 0 y los 5 lienzos animados del anexo A.1 dibujan solo mientras están a la vista. (4) Respaldo: sin WebGL (--disable-3d-apis) cada figura sigue en 2D con el aviso «Este navegador no puede dibujar en 3D (WebGL no está disponible); la vista 2D muestra lo mismo.»; sin acceso a jsDelivr, «No se pudo descargar el motor 3D (three.js)…», y la consola da un solo aviso por causa; con movimiento reducido se arman las 10 vistas del anexo A.1. (5) 2D (_haud.html) en las 37 páginas de Cib I (índice, 34 temáticas y 2 anexos) a 390, 768 y 1280 px: 111 corridas; 110 sin hallazgos (0 errores de JS, 0 recursos que fallan, 0 katex-error, 0 desbordes, 0 ids repetidos, 0 controles sin nombre ni de menos de 44 px a 390 px). El único aviso es de contraste en el anexo del código ASCII a 768 px: el encabezado resaltado (th.ax-hl) cambia al instante el color del texto y el fondo tarda 0.2 s (transition: background .2s), y el arnés lo midió a media transición (LEC-060); al terminar el cambio, el contraste es 6.00:1. Ese anexo no cambió en G29. (6) Cifras: la gráfica V–I en 3D usa los mismos datos que la 2D; PHP: 12 V ÷ 470 Ω = 25.53 mA e Imax = 18 V ÷ 470 Ω = 38.3 mA (Vmax = 1.5 · V), y el punto cae sobre la recta, a 2/3 de cada eje, en los 4 casos probados. El nivel del agua, el estrechamiento del tubo, las 22 cargas del lazo y la amplitud de las ondas usan las mismas fórmulas que el dibujo 2D. Contraste comprobado con PHP: blanco sobre #A85200, #C62828 y #1864AB da 5.42, 5.62 y 6.09:1 (antes, #F08C00 daba 2.48 y #1C7ED6, 4.20); #C62828 y #64748B sobre blanco, 5.62 y 4.76:1. (7) Contenido: cada modelo se arma con la geometría, los colores y los textos de su figura 2D, que es la fuente única, así que no agrega ni cambia datos del programa 2024; las piezas físicas toman su posición, tamaño, color y estado del SVG (el foco solo enciende con el circuito cerrado y la resistencia lleva las franjas elegidas). Capturas revisadas: analogía del agua, circuito de CD, voltaje contra tiempo y gráfica V–I.",
+    "correcciones": [
+     "js/labs/cib1-u3.js (Cib I 3.2 y 3.3): svg.hidden no existe en un SVG (es propiedad de HTMLElement); el diagrama de 3.3 nunca aparecía al acertar la actividad de símbolos y el de 3.2 nunca se ocultaba en los pasos 1 a 4. Ahora usa toggleAttribute, setAttribute y removeAttribute.",
+     "js/3d/c3d.js: busca figuras también en los modales «Material de consulta» (.modal-consulta, fuera de #contenido; la figura de «Datasheets» de 2.8); rehace el tablero y el encuadre cuando el laboratorio cambia el viewBox del mismo SVG (diagramas de flujo); pasa las matrices de getScreenCTM() a DOMMatrix («parameter 1 is not of type 'SVGMatrix'» en 1.4); atiende ResizeObserver en el siguiente cuadro (sin «ResizeObserver loop» en 1.2, 1.7 y 3.5); no mide figuras ocultas (0 × 0); encuadra las escenas propias por sus piezas; en figuras altas (más de 1.25 veces su ancho) el giro inicial es de −6° y no de −20°, para que no queden en diagonal (diagramas de 3.3 y 3.6 a 390 px: el lienzo cubierto pasó de 27 y 23 % a 44 y 42 %), y da un solo aviso por causa en la consola (antes, 10 iguales en el anexo A.1 sin WebGL).",
+     "css/c3d.css: selectores con el contenedor del motor para que .anexo-circ canvas{display:block} no muestre el lienzo 3D vacío debajo de la figura 2D.",
+     "js/labs/cib1-anexo-circuitos.js (anexo A.1): rótulos de la analogía del agua en tonos AA (#A85200, #C62828 y #1864AB; con blanco encima, 5.42, 5.62 y 6.09:1), «+» del circuito de CD y «R = …» de la gráfica en #C62828, y el aviso «Completa los datos…» en #64748B (4.76:1). Comparte su estado con la escena 3D (canvas.__c3dEst y canvas.__c3dDatos)."
+    ]
    },
    {
     "n": 132,
@@ -13981,7 +14082,14 @@
     "alcance": "materias/est1/anexo-02-todo-estadistica-1.html y js/labs/est1-anexo-02.js después de G30",
     "regla": "Solicitud del autor (2026-12-24): «lo miusmo […] agrega tree.js para las graficas y modelos» (auditoría al terminar, como en G29). Siempre comprobar resultados con código.",
     "como": "Cifras de cada gráfica 3D contra su versión 2D y contra PHP; arnés en Chrome sin pantalla a 390, 768 y 1280 px en 2D y 3D: errores de JS, WebGL y respaldo 2D, rótulos legibles, contraste, áreas táctiles y desborde.",
-    "estado": "pendiente"
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-24).",
+    "resultado": "Hecho (2026-12-24). (1) Arnés 3D (_h3d131.html con ?mat=est1, todas las secciones visibles) a 1280, 768 y 390 px: 9 vistas en el paso inicial de cada problema y 12 en el último, todas en 3D, con el lienzo cubierto en 31 % o más; 0 errores, 0 desbordes y 0 cuadros en reposo. (2) Memoria de modo: en «Medidas de dispersión», tras elegir 3D, el paso siguiente (otro SVG) sigue en 3D; al volver a 2D, el siguiente sigue en 2D, y las otras figuras no cambian. (3) Sin WebGL, las 9 figuras siguen en 2D con su aviso y la consola da un solo aviso. (4) 2D (_haud.html) a 390, 768 y 1280 px: 0 errores de JS, 0 katex-error, 0 desbordes, 0 ids repetidos, contraste AA y 0 controles de menos de 44 px a 390 px. (5) Cifras comprobadas con PHP a partir de los 40 datos del laboratorio, iguales en 2D y 3D: frecuencias de las 6 clases 4, 9, 12, 8, 4 y 3 (suma 40); uso del celular 24 (60 %, 216°) y 16 (40 %, 144°); turnos 22 (55 %) y 18 (45 %); en la gráfica de puntos, 4 datos en 7.0 h y 3 en 6.5 h. Capturas a 1280 px: histograma, barras por turno, gráfica circular, gráfica de puntos y dispersión. (6) Regresión de Cibernética I con el motor cambiado: con el motor cambiado (memoria de modo y giro de figuras altas), Cibernética I sigue con 62 de 62 vistas en 3D a 1280 px, sin errores ni desbordes.",
+    "correcciones": [
+     "js/3d/c3d.js: memoria del modo 2D o 3D por lugar (ancestro con id más cercano, sin contar #contenido, y orden de la figura), para que los pasos de los problemas, que rehacen todo el contenedor, no regresen a 2D.",
+     "js/labs/est1-anexo-02.js: los sectores de la gráfica circular llevan class=\"ax-sector\" y su centro, radio y ángulos (data-cx, data-cy, data-r, data-a0 y data-a1); el dibujo 2D no cambia.",
+     "materias/est1/anexo-02-todo-estadistica-1.html: carga css/c3d.css, js/3d/c3d.js y js/3d/c3d-est.js, y actualiza la ?v= del laboratorio."
+    ]
    }
   ]
  },
@@ -14345,6 +14453,26 @@
   {
    "fecha": "2026-12-24",
    "descripcion": "Solicitud del autor durante V-130: agendar G30 (anexo «Todo Estadística I» con gráficas y modelos 3D de three.js) y su auditoría (verificación 132), igual que G29."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "V-130 · D11 terminado: contraste AA en todo el sitio fuera de Filosofía (150 páginas con fallas → 0; 2 excepciones de WCAG). Tonos calculados con PHP; util.js aplica el tono a los acentos y colores en línea; se corrigieron el encabezado invisible de la escalera de divisiones (Cib I 2.1) y la escala de fuerza de la correlación (Est I 2.3). ?v= actualizado y service worker de Swing en swing-v8."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "V-130 terminado. D12: a 390 px, 0 controles HTML de menos de 44 px (antes, 2649 en 50 páginas). util.js da en celular un área táctil invisible de al menos 46 px a las piezas de figura (105, sin cruces entre vecinas). El muro de fracciones, el sagital y la línea del tiempo tienen espacio táctil en celular, y la PC no cambia. Arnés en 272 páginas a 390, 768 y 1280 px: 0 errores. Nuevo pendiente: D13 (renglones UML de Cib II y touch-action de las figuras)."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "G29 y V-131 terminados: Cibernética I en 3D con three.js r188 (motor js/3d/c3d.js, escenas propias de los lienzos del anexo A.1 en js/3d/c3d-circuitos.js). 62 figuras de 25 páginas con interruptor 2D | 3D (2D por defecto); 11 páginas sin figuras en n/a. Auditoría a 1280, 768 y 390 px en 3D y en 2D: 62 de 62 vistas en 3D en los tres anchos, 0 errores ni desbordes, toques 53/53, 24/24 y 6/6, 0 cuadros en reposo, respaldo sin WebGL y sin red, y 110 de 111 corridas 2D limpias (la otra, un cambio de color a media transición en el anexo ASCII). Corregidos de paso: svg.hidden en 3.2 y 3.3, y rótulos del anexo A.1 en tonos AA."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "G30 y V-132 terminados: el anexo «Todo Estadística I» tiene sus gráficas en 3D con three.js (js/3d/c3d-est.js: prismas, esferas y rebanadas de cilindro; 2D por defecto). Cifras comprobadas con PHP e iguales en 2D y 3D. El motor conserva el modo elegido cuando un laboratorio rehace el contenedor. Auditoría a 1280, 768 y 390 px en 3D y en 2D sin errores."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "FIL2 1.5 «Ética aplicada y bioética» terminada (G20, V-122): seis secciones con fuentes verificadas (programa 2024, Ley General de Salud, UNESCO 2005, SEP, CDC, Núremberg, Belmont, Jonas y Taylor), balanza de principios en 2D con su 3D y laboratorio de 6 casos. Auditoría a 1280, 768 y 390 px sin errores ni desbordes."
   }
  ]
 }

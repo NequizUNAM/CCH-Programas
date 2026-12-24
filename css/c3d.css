@@ -1,0 +1,45 @@
+/* ==========================================================================
+   C3D · figuras de Cibernética I en 3D con three.js (js/3d/c3d.js)
+   G29 · verificación 131. La figura 2D sigue en su lugar; arriba, alineado con
+   su borde derecho, el interruptor «2D | 3D». En 3D el lienzo cubre la figura
+   (que queda transparente y sigue siendo la fuente) y debajo aparecen los
+   controles de 44 px (README §5, V-24). PC sin cambios de diseño: solo se
+   agrega el interruptor.
+   ========================================================================== */
+.c3d{min-width:0}
+.c3d__cab{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;margin:0 0 .35rem;min-height:44px}
+.c3d--oculta>.c3d__cab{display:none}
+/* figura oculta por su laboratorio: tampoco se ve su modelo 3D */
+.c3d--oculta>.c3d__lienzo>.c3d__cv,.c3d--oculta>.c3d__ctl,.c3d--oculta>.c3d__ayuda{display:none!important}
+.c3d__msg{margin-right:auto;font-size:.8rem;font-weight:600;color:#475569}
+.c3d__modo{display:inline-flex;flex:0 0 auto;padding:3px;border-radius:999px;background:#E2E8F0}
+.c3d__modo button{min-height:44px;min-width:56px;border:0;border-radius:999px;background:transparent;color:#334155;font-weight:800;letter-spacing:.04em;
+  padding:.2rem .85rem;line-height:1;transition:background .2s,color .2s,box-shadow .2s}
+.c3d__modo button:hover{color:#0F172A}
+.c3d__modo button[aria-pressed="true"]{background:var(--unam-azul,#002663);color:#fff;box-shadow:0 3px 10px rgba(0,38,99,.3)}
+.c3d__modo button:focus-visible{outline:3px solid #F08C00;outline-offset:2px}
+.c3d__lienzo{position:relative}
+.c3d--3d>.c3d__lienzo>svg,.c3d--3d>.c3d__lienzo>canvas:not(.c3d__cv){opacity:0!important;pointer-events:none!important}
+.c3d__cv{position:absolute;left:0;top:0;display:none;touch-action:pan-y;cursor:grab;outline:none;border-radius:12px;
+  background:radial-gradient(120% 90% at 50% 12%,#FFFFFF 0%,#EEF3FA 55%,#DCE6F3 100%);box-shadow:inset 0 0 0 1px #E2E8F0}
+.c3d--3d .c3d__cv{display:block}
+/* con la misma fuerza que reglas de página como «.anexo-circ canvas{display:block}» (lienzos animados del anexo de circuitos) */
+.c3d>.c3d__lienzo>.c3d__cv{display:none;max-width:none}
+.c3d--3d>.c3d__lienzo>.c3d__cv{display:block}
+.c3d__cv:active{cursor:grabbing}
+.c3d__cv:focus-visible{box-shadow:inset 0 0 0 3px #F08C00}
+.c3d__ctl,.c3d__ayuda{display:none}
+.c3d--3d>.c3d__ctl{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;margin-top:.45rem}
+.c3d--3d>.c3d__ayuda{display:block;margin:.3rem 0 0;text-align:center;font-size:.78rem;color:#475569}
+.c3d__b{min-width:44px;min-height:44px;padding:.2rem .5rem;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:var(--unam-azul,#002663);
+  font-size:1.05rem;font-weight:700;line-height:1;transition:background .15s,border-color .15s,transform .15s}
+.c3d__b:hover{background:#F1F5F9;border-color:var(--unam-azul,#002663)}
+.c3d__b:active{transform:scale(.95)}
+.c3d__b:focus-visible{outline:3px solid #F08C00;outline-offset:2px}
+.c3d__tactil{display:none}
+@media (hover:none){.c3d__raton{display:none}.c3d__tactil{display:inline}}
+.c3d__sin{margin:.45rem 0 0;padding:.6rem .8rem;background:#FFF7ED;border:1px dashed #F59E0B;border-radius:12px;font-size:.88rem;color:#7C2D12}
+.c3d__sin[hidden]{display:none}
+@media (max-width:575.98px){.c3d__ctl{gap:.25rem}.c3d__b{padding:.2rem .4rem}}
+@media (prefers-reduced-motion:reduce){.c3d__modo button,.c3d__b{transition:none}}
+@media print{.c3d__cab,.c3d__ctl,.c3d__ayuda,.c3d__cv,.c3d__sin{display:none!important}.c3d__lienzo{padding-bottom:0!important}.c3d__lienzo>svg,.c3d__lienzo>canvas:not(.c3d__cv){opacity:1!important}}

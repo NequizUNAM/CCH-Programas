@@ -39,7 +39,8 @@ $cssOut .= "/* V-130 (D11): tono AA del texto de color y de los fondos con texto
   . ":root{--volt-t:#995900;--amp-t:#186BB6;--res-t:#C62828}\n"
   . ".anexo-circ .t-volt{color:var(--volt-t)}.anexo-circ .t-amp{color:var(--amp-t)}.anexo-circ .t-res{color:var(--res-t)}\n"
   . ".anexo-circ .b-volt{background:var(--volt-t)!important}.anexo-circ .b-amp{background:var(--amp-t)!important}.anexo-circ .b-res{background:var(--res-t)!important}\n"
-  . ".anexo-circ .dot.seen{color:#247834}\n";
+  . ".anexo-circ .dot.seen{color:#247834}\n"
+  . ".anexo-circ .result-big .opacity-75{opacity:.9!important}\n";
 file_put_contents("$R/css/anexo-circuitos.css", $cssOut);
 
 /* ---------- HTML de las lecciones ---------- */
@@ -84,6 +85,7 @@ $page = <<<HTML
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
   <link href="../../css/anexo-circuitos.css" rel="stylesheet">
+  <link href="../../css/c3d.css" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB1-AX01">
   <div id="site-header"></div>
@@ -116,6 +118,8 @@ $fhtml
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
   <script src="../../js/labs/cib1-anexo-circuitos.js"></script>
+  <script src="../../js/3d/c3d.js"></script>
+  <script src="../../js/3d/c3d-circuitos.js"></script>
 </body>
 </html>
 

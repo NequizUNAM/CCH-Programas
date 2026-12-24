@@ -110,7 +110,7 @@
     const W = 460, H = 210, cx = 120, cy = 105, R = 88, tot = sum(items.map(i => i[1]));
     let a0 = -Math.PI / 2, s = '';
     items.forEach(([lab, v, c], j) => { const a1 = a0 + v / tot * 2 * Math.PI, big = a1 - a0 > Math.PI ? 1 : 0;
-      s += `<path d="M${cx} ${cy} L${(cx + R * Math.cos(a0)).toFixed(1)} ${(cy + R * Math.sin(a0)).toFixed(1)} A${R} ${R} 0 ${big} 1 ${(cx + R * Math.cos(a1)).toFixed(1)} ${(cy + R * Math.sin(a1)).toFixed(1)} Z" fill="${c}" stroke="#fff" stroke-width="2"/>`;
+      s += `<path class="ax-sector" data-cx="${cx}" data-cy="${cy}" data-r="${R}" data-a0="${a0.toFixed(5)}" data-a1="${a1.toFixed(5)}" d="M${cx} ${cy} L${(cx + R * Math.cos(a0)).toFixed(1)} ${(cy + R * Math.sin(a0)).toFixed(1)} A${R} ${R} 0 ${big} 1 ${(cx + R * Math.cos(a1)).toFixed(1)} ${(cy + R * Math.sin(a1)).toFixed(1)} Z" fill="${c}" stroke="#fff" stroke-width="2"/>`;
       const am = (a0 + a1) / 2; s += `<text x="${(cx + R * .6 * Math.cos(am)).toFixed(1)}" y="${(cy + R * .6 * Math.sin(am) + 4).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff">${pct(v / tot)}</text>`;
       s += `<rect x="250" y="${60 + j * 34}" width="18" height="18" rx="4" fill="${c}"/><text x="276" y="${74 + j * 34}" font-size="13" fill="#334155">${lab}: ${v} alumnos · ${g(v / tot * 360)}°</text>`;
       a0 = a1; });

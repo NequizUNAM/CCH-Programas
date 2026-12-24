@@ -131,7 +131,7 @@
     .freq-table td.chg { background:#fff4e0; }
     .freq-table.anim td.chg { animation:flash 1s both; }
     @keyframes flash { 0% { background:#ffd8a8; transform:scale(1.08); } 100% { background:#fff4e0; transform:none; } }
-    .freq-table th small { display:block; font-weight:500; opacity:.75; font-size:.7rem; }
+    .freq-table th small { display:block; font-weight:500; opacity:.9; font-size:.7rem; }
     .real-banner { border:2px solid #f08c00; border-radius:16px; background:#fffaf0; padding:1rem 1.2rem; animation:pop .4s both; }
     .imp { display:inline-flex; align-items:center; gap:.3rem; border-radius:999px; font-size:.8rem; font-weight:700; padding:.15rem .7rem; margin:.15rem .2rem .15rem 0; }
     .imp.yes { background:#fff4e0; color:#A94E08; border:1.5px solid #f08c00; } .imp.no { background:#f1f5f9; color:#5B6A7F; border:1.5px solid #e2e8f0; }

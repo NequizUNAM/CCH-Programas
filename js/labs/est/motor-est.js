@@ -204,7 +204,7 @@
     function setGroup(g, scroll) {
       const G = MOTOR.grupos; if (!G) return; curGrp = g; store.set(MOTOR.clave + '-grp', g);
       $$('section.sec').forEach(s => { s.hidden = !(g === 'all' || s.dataset.g === g); }); $$('#sec-nav a').forEach(a => { a.hidden = !(g === 'all' || a.dataset.g === g); });
-      $$('#grp-bar button').forEach(b => b.classList.toggle('active', b.dataset.g === g)); const act = G.find(x => x[0] === g); $('#grp-bar').style.setProperty('--g', act ? act[2] : '#0f172a');
+      $$('#grp-bar button').forEach(b => b.classList.toggle('active', b.dataset.g === g)); const act = G.find(x => x[0] === g); $('#grp-bar').style.setProperty('--g', act ? act[2] : '#0f172a'); $('#grp-bar').style.setProperty('--gt', window.Util && Util.tono ? Util.tono(act ? act[2] : '#0f172a') : (act ? act[2] : '#0f172a'));
       if (scroll) window.scrollTo({ top: Math.max(0, $('#content').offsetTop - 120), behavior: 'smooth' }); spy();
     }
     function spy() { const links = $$('#sec-nav a:not([hidden])'), y = window.scrollY + 190; let k = -1; links.forEach((a, i) => { const s = $(a.getAttribute('href')); if (s && !s.hidden && s.offsetTop <= y) k = i; }); $$('#sec-nav a').forEach(a => a.classList.remove('active')); if (k >= 0) links[k].classList.add('active'); const t = $('#to-top'); if (t) t.classList.toggle('on', window.scrollY > 600); }
@@ -215,7 +215,8 @@
       const nav = $('#sec-nav'); if (nav && !nav.children.length) nav.innerHTML = secs.map((s, i) => `<a href="#${s.id}" data-g="${s.dataset.g || ''}">${i + 1} ${escH(s.dataset.s || s.querySelector('h2').textContent)}</a>`).join('');
       const G = MOTOR.grupos;
       if (G && $('#grp-bar')) {
-        $('#grp-bar').innerHTML = G.map(g => `<button data-g="${g[0]}" style="--g:${g[2]}"><i class="bi ${g[3]}"></i>${g[1]}</button>`).join('');
+        /* V-130: el tono AA (--gt) va desde el principio; si lo pusiera después js/views/util.js, el botón activo haría una transición de color al cargar */
+        $('#grp-bar').innerHTML = G.map(g => `<button data-g="${g[0]}" style="--g:${g[2]};--gt:${window.Util && Util.tono ? Util.tono(g[2]) : g[2]}"><i class="bi ${g[3]}"></i>${g[1]}</button>`).join('');
         $('#grp-bar').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setGroup(b.dataset.g, true); });
       } else if ($('#grp-bar')) $('#grp-bar').remove();
       secs.forEach((s, i) => { const nx = secs[i + 1], title = nx ? nx.querySelector('h2').textContent : null;

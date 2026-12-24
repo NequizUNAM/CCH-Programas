@@ -197,7 +197,7 @@
           ['6. Prueba de escritorio', p.pr.map(function (t) { return '<p class="mb-1">Datos: ' + t[0] + '</p>' + X.htable(t[1], t[2]) + '<p class="mb-2">Pantalla: <code>' + esc(t[3]) + '</code> ✔ coincide con el valor esperado.</p>'; }).join('')]
         ];
       },
-      dibujar: function (p, i) { $$('span', mini).forEach(function (s) { s.classList.toggle('on', +s.dataset.k === i); s.classList.toggle('ok', +s.dataset.k < i || i < 0); }); svg.hidden = i >= 0 && i < 4; C.flujo(svg, p.fl); }
+      dibujar: function (p, i) { $$('span', mini).forEach(function (s) { s.classList.toggle('on', +s.dataset.k === i); s.classList.toggle('ok', +s.dataset.k < i || i < 0); }); svg.toggleAttribute('hidden', i >= 0 && i < 4); C.flujo(svg, p.fl); }
     });
     /* actividad: ordenar las etapas */
     var ch = $('#orden-chips'), res = $('#orden-res'), msg = $('#orden-msg'), sig = 0;
@@ -246,8 +246,8 @@
     $('#simb-rev').addEventListener('click', function () {
       var bien = 0; S.forEach(function (s, k) { var sel = $('#simb-' + k), ok = sel.value === s[1]; sel.classList.toggle('is-ok', ok); sel.classList.toggle('is-mal', !ok); if (ok) bien++; });
       var svg = $('#fl-simb');
-      if (bien === S.length) { X.okMsg($('#simb-msg'), '¡Correcto! Así queda el diagrama.'); svg.hidden = false; C.flujo(svg, [{ t: 'ini' }, { t: 'ent', x: 'Leer c' }, { t: 'pro', x: 'f <- 9/5 * c + 32' }, { t: 'sal', x: 'Escribir f' }, { t: 'fin' }]); }
-      else { X.aviso($('#simb-msg'), bien + ' de ' + S.length + ' correctos. Recuerda: leer y escribir usan el mismo símbolo de datos.'); svg.hidden = true; }
+      if (bien === S.length) { X.okMsg($('#simb-msg'), '¡Correcto! Así queda el diagrama.'); svg.removeAttribute('hidden'); C.flujo(svg, [{ t: 'ini' }, { t: 'ent', x: 'Leer c' }, { t: 'pro', x: 'f <- 9/5 * c + 32' }, { t: 'sal', x: 'Escribir f' }, { t: 'fin' }]); }
+      else { X.aviso($('#simb-msg'), bien + ' de ' + S.length + ' correctos. Recuerda: leer y escribir usan el mismo símbolo de datos.'); svg.setAttribute('hidden', ''); }
     });
     var gS = C.preg([
       { p: '¿Qué símbolo del diagrama de flujo representa una asignación como <code>t &lt;- a + b</code>?', ok: 'Rectángulo (proceso)', no: ['Rombo (decisión)', 'Paralelogramo (datos)', 'Óvalo (terminal)'], r: 'Los cálculos y asignaciones van en el rectángulo de proceso.' },
