@@ -1,0 +1,42 @@
+/* Anexo de formulario (G39): un acordeón por unidad, cerrado al inicio; cada concepto con su nombre y su fórmula
+   en un recuadro de color, como en las infografías. Fondo blanco. */
+.fml-pag{background:#fff}
+.fml{max-width:1200px;margin-inline:auto;padding:1.5rem 1rem 3rem}
+.fml h1{margin:0 0 1rem;font-weight:800;font-size:clamp(1.4rem,4vw,2.1rem);text-align:center}
+.fml-barra{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.5rem}
+.fml-barra input{flex:1 1 240px;min-width:0;min-height:46px;padding:.5rem .9rem;font:inherit;color:var(--texto);background:#fff;border:1.5px solid #8292A8;border-radius:.6rem}
+.fml-barra input::placeholder{color:#5B6B80;opacity:1}
+.fml-barra button{min-height:46px;padding:.5rem 1.1rem;font:inherit;font-weight:700;color:#fff;background:var(--unam-azul);border:0;border-radius:.6rem;flex:0 0 auto}
+.fml-barra button:hover{background:#0B3B8C}
+.fml-res{min-height:1.5rem;margin:0 0 .5rem;font-size:.95rem;color:var(--texto-suave)}
+.fml-u{background:#fff;border:1.5px solid var(--uc);border-radius:.8rem;margin-bottom:.8rem;overflow:hidden}
+.fml-u>summary{display:flex;align-items:center;gap:.8rem;padding:.85rem 1rem;cursor:pointer;list-style:none;color:var(--uc);font-weight:700;font-size:clamp(1rem,2.6vw,1.2rem);line-height:1.3}
+.fml-u>summary::-webkit-details-marker{display:none}
+.fml-u>summary:hover{background:color-mix(in srgb,var(--uc) 6%,#fff)}
+.fml-u>summary:focus-visible{outline-offset:-4px}
+.fml-u__n{flex:1 1 auto;min-width:0}
+.fml-u__c{flex:none;font-size:.88rem;font-weight:600;white-space:nowrap}
+.fml-u__f{flex:none;width:.65rem;height:.65rem;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin:-.3rem .25rem 0 0;transition:transform .2s}
+.fml-u[open]>summary .fml-u__f{transform:rotate(225deg);margin-top:.3rem}
+.fml-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:.9rem;padding:.4rem 1rem 1rem}
+.fml-c{display:flex;flex-direction:column;min-width:0}
+.fml-c[hidden],.fml-u[hidden]{display:none}
+.fml-c h2{margin:0 0 .3rem;font-size:1rem;font-weight:700;line-height:1.3;color:var(--cd)}
+.fml-f{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:.55rem;min-height:84px;padding:.8rem .7rem;overflow-x:auto;overflow-y:hidden;
+  background:var(--cp);border:1.5px solid var(--c);border-radius:.6rem;color:#16294F;font-size:1.08rem}
+.fml-f>div{width:max-content;margin-inline:auto}
+.fml-f .katex{white-space:nowrap}
+.c1{--c:#14838B;--cd:#0F6B72;--cp:#E8F4F5}
+.c2{--c:#D9661F;--cd:#A94A10;--cp:#FBF0E9}
+.c3{--c:#6B46C1;--cd:#5B39AB;--cp:#F0ECF9}
+.c4{--c:#2B7BBF;--cd:#1F629B;--cp:#EAF2F9}
+.c5{--c:#C43D4B;--cd:#A72E3B;--cp:#FBECEE}
+.c6{--c:#2E8B57;--cd:#226B42;--cp:#EAF5EF}
+@media (max-width:575.98px){
+  .fml-barra button{flex:1 1 100%}
+  .fml-u>summary{flex-wrap:wrap;padding-right:2.4rem;position:relative;gap:.15rem .8rem}
+  .fml-u__n{flex-basis:100%}
+  .fml-u__f{position:absolute;right:1rem;top:50%}
+  .fml-g{padding-inline:.7rem}
+}
+@media (prefers-reduced-motion:reduce){.fml-u__f{transition:none}}

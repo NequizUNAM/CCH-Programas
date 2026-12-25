@@ -168,6 +168,16 @@
     }
     return out;
   }
+  /* tramo de un segmento dentro de un rectángulo {x, y, width, height}; null si queda fuera */
+  function segmento(p, v) {
+    var a = p[0], b = p[1], t0 = 0, t1 = 1, dx = b[0] - a[0], dy = b[1] - a[1];
+    var q = [[-dx, a[0] - v.x], [dx, v.x + v.width - a[0]], [-dy, a[1] - v.y], [dy, v.y + v.height - a[1]]];
+    for (var i = 0; i < 4; i++) {
+      if (!q[i][0]) { if (q[i][1] < 0) return null; continue; }
+      var t = q[i][1] / q[i][0]; if (q[i][0] < 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+    }
+    return t0 < t1 ? [[a[0] + t0 * dx, a[1] + t0 * dy], [a[0] + t1 * dx, a[1] + t1 * dy]] : null;
+  }
   function limpiaP(p) {
     var o = [];
     p.forEach(function (q) { var u = o[o.length - 1]; if (!u || Math.abs(u[0] - q[0]) + Math.abs(u[1] - q[1]) > 1e-6) o.push(q); });
@@ -382,6 +392,7 @@
       '<button type="button" data-m="2d" aria-pressed="true" title="Figura plana (2D)">2D</button>' +
       '<button type="button" data-m="3d" aria-pressed="false" title="Modelo en 3D hecho con three.js">3D</button></div></div><div class="c3d__lienzo"></div>';
     s.solo = solo3d(); if (s.solo) w.classList.add('c3d--solo3d');
+    if (!def && vb.width < 200) w.classList.add('c3d--mini');
     slot.insertBefore(w, svg);
     s.cab = w.firstChild; s.lz = w.lastChild; s.lz.appendChild(svg);
     w.querySelector('.c3d__modo').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { s.pidio = true; s.modo(b.getAttribute('data-m')); } });
@@ -739,12 +750,23 @@
       var o = op * num(cs.opacity, 1); if (!(o > 0.02)) continue;
       var cl = clipDe(el, cs, X.inv, clip);
       var pz = this.piezaDe(el);
-      if (pz) { this.usaPieza(pz, el, o, X); continue; }
+      if (pz) { if (!this.fuera(el, X)) this.usaPieza(pz, el, o, X); continue; }
       if (GRUPO[tag]) { this.hojas(el, o, cl, X); continue; }
       if (cs.visibility !== 'visible') continue;
+      if (this.fuera(el, X)) continue;
       if (tag === 'text') this.texto(el, o, cl, X);
       else if (FORMA[tag]) this.forma(el, tag, cs, o, cl, X);
     }
+  };
+  /* G40: lo que cae por completo fuera del viewBox no se ve en 2D (el SVG lo recorta): tampoco va en 3D */
+  V.fuera = function (el, X) {
+    if (X.rec == null) X.rec = getComputedStyle(this.svg).overflow !== 'visible';
+    if (!X.rec) return false;
+    var m = el.getScreenCTM(), b, v = this.vb; if (!m) return false;
+    try { b = el.getBBox(); } catch (e) { return false; }
+    m = dm(X.inv.multiply(m));
+    var c = cajaPs([[ap(m, b.x, b.y), ap(m, b.x + b.width, b.y), ap(m, b.x + b.width, b.y + b.height), ap(m, b.x, b.y + b.height)]]);
+    return c[0] > v.x + v.width || c[2] < v.x || c[1] > v.y + v.height || c[3] < v.y;
   };
   V.altura = function (x, y, X) {
     var z = 0, H = X.huellas;
@@ -773,6 +795,8 @@
     var D = s.D, rel = rgba(cs.fill), tra = rgba(cs.stroke), sw = num(cs.strokeWidth, 1), swR = sw * k;
     var fA = rel ? rel[3] * num(cs.fillOpacity, 1) * op : 0, sA = tra ? tra[3] * num(cs.strokeOpacity, 1) * op : 0;
     var subR = sub.map(function (q) { return { p: limpiaP(q.p.map(function (pt) { return ap(M, pt[0], pt[1]); })), c: q.c }; });
+    /* G40: una línea que sale del viewBox se corta en su borde, como en 2D */
+    if (tag === 'line' && subR[0].p.length === 2 && getComputedStyle(s.svg).overflow !== 'visible') { subR[0].p = segmento(subR[0].p, s.vb); if (!subR[0].p) return; }
     var partes = [], firma = [tag], base = 0, alto = 0, hu = null;
     if (rel && fA > 0.02) {
       var ps = subR.map(function (q) { return clip ? recorta(q.p, clip) : q.p; }).filter(function (p) { return p.length >= 3 && Math.abs(area(p)) > 0.25; });
@@ -1040,7 +1064,8 @@
     if (sv.closest('.katex, button, a, .btn, nav, footer, #site-header, .sec-nav, .tema-hero, .amp-modal, .navbar, [data-c3d="no"]')) return false;
     if (sv.classList.contains('bm__lines') || sv.getAttribute('aria-hidden') === 'true') return false;
     var vb = sv.viewBox && sv.viewBox.baseVal;
-    return !!(vb && vb.width >= 200 && vb.height >= 90);
+    /* G40: <svg data-c3d="si"> acopla también una figura pequeña (miniaturas de Estadística I) */
+    return !!(vb && vb.width > 0 && (sv.getAttribute('data-c3d') === 'si' || (vb.width >= 200 && vb.height >= 90)));
   }
   /* el laboratorio sustituyó el SVG dentro del envoltorio: la vista pasa al nuevo */
   V.cambia = function (sv) {
@@ -1076,6 +1101,8 @@
       if (hay) t = setTimeout(function () { t = 0; busca(); }, 200);
     });
     mo.observe(raiz, { childList: true, subtree: true });
+    /* G40: zonas de data-c3d-raiz fuera de #contenido (modales de la página) */
+    if (document.body.hasAttribute('data-c3d-raiz')) raices().forEach(function (z) { if (z !== raiz && !raiz.contains(z)) mo.observe(z, { childList: true, subtree: true }); });
     /* modales de consulta que lleguen después (hijos directos de body) */
     if (raiz !== document.body) mo.observe(document.body, { childList: true });
   }

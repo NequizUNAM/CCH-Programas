@@ -1,0 +1,102 @@
+## 1
+Relación :: R\subseteq A\times B
+Función :: f:A\to B
+Dominio :: \text{Dom}(f)=A
+Rango :: \text{Ran}(f)=\{f(x)\mid x\in A\}\subseteq B
+Función polinomial :: f(x)=a_nx^n+\cdots+a_1x+a_0 ;; a_n\neq0
+Dominio de un polinomio :: (-\infty,\infty)
+Intervalo cerrado :: [a,b]=\{x\mid a\le x\le b\}
+Intervalo abierto :: (a,b)=\{x\mid a<x<b\}
+Algoritmo de la división :: f(x)=(x-k)\,q(x)+r :: división sintética
+Teorema del residuo :: r=f(k)
+Teorema del factor :: f(k)=0\iff(x-k)\ \text{es factor de}\ f(x)
+Raíces racionales :: x=\pm\dfrac{p}{q},\quad p\mid a_0,\quad q\mid a_n
+Teorema fundamental del álgebra :: \text{grado }n\Rightarrow n\ \text{raíces en }\mathbb{C} :: multiplicidad
+Forma factorizada :: f(x)=a(x-r_1)^{m_1}(x-r_2)^{m_2}\cdots :: multiplicidad ceros
+Ceros de la función :: f(x)=0 :: raíces
+Ordenada al origen :: f(0)=a_0
+Diferencia de cuadrados :: a^2-b^2=(a+b)(a-b)
+Suma y diferencia de cubos :: a^3\pm b^3=(a\pm b)(a^2\mp ab+b^2)
+Volumen de una caja sin tapa :: V(x)=x(a-2x)(b-2x) ;; 0<x<\dfrac{b}{2},\quad b\le a
+## 2
+Función racional :: f(x)=\dfrac{p(x)}{q(x)},\quad q(x)\neq0
+Dominio de una función racional :: \{x\in\mathbb{R}\mid q(x)\neq0\}
+Ceros de una función racional :: p(x)=0,\quad q(x)\neq0
+Asíntota vertical :: q(a)=0,\ p(a)\neq0\Rightarrow x=a
+Discontinuidad evitable (hueco) :: f(x)=\dfrac{(x-a)\,g(x)}{(x-a)\,h(x)},\quad h(a)\neq0
+Asíntota horizontal, grado de p menor :: y=0
+Asíntota horizontal, grados iguales :: y=\dfrac{a_n}{b_n}
+Función con radical lineal :: f(x)=\sqrt{ax+b}
+Función con radical cuadrático :: f(x)=\sqrt{ax^2+bx+c}
+Dominio de una función con radical :: \{x\in\mathbb{R}\mid\text{radicando}\ge0\}
+Raíz principal :: \sqrt{u}\ge0
+Raíz de un cuadrado :: \sqrt{u^2}=|u|
+Semicircunferencias :: y=k\pm\sqrt{r^2-(x-h)^2}
+Ley de Ohm :: I=\dfrac{V}{R}
+Ley de Boyle :: P=\dfrac{k}{V}
+Resistencias en paralelo :: R=\dfrac{R_1R_2}{R_1+R_2}
+Ley de Coulomb :: F=k\,\dfrac{|q_1q_2|}{r^2}
+Ley de gravitación universal :: F=G\,\dfrac{m_1m_2}{r^2}
+Ley de Torricelli :: v=\sqrt{2gh}
+Tiempo de caída libre :: t=\sqrt{\dfrac{2h}{g}}
+Periodo del péndulo simple :: T=2\pi\sqrt{\dfrac{L}{g}}
+## 3
+Función exponencial :: f(x)=a\,b^x,\quad a\neq0,\ b>0,\ b\neq1
+Crecimiento exponencial :: a>0,\quad b>1
+Decaimiento exponencial :: a>0,\quad0<b<1
+Factor de cambio :: b=\dfrac{f(x+1)}{f(x)}
+Factor con tasa porcentual :: b=1\pm r
+Bases recíprocas :: \left(\dfrac{1}{b}\right)^x=b^{-x}
+Dominio y rango de la exponencial :: \text{Dom}=\mathbb{R},\quad\text{Ran}=(0,\infty),\ a>0
+Asíntota horizontal de la exponencial :: y=0
+Número e :: e=\lim\limits_{n\to\infty}\left(1+\dfrac{1}{n}\right)^n\approx2.71828
+Exponencial de base e :: f(x)=a\,e^{kx}
+Interés compuesto :: A=P\left(1+\dfrac{r}{n}\right)^{nt}
+Interés continuo :: A=P\,e^{rt}
+Semivida :: m(t)=m_0\left(\dfrac{1}{2}\right)^{\frac{t}{T_{1/2}}} :: vida media desintegración
+Enfriamiento de Newton :: T(t)=T_s+(T_0-T_s)\,e^{-kt},\quad k>0
+Igualdad de exponentes :: b^u=b^v\iff u=v
+Logaritmo :: \log_bx=y\iff b^y=x ;; b>0,\ b\neq1,\ x>0
+Logaritmo común :: \log x=\log_{10}x
+Logaritmo natural :: \ln x=\log_ex
+Logaritmo de uno y de la base :: \log_b1=0,\quad\log_bb=1
+Logaritmo de un producto :: \log_b(xy)=\log_bx+\log_by
+Logaritmo de un cociente :: \log_b\dfrac{x}{y}=\log_bx-\log_by
+Logaritmo de una potencia :: \log_bx^n=n\log_bx
+Cambio de base :: \log_ba=\dfrac{\log_ca}{\log_cb}
+Función logarítmica :: f(x)=k\log_bx,\quad x>0
+Dominio y rango de la logarítmica :: \text{Dom}=(0,\infty),\quad\text{Ran}=\mathbb{R}
+Asíntota vertical de la logarítmica :: x=0
+Funciones inversas :: \log_b(b^x)=x,\quad b^{\log_bx}=x
+Ecuación exponencial :: a\,b^x=c\Rightarrow x=\dfrac{\log\left(\dfrac{c}{a}\right)}{\log b}
+Ecuación logarítmica :: \log_bu=c\Rightarrow u=b^c
+Nivel de intensidad sonora :: \beta=10\log\dfrac{I}{I_0} :: decibeles
+pH :: \text{pH}=-\log[\text{H}_3\text{O}^+]
+## 4
+Función periódica :: f(x+T)=f(x)
+Amplitud :: |A|=\dfrac{y_{\text{máx}}-y_{\text{mín}}}{2}
+Línea media :: y=D=\dfrac{y_{\text{máx}}+y_{\text{mín}}}{2}
+Frecuencia :: f=\dfrac{1}{T}
+Círculo unitario :: x^2+y^2=1
+Punto del círculo unitario :: P(\theta)=(\cos\theta,\ \operatorname{sen}\theta)
+Ángulos coterminales :: \theta+360^\circ k,\quad k\in\mathbb{Z}
+Medida en radianes :: \theta=\dfrac{s}{r}
+Longitud de arco :: s=r\,\theta,\quad\theta\ \text{en radianes}
+Equivalencia grados-radianes :: 180^\circ=\pi\ \text{rad}
+Grados a radianes :: \theta_{\text{rad}}=\theta^\circ\cdot\dfrac{\pi}{180^\circ}
+Radianes a grados :: \theta^\circ=\theta_{\text{rad}}\cdot\dfrac{180^\circ}{\pi}
+Razones para cualquier ángulo :: \operatorname{sen}\theta=\dfrac{y}{r},\ \cos\theta=\dfrac{x}{r},\ \tan\theta=\dfrac{y}{x} ;; r=\sqrt{x^2+y^2}
+Razones positivas por cuadrante :: \text{I: todas}\quad\text{II: sen} ;; \text{III: tan}\quad\text{IV: cos}
+Función seno :: f(x)=\operatorname{sen}x ;; \text{Dom}=\mathbb{R},\quad\text{Ran}=[-1,1]
+Función coseno :: f(x)=\cos x ;; \text{Dom}=\mathbb{R},\quad\text{Ran}=[-1,1]
+Periodo de seno y coseno :: T=2\pi
+Ceros del seno :: x=k\pi,\quad k\in\mathbb{Z}
+Ceros del coseno :: x=\dfrac{\pi}{2}+k\pi,\quad k\in\mathbb{Z}
+Función senoidal :: f(x)=A\operatorname{sen}(Bx+C)+D
+Función cosenoidal :: f(x)=A\cos(Bx+C)+D
+Periodo de una senoidal :: T=\dfrac{2\pi}{|B|}
+Desfasamiento :: x=-\dfrac{C}{B}
+Valor máximo :: y_{\text{máx}}=D+|A|
+Valor mínimo :: y_{\text{mín}}=D-|A|
+Movimiento armónico simple :: x(t)=A\cos(\omega t+\phi)
+Frecuencia angular :: \omega=\dfrac{2\pi}{T}=2\pi f

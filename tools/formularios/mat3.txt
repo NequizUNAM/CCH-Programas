@@ -1,0 +1,105 @@
+## 1
+Seno :: \operatorname{sen}A=\dfrac{\text{cateto opuesto}}{\text{hipotenusa}} :: razones trigonométricas
+Coseno :: \cos A=\dfrac{\text{cateto adyacente}}{\text{hipotenusa}} :: razones trigonométricas
+Tangente :: \tan A=\dfrac{\text{cateto opuesto}}{\text{cateto adyacente}} :: razones trigonométricas
+Cotangente :: \cot A=\dfrac{\text{cateto adyacente}}{\text{cateto opuesto}} :: razones trigonométricas
+Secante :: \sec A=\dfrac{\text{hipotenusa}}{\text{cateto adyacente}} :: razones trigonométricas
+Cosecante :: \csc A=\dfrac{\text{hipotenusa}}{\text{cateto opuesto}} :: razones trigonométricas
+Razones de 30° :: \operatorname{sen}30^\circ=\dfrac{1}{2},\ \cos30^\circ=\dfrac{\sqrt3}{2},\ \tan30^\circ=\dfrac{\sqrt3}{3} :: triángulos especiales
+Razones de 45° :: \operatorname{sen}45^\circ=\cos45^\circ=\dfrac{\sqrt2}{2},\ \tan45^\circ=1 :: triángulos especiales
+Razones de 60° :: \operatorname{sen}60^\circ=\dfrac{\sqrt3}{2},\ \cos60^\circ=\dfrac{1}{2},\ \tan60^\circ=\sqrt3 :: triángulos especiales
+Grados a radianes :: \theta_{\text{rad}}=\theta^\circ\cdot\dfrac{\pi}{180^\circ}
+Altura con tangente :: h=d\,\tan A
+Altura con base inaccesible :: h=\dfrac{d}{\cot\alpha-\cot\beta},\quad\alpha<\beta
+Apotema de un polígono regular :: ap=\dfrac{L}{2\tan\left(\dfrac{180^\circ}{n}\right)}
+Área de un polígono regular :: A=\dfrac{P\cdot ap}{2}
+Identidades recíprocas :: \csc A=\dfrac{1}{\operatorname{sen}A},\ \sec A=\dfrac{1}{\cos A},\ \cot A=\dfrac{1}{\tan A}
+Identidades de cociente :: \tan A=\dfrac{\operatorname{sen}A}{\cos A},\quad\cot A=\dfrac{\cos A}{\operatorname{sen}A}
+Identidad pitagórica :: \operatorname{sen}^2A+\cos^2A=1
+Pitagórica con tangente :: 1+\tan^2A=\sec^2A :: identidad
+Pitagórica con cotangente :: 1+\cot^2A=\csc^2A :: identidad
+Ley de senos :: \dfrac{a}{\operatorname{sen}A}=\dfrac{b}{\operatorname{sen}B}=\dfrac{c}{\operatorname{sen}C}
+Ley de cosenos :: a^2=b^2+c^2-2bc\cos A
+Ángulo con tres lados :: \cos A=\dfrac{b^2+c^2-a^2}{2bc} :: ley de cosenos
+Área con dos lados y su ángulo :: A=\dfrac{1}{2}\,b\,c\operatorname{sen}A
+## 2
+Punto en el plano :: P(x,y) :: abscisa ordenada
+Signos por cuadrante :: \text{I}(+,+)\quad\text{II}(-,+) ;; \text{III}(-,-)\quad\text{IV}(+,-)
+Distancia entre dos puntos :: d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2} :: longitud de un segmento
+Segmento horizontal :: d=|x_2-x_1|
+Segmento vertical :: d=|y_2-y_1|
+Ángulo de inclinación :: 0^\circ\le\alpha<180^\circ
+Pendiente :: m=\dfrac{y_2-y_1}{x_2-x_1},\quad x_1\neq x_2
+Pendiente e inclinación :: m=\tan\alpha,\quad\alpha\neq90^\circ
+Inclinación con pendiente positiva :: m\ge0\Rightarrow\alpha=\tan^{-1}m
+Inclinación con pendiente negativa :: m<0\Rightarrow\alpha=180^\circ+\tan^{-1}m
+Otro extremo del segmento :: x_2=x_1+L\cos\alpha ;; y_2=y_1+L\operatorname{sen}\alpha
+Razón de división :: r=\dfrac{\overline{P_1P}}{\overline{PP_2}}
+Punto que divide en una razón :: x=\dfrac{x_1+r\,x_2}{1+r},\quad y=\dfrac{y_1+r\,y_2}{1+r} ;; r\neq-1
+Punto medio :: M\left(\dfrac{x_1+x_2}{2},\ \dfrac{y_1+y_2}{2}\right)
+Mediatriz como lugar geométrico :: \overline{PA}=\overline{PB}
+Circunferencia como lugar geométrico :: \overline{PC}=r
+## 3
+Forma punto-pendiente :: y-y_1=m(x-x_1) :: ecuación de la recta
+Recta por dos puntos :: y-y_1=\dfrac{y_2-y_1}{x_2-x_1}(x-x_1) :: ecuación
+Forma ordinaria :: y=mx+b :: ecuación de la recta pendiente ordenada
+Forma general :: Ax+By+C=0 :: ecuación de la recta
+Forma simétrica :: \dfrac{x}{a}+\dfrac{y}{b}=1,\quad a,b\neq0 :: ecuación de la recta
+De la forma general a la ordinaria :: m=-\dfrac{A}{B},\quad b=-\dfrac{C}{B},\quad B\neq0
+Recta vertical :: x=x_1
+Recta horizontal :: y=y_1
+Ángulo entre dos rectas :: \tan\theta=\dfrac{m_2-m_1}{1+m_1m_2},\quad m_1m_2\neq-1
+Rectas paralelas :: m_1=m_2
+Rectas perpendiculares :: m_1\,m_2=-1
+Paralelismo en forma general :: A_1B_2-A_2B_1=0
+Perpendicularidad en forma general :: A_1A_2+B_1B_2=0
+Distancia de un punto a una recta :: d=\dfrac{|Ax_1+By_1+C|}{\sqrt{A^2+B^2}}
+Distancia entre rectas paralelas :: d=\dfrac{|C_2-C_1|}{\sqrt{A^2+B^2}}
+Baricentro :: G\left(\dfrac{x_1+x_2+x_3}{3},\ \dfrac{y_1+y_2+y_3}{3}\right)
+## 4
+Parábola como lugar geométrico :: d(P,F)=d(P,\text{directriz})
+Distancia focal :: |p|=d(V,F)
+Lado recto :: LR=|4p|
+Eje vertical, vértice en el origen :: x^2=4py
+Eje horizontal, vértice en el origen :: y^2=4px
+Ecuación ordinaria, eje vertical :: (x-h)^2=4p(y-k)
+Ecuación ordinaria, eje horizontal :: (y-k)^2=4p(x-h)
+Vértice :: V(h,k)
+Foco, eje vertical :: F(h,\ k+p)
+Foco, eje horizontal :: F(h+p,\ k)
+Directriz, eje vertical :: y=k-p
+Directriz, eje horizontal :: x=h-p
+Extremos del lado recto, eje vertical :: (h\pm2p,\ k+p)
+Extremos del lado recto, eje horizontal :: (h+p,\ k\pm2p)
+Ecuación general, eje vertical :: x^2+Dx+Ey+F=0,\quad E\neq0
+Ecuación general, eje horizontal :: y^2+Dx+Ey+F=0,\quad D\neq0
+De la general a la ordinaria, eje vertical :: h=-\dfrac{D}{2},\quad p=-\dfrac{E}{4},\quad k=\dfrac{D^2-4F}{4E}
+De la general a la ordinaria, eje horizontal :: k=-\dfrac{E}{2},\quad p=-\dfrac{D}{4},\quad h=\dfrac{E^2-4F}{4D}
+Completar el cuadrado :: x^2+Dx=\left(x+\dfrac{D}{2}\right)^2-\dfrac{D^2}{4}
+Recta y parábola :: ax^2+bx+c=mx+n ;; \Delta=(b-m)^2-4a(c-n) :: sistema intersección
+Dos puntos de corte :: \Delta>0 :: recta parábola secante
+Un punto de corte :: \Delta=0 :: recta parábola tangente
+Sin puntos de corte :: \Delta<0 :: recta parábola
+## 5
+Circunferencia como lugar geométrico :: d(P,C)=r
+Circunferencia con centro en el origen :: x^2+y^2=r^2
+Ecuación ordinaria de la circunferencia :: (x-h)^2+(y-k)^2=r^2
+Ecuación general de la circunferencia :: x^2+y^2+Dx+Ey+F=0
+De la ordinaria a la general :: D=-2h,\quad E=-2k ;; F=h^2+k^2-r^2 :: circunferencia
+Centro de la circunferencia :: C\left(-\dfrac{D}{2},\ -\dfrac{E}{2}\right)
+Radio de la circunferencia :: r=\dfrac{\sqrt{D^2+E^2-4F}}{2}
+Condición de circunferencia real :: D^2+E^2-4F>0
+Radio con una recta tangente :: r=\dfrac{|Ah+Bk+C|}{\sqrt{A^2+B^2}}
+Pendiente de la tangente :: m_t=-\dfrac{1}{m_{CP}} :: circunferencia radio perpendicular
+Elipse como lugar geométrico :: \overline{PF_1}+\overline{PF_2}=2a
+Relación entre semiejes :: a^2=b^2+c^2 :: elipse
+Distancia del centro al foco :: c=\sqrt{a^2-b^2} :: elipse
+Excentricidad :: e=\dfrac{c}{a},\quad0\le e<1 :: elipse
+Lado recto de la elipse :: LR=\dfrac{2b^2}{a}
+Elipse con centro en el origen :: \dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}=1
+Elipse, eje mayor horizontal :: \dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1
+Elipse, eje mayor vertical :: \dfrac{(x-h)^2}{b^2}+\dfrac{(y-k)^2}{a^2}=1
+Vértices y focos, eje mayor horizontal :: V(h\pm a,\ k),\quad F(h\pm c,\ k) :: elipse
+Vértices y focos, eje mayor vertical :: V(h,\ k\pm a),\quad F(h,\ k\pm c) :: elipse
+Ecuación general de la elipse :: Ax^2+Cy^2+Dx+Ey+F=0 ;; A\neq C,\quad AC>0
+Centro desde la ecuación general :: h=-\dfrac{D}{2A},\quad k=-\dfrac{E}{2C} :: elipse

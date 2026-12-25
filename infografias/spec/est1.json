@@ -170,7 +170,7 @@
           "concepto": "Clases",
           "color": "#16A34A",
           "icono": "elegir ícono lineal acorde al concepto",
-          "formula_latex": "[L_i,L_s],\\quad \\text{última }[L_i,L_s)",
+          "formula_latex": "[L_i,L_s),\\quad \\text{última }[L_i,L_s]",
           "definicion": "Marca de clase: punto medio.",
           "visual": "tabla con columnas coloreadas"
         }

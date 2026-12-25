@@ -1,0 +1,101 @@
+## 1
+Ecuación cuadrática :: ax^2+bx+c=0,\quad a\neq0
+Raíz cuadrada :: x^2=k\Rightarrow x=\pm\sqrt{k},\quad k\ge0 :: transposición
+Ecuación ax² = b :: x=\pm\sqrt{\dfrac{b}{a}},\quad \dfrac{b}{a}\ge0 :: transposición
+Ecuación a(x + b)² + c = d :: x=-b\pm\sqrt{\dfrac{d-c}{a}},\quad \dfrac{d-c}{a}\ge0 :: transposición
+Producto cero :: PQ=0\Rightarrow P=0\ \text{ o }\ Q=0
+Ecuación (x + a)(x + b) = 0 :: x=-a\ \text{ o }\ x=-b
+Factorización de un trinomio :: x^2+(p+q)x+pq=(x+p)(x+q)
+Factor común :: ax^2+bx=x(ax+b)
+Diferencia de cuadrados :: a^2-b^2=(a+b)(a-b)
+Trinomio cuadrado perfecto :: a^2\pm2ab+b^2=(a\pm b)^2 :: tcp binomio al cuadrado
+Completar el cuadrado :: x^2+bx+\left(\dfrac{b}{2}\right)^2=\left(x+\dfrac{b}{2}\right)^2
+Fórmula general :: x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}
+Discriminante :: D=b^2-4ac
+Dos soluciones reales diferentes :: D>0
+Dos soluciones reales iguales :: D=0\Rightarrow x=-\dfrac{b}{2a}
+Sin soluciones reales :: D<0
+## 2
+Función cuadrática :: f(x)=ax^2+bx+c,\quad a\neq0 :: forma general
+Primeras diferencias :: \Delta y=y_{k+1}-y_k
+Segundas diferencias :: \Delta^2y=\Delta y_{k+1}-\Delta y_k
+Variación lineal :: \Delta y=\text{constante}
+Variación cuadrática :: \Delta^2y=\text{constante}\neq0
+Forma estándar :: y=a(x-h)^2+k
+Vértice :: V(h,k) ;; h=-\dfrac{b}{2a},\quad k=c-\dfrac{b^2}{4a}
+Eje de simetría :: x=-\dfrac{b}{2a}
+Concavidad :: a>0:\ \cup\qquad a<0:\ \cap
+Ordenada al origen :: f(0)=c
+Paso a la forma estándar :: ax^2+bx+c=a\left(x+\dfrac{b}{2a}\right)^2+c-\dfrac{b^2}{4a} :: completar el cuadrado
+Ceros de la función :: f(x)=0\Rightarrow x=\dfrac{-b\pm\sqrt{D}}{2a} :: raíces
+Intersecciones con el eje x :: (x_1,0),\quad(x_2,0)
+Forma factorizada :: f(x)=a(x-x_1)(x-x_2)
+Unidad imaginaria :: i=\sqrt{-1},\quad i^2=-1
+Soluciones complejas :: D<0\Rightarrow x=\dfrac{-b\pm i\sqrt{-D}}{2a}
+Valor máximo :: a<0\Rightarrow f_{\text{máx}}=f\left(-\dfrac{b}{2a}\right) :: optimización
+Valor mínimo :: a>0\Rightarrow f_{\text{mín}}=f\left(-\dfrac{b}{2a}\right) :: optimización
+## 3
+Recta :: \overleftrightarrow{AB}
+Segmento :: \overline{AB}
+Semirrecta :: \overrightarrow{AB}
+Ángulo :: \angle ABC
+Perpendicularidad :: \ell_1\perp\ell_2
+Paralelismo :: \ell_1\parallel\ell_2
+Ángulo agudo :: 0^\circ<\alpha<90^\circ
+Ángulo recto :: \alpha=90^\circ
+Ángulo obtuso :: 90^\circ<\alpha<180^\circ
+Ángulo llano :: \alpha=180^\circ
+Ángulos complementarios :: \alpha+\beta=90^\circ
+Ángulos suplementarios :: \alpha+\beta=180^\circ
+Ángulos opuestos por el vértice :: \alpha=\beta
+Ángulos correspondientes :: \ell_1\parallel\ell_2\Rightarrow\alpha=\beta :: transversal
+Ángulos alternos :: \ell_1\parallel\ell_2\Rightarrow\alpha=\beta :: transversal internos externos
+Ángulos colaterales :: \ell_1\parallel\ell_2\Rightarrow\alpha+\beta=180^\circ :: transversal
+Triángulo equilátero :: a=b=c
+Triángulo isósceles :: a=b
+Triángulo escaleno :: a\neq b,\quad b\neq c,\quad a\neq c
+Triángulo acutángulo :: c^2<a^2+b^2,\quad c\ \text{lado mayor}
+Triángulo rectángulo :: c^2=a^2+b^2,\quad c\ \text{lado mayor}
+Triángulo obtusángulo :: c^2>a^2+b^2,\quad c\ \text{lado mayor}
+Desigualdad del triángulo :: |a-b|<c<a+b
+Ángulos interiores de un triángulo :: \angle A+\angle B+\angle C=180^\circ
+Ángulo exterior de un triángulo :: \angle e_C=\angle A+\angle B
+Suma de ángulos exteriores :: \sum e_i=360^\circ
+Baricentro :: \overline{AG}=2\,\overline{GM} ;; M\ \text{punto medio de}\ \overline{BC} :: mediana rectas notables
+Circuncentro :: \overline{OA}=\overline{OB}=\overline{OC}=R :: mediatriz rectas notables
+Incentro :: d(I,a)=d(I,b)=d(I,c)=r :: bisectriz rectas notables
+Suma de ángulos interiores de un polígono :: S_i=(n-2)\cdot180^\circ
+Ángulo interior de un polígono regular :: \alpha=\dfrac{(n-2)\cdot180^\circ}{n}
+Diagonales de un polígono :: d=\dfrac{n(n-3)}{2}
+Perímetro de un polígono regular :: P=n\,L
+Área de un polígono regular :: A=\dfrac{P\cdot ap}{2} :: apotema
+Área del triángulo :: A=\dfrac{b\,h}{2}
+Fórmula de Herón :: A=\sqrt{s(s-a)(s-b)(s-c)} ;; s=\dfrac{a+b+c}{2}
+Área del rectángulo :: A=b\,h
+Área del paralelogramo :: A=b\,h
+Área del trapecio :: A=\dfrac{(B+b)\,h}{2}
+Área del rombo :: A=\dfrac{D\,d}{2}
+Diámetro :: d=2r
+Perímetro de la circunferencia :: P=\pi d=2\pi r :: longitud
+Área del círculo :: A=\pi r^2
+## 4
+Congruencia de triángulos :: \triangle ABC\cong\triangle DEF
+Criterio de congruencia LAL :: \overline{AB}\cong\overline{DE},\ \angle B\cong\angle E,\ \overline{BC}\cong\overline{EF}
+Criterio de congruencia LLL :: \overline{AB}\cong\overline{DE},\ \overline{BC}\cong\overline{EF},\ \overline{CA}\cong\overline{FD}
+Criterio de congruencia ALA :: \angle A\cong\angle D,\ \overline{AB}\cong\overline{DE},\ \angle B\cong\angle E
+Teorema del triángulo isósceles :: \overline{AB}\cong\overline{AC}\iff\angle B\cong\angle C
+Semejanza de triángulos :: \triangle ABC\sim\triangle A'B'C'
+Razón de semejanza :: k=\dfrac{a'}{a}=\dfrac{b'}{b}=\dfrac{c'}{c}
+Criterio de semejanza AA :: \angle A=\angle A',\quad\angle B=\angle B'
+Criterio de semejanza LAL :: \dfrac{a'}{a}=\dfrac{b'}{b},\quad\angle C=\angle C'
+Criterio de semejanza LLL :: \dfrac{a'}{a}=\dfrac{b'}{b}=\dfrac{c'}{c}
+Razón entre perímetros :: \dfrac{P'}{P}=k
+Razón entre áreas :: \dfrac{A'}{A}=k^2
+Altura por sombras :: \dfrac{h}{s}=\dfrac{h'}{s'} :: semejanza
+Teorema de Tales :: \overline{DE}\parallel\overline{BC}\iff\dfrac{AD}{DB}=\dfrac{AE}{EC}
+Teorema de Pitágoras :: c^2=a^2+b^2
+Hipotenusa :: c=\sqrt{a^2+b^2}
+Cateto :: a=\sqrt{c^2-b^2}
+Recíproco del teorema de Pitágoras :: c^2=a^2+b^2\Rightarrow\angle C=90^\circ
+Teorema de la altura :: h^2=m\,n
+Teorema del cateto :: a^2=c\,m,\quad b^2=c\,n

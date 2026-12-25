@@ -1,0 +1,60 @@
+## 1
+Variable aleatoria :: X:S\to\mathbb{R}
+Función de probabilidad :: p(x)=P(X=x) :: distribución fdp
+Condiciones de la distribución :: 0\le p(x)\le1,\quad\sum p(x)=1
+Función acumulada :: F(x)=P(X\le x)
+Esperanza :: \mu=E(X)=\sum x\,p(x) :: valor esperado media
+Varianza :: \sigma^2=\sum(x-\mu)^2\,p(x)
+Varianza, forma abreviada :: \sigma^2=\sum x^2\,p(x)-\mu^2
+Desviación estándar :: \sigma=\sqrt{\sigma^2}
+Ensayo de Bernoulli :: p+q=1
+Combinaciones :: \dbinom{n}{x}=\dfrac{n!}{x!\,(n-x)!} :: coeficiente binomial
+Distribución binomial :: P(X=x)=\dbinom{n}{x}p^x\,q^{\,n-x}
+Esperanza binomial :: \mu=np
+Varianza binomial :: \sigma^2=npq
+Desviación estándar binomial :: \sigma=\sqrt{npq}
+Al menos un éxito :: P(X\ge1)=1-q^n
+Función de densidad :: f(x)\ge0,\quad\text{área total}=1
+Probabilidad como área :: P(a\le X\le b)=\text{área bajo }f\text{ de }a\text{ a }b
+Probabilidad en un punto :: P(X=a)=0 :: variable continua
+Distribución normal :: X\sim N(\mu,\sigma)
+Densidad normal :: f(x)=\dfrac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{1}{2}\left(\frac{x-\mu}{\sigma}\right)^2} :: campana de Gauss
+Regla empírica :: \begin{aligned}\mu\pm\sigma&:\ 68\,\%\\\mu\pm2\sigma&:\ 95\,\%\\\mu\pm3\sigma&:\ 99.7\,\%\end{aligned}
+Normal estándar :: Z\sim N(0,1)
+Estandarización :: z=\dfrac{x-\mu}{\sigma} :: puntaje z
+Valor a partir de z :: x=\mu+z\,\sigma
+Área a la derecha :: P(Z>z)=1-P(Z\le z)
+Área entre dos valores :: P(a<Z<b)=P(Z<b)-P(Z<a)
+Aproximación normal a la binomial :: z=\dfrac{(x\pm0.5)-np}{\sqrt{npq}} :: corrección por continuidad
+Condición de la aproximación :: np\ge5,\quad nq\ge5
+## 2
+Parámetros :: \mu,\quad\sigma,\quad p :: población
+Estadísticos :: \bar{x},\quad s,\quad\hat{p} :: muestra
+Proporción muestral :: \hat{p}=\dfrac{x}{n}
+Media de las medias muestrales :: \mu_{\bar{x}}=\mu
+Error estándar de la media :: \sigma_{\bar{x}}=\dfrac{\sigma}{\sqrt{n}}
+Teorema del límite central :: \bar{X}\approx N\left(\mu,\ \dfrac{\sigma}{\sqrt{n}}\right),\quad n\ge30
+Media de las proporciones muestrales :: \mu_{\hat{p}}=p
+Error estándar de la proporción :: \sigma_{\hat{p}}=\sqrt{\dfrac{pq}{n}}
+Estandarización de la media :: z=\dfrac{\bar{x}-\mu}{\dfrac{\sigma}{\sqrt{n}}}
+Estandarización de la proporción :: z=\dfrac{\hat{p}-p}{\sqrt{\dfrac{pq}{n}}}
+## 3
+Nivel de confianza :: 1-\alpha
+Valores críticos :: \begin{aligned}90\,\%&:\ z_{\alpha/2}=1.645\\95\,\%&:\ z_{\alpha/2}=1.96\\99\,\%&:\ z_{\alpha/2}=2.576\end{aligned}
+Intervalo de confianza para la media :: \bar{x}\pm z_{\alpha/2}\,\dfrac{\sigma}{\sqrt{n}}
+Margen de error de la media :: E=z_{\alpha/2}\,\dfrac{\sigma}{\sqrt{n}}
+Intervalo de confianza para la proporción :: \hat{p}\pm z_{\alpha/2}\sqrt{\dfrac{\hat{p}\,\hat{q}}{n}}
+Margen de error de la proporción :: E=z_{\alpha/2}\sqrt{\dfrac{\hat{p}\,\hat{q}}{n}}
+Longitud del intervalo :: L=2E
+Tamaño de muestra para la media :: n=\left(\dfrac{z_{\alpha/2}\,\sigma}{E}\right)^2
+Tamaño de muestra para la proporción :: n=\dfrac{z_{\alpha/2}^2\,\hat{p}\,\hat{q}}{E^2}
+Prueba bilateral :: H_0:\mu=\mu_0,\quad H_1:\mu\neq\mu_0 :: hipótesis
+Prueba de cola izquierda :: H_0:\mu\ge\mu_0,\quad H_1:\mu<\mu_0 :: hipótesis
+Prueba de cola derecha :: H_0:\mu\le\mu_0,\quad H_1:\mu>\mu_0 :: hipótesis
+Nivel de significancia :: \alpha=P(\text{rechazar }H_0\mid H_0\text{ cierta}) :: error tipo I
+Estadístico de prueba para la media :: z=\dfrac{\bar{x}-\mu_0}{\dfrac{\sigma}{\sqrt{n}}}
+Estadístico de prueba para la proporción :: z=\dfrac{\hat{p}-p_0}{\sqrt{\dfrac{p_0\,q_0}{n}}}
+Rechazo, prueba bilateral :: |z|>z_{\alpha/2}
+Rechazo, cola izquierda :: z<-z_\alpha
+Rechazo, cola derecha :: z>z_\alpha
+Decisión con el valor p :: p<\alpha\Rightarrow\text{rechazar }H_0

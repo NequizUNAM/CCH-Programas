@@ -1,0 +1,66 @@
+## 1
+Números naturales :: \mathbb{N}=\{1,2,3,\dots\}
+Números enteros :: \mathbb{Z}=\{\dots,-2,-1,0,1,2,\dots\}
+Números racionales :: \mathbb{Q}=\left\{\dfrac{p}{q}:\ p,q\in\mathbb{Z},\ q\neq0\right\} :: fracción
+Números irracionales :: \mathbb{I}=\mathbb{R}\setminus\mathbb{Q}
+Números reales :: \mathbb{R}=\mathbb{Q}\cup\mathbb{I}
+MCD y mcm :: \text{MCD}(a,b)\cdot\text{mcm}(a,b)=a\cdot b :: máximo común divisor mínimo común múltiplo
+Fracción a decimal :: \dfrac{a}{b}=a\div b,\quad b\neq0
+Porcentaje :: p\,\%=\dfrac{p}{100} :: decimal
+Decimal periódico a fracción :: 0.\overline{ab}=\dfrac{ab}{99}
+Tricotomía :: a<b,\quad a=b,\quad a>b :: relación de orden
+Orden de fracciones :: \dfrac{a}{b}<\dfrac{c}{d}\iff ad<bc ;; b>0,\ d>0
+Fracciones equivalentes :: \dfrac{a}{b}=\dfrac{a\cdot c}{b\cdot c},\quad c\neq0
+Suma y resta de fracciones :: \dfrac{a}{b}\pm\dfrac{c}{d}=\dfrac{ad\pm bc}{bd}
+Multiplicación de fracciones :: \dfrac{a}{b}\cdot\dfrac{c}{d}=\dfrac{ac}{bd}
+División de fracciones :: \dfrac{a}{b}\div\dfrac{c}{d}=\dfrac{a}{b}\cdot\dfrac{d}{c}
+Jerarquía de operaciones :: (\ )\ \to\ a^n,\sqrt{\ }\ \to\ \times,\div\ \to\ +,-
+Potencia :: a^n=\underbrace{a\cdot a\cdots a}_{n\ \text{factores}}
+Producto de potencias :: a^m\cdot a^n=a^{m+n} :: leyes de los exponentes
+Cociente de potencias :: \dfrac{a^m}{a^n}=a^{m-n},\quad a\neq0 :: leyes de los exponentes
+Potencia de una potencia :: (a^m)^n=a^{mn} :: leyes de los exponentes
+Potencia de un producto :: (ab)^n=a^n\,b^n :: leyes de los exponentes
+Potencia de un cociente :: \left(\dfrac{a}{b}\right)^n=\dfrac{a^n}{b^n},\quad b\neq0 :: leyes de los exponentes
+Exponente cero :: a^0=1,\quad a\neq0
+Exponente negativo :: a^{-n}=\dfrac{1}{a^n},\quad a\neq0
+Exponente fraccionario :: a^{\frac{m}{n}}=\sqrt[n]{a^m},\quad a>0 :: raíz radical
+## 2
+Variable dependiente :: y=f(x) :: variable independiente función
+Razón de cambio :: \dfrac{\Delta y}{\Delta x}=\dfrac{y_2-y_1}{x_2-x_1}
+Variación creciente :: \dfrac{\Delta y}{\Delta x}>0
+Variación decreciente :: \dfrac{\Delta y}{\Delta x}<0
+Variación nula :: \dfrac{\Delta y}{\Delta x}=0
+Variación directamente proporcional :: y=kx
+Constante de proporcionalidad :: k=\dfrac{y}{x},\quad x\neq0
+Regla de tres directa :: \dfrac{a}{b}=\dfrac{c}{x}\Rightarrow x=\dfrac{b\,c}{a}
+Función lineal :: f(x)=ax+b
+Pendiente :: a=\dfrac{y_2-y_1}{x_2-x_1}
+Ordenada al origen :: b=f(0) :: condición inicial
+## 3
+Ecuación de primer grado :: ax+b=c,\quad a\neq0
+Solución de la ecuación :: x=\dfrac{c-b}{a}
+Estado específico de una función lineal :: ax+b=y_0\Rightarrow x=\dfrac{y_0-b}{a}
+Incógnita en ambos lados :: ax+b=cx+d\Rightarrow x=\dfrac{d-b}{a-c} ;; a\neq c
+Propiedad aditiva de la igualdad :: a=b\Rightarrow a+c=b+c
+Propiedad multiplicativa de la igualdad :: a=b\Rightarrow ac=bc
+Propiedad conmutativa :: a+b=b+a ;; ab=ba
+Propiedad asociativa :: (a+b)+c=a+(b+c) ;; (ab)c=a(bc)
+Propiedad distributiva :: a(b+c)=ab+ac
+Elemento neutro :: a+0=a ;; a\cdot1=a
+Elemento inverso :: a+(-a)=0 ;; a\cdot\dfrac{1}{a}=1,\quad a\neq0 :: opuesto recíproco
+## 4
+Ecuación lineal con dos incógnitas :: ax+by=c
+Despeje de y :: y=\dfrac{c-ax}{b},\quad b\neq0
+Sistema 2×2 :: \begin{cases}a_1x+b_1y=c_1\\a_2x+b_2y=c_2\end{cases}
+Consistente determinado :: a_1b_2-a_2b_1\neq0 :: una solución rectas que se cortan
+Consistente indeterminado :: \dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}=\dfrac{c_1}{c_2} :: infinitas soluciones misma recta
+Inconsistente :: \dfrac{a_1}{a_2}=\dfrac{b_1}{b_2}\neq\dfrac{c_1}{c_2} :: sin solución paralelas
+Sistemas equivalentes :: E_1\to k\,E_1,\quad k\neq0 ;; E_1\to E_1+k\,E_2
+Método de igualación :: y=f(x),\ y=g(x)\Rightarrow f(x)=g(x)
+Método de sustitución :: y=mx+n\Rightarrow a_2x+b_2(mx+n)=c_2
+Método de reducción :: b_2E_1-b_1E_2\Rightarrow ;; (a_1b_2-a_2b_1)\,x=c_1b_2-c_2b_1 :: suma y resta eliminación
+Determinante 2×2 :: \Delta=\begin{vmatrix}a_1&b_1\\a_2&b_2\end{vmatrix}=a_1b_2-a_2b_1
+Regla de Cramer 2×2 :: x=\dfrac{c_1b_2-c_2b_1}{\Delta},\quad y=\dfrac{a_1c_2-a_2c_1}{\Delta} ;; \Delta\neq0 :: determinantes
+Sistema 3×3 :: \begin{cases}a_1x+b_1y+c_1z=d_1\\a_2x+b_2y+c_2z=d_2\\a_3x+b_3y+c_3z=d_3\end{cases}
+Determinante 3×3 :: \begin{aligned}\Delta={}&a_1(b_2c_3-b_3c_2)\\&-b_1(a_2c_3-a_3c_2)\\&+c_1(a_2b_3-a_3b_2)\end{aligned}
+Regla de Cramer 3×3 :: x=\dfrac{\Delta_x}{\Delta},\quad y=\dfrac{\Delta_y}{\Delta},\quad z=\dfrac{\Delta_z}{\Delta} ;; \Delta\neq0 :: determinantes

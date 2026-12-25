@@ -48,6 +48,13 @@
 .c3d--3d .sc-line,.c3d--3d .est-draw{animation:none!important;stroke-dashoffset:0!important}
 .c3d--3d .anx-svg .nace,.c3d--3d .anx-svg .late{animation:none!important}
 .c3d--3d .anx-svg .dib{animation:none!important;stroke-dashoffset:0!important}
+/* G40 · miniaturas (data-c3d="si"): un solo botón, el del modo al que se cambia; se gira arrastrando o con las flechas del teclado */
+.c3d--mini>.c3d__cab{justify-content:center;margin:0;padding:0!important}
+.c3d--mini .c3d__msg,.c3d--mini .c3d__modo button[aria-pressed="true"],.c3d--mini>.c3d__ctl,.c3d--mini>.c3d__ayuda{display:none!important}
+.c3d--mini .c3d__modo{padding:0;background:transparent}
+.c3d--mini .c3d__modo button{color:var(--unam-azul,#002663);text-decoration:underline;text-underline-offset:3px}
+/* en celular «Ampliar» va en su propio renglón: flotando tapaba el botón 3D de la miniatura */
+@media (max-width:991.98px){:has(>.c3d--mini)>.amp-btn{float:none;display:flex;width:max-content;max-width:100%;margin:0 auto .2rem}}
 .c3d__tactil{display:none}
 @media (hover:none){.c3d__raton{display:none}.c3d__tactil{display:inline}}
 .c3d__sin{margin:.45rem 0 0;padding:.6rem .8rem;background:#FFF7ED;border:1px dashed #F59E0B;border-radius:12px;font-size:.88rem;color:#7C2D12}

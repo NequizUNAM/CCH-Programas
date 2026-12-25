@@ -288,7 +288,7 @@
     fr: () => `6 de 20 alumnos duermen 6 h: ${fi('f_r = \\frac{6}{20} = 0.30')}, es decir, 30 %`, Fr: () => `10 de 20 alumnos duermen 6 h o menos: ${fi('F_r = \\frac{10}{20} = 0.50')}, es decir, 50 %` };
   /* imágenes de referencia del glosario (SVG 120 × 70) */
   function mini(k) {
-    const g = (b, l) => `<svg viewBox="0 0 120 70" role="img" aria-label="${l}">${b}</svg>`, B = '#1c7ed6', G = '#2f9e44', O = '#e8590c', V = '#7048e8', R = '#C62828', K = '#334155';
+    const g = (b, l) => `<svg data-c3d="si" viewBox="0 0 120 70" role="img" aria-label="${l}">${b}</svg>`, B = '#1c7ed6', G = '#2f9e44', O = '#e8590c', V = '#7048e8', R = '#C62828', K = '#334155';
     const bars = (h, c, w = 14, x0 = 14, gap = 0) => h.map((v, i) => `<rect x="${x0 + i * (w + gap)}" y="${60 - v}" width="${w}" height="${v}" fill="${c}" opacity=".85" stroke="#fff"/>`).join('');
     const grid = (sel, c) => Array.from({ length: 24 }, (_, i) => `<circle cx="${14 + (i % 8) * 13}" cy="${16 + Math.floor(i / 8) * 18}" r="5" fill="${sel.includes(i) ? c : '#ced4da'}"/>`).join('');
     const ax = `<line x1="10" x2="112" y1="60" y2="60" stroke="${K}"/>`;

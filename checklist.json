@@ -20,28 +20,28 @@
  },
  "resumen": {
   "paginas": {
-   "total": 265,
-   "hecho": 243,
+   "total": 271,
+   "hecho": 249,
    "pendiente": 22
   },
   "por_asignatura": {
    "mat1": {
-    "hecho": 25
+    "hecho": 26
    },
    "mat2": {
-    "hecho": 36
+    "hecho": 37
    },
    "mat3": {
-    "hecho": 35
+    "hecho": 36
    },
    "mat4": {
-    "hecho": 31
+    "hecho": 32
    },
    "est1": {
-    "hecho": 14
+    "hecho": 15
    },
    "est2": {
-    "hecho": 13
+    "hecho": 14
    },
    "cib1": {
     "hecho": 38
@@ -66,15 +66,15 @@
    }
   },
   "tareas": {
-   "total": 51,
-   "en-progreso": 3,
-   "hecho": 41,
+   "total": 53,
+   "en-progreso": 4,
+   "hecho": 42,
    "pendiente": 7
   },
   "verificaciones": {
-   "total": 133,
+   "total": 134,
    "en-progreso": 1,
-   "hecho": 126,
+   "hecho": 127,
    "pendiente": 6
   },
   "infografias": {
@@ -82,17 +82,17 @@
    "hecho": 199
   },
   "fig3d": {
-   "paginas": 252,
-   "figuras": 795,
-   "con3d": 132,
+   "paginas": 258,
+   "figuras": 796,
+   "con3d": 189,
    "por_estado": {
-    "hecho": 50,
-    "n/a": 11,
-    "pendiente": 191
+    "hecho": 59,
+    "n/a": 17,
+    "pendiente": 182
    }
   },
   "por_revisar": [],
-  "bitacora": 91
+  "bitacora": 95
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -462,7 +462,7 @@
     "js/3d/c3d-circuitos.js",
     "css/c3d.css"
    ],
-   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131. Cibernética I terminada con G29 (2026-12-24): 25 páginas y 62 figuras con 3D (three.js r188, js/3d/c3d.js); sus 11 páginas sin figuras quedan en n/a. Total del sitio: 101 de 790 figuras con 3D. Estadística I, anexo A.2 (G30, 2026-12-24): sus 9 figuras tienen 3D (three.js, js/3d/c3d-est.js).",
+   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131. Cibernética I terminada con G29 (2026-12-24): 25 páginas y 62 figuras con 3D (three.js r188, js/3d/c3d.js); sus 11 páginas sin figuras quedan en n/a. Total del sitio: 101 de 790 figuras con 3D. Estadística I, anexo A.2 (G30, 2026-12-24): sus 9 figuras tienen 3D (three.js, js/3d/c3d-est.js). Estadística I terminada con G40 (2026-12-25).",
    "avance": {
     "fecha": "2026-12-24",
     "total": {
@@ -635,7 +635,7 @@
     "tools/aula_est/",
     "README.md"
    ],
-   "notas": "Hallazgos V-129. (1) Los generadores de Python no conocen lo que se agregó a mano después de su último cambio (paginas_est.py, 16 de diciembre; paginas_est_nuevas.py y paginas_est_datos.py, 17 de diciembre): ninguno menciona ejercicios.css, ejercicios.js ni los *-ej.js, que ya cargan 6 páginas de Estadística, ni los módulos de sus 5 anexos (axioma.js, est/anexos.js, est1-anexo-02.js y est2-anexo-03.js). Volver a generar borraría esos módulos. En esta PC no hay Python: actualizar los .py a mano o anotar en el README que no se corran sin integrar antes esos cambios. (2) 152 archivos locales se cargan sin ?v= (3019 referencias en 271 páginas; entre ellos main.css, config.js, data.js, header.js, footer.js, util.js, app.js y los motores de los laboratorios). GitHub Pages los sirve con max-age=600: después de publicar, un navegador puede usar hasta 10 minutos una copia vieja y mezclar versiones. Propuesta: huella md5, como en Estadística. El anexo de Swing queda fuera a propósito: su service worker trae primero la red. (3) tools/aula_est/*.html se publican aunque nada los enlaza: 7 fragmentos sin lang, title ni viewport y 23 referencias rotas a auth-config.js, aula-header.js y aula-datos.js. Moverlos fuera de lo publicado o marcarlos con noindex. (4) Peso: mediana de 786 KB por página; las infografías más pesadas son las de Mat III (1566 KB), Mat IV (1424 KB), Mat II (1208 KB) y Cib I (1111 KB)."
+   "notas": "Hallazgos V-129. (1) Los generadores de Python no conocen lo que se agregó a mano después de su último cambio (paginas_est.py, 16 de diciembre; paginas_est_nuevas.py y paginas_est_datos.py, 17 de diciembre): ninguno menciona ejercicios.css, ejercicios.js ni los *-ej.js, que ya cargan 6 páginas de Estadística, ni los módulos de sus 5 anexos (axioma.js, est/anexos.js, est1-anexo-02.js y est2-anexo-03.js). Volver a generar borraría esos módulos. En esta PC no hay Python: actualizar los .py a mano o anotar en el README que no se corran sin integrar antes esos cambios. (2) 152 archivos locales se cargan sin ?v= (3019 referencias en 271 páginas; entre ellos main.css, config.js, data.js, header.js, footer.js, util.js, app.js y los motores de los laboratorios). GitHub Pages los sirve con max-age=600: después de publicar, un navegador puede usar hasta 10 minutos una copia vieja y mezclar versiones. Propuesta: huella md5, como en Estadística. El anexo de Swing queda fuera a propósito: su service worker trae primero la red. (3) tools/aula_est/*.html se publican aunque nada los enlaza: 7 fragmentos sin lang, title ni viewport y 23 referencias rotas a auth-config.js, aula-header.js y aula-datos.js. Moverlos fuera de lo publicado o marcarlos con noindex. (4) Peso: mediana de 786 KB por página; las infografías más pesadas son las de Mat III (1566 KB), Mat IV (1424 KB), Mat II (1208 KB) y Cib I (1111 KB). Auditoría AUD-047 (2026-12-25): (5) css/est/fdp.css tenía ?v= viejo (89578d68) en los anexos A.1 y A.2 de Est II: corregido a a6d6076c; al cambiar una hoja con huella hay que recalcularla en todas las páginas que la cargan, no solo en la que se edita. (6) En la copia de trabajo, js/labs/est/tema.js, tools/paginas_est_datos.py y tools/paginas_est_nuevas.py tienen fines de línea mezclados (git los normaliza a LF con core.autocrlf=true, así que no cambia lo publicado); unificar a un solo estilo cuando se toquen. (7) Filosofía usa ?v=20261224 (fecha) en 17 páginas: si se cambia un archivo, subir la fecha. Nota (2026-12-25): en esta PC sí hay Python, en el entorno de Moodle_DGTIC_Bots."
   },
   {
    "id": "G27",
@@ -808,6 +808,34 @@
     "materias/est2/u1-01-variables-aleatorias-discretas-y-sus-distribuciones.html"
    ],
    "notas": "Petición del autor (2026-12-24): unificar las secciones; arriba, una sola vez, la numeración para cambiar de problema y debajo el enunciado con su ícono; los incisos siempre en renglón aparte; comprobar que las secciones siguientes resuelvan ese mismo problema; diagrama de árbol y espacio muestral (para ver el recorrido) en secciones colapsadas cuando se requieran; recuadro a dos columnas: a la izquierda el ícono con la descripción y un breve ejemplo, a la derecha el elemento que busca el enunciado renderizado con three.js. Comprobar todos los resultados con código. Hecho (2026-12-24). materias/est2/u1-01: s1 contiene #pg-enun (enunciado con ícono), #pg-va (dos columnas: V.A. con ejemplo | FDP en 3D) y tres <details> (experimento abierto; árbol o cuadrícula y espacio muestral plegados; el árbol se oculta en los ejemplos de tabla dada). Sección s2 retirada (también de EST_TEMA y de tools/paginas_est_datos.py). js/labs/est/fdp.js: incisos() parte en renglones los incisos a) / I) y la nota «(Cuaderno…)»; vaR() reescrita; exBar() es un renglón de referencia «Problema N» con enlace a #s1. js/3d/c3d.js: <svg data-c3d-modo=\"3d\"> abre en 3D salvo que se elija 2D; <body data-c3d-raiz> limita el acople. js/3d/c3d-est.js: varillas y esferas de #pg-fdp. Comprobación con código en tiempo real de los 28 problemas a 1280 px (y 768/390 px en tramos): Σp = 1 exacta con fracciones, n.º de barras = n.º de valores = piezas 3D, posición y largo de cada pieza = 2D (diferencia 0), incisos en bloque y en renglones distintos, las 4 referencias de las secciones siguientes y el paso a paso muestran el mismo problema, 0 errores. Valores: problema 1 E(X) = 1, Var = 43, σ ≈ 6.557; 2 (máximo de dos dados) E = 161/36 ≈ 4.4722; 8 (suma de dos etiquetas sin reemplazo) E = 10, Var = 35/3 ≈ 11.667; 13 (monedero) E = 14.4, Var ≈ 15.218; 14 (edades) E = 18.2, Var ≈ 0.7822; 28 E = 5/4, Var = 21.4375; todos coinciden con el cálculo independiente. Reglas alternativas del problema 1 (águilas, águilas − soles, ¿todas iguales?) dan sus FDP correctas. Memoria del modo (2D o 3D) al cambiar de problema; plegables abren y cierran; 0 desbordes a 390/768/1280 px y 0 controles de menos de 44 px a 390 px. Regresión: Est I 2.1, Est II A.1 y Cib I 1.2 (solo 3D) sin cambios. Pendiente: tools/aula_est/fdp.html (plantilla antigua con su propio JS) no se modificó."
+  },
+  {
+   "id": "G39",
+   "grupo": "construccion",
+   "titulo": "Anexo de formulario en todos los programas (12 asignaturas): solo formulario con conceptos",
+   "estado": "en-progreso",
+   "fecha": null,
+   "notas": "Solicitud del autor (2026-12-25): crear para todos los programas (Matemáticas, Cibernética, Estadística, todos) un anexo de formulario, solo formulario. Contenido: solo formulario con conceptos. Sin descripciones, sin ejercicios y sin repasos. Alcance, un anexo por asignatura: Matemáticas I a IV, Estadística I y II, Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Diseño (solicitud del autor, 2026-12-25): tipo acordeón, con las fórmulas separadas por unidad. Diseño aprobado por el autor (2026-12-25): «un acordeón por unidad, cerrado al inicio, con el nombre de la unidad y cuántas fórmulas trae. Al abrirlo, cada concepto con su nombre y la fórmula en un recuadro de color, como en las infografías, sin texto extra. Arriba, un buscador y un botón para abrir o cerrar todo. Fondo blanco.» Avance (2026-12-25): 6 de 12 hechos (Matemáticas I a IV, Estadística I y II). Faltan Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Las páginas se generan con php tools/formularios.php y después php tools/meta_paginas.php; las fórmulas están en tools/formularios/*.txt.",
+   "archivos": [
+    "tools/formularios.php",
+    "tools/formularios/",
+    "css/formulario.css",
+    "js/views/formulario.js"
+   ]
+  },
+  {
+   "id": "G40",
+   "grupo": "construccion",
+   "titulo": "Estadística I: alternar 2D y 3D (three.js) en todos los diagramas y elementos gráficos",
+   "estado": "hecho",
+   "fecha": "2026-12-25",
+   "archivos": [
+    "js/3d/c3d-est1.js",
+    "js/3d/c3d.js",
+    "css/c3d.css",
+    "materias/est1/"
+   ],
+   "notas": "Petición del autor (2026-12-25): «en Estadística I, los diagramas y demás elementos gráficos deben permitir alternar entre 2D y 3D. Los diseños 3D se hacen con la librería Three.js, desde cero, para que se pueda interactuar con ellos». Hecho; ver verificación 134."
   }
  ],
  "portal": {
@@ -1973,6 +2001,41 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-23"
+     }
+    },
+    {
+     "id": "MAT1-AX02",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.2",
+     "titulo": "A.2 Formulario de Matemáticas I",
+     "archivo": "materias/mat1/anexo-02-formulario-de-matematicas-1.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      134
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Anexo de formulario creado (G39): 62 fórmulas en acordeones por unidad, con buscador y botón para abrir o cerrar todo. Solo conceptos y fórmulas.",
+       "aplicado": true
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-25"
      }
     }
    ]
@@ -3521,6 +3584,41 @@
       "con3d": 0,
       "revisado": "2026-12-23"
      }
+    },
+    {
+     "id": "MAT2-AX02",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.2",
+     "titulo": "A.2 Formulario de Matemáticas II",
+     "archivo": "materias/mat2/anexo-02-formulario-de-matematicas-2.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      134
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Anexo de formulario creado (G39): 97 fórmulas en acordeones por unidad, con buscador y botón para abrir o cerrar todo. Solo conceptos y fórmulas.",
+       "aplicado": true
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-25"
+     }
     }
    ]
   },
@@ -5035,6 +5133,41 @@
       "con3d": 0,
       "revisado": "2026-12-23"
      }
+    },
+    {
+     "id": "MAT3-AX02",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.2",
+     "titulo": "A.2 Formulario de Matemáticas III",
+     "archivo": "materias/mat3/anexo-02-formulario-de-matematicas-3.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      134
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Anexo de formulario creado (G39): 100 fórmulas en acordeones por unidad, con buscador y botón para abrir o cerrar todo. Solo conceptos y fórmulas.",
+       "aplicado": true
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-25"
+     }
     }
    ]
   },
@@ -6382,6 +6515,41 @@
       "con3d": 0,
       "revisado": "2026-12-23"
      }
+    },
+    {
+     "id": "MAT4-AX02",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.2",
+     "titulo": "A.2 Formulario de Matemáticas IV",
+     "archivo": "materias/mat4/anexo-02-formulario-de-matematicas-4.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      134
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Anexo de formulario creado (G39): 98 fórmulas en acordeones por unidad, con buscador y botón para abrir o cerrar todo. Solo conceptos y fórmulas.",
+       "aplicado": true
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-25"
+     }
     }
    ]
   },
@@ -6466,14 +6634,20 @@
        "fecha": "2026-12-24",
        "descripcion": "A pedido del autor, se quitaron los enlaces a otras páginas para que el alumnado no se adelante: los 15 botones del glosario que llevaban a 1.2, 1.3 y 1.4 (se conservan los 5 que van a secciones de la misma página) y los 6 enlaces del mapa de ruta a las unidades de Est I y Est II (las unidades siguen visibles, sin enlace). Se actualizó el ?v= del script (md5 6a1624ad). Quedan la barra superior y las migas de pan del sitio, que llevan al inicio y al índice de la asignatura. Comprobado en la página renderizada: 21 tarjetas del glosario y ningún enlace a otro tema.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras con interruptor 2D | 3D (three.js): las 21 miniaturas del glosario y las 2 del mapa de ruta también (botón 3D propio) (G40).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 6,
       "pequenas": 21,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 6,
+      "revisado": "2026-12-25",
+      "nota": "G40, verificación 134: todas las figuras con interruptor 2D | 3D (three.js r188, 2D al abrir); las 21 miniaturas del glosario y las 2 del mapa de ruta también (botón 3D propio)."
      }
     },
     {
@@ -6520,14 +6694,20 @@
        "fecha": "2026-12-24",
        "descripcion": "G32 (petición del autor): se unieron «Tabla de frecuencias para datos no agrupados» y «Límites y número de clases» en una sola sección, «2. Datos y tabla de frecuencias» (#s1, con #sq y #s1-clases como anclas internas); la página pasa de 9 a 8 secciones y la barra se renumeró. Un solo selector «Datos» reúne las 12 variables de la hoja de datos y los 3 ejercicios (transporte, satisfacción, hermanos), además de «Datos escritos por ti» y «Frecuencias de práctica»; al abrir la página siempre se carga «Calf.» (60 datos). Los datos se precargan en el cuadro, separados por coma, y alimentan la tabla sin agrupar y el motor de clases (amplitudes.js). Cada dato del cuadro se resalta con el color de su clase según los límites reales (capa de <mark> detrás del cuadro de texto, misma letra y ancho); chips por clase con sus fronteras y su f (tocar uno resalta solo sus datos) y las filas de la tabla en clases (sección 3) con los mismos colores. Variables cualitativas: solo tabla sin agrupar, con aviso. Al escribir números sobre un ejercicio cualitativo se propone el tipo cuantitativo. PDF sin bibliotecas (generador PDF 1.4 propio): «PDF» de los datos seleccionados (título y datos separados por coma) y «PDF de toda la hoja» (una columna por variable, 2 páginas). amplitudes.js avisa sus clases con el evento est1:grouped-render; referencias «sección 1/2» cambiadas por el nombre de la sección. Fuentes del generador actualizadas a mano (sin Python): tools/aula_est/cuerpo/amplitudes.html (CRLF) y tools/paginas_est_datos.py (e12: antes=[TIPOS_VAR], nav y aprendizaje 9 con #s1-clases). Verificación: frecuencias de las clases comprobadas con PHP (Calf.: k = 7, A = 8, f = 5, 8, 12, 15, 12, 6, 2; Promedio: k = 7, A = 0.55, f = 1, 1, 6, 8, 18, 7, 7; Calf. con límites 45 y 105: A = 9, f = 2, 7, 12, 17, 14, 7, 1), iguales a las del motor y a los conteos del resaltado; prueba en tiempo real a 1280, 768 y 390 px con 13 estados (inicio, foco de clase, Color, Promedio, hermanos, transporte, satisfacción, datos propios, cambio de n, práctica, regreso, límites): cada dato resaltado en su clase (0 errores de clase), capa y cuadro alineados (mismo ancho, alto, letra, interlineado y relleno), 0 errores de JS, sin desbordes; PDF validados con PHP (xref, longitudes de flujo, páginas). Contraste de los chips ≥ 4.92:1 (verde oscurecido a #237A36). Pendiente previo, no tocado: el interruptor «Diferentes amplitudes» mide 22 px de alto en celular.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras con interruptor 2D | 3D (three.js): incluye las del modal de intervalos (G40).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 3,
-      "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "pequenas": 1,
+      "con3d": 3,
+      "revisado": "2026-12-25",
+      "nota": "G40, verificación 134: todas las figuras con interruptor 2D | 3D (three.js r188, 2D al abrir); incluye las del modal de intervalos."
      }
     },
     {
@@ -6634,14 +6814,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras con interruptor 2D | 3D (three.js): barras como prismas, diagramas de caja con volumen y datos y atípicos como esferas (G40).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 13,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 13,
+      "revisado": "2026-12-25",
+      "nota": "G40, verificación 134: todas las figuras con interruptor 2D | 3D (three.js r188, 2D al abrir); barras como prismas, diagramas de caja con volumen y datos y atípicos como esferas."
      }
     },
     {
@@ -6748,14 +6934,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras con interruptor 2D | 3D (three.js): incluye la de los ejercicios (G40).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 4,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 4,
+      "revisado": "2026-12-25",
+      "nota": "G40, verificación 134: todas las figuras con interruptor 2D | 3D (three.js r188, 2D al abrir); incluye la de los ejercicios."
      }
     },
     {
@@ -6817,15 +7009,20 @@
        "fecha": "2026-12-24",
        "descripcion": "G36 (petición del autor): interruptor 2D | 3D en los diagramas de dispersión (#sc1 y #sc2) y en los 3 de los ejercicios; en 3D cada punto se grafica coordenada por coordenada: primero su x (marca azul en el eje X y guía que sube), luego su y (marca naranja en el eje Y y guía hasta el punto) y al final el punto; la recta de regresión se traza al final. Las guías se retiran al terminar. Botón ▶ para repetir. Cambiar una opción (medias, recta, residuos) redibuja la figura y, en 3D, vuelve a llenarse. 10 de 10 esferas en el centro de su círculo 2D.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras con interruptor 2D | 3D (three.js): ahora también la recta del modal y las 3 miniaturas de correlación (G40).",
+       "aplicado": true
       }
      ],
      "fig3d": {
       "estado": "hecho",
       "figuras": 6,
       "pequenas": 3,
-      "con3d": 2,
-      "revisado": "2026-12-24",
-      "nota": "#sc1 y #sc2 en 3D con llenado coordenada por coordenada (G36); también los 3 diagramas de los ejercicios. Las 3 miniaturas (120 × 90) siguen en 2D por pequeñas. La recta de regresión del modal «Recta de regresión: Y = mx + b» (#recta-svg) sigue en 2D: el motor no recorre ese modal (solo #contenido y los modales de consulta)."
+      "con3d": 6,
+      "revisado": "2026-12-25",
+      "nota": "G40, verificación 134: todas las figuras con interruptor 2D | 3D (three.js r188, 2D al abrir); ahora también la recta del modal y las 3 miniaturas de correlación."
      }
     },
     {
@@ -6867,14 +7064,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras con interruptor 2D | 3D (three.js): árboles con esferas y Venn (G40).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 4,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 4,
+      "revisado": "2026-12-25",
+      "nota": "G40, verificación 134: todas las figuras con interruptor 2D | 3D (three.js r188, 2D al abrir); árboles con esferas y Venn."
      }
     },
     {
@@ -6926,14 +7129,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras con interruptor 2D | 3D (three.js): moneda 3D propia (Sol y Águila) que sigue el mismo lanzamiento que la 2D; antes eran dos caras sueltas (G40).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 4,
-      "pequenas": 2,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "estado": "hecho",
+      "figuras": 5,
+      "pequenas": 0,
+      "con3d": 5,
+      "revisado": "2026-12-25",
+      "nota": "G40, verificación 134: todas las figuras con interruptor 2D | 3D (three.js r188, 2D al abrir); moneda 3D propia (Sol y Águila) que sigue el mismo lanzamiento que la 2D; antes eran dos caras sueltas."
      }
     },
     {
@@ -6975,14 +7184,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras con interruptor 2D | 3D (three.js): árbol, Venn y Bayes (G40).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 3,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 3,
+      "revisado": "2026-12-25",
+      "nota": "G40, verificación 134: todas las figuras con interruptor 2D | 3D (three.js r188, 2D al abrir); árbol, Venn y Bayes."
      }
     },
     {
@@ -7024,14 +7239,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras con interruptor 2D | 3D (three.js): tetraedros, frascos con líquido, personas y regiones de Venn con su contorno exacto (G40).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 14,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 14,
+      "revisado": "2026-12-25",
+      "nota": "G40, verificación 134: todas las figuras con interruptor 2D | 3D (three.js r188, 2D al abrir); tetraedros, frascos con líquido, personas y regiones de Venn con su contorno exacto."
      }
     }
    ],
@@ -7117,17 +7338,23 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras con interruptor 2D | 3D (three.js): pasos de la hoja (G40).",
+       "aplicado": true
       }
      ],
      "verificaciones": [
       101
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G40, verificación 134: todas las figuras con interruptor 2D | 3D (three.js r188, 2D al abrir); pasos de la hoja."
      }
     },
     {
@@ -7169,6 +7396,41 @@
       "con3d": 9,
       "revisado": "2026-12-24",
       "nota": "Las 9 figuras (y las que cambian con los pasos y las pestañas del laboratorio de gráficas) tienen interruptor 2D | 3D (three.js r188, 2D por defecto; G30, verificación 132): barras como prismas, puntos como esferas y sectores como rebanadas de cilindro."
+     }
+    },
+    {
+     "id": "EST1-AX03",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.3",
+     "titulo": "A.3 Formulario de Estadística y Probabilidad I",
+     "archivo": "materias/est1/anexo-03-formulario-de-estadistica-y-probabilidad-1.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      134
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Anexo de formulario creado (G39): 60 fórmulas en acordeones por unidad, con buscador y botón para abrir o cerrar todo. Solo conceptos y fórmulas.",
+       "aplicado": true
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-25"
      }
     }
    ]
@@ -7826,6 +8088,41 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-23"
+     }
+    },
+    {
+     "id": "EST2-AX04",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.4",
+     "titulo": "A.4 Formulario de Estadística y Probabilidad II",
+     "archivo": "materias/est2/anexo-04-formulario-de-estadistica-y-probabilidad-2.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      134
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Anexo de formulario creado (G39): 57 fórmulas en acordeones por unidad, con buscador y botón para abrir o cerrar todo. Solo conceptos y fórmulas.",
+       "aplicado": true
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-25"
      }
     }
    ]
@@ -14294,6 +14591,22 @@
      "Paso 6 del preventivo de escritorio: aire y dedo dentro del gabinete.",
      "Correctivo de escritorio, pasos 4 y 5: el acercamiento de 1.5 cortaba el disipador en celular; ahora 1.2 en pantallas verticales y la cámara se abre mientras sale el disipador."
     ]
+   },
+   {
+    "n": 134,
+    "titulo": "Anexos de formulario (Mat I a IV, Est I y II) y 2D | 3D en todas las figuras de Estadística I",
+    "alcance": "6 anexos de formulario (G39); 13 páginas de materias/est1, js/3d/c3d-est1.js, js/3d/c3d.js y css/c3d.css (G40)",
+    "regla": "Solicitudes del autor (2026-12-25): anexo de formulario solo con conceptos; en Estadística I, diagramas y elementos gráficos con alternancia 2D y 3D, hechos desde cero con three.js e interactivos.",
+    "como": "Chrome sin pantalla con Playwright a 390, 768 y 1280 px: cada figura visible al abrir se pasó a 3D, se giró y se regresó a 2D; las de pestañas ocultas se dibujaron aparte a 1280 px; modales y botones de los laboratorios a 390 y 1280 px. Comparación del motor anterior con el nuevo en las páginas de Cib I y Est II que lo usan.",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-25).",
+    "resultado": "Formularios: 474 fórmulas, 6,271 comprobaciones numéricas sin fallas, 0 errores de KaTeX, 0 desbordes. Estadística I: 13 páginas abren en 2D; 0 desbordes de página y 0 errores; todas las figuras probadas dibujan y giran; 10 lanzamientos de moneda con la misma cara en 2D y 3D. Cib I: mismas piezas con el motor anterior y el nuevo. Est II, anexo A.1: 2 piezas menos en #pl-fig, que en 2D también quedan fuera del dibujo.",
+    "correcciones": [
+     "Regiones de Venn de 3.4: el recorte circular salía como rectángulo; ahora se arma con los arcos exactos.",
+     "Líneas y piezas fuera del viewBox ya no salen del tablero.",
+     "Datos encimados de 1.4 se apilaban en columnas: ahora quedan sobre el tablero.",
+     "En celular, «Ampliar» tapaba el botón 3D de las miniaturas."
+    ]
    }
   ]
  },
@@ -14717,6 +15030,22 @@
   {
    "fecha": "2026-12-25",
    "descripcion": "G27: página 404, ícono del sitio, descripción en todas las páginas y estilos de impresión; pruebas y archivos por borrar ahora en temporal/."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "Auditoría general AUD-047: 274 páginas a 1280 y 390 px sin errores de JS, recursos fallidos, KaTeX, desbordes, ids repetidos ni ligas internas rotas; corregidas dos huellas ?v= de fdp.css en anexos de Est II."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "G39 anotada como pendiente: anexo de formulario en todos los programas, solo formulario con conceptos (sin descripciones, sin ejercicios y sin repasos)."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "G39: anexos de formulario de Matemáticas I a IV y Estadística I y II. G40: todas las figuras de Estadística I con interruptor 2D | 3D (three.js). git pull: sin cambios nuevos."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "Infografía de Est I 1.2 «Representación tabular»: los intervalos de clase estaban al revés; ahora [L_i, L_s) y la última clase [L_i, L_s], como en la página (spec/est1.json y est1.html)."
   }
  ]
 }

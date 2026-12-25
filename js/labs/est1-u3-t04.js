@@ -258,7 +258,7 @@
   const PUN = { 1: [[0, 0]], 2: [[-6, 0], [6, 0]], 3: [[0, -5], [-6, 4], [6, 4]], 4: [[-6, -4], [6, -4], [-6, 5], [6, 5]] };
   const pts = (v, x, y, s, f) => PUN[v].map(([a, b]) => `<circle cx="${(x + a * s).toFixed(1)}" cy="${(y + b * s).toFixed(1)}" r="${(2.9 * s).toFixed(1)}" fill="${f}"/>`).join('');
   function tetras(ab) {
-    return `<svg class="u34-fsv" viewBox="0 0 360 170" role="img" aria-label="Tres tetraedros; caras de abajo: ${ab.join(', ')}">${ab.map((v, i) => {
+    return `<svg class="u34-fsv" data-c3d-el="42" viewBox="0 0 360 170" role="img" aria-label="Tres tetraedros; caras de abajo: ${ab.join(', ')}">${ab.map((v, i) => {
       const x = 60 + i * 120, c = TCOL[i], o1 = v % 4 + 1, o2 = (v + 1) % 4 + 1;
       return `<g class="u34-tet" style="--d:${i * 0.15}s"><polygon points="${x},10 ${x - 46},86 ${x + 6},100" fill="${c}"/><polygon points="${x},10 ${x + 6},100 ${x + 46},86" fill="${c}"/><polygon points="${x},10 ${x + 6},100 ${x + 46},86" fill="#000" opacity=".25"/>
         <polyline points="${x - 46},86 ${x},10 ${x + 46},86 ${x + 6},100 ${x - 46},86" fill="none" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/><line x1="${x}" y1="10" x2="${x + 6}" y2="100" stroke="#0f172a" stroke-width="1.2"/>
@@ -292,7 +292,7 @@
   const SAB = [{ k: 'A', n: 'ácido', e: '🍋', c: '#e67700' }, { k: 'D', n: 'dulce', e: '🍬', c: '#d6336c' }, { k: 'M', n: 'amargo', e: '☕', c: '#6d4c41' }];
   const DR = { rep: true, g: null, n: 0, dos: 0 };
   function frascos(g) {
-    return `<svg class="u34-fsv" viewBox="0 0 360 180" role="img" aria-label="Tres frascos de drogas${g ? '; el estudiante dijo ' + g.map(i => SAB[i].n).join(', ') : ''}">${[0, 1, 2].map(i => {
+    return `<svg class="u34-fsv" data-c3d-el="34" data-c3d-az="-10" viewBox="0 0 360 180" role="img" aria-label="Tres frascos de drogas${g ? '; el estudiante dijo ' + g.map(i => SAB[i].n).join(', ') : ''}">${[0, 1, 2].map(i => {
       const x = 70 + i * 110, ok = g && g[i] === i;
       return `<g class="u34-vial" style="--d:${i * 0.4}s"><rect x="${x - 15}" y="14" width="30" height="11" rx="3" fill="#a0522d"/><rect x="${x - 12}" y="24" width="24" height="16" fill="#e7f5ff" stroke="#94a3b8" stroke-width="1.5"/>
         <rect x="${x - 24}" y="38" width="48" height="84" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/><rect class="u34-liq" x="${x - 21}" y="72" width="42" height="47" rx="9" fill="#a5d8ff"/><text x="${x}" y="100" text-anchor="middle" class="u34-fq">?</text></g>
@@ -334,7 +334,7 @@
   const COM = []; for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) for (let k = j + 1; k < 5; k++) COM.push(NOM[i] + NOM[j] + NOM[k]);
   const CO = { sel: '', n: 0, b: 0 };
   function personas(sel) {
-    return `<svg class="u34-fsv" viewBox="0 0 360 150" role="img" aria-label="Cinco personas: A, B, C, D y E${sel ? '; comité ' + sel.split('').join(', ') : ''}">${[...NOM].map((l, i) => {
+    return `<svg class="u34-fsv" data-c3d-el="34" data-c3d-az="-10" viewBox="0 0 360 150" role="img" aria-label="Cinco personas: A, B, C, D y E${sel ? '; comité ' + sel.split('').join(', ') : ''}">${[...NOM].map((l, i) => {
       const x = 40 + i * 70, on = sel.includes(l);
       return `<g class="u34-per${on ? ' sel' : ''}" style="--d:${i * 0.12}s"><circle class="u34-ring" cx="${x}" cy="78" r="31" fill="none" stroke="#fab005" stroke-width="3" stroke-dasharray="6 4"/>
         <circle cx="${x}" cy="54" r="14" fill="${PCOL[i]}"/><path d="M${x - 22},112 Q${x - 22},74 ${x},74 Q${x + 22},74 ${x + 22},112 Z" fill="${PCOL[i]}"/><text x="${x}" y="101" text-anchor="middle" class="u34-pl">${l}</text>

@@ -383,6 +383,9 @@
 
 /* ---- Enfoques · Moneda: águila o sol (EST1 3.2) ---- */
 .mo-stage { position:relative; height:250px; display:grid; place-items:end center; padding-bottom:28px; perspective:800px; }
+/* G40: el lienzo de la moneda 3D comparte el lugar del escenario 2D */
+.mo-esc { position:relative; } .mo-lienzo { display:block; width:300px; max-width:100%; height:250px; margin:0 auto; }
+.mo-esc .mo-stage { position:absolute; left:0; right:0; bottom:0; pointer-events:none; } .mo-esc:has(.c3d--3d) .mo-stage { visibility:hidden; }
 .mo-coin { position:relative; width:150px; height:150px; transform-style:preserve-3d; will-change:transform; z-index:1; }
 .mo-face { position:absolute; inset:0; border-radius:50%; backface-visibility:hidden; -webkit-backface-visibility:hidden; filter:drop-shadow(0 6px 10px rgba(156,74,0,.35)); }
 .mo-f-a { transform:rotateX(180deg); }

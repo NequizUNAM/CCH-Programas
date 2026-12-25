@@ -1,0 +1,87 @@
+<?php
+/* G39: genera el anexo de formulario de cada asignatura con archivo en tools/formularios/{carpeta}.txt y lo da de alta en
+   data/catalogo.json. Uso (desde la raíz): php tools/formularios.php && php tools/meta_paginas.php
+   Formato del .txt:  «## n» abre la unidad n;  «Concepto :: LaTeX :: palabras extra para el buscador»;  « ;; » separa renglones. */
+chdir(dirname(__DIR__));
+$RAW = file_get_contents('data/catalogo.json'); $cat = json_decode($RAW, true);
+function h($s) { return htmlspecialchars($s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); }
+function v($f) { return $f . '?v=' . substr(md5_file($f), 0, 8); }
+$UC = ['#1F5FA8', '#226B42', '#5B39AB', '#A94A10', '#0F6B72'];
+foreach ($cat['asignaturas'] as &$a) {
+  $src = "tools/formularios/{$a['carpeta']}.txt"; if (!is_file($src)) continue;
+  $U = []; $n = null;
+  foreach (file($src, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) as $l) {
+    if (preg_match('/^## (\d+)/', $l, $m)) { $n = (int)$m[1]; $U[$n] = []; continue; }
+    $p = explode(' :: ', $l); if ($n === null || count($p) < 2) { fwrite(STDERR, "$src: renglón inválido: $l\n"); exit(1); }
+    $U[$n][] = $p;
+  }
+  /* alta en el catálogo: conserva su número si ya existe */
+  $x = null; foreach ($a['anexos'] ?? [] as $y) if (strpos($y['archivo'], '-formulario-de-') !== false) $x = $y;
+  if (!$x) {
+    $k = count($a['anexos'] ?? []) + 1; $slug = strtolower(strtr(preg_replace_callback('/\b(IV|III|II|I)$/', function ($m) { return ['I' => 1, 'II' => 2, 'III' => 3, 'IV' => 4][$m[1]]; }, $a['nombre']), ['á' => 'a', 'é' => 'e', 'í' => 'i', 'ó' => 'o', 'ú' => 'u', ' ' => '-']));
+    $x = ['codigo' => sprintf('%s-AX%02d', $a['codigo'], $k), 'numeracion' => "A.$k", 'titulo' => 'Formulario de ' . $a['nombre'], 'archivo' => sprintf('materias/%s/anexo-%02d-formulario-de-%s.html', $a['carpeta'], $k, $slug)];
+    $a['anexos'][] = $x;
+  }
+  $cuerpo = ''; $total = 0;
+  foreach ($a['unidades'] as $i => $u) {
+    $fs = $U[$u['numero']] ?? []; if (!$fs) { fwrite(STDERR, "$src: falta la unidad {$u['numero']}\n"); exit(1); }
+    $c = count($fs); $total += $c;
+    $cuerpo .= "      <details class=\"fml-u\" id=\"u{$u['numero']}\" style=\"--uc:{$UC[$i % 5]}\">\n        <summary><span class=\"fml-u__n\">Unidad {$u['numero']}. " . h(rtrim($u['titulo'], '.')) . "</span><span class=\"fml-u__c\">$c fórmulas</span><span class=\"fml-u__f\" aria-hidden=\"true\"></span></summary>\n        <div class=\"fml-g\">\n";
+    foreach ($fs as $j => $f) {
+      $k = isset($f[2]) ? ' data-k="' . h($f[2]) . '"' : '';
+      $r = implode('', array_map(function ($t) { return '<div data-tex="\displaystyle ' . h(trim($t)) . '"></div>'; }, explode(' ;; ', $f[1])));
+      $cuerpo .= '          <article class="fml-c c' . ($j % 6 + 1) . "\"$k><h2>" . h($f[0]) . "</h2><div class=\"fml-f\">$r</div></article>\n";
+    }
+    $cuerpo .= "        </div>\n      </details>\n";
+  }
+  $css = v('css/formulario.css'); $js = v('js/views/formulario.js'); $t = "{$x['numeracion']} {$x['titulo']}";
+  file_put_contents($x['archivo'], <<<HTML
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$t · NEQUIZ</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../$css" rel="stylesheet">
+</head>
+<body class="fml-pag" data-base="../../" data-codigo="{$x['codigo']}">
+  <div id="site-header"></div>
+  <main id="contenido">
+    <div class="fml">
+      <h1>{$x['titulo']}</h1>
+      <div class="fml-barra" role="search">
+        <input type="search" id="fml-q" placeholder="Buscar un concepto" aria-label="Buscar un concepto" autocomplete="off">
+        <button type="button" id="fml-todo">Abrir todo</button>
+      </div>
+      <p class="fml-res" id="fml-res" role="status"></p>
+$cuerpo    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/model/data.js"></script>
+  <script src="../../js/views/header.js"></script>
+  <script src="../../js/views/footer.js"></script>
+  <script src="../../js/views/util.js"></script>
+  <script src="../../js/views/asignatura-view.js"></script>
+  <script src="../../js/views/tema-view.js"></script>
+  <script src="../../js/controllers/app.js"></script>
+  <script src="../../$js"></script>
+</body>
+</html>
+
+HTML);
+  echo "{$x['codigo']} {$x['archivo']}: $total fórmulas\n";
+}
+unset($a);
+$o = json_encode($cat, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES);
+$o = preg_replace_callback('/^( +)/m', function ($m) { return str_repeat(' ', strlen($m[1]) / 4); }, $o);
+if (strpos($RAW, "\r\n") !== false) $o = str_replace("\n", "\r\n", $o);
+if (substr($RAW, -1) === "\n") $o .= strpos($RAW, "\r\n") !== false ? "\r\n" : "\n";
+if ($o !== $RAW) file_put_contents('data/catalogo.json', $o);

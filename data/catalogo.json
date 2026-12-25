@@ -185,6 +185,12 @@
      "numeracion": "A.1",
      "titulo": "Todo Matemáticas I: números, variación, ecuaciones y sistemas (repaso)",
      "archivo": "materias/mat1/anexo-01-todo-matematicas-1.html"
+    },
+    {
+     "codigo": "MAT1-AX02",
+     "numeracion": "A.2",
+     "titulo": "Formulario de Matemáticas I",
+     "archivo": "materias/mat1/anexo-02-formulario-de-matematicas-1.html"
     }
    ]
   },
@@ -437,6 +443,12 @@
      "numeracion": "A.1",
      "titulo": "Todo Matemáticas II: cuadráticas, geometría plana, Tales y Pitágoras (repaso)",
      "archivo": "materias/mat2/anexo-01-todo-matematicas-2.html"
+    },
+    {
+     "codigo": "MAT2-AX02",
+     "numeracion": "A.2",
+     "titulo": "Formulario de Matemáticas II",
+     "archivo": "materias/mat2/anexo-02-formulario-de-matematicas-2.html"
     }
    ]
   },
@@ -691,6 +703,12 @@
      "numeracion": "A.1",
      "titulo": "Todo Matemáticas III: trigonometría, recta y cónicas (repaso)",
      "archivo": "materias/mat3/anexo-01-todo-matematicas-3.html"
+    },
+    {
+     "codigo": "MAT3-AX02",
+     "numeracion": "A.2",
+     "titulo": "Formulario de Matemáticas III",
+     "archivo": "materias/mat3/anexo-02-formulario-de-matematicas-3.html"
     }
    ]
   },
@@ -913,6 +931,12 @@
      "numeracion": "A.1",
      "titulo": "Todo Matemáticas IV: funciones polinomiales, racionales, exponenciales, logarítmicas y trigonométricas (repaso)",
      "archivo": "materias/mat4/anexo-01-todo-matematicas-4.html"
+    },
+    {
+     "codigo": "MAT4-AX02",
+     "numeracion": "A.2",
+     "titulo": "Formulario de Matemáticas IV",
+     "archivo": "materias/mat4/anexo-02-formulario-de-matematicas-4.html"
     }
    ]
   },
@@ -1025,6 +1049,12 @@
      "numeracion": "A.2",
      "titulo": "Todo Estadística I: ¿cuántas horas duermen los alumnos del CCH? (repaso)",
      "archivo": "materias/est1/anexo-02-todo-estadistica-1.html"
+    },
+    {
+     "codigo": "EST1-AX03",
+     "numeracion": "A.3",
+     "titulo": "Formulario de Estadística y Probabilidad I",
+     "archivo": "materias/est1/anexo-03-formulario-de-estadistica-y-probabilidad-1.html"
     }
    ]
   },
@@ -1131,6 +1161,12 @@
      "numeracion": "A.3",
      "titulo": "Todo Estadística II: un caso del CCH Oriente (complementario)",
      "archivo": "materias/est2/anexo-03-todo-estadistica-2.html"
+    },
+    {
+     "codigo": "EST2-AX04",
+     "numeracion": "A.4",
+     "titulo": "Formulario de Estadística y Probabilidad II",
+     "archivo": "materias/est2/anexo-04-formulario-de-estadistica-y-probabilidad-2.html"
     }
    ]
   },

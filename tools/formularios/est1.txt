@@ -1,0 +1,63 @@
+## 1
+Muestra y población :: n\le N
+Muestreo sistemático :: k=\dfrac{N}{n}
+Muestreo estratificado proporcional :: n_i=n\cdot\dfrac{N_i}{N}
+Frecuencia relativa :: f_r=\dfrac{f_i}{n}
+Frecuencia porcentual :: f_{\%}=\dfrac{f_i}{n}\times100
+Frecuencia acumulada :: F_i=f_1+f_2+\cdots+f_i
+Frecuencia relativa acumulada :: F_r=\dfrac{F_i}{n}
+Rango :: R=x_{\text{máx}}-x_{\text{mín}}
+Número de clases (Sturges) :: k\approx1+3.322\log n
+Amplitud de clase :: c=\dfrac{R}{k}
+Marca de clase :: m_i=\dfrac{L_i+L_s}{2}
+Ángulo en la gráfica circular :: \theta_i=f_r\cdot360^\circ
+Media muestral :: \bar{x}=\dfrac{\sum x_i}{n} :: promedio
+Media poblacional :: \mu=\dfrac{\sum x_i}{N} :: promedio
+Mediana, n impar :: \tilde{x}=x_{\left(\frac{n+1}{2}\right)}
+Mediana, n par :: \tilde{x}=\dfrac{x_{\left(\frac{n}{2}\right)}+x_{\left(\frac{n}{2}+1\right)}}{2}
+Moda :: Mo=\text{dato de mayor frecuencia}
+Varianza muestral :: s^2=\dfrac{\sum(x_i-\bar{x})^2}{n-1}
+Varianza poblacional :: \sigma^2=\dfrac{\sum(x_i-\mu)^2}{N}
+Desviación estándar muestral :: s=\sqrt{s^2}
+Desviación estándar poblacional :: \sigma=\sqrt{\sigma^2}
+Coeficiente de variación :: CV=\dfrac{s}{\bar{x}}\times100\,\%
+Posición del cuartil :: \text{pos}(Q_k)=\dfrac{k(n+1)}{4}
+Posición del percentil :: \text{pos}(P_k)=\dfrac{k(n+1)}{100}
+Rango intercuartílico :: RIC=Q_3-Q_1
+Límites para valores atípicos :: Q_1-1.5\,RIC ;; Q_3+1.5\,RIC :: caja y bigotes
+Media con datos agrupados :: \bar{x}=\dfrac{\sum f_i\,m_i}{n}
+Mediana con datos agrupados :: \tilde{x}=L_i+\dfrac{\frac{n}{2}-F_{\text{ant}}}{f_i}\cdot c
+Moda con datos agrupados :: Mo=L_i+\dfrac{\Delta_1}{\Delta_1+\Delta_2}\cdot c
+Varianza con datos agrupados :: s^2=\dfrac{\sum f_i(m_i-\bar{x})^2}{n-1}
+## 2
+Dato bivariado :: (x_i,\ y_i)
+Porcentaje por fila :: \dfrac{f_{ij}}{\text{total de la fila}}\times100 :: tabla de contingencia condicional
+Porcentaje por columna :: \dfrac{f_{ij}}{\text{total de la columna}}\times100 :: tabla de contingencia condicional
+Frecuencia relativa conjunta :: \dfrac{f_{ij}}{n} :: tabla de contingencia
+Frecuencia relativa marginal :: \dfrac{\text{total de fila o columna}}{n} :: tabla de contingencia
+Centroide :: (\bar{x},\ \bar{y})
+Covarianza :: s_{xy}=\dfrac{\sum(x-\bar{x})(y-\bar{y})}{n-1}
+Coeficiente de Pearson :: r=\dfrac{\sum(x-\bar{x})(y-\bar{y})}{\sqrt{\sum(x-\bar{x})^2\,\sum(y-\bar{y})^2}} :: correlación
+Pearson con sumas :: r=\dfrac{n\sum xy-\sum x\sum y}{\sqrt{\left[n\sum x^2-(\sum x)^2\right]\left[n\sum y^2-(\sum y)^2\right]}} :: correlación
+Pearson con desviaciones estándar :: r=\dfrac{s_{xy}}{s_x\,s_y} :: correlación
+Valores de Pearson :: -1\le r\le1 :: correlación
+Recta de regresión :: \hat{y}=mx+b
+Pendiente de la regresión :: m=\dfrac{n\sum xy-\sum x\sum y}{n\sum x^2-(\sum x)^2}
+Ordenada de la regresión :: b=\bar{y}-m\,\bar{x}
+Residuo :: e=y-\hat{y}
+## 3
+Espacio muestral :: S=\{e_1,e_2,\dots,e_n\}
+Evento :: A\subseteq S
+Escala de probabilidad :: 0\le P(A)\le1
+Evento seguro :: P(S)=1
+Evento imposible :: P(\varnothing)=0
+Enfoque clásico :: P(A)=\dfrac{\text{casos favorables}}{\text{casos posibles}}=\dfrac{n(A)}{n(S)} :: Laplace
+Enfoque frecuencial :: P(A)\approx\dfrac{f_A}{n}
+Complemento :: P(A')=1-P(A)
+Regla de la suma :: P(A\cup B)=P(A)+P(B)-P(A\cap B) :: unión
+Eventos mutuamente excluyentes :: A\cap B=\varnothing\Rightarrow ;; P(A\cup B)=P(A)+P(B)
+Probabilidad condicional :: P(A\mid B)=\dfrac{P(A\cap B)}{P(B)},\quad P(B)>0
+Regla del producto :: P(A\cap B)=P(B)\,P(A\mid B) :: intersección
+Eventos independientes :: P(A\cap B)=P(A)\,P(B)
+Independencia con condicional :: P(A\mid B)=P(A)
+Probabilidad total :: P(B)=P(A)\,P(B\mid A)+P(A')\,P(B\mid A') :: diagrama de árbol
