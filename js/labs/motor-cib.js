@@ -589,7 +589,8 @@
     var svg = t.ownerSVGElement || t; $$('.uml-hl', svg).forEach(function (e) { e.classList.remove('uml-hl'); });
     var grupo = k === 'par' || k === 'ret' || k === 'tipo' ? [].filter.call(t.parentNode.children, function (e) { return e.getAttribute('data-pop') === k; }) : [t];
     grupo.forEach(function (e) { e.classList.add('uml-hl'); });
-    var b = t.getBoundingClientRect(), W = umlPop.offsetWidth, H = umlPop.offsetHeight, px = x == null ? b.left + b.width / 2 : x, py = b.top;
+    /* G41: con la figura en 3D, el globo va donde se ve la pieza (js/3d/c3d-cib2.js) */
+    var b = (CIB.umlPos && CIB.umlPos(t)) || t.getBoundingClientRect(), W = umlPop.offsetWidth, H = umlPop.offsetHeight, px = x == null ? b.left + b.width / 2 : x, py = b.top;
     var L = Math.max(8, Math.min(window.innerWidth - W - 8, px - W / 2)), T = py - H - 10; if (T < 8) T = b.bottom + 10;
     umlPop.style.left = (L + window.scrollX) + 'px'; umlPop.style.top = (T + window.scrollY) + 'px';
   }

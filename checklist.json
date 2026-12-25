@@ -66,15 +66,15 @@
    }
   },
   "tareas": {
-   "total": 53,
+   "total": 54,
    "en-progreso": 4,
-   "hecho": 42,
+   "hecho": 43,
    "pendiente": 7
   },
   "verificaciones": {
-   "total": 134,
+   "total": 135,
    "en-progreso": 1,
-   "hecho": 127,
+   "hecho": 128,
    "pendiente": 6
   },
   "infografias": {
@@ -84,15 +84,15 @@
   "fig3d": {
    "paginas": 258,
    "figuras": 796,
-   "con3d": 189,
+   "con3d": 211,
    "por_estado": {
-    "hecho": 59,
-    "n/a": 17,
-    "pendiente": 182
+    "hecho": 77,
+    "n/a": 26,
+    "pendiente": 155
    }
   },
   "por_revisar": [],
-  "bitacora": 95
+  "bitacora": 96
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -462,7 +462,7 @@
     "js/3d/c3d-circuitos.js",
     "css/c3d.css"
    ],
-   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131. Cibernética I terminada con G29 (2026-12-24): 25 páginas y 62 figuras con 3D (three.js r188, js/3d/c3d.js); sus 11 páginas sin figuras quedan en n/a. Total del sitio: 101 de 790 figuras con 3D. Estadística I, anexo A.2 (G30, 2026-12-24): sus 9 figuras tienen 3D (three.js, js/3d/c3d-est.js). Estadística I terminada con G40 (2026-12-25).",
+   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131. Cibernética I terminada con G29 (2026-12-24): 25 páginas y 62 figuras con 3D (three.js r188, js/3d/c3d.js); sus 11 páginas sin figuras quedan en n/a. Total del sitio: 101 de 790 figuras con 3D. Estadística I, anexo A.2 (G30, 2026-12-24): sus 9 figuras tienen 3D (three.js, js/3d/c3d-est.js). Estadística I terminada con G40 (2026-12-25). Cibernética II terminada con G41 (2026-12-25): 22 figuras en 18 temáticas.",
    "avance": {
     "fecha": "2026-12-24",
     "total": {
@@ -836,6 +836,22 @@
     "materias/est1/"
    ],
    "notas": "Petición del autor (2026-12-25): «en Estadística I, los diagramas y demás elementos gráficos deben permitir alternar entre 2D y 3D. Los diseños 3D se hacen con la librería Three.js, desde cero, para que se pueda interactuar con ellos». Hecho; ver verificación 134."
+  },
+  {
+   "id": "G41",
+   "grupo": "construccion",
+   "titulo": "Cibernética II: figuras en 3D con three.js donde se requiera",
+   "estado": "hecho",
+   "fecha": "2026-12-25",
+   "archivos": [
+    "js/3d/c3d-cib2.js",
+    "js/3d/c3d.js",
+    "js/labs/motor-cib.js",
+    "js/labs/cib2-u4.js",
+    "tools/cib/plantilla.php",
+    "materias/cib2/"
+   ],
+   "notas": "Petición del autor (2026-12-25), con el mismo motor que Cibernética I. Hecho en las 18 temáticas con figuras (verificación 135). Abren en 3D y conservan el interruptor 2D | 3D, porque los diagramas UML largos también se consultan en 2D; para dejar solo 3D como en Cib I basta cambiar data-c3d=\"abre\" por \"3d\" en el body. Sin cambio: 8 temáticas y el anexo A.2 (sin figuras) y el anexo A.1 «Swing en tu celular», que ya tenía 3D con motor3d.js y funciona sin conexión."
   }
  ],
  "portal": {
@@ -9948,14 +9964,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 2,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 2,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -9996,14 +10018,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 2,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 2,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10048,14 +10076,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10095,14 +10129,20 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: POO, UML de clase/objeto/secuencia, generador de código, MVC; códigos COD de consola con salida esperada, ejemplo interactivo, actividad y banco (tools/cib/cib2_u1.php + js/labs/cib2-u1.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10143,14 +10183,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10193,12 +10239,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-25",
+      "nota": "Sin figuras SVG ni lienzos (G41): sus arreglos, tablas y código son HTML."
      }
     },
     {
@@ -10239,14 +10285,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10288,12 +10340,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-25",
+      "nota": "Sin figuras SVG ni lienzos (G41): sus arreglos, tablas y código son HTML."
      }
     },
     {
@@ -10334,14 +10386,20 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10380,12 +10438,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-25",
+      "nota": "Sin figuras SVG ni lienzos (G41): sus arreglos, tablas y código son HTML."
      }
     },
     {
@@ -10424,12 +10482,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-25",
+      "nota": "Sin figuras SVG ni lienzos (G41): sus arreglos, tablas y código son HTML."
      }
     },
     {
@@ -10468,12 +10526,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-25",
+      "nota": "Sin figuras SVG ni lienzos (G41): sus arreglos, tablas y código son HTML."
      }
     },
     {
@@ -10509,14 +10567,20 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: condicionales y ternario, excepciones, ciclos, arreglos, for-each, matrices (gato), ArrayList y proyecto integrador; pruebas de escritorio con arreglo dibujado, actividad y banco (tools/cib/cib2_u2.php + js/labs/cib2-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10557,14 +10621,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10609,14 +10679,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10655,12 +10731,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-25",
+      "nota": "Sin figuras SVG ni lienzos (G41): sus arreglos, tablas y código son HTML."
      }
     },
     {
@@ -10696,14 +10772,20 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: herencia (cadena de constructores, búsqueda de métodos), polimorfismo, clases abstractas con suma de Riemann, interfaces, clases anónimas/anidadas, modelado de jerarquías y separación lógica/presentación; actividad y banco (tools/cib/cib2_u3.php + js/labs/cib2-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10744,14 +10826,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10787,14 +10875,20 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: herencia (cadena de constructores, búsqueda de métodos), polimorfismo, clases abstractas con suma de Riemann, interfaces, clases anónimas/anidadas, modelado de jerarquías y separación lógica/presentación; actividad y banco (tools/cib/cib2_u3.php + js/labs/cib2-u3.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10833,14 +10927,20 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 2,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 2,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10876,14 +10976,20 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 2,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 2,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10924,14 +11030,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Diagramas UML: aria-describedby apunta a #uml-pop desde que se dibujan; antes no tenía destino hasta el primer paso del cursor (motor-cib.js; V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -10975,14 +11087,20 @@
        "fecha": "2026-12-22",
        "descripcion": "Card animada «¿Cómo se arma una ventana? JFrame en tres capas»: JFrame, content pane y componentes separados que se unen como emparedado; al final JComboBox, JButton y JLabel con popover y animación de pulsado; botón Repetir y prefers-reduced-motion. Generada desde tools/cib/cib2_u4.php.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -11024,12 +11142,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-25",
+      "nota": "Sin figuras SVG ni lienzos (G41): sus arreglos, tablas y código son HTML."
      }
     },
     {
@@ -11065,14 +11183,20 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo con javax.swing (única unidad que lo usa): ventanas simuladas con registro de eventos, diagramas de secuencia, coordenadas, jerarquía de Swing, constructor de formularios y de menús, escuchadores; actividad y banco (tools/cib/cib2_u4.php + js/labs/cib2-u4.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Figuras en 3D con three.js (motor de Cibernética I), con interruptor 2D | 3D (G41).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "G41, verificación 135: motor C3D (three.js r188); abre en 3D y conserva el interruptor 2D | 3D."
      }
     },
     {
@@ -11111,12 +11235,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-25",
+      "nota": "Sin figuras SVG ni lienzos (G41): sus arreglos, tablas y código son HTML."
      }
     }
    ],
@@ -11253,12 +11377,12 @@
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "n/a",
       "figuras": 0,
       "pequenas": 0,
       "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Sin figuras grandes al cargar: revisar a mano si sus figuras aparecen al interactuar (laboratorios, pestañas)."
+      "revisado": "2026-12-25",
+      "nota": "Sin figuras SVG ni lienzos (G41): sus arreglos, tablas y código son HTML."
      }
     }
    ],
@@ -14607,6 +14731,21 @@
      "Datos encimados de 1.4 se apilaban en columnas: ahora quedan sobre el tablero.",
      "En celular, «Ampliar» tapaba el botón 3D de las miniaturas."
     ]
+   },
+   {
+    "n": 135,
+    "titulo": "Figuras de Cibernética II en 3D con three.js",
+    "alcance": "18 temáticas de materias/cib2, js/3d/c3d-cib2.js, js/3d/c3d.js, js/labs/motor-cib.js, js/labs/cib2-u4.js y tools/cib/plantilla.php (G41)",
+    "regla": "Solicitud del autor (2026-12-25): «aplica Three.js en las páginas de Cibernética II de CCH-Programas donde se requiera, con el mismo motor 3D que usaste en Cibernética I».",
+    "como": "Chrome sin pantalla con Playwright a 390, 768 y 1280 px; puntero y clic reales sobre el lienzo 3D; comparación del número de piezas en Cib I con el motor anterior; capturas revisadas a 390 y 1280 px.",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-25).",
+    "resultado": "22 figuras en 18 páginas abren en 3D a 390, 768 y 1280 px: 0 errores y 0 desbordes. Globos UML sobre el 3D: 1.2, 1.3 y 2.2 a 390 y 1280 px, todas las partes probadas muestran su propia explicación. Panel de clics de 4.2: la coordenada en 3D difiere 2 px o menos de la señalada. 14 métodos y componentes de 4.1 y 4.4 dibujados; los pasos de los ejemplos cambian el modelo. Cib I (13 páginas con figuras) sin cambios frente al motor anterior.",
+    "correcciones": [
+     "Con giro inicial, los renglones de las cajas UML se encimaban: los diagramas con texto empiezan de frente.",
+     "Los globos UML salían donde está la figura 2D: ahora siguen a la pieza 3D (CIB.umlPos).",
+     "El motor omitía el HTML dentro del SVG (foreignObject): los componentes de Swing de 4.4 tienen pieza propia."
+    ]
    }
   ]
  },
@@ -15046,6 +15185,10 @@
   {
    "fecha": "2026-12-25",
    "descripcion": "Infografía de Est I 1.2 «Representación tabular»: los intervalos de clase estaban al revés; ahora [L_i, L_s) y la última clase [L_i, L_s], como en la página (spec/est1.json y est1.html)."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "G41: las 22 figuras de 18 temáticas de Cibernética II abren en 3D con three.js (motor de Cib I) y conservan el interruptor 2D | 3D."
   }
  ]
 }

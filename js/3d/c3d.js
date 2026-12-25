@@ -26,6 +26,7 @@
    · G34: en Cibernética I (body data-codigo «CIB1-…», o cualquier página con <body data-c3d="3d">) las figuras
      abren en 3D y sin el interruptor; la figura 2D sigue debajo como fuente, para el lector de pantalla, al
      imprimir y como respaldo si no hay WebGL o no se descarga three.js (entonces vuelve el interruptor).
+   · G41: <body data-c3d="abre"> (Cibernética II) abre las figuras en 3D y conserva el interruptor «2D | 3D».
    · Los lienzos animados (canvas 2D) no tienen formas que leer: cada uno
      registra su escena propia con C3D.lienzo(selector, def) (por ejemplo
      js/3d/c3d-circuitos.js) y la vista la anima con el mismo estado que usa
@@ -406,7 +407,7 @@
     s.alinea();
     /* el laboratorio volvió a dibujar la figura (otro SVG en el mismo lugar): conserva el modo que se eligió */
     /* G38: <svg data-c3d-modo="3d"> abre en 3D aunque la página sea 2D, salvo que se haya elegido 2D (botón, memoria o ?vista=2d) */
-    var pide3d = svg.getAttribute && svg.getAttribute('data-c3d-modo') === '3d' && VISTA !== '2d' && !(slot && slot.__c3dModo === '2d') && !(s.clave && memo[s.clave] === '2d');
+    var pide3d = ((svg.getAttribute && svg.getAttribute('data-c3d-modo') === '3d') || document.body.getAttribute('data-c3d') === 'abre') && VISTA !== '2d' && !(slot && slot.__c3dModo === '2d') && !(s.clave && memo[s.clave] === '2d');
     if (s.solo || AUTO || pide3d || (slot && slot.__c3dModo === '3d') || (s.clave && memo[s.clave] === '3d')) setTimeout(function () { s.modo('3d'); }, 30);
   }
   var V = Vista.prototype;
@@ -745,7 +746,7 @@
   V.hojas = function (nodo, op, clip, X) {
     for (var el = nodo.firstElementChild; el; el = el.nextElementSibling) {
       var tag = el.localName;
-      if (OMITE[tag] || (el.classList && el.classList.contains('tt-hit')) || el.getAttribute('data-c3d') === 'no') continue;
+      if ((OMITE[tag] && !(tag === 'foreignObject' && this.piezaDe(el))) || (el.classList && el.classList.contains('tt-hit')) || el.getAttribute('data-c3d') === 'no') continue;
       var cs = getComputedStyle(el); if (cs.display === 'none') continue;
       var o = op * num(cs.opacity, 1); if (!(o > 0.02)) continue;
       var cl = clipDe(el, cs, X.inv, clip);

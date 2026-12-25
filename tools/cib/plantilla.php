@@ -169,6 +169,10 @@ function pagina($p) {
   /* G29 (verificación 131): figuras 2D | 3D con three.js en todo Cibernética I (css/c3d.css + js/3d/c3d.js).
      G34: en Cib I abren solo en 3D (c3d.js lo decide por data-codigo) y js/3d/c3d-cib1.js trae sus piezas propias */
   $c3d = strpos($p['codigo'], 'CIB1') === 0;
+  /* G41: en Cib II solo las temáticas con figuras; abren en 3D con interruptor y sus piezas están en js/3d/c3d-cib2.js */
+  $c3d2 = in_array($p['codigo'], ['CIB2-U1-T01', 'CIB2-U1-T02', 'CIB2-U1-T03', 'CIB2-U1-T04', 'CIB2-U1-T05', 'CIB2-U2-T02', 'CIB2-U2-T04', 'CIB2-U2-T08', 'CIB2-U2-T09',
+    'CIB2-U3-T01', 'CIB2-U3-T03', 'CIB2-U3-T04', 'CIB2-U3-T05', 'CIB2-U4-T01', 'CIB2-U4-T02', 'CIB2-U4-T03', 'CIB2-U4-T04', 'CIB2-U4-T06'], true);
+  $piezas = $c3d2 ? 'c3d-cib2.js' : 'c3d-cib1.js'; $c3d = $c3d || $c3d2;
   foreach ($p['js'] as $j) $scripts .= "  <script src=\"{$base}js/labs/$j\"></script>\n";
   $cuerpo = preg_replace_callback('~<pre class="mini-pre">(.*?)</pre>~s', function ($m) { return '<pre class="mini-pre">' . str_replace(['\\n', '\\t'], ["\n", "\t"], $m[1]) . '</pre>'; }, $p['cuerpo']);
   $idx = indice_codigo();
@@ -184,7 +188,7 @@ function pagina($p) {
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="' . $base . 'css/main.css" rel="stylesheet">
 ' . ($c3d ? '  <link href="' . $base . 'css/c3d.css" rel="stylesheet">' . "\n" : '') . '</head>
-<body data-base="' . $base . '" data-codigo="' . $p['codigo'] . '">
+<body data-base="' . $base . '" data-codigo="' . $p['codigo'] . '"' . ($c3d2 ? ' data-c3d="abre"' : '') . '>
   <div id="site-header"></div>
   <main id="contenido">
     <header class="tema-hero" data-barras>
@@ -217,7 +221,7 @@ function pagina($p) {
   <script src="' . $base . 'js/controllers/app.js"></script>
   <script src="' . $base . 'js/labs/motor-mat.js"></script>
   <script src="' . $base . 'js/labs/motor-cib.js"></script>
-' . $scripts . ($c3d ? '  <script src="' . $base . 'js/3d/c3d.js"></script>' . "\n" . '  <script src="' . $base . 'js/3d/c3d-cib1.js"></script>' . "\n" : '') . '</body>
+' . $scripts . ($c3d ? '  <script src="' . $base . 'js/3d/c3d.js"></script>' . "\n" . '  <script src="' . $base . 'js/3d/' . $piezas . '"></script>' . "\n" : '') . '</body>
 </html>
 ';
   file_put_contents(RAIZ . '/' . $archivo, $html);

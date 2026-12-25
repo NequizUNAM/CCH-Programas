@@ -67,7 +67,7 @@
         return '<path d="' + (rel ? 'M' + cx + ' ' + cy + ' L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ' A' + rx + ' ' + ry + ' 0 ' + lg + ' ' + sw + ' ' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + (rel ? ' Z' : '') + '"' + (rel ? '' : ' fill="none"') + '/>';
       }
       function dibujar(k, v, vista) {
-        var c = HEX[v.color], o = '<svg class="gx-svg" viewBox="-34 -26 446 300" role="img" aria-label="Panel de 400 × 260 píxeles con la figura de ' + k + '"><defs><pattern id="gx-rej" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E2E8F0" stroke-width="1"/></pattern><marker id="gx-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker></defs>';
+        var c = HEX[v.color], o = '<svg class="gx-svg" data-c3d-el="60" data-c3d-az="-8" viewBox="-34 -26 446 300" role="img" aria-label="Panel de 400 × 260 píxeles con la figura de ' + k + '"><defs><pattern id="gx-rej" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#E2E8F0" stroke-width="1"/></pattern><marker id="gx-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker></defs>';
         o += '<rect x="0" y="0" width="400" height="260" fill="#fff" stroke="#94A3B8"/><rect x="0" y="0" width="400" height="260" fill="url(#gx-rej)"/>';
         o += '<line x1="0" y1="-12" x2="80" y2="-12" class="gx-eje" marker-end="url(#gx-fl)"/><text x="86" y="-8" class="gx-et">x</text><line x1="-12" y1="0" x2="-12" y2="70" class="gx-eje" marker-end="url(#gx-fl)"/><text x="-16" y="84" class="gx-et">y</text><text x="-30" y="-14" class="gx-et">(0,0)</text>';
         var G = '', F = '', mk = function (x, y, a, et, abajo) { return '<g class="gx-g" data-a="' + a + '"><circle cx="' + x + '" cy="' + y + '" r="4.5" class="gx-p"/><text x="' + (x + 7) + '" y="' + (abajo ? y + 18 : y - 7) + '" class="gx-et gx-et--p">' + et + '</text></g>'; };
@@ -251,7 +251,7 @@
         return L.join('\n');
       }
       function dibujar(k, v, vista) {
-        var o = '<svg class="gx-svg" viewBox="-34 -26 446 300" role="img" aria-label="Contenedor de 400 × 260 con el componente ' + k + '"><defs><marker id="cp-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker></defs>';
+        var o = '<svg class="gx-svg" data-c3d-el="60" data-c3d-az="-8" viewBox="-34 -26 446 300" role="img" aria-label="Contenedor de 400 × 260 con el componente ' + k + '"><defs><marker id="cp-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#64748b"/></marker></defs>';
         o += '<rect x="0" y="0" width="400" height="260" fill="#EEEEEE" stroke="#8A8A8A"/><line x1="0" y1="-12" x2="80" y2="-12" class="gx-eje" marker-end="url(#cp-fl)"/><text x="86" y="-8" class="gx-et">x</text><line x1="-12" y1="0" x2="-12" y2="70" class="gx-eje" marker-end="url(#cp-fl)"/><text x="-16" y="84" class="gx-et">y</text><text x="-30" y="-14" class="gx-et">(0,0)</text>';
         var st = 'position:absolute;inset:0;box-sizing:border-box;overflow:hidden;font-family:Dialog,\'Segoe UI\',Arial,sans-serif;', h = '';
         if (k === 'JPanel') {
