@@ -1381,6 +1381,12 @@
      "numeracion": "A.2",
      "titulo": "Código ASCII: tabla completa y la palabra secreta (complementario)",
      "archivo": "materias/cib1/anexo-02-codigo-ascii.html"
+    },
+    {
+     "codigo": "CIB1-AX03",
+     "numeracion": "A.3",
+     "titulo": "Componentes de una computadora en 3D: desarmado y mantenimiento (complementario)",
+     "archivo": "materias/cib1/anexo-03-componentes-de-la-computadora.html"
     }
    ]
   },

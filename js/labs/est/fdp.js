@@ -403,6 +403,19 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     );
     const ORDER = ['mon', 'dad', 'rat', 'ber', 'cer', 'maq', 'dro', 'caj', 'san', 'mo4', 'fab', 'doc', 'mnd', 'est', 'jue', 'med1', 'med2', 'tet', 'exa', 'hue', 'def', 'pro', 'com', 'kk', 'gat', 'cr4', 'rp2', 'rp3'];
     EXS.sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id)); EXS.forEach((e, i) => { e.num = i + 1; e.grp = e.cuad ? 'Ejemplos del cuaderno' : (i < 14 ? 'Hoja de ejercicios' : 'Extras'); });
+    /* G38: incisos siempre en renglón aparte. Un <span class="hl hl-q"> o <span class="small text-muted"> que empieza con a) / I)
+       se parte en un renglón por inciso (.inc-i); la nota final «(Cuaderno…)» o «(Aquí…)» va en su propio renglón (.inc-n). */
+    const INC_MK = '(?:<b>)?(?:[a-h]|I{1,3}|IV|VI{0,3})\\)(?:<\\/b>)?\\s', INC_0 = new RegExp('^\\s*' + INC_MK), INC_S = new RegExp('(?<=[.?!:;)]|<\\/b>|<\\/span>)\\s+(?=' + INC_MK + '|\\((?:Cuaderno|Aquí))');
+    function incisos(h) {
+      const t = document.createElement('template'); t.innerHTML = h;
+      t.content.querySelectorAll('span.hl-q, span.small.text-muted').forEach(sp => {
+        if (!INC_0.test(sp.innerHTML)) return;
+        sp.classList.add('inc'); sp.innerHTML = sp.innerHTML.split(INC_S).map(p => `<span class="${/^\((?:Cuaderno|Aquí)/.test(p) ? 'inc-n' : 'inc-i'}">${p}</span>`).join('');
+        const pr = sp.previousSibling; if (pr && pr.nodeName === 'BR') pr.remove();
+      });
+      return t.innerHTML;
+    }
+    EXS.forEach(e => { e.enun = incisos(e.enun); });
     EXS.find(e => e.id === 'dad').grid = { n: 6, rowL: '1.er dado', colL: '2.º dado', t1: 'Un dado tiene 6 caras, así que el experimento tiene $6\\cdot 6=36$ pares $(a,b)$ <b>igualmente probables</b>: $P(a,b)=\\frac{1}{6}\\cdot\\frac{1}{6}=\\frac{1}{36}$. (Con 36 hojas, un árbol sería enorme: se usa una <b>cuadrícula</b>.)', rule: 'X = máx(a, b)', t2: 'Cada color es un valor de X. Toca un color o una celda: las celdas con el mismo máximo forman una <b>escuadra</b> (L) con $2x-1$ celdas.' };
     EXS.forEach(e => { if (!e.br) e.br = (pre, ex) => e.opts(ex || e); });
     const PQ = { mon: [['ge', 4], ['le', 2]], dad: [['le', 3], ['ge', 5]], rat: [['ge', 2], ['le', 1]], ber: [['le', 0], ['ge', 1]], jue: [['ge', 5], ['le', -1]], cer: [['le', 2], ['ge', 2]], med1: [['ge', 2], ['eq', 0]], med2: [['ge', 800], ['le', 500]],
@@ -666,7 +679,8 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     RENDERS.push(exCards, labR);
     /* Selector global de ejemplo para secciones de conceptos */
     ACT.exGo = el => { const k = Math.max(0, Math.min(EXS.length - 1, S.ex + (+el.dataset.v))); el.dataset.v = k; ACT.ex(el); };
-    const exBar = () => `<div class="d-flex flex-wrap gap-2 align-items-center mb-2"><span class="small fw-bold">Ejercicio:</span><button class="btn btn-sm btn-outline-secondary rounded-pill py-0" data-a="exGo" data-v="-1" ${S.ex === 0 ? 'disabled' : ''}><i class="bi bi-chevron-left"></i></button><div class="stchips">${EXS.map((e, i) => `<button class="${S.ex === i ? 'on' : ''}" data-a="ex" data-v="${i}" title="${e.tit}">${e.num}</button>`).join('')}</div><button class="btn btn-sm btn-outline-secondary rounded-pill py-0" data-a="exGo" data-v="1" ${S.ex === EXS.length - 1 ? 'disabled' : ''}><i class="bi bi-chevron-right"></i></button><span class="small"><b>${EXS[S.ex].num}.</b> ${EXS[S.ex].ico} ${EXS[S.ex].tit}</span></div>`;
+    /* G38: la numeración para cambiar de problema aparece una sola vez (arriba, en #ex-cards); las demás secciones solo dicen qué problema resuelven */
+    const exBar = () => { const e = EXS[S.ex]; return `<div class="exref"><span class="exref-n">${e.num}</span><span class="exref-t"><b>Problema ${e.num}.</b> ${e.ico} ${e.tit}</span><a href="#s1" class="exref-a"><i class="bi bi-arrow-up-circle me-1"></i>Cambiar de problema</a></div>`; };
 
 
     /* ===================== Función: dominio, codominio y rango (SVG vectorial) ===================== */
@@ -738,7 +752,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         low = nlSvg();
       } else {
         const o = m.outs[Math.min(FS.sel, m.outs.length - 1)];
-        ctl = `<div class="small mb-1">Problema: <b>${ex.ico} ${ex.tit}</b> (cámbialo en las pestañas de arriba). <i>Toca un resultado de Ω</i> para ver su imagen.</div>${exBar()}`;
+        ctl = `<div class="small mb-1"><i>Toca un resultado de Ω</i> para ver su imagen.</div>${exBar()}`;
         txt = stp(1, GR, 'Dominio = Ω', `El espacio muestral, con <b>${m.outs.length}</b> resultados.`)
           + stp(2, RD, 'Regla de correspondencia', `<b>${ex.rule}</b>`)
           + stp(3, '#7048e8', 'Imagen del resultado elegido', fd(`X(${m.ex.kind === 'grid' ? '(' + o.lab + ')' : o.lab})=${xs_(o.x)}`))
@@ -820,30 +834,50 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         : `Cada símbolo es una etapa, leída de izquierda a derecha${ex.lev ? ' (' + ex.lev.join(' · ') + ')' : ''}${ex.sep ? '; se separan con coma' : ''}.` + (ex.stop ? ' El resultado termina en cuanto acierta (A) o al llegar a 4 lanzamientos.' : '') + (ex.cond ? ' La 2.ª etapa depende de la 1.ª (probabilidad condicional).' : '');
       return { L, o };
     }
+    /* G38 (petición del autor, 2026-12-24): el problema guiado y «Variable aleatoria: una regla que convierte resultados en números»
+       forman una sola sección. Arriba, una sola vez, el selector del problema (#ex-cards); debajo, el enunciado con su ícono (#pg-enun,
+       incisos en renglón aparte); luego un recuadro a dos columnas (#pg-va): a la izquierda la V.A. con su descripción y un ejemplo
+       tomado del problema, a la derecha la FDP que pide el enunciado, que abre en 3D (three.js); después, plegados, el árbol o la
+       cuadrícula (#pg-arbol) y el espacio muestral con el recorrido de X (#va-body). El paso a paso de abajo resuelve el mismo problema. */
     function vaR() {
       if (VA.ex !== S.ex) { VA.ex = S.ex; VA.k = -1; }
       const base = EXS[S.ex], alt = base.id === 'mon' && VA.k >= 0 ? VAS[VA.k] : null;
       const ex = alt ? Object.assign({}, base, { xf: alt.f }) : base, m = alt ? modelOf(ex) : refreshM(), pal = {}; m.xs.forEach((x, i) => pal[x] = COLS[i % 10]);
       const ab = abrev(m), ok = fval(m.sum) === 1 && m.outs.every(o => fval(o.pr) > 0);
       if (!ok) console.error('fdp: la FDP no suma 1', base.id, ftx(m.sum));
+      const LVC = ['', '#2f9e44', '#f08c00', '#e03131'], NV = ['', 'Básico', 'Intermedio', 'Avanzado'];
+      const en = $('#pg-enun');
+      if (en) en.innerHTML = `<div class="va-ej pg-enun" style="--c:${LVC[base.lv]}"><div class="va-ejh"><span class="va-ico" aria-hidden="true">${base.ico}</span><div><div class="va-ejt">${base.num}. ${base.tit}</div><div class="small text-muted">${base.cuad ? 'Ejemplo del cuaderno' : base.grp} · ${NV[base.lv]}</div></div></div><div class="enun mt-2" data-st="3">${base.enun}</div></div>`;
+      const o = m.outs[0], wl = ex.kind === 'grid' ? `(${o.a}, ${o.b})` : o.lab, va = $('#pg-va');
+      if (va) {
+        va.innerHTML = `<div class="pg-va-i"><div class="pg-va-h"><span class="pg-va-ico" aria-hidden="true"><i class="bi bi-123"></i></span><div class="pg-va-t">Variable aleatoria: una regla que convierte resultados en números</div><button type="button" class="btn btn-sm btn-warning rounded-pill fw-bold manb ms-auto" data-man="va"><i class="bi bi-book-half me-1"></i>Manual</button></div>
+          <p class="mb-2">Cada resultado $\\omega$ del experimento se convierte en un número $X(\\omega)$; por eso una V.A. es una función $X:\\Omega\\toℝ$.</p>
+          <div class="va-def mt-0"><span class="va-tag">V.A.</span> ${alt ? alt.d : base.va}<span class="va-rule"><i class="bi bi-arrow-right-circle-fill me-1"></i>Regla: ${alt ? alt.d.replace(/^X = /, '') : base.rule}</span></div>
+          <div class="pg-ej"><b>Ejemplo:</b> el resultado $\\omega$ = <b>${wl}</b> tiene probabilidad ${fi(ftx(o.pr))} y la regla le asigna <b class="xpill" style="background:${pal[o.x]}">X = ${xs_(o.x)}</b>.</div>
+          <p class="small text-muted mb-0 mt-2">Al juntar los ${m.outs.length} resultados según su valor de X quedan ${m.rows.length} valores: esa es la FDP de la derecha.</p></div>
+          <div class="pg-va-f"><div class="small fw-bold mb-1"><i class="bi bi-bar-chart-fill me-1"></i>Lo que busca el enunciado: la FDP de X</div><div id="pg-fdp">${stemChart(m).replace('<svg ', '<svg data-c3d-modo="3d" ')}</div><div class="small text-muted pg-sum">${m.rows.length <= 4 ? `$\\sum p(x)=${m.rows.map(r => ftx(r.p)).join('+')}=${ftx(m.sum)}$` : `$\\sum p(x)=${ftx(m.sum)}$ (${m.rows.length} valores; la suma completa está en «Espacio muestral y recorrido de X»)`} ${ok ? '✓' : '✗'}</div></div>`;
+        math(va);
+      }
+      const ad = $('#pg-arbol-d'), ar = $('#pg-arbol');
+      if (ar) {
+        const sin = ex.L === 1 && ex.cuad; ad.hidden = !!sin;
+        const t = $('#pg-arbol-t'); if (t) t.textContent = ex.kind === 'grid' ? 'Cuadrícula de resultados (espacio muestral)' : 'Diagrama de árbol';
+        ar.innerHTML = sin ? '' : ex.kind === 'grid' ? gridHTML(m, NS[1](m)) : `<div class="tree-wrap">${treeSvg(m, (ex.L || 1) + 1)}</div>`;
+        math(ar);
+      }
       $('#va-tabs').innerHTML = base.id === 'mon' ? `<span class="small fw-bold me-1 align-self-center">Mismo experimento, otra regla:</span><button class="${VA.k < 0 ? 'on' : ''}" style="--c:${CX}" data-a="vaTab" data-v="-1">Regla del ejercicio (ganancia)</button>` + VAS.map((t, i) => `<button class="${VA.k === i ? 'on' : ''}" style="--c:${CX}" data-a="vaTab" data-v="${i}">${t.t}</button>`).join('') : '';
       const tall = m.outs.length > 10 ? ' tall' : '';
-      $('#va-body').innerHTML = `${exBar()}
-        <div class="va-ej" style="--c:${['', '#2f9e44', '#f08c00', '#e03131'][base.lv]}"><div class="va-ejh"><span class="va-ico" aria-hidden="true">${base.ico}</span><div><div class="va-ejt">${base.cuad ? 'Ejemplo del cuaderno' : `${base.grp === 'Extras' ? 'Ejercicio extra' : 'Ejercicio'} ${base.num}${base.grp === 'Extras' ? '' : ' de la hoja'}`} · ${base.tit}</div><div class="small text-muted">${base.grp} · ${['', 'Básico', 'Intermedio', 'Avanzado'][base.lv]}</div></div>
-          <button type="button" class="btn btn-sm btn-dark rounded-pill ms-auto" data-a="vaLab"><i class="bi bi-list-ol me-1"></i>Ver su paso a paso</button></div>
-          <div class="enun mt-2" data-st="3">${base.enun}</div></div>
-        <div class="va-def"><span class="va-tag">V.A.</span> ${alt ? alt.d : base.va}<span class="va-rule"><i class="bi bi-arrow-right-circle-fill me-1"></i>Regla: ${alt ? alt.d.replace(/^X = /, '') : base.rule}</span></div>
-        <div class="row g-3 mt-1"><div class="col-lg-5">
+      $('#va-body').innerHTML = `<div class="row g-3"><div class="col-lg-5">
           <div class="va-ab"><div class="small fw-bold mb-1"><i class="bi bi-alphabet me-1"></i>Abreviaturas de la tabla</div><div class="va-abl">${ab.L.map(a => `<span style="--c:${a[2] || '#64748b'}"><b>${a[0]}</b> = ${a[1]}</span>`).join('')}</div>${ab.o ? `<div class="small text-muted mt-1">${ab.o}</div>` : ''}</div>
           <div class="omega${tall}"><table class="ntb ot"><tr><th>ω</th><th>P(ω)</th><th></th><th>X(ω)</th></tr>${m.outs.map((o, i) => `<tr style="--i:${i}"><td><b>${ex.kind === 'grid' ? `(${o.a}, ${o.b})` : o.lab}</b></td><td>${fi(ftx(o.pr))}</td><td class="arr">→</td><td><b class="xpill" style="background:${pal[o.x]}">${xs_(o.x)}</b></td></tr>`).join('')}</table></div>
           <div class="leg"><b>Donde:</b> <span>ω = un resultado del experimento</span><span>P(ω) = su probabilidad${ex.kind === 'grid' ? '' : ' (producto de las ramas del árbol)'}</span><span>X(ω) = el número que la regla le asigna</span></div></div>
-        <div class="col-lg-7"><div class="small fw-bold mb-1">FDP: se agrupan los resultados con el mismo valor de X</div><div class="table-responsive"><table class="ntb ft mb-2"><tr><th>x</th>${m.rows.map(r => `<th><span class="xpill" style="background:${pal[r.x]}">${xs_(r.x)}</span></th>`).join('')}</tr><tr><th>n.º de ω</th>${m.rows.map(r => `<td>${r.n}</td>`).join('')}</tr><tr><th>p(x)</th>${m.rows.map(r => `<td data-x="${r.x}" data-p="${r.p.n}/${r.p.d}">${fi(ftx(r.p))}</td>`).join('')}</tr></table></div>${stemChart(m)}
+        <div class="col-lg-7"><div class="small fw-bold mb-1">Recorrido de X: se agrupan los resultados con el mismo valor</div><div class="table-responsive"><table class="ntb ft mb-2"><tr><th>x</th>${m.rows.map(r => `<th><span class="xpill" style="background:${pal[r.x]}">${xs_(r.x)}</span></th>`).join('')}</tr><tr><th>n.º de ω</th>${m.rows.map(r => `<td>${r.n}</td>`).join('')}</tr><tr><th>p(x)</th>${m.rows.map(r => `<td data-x="${r.x}" data-p="${r.p.n}/${r.p.d}">${fi(ftx(r.p))}</td>`).join('')}</tr></table></div>
+          <div class="small mb-2"><b>Recorrido:</b> $R_X=\\{${m.xs.map(xs_).join(',\\ ')}\\}$</div>
           <div class="tip-box ${ok ? 's-ok' : 's-res'} mt-2"><b><i class="bi ${ok ? 'bi-check-circle-fill' : 'bi-x-circle-fill'} me-1"></i>Comprobación:</b> n(Ω) = ${m.outs.length} resultados<div class="va-sum">$\\sum p(x) = ${m.rows.map(r => ftx(r.p)).join(' + ')} = ${ftx(m.sum)}$ ${ok ? '✓' : '✗'}</div>$E(X)=${ftx(m.E)}$ · σ ≈ ${dec(m.sd, DEC)}</div>
           <div class="leg"><b>Donde:</b> <span>x = valor posible de X</span><span>n.º de ω = cuántos resultados dan ese valor</span><span>p(x) = P(X = x), la suma de sus P(ω)</span></div></div></div>`;
       math($('#va-body'));
     }
     ACT.vaTab = el => { VA.k = +el.dataset.v; vaR(); };
-    ACT.vaLab = () => ACT.ex({ dataset: { v: S.ex, scroll: '1' } });
     RENDERS.push(vaR);
 
     /* ===================== 3. Condiciones de una FDP ===================== */

@@ -237,7 +237,7 @@
     const U = [['est1', 'Estadística y Probabilidad I', C_D, 'Principalmente descriptiva', [['u1', 'Análisis de información estadística para una variable', 'Descriptiva', C_D], ['u2', 'Datos Bivariados', 'Descriptiva', C_D], ['u3', 'Azar y probabilidad', 'Probabilidad: base para inferir', C_P]]],
       ['est2', 'Estadística y Probabilidad II', C_I, 'Principalmente inferencial', [['u1', 'Modelos de probabilidad y sus aplicaciones', 'Probabilidad', C_P], ['u2', 'Distribuciones Muestrales', 'Puente a la inferencia', C_P], ['u3', 'Inferencia Estadística', 'Inferencial', C_I]]]];
     $('#rm-mapa').innerHTML = `<div class="col-12"><div class="rm-flow"><span style="--c:${C_D}"><i class="bi bi-clipboard-data me-1"></i>Describir los datos</span><i class="bi bi-arrow-right"></i><span style="--c:${C_P}"><i class="bi bi-dice-5 me-1"></i>Modelar el azar</span><i class="bi bi-arrow-right"></i><span style="--c:${C_I}"><i class="bi bi-arrow-return-left me-1"></i>Inferir sobre la población</span></div></div>`
-      + U.map(a => `<div class="col-md-6"><div class="rm-asig" style="--c:${a[2]}"><div class="rm-ah"><b>${a[1]}</b><span>${a[3]}</span></div>${a[4].map((u, i) => `<a class="rm-u" href="${a[0] === 'est1' ? '' : '../est2/'}index.html#${u[0]}" style="--u:${u[3]}"><span class="rm-un">${i + 1}</span><span class="flex-grow-1">${u[1]}</span><span class="rm-ut">${u[2]}</span></a>`).join('')}</div></div>`).join('');
+      + U.map(a => `<div class="col-md-6"><div class="rm-asig" style="--c:${a[2]}"><div class="rm-ah"><b>${a[1]}</b><span>${a[3]}</span></div>${a[4].map((u, i) => `<div class="rm-u" style="--u:${u[3]}"><span class="rm-un">${i + 1}</span><span class="flex-grow-1">${u[1]}</span><span class="rm-ut">${u[2]}</span></div>`).join('')}</div></div>`).join('');
   }
   const RQ = [['El promedio de calificaciones de los 45 alumnos del grupo 101 fue 7.8.', 'd', 'Resume los datos de todo el grupo; no se generaliza a nadie más.'],
     ['Con una muestra aleatoria de 400 alumnos se estima que entre 52 % y 58 % de los alumnos del plantel usa transporte público.', 'i', 'De una muestra se concluye sobre la población, con un intervalo.'],
@@ -327,7 +327,7 @@
     $('#gl-grid').innerHTML = L.length ? L.map(t => { const c = GC[t[1]], ex = EXF[t[5]] ? EXF[t[5]]() : t[5];
       return `<div class="col-md-6 col-xl-4"><article class="gl-card" id="gl-${t[0]}" style="--c:${c[1]}"><div class="gl-top"><div class="min-w-0"><span class="gl-cat">${c[0]}</span><h3>${hl(t[2])}</h3></div><div class="gl-img">${mini(t[6])}</div></div>`
         + `<div class="gl-def">${t[3]}</div>${t[4] ? `<div class="gl-f">${fd(t[4])}</div>` : ''}${ex ? `<div class="gl-ex"><b>Ejemplo:</b> ${ex}</div>` : ''}`
-        + `${t[7] ? `<a class="gl-ln" href="${t[7][0]}">${t[7][1]} <i class="bi bi-arrow-right-short"></i></a>` : ''}</article></div>`; }).join('')
+        + `${t[7] && t[7][0][0] === '#' ? `<a class="gl-ln" href="${t[7][0]}">${t[7][1]} <i class="bi bi-arrow-right-short"></i></a>` : ''}</article></div>`; }).join('')
       : '<div class="col-12"><div class="tbox text-muted">Ningún término coincide con la búsqueda.</div></div>';
   }
   INP.glQ = el => { GS.q = el.value; glR(); };

@@ -170,3 +170,9 @@
     .man-sec h6 { font-weight:800; color:var(--ct, var(--c,#1c7ed6)); text-transform:uppercase; font-size:.78rem; letter-spacing:.05em; margin-bottom:.3rem; }
     .man-sec.thm { background:#fff9db; } .man-sec .cx.d { text-align:left; }
     #man-tabs .nav-link { font-size:.85rem; padding:.35rem .8rem; }
+
+/* G33: con el interruptor 2D | 3D (js/3d/c3d.js) el lienzo de Chart.js queda dentro de .c3d: la caja crece con el interruptor
+   y los controles 3D, y la altura de la gráfica pasa al lienzo interno (Chart.js toma la medida de su contenedor). */
+.chart-box:has(> .c3d) { height:auto; }
+.chart-box > .c3d > .c3d__lienzo { height:420px; box-sizing:content-box; }
+@media (max-width:575.98px) { .chart-box > .c3d > .c3d__lienzo { height:360px; } }

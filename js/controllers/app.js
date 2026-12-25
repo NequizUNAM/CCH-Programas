@@ -159,3 +159,17 @@
     if (window.MutationObserver) new MutationObserver(function () { if (!actual) programar(); }).observe(document.body, { childList: true, subtree: true });
   });
 })();
+
+/* IMPRESIÓN (G27, 2026-12-25): al imprimir se abren los <details> cerrados para que salga todo su contenido;
+   al terminar se vuelven a cerrar solo los que se abrieron aquí. Los demás ajustes están en @media print de main.css. */
+(function () {
+  'use strict';
+  var abiertos = [];
+  window.addEventListener('beforeprint', function () {
+    abiertos = [].filter.call(document.querySelectorAll('details:not([open])'), function (d) { d.open = true; return true; });
+  });
+  window.addEventListener('afterprint', function () {
+    abiertos.forEach(function (d) { d.open = false; });
+    abiertos = [];
+  });
+})();

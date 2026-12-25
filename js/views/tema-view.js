@@ -21,6 +21,22 @@
       var u = null, t = null;
       asig.unidades.forEach(function (x) { x.temas.forEach(function (y) { if (y.codigo === codigo) { u = x; t = y; } }); });
       if (!t) return null;
+      /* G24 (hallazgo V-129): temática aún sin construir (cuerpo vacío). Se muestran el título, los aprendizajes y la temática
+         literales del Programa de Estudio 2024 (del JSON de la asignatura) y el aviso «Página en preparación». Las páginas
+         construidas no cambian: solo actúa si <main id="contenido"> no tiene ningún elemento. */
+      var main = document.getElementById('contenido');
+      if (main && !main.children.length) {
+        var nums = t.aprendizajes.map(function (a) { return a.numero; });
+        main.innerHTML = '<header class="tema-hero"><div class="contenedor"><h1 class="tema-hero__unidad" data-unidad-titulo></h1><p class="tema-hero__tema" data-tema-titulo></p>' +
+          '<div class="tema-hero__acciones"><button type="button" class="btn-carta" data-bs-toggle="modal" data-bs-target="#modal-carta">Carta descriptiva</button><span class="tema-hero__horas" data-unidad-horas></span></div></div></header>' +
+          '<div class="contenedor pagina en-prep">' +
+          '<div class="en-prep__aviso" role="status"><span class="en-prep__ico" aria-hidden="true">🛠️</span><div><h2 class="en-prep__t">Página en preparación</h2>' +
+          '<p class="mb-0">El contenido de esta temática se está construyendo con investigación documentada. Mientras tanto, aquí están los aprendizajes y la temática del Programa de Estudio 2024.</p></div></div>' +
+          (nums.length ? '<h2 class="en-prep__h">Aprendizajes</h2>' + nums.map(function (n) { return '<div class="aprendizaje" data-aprendizaje="' + n + '"></div>'; }).join('') : '') +
+          '<h2 class="en-prep__h">Temática</h2><p class="literal en-prep__lit">' + Util.esc(t.tematicaLiteral || (t.numeracion + ' ' + t.titulo)) + '</p>' +
+          '<p class="en-prep__pie"><a class="en-prep__volver" href="index.html">← Volver a ' + Util.esc(asig.nombre) + '</a></p></div>';
+        document.body.classList.add('pagina-en-prep');
+      }
       var set = function (sel, txt) { document.querySelectorAll(sel).forEach(function (el) { el.textContent = txt; }); };
       set('[data-unidad-titulo]', 'Unidad ' + u.numero + '. ' + u.titulo);
       set('[data-unidad-horas]', u.horas);

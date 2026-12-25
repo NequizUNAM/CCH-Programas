@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-24",
+ "actualizado": "2026-12-25",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -20,9 +20,9 @@
  },
  "resumen": {
   "paginas": {
-   "total": 264,
-   "hecho": 241,
-   "pendiente": 23
+   "total": 265,
+   "hecho": 243,
+   "pendiente": 22
   },
   "por_asignatura": {
    "mat1": {
@@ -44,7 +44,7 @@
     "hecho": 13
    },
    "cib1": {
-    "hecho": 37
+    "hecho": 38
    },
    "cib2": {
     "hecho": 29
@@ -53,8 +53,8 @@
     "hecho": 12
    },
    "fil2": {
-    "hecho": 6,
-    "pendiente": 7
+    "hecho": 7,
+    "pendiente": 6
    },
    "tsf1": {
     "hecho": 1,
@@ -66,15 +66,15 @@
    }
   },
   "tareas": {
-   "total": 43,
+   "total": 51,
    "en-progreso": 3,
-   "hecho": 31,
-   "pendiente": 9
+   "hecho": 41,
+   "pendiente": 7
   },
   "verificaciones": {
-   "total": 132,
+   "total": 133,
    "en-progreso": 1,
-   "hecho": 125,
+   "hecho": 126,
    "pendiente": 6
   },
   "infografias": {
@@ -82,17 +82,17 @@
    "hecho": 199
   },
   "fig3d": {
-   "paginas": 251,
-   "figuras": 791,
-   "con3d": 111,
+   "paginas": 252,
+   "figuras": 795,
+   "con3d": 132,
    "por_estado": {
-    "hecho": 43,
+    "hecho": 50,
     "n/a": 11,
-    "pendiente": 197
+    "pendiente": 191
    }
   },
   "por_revisar": [],
-  "bitacora": 81
+  "bitacora": 91
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -417,7 +417,7 @@
     "css/fil/fil.css",
     "js/labs/fil/"
    ],
-   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6."
+   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2."
   },
   {
    "id": "G21",
@@ -467,9 +467,9 @@
     "fecha": "2026-12-24",
     "total": {
      "paginas": 251,
-     "paginas_hechas": 43,
-     "figuras": 791,
-     "con3d": 111,
+     "paginas_hechas": 45,
+     "figuras": 792,
+     "con3d": 117,
      "pequenas": 327
     },
     "por_asignatura": {
@@ -503,9 +503,9 @@
      },
      "est1": {
       "paginas": 13,
-      "paginas_hechas": 1,
+      "paginas_hechas": 2,
       "figuras": 75,
-      "con3d": 9,
+      "con3d": 14,
       "pequenas": 27
      },
      "est2": {
@@ -538,9 +538,9 @@
      },
      "fil2": {
       "paginas": 12,
-      "paginas_hechas": 5,
-      "figuras": 9,
-      "con3d": 9,
+      "paginas_hechas": 6,
+      "figuras": 10,
+      "con3d": 10,
       "pequenas": 0
      },
      "tsf1": {
@@ -593,8 +593,8 @@
    "id": "G24",
    "grupo": "construccion",
    "titulo": "Páginas vacías: aviso «En preparación» mientras se construyen (24 páginas de FIL2, TSF I y TSF II)",
-   "estado": "pendiente",
-   "fecha": null,
+   "estado": "hecho",
+   "fecha": "2026-12-24",
    "archivos": [
     "tools/paginas_fil.php",
     "js/views/tema-view.js",
@@ -602,7 +602,7 @@
     "materias/tsf1/",
     "materias/tsf2/"
    ],
-   "notas": "Hallazgo V-129: las 24 páginas sin construir (FIL2 1.5, 1.6 y 2.1 a 2.6; TSF I y TSF II, 8 cada una) están publicadas con el contenido vacío: quien las abre solo ve el encabezado y el pie (sin h1). Propuesta: mostrar al menos el título, los aprendizajes del programa 2024 (ya están en data/asignaturas/*.json) y un aviso «Página en preparación» hasta que G20 las termine. No toca las 227 páginas construidas."
+   "notas": "Hallazgo V-129: las 24 páginas sin construir (FIL2 1.5, 1.6 y 2.1 a 2.6; TSF I y TSF II, 8 cada una) están publicadas con el contenido vacío: quien las abre solo ve el encabezado y el pie (sin h1). Propuesta: mostrar al menos el título, los aprendizajes del programa 2024 (ya están en data/asignaturas/*.json) y un aviso «Página en preparación» hasta que G20 las termine. No toca las 227 páginas construidas. Hecho (2026-12-24). js/views/tema-view.js: si <main id=\"contenido\"> de una temática no tiene ningún elemento (página aún sin construir), se arma el hero del sitio con la unidad, la temática, las horas y el botón «Carta descriptiva», un aviso «Página en preparación» (role=status), los aprendizajes y la temática literales del Programa de Estudio 2024 (tomados de data/asignaturas/*.json, sin texto inventado) y el enlace de regreso a la asignatura; estilos .en-prep en css/main.css. No toca las páginas construidas ni los generadores. Verificación en tiempo real de las 22 páginas pendientes (FIL2 2.1 a 2.6; TSF I y TSF II, 8 cada una) a 390 y 1280 px: h1 con la unidad, temática correcta, aviso visible, 2 aprendizajes con texto en cada una, temática literal, modal de la carta presente, 0 desbordes y 0 controles de menos de 44 px; FIL2 1.6 (construida) y el índice de TSF I sin aviso. Cuando G20 construya una página, el aviso desaparece solo."
   },
   {
    "id": "G25",
@@ -641,14 +641,14 @@
    "id": "G27",
    "grupo": "construccion",
    "titulo": "Sitio: página 404, ícono, descripción y estilos de impresión",
-   "estado": "pendiente",
-   "fecha": null,
+   "estado": "hecho",
+   "fecha": "2026-12-25",
    "archivos": [
     "404.html",
     "css/main.css",
     "js/views/header.js"
    ],
-   "notas": "Hallazgos V-129: no hay 404.html (GitHub Pages muestra su página genérica, sin el menú del sitio); solo el anexo de Swing tiene ícono (rel=icon) y no hay favicon.ico; solo el portal tiene meta description, así que las vistas previas de los enlaces no llevan descripción; ninguna hoja tiene @media print. Propuesta: 404.html con el encabezado del sitio y enlaces a las 12 asignaturas; ícono del sitio (con el escudo cuando G09 tenga los archivos); meta description tomada del catálogo; estilos de impresión que oculten la navegación y los botones y abran lo plegado."
+   "notas": "Hallazgos V-129: no hay 404.html (GitHub Pages muestra su página genérica, sin el menú del sitio); solo el anexo de Swing tiene ícono (rel=icon) y no hay favicon.ico; solo el portal tiene meta description, así que las vistas previas de los enlaces no llevan descripción; ninguna hoja tiene @media print. Propuesta: 404.html con el encabezado del sitio y enlaces a las 12 asignaturas; ícono del sitio (con el escudo cuando G09 tenga los archivos); meta description tomada del catálogo; estilos de impresión que oculten la navegación y los botones y abran lo plegado. Hecho (2026-12-25). (1) 404.html en la raíz: un script fija <base> en /CCH-Programas/ (o / fuera de esa carpeta) antes de los estilos, porque GitHub Pages la sirve a cualquier profundidad; header y footer compartidos, ruta pedida, «Ir al inicio», «Volver a la página anterior» (se oculta sin historial) y lista de las 12 asignaturas por área solo con la sesión abierta (con el candado cerrado se invita a escribir la contraseña en el inicio, igual que el menú); noindex; estilos .e404 en css/main.css. (2) Ícono: assets/icono.svg (birrete mortarboard-fill de Bootstrap Icons 1.11.3, MIT, el del logo del portal; oro y azul UNAM) y assets/icono-512.png (apple-touch-icon, captura de Chrome; PHP no tiene GD). El escudo queda para G09. favicon.ico no sirve en un sitio de proyecto (el navegador lo pide en la raíz del dominio). (3) meta description en 273 páginas (index conserva la suya), armada solo con data/catalogo.json; la escribe tools/meta_paginas.php, idempotente, que también pone los íconos (el anexo de Swing conserva los suyos de app) y respeta CRLF/LF; hay que correrlo después de cualquier generador (README §6). (4) @media print al final de css/main.css: oculta header, migas, pie, sec-nav, barra #ctl y ruta de Estadística, pestañas y botones (no las opciones de respuesta est-opt, fil-pi__op, chipx); abre colapsos, pestañas, plegables .leccion__body e .intenta__cuerpo; anula las apariciones .revela; conserva colores (print-color-adjust) y añade la URL de las ligas externas. app.js abre los <details> en beforeprint y cierra en afterprint solo los que abrió. Verificación (router de prueba que emula GitHub Pages): 404 con y sin prefijo y a 3 niveles, estilos, header, footer e ícono cargan, candado cerrado y abierto, 12 ligas 200, 0 desborde y 0 controles chicos a 390 px; impresión emulada (reglas @media print aplicadas + beforeprint) en Est II 1.1, Cib I 1.2, Cib II 1.1, Mat I 1.1 y TSF I 1.1: sin navegación ni botones, details 1→6 y de vuelta a 1, pestañas 3/3, opciones 33/33 y 49/49, solo quedan ocultas las respuestas no abiertas; en pantalla sin cambios. Archivos de prueba sueltos de la raíz movidos a temporal/ (excluida en .gitignore)."
   },
   {
    "id": "G28",
@@ -710,6 +710,104 @@
     "css/main.css"
    ],
    "notas": "Hallazgo de V-130 (2026-12-24). Queda para decisión del autor porque cambia cómo se usan las figuras en el celular. (1) En 9 páginas de Cib II (1.1, 1.2, 1.3, 1.5, 2.2, 2.9, 3.1, 3.4 y 4.3), cada renglón de un diagrama UML (nombre de la clase, atributos y métodos: text.uml-nom y text.uml-txt con tabindex=0) se toca para ver su explicación. A 390 px esos renglones miden de 4 a 17 px de alto (109 en total) y están pegados, así que un área invisible no alcanza los 44 px. Opciones: (a) en celular, bajo cada diagrama, la lista de sus miembros como botones de 44 px que abren la misma explicación; (b) en celular, tocar una clase abre una ficha con sus miembros; (c) dejarlo a la vista ampliada (botón Ampliar), donde los renglones se ven más grandes. (2) .mx-fig lleva touch-action: none en todas las figuras de Matemáticas para que los puntos se puedan arrastrar. Eso impide desplazar la página cuando el dedo empieza sobre una figura que solo se toca o solo se mira. Propuesta: touch-action: none solo en las figuras con puntos arrastrables (role=slider) y manipulation en las demás. En V-130 ya se aplicó en el muro de fracciones (Mat I 1.3) y en el diagrama sagital (Mat IV 1.1)."
+  },
+  {
+   "id": "G31",
+   "grupo": "contenido",
+   "titulo": "Est I 1.1 «Nociones básicas»: quitar los enlaces a otras páginas para que el alumnado no se adelante",
+   "estado": "hecho",
+   "fecha": "2026-12-24",
+   "archivos": [
+    "js/labs/est1-u1-t01.js",
+    "materias/est1/u1-01-nociones-basicas.html"
+   ],
+   "notas": "Petición del autor (2026-12-24): «quita los enlaces a otras páginas para evitar que el alumnado se adelante a los temas que se están viendo». Hecho: glosario y mapa de ruta sin enlaces a otros temas. Se conservan la barra superior y las migas de pan del sitio (navegación general); si se quieren quitar también, es un cambio de js/views/header.js que afecta a todas las páginas."
+  },
+  {
+   "id": "G32",
+   "grupo": "contenido",
+   "titulo": "Est I 1.2 «Representación tabular»: unir las secciones 2 (tabla para datos no agrupados) y 3 (límites y número de clases) con la hoja de datos",
+   "estado": "hecho",
+   "fecha": "2026-12-24",
+   "archivos": [
+    "js/labs/est1-u1-t02.js",
+    "materias/est1/u1-02-representacion-tabular.html"
+   ],
+   "notas": "Petición del autor (2026-12-24): unificar las secciones 2 y 3; que convivan los ejercicios de calificaciones y los de la hoja de datos; al unificar, precargar por defecto los datos de la hoja (ya delimitados por coma); exportar la hoja de datos a PDF (solo los datos, sin agregar más); según la agrupación por límites reales, resaltar con color en la hoja los datos de cada clase (fila del límite). Hecho (2026-12-24): sección unificada «Datos y tabla de frecuencias», «Calf.» por defecto, resaltado por clase con <mark> (corrección al autor: un cuadro de texto no puede colorear partes de su contenido, por eso el color va en una capa de spans detrás del texto), PDF de los datos y de toda la hoja. Detalle y verificación en el registro de EST1-U1-T02."
+  },
+  {
+   "id": "G33",
+   "grupo": "construccion",
+   "titulo": "Est I 1.3 «Representación gráfica»: elementos 3D con three.js construidos desde cero",
+   "estado": "hecho",
+   "fecha": "2026-12-24",
+   "archivos": [
+    "js/labs/est1-u1-t03.js",
+    "materias/est1/u1-03-representacion-grafica.html"
+   ],
+   "notas": "Petición del autor (2026-12-24): «para la página u1-03-representacion-grafica.html agrega elementos 3D con three.js, créalos desde cero». Seguir el patrón de G30 (2D por defecto con botón 2D | 3D, three.js propio). Hecho (2026-12-24). Detalle y verificación en el registro de EST1-U1-T03. La escena de Chart.js con animación de llenado sirve de base para G36 (Correlación y Relación entre variables)."
+  },
+  {
+   "id": "G34",
+   "grupo": "construccion",
+   "titulo": "Cibernética I: 3D (three.js) por defecto y sin la versión 2D donde aplique, empezando por los precursores",
+   "estado": "hecho",
+   "fecha": "2026-12-24",
+   "archivos": [
+    "js/labs/cib/",
+    "js/3d/c3d.js",
+    "css/c3d.css"
+   ],
+   "notas": "Petición del autor (2026-12-24): «a todo cibernética 1 si aplica three.js por defecto y quita el 2D, sobre todo para elementos como lo de los precursores, se ve mejor este diseño, más real». Cambia la regla anterior de G29 (2D por defecto con botón 2D | 3D) solo para Cib I: allí la figura abre en 3D y se quita el 2D cuando la versión 3D cubre todo lo que muestra la 2D (textos, selección, animación y accesibilidad). Donde el 2D aporte algo que el 3D no tenga, se anota y se deja. Hecho (2026-12-24). js/3d/c3d.js: en páginas con data-codigo «CIB1-…» (o <body data-c3d=\"3d\">) cada figura abre en 3D y sin el interruptor 2D | 3D; ?vista=2d lo devuelve para pruebas. La figura 2D sigue debajo y transparente como fuente del modelo, para lector de pantalla, teclado e impresión; si no hay WebGL o no se descarga three.js vuelve el 2D con el interruptor. «Ampliar diagrama» (copia 2D) se oculta en 3D; el «Ampliar» de celular, que mueve el bloque vivo, se conserva. Nuevo js/3d/c3d-cib1.js (piezas de la red de precursores de 1.2), agregado a las 36 páginas y a tools/cib/plantilla.php; atributos data-c3d-el y data-c3d-az para el giro inicial. Estadística sigue en 2D con interruptor (comprobado en 1.3 y en el anexo A.2). No se encontró figura donde el 2D aportara algo que el 3D no muestre: se aplicó a las 62. Verificación en tiempo real sin parámetros: 62 de 62 vistas en 3D y sin interruptor a 1280, 768 y 390 px, 0 errores, 0 desbordes, 0 esperas, lienzo cubierto 31 % o más; toques 15/15, 24/24 y 6/6 a 768 y 390 px; capturas de la red a 1280, 768 y 390 y del diagrama de 3.5 a 390."
+  },
+  {
+   "id": "G35",
+   "grupo": "construccion",
+   "titulo": "Cibernética I, anexo nuevo: componentes de una computadora en 3D (three.js) con desarmado, limpieza preventiva y correctiva y sonidos",
+   "estado": "hecho",
+   "fecha": "2026-12-24",
+   "archivos": [
+    "materias/cib1/",
+    "js/3d/",
+    "css/c3d.css"
+   ],
+   "notas": "Petición del autor (2026-12-24): anexo de Cib I con un modelo three.js construido desde cero de los componentes básicos de una computadora, que se pueda ver y rotar. (1) Dos equipos: PC de escritorio y laptop. (2) Desarmado pieza por pieza: al seleccionar un componente se separa y se amplía, el fondo se difumina y aparece su ficha completa (descripción, función, cuidados). (3) Almacenamiento: disco duro (HDD), SSD SATA y NVMe M.2, comparados a detalle. (4) Simulación de limpieza preventiva y correctiva para escritorio y para laptop, paso a paso, con sonidos (Web Audio sintetizado en la página, sin archivos externos: tornillos, aire comprimido, ventilador, clic de seguro). (5) Colores por componente; propuesta enviada al autor, pendiente de confirmar: gabinete gris acero #64748B, tarjeta madre verde #15803D, CPU azul #1D4ED8, disipador cian #0891B2, RAM violeta #7C3AED, tarjeta de video rojo #DC2626, fuente de poder naranja #EA580C, HDD ámbar #B45309, SSD SATA turquesa #0D9488, NVMe magenta #DB2777, ventiladores azul cielo #0284C7, cables amarillo #CA8A04, batería de laptop lima #65A30D, pantalla y teclado índigo #4F46E5, pasta térmica plata #94A3B8; texto de cada ficha en un tono más oscuro del mismo color (LEC-026). Investigar en fuentes verificables (manuales de fabricantes, guías de mantenimiento) y no inventar pasos ni datos técnicos. Colores confirmados por el autor (2026-12-24): «sí, usa esos colores» (la propuesta de arriba queda como paleta del anexo). Hecho (2026-12-24). Nuevo anexo A.3 (CIB1-AX03) materias/cib1/anexo-03-componentes-de-la-computadora.html, generado por tools/cib/anexo_componentes.php, con css/anexo-componentes.css y js/labs/cib1-anexo-componentes.js; en data/catalogo.json (índice de Cib I). Secciones: (1) Explora el equipo: escritorio o laptop, girar, acercar, desarmar y armar, nombres; al tocar una pieza (o su botón) se separa y se amplía, el resto se difumina y aparece su ficha (qué es, para qué sirve, datos, cuidado y limpieza, y fuente). (2) Almacenamiento: HDD (platos y brazo que se mueven), SSD SATA de 2.5 pulgadas y NVMe M.2 2280 con tabla comparativa. (3) Mantenimiento: definiciones de preventivo y correctivo (IBM) y simulador paso a paso para escritorio (preventivo 10 pasos, correctivo por sobrecalentamiento 10) y laptop (preventivo 7, correctivo cambio de HDD a SSD 8), con sonidos sintetizados (tornillos, aire, ventilador, disco, clic) que se pueden apagar. Fuentes: HP (torre y laptop), ASUS, Dell, IBM y Wikipedia (SATA, M.2, PCIe, NVMe, HDD, SSD, pasta térmica, DIMM, ATX); no se usaron Kingston, Crucial, Samsung, CDW, PCI-SIG ni Intel porque bloquearon la lectura. Paleta del autor con texto más oscuro del mismo color (LEC-026). Verificación 133."
+  },
+  {
+   "id": "G36",
+   "grupo": "construccion",
+   "titulo": "Estadística: botón 2D | 3D en las gráficas para rotarlas y ver la animación de cómo se llenan (empezar por Est I 2.1 «Correlación entre dos variables»)",
+   "estado": "hecho",
+   "fecha": "2026-12-24",
+   "archivos": [
+    "materias/est1/u2-01-correlacion-entre-dos-variables-estadisticas.html",
+    "materias/est1/u2-03-relacion-entre-dos-variables-cuantitativas.html",
+    "js/labs/est/",
+    "js/3d/c3d-est.js"
+   ],
+   "notas": "Petición del autor (2026-12-24): «para las gráficas agrega un botón para alternar entre 2D y 3D para poder rotar las gráficas y ver la animación de cómo se llena, ejemplo en u2-01-correlacion-entre-dos-variables-estadisticas.html: al ver correlación, cómo se va llenando cada elemento graficado». 2D por defecto; en 3D cada punto, barra o segmento aparece en orden (animación de llenado) y la gráfica se puede girar. Reutilizar el motor three.js de G30 (js/3d/c3d-est.js). Comprobar que las cifras del 3D coinciden con las del 2D. Ampliación del autor (2026-12-24): lo mismo en u2-03-relacion-entre-dos-variables-cuantitativas.html, donde la animación coloca cada punto (x, y): en 3D, efecto de cómo se grafica coordenada por coordenada (primero x, luego y, luego el punto). Hecho (2026-12-24). js/3d/c3d.js: animación de llenado genérica. Cada pieza pide su turno con api.entra(objeto, orden, fn, {dur, paso, total}); al encender el 3D las piezas aparecen en orden (si lo pidió quien usa la página o si el 2D se dibujó animado; nunca con «Animaciones» apagado ni en redibujos sin animación, .still o .noanim), el reloj empieza cuando la figura se ve, y el botón ▶ (44 px, solo en figuras con turnos) lo repite. Con movimiento reducido no se anima. css/c3d.css: en 3D, las animaciones de entrada del 2D (.est-grow, .est-drop, .sc-pt, .sc-line, .sc-res, .sc-fade, .est-draw) quedan en su estado final para que el modelo lea las posiciones definitivas. js/3d/c3d-est.js: piezas de 2.1 (esferas que caen, barras que crecen) y de 2.3 (coordenada por coordenada y recta al final). Verificación en tiempo real a 1280, 768 y 390 px: 2D por defecto con interruptor; llenado de 2.5 a 3.2 s en 2.1 y de 6.8 a 7.9 s en 2.3, con piezas a medias a la mitad del tiempo; posiciones 3D = 2D (diferencia 0); en 2.3 se observó la guía de x antes que la de y y antes que el punto; ▶ reinicia y termina completo; 0 errores, 0 desbordes, 0 controles de menos de 44 px. Con «Animaciones» apagado: sin llenado automático y ▶ funciona. Regresión: Est I 1.3 y anexo A.2 en 3D con interruptor, Cib I (1.2, 2.12, 3.5 y A.1) solo en 3D. También se actualizaron los ?v= de c3d.js y c3d.css en 1.3 y en el anexo A.2 (seguían con la huella anterior a G34). Capturas a 1280 px: 2.3 congelado en la fase x y en la fase y, 2.3 final con la recta y 2.1 con el géiser cayendo."
+  },
+  {
+   "id": "G37",
+   "grupo": "construccion",
+   "titulo": "Anexo «Variables aleatorias discretas y continuas»: efecto 3D (three.js) en sus figuras y gráficas",
+   "estado": "hecho",
+   "fecha": "2026-12-24",
+   "archivos": [
+    "materias/est2/anexo-01-variables-aleatorias-discretas-y-continuas.html"
+   ],
+   "notas": "Petición del autor (2026-12-24): «agrega efecto 3D para anexo-01-variables-aleatorias-discretas-y-continuas.html». 2D por defecto con botón 2D | 3D (regla de Estadística), modelos construidos desde cero con el motor three.js de G30, cifras del 3D comprobadas contra el 2D. Hecho (2026-12-24). materias/est2/anexo-01-variables-aleatorias-discretas-y-continuas.html carga el motor C3D: sus 6 figuras abren en 2D con interruptor 2D | 3D. js/3d/c3d-est.js: huevos (LatheGeometry, más angostos en la punta, color del relleno 2D), canicas de la VAD (llegan saltando desde el valor anterior), esferas de la VAC y del plano, y flechas .fl (tubo por la curva y punta del tamaño del marcador 2D; suben con rampa sobre el relieve de las elipses). En 3D se anima solo lo que el 2D anima (.nace, .dib) con su mismo --d; css/c3d.css deja esas animaciones 2D en su estado final dentro de 3D. Verificación en tiempo real a 1280, 768 y 390 px: piezas = elementos 2D en las 6 figuras (6 y 4 canicas, 1 esfera VAC, 3 y 9 puntos del plano, 5 + 5 flechas, 2 y 8 huevos), diferencia de posición 0; colores de los huevos iguales al 2D (#d9480f y #ffffff); al cambiar a «madre → hijos» las 5 flechas se dibujan y terminan completas con su punta; las canicas se vieron en vuelo; mover la estatura a 1.85 m mantiene el 3D con la esfera en su lugar; 0 errores, 0 desbordes, 0 controles de menos de 44 px. Regresión: Est I 2.3 y anexo A.2 sin cambios. Capturas: huevos (paso 4), flechas sobre los conjuntos, conjunto A–B y plano a 390 px."
+  },
+  {
+   "id": "G38",
+   "grupo": "contenido",
+   "titulo": "Est II 1.1 «Variables aleatorias discretas y sus distribuciones»: unificar las secciones del ejercicio con «Variable aleatoria: una regla que convierte resultados en números»",
+   "estado": "hecho",
+   "fecha": "2026-12-24",
+   "archivos": [
+    "materias/est2/u1-01-variables-aleatorias-discretas-y-sus-distribuciones.html"
+   ],
+   "notas": "Petición del autor (2026-12-24): unificar las secciones; arriba, una sola vez, la numeración para cambiar de problema y debajo el enunciado con su ícono; los incisos siempre en renglón aparte; comprobar que las secciones siguientes resuelvan ese mismo problema; diagrama de árbol y espacio muestral (para ver el recorrido) en secciones colapsadas cuando se requieran; recuadro a dos columnas: a la izquierda el ícono con la descripción y un breve ejemplo, a la derecha el elemento que busca el enunciado renderizado con three.js. Comprobar todos los resultados con código. Hecho (2026-12-24). materias/est2/u1-01: s1 contiene #pg-enun (enunciado con ícono), #pg-va (dos columnas: V.A. con ejemplo | FDP en 3D) y tres <details> (experimento abierto; árbol o cuadrícula y espacio muestral plegados; el árbol se oculta en los ejemplos de tabla dada). Sección s2 retirada (también de EST_TEMA y de tools/paginas_est_datos.py). js/labs/est/fdp.js: incisos() parte en renglones los incisos a) / I) y la nota «(Cuaderno…)»; vaR() reescrita; exBar() es un renglón de referencia «Problema N» con enlace a #s1. js/3d/c3d.js: <svg data-c3d-modo=\"3d\"> abre en 3D salvo que se elija 2D; <body data-c3d-raiz> limita el acople. js/3d/c3d-est.js: varillas y esferas de #pg-fdp. Comprobación con código en tiempo real de los 28 problemas a 1280 px (y 768/390 px en tramos): Σp = 1 exacta con fracciones, n.º de barras = n.º de valores = piezas 3D, posición y largo de cada pieza = 2D (diferencia 0), incisos en bloque y en renglones distintos, las 4 referencias de las secciones siguientes y el paso a paso muestran el mismo problema, 0 errores. Valores: problema 1 E(X) = 1, Var = 43, σ ≈ 6.557; 2 (máximo de dos dados) E = 161/36 ≈ 4.4722; 8 (suma de dos etiquetas sin reemplazo) E = 10, Var = 35/3 ≈ 11.667; 13 (monedero) E = 14.4, Var ≈ 15.218; 14 (edades) E = 18.2, Var ≈ 0.7822; 28 E = 5/4, Var = 21.4375; todos coinciden con el cálculo independiente. Reglas alternativas del problema 1 (águilas, águilas − soles, ¿todas iguales?) dan sus FDP correctas. Memoria del modo (2D o 3D) al cambiar de problema; plegables abren y cierran; 0 desbordes a 390/768/1280 px y 0 controles de menos de 44 px a 390 px. Regresión: Est I 2.1, Est II A.1 y Cib I 1.2 (solo 3D) sin cambios. Pendiente: tools/aula_est/fdp.html (plantilla antigua con su propio JS) no se modificó."
   }
  ],
  "portal": {
@@ -6363,6 +6461,11 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "A pedido del autor, se quitaron los enlaces a otras páginas para que el alumnado no se adelante: los 15 botones del glosario que llevaban a 1.2, 1.3 y 1.4 (se conservan los 5 que van a secciones de la misma página) y los 6 enlaces del mapa de ruta a las unidades de Est I y Est II (las unidades siguen visibles, sin enlace). Se actualizó el ?v= del script (md5 6a1624ad). Quedan la barra superior y las migas de pan del sitio, que llevan al inicio y al índice de la asignatura. Comprobado en la página renderizada: 21 tarjetas del glosario y ningún enlace a otro tema.",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -6411,6 +6514,11 @@
       {
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "G32 (petición del autor): se unieron «Tabla de frecuencias para datos no agrupados» y «Límites y número de clases» en una sola sección, «2. Datos y tabla de frecuencias» (#s1, con #sq y #s1-clases como anclas internas); la página pasa de 9 a 8 secciones y la barra se renumeró. Un solo selector «Datos» reúne las 12 variables de la hoja de datos y los 3 ejercicios (transporte, satisfacción, hermanos), además de «Datos escritos por ti» y «Frecuencias de práctica»; al abrir la página siempre se carga «Calf.» (60 datos). Los datos se precargan en el cuadro, separados por coma, y alimentan la tabla sin agrupar y el motor de clases (amplitudes.js). Cada dato del cuadro se resalta con el color de su clase según los límites reales (capa de <mark> detrás del cuadro de texto, misma letra y ancho); chips por clase con sus fronteras y su f (tocar uno resalta solo sus datos) y las filas de la tabla en clases (sección 3) con los mismos colores. Variables cualitativas: solo tabla sin agrupar, con aviso. Al escribir números sobre un ejercicio cualitativo se propone el tipo cuantitativo. PDF sin bibliotecas (generador PDF 1.4 propio): «PDF» de los datos seleccionados (título y datos separados por coma) y «PDF de toda la hoja» (una columna por variable, 2 páginas). amplitudes.js avisa sus clases con el evento est1:grouped-render; referencias «sección 1/2» cambiadas por el nombre de la sección. Fuentes del generador actualizadas a mano (sin Python): tools/aula_est/cuerpo/amplitudes.html (CRLF) y tools/paginas_est_datos.py (e12: antes=[TIPOS_VAR], nav y aprendizaje 9 con #s1-clases). Verificación: frecuencias de las clases comprobadas con PHP (Calf.: k = 7, A = 8, f = 5, 8, 12, 15, 12, 6, 2; Promedio: k = 7, A = 0.55, f = 1, 1, 6, 8, 18, 7, 7; Calf. con límites 45 y 105: A = 9, f = 2, 7, 12, 17, 14, 7, 1), iguales a las del motor y a los conteos del resaltado; prueba en tiempo real a 1280, 768 y 390 px con 13 estados (inicio, foco de clase, Color, Promedio, hermanos, transporte, satisfacción, datos propios, cambio de n, práctica, regreso, límites): cada dato resaltado en su clase (0 errores de clase), capa y cuadro alineados (mismo ancho, alto, letra, interlineado y relleno), 0 errores de JS, sin desbordes; PDF validados con PHP (xref, longitudes de flujo, páginas). Contraste de los chips ≥ 4.92:1 (verde oscurecido a #237A36). Pendiente previo, no tocado: el interruptor «Diferentes amplitudes» mide 22 px de alto en celular.",
        "aplicado": true
       }
      ],
@@ -6471,14 +6579,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "G33 (petición del autor): elementos 3D con three.js construidos desde cero, con el motor C3D (js/3d/c3d.js) y un archivo propio, js/3d/c3d-est1-t03.js; cada figura sigue en 2D por defecto con el interruptor «2D | 3D». (1) Histograma, polígono y ojiva (lienzo de Chart.js #chart): escena nueva con los mismos datos que la gráfica 2D (Chart.getChart): prismas para las barras, tubo y esferas para el polígono u ojiva con postes hasta el tablero, pared con la escala del eje y, rótulos de las clases y planos de media, mediana y moda en la posición que dibuja el 2D (frecuencias.js ahora deja esas líneas en chart.$lineas). Animación de llenado: las barras crecen una por una y después la línea se traza punto por punto; se repite al cambiar los datos o las opciones. (2) Gráfica de barras: prismas; gráfica circular: rebanadas de cilindro con los ángulos del SVG (data-a0 y data-a1 agregados en est1-u1-t03.js); gráfica de puntos: esferas (clase est-dot). Las demás figuras SVG de la página pasan a 3D con el motor general. Correcciones encontradas en la prueba: la primera gráfica de Chart.js seguía midiendo a .chart-box después de quedar dentro del contenedor 3D y crecía con él (ahora se vuelve a dibujar al quedar envuelta y el lienzo usa box-sizing content-box, css/est/frecuencias.css); los sectores se apilaban sobre la huella del sector vecino (sin huella; mismo ajuste en js/3d/c3d-est.js del anexo «Todo Estadística I», que carga sin errores pero cuyos sectores solo aparecen en pasos de sus problemas y no se revisaron en imagen); en celular los rótulos de la escena crecen hasta 3 veces y, como Chart.js, se muestra uno de cada salto si no caben. Las etiquetas de c3d.css, c3d.js y c3d-est1-t03.js se agregaron a mano en la página (como las de ejercicios.*, que el generador tampoco produce). Verificación en tiempo real a 1280, 768 y 390 px: 9 barras con la altura exacta de su frecuencia (4, 7, 10, 10, 8, 6, 6, 5, 4; tope 10), polígono de 11 puntos con las mismas alturas, ojiva acumulada 0, 4, 11, 21, 31, 39, 45, 51, 56, 60 (suma comprobada), media 76, mediana 74.5 y moda 70 en las mismas posiciones que el 2D, animación a medio llenado comprobada, gráfica 2D de 420 px (360 px en celular) antes y después de pasar por 3D, barras, circular y puntos en 3D con imagen, 0 errores, sin desbordes y botones de 44 px; capturas revisadas en PC, tableta y celular.",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 5,
       "pequenas": 1,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 5,
+      "revisado": "2026-12-24",
+      "nota": "Histograma, polígono y ojiva con escena 3D propia y animación de llenado; barras, circular y puntos con piezas propias; el resto con el motor C3D (G33)."
      }
     },
     {
@@ -6569,14 +6683,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "G36 (petición del autor): las gráficas tienen interruptor 2D | 3D (three.js r188, 2D por defecto) con animación de llenado en 3D: en los diagramas de dispersión y en las gráficas de puntos por grupo cada punto cae en su lugar en el orden del 2D; en las barras con subdivisiones (Titanic) cada barra crece desde la base. El botón ▶ repite el llenado. Carga css/c3d.css, js/3d/c3d.js y js/3d/c3d-est.js con ?v=. Las posiciones salen del SVG: 272, 32, 32 y 50 esferas en el centro de su círculo 2D (diferencia 0) y 8 barras con el alto del 2D.",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 3,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 3,
+      "revisado": "2026-12-24",
+      "nota": "Diagrama de covariación (#cv-chart: dispersión, puntos por grupo y barras con subdivisiones), nube de puntos que se construye (#nu-chart) y el ejemplo de la ficha de cada concepto (#nu-ficha), con interruptor 2D | 3D y animación de llenado (G36)."
      }
     },
     {
@@ -6692,14 +6812,20 @@
        "fecha": "2026-12-24",
        "descripcion": "V-130 (D11): la escala de fuerza de la correlación usa el tono AA de cada nivel; antes tenía texto blanco al 35 % sobre colores claros.",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "G36 (petición del autor): interruptor 2D | 3D en los diagramas de dispersión (#sc1 y #sc2) y en los 3 de los ejercicios; en 3D cada punto se grafica coordenada por coordenada: primero su x (marca azul en el eje X y guía que sube), luego su y (marca naranja en el eje Y y guía hasta el punto) y al final el punto; la recta de regresión se traza al final. Las guías se retiran al terminar. Botón ▶ para repetir. Cambiar una opción (medias, recta, residuos) redibuja la figura y, en 3D, vuelve a llenarse. 10 de 10 esferas en el centro de su círculo 2D.",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 6,
       "pequenas": 3,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 2,
+      "revisado": "2026-12-24",
+      "nota": "#sc1 y #sc2 en 3D con llenado coordenada por coordenada (G36); también los 3 diagramas de los ejercicios. Las 3 miniaturas (120 × 90) siguen en 2D por pequeñas. La recta de regresión del modal «Recta de regresión: Y = mx + b» (#recta-svg) sigue en 2D: el motor no recorre ese modal (solo #contenido y los modales de consulta)."
      }
     },
     {
@@ -7136,14 +7262,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "G38 (petición del autor): el problema guiado y «Variable aleatoria: una regla que convierte resultados en números» forman una sola sección (se retiró la sección s2 y su enlace del aprendizaje). Arriba, una sola vez, el selector del problema; debajo, el enunciado con su ícono y cada inciso en su propio renglón (también en el paso 1 del paso a paso); luego un recuadro a dos columnas: a la izquierda la V.A. con su descripción, la regla y un ejemplo tomado del problema (ω → X(ω) con P(ω)) y a la derecha la FDP que pide el enunciado, que abre en 3D (three.js) con interruptor 2D | 3D; después, plegados, «Así es el experimento», el diagrama de árbol o la cuadrícula y el espacio muestral con el recorrido de X. Las demás secciones ya no repiten la numeración: muestran «Problema N» con un enlace para cambiarlo arriba.",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 12,
       "pequenas": 6,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Solo la FDP del recuadro (#pg-fdp, <body data-c3d-raiz=\"#pg-fdp\">): barras finas como varillas que crecen desde el eje x hasta p(x) y esferas en su extremo, con las cifras del 2D (G38). Abre en 3D (data-c3d-modo=\"3d\") y recuerda si se elige 2D."
      }
     },
     {
@@ -7606,14 +7738,20 @@
        "fecha": "2026-12-24",
        "descripcion": "Versiones ?v= de sus hojas y scripts al día: huella md5 de cada archivo, para que el navegador no use copias viejas (V-129).",
        "aplicado": true
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "G37 (petición del autor): las 6 figuras tienen interruptor 2D | 3D (three.js r188, 2D por defecto). Modelos propios: huevos de la canasta como cuerpos de revolución acostados (blancos, rojos o grises si aún no se sabe), canicas sobre la recta de la variable discreta que llegan saltando de un valor al siguiente, esferas en la estatura elegida y en los puntos del plano, y flechas de las funciones como tubos con punta cónica que suben sobre el relieve de los conjuntos y se dibujan de inicio a fin. En 3D se anima lo mismo que en 2D (.nace, .dib) con su retraso. Carga css/c3d.css, js/3d/c3d.js y js/3d/c3d-est.js con ?v=.",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
+      "estado": "hecho",
       "figuras": 6,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23"
+      "con3d": 6,
+      "revisado": "2026-12-24",
+      "nota": "VAD en la recta (#vd-fig), estatura VAC (#vc-fig), diagrama de flechas hijo → madre (#fn-fig), conjunto A, regla y B (#ar-fig), plano cartesiano (#pl-fig) y huevos de la canasta (#hv-fig), con modelos propios en js/3d/c3d-est.js (G37)."
      }
     },
     {
@@ -7830,6 +7968,11 @@
        "fecha": "2026-12-21",
        "descripcion": "Verificación 102: línea de tiempo, conceptos formales y ficha unificados en un solo card por persona con pestañas Ficha / Relaciones / Su obra e historia.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "G34 (petición del autor): la red de relaciones entre precursores (#red-svg) se ve solo en 3D con piezas propias (js/3d/c3d-cib1.js): cada persona es una esfera de su color sobre un pedestal con canto del mismo color, iniciales encima y nombre y año al pie en tonos más oscuros que la figura; cada relación documentada es un tubo entre las esferas, continuo (trabajo conjunto), a trazos (una obra cita a la otra) o punteado (trabajos paralelos), con su número en una ficha blanca (el número de «paralelos» pasa de #94A3B8, 2.6:1, a #475569). Se respetan los estados del 2D: seleccionado (tubo más grueso y anillo oscuro), tenue (opacidad 0.3) y foco del teclado. Giro inicial propio de 36° (data-c3d-el) para que se note el volumen. En celular solo el apellido, más grande (unos 13 px), sin el año (sigue en la ficha y en los botones de persona). Toques en 3D: 15/15 llegan a su nodo o relación 2D.",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9388,6 +9531,42 @@
       "con3d": 0,
       "revisado": "2026-12-24",
       "nota": "Sin figuras que convertir: tablas, código y texto (revisado en la página y en su laboratorio, 2026-12-24). Figuras nuevas: G25."
+     }
+    },
+    {
+     "id": "CIB1-AX03",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.3",
+     "titulo": "Componentes de una computadora en 3D: desarmado y mantenimiento (complementario)",
+     "archivo": "materias/cib1/anexo-03-componentes-de-la-computadora.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "hecho",
+      "5": "hecho",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      133
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Anexo creado (G35): PC de escritorio y laptop en 3D (three.js r188, modelos hechos en la página con figuras básicas) que se giran, se desarman y muestran la ficha de cada componente con el fondo difuminado; comparación HDD, SSD SATA y NVMe M.2; limpieza preventiva y correctiva paso a paso para escritorio y laptop con sonidos sintetizados (Web Audio). Generado por tools/cib/anexo_componentes.php con css/anexo-componentes.css y js/labs/cib1-anexo-componentes.js; registrado en data/catalogo.json.",
+       "aplicado": true
+      }
+     ],
+     "fig3d": {
+      "estado": "hecho",
+      "figuras": 3,
+      "pequenas": 0,
+      "con3d": 3,
+      "revisado": "2026-12-24",
+      "nota": "Tres escenas 3D propias (no salen de un SVG): explorador del equipo (escritorio y laptop), unidades de almacenamiento y simulador de mantenimiento. Solo 3D, como el resto de Cib I (G34); sin WebGL aparecen los botones de componentes con sus fichas."
      }
     }
    ],
@@ -11776,14 +11955,14 @@
      "numeracion": "1.6",
      "titulo": "Problemas éticos de la sociedad contemporánea",
      "archivo": "materias/fil2/u1-06-problemas-eticos-de-la-sociedad-contemporanea.html",
-     "estado": "pendiente",
+     "estado": "hecho",
      "bloques": {
       "1": "hecho",
-      "2": "pendiente",
-      "3": "pendiente",
-      "4": "pendiente",
-      "5": "pendiente",
-      "6": "pendiente",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "hecho",
+      "5": "hecho",
+      "6": "hecho",
       "7": "hecho"
      },
      "cambios": [
@@ -11791,15 +11970,20 @@
        "fecha": "2026-12-22",
        "descripcion": "Página creada vacía con header y footer compartidos; el diseño se hará cuando el autor lo indique (verificación 111).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-24",
+       "descripcion": "Investigación cerrada (sin inventar). Programa 2024: propósito con los cuatro problemas de la temática 1.6, estrategia, actividad de Luciano sobre el oro, lectura de Maria Mies «Simplicidad voluntaria y liberación del consumidor» (del capítulo «Liberación de los consumidores y consumidoras») y bibliografía. Fuentes: Wikipedia en español («Comprar, tirar, comprar», «Obsolescencia programada», «Cártel Phoebus», «El segundo sexo», «Marta Lamas», «Carolin Emcke») y en inglés («Phoebus cartel», «Crises of the Republic», «Maria Mies»); Luciano, traducción de Fowler (Proyecto Gutenberg 6327); INEGI ENUT 2024 (resultados, gráfica 1: hombres 30.9/2.3/66.7, mujeres 64.8/2.0/33.3; sumas comprobadas con PHP) y ENDUTIH 2024 (comunicado 57/25: 83.1 %, rural 68.5 %, Guerrero 58.9, Oaxaca 55.5, Chiapas 50.7; razones 9.5/2.8/1.8; 35.8 % compró en línea). No se abrieron: cómputos del INE y páginas de programas del INEGI (se arman con JavaScript), DuckDuckGo (verificación de robot), sacred-texts (403), Wikisource (404) y el PDF de la ENUT 2019 (cifrado; no se usó). Página escrita y generada: js/labs/fil/fil2-u1-t06.js y materias/fil2/u1-06-problemas-eticos-de-la-sociedad-contemporanea.html (tools/paginas_fil.php). Cinco secciones (Problemas; Consumo: documental, obsolescencia, línea del cártel Phoebus, Luciano y Mies; Género: Beauvoir, Lamas y ENUT 2024; Participación: Arendt y Zambrano; Tecnologías: ENDUTIH 2024, Emcke y Jonas). Figura «¿Cuántos focos para la misma luz?» en 2D con botón 2D | 3D (motor propio): dos repisas (focos de 1000 h, estándar del cártel, y de 2500 h); la fila aparece al calcularla bien en el laboratorio, con los focos fundidos en gris y el encendido en amarillo. Laboratorio de 3 escenarios (1460, 10 950 y 8760 horas de luz) con panel datos, fórmula, cálculo, comprobación y resultado en rojo. Clasificador, diálogo, 2 actividades, 9 ejercicios, glosario de 13 términos y 10 fuentes. Cotejo: la tarjeta de razones para no usar internet ya no afirma una base porcentual que el comunicado no aclara. Verificación: cuentas con PHP (1460 h → 2 focos de 1000 h: 1 fundido + 460 h, y 1 de 2500 h; 10 950 h → 11 y 5; 8760 h → 9 y 4); arnés a 1280, 768 y 390 px: 8/8 ejercicios, 2/2 selecciones, 0 errores, sin desbordes, texto mínimo de las figuras 14.8, 13.6 y 13.1 px; laboratorio en tiempo real a 1280, 768 y 390 px: 3/3 escenarios, respuestas incorrectas marcadas, cada fila aparece al acertarla, conteo 2D (fundidos + encendido) y 3D (focos visibles y 1 encendido por fila) correctos, ninguna figura fuera del SVG, «Reiniciar» limpia; botones y campos de 44 px; contraste de 4.92:1 a 9.90:1. Correcciones de la prueba: texto de las figuras subido a 13.1 px en celular; singular «1 foco» en la retroalimentación y en el resultado; etiquetas de conteo del 3D bajadas a la altura de su repisa (en PC se veían sobre la repisa de atrás).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 0,
+      "estado": "hecho",
+      "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Página por construir (G20): se hará con sus figuras 2D y la versión 3D acoplada."
+      "con3d": 1,
+      "revisado": "2026-12-24",
+      "nota": "Una figura grande, «¿Cuántos focos para la misma luz?», con versión 3D del motor propio (G20)."
      }
     },
     {
@@ -13968,7 +14152,8 @@
     "como": "Bloques 2 a 6 por página: hero con pregunta guía, desarrollo teórico con citas verificadas (autor, obra y pasaje), escena 3D del motor propio, laboratorio, actividades y autoevaluación plegadas con «Comprobar» y explicación, y Fuentes. Prueba en Chrome a 390, 768 y 1280 px: 0 errores de consola, 0 desbordes, escena 3D con píxeles dibujados.",
     "estado": "en-progreso",
     "avance": [
-     "2026-12-24 · FIL2-U1-T05 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 8/8 ejercicios, laboratorio 6/6 en 2D y 3D (tiempo real), contraste mínimo 7.18:1. Fuentes y cotejo en el registro de la página."
+     "2026-12-24 · FIL2-U1-T05 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 8/8 ejercicios, laboratorio 6/6 en 2D y 3D (tiempo real), contraste mínimo 7.18:1. Fuentes y cotejo en el registro de la página.",
+     "2026-12-24 · FIL2-U1-T06 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 8/8 ejercicios, laboratorio 3/3 en 2D y 3D (tiempo real), contraste mínimo 4.92:1. Fuentes y cotejo en el registro de la página."
     ]
    },
    {
@@ -14089,6 +14274,25 @@
      "js/3d/c3d.js: memoria del modo 2D o 3D por lugar (ancestro con id más cercano, sin contar #contenido, y orden de la figura), para que los pasos de los problemas, que rehacen todo el contenedor, no regresen a 2D.",
      "js/labs/est1-anexo-02.js: los sectores de la gráfica circular llevan class=\"ax-sector\" y su centro, radio y ángulos (data-cx, data-cy, data-r, data-a0 y data-a1); el dibujo 2D no cambia.",
      "materias/est1/anexo-02-todo-estadistica-1.html: carga css/c3d.css, js/3d/c3d.js y js/3d/c3d-est.js, y actualiza la ?v= del laboratorio."
+    ]
+   },
+   {
+    "n": 133,
+    "titulo": "Auditoría del anexo A.3 de Cibernética I «Componentes de una computadora en 3D»",
+    "alcance": "materias/cib1/anexo-03-componentes-de-la-computadora.html, js/labs/cib1-anexo-componentes.js, css/anexo-componentes.css y tools/cib/anexo_componentes.php (G35)",
+    "regla": "Solicitud del autor (2026-12-24): anexo nuevo con componentes en three.js, desarmado, limpieza preventiva y correctiva, sonidos, laptop y escritorio, HDD/SSD/NVMe, colores por componente. «Investiga a profundidad los temas, no inventes nada»; siempre comprobar resultados con código.",
+    "como": "Arnés en Chrome sin pantalla (_h137.html) a 1280, 768 y 390 px: carga de las 3 escenas, botones de componentes, foco con difuminado y ficha, cierre con botón y con Esc (el foco vuelve al botón), desarmar y armar en escritorio y laptop, los 4 recorridos de mantenimiento completos y el botón Anterior, ids repetidos, controles de menos de 44 px, desborde y errores de JS; capturas a 1280 y 390 px; contraste con PHP; cifras de la tabla con PHP.",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-24).",
+    "resultado": "Hecho (2026-12-24). (1) A 1280, 768 y 390 px: 3 lienzos listos; 13 componentes de escritorio, 12 de laptop y 3 unidades; al elegir la tarjeta de video el fondo se difumina (blur 6 px) y su ficha aparece a la derecha en PC (400 × 678) y debajo en tablet y celular; Cerrar y Esc regresan el foco al botón; desarmar y armar funcionan en los dos equipos; foco de RAM SO-DIMM y de HDD; los 4 recorridos llegan al final (escritorio preventivo 10 pasos, correctivo 10, laptop preventivo 7, correctivo 8) y Anterior repite los pasos previos; 0 controles de menos de 44 px, ancho de página igual a la ventana, sin ids repetidos y 0 errores. (2) Contraste: el texto de cada componente (su color mezclado 45 % con #0F172A) da de 5.98 a 10.98:1 sobre blanco y 5.52:1 como mínimo sobre el fondo del botón al pasar el cursor; tabla, tarjetas de definición y pasos de 7.09:1 o más. (3) Cifras comprobadas con PHP: PCIe ×4 = 4 × GT/s × 128/130 / 8 = 3.94, 7.88 y 15.75 GB/s (3.0, 4.0 y 5.0; la página dice ≈ 3.9, 7.9 y 15.8); SATA III 6 Gbit/s con 8b/10b = 600 MB/s; 7 200 rpm = 120 vueltas por segundo. (4) Capturas revisadas: foco de la tarjeta de video, desarmado de escritorio, laptop, RAM de laptop, NVMe y pasos de mantenimiento a 1280 y 390 px.",
+    "correcciones": [
+     "Al cerrar el foco la pieza volvía a la escena y no a su grupo: ahora regresa a su padre original (par0).",
+     "resalta() usaba la pantalla de la laptop en el modelo de escritorio: ahora restaura el brillo guardado de cada pieza (userData.em).",
+     "Aire y dedo del ventilador de la laptop volteada estaban fuera del ventilador: coordenadas corregidas.",
+     "Id repetido pc-ficha-t: ahora cada ficha usa el id de su contenedor.",
+     "Desarmado de escritorio: las piezas se encimaban con el gabinete y salían del cuadro; nuevos desplazamientos y la cámara se aleja (zoom 0.72) al desarmar.",
+     "Paso 6 del preventivo de escritorio: aire y dedo dentro del gabinete.",
+     "Correctivo de escritorio, pasos 4 y 5: el acercamiento de 1.5 cortaba el disipador en celular; ahora 1.2 en pantallas verticales y la cámara se abre mientras sale el disipador."
     ]
    }
   ]
@@ -14473,6 +14677,46 @@
   {
    "fecha": "2026-12-24",
    "descripcion": "FIL2 1.5 «Ética aplicada y bioética» terminada (G20, V-122): seis secciones con fuentes verificadas (programa 2024, Ley General de Salud, UNESCO 2005, SEP, CDC, Núremberg, Belmont, Jonas y Taylor), balanza de principios en 2D con su 3D y laboratorio de 6 casos. Auditoría a 1280, 768 y 390 px sin errores ni desbordes."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "FIL2 1.6 «Problemas éticos de la sociedad contemporánea» terminada (G20, V-122): cinco secciones con fuentes verificadas (programa 2024, cártel Phoebus, Luciano, Beauvoir, Lamas, ENUT 2024, Arendt, ENDUTIH 2024, Emcke y Jonas), repisas de focos en 2D con su 3D y laboratorio de 3 escenarios. Est I 1.1 sin enlaces a otros temas (G31). Se agenda G32: unir las secciones 2 y 3 de Est I 1.2 con la hoja de datos."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "Est I 1.2 (G32): secciones 2 y 3 unidas en «Datos y tabla de frecuencias» con un selector único (hoja de datos y ejercicios; «Calf.» por defecto), datos resaltados con el color de su clase por límites reales y exportación a PDF. Frecuencias comprobadas con PHP; prueba a 1280, 768 y 390 px sin errores. Se agendaron G33 a G38 (3D en Est I 1.3, Cib I en 3D por defecto, anexo de componentes de la PC, gráficas 2D | 3D de Estadística, 3D en el anexo de variables aleatorias y unificación de Est II 1.1)."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "Est I 1.3 (G33): histograma, polígono y ojiva en 3D construidos desde cero con animación de llenado, y barras, circular y puntos con piezas 3D propias; 2D por defecto con «2D | 3D». Cifras del 3D iguales a las del 2D a 1280, 768 y 390 px, sin errores. Se corrigió el apilado de sectores también en el anexo «Todo Estadística I»."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "Cib I (G34): todas las figuras abren en 3D sin el interruptor 2D (62 de 62, sin errores a 3 anchos) y la red de precursores de 1.2 tiene piezas 3D propias (esferas sobre pedestales y tubos según el tipo de relación). Estadística sigue en 2D con interruptor."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "G35: anexo A.3 de Cibernética I «Componentes de una computadora en 3D» (CIB1-AX03) creado y auditado (verificación 133)."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "G36: animación de llenado 3D (motor C3D) en las gráficas de Estadística I 2.1 (puntos que caen, barras que crecen) y 2.3 (coordenada por coordenada y recta al final), con interruptor 2D | 3D."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "G37: anexo A.1 de Estadística II en 3D (huevos, canicas, esferas y flechas propias) con interruptor 2D | 3D."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "G38: Est II 1.1 con una sola sección para el problema y la V.A., incisos en renglón aparte, plegables y la FDP en 3D."
+  },
+  {
+   "fecha": "2026-12-24",
+   "descripcion": "G24: las 22 temáticas sin construir muestran título, aprendizajes del programa y el aviso «Página en preparación»."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "G27: página 404, ícono del sitio, descripción en todas las páginas y estilos de impresión; pruebas y archivos por borrar ahora en temporal/."
   }
  ]
 }

@@ -76,6 +76,7 @@ TIPOS_VAR = leccion('sv', 'h-3', 'Tipos de variables', 'Cualitativas (nominal, o
 <div class="row g-2 mt-2" id="tv-tablero"></div>
 <div class="tip-box s-volt small mt-3"><i class="bi bi-exclamation-triangle-fill text-warning me-1"></i><b>Cuidado:</b> que un dato se escriba con números no lo vuelve cuantitativo. El código postal o el número de cuenta son <b>etiquetas</b>: no tiene sentido sacar su promedio.</div></div>''')
 
+# G32 (2026-12-24): ya no se usa en e12; su contenido se unió con «Límites y número de clases» en el cuerpo amplitudes.html.
 TABLA_CUAL = leccion('sq', 'h-1', 'Tabla de frecuencias para datos no agrupados', 'Variables cualitativas y discretas: cada valor (o categoría) es una fila', '''
 <div class="row g-3">
   <div class="col-lg-5"><div class="panel h-100">
@@ -199,10 +200,10 @@ PAGINAS = {
                 sub='Clasifica la variable, construye la tabla (con datos sin agrupar o en clases) y saca conclusiones de ella',
                 btns=[lnk('Tipos de variables', 'bi-tags-fill', '#sv', 'btn-warning'), lnk('Tabla de frecuencias', 'bi-table', '#s2', 'btn-info text-white'),
                       btn('Intervalos', 'bi-record-circle', 'btn-outline-light', 'data-iv-open'), btn('Manual', 'bi-book-half', 'btn-outline-light', 'data-man="amplitud"')],
-                apr=[(8, [('sv', 'Tipos de variables')]), (9, [('sq', 'Datos sin agrupar'), ('s1', 'Límites y clases'), ('s2', 'Tabla en clases'), ('s4', 'Amplitud')]),
+                apr=[(8, [('sv', 'Tipos de variables')]), (9, [('sq', 'Datos sin agrupar'), ('s1-clases', 'Límites y clases'), ('s2', 'Tabla en clases'), ('s4', 'Amplitud')]),
                      (10, [('sc', 'Conclusiones'), ('s7', 'Ejercicios')])],
-                antes=[TIPOS_VAR, TABLA_CUAL], despues=[CONCL],
-                nav={'sv': 'Tipos de variables', 'sq': 'Datos sin agrupar', 'sc': 'Conclusiones'}, js='est1-u1-t02.js',
+                antes=[TIPOS_VAR], despues=[CONCL],  # G32: la tabla sin agrupar (TABLA_CUAL) va dentro de #s1, en tools/aula_est/cuerpo/amplitudes.html
+                nav={'sv': 'Tipos de variables', 's1': 'Datos', 'sc': 'Conclusiones'}, js='est1-u1-t02.js',
                 fuentes=[F_PROG, F_OS + ' Cap. 1 (tipos de datos) y cap. 2 (tablas de frecuencias).', F_STURGES, F_AULA + ' Página «Amplitudes de clase».',
                          'Nequiz Medina, P. E. Definiciones de población, variable (cualitativa: nominal y ordinal; cuantitativa: discreta y continua) y muestra (material de clase del autor), usadas en los popovers y globos de «Tipos de variables».'],
                 notas=[dict(donde='Tipos de variables · popover «Ordinal»', dice='<b>Ordinarias:</b> Son valores que sí tienen un orden natural.', debe='<b>Ordinales:</b> sus valores sí tienen un orden natural.',
@@ -335,9 +336,9 @@ PAGINAS = {
                 titulo='Variables aleatorias discretas y sus distribuciones de probabilidad', titulo_doc='Variables aleatorias discretas', icono='bi-bar-chart-line-fill',
                 lead='Árbol · espacio muestral · variable aleatoria · FDP · acumulada · esperanza · varianza y desviación estándar',
                 sub='Del enunciado a la tabla, con fracciones exactas y paso a paso',
-                syms=SYM_FDP, secs=['s1', 's2', 's3', 's4', 's5', 's6', 's9'], grupo='Este tema (1.1)',
+                syms=SYM_FDP, secs=['s1', 's3', 's4', 's5', 's6', 's9'], grupo='Este tema (1.1)',
                 btns=[lnk('Resolver un problema', 'bi-rocket-takeoff-fill', '#s1', 'btn-info'), lnk('Esperanza', 'bi-bullseye', '#s5'), btn('Manual de teoremas', 'bi-book-half', 'btn-warning fw-bold', 'data-man="fdp"')],
-                apr=[(1, [('s1', 'Problema guiado'), ('s2', '¿Qué es una V.A.?'), ('s3', 'Condiciones de una FDP')]), (2, [('s5', 'Simulador de jugadas')]),
+                apr=[(1, [('s1', 'Problema guiado'), ('s3', 'Condiciones de una FDP')]), (2, [('s5', 'Simulador de jugadas')]),
                      (3, [('s5', 'Esperanza'), ('s6', 'Varianza y σ'), ('s9', 'Práctica')])],
                 notas=[dict(donde="Cuaderno · p. 5 · Variable aleatoria discreta", dice="Una VAD tiene un número finito de valores.", debe="Una VAD toma un número finito o infinito numerable de valores.", porque="El número de lanzamientos hasta obtener el primer águila (1, 2, 3, …) es discreta y no tiene un último valor."),
                        dict(donde="Cuaderno · p. 6 · Variable continua", dice="Entre 2 y 3 hay valores como 1.9… 1.95… 1.9999999", debe="Entre 2 y 3 hay valores como 2.3, 2.35, 2.351, …", porque="Los valores del texto no están entre 2 y 3, y 1.999… (periódico) es igual a 2: el ejemplo no ilustra la continuidad."),

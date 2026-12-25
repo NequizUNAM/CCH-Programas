@@ -119,6 +119,7 @@ $fhtml
   <script src="../../js/controllers/app.js"></script>
   <script src="../../js/labs/cib1-anexo-circuitos.js"></script>
   <script src="../../js/3d/c3d.js"></script>
+  <script src="../../js/3d/c3d-cib1.js"></script>
   <script src="../../js/3d/c3d-circuitos.js"></script>
 </body>
 </html>

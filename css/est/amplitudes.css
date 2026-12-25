@@ -281,3 +281,29 @@
     .man-sec h6 { font-weight:800; color:var(--ct, var(--c)); text-transform:uppercase; font-size:.78rem; letter-spacing:.05em; margin-bottom:.3rem; }
     .man-sec.thm { background:#fff9db; } .man-sec .cx.d { text-align:left; }
     @media (max-width:767px) { .man-wrap { flex-direction:column; } .man-list { flex:0 0 auto; max-height:none; border-right:0; border-bottom:1px solid #e2e8f0; display:flex; flex-wrap:nowrap; overflow-x:auto; gap:.25rem; } .man-list .grp { display:none; } .man-pill { white-space:nowrap; width:auto; } .man-body { max-height:none; } }
+
+/* G32 · Datos y tabla de frecuencias: cada dato del cuadro se resalta con el color de su clase (est1-u1-t02.js).
+   El resaltado es una capa detrás del cuadro de texto (spans <mark> en .tq-bd) con la misma letra, relleno y ancho. */
+.tq-hl { position:relative; }
+.tq-hl .tq-bd, .tq-hl textarea { font-family:'Courier New',monospace; font-size:.9rem; line-height:1.6; letter-spacing:0; padding:.45rem .75rem; border:1px solid transparent; border-radius:.5rem; white-space:pre-wrap; overflow-wrap:break-word; word-break:normal; }
+.tq-hl .tq-bd { position:absolute; inset:0; z-index:0; overflow:hidden; color:transparent; background:#fff; pointer-events:none; }
+.tq-hl textarea { position:relative; z-index:1; display:block; width:100%; resize:none; overflow:hidden; min-height:6.5rem; background:transparent !important; border-color:#cbd5e1; color:#1e293b; }
+.tq-hl textarea:focus { background:transparent !important; }
+.tq-bd mark { color:transparent; padding:0; border-radius:3px; background:var(--hb); box-shadow:0 0 0 1.5px var(--hb); transition:opacity .2s; }
+.tq-bd mark.off { opacity:.15; }
+.tq-leg { margin-top:.5rem; }
+.tq-leg__t { font-size:.82rem; color:#475569; margin-bottom:.35rem; }
+.tq-leg__g { display:flex; flex-wrap:wrap; gap:.35rem; }
+.tq-chip { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; padding:.25rem .7rem; border-radius:999px; border:2px solid var(--hc, #64748b); background:#fff; color:#1e293b; font-size:.82rem; font-weight:600; line-height:1.2; }
+.tq-chip i { width:14px; height:14px; border-radius:4px; background:var(--hb); border:1px solid var(--hc); flex:none; }
+.tq-chip b { color:var(--hc); }
+.tq-chip.on { background:var(--hb); box-shadow:0 0 0 3px rgba(15,23,42,.18); }
+.tq-chip.on b { color:#0f172a; }
+.tq-chip:focus-visible { outline:3px solid #e8590c; outline-offset:2px; }
+.tq-chip--all { border-color:#64748b; }
+.tq-scroll { max-height:520px; overflow:auto; }
+.tq-scroll thead th { position:sticky; top:0; z-index:1; }
+#tbl tbody tr.tq-cls > :first-child { box-shadow:inset 6px 0 0 var(--hc); background:var(--hb) !important; }
+#tbl tbody tr.tq-off { opacity:.45; }
+.tq-sub { color:#0f172a; border-top:1px dashed #cbd5e1; padding-top:1rem; }
+@media (prefers-reduced-motion:reduce) { .tq-bd mark { transition:none; } }

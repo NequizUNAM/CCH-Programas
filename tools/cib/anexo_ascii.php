@@ -152,6 +152,7 @@ $fhtml
   <script src="../../js/labs/motor-cib.js"></script>
   <script src="../../js/labs/cib1-anexo-ascii.js"></script>
   <script src="../../js/3d/c3d.js"></script>
+  <script src="../../js/3d/c3d-cib1.js"></script>
 </body>
 </html>
 

@@ -166,7 +166,8 @@ function pagina($p) {
   $asig = $p['asig']; $nombre = $p['asig_nombre'];
   $archivo = $p['archivo'];
   $scripts = '';
-  /* G29 (verificación 131): figuras 2D | 3D con three.js en todo Cibernética I (css/c3d.css + js/3d/c3d.js) */
+  /* G29 (verificación 131): figuras 2D | 3D con three.js en todo Cibernética I (css/c3d.css + js/3d/c3d.js).
+     G34: en Cib I abren solo en 3D (c3d.js lo decide por data-codigo) y js/3d/c3d-cib1.js trae sus piezas propias */
   $c3d = strpos($p['codigo'], 'CIB1') === 0;
   foreach ($p['js'] as $j) $scripts .= "  <script src=\"{$base}js/labs/$j\"></script>\n";
   $cuerpo = preg_replace_callback('~<pre class="mini-pre">(.*?)</pre>~s', function ($m) { return '<pre class="mini-pre">' . str_replace(['\\n', '\\t'], ["\n", "\t"], $m[1]) . '</pre>'; }, $p['cuerpo']);
@@ -216,7 +217,7 @@ function pagina($p) {
   <script src="' . $base . 'js/controllers/app.js"></script>
   <script src="' . $base . 'js/labs/motor-mat.js"></script>
   <script src="' . $base . 'js/labs/motor-cib.js"></script>
-' . $scripts . ($c3d ? '  <script src="' . $base . 'js/3d/c3d.js"></script>' . "\n" : '') . '</body>
+' . $scripts . ($c3d ? '  <script src="' . $base . 'js/3d/c3d.js"></script>' . "\n" . '  <script src="' . $base . 'js/3d/c3d-cib1.js"></script>' . "\n" : '') . '</body>
 </html>
 ';
   file_put_contents(RAIZ . '/' . $archivo, $html);

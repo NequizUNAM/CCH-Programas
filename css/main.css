@@ -2019,3 +2019,51 @@ button.nb-chip{cursor:pointer;min-height:44px}button.nb-chip.on{background:var(-
 .btn-outline-primary{--bs-btn-color:#025FE8;--bs-btn-border-color:#025FE8;--bs-btn-hover-bg:#025FE8;--bs-btn-hover-border-color:#025FE8;--bs-btn-active-bg:#025FE8;--bs-btn-active-border-color:#025FE8;--bs-btn-disabled-color:#025FE8;--bs-btn-disabled-border-color:#025FE8}
 .btn-link{--bs-btn-color:#025FE8}
 .btn-outline-warning{--bs-btn-color:#856400;--bs-btn-border-color:#856400;--bs-btn-disabled-color:#856400;--bs-btn-disabled-border-color:#856400}
+/* G24: temática en preparación (cuerpo vacío; js/views/tema-view.js) */
+.en-prep{padding-top:1.5rem;padding-bottom:2.5rem;max-width:960px}
+.en-prep__aviso{display:flex;gap:.9rem;align-items:flex-start;background:#FFF8E1;border:1px solid #F5D77A;border-left:6px solid var(--oro);border-radius:var(--radio);padding:1rem 1.1rem;box-shadow:var(--sombra)}
+.en-prep__ico{font-size:2rem;line-height:1}
+.en-prep__t{margin:0 0 .25rem;font-size:1.2rem;font-weight:800;color:var(--unam-azul)}
+.en-prep__h{margin:1.6rem 0 .2rem;font-size:1.15rem;font-weight:800;color:var(--unam-azul)}
+.en-prep .aprendizaje{margin:.7rem 0}
+.en-prep__lit{white-space:pre-line;background:var(--blanco);border:1px solid var(--borde);border-radius:var(--radio);padding:.8rem 1rem}
+.en-prep__volver{display:inline-flex;align-items:center;min-height:44px;font-weight:700;color:var(--unam-azul)}
+/* G27: página 404 (404.html) */
+.e404-hero{padding-bottom:2.2rem}
+.e404-codigo{margin:.6rem 0 0;font-size:clamp(2.6rem,9vw,4.2rem);font-weight:900;line-height:1;letter-spacing:.08em;color:var(--oro)}
+.e404-hero h1{margin-top:.4rem}
+.e404-ruta{display:inline-block;max-width:100%;overflow-wrap:anywhere;background:rgba(255,255,255,.12);color:var(--blanco);border-radius:6px;padding:0 .35rem}
+.e404-acciones{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.3rem}
+.e404-btn{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.55rem 1.1rem;border-radius:999px;font-weight:700;text-decoration:none;
+  border:2px solid rgba(255,255,255,.55);background:transparent;color:var(--blanco)}
+.e404-btn:hover,.e404-btn:focus-visible{background:rgba(255,255,255,.12);color:var(--blanco)}
+.e404-btn--pri{background:var(--oro);border-color:var(--oro);color:var(--unam-azul)}
+.e404-btn--pri:hover,.e404-btn--pri:focus-visible{background:#E6C65C;color:var(--unam-azul)}
+.e404-btn[hidden]{display:none}
+.e404-cuerpo{padding-top:1.6rem;padding-bottom:2.6rem;max-width:960px}
+.e404-h{font-size:1.25rem;font-weight:800;color:var(--unam-azul);margin:0 0 .8rem}
+.e404-candado{display:flex;gap:.6rem;align-items:flex-start;background:#FFF8E1;border:1px solid #F5D77A;border-left:6px solid var(--oro);border-radius:var(--radio);padding:.9rem 1rem;margin:0}
+.e404-grupos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:1rem}
+.e404-grupo{min-width:0;background:var(--blanco);border:1px solid var(--borde);border-radius:16px;box-shadow:var(--sombra-sm);padding:.9rem 1rem}
+.e404-grupo h3{font-size:1rem;font-weight:800;color:var(--unam-azul);margin:0 0 .3rem}
+.e404-grupo ul{list-style:none;margin:0;padding:0}
+.e404-grupo a{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--unam-azul)}
+/* G27: impresión. Se ocultan la navegación y los controles, se abre lo plegado (los <details> los abre js/controllers/app.js
+   al imprimir y los vuelve a cerrar después) y se conservan los colores del código de pasos y resultados. */
+@media print{
+@page{margin:14mm}
+html,body{background:#fff!important}
+body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#site-header,.site-header,#site-footer,.site-footer,.skip-link,.migas,.sec-nav,.chips,.buscador,.navbar,.modal,.modal-backdrop,.toast-container,
+#ctl,.grp-bar,.route,.nextbar,#to-top,.fig-ampliar,.btn-lab,.nav-pills,.nav-tabs,[data-bs-toggle="tab"],[data-bs-toggle="pill"],.btn-carta,.en-prep__volver,.e404-acciones,
+main .btn:not(.est-opt):not(.fil-pi__op):not(.chipx){display:none!important}
+.collapse:not(.show),.accordion-collapse{display:block!important;height:auto!important;visibility:visible!important}
+.tab-content>.tab-pane{display:block!important;opacity:1!important}
+.revela,.rv-on .revela,.axiomas li{opacity:1!important;transform:none!important;transition:none!important}
+.plegable .leccion__body[hidden],.intenta__cuerpo[hidden]{display:block!important}
+.lab-dos>.lab-dos__fig{position:static!important;max-height:none!important}
+.table-responsive{overflow:visible!important}
+h1,h2,h3,h4,.seccion-titulo{break-after:avoid;page-break-after:avoid}
+figure,img,svg,tr,.aprendizaje{break-inside:avoid;page-break-inside:avoid}
+main a[href^="http"]:not(.btn)::after{content:" (" attr(href) ")";font-size:.8em;overflow-wrap:anywhere;color:#475569}
+}

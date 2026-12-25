@@ -1,0 +1,88 @@
+/* Anexo A.3 · Componentes de una computadora en 3D (CIB1-AX03, G35). js/labs/cib1-anexo-componentes.js
+   Colores por componente (confirmados por el autor): --pc es el color de la pieza y --pt su tono de texto (más oscuro, ≥ 4.5:1). */
+.anexo-pc{--pc-borde:#E2E8F0}
+.pc-barra{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.25rem 0 .75rem}
+.pc-seg{display:inline-flex;flex-wrap:wrap;padding:3px;border-radius:999px;background:#E2E8F0;gap:2px}
+.pc-seg button{min-height:44px;border:0;border-radius:999px;background:transparent;color:#334155;font-weight:700;padding:.3rem .9rem;transition:background .2s,color .2s}
+.pc-seg button[aria-pressed="true"]{background:var(--unam-azul,#002663);color:#fff;box-shadow:0 3px 10px rgba(0,38,99,.3)}
+.pc-seg button:focus-visible,.pc-tog:focus-visible,.pc-chip:focus-visible,.pc-ficha__x:focus-visible{outline:3px solid #F08C00;outline-offset:2px}
+.pc-tog{min-height:44px;border-radius:999px;border:1px solid #CBD5E1;background:#fff;color:#1E293B;font-weight:700;padding:.3rem .9rem}
+.pc-tog[aria-pressed="true"]{border-color:var(--unam-azul,#002663);background:#E8EEF9;color:var(--unam-azul,#002663)}
+/* escenario: dos lienzos (fondo con difuminado al enfocar y frente nítido) */
+.pc-marco{position:relative;min-width:0}
+.pc-escena{position:relative;aspect-ratio:16/10;max-height:78vh;width:100%;border-radius:16px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 10%,#FFFFFF 0%,#EEF3FA 55%,#DCE6F3 100%);box-shadow:inset 0 0 0 1px var(--pc-borde)}
+.pc-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pc-cv--fondo{transition:filter .45s,opacity .45s}
+.pc-cv--frente{touch-action:pan-y;cursor:grab;outline:none}
+.pc-cv--frente:active{cursor:grabbing}
+.pc-cv--frente:focus-visible{box-shadow:inset 0 0 0 3px #F08C00;border-radius:16px}
+.pc-foco .pc-cv--fondo{filter:blur(6px) saturate(.7) brightness(1.06);opacity:.85}
+.pc-cargando{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:1rem;text-align:center;font-weight:600;color:#334155}
+.pc-listo .pc-cargando{display:none}
+.pc-sin3d{aspect-ratio:auto;min-height:120px}
+/* ficha del componente */
+.pc-ficha{margin-top:.75rem;background:#fff;border-radius:16px;border-top:6px solid var(--pc);box-shadow:0 10px 25px rgba(15,23,42,.14);padding:.9rem 1.1rem;min-width:0;animation:pcFicha .35s ease}
+.pc-ficha[hidden]{display:none}
+.pc-ficha__cab{display:flex;align-items:center;gap:.6rem;margin:-.2rem 0 .35rem}
+.pc-ficha__pt{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:var(--pc);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 25%,#fff)}
+.pc-ficha h3{flex:1 1 auto;margin:0;font-size:1.2rem;color:var(--pt)}
+.pc-ficha h4{margin:.7rem 0 .2rem;font-size:.95rem;color:var(--pt)}
+.pc-ficha p,.pc-ficha li{color:#1E293B}
+.pc-ficha p{margin:0 0 .3rem}
+.pc-ficha ul{margin:0;padding-left:1.15rem}
+.pc-ficha__q{font-weight:600}
+.pc-ficha__f{margin-top:.6rem!important;font-size:.82rem;color:#475569!important}
+.pc-ficha__x{flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid #CBD5E1;background:#fff;color:#0F172A;font-size:1.05rem}
+.pc-ficha__x:hover{background:#F1F5F9}
+@media (min-width:992px){
+  .pc-marco .pc-ficha{position:absolute;top:12px;right:12px;bottom:12px;width:min(40%,400px);margin:0;overflow:auto}
+}
+@keyframes pcFicha{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* controles del modelo */
+.pc-ctl{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center;margin-top:.5rem}
+.pc-ctl button{min-width:44px;min-height:44px;padding:.2rem .5rem;border-radius:10px;border:1px solid #CBD5E1;background:#fff;color:var(--unam-azul,#002663);font-size:1.05rem;font-weight:700;line-height:1}
+.pc-ctl button:hover{background:#F1F5F9;border-color:var(--unam-azul,#002663)}
+.pc-ctl button:focus-visible{outline:3px solid #F08C00;outline-offset:2px}
+.pc-ayuda{margin:.35rem 0 .6rem;text-align:center;font-size:.82rem;color:#475569}
+/* botones de componente (también son la leyenda de colores) */
+.pc-chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.pc-chip{display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.3rem .8rem .3rem .55rem;border-radius:999px;border:2px solid color-mix(in srgb,var(--pc) 45%,#fff);
+  background:#fff;color:var(--pt);font-weight:700;font-size:.9rem;text-align:left;transition:background .15s,box-shadow .15s}
+.pc-chip i{flex:0 0 auto;width:14px;height:14px;border-radius:50%;background:var(--pc)}
+.pc-chip:hover{background:color-mix(in srgb,var(--pc) 10%,#fff)}
+.pc-chip[aria-pressed="true"]{background:var(--pt);border-color:var(--pt);color:#fff}
+.pc-chip[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff}
+/* almacenamiento */
+.pc-tabla{width:100%;border-collapse:separate;border-spacing:0;min-width:620px;font-size:.92rem}
+.pc-tabla th,.pc-tabla td{padding:.55rem .7rem;border-bottom:1px solid #E2E8F0;vertical-align:top;text-align:left}
+.pc-tabla thead th{background:#1E293B;color:#fff}
+.pc-tabla thead th:first-child{border-top-left-radius:12px}.pc-tabla thead th:last-child{border-top-right-radius:12px}
+.pc-tabla tbody th{color:#0F172A;background:#F8FAFC;font-weight:700}
+.pc-tabla .c-hdd{color:#6B3A13}.pc-tabla .c-ssd{color:#0C5A56}.pc-tabla .c-nvme{color:#841D4E}
+.pc-tabla thead .c-hdd{box-shadow:inset 0 -5px 0 #B45309}.pc-tabla thead .c-ssd{box-shadow:inset 0 -5px 0 #0D9488}.pc-tabla thead .c-nvme{box-shadow:inset 0 -5px 0 #DB2777}
+.pc-tabla thead th.c-hdd,.pc-tabla thead th.c-ssd,.pc-tabla thead th.c-nvme{color:#fff}
+/* mantenimiento */
+.pc-defs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.8rem;margin-bottom:.8rem}
+.pc-defs article{background:#fff;border-radius:14px;border-left:5px solid var(--dc);box-shadow:0 2px 6px rgba(15,23,42,.08);padding:.75rem 1rem;min-width:0}
+.pc-defs h3{font-size:1.02rem;margin:0 0 .3rem;color:var(--dt)}
+.pc-defs p{margin:0}
+.pc-mgrid{display:grid;gap:1rem;align-items:start}
+@media (min-width:992px){.pc-mgrid{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}}
+.pc-m{background:#fff;border-radius:16px;box-shadow:0 4px 10px rgba(15,23,42,.08);padding:1rem 1.1rem;min-width:0}
+.pc-m h3{font-size:1.05rem;margin:0 0 .4rem}
+.pc-m__mat{font-size:.88rem;color:#334155;background:#F1F5F9;border-radius:12px;padding:.5rem .7rem;margin:0 0 .7rem}
+.pc-m__paso{border-left:5px solid #0284C7;background:#F0F9FF;border-radius:12px;padding:.7rem .9rem;min-height:9rem}
+.pc-m__paso h4{font-size:1rem;margin:.1rem 0 .3rem;color:#075985}
+.pc-m__paso p{margin:0 0 .35rem;color:#1E293B}
+.pc-m__n{font-size:.8rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#075985!important}
+.pc-m__ini{color:#334155!important}
+.pc-m__fin{color:#166534!important;font-weight:700}
+.pc-puntos{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:.7rem 0}
+.pc-puntos li{width:14px;height:14px;border-radius:50%;background:#CBD5E1}
+.pc-puntos li.ok{background:#0284C7}.pc-puntos li.on{box-shadow:0 0 0 3px #BAE6FD}
+.pc-m__btns{display:flex;flex-wrap:wrap;gap:.45rem}
+.pc-m__btns .btn-lab{min-height:44px}
+@media (max-width:575.98px){.pc-escena{aspect-ratio:1/1.02}.pc-tog,.pc-seg button{padding:.3rem .7rem}}
+@media (prefers-reduced-motion:reduce){.pc-cv--fondo,.pc-seg button{transition:none}.pc-ficha{animation:none}}
+@media print{.pc-escena,.pc-ctl,.pc-ayuda,.pc-barra{display:none!important}}

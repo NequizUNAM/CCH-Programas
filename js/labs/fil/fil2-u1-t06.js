@@ -40,6 +40,7 @@
   function sube(u) { return u <= 0 ? 0 : (u >= 1 ? 1 : (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2)); }
   /* miles con espacio, como en los documentos del INEGI */
   function mil(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+  function nf(n) { return n + (n === 1 ? ' foco' : ' focos'); }
   function reloj(esc, ms, paso) {
     var t0 = performance.now(), px = {};
     Object.defineProperty(px, 'u', { get: function () { return 0; }, set: function (v) { paso(v >= 1 ? ms : Math.min(ms, performance.now() - t0)); } });
@@ -98,7 +99,7 @@
       if (FO.vis[q]) o += T(20, y + G.r * 1.6 + 30, c.fund + ' fundidos' + (c.resto ? ' + 1 encendido' : ''), { s: m ? 15 : 15, w: 600, c: '#334155', a: 'start' });
       s += o + '</g>';
     });
-    var yS = G.filas[1] + G.r * 1.6 + 54, txt = FO.vis[0] && FO.vis[1] ? 'Para la misma luz, con focos de 1000 h se compran ' + (e.n[0] - e.n[1]) + ' focos más que con focos de 2500 h.' : 'Resuelve el escenario en el laboratorio: cada fila aparece cuando la calculas bien.';
+    var yS = G.filas[1] + G.r * 1.6 + 54, txt = FO.vis[0] && FO.vis[1] ? 'Para la misma luz, con focos de 1000 h se compran ' + nf(e.n[0] - e.n[1]) + ' más que con focos de 2500 h.' : 'Resuelve el escenario en el laboratorio: cada fila aparece cuando la calculas bien.';
     var sw = W - (m ? 28 : 40), fsS = m ? 16 : 15, fl = renglonesPx(txt, sw - 28, fsS, 600), nS = 2, hS = 18 + nS * (fsS + 5), rojo = FO.vis[0] && FO.vis[1];
     s += '<rect x="' + (m ? 14 : 20) + '" y="' + yS + '" width="' + sw + '" height="' + hS + '" rx="10" fill="' + (rojo ? '#FDEAEA' : '#FFFFFF') + '" stroke="' + (rojo ? '#C92A2A' : '#CBD5E1') + '" stroke-width="2"/>';
     var y0 = yS + 24 + Math.round((nS - fl.length) * (fsS + 5) / 2);
@@ -147,7 +148,7 @@
       var e = M.etiqueta([-(NMAX * G3.pas) / 2 - 0.1, 0.62, G3.z[q]], v.nombre, { id: v.id, etqColor: RGB(v.k), etqTexto: v.tx });
       d.etq.push(e); esc.agrega(e);
     });
-    d.cuenta = VIDAS.map(function (v, q) { var e = M.etiqueta([(NMAX * G3.pas) / 2 + (EM ? -0.3 : 0.1), 0.62, G3.z[q]], '', { id: v.id, etqColor: RGB('#C92A2A'), etqTexto: '#991B1B', visible: false }); esc.agrega(e); return e; });
+    d.cuenta = VIDAS.map(function (v, q) { var e = M.etiqueta([(NMAX * G3.pas) / 2 + (EM ? -0.3 : 0.1), 0.2, G3.z[q] + 0.2], '', { id: v.id, etqColor: RGB('#C92A2A'), etqTexto: '#991B1B', visible: false }); esc.agrega(e); return e; });
     d.pon = function (t) {
       FO.t3 = t;
       var e = ESC[FO.i];
@@ -194,7 +195,7 @@
     o += '<li data-k="f"><b>Fórmula.</b> Horas de luz: H = horas al día × días × años. Focos necesarios: n = H ÷ vida útil, redondeado hacia arriba (el último foco puede quedar a medio usar).</li>';
     o += '<li data-k="c"><b>Cálculo.</b> H = ' + e.hd + ' × ' + e.d + ' × ' + e.a + ' = <b>' + mil(e.H) + '</b> h. ' + VIDAS.map(function (v, q) { var c = cuentas(e, q); return FO.vis[q] ? mil(e.H) + ' ÷ ' + mil(v.L) + ' = ' + f2(e.H / v.L) + ' → <b>' + c.n + '</b>' : '<span class="fil-di__na">' + mil(e.H) + ' ÷ ' + mil(v.L) + ' = ?</span>'; }).join(' · ') + '</li>';
     o += '<li data-k="v"><b>Comprueba.</b> ' + VIDAS.map(function (v, q) { var c = cuentas(e, q); return FO.vis[q] ? c.fund + ' × ' + mil(v.L) + ' + ' + mil(c.resto) + ' = ' + mil(c.fund * v.L + c.resto) + ' h' : '<span class="fil-di__na">pendiente</span>'; }).join(' · ') + '</li>';
-    o += '<li data-k="r"><b>Resultado.</b> ' + (FO.vis[0] && FO.vis[1] ? '<span class="fil-fr__res">' + e.n[0] + ' focos de 1000 h y ' + e.n[1] + ' de 2500 h: ' + (e.n[0] - e.n[1]) + ' focos más para la misma luz.</span>' : 'Calcula las dos filas.') + '</li>';
+    o += '<li data-k="r"><b>Resultado.</b> ' + (FO.vis[0] && FO.vis[1] ? '<span class="fil-fr__res">' + nf(e.n[0]) + ' de 1000 h y ' + e.n[1] + ' de 2500 h: ' + nf(e.n[0] - e.n[1]) + ' más para la misma luz.</span>' : 'Calcula las dos filas.') + '</li>';
     return o + '</ol>';
   }
   function labFocos(el) {
@@ -228,12 +229,12 @@
       FO.intentos += malos.length;
       FO.anim = [false, false]; nuevos.forEach(function (q) { FO.vis[q] = true; FO.anim[q] = true; });
       var msg = '';
-      if (nuevos.length) msg += '<b class="fil-ok">✓ Correcto:</b> ' + nuevos.map(function (q) { return e.n[q] + ' focos de ' + mil(VIDAS[q].L) + ' h'; }).join(' y ') + '. ';
+      if (nuevos.length) msg += '<b class="fil-ok">✓ Correcto:</b> ' + nuevos.map(function (q) { return nf(e.n[q]) + ' de ' + mil(VIDAS[q].L) + ' h'; }).join(' y ') + '. ';
       if (malos.length) {
         var q0 = malos[0], c = cuentas(e, q0);
         msg += '<b class="fil-no">✗ Aún no' + (malos.length > 1 ? ' en las dos filas' : ' en la fila de ' + mil(VIDAS[q0].L) + ' h') + '.</b> Pista: calcula H = ' + e.hd + ' × ' + e.d + ' × ' + e.a + ' y divide entre la vida útil; si sobra algo, hace falta un foco más' + (c.resto ? '' : ' (aquí no sobra nada)') + '.';
       }
-      if (FO.vis[0] && FO.vis[1]) { FO.hechos[FO.i] = FO.intentos === 0; msg += ' ' + (e.n[0] - e.n[1]) + ' focos más con la vida útil de 1000 h. ¿Quién decidió cuánto dura un foco: tú, al comprarlo, o el fabricante?'; }
+      if (FO.vis[0] && FO.vis[1]) { FO.hechos[FO.i] = FO.intentos === 0; msg += ' ' + nf(e.n[0] - e.n[1]) + ' más con la vida útil de 1000 h. ¿Quién decidió cuánto dura un foco: tú, al comprarlo, o el fabricante?'; }
       fb.innerHTML = msg;
       if (nuevos.length) fijaF();
       pinta();

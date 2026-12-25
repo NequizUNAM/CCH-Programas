@@ -586,3 +586,34 @@
 #lab .pasos-ex { font-weight:800; color:#0f172a; }
 @media (max-width:575.98px) { .exsel-row { gap:.35rem; } .exsel-sel { font-size:.85rem; padding-left:.6rem; } }
 @media (prefers-reduced-motion:reduce) { .xv { animation:none; } }
+
+/* G38 · Est II 1.1: una sola sección para el problema guiado y la V.A. */
+.enun .hl-q.inc, .enun .small.inc { display:block; margin-top:.35rem; padding:.1rem .45rem; }
+.enun .inc-i { display:block; padding:.08rem 0; }
+.enun .inc-n { display:block; margin-top:.15rem; font-size:.82rem; color:#475569; font-weight:400; }
+.pg-enun { margin:0 0 .8rem; }
+.pg-va { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:.9rem; margin:0 0 .8rem; }
+.pg-va > div { min-width:0; background:#fff; border:1px solid #e2e8f0; border-radius:16px; box-shadow:var(--shadow-sm); padding:.75rem .9rem; }
+.pg-va-i { border-top:5px solid #1c7ed6 !important; }
+.pg-va-f { border-top:5px solid #e8590c !important; }
+.pg-va-h { display:flex; align-items:center; gap:.55rem; flex-wrap:wrap; margin-bottom:.45rem; }
+.pg-va-ico { width:44px; height:44px; flex:0 0 44px; border-radius:12px; background:#e7f1fb; color:#1864ab; display:inline-flex; align-items:center; justify-content:center; font-size:1.6rem; }
+.pg-va-t { font-weight:900; color:#0f172a; line-height:1.25; flex:1 1 12rem; min-width:0; }
+.pg-va-h .manb { min-height:44px; }
+.pg-ej { margin-top:.55rem; background:#fff4e0; border-left:5px solid #f08c00; border-radius:0 12px 12px 0; padding:.45rem .7rem; font-size:.92rem; }
+#pg-fdp svg { display:block; width:100%; height:auto; }
+.pg-det { background:#fff; border:1px solid #e2e8f0; border-radius:14px; box-shadow:var(--shadow-sm); margin:0 0 .7rem; }
+.pg-det > summary { min-height:44px; display:flex; align-items:center; gap:.2rem; padding:.45rem .9rem; font-weight:800; color:#0f172a; cursor:pointer; list-style:none; border-radius:14px; }
+.pg-det > summary::-webkit-details-marker { display:none; }
+.pg-det > summary::after { content:'\25BE'; margin-left:auto; font-size:1rem; color:#475569; transition:transform .2s; }
+.pg-det[open] > summary::after { transform:rotate(180deg); }
+.pg-det > summary:focus-visible { outline:3px solid #e8590c; outline-offset:2px; }
+.pg-det-b { padding:0 .8rem .8rem; min-width:0; }
+.pg-det-b .ex-vis { margin:0; }
+.exref { display:flex; align-items:center; flex-wrap:wrap; gap:.4rem .6rem; margin-bottom:.6rem; background:#f8fafc; border:1px dashed #94a3b8; border-radius:14px; padding:.35rem .6rem; font-size:.9rem; }
+.exref-n { width:30px; height:30px; border-radius:50%; background:#0f172a; color:#fff; font-weight:800; display:inline-flex; align-items:center; justify-content:center; }
+.exref-t { min-width:0; }
+.exref-a { margin-left:auto; min-height:44px; display:inline-flex; align-items:center; font-weight:700; color:#1864ab; }
+@media (max-width:991.98px) { .pg-va { grid-template-columns:minmax(0,1fr); } }
+@media (prefers-reduced-motion:reduce) { .pg-det > summary::after { transition:none; } }
+.pg-sum { overflow-x:auto; max-width:100%; }

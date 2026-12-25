@@ -9,6 +9,11 @@
 .c3d{min-width:0}
 .c3d__cab{display:flex;align-items:center;justify-content:flex-end;gap:.5rem;margin:0 0 .35rem;min-height:44px}
 .c3d--oculta>.c3d__cab{display:none}
+/* G34 · Cibernética I: solo 3D, sin interruptor. La cabecera no se oculta (lleva la región aria-live): sin aviso queda en 0 px */
+.c3d--solo3d>.c3d__cab{min-height:0;margin:0}
+.c3d--solo3d .c3d__modo{display:none}
+/* «Ampliar diagrama» abre una copia 2D: en solo 3D lo sustituyen los botones + y − del modelo (vuelve si el 3D falla) */
+.c3d--solo3d.c3d--3d~.fig-ampliar{display:none}
 /* figura oculta por su laboratorio: tampoco se ve su modelo 3D */
 .c3d--oculta>.c3d__lienzo>.c3d__cv,.c3d--oculta>.c3d__ctl,.c3d--oculta>.c3d__ayuda{display:none!important}
 .c3d__msg{margin-right:auto;font-size:.8rem;font-weight:600;color:#475569}
@@ -36,6 +41,13 @@
 .c3d__b:hover{background:#F1F5F9;border-color:var(--unam-azul,#002663)}
 .c3d__b:active{transform:scale(.95)}
 .c3d__b:focus-visible{outline:3px solid #F08C00;outline-offset:2px}
+.c3d__b[hidden]{display:none}
+/* G36: en 3D la entrada la anima el modelo (llenado); la figura 2D, que es la fuente, queda en su estado final */
+.c3d--3d .est-grow,.c3d--3d .est-drop,.c3d--3d .est-slice,.c3d--3d .sc-pt,.c3d--3d .sc-res{animation:none!important;transform:none!important}
+.c3d--3d .sc-fade{animation:none!important;opacity:1}
+.c3d--3d .sc-line,.c3d--3d .est-draw{animation:none!important;stroke-dashoffset:0!important}
+.c3d--3d .anx-svg .nace,.c3d--3d .anx-svg .late{animation:none!important}
+.c3d--3d .anx-svg .dib{animation:none!important;stroke-dashoffset:0!important}
 .c3d__tactil{display:none}
 @media (hover:none){.c3d__raton{display:none}.c3d__tactil{display:inline}}
 .c3d__sin{margin:.45rem 0 0;padding:.6rem .8rem;background:#FFF7ED;border:1px dashed #F59E0B;border-radius:12px;font-size:.88rem;color:#7C2D12}

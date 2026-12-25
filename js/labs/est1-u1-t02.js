@@ -1,6 +1,7 @@
 /* EST1-U1-T02 · Representación tabular: secciones agregadas a la app «Amplitudes de clase».
    sv  Tipos de variables (clasificador + árbol de decisión animado)
-   sq  Tabla de frecuencias para datos no agrupados (EJ01, se guarda en localStorage)
+   sq  Datos y tabla de frecuencias (G32): una sola fuente de datos (hoja o ejercicios; por defecto «Calf.»), tabla sin agrupar,
+       resaltado de cada dato con el color de su clase (límites reales) y PDF de los datos. Se une con «Límites y número de clases» (#s1).
    sc  Conclusiones e inferencias informales con una tabla */
 (function () {
   'use strict';
@@ -179,15 +180,13 @@
     palabras: { nombre: 'Palabras', tipo: 'dis', dec: 0, valores: [54, 61, 68, 69, 70, 71, 80, 80, 81, 82, 86, 86, 87, 88, 89, 90, 91, 91, 92, 93, 94, 94, 98, 99, 99, 100, 100, 100, 102, 102, 106, 106, 107, 107, 109, 110, 111, 113, 115, 118, 120, 122, 123, 123, 125, 128, 134] },
     calf: { nombre: 'Calf.', tipo: 'dis', dec: 0, valores: [50, 53, 55, 56, 57, 59, 61, 62, 62, 63, 63, 64, 64, 66, 66, 67, 67, 68, 69, 69, 71, 72, 72, 73, 73, 74, 74, 75, 76, 76, 77, 77, 77, 77, 78, 78, 78, 80, 81, 81, 82, 82, 82, 83, 83, 84, 84, 86, 86, 87, 88, 88, 90, 91, 92, 92, 93, 94, 98, 100] }
   };
-  var DATASET_KEY = 'EST1-U1-T02-HOJA';
-  var DEFAULT_TQ = { pre: 'tra', datos: PRE.tra.datos, tipo: 'nom' };
-  var TQ = X.lee('EST1-U1-T02-EJ01') || DEFAULT_TQ;
-  if (TQ.pre === null && Object.keys(HOJA).some(function (id) {
-    return TQ.tipo === HOJA[id].tipo && TQ.datos === HOJA[id].valores.join(', ');
-  })) {
-    TQ = DEFAULT_TQ;
-    X.guarda('EST1-U1-T02-EJ01', TQ);
-  }
+  /* Fuente única de datos de la sección 2 (G32): hoja de datos (12 variables) o ejercicios (3).
+     Por defecto, al abrir la página, siempre se cargan las calificaciones («Calf.»). */
+  var SRC_DEF = 'calf';
+  var TQ = { src: SRC_DEF, pre: null, datos: HOJA[SRC_DEF].valores.join(', '), tipo: HOJA[SRC_DEF].tipo };
+  var CL = null;     /* clases que calcula amplitudes.js (evento est1:grouped-render) */
+  var LIGA = false;  /* true si esas clases salen de los datos del cuadro */
+  var FOCO = null;   /* clase resaltada al tocar su chip */
   function tqR(anim) {
     var tipo = TQ.tipo, pre = PRE[TQ.pre], numerica = tipo === 'dis' || tipo === 'con';
     var datos = numerica ? X.nums(TQ.datos).map(String) : X.cats(TQ.datos);
@@ -197,7 +196,7 @@
       : tipo === 'ord' ? '<i class="bi bi-info-circle me-1"></i>En una variable <b>ordinal</b> las filas van en su orden natural y sí se acumula: «cuántos opinan <i>regular o peor</i>».'
       : tipo === 'con' ? '<i class="bi bi-info-circle me-1"></i>Se muestra cada valor continuo observado; si hay muchos distintos, conviene agruparlos en clases.'
       : '<i class="bi bi-info-circle me-1"></i>En una variable <b>discreta</b> cada valor es una fila, ordenados de menor a mayor.';
-    var t = $('#tq-tbl'); if (!n) { t.querySelector('tbody').innerHTML = '<tr><td colspan="6">Escribe al menos un dato.</td></tr>'; t.querySelector('thead').innerHTML = ''; t.querySelector('tfoot').innerHTML = ''; $('#tq-pasos').innerHTML = ''; return; }
+    var t = $('#tq-tbl'); if (!n) { t.querySelector('tbody').innerHTML = '<tr><td colspan="6">Escribe al menos un dato.</td></tr>'; t.querySelector('thead').innerHTML = ''; t.querySelector('tfoot').innerHTML = ''; $('#tq-pasos').innerHTML = ''; pintaHL(); return; }
     t.querySelector('thead').innerHTML = '<tr><th>' + (numerica ? 'Valor x' : 'Categoría') + '</th><th class="hf">f</th><th class="hf">f<sub>r</sub></th><th class="hf">%</th>' + (acum ? '<th class="hF">F</th><th class="hF">F<sub>r</sub></th>' : '') + '</tr>';
     var F = 0;
     t.querySelector('tbody').innerHTML = filas.map(function (r, i) {
@@ -213,18 +212,112 @@
       + X.st(3, 'v', 'Comprobar', '<div class="small">La suma de f debe ser n = ' + n + ' y la de f<sub>r</sub> debe ser 1 (100 %).</div>')
       + '<div class="tip-box s-amp small mt-2"><i class="bi bi-pc-display me-1"></i><b>Con la computadora:</b> en una hoja de cálculo, si los datos están en la columna A, la frecuencia de «' + X.esc(top[0]) + '» es <code>=CONTAR.SI(A:A;"' + X.esc(top[0]) + '")</code> y la frecuencia relativa se obtiene dividiendo entre <code>=CONTARA(A:A)</code>.</div>';
     X.math($('#tq-pasos'));
+    pintaHL();
   }
-  function tqPre() { $('#tq-pre').innerHTML = Object.keys(PRE).map(function (k) { return '<button type="button" class="btn btn-sm ' + (TQ.pre === k ? 'btn-primary' : 'btn-outline-primary') + ' rounded-pill" data-tq="' + k + '">' + PRE[k].n + '</button>'; }).join('') + '<span class="small text-muted align-self-center">Datos ilustrativos.</span>'; }
-  function tqIni() { $('#tq-data').value = TQ.datos; $('#tq-tipo').value = TQ.tipo; tqPre(); tqR(true); }
+  /* ---------- Fuente de datos: hoja, ejercicio, datos propios o frecuencias de práctica ---------- */
+  var TIPO_TXT = { nom: 'cualitativa nominal', ord: 'cualitativa ordinal', dis: 'cuantitativa discreta', con: 'cuantitativa continua' };
+  /* Un color por clase: fondo pastel para el dato y tono oscuro para el borde (se repiten después de 12 clases). */
+  var PAL = [['#FFD8A8', '#C2410C'], ['#B2F2BB', '#237A36'], ['#A5D8FF', '#1864AB'], ['#FCC2D7', '#A61E4D'], ['#D0BFFF', '#5F3DC4'], ['#FFEC99', '#A16207'],
+    ['#99E9F2', '#0B7285'], ['#FFC9C9', '#C92A2A'], ['#C0EB75', '#4D7C0F'], ['#EEBEFA', '#862E9C'], ['#96F2D7', '#087F5B'], ['#BAC8FF', '#364FC7']];
+  var colc = function (j) { return PAL[j % PAL.length]; };
+  var numerica = function (t) { return t === 'dis' || t === 'con'; };
+  var num = function (v) { return String(parseFloat((+v).toFixed(6))); };
+  function fuente(id) {
+    if (HOJA[id]) return { id: id, nombre: HOJA[id].nombre, tipo: HOJA[id].tipo, dec: HOJA[id].dec || 0, datos: HOJA[id].valores.join(', '), hoja: true, n: HOJA[id].valores.length };
+    if (PRE[id]) return { id: id, nombre: PRE[id].n, tipo: PRE[id].tipo, dec: 0, datos: PRE[id].datos, pre: id };
+    return null;
+  }
+  /* Números del cuadro con su posición (para el resaltado). Coincide con X.nums en datos separados por coma. */
+  function tokens(t) { var out = [], re = /-?\d+(?:\.\d+)?/g, m; while ((m = re.exec(t))) out.push({ i: m.index, s: m[0], v: parseFloat(m[0]) }); return out; }
+  function decimalesTxt(t) { return Math.min(2, tokens(t).reduce(function (m, k) { var i = k.s.indexOf('.'); return Math.max(m, i < 0 ? 0 : k.s.length - i - 1); }, 0)); }
+  function datosModal() {
+    if (TQ.src === 'demo') return null;
+    var f = fuente(TQ.src), vals = numerica(TQ.tipo) ? X.nums(TQ.datos) : X.cats(TQ.datos);
+    return { nombre: f && TQ.datos === f.datos ? f.nombre : 'Datos escritos por ti', valores: vals };
+  }
   function setDatasetMode(data, message) {
     window.dispatchEvent(new CustomEvent('est1:grouped-data', { detail: { values: data ? data.valores : null, digits: data ? data.dec || 0 : 0 } }));
     $('#est1-dataset-status').textContent = message;
   }
+  /* Envía los datos del cuadro al motor de clases (amplitudes.js) si la variable es cuantitativa. */
+  function agrupa() {
+    var f = fuente(TQ.src), propia = !f || TQ.datos !== f.datos, vals = numerica(TQ.tipo) ? X.nums(TQ.datos) : [];
+    var quien = propia ? 'Datos escritos por ti' : f.hoja ? f.nombre : 'Ejercicio «' + f.nombre + '»';
+    var cuenta = propia || !f.hoja ? vals.length || X.cats(TQ.datos).length : f.n;
+    var msg = quien + ': ' + TIPO_TXT[TQ.tipo] + ', ' + cuenta + ' datos' + (!propia && f.hoja ? ' válidos' + (60 - f.n ? '; ' + (60 - f.n) + ' celdas vacías omitidas' : '') : !propia ? ' ilustrativos' : '') + '. ';
+    var cual = $('#tq-cual');
+    if (vals.length >= 2) {
+      LIGA = true;
+      cual.classList.add('d-none');
+      setDatasetMode({ valores: vals, dec: !propia && f.hoja ? f.dec : decimalesTxt(TQ.datos) }, msg + 'La tabla sin agrupar y las clases (secciones 2 a 5) usan estos datos; cada dato se colorea según su clase.');
+    } else {
+      LIGA = false; CL = null;
+      cual.classList.remove('d-none');
+      cual.innerHTML = '<i class="bi bi-info-circle me-1"></i>' + (numerica(TQ.tipo) ? 'Escribe al menos dos números para agruparlos en clases.' : 'La variable es <b>' + TIPO_TXT[TQ.tipo] + '</b>: se resume con la tabla sin agrupar y <b>no se agrupa en clases</b>. Los controles de abajo trabajan con frecuencias de práctica; elige una variable cuantitativa para agrupar datos reales.');
+      setDatasetMode(null, msg + (numerica(TQ.tipo) ? 'Faltan datos para agrupar en clases.' : 'Para agrupar en clases elige una variable cuantitativa; las secciones 3 a 5 muestran frecuencias de práctica.'));
+    }
+    pintaHL();
+  }
+  function carga(id) {
+    var f = fuente(id);
+    if (f) { TQ = { src: id, pre: f.pre || null, datos: f.datos, tipo: f.tipo }; $('#tq-data').value = TQ.datos; $('#tq-tipo').value = TQ.tipo; crece(); }
+    else TQ.src = id;
+    FOCO = null;
+    $('#est1-dataset').value = id;
+    tqR(!!f);
+    if (id === 'demo') {
+      LIGA = false; CL = null; $('#tq-cual').classList.add('d-none');
+      setDatasetMode(null, 'Frecuencias de práctica: las secciones 3 a 5 usan frecuencias generadas, sin datos; la tabla sin agrupar conserva los datos del cuadro.');
+      pintaHL();
+    } else agrupa();
+    renderDatasetModal(datosModal());
+  }
+
+  /* ---------- Resaltado: cada dato del cuadro con el color de su clase (límites reales) ---------- */
+  /* Misma regla que binObservations de amplitudes.js: la clase j empieza en Li y termina antes del Li siguiente. */
+  function claseDe(v) {
+    if (!CL) return -1;
+    for (var j = CL.rows.length - 1; j >= 0; j--) if (j === 0 || v >= CL.rows[j].Li - 1e-9) return j;
+    return -1;
+  }
+  var activo = function () { return !!(CL && CL.source && LIGA && numerica(TQ.tipo)); };
+  function pintaHL() {
+    var bd = $('#tq-bd'), t = TQ.datos, h = '', p = 0, ok = activo(), cnt = ok ? CL.rows.map(function () { return 0; }) : [];
+    if (ok) tokens(t).forEach(function (k) {
+      var j = claseDe(k.v); if (j < 0) return; cnt[j]++;
+      h += X.esc(t.slice(p, k.i)) + '<mark class="' + (FOCO !== null && FOCO !== j ? 'off' : '') + '" style="--hb:' + colc(j)[0] + '">' + X.esc(k.s) + '</mark>'; p = k.i + k.s.length;
+    });
+    bd.innerHTML = h + X.esc(t.slice(p)) + '\n ';
+    bd.dataset.cuentas = cnt.join(',');
+    var leg = $('#tq-leg');
+    if (!ok) { leg.innerHTML = ''; pintaTabla(); return; }
+    var u = CL.u, d = (String(u).split('.')[1] || '').length + 1;
+    leg.innerHTML = '<div class="tq-leg__t"><i class="bi bi-palette me-1"></i>Cada color es una clase, con sus <b>límites reales</b> (fronteras). Toca una para resaltar sus datos:</div>'
+      + '<div class="tq-leg__g">' + CL.rows.map(function (r, j) {
+        var lb = num(r.Li - u / 2), ub = num(r.top + u / 2), c = colc(j);
+        return '<button type="button" class="tq-chip' + (FOCO === j ? ' on' : '') + '" data-cl="' + j + '" aria-pressed="' + (FOCO === j) + '" style="--hb:' + c[0] + ';--hc:' + c[1] + '"><i aria-hidden="true"></i><span class="mono">' + lb + ' – ' + ub + '</span><b>f = ' + cnt[j] + '</b></button>';
+      }).join('') + (FOCO !== null ? '<button type="button" class="tq-chip tq-chip--all" data-cl="all"><i class="bi bi-eye me-1" aria-hidden="true"></i>Ver todas</button>' : '') + '</div>';
+    void d;
+    pintaTabla();
+  }
+  /* Las filas de la tabla en clases (sección 3) llevan el mismo color que sus datos. */
+  function pintaTabla() {
+    var trs = document.querySelectorAll('#tbl tbody tr'), ok = activo() && trs.length === CL.rows.length;
+    trs.forEach(function (tr, j) {
+      var c = ok ? colc(j) : null;
+      tr.classList.toggle('tq-cls', !!c); tr.classList.toggle('tq-off', !!c && FOCO !== null && FOCO !== j);
+      if (c) { tr.style.setProperty('--hb', c[0]); tr.style.setProperty('--hc', c[1]); } else { tr.style.removeProperty('--hb'); tr.style.removeProperty('--hc'); }
+    });
+  }
+  /* El cuadro crece con su contenido: así el resaltado de fondo queda alineado con el texto (sin barra de desplazamiento). */
+  function crece() { var ta = $('#tq-data'); if (!ta) return; ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 2) + 'px'; }
+
+  /* ---------- Ventana «Ver datos» ---------- */
   function renderDatasetModal(data) {
     var summary = $('#est1-data-summary'), values = $('#est1-data-values');
     values.innerHTML = '';
     if (!data) {
-      summary.textContent = 'El ejemplo de práctica genera sus frecuencias directamente; selecciona una hoja para consultar sus observaciones.';
+      summary.textContent = 'Las frecuencias de práctica no tienen datos; elige una variable de la hoja o un ejercicio para consultar sus observaciones.';
       return;
     }
     summary.textContent = data.nombre + ': ' + data.valores.length + ' observaciones. Las celdas vacías no se incluyen.';
@@ -254,6 +347,62 @@
     cnt.innerHTML = '<span class="dv-n">' + idx.length + '</span> de ' + DV.vals.length + ' datos marcados'
       + '<div class="dv-chips">' + keys.map(function (v) { return '<span class="dv-chip"><b>' + X.esc(v) + '</b> × ' + g[v] + '</span>'; }).join('') + '</div>';
   }
+
+  /* ---------- PDF de los datos (solo los datos, sin tablas ni cálculos) ---------- */
+  /* Generador mínimo de PDF 1.4: texto con Helvetica (WinAnsi), sin bibliotecas. */
+  var WIN = { 8211: 150, 8212: 151, 8216: 145, 8217: 146, 8220: 147, 8221: 148, 8226: 149, 8230: 133, 8364: 128 };
+  function pdfTxt(s) { var o = ''; for (var i = 0; i < s.length; i++) { var c = s.charCodeAt(i); c = c < 256 ? c : (WIN[c] || 63); var ch = String.fromCharCode(c); o += ch === '(' || ch === ')' || ch === '\\' ? '\\' + ch : ch; } return o; }
+  /* Ancho aproximado de un texto en Helvetica (fracción del tamaño de letra). */
+  function ancho(s, t) { var w = 0; for (var i = 0; i < s.length; i++) { var c = s[i]; w += /[0-9]/.test(c) ? 0.556 : /[ ,.;:]/.test(c) ? 0.278 : /[A-ZÁÉÍÓÚÑ@]/.test(c) ? 0.68 : 0.52; } return w * t; }
+  /* paginas: [[x, y, tamaño, negrita, texto], …] por página. Devuelve el PDF como cadena binaria (un byte por carácter). */
+  function pdfDoc(paginas, W, H) {
+    var objs = ['<< /Type /Catalog /Pages 2 0 R >>', '', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'], kids = [];
+    paginas.forEach(function (items) {
+      var st = items.map(function (it) { return 'BT /' + (it[3] ? 'F2' : 'F1') + ' ' + it[2] + ' Tf ' + it[0].toFixed(2) + ' ' + it[1].toFixed(2) + ' Td (' + pdfTxt(it[4]) + ') Tj ET'; }).join('\n');
+      objs.push('<< /Length ' + st.length + ' >>\nstream\n' + st + '\nendstream');
+      objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (objs.length) + ' 0 R >>');
+      kids.push(objs.length + ' 0 R');
+    });
+    objs[1] = '<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + kids.length + ' >>';
+    var out = '%PDF-1.4\n%\u00e2\u00e3\u00cf\u00d3\n', off = [];
+    objs.forEach(function (o, i) { off.push(out.length); out += (i + 1) + ' 0 obj\n' + o + '\nendobj\n'; });
+    var xref = out.length;
+    out += 'xref\n0 ' + (objs.length + 1) + '\n0000000000 65535 f \n' + off.map(function (o) { return ('000000000' + o).slice(-10) + ' 00000 n \n'; }).join('');
+    out += 'trailer\n<< /Size ' + (objs.length + 1) + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF\n';
+    return out;
+  }
+  /* PDF de los datos que están en el cuadro: título y los datos separados por coma. */
+  function pdfVariable() {
+    var d = datosModal(); if (!d) return null;
+    var W = 612, H = 792, M = 72, T = 11, LH = 16, pags = [[]], y = H - M, linea = '', lineas = [];
+    d.valores.map(String).forEach(function (v, i, a) { var pieza = v + (i < a.length - 1 ? ', ' : ''); if (linea && ancho(linea + pieza, T) > W - 2 * M) { lineas.push(linea.replace(/\s+$/, '')); linea = ''; } linea += pieza; });
+    if (linea) lineas.push(linea);
+    pags[0].push([M, y, 14, true, d.nombre + ' (' + d.valores.length + ' datos)']); y -= 28;
+    lineas.forEach(function (l) { if (y < M) { pags.push([]); y = H - M; } pags[pags.length - 1].push([M, y, T, false, l]); y -= LH; });
+    return { pdf: pdfDoc(pags, W, H), nombre: 'datos-' + (TQ.src === 'mio' ? 'propios' : TQ.src) + '.pdf' };
+  }
+  /* PDF de toda la hoja: una columna por variable, con sus datos tal como están en la hoja (sin celdas vacías). */
+  function pdfHoja() {
+    var ids = Object.keys(HOJA), W = 792, H = 612, M = 36, cw = (W - 2 * M) / ids.length, POR = 40, LH = 12;
+    var filas = Math.max.apply(null, ids.map(function (id) { return HOJA[id].valores.length; })), pags = [];
+    for (var a = 0; a < filas; a += POR) {
+      var it = [[M, H - M, 12, true, 'Hoja de datos']];
+      ids.forEach(function (id, c) { it.push([M + c * cw + 2, H - M - 22, 9, true, HOJA[id].nombre]); it.push([M + c * cw + 2, H - M - 33, 8, false, '(' + HOJA[id].valores.length + ')']); });
+      for (var r = a; r < Math.min(filas, a + POR); r++) ids.forEach(function (id, c) { var v = HOJA[id].valores[r]; if (v !== undefined) it.push([M + c * cw + 2, H - M - 50 - (r - a) * LH, 9, false, String(v)]); });
+      pags.push(it);
+    }
+    return { pdf: pdfDoc(pags, W, H), nombre: 'hoja-de-datos.pdf' };
+  }
+  function baja(o) {
+    if (!o) return;
+    var b = new Uint8Array(o.pdf.length); for (var i = 0; i < o.pdf.length; i++) b[i] = o.pdf.charCodeAt(i) & 255;
+    var url = URL.createObjectURL(new Blob([b], { type: 'application/pdf' })), a = document.createElement('a');
+    a.href = url; a.download = o.nombre; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+  window.EST12 = { pdfVariable: pdfVariable, pdfHoja: pdfHoja, carga: carga, estado: function () { return { src: TQ.src, tipo: TQ.tipo, liga: LIGA, cl: CL, foco: FOCO }; } };
+
+  /* ---------- Eventos ---------- */
   document.addEventListener('click', function (e) {
     var b = e.target.closest && e.target.closest('#est1-data-values .dv-b');
     if (b) {
@@ -262,50 +411,47 @@
         .forEach(function (j) { if (on) DV.sel[j] = 1; else delete DV.sel[j]; });
       dvPaint(); return;
     }
-    if (e.target.closest && e.target.closest('#est1-data-values [data-dv-clear]')) { DV.sel = {}; dvPaint(); }
+    if (e.target.closest && e.target.closest('#est1-data-values [data-dv-clear]')) { DV.sel = {}; dvPaint(); return; }
+    var ch = e.target.closest && e.target.closest('[data-cl]');
+    if (ch) { FOCO = ch.dataset.cl === 'all' || FOCO === +ch.dataset.cl ? null : +ch.dataset.cl; pintaHL(); return; }
+    var p = e.target.closest && e.target.closest('[data-pdf]');
+    if (p) { baja(p.dataset.pdf === 'hoja' ? pdfHoja() : pdfVariable()); return; }
+    if (e.target.closest && e.target.closest('#tq-anim')) tqR(true);
   });
-  function loadDataset(id) {
-    if (id === 'demo') {
-      setDatasetMode(null, 'La hoja de datos no modifica la sección 2; se muestran frecuencias de práctica en las secciones 4–6.');
-      renderDatasetModal(null);
-    } else {
-      var data = HOJA[id];
-      if (!data || data.tipo === 'nom') throw new Error('Variable cuantitativa de la hoja de datos no reconocida: ' + id);
-      var faltantes = 60 - data.valores.length;
-      var tipo = data.tipo === 'con' ? 'cuantitativa continua' : 'cuantitativa discreta';
-      var status = data.nombre + ': ' + tipo + ', ' + data.valores.length + ' datos válidos; ' + faltantes + ' celdas vacías omitidas.';
-      status += ' Se aplica a las secciones 3–6; la sección 2 conserva sus propios datos.';
-      setDatasetMode(data, status);
-      renderDatasetModal(data);
-    }
-    X.guarda(DATASET_KEY, id);
-  }
-  /* Si se edita n, una frecuencia o se usa un generador con una hoja activa, la app pasa a frecuencias de práctica. */
+  var tmA;
+  document.addEventListener('input', function (e) {
+    if (e.target.id !== 'tq-data') return;
+    var primera = TQ.src !== 'mio';
+    TQ.datos = e.target.value; TQ.src = 'mio'; TQ.pre = null; FOCO = null; $('#est1-dataset').value = 'mio';
+    /* Al empezar a escribir sobre datos cualitativos, si todo lo escrito son números se propone el tipo cuantitativo (se puede cambiar). */
+    var partes = X.cats(TQ.datos);
+    if (primera && !numerica(TQ.tipo) && partes.length && partes.every(function (p) { return /^-?\d+(\.\d+)?$/.test(p); })) { TQ.tipo = partes.some(function (p) { return p.indexOf('.') >= 0; }) ? 'con' : 'dis'; $('#tq-tipo').value = TQ.tipo; }
+    crece(); tqR(false);
+    clearTimeout(tmA); tmA = setTimeout(function () { agrupa(); renderDatasetModal(datosModal()); }, 500);
+  });
+  document.addEventListener('change', function (e) { if (e.target.id === 'tq-tipo') { TQ.tipo = e.target.value; FOCO = null; tqR(true); agrupa(); renderDatasetModal(datosModal()); } });
+  window.addEventListener('est1:grouped-render', function (e) { CL = e.detail; pintaHL(); });
+  /* Si se edita n, una frecuencia o se usa un generador, amplitudes.js pasa a frecuencias de práctica. */
   var QUE = { n: 'el tamaño de la muestra (<i>n</i>)', fi: 'una frecuencia', gen: 'el generador de frecuencias' };
   window.addEventListener('est1:grouped-detach', function (e) {
-    var sel = $('#est1-dataset'), op = sel.options[sel.selectedIndex], hoja = op ? op.text.replace(/ \(.*$/, '') : 'la hoja';
-    sel.value = 'demo'; X.guarda(DATASET_KEY, 'demo'); renderDatasetModal(null);
+    var sel = $('#est1-dataset'), op = sel.options[sel.selectedIndex], hoja = op ? op.text.replace(/ \(.*$/, '') : 'los datos';
+    var antes = TQ.src;
+    TQ.src = 'demo'; LIGA = false; CL = null; FOCO = null; sel.value = 'demo'; pintaHL();
     $('#est1-dataset-status').innerHTML = '<i class="bi bi-pencil-square me-1"></i>Cambiaste ' + (QUE[e.detail && e.detail.why] || 'un dato')
       + ': ahora trabajas con <b>frecuencias de práctica</b>. Se conservaron los límites, las clases y las frecuencias que tenías; vuelve a elegir «' + X.esc(hoja) + '» para usar sus datos.';
+    void antes;
   });
-  function datasetIni() {
-    var select = $('#est1-dataset');
-    var sheets = Object.keys(HOJA).filter(function (id) { return HOJA[id].tipo !== 'nom'; });
-    select.innerHTML += sheets.map(function (id) {
-      var data = HOJA[id], tipo = data.tipo === 'con' ? 'continua' : 'discreta';
-      return '<option value="' + id + '">' + X.esc(data.nombre) + ' (' + data.valores.length + ' datos, ' + tipo + ')</option>';
-    }).join('');
-    var saved = X.lee(DATASET_KEY), id = sheets.indexOf(saved) >= 0 ? saved : 'demo';
-    select.value = id;
-    loadDataset(id);
-    select.addEventListener('change', function () { loadDataset(select.value); });
+  function selIni() {
+    var sel = $('#est1-dataset');
+    sel.innerHTML = '<optgroup label="Hoja de datos">' + Object.keys(HOJA).map(function (id) {
+      var h = HOJA[id]; return '<option value="' + id + '">' + X.esc(h.nombre) + ' (' + h.valores.length + ' datos, ' + TIPO_TXT[h.tipo].split(' ')[1] + ')</option>';
+    }).join('') + '</optgroup><optgroup label="Ejercicios">' + Object.keys(PRE).map(function (id) { return '<option value="' + id + '">' + X.esc(PRE[id].n) + '</option>'; }).join('')
+      + '</optgroup><optgroup label="Otros"><option value="mio">Datos escritos por ti</option><option value="demo">Frecuencias de práctica (sin datos)</option></optgroup>';
+    sel.addEventListener('change', function () { carga(sel.value); });
+    var tb = $('#tbl tbody'); if (tb && window.MutationObserver) new MutationObserver(pintaTabla).observe(tb, { childList: true });
+    var tw; window.addEventListener('resize', function () { clearTimeout(tw); tw = setTimeout(crece, 150); });
   }
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-tq]'); if (b) { var p = PRE[b.dataset.tq]; TQ = { pre: b.dataset.tq, datos: p.datos, tipo: p.tipo }; X.guarda('EST1-U1-T02-EJ01', TQ); tqIni(); return; }
-    if (e.target.closest('#tq-anim')) tqR(true);
-  });
-  document.addEventListener('input', function (e) { if (e.target.id === 'tq-data') { TQ.datos = e.target.value; TQ.pre = null; X.guarda('EST1-U1-T02-EJ01', TQ); tqPre(); tqR(false); } });
-  document.addEventListener('change', function (e) { if (e.target.id === 'tq-tipo') { TQ.tipo = e.target.value; X.guarda('EST1-U1-T02-EJ01', TQ); tqR(true); } });
+  function tqIni() { selIni(); carga(SRC_DEF); }
 
   /* ======================= sc · Conclusiones e inferencias informales ======================= */
   function ciIni() {
@@ -349,6 +495,6 @@
     window.addEventListener('hashchange', function () { if (location.hash === '#s7') abre(); });
   }
 
-  function ini() { ctxR(); tvR(); tqIni(); ciIni(); datasetIni(); exColIni(); }
+  function ini() { ctxR(); tvR(); tqIni(); ciIni(); exColIni(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ini); else ini();
 })();

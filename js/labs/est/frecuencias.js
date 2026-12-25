@@ -493,11 +493,12 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     /* ---------- Gráfica ---------- */
     const posOf = v => { const rs = ST.rows; let j = rs.findIndex(r => v < r.L + r.w - 1e-9); if (j < 0) j = rs.length - 1; return j + 1 + (v - rs[j].L) / rs[j].w; };
     const vlines = { id: 'vlines', afterDatasetsDraw(ch) {
-      if (!ST) return; const _t = $('#g-type').value; if (_t === 'Fa' || _t === 'Fr') return;
+      /* ch.$lineas: las líneas dibujadas, para la vista 3D (js/3d/c3d-est1-t03.js, G33) */
+      ch.$lineas = []; if (!ST) return; const _t = $('#g-type').value; if (_t === 'Fa' || _t === 'Fr') return;
       const { ctx, chartArea: a } = ch, N = ch.data.labels.length, w = (a.right - a.left) / N;
       [['g-mean', ST.mean, CL.mean, 'Media'], ['g-med', ST.median, CL.med, 'Mediana'], ['g-mode', ST.mode, CL.mode, 'Moda']].forEach(([id, v, col, lb], i) => {
         if (!$('#' + id).checked || !isFinite(v)) return;
-        const x = a.left + posOf(v) * w;
+        const x = a.left + posOf(v) * w; ch.$lineas.push({ lb, v, col, pos: posOf(v) });
         ctx.save(); ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.setLineDash([7, 5]); ctx.beginPath(); ctx.moveTo(x, a.top); ctx.lineTo(x, a.bottom); ctx.stroke();
         ctx.setLineDash([]); ctx.fillStyle = col; ctx.font = 'bold 12px Segoe UI, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`${lb} ${fmt(v, 2)}`, x, a.top + 14 + i * 15); ctx.restore();
       });

@@ -282,7 +282,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     }
     function renderVarLive(s) {
       const box = $('#var-live');
-      if (!S.var) { box.innerHTML = `<div class="col-12"><div class="small text-muted"><i class="bi bi-info-circle me-1"></i>Activa «Diferentes amplitudes» (arriba, en la sección 1 o aquí) para ver el procedimiento con tus datos: las amplitudes, los límites encadenados y las densidades.</div></div>`; return; }
+      if (!S.var) { box.innerHTML = `<div class="col-12"><div class="small text-muted"><i class="bi bi-info-circle me-1"></i>Activa «Diferentes amplitudes» (arriba, en «Datos y tabla de frecuencias», o aquí) para ver el procedimiento con tus datos: las amplitudes, los límites encadenados y las densidades.</div></div>`; return; }
       /* SITIO: una sola tabla. Frecuencia, densidad y comparación se agregan como columnas a «Amplitud de cada clase» (#amp-tbl). */
       box.innerHTML = `<div class="col-12"><div class="small text-muted"><i class="bi bi-table me-1"></i>Tus clases con amplitudes diferentes están en la tabla <a href="#amp-tbl"><b>Amplitud de cada clase</b></a> de abajo: con la amplitud activada se agregan las columnas <b>Frecuencia</b>, <b>Densidad</b> y <b>Comparación</b> (la densidad más alta es la clase modal).</div></div>`;
     }
@@ -763,7 +763,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
       const mr = rs[s.mi], q = (s.half - mr.faPrev) / mr.fi, or = rs[s.oi];
       const st = [];
       st.push(['Amplitud de la clase', fd(R ? T`A = F_{sup} - F_{inf} = ${f(r1.ub)} - ${f(r1.lb)} = ${K(CL.A, f(r1.w))}` : T`A = L_s - L_i + 1 = ${f(r1.Ls)} - ${f(r1.Li)} + 1 = ${K(CL.A, f(r1.w))}`), R ? 'Con fronteras reales: Li − 0.5 y Ls + 0.5.' : 'Se suma 1 porque la clase es cerrada (incluye ambos límites).']);
-      st.push([R ? 'Fronteras reales y marcas de clase' : 'Marcas de clase', fd(T`${rs.map((r, j) => `x_{${j + 1}} = ${R ? `\\frac{${f(r.lb)} + ${f(r.ub)}}{2}` : `\\frac{${f(r.Li)} + ${f(r.Ls)}}{2}`} = ${f(r.x)}`).slice(0, 3).join(' \\qquad ')} \qquad \cdots`), 'Se calcula igual en cada clase; mira la tabla de la sección 2 para ver todas.']);
+      st.push([R ? 'Fronteras reales y marcas de clase' : 'Marcas de clase', fd(T`${rs.map((r, j) => `x_{${j + 1}} = ${R ? `\\frac{${f(r.lb)} + ${f(r.ub)}}{2}` : `\\frac{${f(r.Li)} + ${f(r.Ls)}}{2}`} = ${f(r.x)}`).slice(0, 3).join(' \\qquad ')} \qquad \cdots`), 'Se calcula igual en cada clase; mira la tabla de la sección «Tabla de frecuencias» para ver todas.']);
       st.push(['Suma de xi · fi y tamaño de la muestra', fd(T`\sum x_i f_i = ${txs.join(' + ')} = ${f2(s.sfx)}`) + fd(T`n = \sum f_i = ${rs.map(r => r.fi).join(' + ')} = ${K(CL.n, s.n)}`)]);
       st.push(['Media', fd(T`\bar{x} = \frac{\sum x_i f_i}{n} = \frac{${f2(s.sfx)}}{${s.n}} = ${K(CL.mean, f2(s.mean))}`)]);
       st.push(['Mediana: mitad de los datos y clase mediana', fd(T`\frac{n}{2} = \frac{${s.n}}{2} = ${f(s.half)}`) + `<div class="small">${rs.map(r => `<span class="cmp-chip ${r.j === s.mi ? 'on' : ''}">Fa${r.j + 1} = ${r.Fa}</span>`).join(' ')}</div>`, `La primera Fa ≥ ${f(s.half)} es ${mr.Fa}: la clase mediana es la ${mr.j + 1}.`]);
@@ -805,17 +805,23 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         $('#sturges-live').innerHTML = fi(T`k = 1 + 3.322 \, \log_{10}(${n}) = ${pp(id, f(kS, 2))} \approx \mathbf{${Math.round(kS)}}`);
       } else $('#sturges-live').textContent = 'Necesitas n ≥ 2 para aplicar Sturges.';
       const s = calc(), err = $('#err');
-      if (s.err) { err.classList.remove('d-none'); err.innerHTML = `<i class="bi bi-exclamation-triangle-fill text-danger me-1"></i>${s.err}`; $('#results').classList.add('d-none'); ST = null; $('#data-stats').innerHTML = ''; math($('#s1')); initPops(); return; }
+      if (s.err) { avisaClases(null); err.classList.remove('d-none'); err.innerHTML = `<i class="bi bi-exclamation-triangle-fill text-danger me-1"></i>${s.err}`; $('#results').classList.add('d-none'); ST = null; $('#data-stats').innerHTML = ''; math($('#s1')); initPops(); return; }
       ST = s;
       if (n < 2) { err.classList.remove('d-none'); err.innerHTML = `<i class="bi bi-exclamation-triangle-fill text-danger me-1"></i>La suma de frecuencias es ${n}: necesitas al menos 2 observaciones.`; } else err.classList.add('d-none');
       $('#results').classList.remove('d-none');
       $('#data-stats').innerHTML = [['Rango R', fmt(s.R)], ['Clases k', s.k], [s.var ? 'Amplitud media' : 'Amplitud A', fmt(s.c)], ...(s.var ? [['Σ A', fmt(s.sumW)]] : []), ['n (suma de fi)', n]].map(([a, b]) => `<span class="stat-pill">${a}: <b>${b}</b></span>`).join('');
-      buildPops(s); renderWStatus(s); renderSteps(s); renderVarLive(s); renderAmpTbl(s); renderTable(s); renderReal(s); renderTiles(s); renderDetail(s);
+      buildPops(s); renderWStatus(s); renderSteps(s); renderVarLive(s); renderAmpTbl(s); renderTable(s); renderReal(s); renderTiles(s); renderDetail(s); avisaClases(s);
       const key = [S.lo, S.hi, S.k, S.d, S.sel, S.vt, S.real, s.var ? s.ws.join(',') : ''].join('|');
       if (force || key !== VKEY) { VKEY = key; drawViz(s); drawStrip(s); renderOpen(s); }
       math(); initPops(); ANIM = false;
       if ($('#manualModal').classList.contains('show')) renderManual();
       if (keep) { const el = $(`.fi-in[data-j="${keep.j}"]`); if (el) { el.focus(); try { el.setSelectionRange(keep.a, keep.b); } catch (e) {} } }
+    }
+
+    /* Avisa a la página (est1-u1-t02.js) las clases calculadas, para colorear cada dato según su clase.
+       rows: Li, top (mayor valor que cabe), fi; u: unidad de medida; source: true si las frecuencias salen de datos reales. */
+    function avisaClases(s) {
+      window.dispatchEvent(new CustomEvent('est1:grouped-render', { detail: s ? { rows: s.rows.map(r => ({ j: r.j, Li: r.Li, Ls: r.Ls, top: r.top, fi: r.fi, closed: r.closed })), u: s.u, real: s.real, source: !!SOURCE_VALUES } : null }));
     }
 
     window.addEventListener('est1:grouped-data', e => {

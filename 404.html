@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <!-- G27: GitHub Pages sirve esta página para cualquier ruta que no existe, a cualquier profundidad
+       (p. ej. /CCH-Programas/materias/mat1/no-existe.html). Por eso la base se fija aquí, antes de los estilos:
+       /CCH-Programas/ en GitHub Pages y en un servidor local con esa carpeta, y la raíz (/) en los demás casos. -->
+  <script>(function () { var m = location.pathname.match(/^\/CCH-Programas\//i), b = document.createElement('base'); b.href = m ? m[0] : '/'; document.head.appendChild(b); })();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Página no encontrada · Programas de Estudio 2024 · NEQUIZ</title>
+  <meta name="description" content="Página no encontrada. Programas de Estudio 2024 del CCH-UNAM, Plantel Oriente." data-g27>
+  <link rel="icon" href="assets/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icono-512.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/main.css" rel="stylesheet">
+</head>
+<body data-base="./" data-pagina="e404">
+  <div id="site-header"></div>
+  <main id="contenido">
+    <section class="inicio-hero e404-hero" aria-labelledby="e404-titulo">
+      <div class="contenedor">
+        <div class="inicio-logo" aria-hidden="true"><i class="bi bi-signpost-split-fill"></i></div>
+        <p class="e404-codigo" aria-hidden="true">404</p>
+        <h1 id="e404-titulo">No encontramos esta página</h1>
+        <p class="inicio-sub">La dirección <code id="e404-ruta" class="e404-ruta"></code> no existe en el sitio. Puede que la liga esté mal escrita o que la página haya cambiado de nombre.</p>
+        <div class="e404-acciones">
+          <a class="e404-btn e404-btn--pri" href="index.html"><i class="bi bi-house-door-fill" aria-hidden="true"></i>Ir al inicio</a>
+          <button type="button" class="e404-btn" id="e404-atras"><i class="bi bi-arrow-left" aria-hidden="true"></i>Volver a la página anterior</button>
+        </div>
+      </div>
+    </section>
+    <section class="contenedor e404-cuerpo" aria-labelledby="e404-asig">
+      <h2 id="e404-asig" class="e404-h">Asignaturas</h2>
+      <div id="e404-lista" aria-live="polite"></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/model/data.js"></script>
+  <script src="js/views/header.js"></script>
+  <script src="js/views/footer.js"></script>
+  <script src="js/views/util.js"></script>
+  <script src="js/controllers/app.js"></script>
+  <script>
+  /* La lista de asignaturas sigue el mismo candado que el menú del encabezado: con la sesión cerrada solo se ofrece el inicio. */
+  (function () {
+    'use strict';
+    var ruta = document.getElementById('e404-ruta'), atras = document.getElementById('e404-atras');
+    ruta.textContent = decodeURIComponent(location.pathname);
+    if (history.length > 1) atras.addEventListener('click', function () { history.back(); }); else atras.hidden = true;
+    function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    var AREAS = { MAT: 'Matemáticas', EST: 'Estadística y Probabilidad', CIB: 'Cibernética y Computación', FIL: 'Filosofía', TSF: 'Temas Selectos de Filosofía' };
+    function pinta(cat) {
+      var host = document.getElementById('e404-lista');
+      if (!APP.abierto()) {
+        host.innerHTML = '<p class="e404-candado"><i class="bi bi-shield-lock" aria-hidden="true"></i>La lista de asignaturas está protegida con contraseña. ' +
+          '<a href="index.html#acceso">Escríbela en el inicio</a> para ver las asignaturas.</p>';
+        return;
+      }
+      var grupos = [], mapa = {};
+      cat.asignaturas.forEach(function (a) {
+        var k = a.codigo.slice(0, 3);
+        if (!mapa[k]) { mapa[k] = { nombre: AREAS[k] || k, items: [] }; grupos.push(mapa[k]); }
+        mapa[k].items.push('<li><a href="materias/' + esc(a.carpeta) + '/index.html">' + esc(a.nombre) + '</a></li>');
+      });
+      host.innerHTML = '<div class="e404-grupos">' + grupos.map(function (g) {
+        return '<div class="e404-grupo"><h3>' + esc(g.nombre) + '</h3><ul>' + g.items.join('') + '</ul></div>';
+      }).join('') + '</div>';
+    }
+    document.addEventListener('DOMContentLoaded', function () {
+      Modelo.catalogo().then(pinta).catch(function () { /* app.js ya avisa si no se pudieron cargar los datos */ });
+    });
+  })();
+  </script>
+</body>
+</html>

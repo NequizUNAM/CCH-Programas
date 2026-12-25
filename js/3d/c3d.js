@@ -21,7 +21,11 @@
      y tocar una pieza 3D reenvía el clic a su elemento 2D.
    · Un solo WebGLRenderer por página; cada vista copia el cuadro a su propio
      lienzo 2D (los navegadores limitan los contextos WebGL).
-   · ?vista=3d en la dirección abre todas las figuras en 3D (pruebas, clase).
+   · ?vista=3d en la dirección abre todas las figuras en 3D (pruebas, clase); ?vista=2d, en 2D con el interruptor.
+   · G38: <svg data-c3d-modo="3d"> abre en 3D por sí misma; <body data-c3d-raiz="selector"> limita qué zonas se acoplan.
+   · G34: en Cibernética I (body data-codigo «CIB1-…», o cualquier página con <body data-c3d="3d">) las figuras
+     abren en 3D y sin el interruptor; la figura 2D sigue debajo como fuente, para el lector de pantalla, al
+     imprimir y como respaldo si no hay WebGL o no se descarga three.js (entonces vuelve el interruptor).
    · Los lienzos animados (canvas 2D) no tienen formas que leer: cada uno
      registra su escena propia con C3D.lienzo(selector, def) (por ejemplo
      js/3d/c3d-circuitos.js) y la vista la anima con el mismo estado que usa
@@ -31,6 +35,13 @@
      gráficas en js/3d/c3d-est.js. Si un laboratorio rehace todo el contenedor
      de una figura (los pasos de sus problemas), la figura nueva conserva el
      modo 2D o 3D que se eligió en ese lugar.
+   · G36: animación de llenado. Una pieza puede pedir su turno con
+     api.entra(objeto, orden, fn?, {dur, paso, total}): al encender el 3D (si la
+     figura 2D no trae la clase noanim) y con el botón ▶ las piezas aparecen en
+     ese orden (al encender: si lo pidió quien usa la página o si el 2D se dibujó animado; nunca con .no-anim o .still); fn(t, objeto) dibuja cada instante (t de 0 a 1) y el estado natural
+     de la pieza es el final. Con movimiento reducido no se anima. En 3D, las
+     animaciones de entrada de la figura 2D (.est-grow, .sc-pt…) quedan en su
+     estado final (css/c3d.css) para que el modelo lea las posiciones definitivas.
    ========================================================================== */
 (function () {
   'use strict';
@@ -44,7 +55,12 @@
   var GRUPO = { g: 1, a: 1, svg: 1, 'switch': 1 };
   var FORMA = { rect: 1, circle: 1, ellipse: 1, line: 1, polyline: 1, polygon: 1, path: 1 };
   var ROLES = /^(button|link|checkbox|radio|switch|tab|option|menuitem|slider|spinbutton)$/;
-  var AUTO = /(?:^|[?&])vista=3d(?:&|$)/.test(location.search);
+  var VISTA = (/(?:^|[?&])vista=(2d|3d)(?:&|$)/.exec(location.search) || [])[1] || '', AUTO = VISTA === '3d';
+  /* G34: la página pide sus figuras solo en 3D (Cibernética I); Estadística y las demás siguen en 2D con el interruptor */
+  function solo3d() {
+    var b = document.body; if (VISTA || !b) return false;
+    var d = b.getAttribute('data-c3d'); return d ? d === '3d' : /^CIB1-/.test(b.getAttribute('data-codigo') || '');
+  }
 
   function lim(v, a, b) { return v < a ? a : v > b ? b : v; }
   function num(v, d) { var f = parseFloat(v); return isFinite(f) ? f : d; }
@@ -356,15 +372,19 @@
     s.m = '2d'; s.cache = new Map(); s.clics = []; s.lift = new Map(); s.rz = null; s.foco = null;
     var vb = def ? { x: 0, y: 0, width: def.ancho, height: def.alto } : svg.viewBox.baseVal; s.vb = { x: vb.x, y: vb.y, width: vb.width, height: vb.height };
     s.e0 = def && def.el0 != null ? def.el0 * GRAD : EL0; s.a0 = def && def.az0 != null ? def.az0 * GRAD : azIni(vb);
+    /* G34: giro inicial propio de una figura SVG (<svg data-c3d-el="38" data-c3d-az="-14">, en grados) */
+    if (!def && svg.hasAttribute('data-c3d-el')) s.e0 = lim(num(svg.getAttribute('data-c3d-el'), 56) * GRAD, ELMIN, ELMAX);
+    if (!def && svg.hasAttribute('data-c3d-az')) s.a0 = lim(num(svg.getAttribute('data-c3d-az'), -20) * GRAD, -AZMAX, AZMAX);
     s.D = Math.max(vb.width, vb.height); s.cx = vb.x + vb.width / 2; s.cy = vb.y + vb.height / 2;
     var w = s.w = document.createElement('div'); w.className = 'c3d'; w.setAttribute('data-modo', '2d'); w.__vista = s;
     w.innerHTML = '<div class="c3d__cab"><span class="c3d__msg" aria-hidden="true"></span><span class="visually-hidden c3d__vivo" aria-live="polite"></span>' +
       '<div class="c3d__modo" role="group" aria-label="Tipo de vista de la figura">' +
       '<button type="button" data-m="2d" aria-pressed="true" title="Figura plana (2D)">2D</button>' +
       '<button type="button" data-m="3d" aria-pressed="false" title="Modelo en 3D hecho con three.js">3D</button></div></div><div class="c3d__lienzo"></div>';
+    s.solo = solo3d(); if (s.solo) w.classList.add('c3d--solo3d');
     slot.insertBefore(w, svg);
     s.cab = w.firstChild; s.lz = w.lastChild; s.lz.appendChild(svg);
-    w.querySelector('.c3d__modo').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) s.modo(b.getAttribute('data-m')); });
+    w.querySelector('.c3d__modo').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { s.pidio = true; s.modo(b.getAttribute('data-m')); } });
     if (window.ResizeObserver) {
       /* se atiende en el siguiente cuadro: así los cambios propios (relleno inferior, lienzo) no provocan el aviso «ResizeObserver loop» */
       s.ro = new ResizeObserver(function () { if (s.rafRO) return; s.rafRO = requestAnimationFrame(function () { s.rafRO = 0; s.alinea(); if (s.m === '3d') { if (s.espera) s.enciende(); else s.mide(); } }); });
@@ -374,7 +394,9 @@
     svg.addEventListener('focusout', function () { s.foco = null; if (s.m === '3d') s.realza(null); });
     s.alinea();
     /* el laboratorio volvió a dibujar la figura (otro SVG en el mismo lugar): conserva el modo que se eligió */
-    if (AUTO || (slot && slot.__c3dModo === '3d') || (s.clave && memo[s.clave] === '3d')) setTimeout(function () { s.modo('3d'); }, 30);
+    /* G38: <svg data-c3d-modo="3d"> abre en 3D aunque la página sea 2D, salvo que se haya elegido 2D (botón, memoria o ?vista=2d) */
+    var pide3d = svg.getAttribute && svg.getAttribute('data-c3d-modo') === '3d' && VISTA !== '2d' && !(slot && slot.__c3dModo === '2d') && !(s.clave && memo[s.clave] === '2d');
+    if (s.solo || AUTO || pide3d || (slot && slot.__c3dModo === '3d') || (s.clave && memo[s.clave] === '3d')) setTimeout(function () { s.modo('3d'); }, 30);
   }
   var V = Vista.prototype;
   V.alinea = function () {
@@ -386,7 +408,7 @@
   V.anuncia = function (t) { var v = this.cab.children[1]; v.textContent = ''; setTimeout(function () { v.textContent = t; }, 40); };
   V.botones = function (m) { [].forEach.call(this.w.querySelectorAll('.c3d__modo button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-m') === m)); }); };
   V.modo = function (m) {
-    var s = this; if ((m !== '2d' && m !== '3d') || m === s.m) return;
+    var s = this; if ((m !== '2d' && m !== '3d') || m === s.m) { s.pidio = false; return; }
     s.m = m; s.w.setAttribute('data-modo', m); s.botones(m);
     if (s.w.parentNode) s.w.parentNode.__c3dModo = m;
     if (s.clave) memo[s.clave] = m;
@@ -399,23 +421,29 @@
     var s = this, r = s.svg.getBoundingClientRect();
     if (!s.cv) s.monta();
     if (r.width < 2 || r.height < 2 || (!s.def && !s.svg.getScreenCTM())) { s.espera = true; s.msg(''); return; }
-    s.espera = false;
+    s.espera = false; s.w.classList.add('c3d--3d');
     try { s.construye(); } catch (e) { s.falla(e); return; }
-    s.w.classList.add('c3d--3d'); s.msg('');
+    s.msg('');
     s.mide(); s.encuadra(); s.v = { el: s.e0, az: s.a0, zoom: 1 }; s.v1 = { el: s.e0, az: s.a0, zoom: 1 };
     /* en un lienzo solo cuentan sus atributos: su laboratorio vuelve a fijar width y height al redibujar con datos nuevos */
     s.mo.observe(s.svg, s.def ? { attributes: true } : { subtree: true, childList: true, attributes: true, characterData: true });
+    /* llenado al encender: si lo pidió quien usa la página o si la figura 2D se dibujó con animación; nunca con las animaciones de la página apagadas */
+    if (!s.def && !s.svg.closest('.no-anim, .still') && (s.pidio || !s.svg.classList.contains('noanim'))) s.llena(false);
+    s.pidio = false;
     s.pide(); s.sigueAnim();
     s.anuncia(s.def ? 'Vista 3D lista. Arrastra para girar; los controles del laboratorio cambian el modelo igual que en 2D.' : 'Vista 3D lista. Arrastra para girar; las piezas responden igual que en 2D.');
   };
   V.apaga = function () {
     var s = this; s.w.classList.remove('c3d--3d'); s.lz.style.paddingBottom = ''; s.espera = false; s.msg('');
     if (s.mo) s.mo.disconnect(); clearTimeout(s.tp); clearTimeout(s.ta); s.tp = 0;
+    if (s.ll) { s.ll = null; s.llenado(Infinity); }
     s.realza(null);
   };
   V.falla = function (e) {
     var s = this, gl = !!errR || /webgl/i.test(String(e && e.message));
     s.m = '2d'; s.w.setAttribute('data-modo', '2d'); s.botones('2d'); s.apaga();
+    /* sin 3D posible: vuelve el interruptor para reintentar (G34) */
+    s.w.classList.remove('c3d--solo3d');
     if (s.w.parentNode) s.w.parentNode.__c3dModo = '2d';
     if (!s.sin) { s.sin = document.createElement('p'); s.sin.className = 'c3d__sin'; s.sin.setAttribute('role', 'status'); s.w.appendChild(s.sin); }
     s.sin.hidden = false;
@@ -430,7 +458,9 @@
     cv.setAttribute('aria-label', 'Modelo 3D de la figura' + (et ? ': ' + et : '') + '. Flechas para girar, + y − para acercar, 0 para la vista inicial.');
     s.lz.appendChild(cv); s.ctx = cv.getContext('2d');
     var ctl = document.createElement('div'); ctl.className = 'c3d__ctl'; ctl.setAttribute('role', 'toolbar'); ctl.setAttribute('aria-label', 'Controles de la vista 3D');
-    ctl.innerHTML = BOT.map(function (b) { return '<button type="button" class="c3d__b" data-a="' + b[0] + '" aria-label="' + b[2] + '" title="' + b[2] + '"><span aria-hidden="true">' + b[1] + '</span></button>'; }).join('');
+    ctl.innerHTML = BOT.map(function (b) { return '<button type="button" class="c3d__b" data-a="' + b[0] + '" aria-label="' + b[2] + '" title="' + b[2] + '"><span aria-hidden="true">' + b[1] + '</span></button>'; }).join('') +
+      '<button type="button" class="c3d__b c3d__lle" data-a="lle" hidden aria-label="Repetir la animación de llenado" title="Repetir la animación de llenado"><span aria-hidden="true">▶</span></button>';
+    s.bLl = ctl.lastChild;
     var ay = document.createElement('p'); ay.className = 'c3d__ayuda';
     var qu = s.def ? 'los controles del laboratorio lo cambian como en 2D' : null;
     ay.innerHTML = '<span class="c3d__raton">Arrastra para girar · Ctrl + rueda para acercar · ' + (qu || 'haz clic en las piezas como en 2D') + '</span>' +
@@ -439,7 +469,7 @@
     ctl.addEventListener('click', function (e) {
       var b = e.target.closest('button'), a = b && b.getAttribute('data-a'); if (!a) return;
       if (a === 'izq') s.gira(-15, 0); else if (a === 'der') s.gira(15, 0); else if (a === 'arr') s.gira(0, 8); else if (a === 'aba') s.gira(0, -8);
-      else if (a === 'mas') s.acerca(1.2); else if (a === 'men') s.acerca(1 / 1.2); else if (a === 'ini') s.reinicia();
+      else if (a === 'mas') s.acerca(1.2); else if (a === 'men') s.acerca(1 / 1.2); else if (a === 'ini') s.reinicia(); else if (a === 'lle') s.llena(true);
     });
     s.eventos();
     s.escena();
@@ -489,6 +519,28 @@
   V.gira = function (da, de) { var v = this.v1; v.az = lim(v.az + da * GRAD, -AZMAX, AZMAX); v.el = lim(v.el + de * GRAD, ELMIN, ELMAX); this.pide(); };
   V.acerca = function (f) { this.v1.zoom = lim(this.v1.zoom * f, 0.6, 3.5); this.pide(); };
   V.reinicia = function () { this.v1 = { el: this.e0, az: this.a0, zoom: 1 }; this.pide(); };
+  /* G36: llenado. El reloj empieza en el primer cuadro dibujado (si la figura está fuera de la pantalla, espera a que se vea) */
+  V.conTurno = function () { var L = []; this.cache.forEach(function (o) { if (o.userData.entra) L.push(o); }); return L; };
+  V.llena = function (aviso) {
+    var s = this; if (RM || s.m !== '3d') return;
+    s.ll = { t0: 0 }; s.pide();
+    if (aviso) s.anuncia('Animación de llenado: las piezas aparecen en orden.');
+  };
+  V.llenado = function (ahora) {
+    var s = this, L = s.conTurno(); if (!L.length) { s.ll = null; return false; }
+    var ll = s.ll || { t0: 0 }; if (!ll.t0 && isFinite(ahora)) ll.t0 = ahora;
+    var n = 0, e0 = L[0].userData.entra; L.forEach(function (o) { n = Math.max(n, o.userData.entra.n + 1); });
+    var paso = Math.min(e0.paso || 120, (e0.total || 2600) / n), vivo = false;
+    L.forEach(function (o) {
+      var e = o.userData.entra, t = isFinite(ahora) ? (ahora - ll.t0 - e.n * paso) / (e.dur || 520) : 1;
+      t = t < 0 ? 0 : t > 1 ? 1 : t; if (t < 1) vivo = true;
+      if (e.t === t) return; e.t = t;
+      if (e.fn) { try { e.fn(t, o); } catch (x) { e.fn = null; o.visible = true; } }
+      else { o.visible = t > 0; var k = t >= 1 ? 1 : Math.max(0.001, 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2)); if (o.isMesh) o.scale.setScalar(k); }
+    });
+    if (!vivo) s.ll = null;
+    return vivo;
+  };
 
   V.escena = function () {
     var s = this, vb = s.vb, D = s.D, e = s.esc = new T.Scene();
@@ -567,6 +619,7 @@
       try { s.def.actualiza(s.api, performance.now()); } catch (e) { s.errDef = true; if (window.console) console.warn('C3D lienzo:', e); }
       if (s.def.anima && !RM) mas = true;
     }
+    if (s.ll && s.llenado(performance.now())) mas = true;
     s.colocaCam(); s.dibuja(); s.sucio = false;
     if (mas) s.pide();
   };
@@ -615,6 +668,7 @@
     s.hojas(s.svg, 1, null, X);
     s.cache.forEach(function (o, k) { if (!X.nuevo.has(k)) { s.raiz.remove(o); s.lift.delete(o); libera(o); } });
     s.cache = X.nuevo; s.clics = X.clics;
+    if (s.bLl) { var hay = s.conTurno().length > 0; if (s.bLl.hidden === hay) s.bLl.hidden = !hay; if (!hay) s.ll = null; }
     var z0 = s.zMax; s.zMax = X.zMax; if (s.v && (otroVB || Math.abs(z0 - s.zMax) > 0.01 * s.D)) s.encuadra();
     if (s.rz) { var g = s.rz; s.rz = null; s.realza(g); }
     return true;
@@ -673,7 +727,7 @@
   V.reVB = function (vb) {
     var s = this;
     s.vb = { x: vb.x, y: vb.y, width: vb.width, height: vb.height }; s.D = Math.max(vb.width, vb.height); s.cx = vb.x + vb.width / 2; s.cy = vb.y + vb.height / 2;
-    if (!s.def) s.a0 = azIni(vb);
+    if (!s.def && !s.svg.hasAttribute('data-c3d-az')) s.a0 = azIni(vb);
     s.cache.forEach(function (o) { libera(o); }); s.cache = new Map(); s.lift = new Map(); s.zMax = 0;
     if (s.esc) { var e0 = s.esc; s.esc = null; e0.traverse(function (o) { if (o.geometry) o.geometry.dispose(); }); s.escena(); }
   };
@@ -918,7 +972,9 @@
       cajaDe: function (o) { var cm = o.getScreenCTM(), b; if (!cm) return null; try { b = o.getBBox(); } catch (e) { return null; } var N = dm(X.inv.multiply(cm)), q = cajaPs([[ap(N, b.x, b.y), ap(N, b.x + b.width, b.y), ap(N, b.x + b.width, b.y + b.height), ap(N, b.x, b.y + b.height)]]); return { x: q[0], y: q[1], w: q[2] - q[0], h: q[3] - q[1], cx: (q[0] + q[2]) / 2, cy: (q[1] + q[3]) / 2, M: N }; },
       lineas: function () { return geo(el, el.localName, getComputedStyle(el)).map(function (g) { return g.p.map(function (q) { return ap(M, q[0], q[1]); }); }); },
       altura: function (x, y) { return s.altura(x, y, X); },
-      huella: function (alto) { X.huellas.push({ b: caja, p: [esq], z: base + alto }); if (base + alto > X.zMax) X.zMax = base + alto; }
+      huella: function (alto) { X.huellas.push({ b: caja, p: [esq], z: base + alto }); if (base + alto > X.zMax) X.zMax = base + alto; },
+      /* G36: turno de la pieza en la animación de llenado */
+      entra: function (o, orden, fn, op) { if (!o) return o; op = op || {}; o.userData.entra = { n: Math.max(0, orden | 0), fn: fn || null, dur: op.dur, paso: op.paso, total: op.total }; return o; }
     };
     var key = 'p|' + pz.parte + '|' + (pz.firma ? pz.firma(el) : el.outerHTML) + '|' + [M.a, M.b, M.c, M.d, M.e, M.f].map(function (v) { return v.toFixed(2); }).join() + '|' + base.toFixed(1) + '|' + op.toFixed(2);
     var ob = s.pon(key, el, X, function () {
@@ -996,7 +1052,12 @@
   };
   var lienzos = [], iniciado = false;
   /* el contenido y los modales de «Material de consulta» (js/views/tema-view.js los agrega al final de body; p. ej. la hoja de datos #ds-svg de 2.8) */
-  function raices() { return [document.getElementById('contenido') || document.body].concat([].slice.call(document.querySelectorAll('.modal-consulta'))); }
+  /* G38: <body data-c3d-raiz="#pg-fdp"> limita el acople a esas zonas (Est II 1.1: solo la FDP que pide el enunciado) */
+  function raices() {
+    var sel = document.body && document.body.getAttribute('data-c3d-raiz');
+    if (sel) return [].slice.call(document.querySelectorAll(sel));
+    return [document.getElementById('contenido') || document.body].concat([].slice.call(document.querySelectorAll('.modal-consulta')));
+  }
   function busca() {
     vistas.slice().forEach(function (v) { if (!v.svg.isConnected && !v.w.isConnected) v.destruye(); });
     raices().forEach(function (raiz) {

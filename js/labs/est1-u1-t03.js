@@ -46,8 +46,10 @@
     var R = 105, cx = 130, cy = 125, a0 = -Math.PI / 2, s = '<svg class="est-svg" viewBox="0 0 260 260" role="img" aria-label="Gráfica circular de las frecuencias relativas">';
     filas.forEach(function (r, i) {
       var ang = 2 * Math.PI * r[1] / n, a1 = a0 + ang, med = a0 + ang / 2;
-      var p = filas.length === 1 ? '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="' + X.fuerte(i) + '"/>'
-        : '<path d="M' + cx + ' ' + cy + ' L' + (cx + R * Math.cos(a0)) + ' ' + (cy + R * Math.sin(a0)) + ' A' + R + ' ' + R + ' 0 ' + (ang > Math.PI ? 1 : 0) + ' 1 ' + (cx + R * Math.cos(a1)) + ' ' + (cy + R * Math.sin(a1)) + 'Z" fill="' + X.fuerte(i) + '" stroke="#fff" stroke-width="2"/>';
+      /* data-*: ángulos del sector para la rebanada 3D (js/3d/c3d-est1-t03.js, G33) */
+      var dat = ' data-cx="' + cx + '" data-cy="' + cy + '" data-r="' + R + '" data-a0="' + a0 + '" data-a1="' + a1 + '"';
+      var p = filas.length === 1 ? '<circle class="est-sector"' + dat + ' cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="' + X.fuerte(i) + '"/>'
+        : '<path class="est-sector"' + dat + ' d="M' + cx + ' ' + cy + ' L' + (cx + R * Math.cos(a0)) + ' ' + (cy + R * Math.sin(a0)) + ' A' + R + ' ' + R + ' 0 ' + (ang > Math.PI ? 1 : 0) + ' 1 ' + (cx + R * Math.cos(a1)) + ' ' + (cy + R * Math.sin(a1)) + 'Z" fill="' + X.fuerte(i) + '" stroke="#fff" stroke-width="2"/>';
       s += '<g class="est-slice" style="--d:' + (i * .12) + 's"><title>' + X.esc(r[0]) + ': ' + X.f(100 * r[1] / n, 1) + ' %</title>' + p
         + (ang > .3 ? '<text x="' + (cx + R * .65 * Math.cos(med)) + '" y="' + (cy + R * .65 * Math.sin(med) + 4) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">' + X.f(100 * r[1] / n, 1) + '%</text>' : '') + '</g>';
       a0 = a1;
@@ -115,7 +117,7 @@
     vals.forEach(function (v) {
       for (var j = 0; j < c[v]; j++) {
         var at = v < li || v > ls, m = modas.indexOf(v) >= 0;
-        s += '<circle class="' + (anim ? 'est-drop' : '') + '" style="--d:' + (k++ * .03) + 's" cx="' + sx(v) + '" cy="' + (base - r - 2 - j * (2 * r + 2)) + '" r="' + r + '" fill="' + (at ? '#e03131' : m ? '#1c7ed6' : '#74c0fc') + '" stroke="#fff" stroke-width="1.2"><title>' + X.f(v, 3) + '</title></circle>';
+        s += '<circle class="est-dot' + (anim ? ' est-drop' : '') + '" style="--d:' + (k++ * .03) + 's" cx="' + sx(v) + '" cy="' + (base - r - 2 - j * (2 * r + 2)) + '" r="' + r + '" fill="' + (at ? '#e03131' : m ? '#1c7ed6' : '#74c0fc') + '" stroke="#fff" stroke-width="1.2"><title>' + X.f(v, 3) + '</title></circle>';
       }
       if (c[v] === fmax) s += '<text x="' + sx(v) + '" y="' + (base - r - 8 - (c[v] - 1) * (2 * r + 2) - r) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#1c7ed6">' + c[v] + '</text>';
     });
