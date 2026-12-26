@@ -855,7 +855,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
           <div class="va-def mt-0"><span class="va-tag">V.A.</span> ${alt ? alt.d : base.va}<span class="va-rule"><i class="bi bi-arrow-right-circle-fill me-1"></i>Regla: ${alt ? alt.d.replace(/^X = /, '') : base.rule}</span></div>
           <div class="pg-ej"><b>Ejemplo:</b> el resultado $\\omega$ = <b>${wl}</b> tiene probabilidad ${fi(ftx(o.pr))} y la regla le asigna <b class="xpill" style="background:${pal[o.x]}">X = ${xs_(o.x)}</b>.</div>
           <p class="small text-muted mb-0 mt-2">Al juntar los ${m.outs.length} resultados según su valor de X quedan ${m.rows.length} valores: esa es la FDP de la derecha.</p></div>
-          <div class="pg-va-f"><div class="small fw-bold mb-1"><i class="bi bi-bar-chart-fill me-1"></i>Lo que busca el enunciado: la FDP de X</div><div id="pg-fdp">${stemChart(m).replace('<svg ', '<svg data-c3d-modo="3d" ')}</div><div class="small text-muted pg-sum">${m.rows.length <= 4 ? `$\\sum p(x)=${m.rows.map(r => ftx(r.p)).join('+')}=${ftx(m.sum)}$` : `$\\sum p(x)=${ftx(m.sum)}$ (${m.rows.length} valores; la suma completa está en «Espacio muestral y recorrido de X»)`} ${ok ? '✓' : '✗'}</div></div>`;
+          <div class="pg-va-f"><div class="small fw-bold mb-1"><i class="bi bi-bar-chart-fill me-1"></i>Lo que busca el enunciado: la FDP de X</div><div id="pg-fdp">${stemChart(m)}</div><div class="small text-muted pg-sum">${m.rows.length <= 4 ? `$\\sum p(x)=${m.rows.map(r => ftx(r.p)).join('+')}=${ftx(m.sum)}$` : `$\\sum p(x)=${ftx(m.sum)}$ (${m.rows.length} valores; la suma completa está en «Espacio muestral y recorrido de X»)`} ${ok ? '✓' : '✗'}</div></div>`;
         math(va);
       }
       const ad = $('#pg-arbol-d'), ar = $('#pg-arbol');

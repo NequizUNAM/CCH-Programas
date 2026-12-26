@@ -21,9 +21,10 @@ $son = '<button type="button" class="pc-tog" data-pc-sonido aria-pressed="true">
 $s1 = seccion('x1', '1', '1. Explora el equipo', '#1D4ED8', 'Explora una computadora por dentro', 'PC de escritorio y laptop: gira, desarma y elige un componente',
   '<p>Cada componente tiene su color. Al elegir uno, se separa y se amplía, el resto del equipo se difumina y aparece su ficha: qué es, para qué sirve, sus datos y cómo se cuida. Los modelos son representaciones didácticas: las piezas reales cambian de forma y lugar según la marca.</p>' .
   '<div id="pc-explora"><div class="pc-barra"><div class="pc-seg" role="group" aria-label="Equipo"><button type="button" data-eq="esc" aria-pressed="true"><i class="bi bi-pc-display" aria-hidden="true"></i> PC de escritorio</button><button type="button" data-eq="lap" aria-pressed="false"><i class="bi bi-laptop" aria-hidden="true"></i> Laptop</button></div>' .
-  '<button type="button" class="pc-tog" data-pc="desarma" aria-pressed="false">Desarmar</button><button type="button" class="pc-tog" data-pc="nombres" aria-pressed="false"><i class="bi bi-tags" aria-hidden="true"></i> Nombres</button>' . $son . '</div>' .
+  '<button type="button" class="pc-tog" data-pc="desarma" aria-pressed="false">Desarmar</button><label class="pc-sep" id="pc-sep">Separación <input type="range" min="0" max="100" value="0"></label><button type="button" class="pc-tog" data-pc="nombres" aria-pressed="false"><i class="bi bi-tags" aria-hidden="true"></i> Nombres</button>' . $son . '</div>' .
   escena('Modelo 3D de una PC de escritorio. Arrastra para girar; elige un componente en la lista o tocándolo.', 1) .
-  '<h3 class="seccion-titulo">Componentes</h3><div class="pc-chips" role="group" aria-label="Componentes del equipo"></div></div>');
+  '<h3 class="seccion-titulo">Componentes</h3><div class="pc-chips" role="group" aria-label="Componentes del equipo"></div></div>' .
+  '<h3 class="seccion-titulo">Cada componente por dentro</h3><p>Elige una pieza: se separa en capas numeradas. Muévelas con «Separación» y vuelve a unirlas. Son modelos didácticos: no están a escala entre sí.</p><div id="pc-interior"></div>');
 
 $tabla = '<div class="tabla-wrap"><table class="pc-tabla"><caption class="visually-hidden">Comparación de disco duro, SSD SATA y SSD NVMe</caption><thead><tr><th scope="col">Característica</th><th scope="col" class="c-hdd">Disco duro (HDD)</th><th scope="col" class="c-ssd">SSD SATA</th><th scope="col" class="c-nvme">SSD NVMe M.2</th></tr></thead><tbody>' .
   '<tr><th scope="row">Cómo guarda los datos</th><td>Magnetismo en platos que giran</td><td>Memoria flash NAND</td><td>Memoria flash NAND</td></tr>' .
@@ -79,9 +80,10 @@ $page = <<<HTML
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
   <link href="../../css/anexo-componentes.css" rel="stylesheet">
+  <link href="../../css/protoboard.css" rel="stylesheet">
   <link href="../../css/c3d.css" rel="stylesheet">
 </head>
-<body data-base="../../" data-codigo="CIB1-AX03">
+<body data-base="../../" data-codigo="CIB1-AX03" data-c3d="3d">
   <div id="site-header"></div>
   <main id="contenido">
     <header class="tema-hero" data-barras>
@@ -117,7 +119,9 @@ $fhtml
   <script src="../../js/labs/motor-cib.js"></script>
   <script src="../../js/3d/c3d.js"></script>
   <script src="../../js/3d/c3d-cib1.js"></script>
+  <script src="../../js/3d/despiece.js"></script>
   <script src="../../js/labs/cib1-anexo-componentes.js"></script>
+  <script src="../../js/labs/pc-interior.js"></script>
 </body>
 </html>
 

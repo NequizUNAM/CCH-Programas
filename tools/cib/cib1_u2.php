@@ -24,6 +24,27 @@ $consConv = function () {
 /* figura de compuerta para los catálogos (la dibuja motor-cib) */
 $gate = function ($t) { return '<svg class="mx-fig gate-mini" viewBox="0 0 128 70" role="img" aria-label="Símbolo de la compuerta ' . $t . '" data-gate="' . $t . '"></svg>'; };
 
+/* Hojas de datos (G49): un solo modal para 2.6, 2.8 y 2.12; js/labs/cib1-u2.js. $ini = CI que se muestra al abrir */
+$dsModal = function ($ini) use ($fTI) {
+    /* Modal de consulta: hojas de datos de los CI de compuertas (pines verificados en TI) */
+    $chips = [['00', 'NAND'], ['02', 'NOR'], ['04', 'NOT'], ['08', 'AND'], ['32', 'OR'], ['86', 'XOR']];
+    return consulta('ds', 'Datasheets: compuertas en circuitos integrados', 'bi-cpu',
+      '<p>Una caja negra digital se construye con <b>circuitos integrados</b> (CI). Cada CI de la familia TTL 74LS trae varias compuertas iguales en un encapsulado <b>DIP de 14 pines</b>, vistos desde arriba con la muesca hacia arriba: los pines se cuentan del 1 al 7 bajando por la izquierda y del 8 al 14 subiendo por la derecha.</p>' .
+      '<div class="ds-chips" data-ini="' . $ini . '" role="group" aria-label="Elige el circuito integrado">' . implode('', array_map(function ($c) { return '<button type="button" class="btn-lab btn-lab--sec ds-chip" data-ds="' . $c[0] . '" aria-pressed="false">74LS' . $c[0] . ' · ' . $c[1] . '</button>'; }, $chips)) . '</div>' .
+      '<p class="mx-nota">Toca un pin de <b>entrada</b> (A o B) en el dibujo, o su botón debajo, para cambiarlo entre 0 y 1; las salidas (Y) se calculan solas. Verde = 1 (alto), gris = 0 (bajo).</p>' .
+      svg('Vista superior del circuito integrado con sus pines y compuertas internas', '0 0 640 410', 'mx-fig ds-svg', ' id="ds-svg"') . '<div class="entradas-bool" id="ds-sw" role="group" aria-label="Entradas del circuito integrado"></div>' .
+      '<p class="mb-2"><button type="button" class="btn-lab" id="ds-dentro"><i class="bi bi-boxes" aria-hidden="true"></i> Ver por dentro en 3D</button> <a class="btn-lab btn-lab--sec" href="anexo-01-circuitos-electricos.html?pb=t4#protoboard">Conectarlo en la protoboard</a></p><div id="ds-3d" class="mb-3" hidden></div>' .
+      '<p class="lab-msg" id="ds-info" aria-live="polite"></p>' .
+      tabla(['Dato', 'Valor (SN74LS)', 'Qué significa'], [
+        ['Alimentación ' . tex('V_{CC}'), 'pin 14 · 5 V nominal (4.75 a 5.25 V)', 'fuera de ese rango el fabricante no garantiza el funcionamiento'],
+        ['Tierra GND', 'pin 7', 'referencia de 0 V; se conecta al negativo de la fuente'],
+        ['Entrada en alto ' . tex('V_{IH}'), 'mínimo 2 V', 'el CI lo lee como 1'],
+        ['Entrada en bajo ' . tex('V_{IL}'), 'máximo 0.8 V', 'el CI lo lee como 0'],
+      ]) .
+      '<p class="cita">Distribución de pines tomada de las hojas de datos de Texas Instruments: ' . $fTI('sn74ls00', 'SN74LS00') . ' ' . $fTI('sn74ls02', 'SN74LS02') . ' ' . $fTI('sn74ls04', 'SN74LS04') . ' ' . $fTI('sn74ls08', 'SN74LS08') . ' ' . $fTI('sn74ls32', 'SN74LS32') . ' ' . $fTI('sn74ls86a', 'SN74LS86A') . '</p>', 'Datasheets');
+};
+$dsBoton = function ($t) { return '<p class="mb-3"><button type="button" class="btn-lab btn-lab--sec" data-bs-toggle="modal" data-bs-target="#cons-ds" aria-haspopup="dialog"><i class="bi bi-cpu" aria-hidden="true"></i> ' . $t . '</button></p>'; };
+
 return [
 
 /* ===================== 2.1 ===================== */
@@ -210,7 +231,7 @@ char \'A\' = 65
 /* ===================== 2.6 ===================== */
 'CIB1-U2-T06' => [
   'sub' => 'NOT · AND · OR', 'sub_aria' => 'Operaciones NOT, AND y OR',
-  'cuerpo' => function () use ($C1, $C2, $aac, $fShannon, $gate) {
+  'cuerpo' => function () use ($C1, $C2, $aac, $fShannon, $gate, $dsModal, $dsBoton) {
     $cat = '<div class="gate-cat" id="gate-cat">' . implode('', array_map(function ($g) use ($gate) { return '<article class="tarjeta gate-card op-' . strtolower(preg_replace(['/^N(?=AND|OR)/', '/^XNOR/'], ['', 'XOR'], $g[0])) . '" data-g="' . $g[0] . '"><h3>' . $g[0] . '</h3>' . $gate($g[0]) . '<p class="mb-1">' . $g[1] . '</p><div class="gate-tex">' . tex($g[2], true) . '</div><div class="gate-tv"></div></article>'; }, [
       ['NOT', 'Negación: invierte el valor.', 'F=\\overline{A}'], ['AND', 'Producto lógico: vale 1 solo si todas las entradas valen 1.', 'F=A\\cdot B'], ['OR', 'Suma lógica: vale 1 si al menos una entrada vale 1.', 'F=A+B'],
       ['NAND', 'AND negada.', 'F=\\overline{A\\cdot B}'], ['NOR', 'OR negada.', 'F=\\overline{A+B}'], ['XOR', 'OR exclusiva: vale 1 si las entradas son distintas.', 'F=A\\oplus B=\\overline{A}B+A\\overline{B}'], ['XNOR', 'XOR negada: vale 1 si las entradas son iguales.', 'F=\\overline{A\\oplus B}']])) . '</div>';
@@ -222,7 +243,9 @@ char \'A\' = 65
       '<div data-pareja="cib"></div>' .
       explora('lab-serie', 'Interruptores en serie y en paralelo', '<p>Toca los interruptores A y B.</p><div class="entradas-bool"><button type="button" class="sw" data-sw="A" aria-pressed="false">A = 0</button><button type="button" class="sw" data-sw="B" aria-pressed="false">B = 0</button></div>' . svg('Circuito con interruptores en serie (AND) y en paralelo (OR)', '0 0 640 220', 'mx-fig', ' id="serie-svg"')) .
       consulta('tv', 'Tablas de verdad', 'bi-grid-3x3', '<p>Salida de cada compuerta para todas las combinaciones de las entradas A y B (NOT usa solo A).</p><div class="tabla-wrap"><table class="tabla-eq tabla-conv tabla-tv"><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col" class="op-not">NOT A<br>' . tex('\\overline{A}') . '</th><th scope="col" class="op-and">AND<br>' . tex('A\\cdot B') . '</th><th scope="col" class="op-or">OR<br>' . tex('A+B') . '</th><th scope="col" class="op-and">NAND<br>' . tex('\\overline{A\\cdot B}') . '</th><th scope="col" class="op-or">NOR<br>' . tex('\\overline{A+B}') . '</th><th scope="col" class="op-xor">XOR<br>' . tex('A\\oplus B') . '</th><th scope="col" class="op-xor">XNOR<br>' . tex('\\overline{A\\oplus B}') . '</th></tr></thead><tbody><tr><td>0</td><td>0</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-1">1</td></tr><tr><td>0</td><td>1</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-0">0</td></tr><tr><td>1</td><td>0</td><td class="tv-0">0</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-0">0</td></tr><tr><td>1</td><td>1</td><td class="tv-0">0</td><td class="tv-1">1</td><td class="tv-1">1</td><td class="tv-0">0</td><td class="tv-0">0</td><td class="tv-0">0</td><td class="tv-1">1</td></tr></tbody></table></div><p class="mx-nota mb-0">Los 1 se marcan en verde. AND y OR son duales; NAND, NOR y XNOR son las negaciones de AND, OR y XOR.</p>') .
+      $dsModal('08') .
       st('Catálogo de compuertas (toca las entradas de cada símbolo)') .
+      $dsBoton('AND, OR y NOT reales: ver el circuito integrado por dentro') .
       '<p class="mb-2"><button type="button" class="btn-lab btn-lab--sec" id="gate-reset"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reiniciar compuertas</button> <span class="mx-nota">Cada toque avanza a la siguiente combinación; el botón regresa todas a la primera (entradas en 0).</span></p>' . $cat .
       st('Postulados y teoremas del álgebra de Boole') .
       tabla(['Ley', 'Forma con OR', 'Forma con AND (dual)'], [
@@ -260,29 +283,14 @@ char \'A\' = 65
 /* ===================== 2.8 ===================== */
 'CIB1-U2-T08' => [
   'sub' => 'Entradas → ▇ → Salida', 'sub_aria' => 'Entradas, caja negra y salida',
-  'cuerpo' => function () use ($C1, $aac, $fTI) {
-    /* Modal de consulta: hojas de datos de los CI de compuertas (pines verificados en TI) */
-    $chips = [['00', 'NAND'], ['02', 'NOR'], ['04', 'NOT'], ['08', 'AND'], ['32', 'OR'], ['86', 'XOR']];
-    $ds = consulta('ds', 'Datasheets: compuertas en circuitos integrados', 'bi-cpu',
-      '<p>Una caja negra digital se construye con <b>circuitos integrados</b> (CI). Cada CI de la familia TTL 74LS trae varias compuertas iguales en un encapsulado <b>DIP de 14 pines</b>, vistos desde arriba con la muesca hacia arriba: los pines se cuentan del 1 al 7 bajando por la izquierda y del 8 al 14 subiendo por la derecha.</p>' .
-      '<div class="ds-chips" role="group" aria-label="Elige el circuito integrado">' . implode('', array_map(function ($c) { return '<button type="button" class="btn-lab btn-lab--sec ds-chip" data-ds="' . $c[0] . '" aria-pressed="false">74LS' . $c[0] . ' · ' . $c[1] . '</button>'; }, $chips)) . '</div>' .
-      '<p class="mx-nota">Toca un pin de <b>entrada</b> (A o B) en el dibujo, o su botón debajo, para cambiarlo entre 0 y 1; las salidas (Y) se calculan solas. Verde = 1 (alto), gris = 0 (bajo).</p>' .
-      svg('Vista superior del circuito integrado con sus pines y compuertas internas', '0 0 640 410', 'mx-fig ds-svg', ' id="ds-svg"') . '<div class="entradas-bool" id="ds-sw" role="group" aria-label="Entradas del circuito integrado"></div>' .
-      '<p class="lab-msg" id="ds-info" aria-live="polite"></p>' .
-      tabla(['Dato', 'Valor (SN74LS)', 'Qué significa'], [
-        ['Alimentación ' . tex('V_{CC}'), 'pin 14 · 5 V nominal (4.75 a 5.25 V)', 'fuera de ese rango el fabricante no garantiza el funcionamiento'],
-        ['Tierra GND', 'pin 7', 'referencia de 0 V; se conecta al negativo de la fuente'],
-        ['Entrada en alto ' . tex('V_{IH}'), 'mínimo 2 V', 'el CI lo lee como 1'],
-        ['Entrada en bajo ' . tex('V_{IL}'), 'máximo 0.8 V', 'el CI lo lee como 0'],
-      ]) .
-      '<p class="cita">Distribución de pines tomada de las hojas de datos de Texas Instruments: ' . $fTI('sn74ls00', 'SN74LS00') . ' ' . $fTI('sn74ls02', 'SN74LS02') . ' ' . $fTI('sn74ls04', 'SN74LS04') . ' ' . $fTI('sn74ls08', 'SN74LS08') . ' ' . $fTI('sn74ls32', 'SN74LS32') . ' ' . $fTI('sn74ls86a', 'SN74LS86A') . '</p>', 'Datasheets');
-    $a = $ds . st('Conceptos y descripciones formales') .
+  'cuerpo' => function () use ($C1, $aac, $fTI, $dsModal, $dsBoton) {
+    $a = $dsModal('00') . st('Conceptos y descripciones formales') .
       tarjetas([
         tarjeta('def', 'Modelo de caja negra', '<p>Se estudia un sistema solo por su <b>comportamiento</b>: qué salida produce para cada entrada, sin conocer (todavía) su interior. En un sistema digital, ese comportamiento se registra en una <b>tabla de verdad</b> y de ella se obtiene la <b>función booleana</b>.</p>'),
         tarjeta('def', 'Metodología de solución', '<ol class="mb-0"><li>Leer el problema e identificar <b>entradas</b> y <b>salidas</b>.</li><li>Asignar una <b>variable booleana</b> a cada una y decir qué significa 0 y 1.</li><li>Llenar la <b>tabla de verdad</b> con todas las combinaciones.</li><li>Obtener la <b>función</b> (suma de productos) y <b>simplificarla</b>.</li><li>Dibujar el <b>circuito</b> y comprobarlo.</li></ol>'),
         tarjeta('ctx', 'Funciones equivalentes', '<p class="mb-0">Dos expresiones son <b>equivalentes</b> si tienen la misma tabla de verdad. La reducción busca la expresión equivalente con menos compuertas: el circuito es más barato y sencillo.</p>', $aac('chpt-7/boolean-algebraic-identities/', 'Boolean Algebraic Identities')),
       ], 3) .
-      '<p class="mb-3"><button type="button" class="btn-lab btn-lab--sec" data-bs-toggle="modal" data-bs-target="#cons-ds" aria-haspopup="dialog"><i class="bi bi-cpu" aria-hidden="true"></i> ¿Qué hay dentro de un chip? Ver datasheets</button></p>' .
+      $dsBoton('¿Qué hay dentro de un chip? Ver datasheets') .
       explora('lab-caja', 'La caja negra misteriosa', '<p>Hay una función escondida. Cambia las entradas, observa la salida y completa la tabla. Cuando creas saber cuál es, escribe la expresión y compruébala.</p><div class="entradas-bool" id="caja-sw"></div>' . svg('Caja negra con sus entradas y su salida', '0 0 640 220', 'mx-fig', ' id="caja-svg"') . '<div id="caja-tabla"></div><form class="lab-form" id="caja-form" novalidate><label for="caja-f">Tu expresión F =<input id="caja-f" type="text" autocomplete="off" spellcheck="false" placeholder="por ejemplo AB + C"></label><button type="submit" class="btn-lab">Comprobar</button><button type="button" class="btn-lab btn-lab--sec" id="caja-nueva">Otra caja</button></form><p class="lab-msg" id="caja-msg" role="alert"></p>') .
       ejemplo('ej-cn', 'Ejemplo interactivo: del problema a la función', 'Elige un problema. Los pasos aplican la metodología de caja negra hasta obtener la función y su simplificación. Tu elección se guarda.',
         [campo('p', 'Problema', [['alarma', 'Alarma: suena si está armada y (puerta abierta o movimiento)'], ['votacion', 'Votación de 3 jueces: se aprueba con mayoría'], ['lampara', 'Lámpara solar: enciende si es de noche y la batería tiene carga'], ['bomba', 'Bomba de agua: funciona si la cisterna tiene agua y el tinaco no está lleno']], 'select')],
@@ -350,21 +358,14 @@ char \'A\' = 65
 /* ===================== 2.12 ===================== */
 'CIB1-U2-T12' => [
   'sub' => 'Problema → Tabla → Función → Compuertas → Protoboard', 'sub_aria' => 'Del problema a la tabla, la función, las compuertas y la protoboard',
-  'cuerpo' => function () use ($C5, $aac, $fTI) {
-    $chips = tabla(['Circuito integrado', 'Contiene', 'Patas'], [
-      ['74LS08', '4 compuertas AND de 2 entradas', 'Compuerta 1: entradas 1 y 2 → salida 3; 2: 4, 5 → 6; 3: 9, 10 → 8; 4: 12, 13 → 11'],
-      ['74LS32', '4 compuertas OR de 2 entradas', 'Igual distribución que el 74LS08'],
-      ['74LS86', '4 compuertas XOR de 2 entradas', 'Igual distribución que el 74LS08'],
-      ['74LS00', '4 compuertas NAND de 2 entradas', 'Igual distribución que el 74LS08'],
-      ['74LS04', '6 inversores NOT', '1 → 2; 3 → 4; 5 → 6; 9 → 8; 11 → 10; 13 → 12'],
-    ]) . '<p class="mx-nota">En todos: pata 14 = ' . tex('V_{CC}') . ' (+5 V) y pata 7 = GND (tierra). La muesca indica dónde está la pata 1.</p>';
+  'cuerpo' => function () use ($C5, $aac, $fTI, $dsModal, $dsBoton) {
     $a = st('Conceptos y descripciones formales') .
       tarjetas([
         tarjeta('def', 'Elementos de implementación', lista(['<b>Circuito eléctrico:</b> camino cerrado por donde circula corriente desde la fuente (5 V para TTL) hasta tierra.', '<b>Interruptor:</b> da el valor de cada entrada; con una resistencia a tierra (<i>pull-down</i>) la entrada vale 0 cuando está abierto.', '<b>Compuerta lógica:</b> realiza la operación; viene dentro de un circuito integrado (CI).', '<b>Cables, resistencias y LED:</b> el LED muestra la salida y su resistencia limita la corriente.', '<b>Etapa de potencia:</b> un transistor o relevador que permite que la salida débil de la compuerta controle una carga grande (motor, foco).', '<b>Circuito lógico:</b> el conjunto de compuertas conectadas que realiza la función.']), $aac('chpt-3/digital-signals-gates/', 'Digital Signals and Gates')),
         tarjeta('def', 'Metodología', '<ol class="mb-0"><li>Plantear el problema e identificar entradas y salidas.</li><li>Tabla de verdad.</li><li>Función (suma de productos) y simplificación.</li><li>Diagrama lógico.</li><li>Elegir los CI y asignar patas (diagrama de conexiones).</li><li>Armar en la protoboard: alimentación primero, luego compuertas, entradas y salida.</li><li>Probar todas las filas de la tabla.</li></ol>'),
         tarjeta('alerta', 'Resistencia del LED', '<p class="mb-0">Por la ley de Ohm, ' . tex('R=\\dfrac{V_{fuente}-V_{LED}}{I}') . '. Con 5 V, un LED rojo de unos 2 V y 15 mA: ' . tex('R=\\dfrac{5-2}{0.015}=200\\,\\Omega') . '; se usa el valor comercial superior (220 Ω). Consulta el anexo de circuitos eléctricos.</p>'),
       ], 3) .
-      st('Circuitos integrados TTL más usados') . $chips . '<p class="cita">' . $fTI('sn74ls08', 'SN74LS08') . ' ' . $fTI('sn74ls32', 'SN74LS32') . ' ' . $fTI('sn74ls04', 'SN74LS04') . ' ' . $fTI('sn74ls86a', 'SN74LS86A') . '</p>' .
+      st('Circuitos integrados TTL más usados') . $dsModal('08') . '<p>Una compuerta real viene dentro de un circuito integrado de 14 pines. Consulta qué hay dentro, qué hace cada pin y cómo se alimenta.</p>' . $dsBoton('Ver pines e interior del integrado') .
       ejemplo('ej-impl', 'Ejemplo interactivo: de la expresión a la lista de material', 'Escribe una función simplificada. Los pasos la descomponen en compuertas de 2 entradas, calculan cuántos circuitos integrados se necesitan y proponen las conexiones. Prueba el circuito con los interruptores. Tu expresión se guarda.',
         [campo('f', 'F =', "AB + A'C", 'text', ['ancho' => '22ch'])], '<div class="entradas-bool" id="impl-sw"></div>' . svg('Circuito de la expresión', '0 0 640 260', 'mx-fig', ' id="impl-circ"') . '<div id="impl-fig"></div>', '', '', [["AB + A'C", ['f' => "AB + A'C"]], ['Alarma A(P+M)', ['f' => 'A(P+M)']], ['Semisumador S = A⊕B', ['f' => 'A^B']]], 'Planear circuito');
     return leccion('a6', '6. Implementación', $C5, '6', $a, 6, null, 'Etapa de potencia · Interruptor · Compuertas · Cables, resistencias y LED') .
@@ -384,7 +385,7 @@ char \'A\' = 65
         tarjeta('ctx', 'Construcción o simulación', '<p class="mb-0">Puedes armarlo en la protoboard o simularlo en ' . enlace('https://www.tinkercad.com/circuits', 'Tinkercad Circuits') . ', que incluye los CI 74LS08, 74LS32 y 74LS86, interruptores DIP, resistencias y LED.</p>', $fTink),
       ]) .
       explora('lab-sum', 'Simulador: semisumador, sumador completo y restadores', '<div class="mx-chips" role="group" aria-label="Circuito"><button type="button" class="mbtn on" data-c="hs" style="--c:#EF6C00">Semisumador</button><button type="button" class="mbtn" data-c="fs" style="--c:#EF6C00">Sumador completo</button><button type="button" class="mbtn" data-c="hr" style="--c:#7B3FA0">Semirrestador</button><button type="button" class="mbtn" data-c="fr" style="--c:#7B3FA0">Restador completo</button></div><div class="entradas-bool" id="sum-sw"></div><div class="mx-grid2"><div>' . svg('Circuito de la primera salida', '0 0 640 260', 'mx-fig', ' id="sum-c1"') . '</div><div>' . svg('Circuito de la segunda salida', '0 0 640 260', 'mx-fig', ' id="sum-c2"') . '</div></div><div id="sum-tabla"></div>') .
-      ejemplo('ej-proto', 'Ejemplo interactivo: guía de armado en la protoboard', 'Elige el circuito. Los pasos indican, en orden, qué conectar y en qué patas, como en una práctica de laboratorio. Tu elección se guarda.',
+      ejemplo('ej-proto', 'Ejemplo interactivo: guía de armado en la protoboard', 'Elige el circuito. Los pasos indican, en orden, qué conectar y en qué patas, como en una práctica de laboratorio. Tu elección se guarda. Antes de armarlo, practica con una sola compuerta en el <a href="anexo-01-circuitos-electricos.html?pb=t4#protoboard">laboratorio de protoboard en 3D</a>.',
         [campo('c', 'Circuito', [['hs', 'Semisumador (74LS86 + 74LS08)'], ['fs', 'Sumador completo (74LS86 + 74LS08 + 74LS32)']], 'select')], '', '', '', null, 'Ver guía');
     return leccion('a6', '6. Construcción o simulación', $C5, '6', $a, 6, null, 'Semisumadores · Sumadores completos · Restadores') .
       ejercicios() . fuentes([F('prog'), $aac('chpt-9/half-adder/', 'Half-Adder'), $aac('chpt-9/full-adder/', 'Full-Adder'), $fTink, F('nequiz')]);

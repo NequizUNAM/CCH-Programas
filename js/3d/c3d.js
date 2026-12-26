@@ -47,7 +47,7 @@
 (function () {
   'use strict';
   if (window.C3D) return;
-  var URL3 = 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js';
+  var URL3 = 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js';
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var GRAD = Math.PI / 180, EL0 = 56 * GRAD, AZ0 = -20 * GRAD, ELMIN = 12 * GRAD, ELMAX = 85 * GRAD, AZMAX = 75 * GRAD;
   var T = null, pT = null, R = null, errR = null, vistas = [], piezas = [], MATS = {}, avisos = {};

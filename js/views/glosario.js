@@ -6,7 +6,7 @@
 (function () {
   'use strict';
   var cod = document.body.getAttribute('data-codigo') || '', base = document.body.getAttribute('data-base') || '';
-  var URL3 = 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js', RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var URL3 = 'https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.min.js', RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
   var COL = { and: '#0E7490', or: '#A8327A', not: '#C0392B', xor: '#8A5A00', si: '#3730A3' };
   function op(k, t) { return '<b class="op-' + k + '">' + t + '</b>'; }
   var P = {

@@ -86,3 +86,6 @@
 @media (max-width:575.98px){.pc-escena{aspect-ratio:1/1.02}.pc-tog,.pc-seg button{padding:.3rem .7rem}}
 @media (prefers-reduced-motion:reduce){.pc-cv--fondo,.pc-seg button{transition:none}.pc-ficha{animation:none}}
 @media print{.pc-escena,.pc-ctl,.pc-ayuda,.pc-barra{display:none!important}}
+.pc-sep{display:inline-flex;align-items:center;gap:.6rem;min-height:44px;font-weight:700}.pc-sep[hidden]{display:none}.pc-sep input{width:11rem;height:36px;accent-color:var(--unam-azul,#002663)}
+.pc-ficha .pc-dentro{min-height:44px;margin:.5rem 0;padding:.3rem 1rem;border:2px solid var(--unam-azul,#002663);border-radius:10px;background:#fff;color:var(--unam-azul,#002663);font-weight:700}
+#pc-interior{scroll-margin-top:9rem}

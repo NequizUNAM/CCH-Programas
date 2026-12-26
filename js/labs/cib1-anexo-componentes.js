@@ -589,6 +589,11 @@
     prom.push(s.anima(0.75, function (t) { s.zoom = lerp(z0, z1, t); }));
     s.desarmado = des; return Promise.all(prom);
   };
+  /* G51: separación gradual, de 0 (armado) a 1 (todo separado) */
+  V.separa = function (k) {
+    var s = this; s.m.partes.forEach(function (p) { p.g.position.copy(p.exp).multiplyScalar(k); p.sub.forEach(function (q) { if (!q.o.userData.p0) q.o.userData.p0 = q.o.position.clone(); q.o.position.copy(q.o.userData.p0).addScaledVector(q.exp, k); }); });
+    s.zoom = 1 - 0.28 * k; s.desarmado = k > 0.5; s.pide();
+  };
   /* efectos del mantenimiento */
   V.aire = function (de, a, dur) {
     var s = this; if (s.rapido) return Promise.resolve(); SON.aire(dur);
@@ -697,7 +702,7 @@
     var inf = INFO[p.info], c = COL[inf.c], t = TXT[inf.c];
     cont.style.setProperty('--pc', c); cont.style.setProperty('--pt', t);
     cont.innerHTML = '<div class="pc-ficha__cab"><span class="pc-ficha__pt" aria-hidden="true"></span><h3 id="' + (cont.id || 'pc-ficha') + '-t">' + esc(inf.n) + '</h3>' + (cerrar ? '<button type="button" class="pc-ficha__x" aria-label="Cerrar la ficha y volver al equipo"><i class="bi bi-x-lg" aria-hidden="true"></i></button>' : '') + '</div>' +
-      '<p class="pc-ficha__q">' + esc(inf.q) + '</p><h4>Para qué sirve</h4><p>' + esc(inf.f) + '</p>' +
+      '<p class="pc-ficha__q">' + esc(inf.q) + '</p>' + (window.PCINT && PCINT.de(p.info) ? '<button type="button" class="pc-dentro" data-interior="' + PCINT.de(p.info) + '">Ver por dentro</button>' : '') + '<h4>Para qué sirve</h4><p>' + esc(inf.f) + '</p>' +
       (inf.d.length ? '<h4>Datos</h4><ul>' + inf.d.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '') +
       '<h4>Cuidado y limpieza</h4><p>' + esc(inf.k) + '</p><p class="pc-ficha__f">Fuentes: ' + inf.s.map(function (k) { return esc(S[k]); }).join(' · ') + ' (lista completa al final).</p>';
   }
@@ -736,7 +741,9 @@
       var E = Explorador(x1, function (k) { return k === 'lap' ? pcLaptop(false) : pcEscritorio(false); }, { aria: function (k) { return 'Modelo 3D de ' + (k === 'lap' ? 'una laptop' : 'una PC de escritorio') + '. Arrastra para girar; elige un componente en la lista o tocándolo.'; } });
       var eq = 'esc'; E.carga(eq);
       var bD = $('[data-pc="desarma"]', x1), bN = $('[data-pc="nombres"]', x1), ocupado = false;
-      function txtD() { bD.innerHTML = E.v.desarmado ? '<i class="bi bi-box" aria-hidden="true"></i> Armar' : '<i class="bi bi-boxes" aria-hidden="true"></i> Desarmar'; bD.setAttribute('aria-pressed', String(!!E.v.desarmado)); }
+      var sep = $('#pc-sep', x1), sepI = $('input', sep);
+      sepI.addEventListener('input', function () { if (ocupado) return; if (E.v.foco) { E.v.suelta(true); $('.pc-ficha', x1).hidden = true; } E.v.separa(sepI.value / 100); txtD(true); });
+      function txtD(mano) { sep.hidden = eq === 'lap'; if (mano !== true) sepI.value = E.v.desarmado ? 100 : 0; bD.innerHTML = E.v.desarmado ? '<i class="bi bi-box" aria-hidden="true"></i> Armar' : '<i class="bi bi-boxes" aria-hidden="true"></i> Desarmar'; bD.setAttribute('aria-pressed', String(!!E.v.desarmado)); }
       txtD();
       $$('[data-eq]', x1).forEach(function (b) { b.addEventListener('click', function () { if (ocupado) return; eq = b.getAttribute('data-eq'); $$('[data-eq]', x1).forEach(function (o) { o.setAttribute('aria-pressed', String(o === b)); }); E.carga(eq); txtD(); SON.clic(); }); });
       bD.addEventListener('click', function () {
