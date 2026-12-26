@@ -1796,6 +1796,14 @@
       }
      ]
     }
+   ],
+   "anexos": [
+    {
+     "codigo": "FIL1-AX01",
+     "numeracion": "A.1",
+     "titulo": "Formulario de Filosofía I",
+     "archivo": "materias/fil1/anexo-01-formulario-de-filosofia-1.html"
+    }
    ]
   },
   {

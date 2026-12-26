@@ -1,4 +1,4 @@
-/* Anexo de formulario (G39): buscador, abrir o cerrar todo y ajuste de las fórmulas anchas al recuadro.
+/* Anexo de formulario (G39; en Filosofía, de conceptos): buscador, abrir o cerrar todo y ajuste de las fórmulas anchas al recuadro.
    Los acordeones son <details>: funcionan aunque este archivo no cargue. */
 (function () {
   'use strict';
@@ -8,9 +8,10 @@
   function norma(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   us.forEach(function (u) {
     u._c = [].slice.call(u.querySelectorAll('.fml-c'));
-    u._c.forEach(function (c) { c._t = norma(c.querySelector('h2').textContent + ' ' + (c.getAttribute('data-k') || '') + ' ' + [].map.call(c.querySelectorAll('.fml-j'), function (j) { return j.textContent; }).join(' ')); });
+    u._c.forEach(function (c) { c._t = norma(c.querySelector('h2').textContent + ' ' + (c.getAttribute('data-k') || '') + ' ' + [].map.call(c.querySelectorAll('.fml-j, .fml-t'), function (j) { return j.textContent; }).join(' ')); });
   });
-  function cuenta(n) { return n + (n === 1 ? ' fórmula' : ' fórmulas'); }
+  var uno = raiz.getAttribute('data-uno') || 'fórmula', varios = raiz.getAttribute('data-varios') || 'fórmulas';
+  function cuenta(n) { return n + ' ' + (n === 1 ? uno : varios); }
 
   /* Una fórmula más ancha que su recuadro se reduce hasta 70 %; si aún no cabe, el recuadro se desplaza. */
   function ajusta(u) {

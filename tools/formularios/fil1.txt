@@ -1,0 +1,201 @@
+## 1
+Filosofía :: txt` Del griego <i>philosophía</i>: amor o amistad a la sabiduría. Búsqueda racional y crítica de los fundamentos del conocer, del actuar y de la realidad. :: 1.1 :: Diógenes Laercio I 12
+Asombro (<i>thaumázein</i>) :: txt` Admiración ante lo que no comprendemos; para Platón y Aristóteles, principio de la filosofía. :: 1.1 :: Teeteto 155d; Metafísica 982b12
+Duda metódica :: txt` Procedimiento de Descartes: poner en duda todo lo dudable para hallar una verdad indudable. :: 1.1 :: Meditaciones metafísicas, I
+Situación límite :: txt` En Jaspers, situación que no podemos evitar ni cambiar (muerte, sufrimiento, azar, culpa) y que nos lleva a preguntarnos por nosotros mismos. :: 1.1 :: Jaspers, 1950
+Metafísica :: txt` Área que estudia el ser y los primeros principios de la realidad. :: 1.1 :: 
+Epistemología :: txt` Teoría del conocimiento: qué es conocer, cómo se justifica y qué es la verdad. :: 1.1 :: 
+Lógica :: txt` Estudio de los razonamientos correctos (válidos). :: 1.1 :: 
+Ética :: txt` Reflexión filosófica sobre el bien, el deber y la vida buena. :: 1.1 :: 
+Estética :: txt` Reflexión sobre la belleza, el arte y la experiencia sensible. :: 1.1 :: 
+Antropología filosófica :: txt` Reflexión sobre qué es el ser humano. :: 1.1 :: Kant, Lógica, Introducción III
+Concepto :: txt` Idea general con la que pensamos algo; la filosofía los aclara, los distingue y los crea. :: 1.1 :: Deleuze y Guattari
+<i>Tlamatini</i> (pl. <i>tlamatinime</i>) :: txt` En náhuatl, «el que sabe cosas»: sabio o filósofo del mundo nahua. :: 1.1 :: León-Portilla, 1956; Maffie (IEP)
+Mito (<i>mythos</i>) :: txt` Relato tradicional que explica el origen del mundo y lo que sucede por la acción de dioses y héroes. :: 1.2 :: Hesíodo, Teogonía
+Logos (<i>lógos</i>) :: txt` Palabra, discurso, razón: explicación que da razones y busca un orden comprensible. :: 1.2 :: Curd (SEP)
+<i>Arjé</i> :: txt` Principio u origen: aquello de lo que todo está hecho, de donde todo nace y en lo que todo termina. :: 1.2 :: Aristóteles, Metafísica I 3
+<i>Kósmos</i> :: txt` Orden; el mundo entendido como un orden natural que se puede comprender. :: 1.2 :: Heráclito B30
+<i>Ápeiron</i> :: txt` Lo ilimitado: el principio de Anaximandro. :: 1.2 :: Couprie (IEP)
+<i>Pólis</i> :: txt` Ciudad-Estado griega; para Vernant, el marco del nacimiento del pensamiento racional. :: 1.2 :: Vernant, 1962
+Presocráticos :: txt` Nombre acuñado en el siglo XVIII para los primeros filósofos griegos; algunos fueron contemporáneos de Sócrates. :: 1.2 :: Curd (SEP)
+Fragmento y testimonio :: txt` Fragmento: cita textual de un autor cuya obra se perdió (B en Diels y Kranz). Testimonio: lo que otro autor cuenta de él (A). :: 1.2 :: Diels y Kranz
+Cuatro raíces :: txt` Fuego, aire, agua y tierra: los componentes de todo según Empédocles, movidos por el Amor y la Discordia. :: 1.2 :: Empédocles B6, B17
+Sólidos regulares :: txt` Poliedros convexos de caras regulares e iguales; solo existen cinco: tetraedro, cubo, octaedro, icosaedro y dodecaedro. :: 1.2 :: Platón, Timeo; Euclides XIII
+Historicidad :: txt` Carácter histórico de la filosofía: nace en contextos concretos y se transforma en diálogo con otras épocas. :: 1.2 :: Hegel, 1821
+Tiempo eje :: txt` Periodo (siglos VIII a III a. C., aprox.) en que, según Jaspers, surgieron grandes pensadores en varias civilizaciones. :: 1.2 :: Jaspers, 1949
+Naturaleza humana :: txt` Lo que todos los seres humanos compartirían por el solo hecho de serlo: una esencia común y estable que define lo que son. :: 1.3 :: 
+Condición humana :: txt` Las situaciones y los límites en que vive todo ser humano (estar en el mundo, trabajar, morir); Sartre y Arendt prefieren hablar de condición antes que de naturaleza. :: 1.3 :: Sartre, 1945; Arendt, 1958
+Esencia y existencia :: txt` En Sartre: lo que algo es (su definición) y el hecho de que es. En el ser humano, la existencia precede a la esencia. :: 1.3 :: El existencialismo es un humanismo
+Animal político (<i>zôon politikón</i>) :: txt` Para Aristóteles, el ser humano vive por naturaleza en una comunidad política (<i>pólis</i>). :: 1.3 :: Política I 2, 1253a
+Palabra (<i>lógos</i>) :: txt` Para Aristóteles, lo exclusivo del ser humano: manifestar lo conveniente y lo dañino, lo justo y lo injusto. La voz solo indica dolor y placer. :: 1.3 :: Política I 2, 1253a
+Cosa que piensa (<i>res cogitans</i>) :: txt` Lo que Descartes descubre que es con certeza: algo que duda, entiende, afirma, niega, quiere, no quiere, imagina y siente. :: 1.3 :: Meditación II
+<i>Vita activa</i> :: txt` En Arendt, la vida humana en cuanto activa: labor, trabajo y acción. :: 1.3 :: La condición humana, 1958
+Labor, trabajo y acción :: txt` Labor: actividad cíclica que sostiene la vida. Trabajo: fabricación de objetos durables que forman un mundo. Acción: lo que hacemos y decimos entre otros. :: 1.3 :: Arendt
+Pluralidad :: txt` El hecho de que los hombres, no el Hombre, habitan la Tierra: somos iguales y, a la vez, nadie es igual a otro. :: 1.3 :: La condición humana, pp. 7-8
+Natalidad :: txt` Cada nacimiento como nuevo comienzo; raíz de la libertad entendida como capacidad de comenzar. :: 1.3 :: La condición humana, pp. 177-178
+Persona :: txt` Para Locke, ser pensante e inteligente que puede considerarse a sí mismo como el mismo en distintos tiempos y lugares; término «forense», ligado a la responsabilidad. :: 1.3 :: Ensayo II.27.9 y 26
+Animal simbólico :: txt` Para Cassirer, el ser humano, que interpone sistemas de signos (lenguaje, mito, arte, ciencia) entre él y el mundo. :: 1.3 :: SEP, «Ernst Cassirer»
+Capacidades :: txt` Para Nussbaum, lo que cada persona es capaz de hacer y de ser; un orden político decente asegura a todos al menos un umbral de diez capacidades centrales. :: 1.3 :: Crear capacidades, 2011
+Sexo y género :: txt` Distinción entre lo biológico y lo que se construye socialmente; muchas personas la ven anunciada en la frase de Beauvoir. :: 1.3 :: SEP, «Simone de Beauvoir»
+Cuidado de sí (<i>epiméleia heautoû</i>) :: txt` Ocuparse de uno mismo —del alma, los juicios y la forma de vivir— antes que de la riqueza o la fama. :: 1.4 :: Platón, Apología 29d-30b; Alcibíades I 127e
+Conócete a ti mismo (<i>gnôthi seautón</i>) :: txt` Inscripción del templo de Apolo en Delfos; en el Alcibíades I, condición para saber cómo cuidarse. :: 1.4 :: Alcibíades I 129a
+Estética de la existencia :: txt` En Foucault, la creación, por uno mismo, de una existencia bella; dar estilo a la propia vida. :: 1.4 :: El uso de los placeres (1984)
+Arte de vivir :: txt` La filosofía entendida como práctica que da forma a la propia vida, y no solo como teoría. :: 1.4 :: Hadot
+Ejercicio espiritual :: txt` Práctica destinada a producir una modificación y una transformación en quien la practica. :: 1.4 :: Hadot, 1981
+Lo que depende de nosotros :: txt` Para Epicteto: la opinión, el propósito, el deseo y la aversión; lo demás (cuerpo, bienes, reputación, cargos) no depende de nosotros. :: 1.4 :: Manual 1
+<i>Prohaíresis</i> (volición) :: txt` En Epicteto, la capacidad de elegir: lo que verdaderamente es nuestro. :: 1.4 :: SEP, «Epictetus»
+<i>Oikeíosis</i> :: txt` «Apropiación» o «afiliación»: proceso por el que un ser reconoce algo como propio y digno de cuidado, empezando por sí mismo y extendiéndose a los demás. :: 1.4 :: SEP, «Stoicism» §4.6
+Alteridad :: txt` Condición de ser otro (del latín <i>alter</i>); la relación con quien es distinto de mí. :: 1.4 :: 
+Cosmopolitismo (<i>kosmopolítēs</i>) :: txt` Ser «ciudadano del mundo»: considerarse parte de una comunidad que incluye a todos los seres humanos. :: 1.4 :: Diógenes Laercio VI 63
+Parresía (<i>parrhesía</i>) :: txt` «Hablar con franqueza»; para los antiguos, una virtud moral y política central, estudiada por Foucault. :: 1.4 :: SEP, «Michel Foucault»
+Imaginación narrativa :: txt` Una de las tres capacidades que Nussbaum propone cultivar en la educación; en ella la literatura tiene un papel central. :: 1.4 :: Nussbaum, 1997
+Opinión (<i>dóxa</i>) y conocimiento (<i>epistḗmē</i>) :: txt` Para Platón, la opinión verdadera puede acertar, pero no es conocimiento hasta que se ata con un razonamiento de la causa. :: 1.5 :: Menón 97e-98a
+Análisis tradicional :: txt` S sabe que p si y solo si p es verdadera, S cree que p y S está justificado al creer que p. :: 1.5 :: SEP, «The Analysis of Knowledge»
+Caso Gettier :: txt` Caso de una creencia verdadera y justificada que acierta por suerte y por eso no parece conocimiento. :: 1.5 :: Gettier, 1963
+Saber (Villoro) :: txt` Creer que p y tener razones objetivamente suficientes para creerlo, según una comunidad epistémica. :: 1.5 :: Creer, saber, conocer, 1982
+Conocer (Villoro) :: txt` Tener experiencias directas de algo o de alguien, integrarlas en la unidad de un objeto y poder responder adecuadamente ante él. :: 1.5 :: Creer, saber, conocer, 1982
+Línea dividida :: txt` Imagen de Platón: lo visible (conjetura y creencia) y lo inteligible (pensamiento discursivo e inteligencia), en proporción de claridad. :: 1.5 :: República VI, 509d-511e
+Dialéctica :: txt` Para Platón, el método que usa las hipótesis como trampolines para subir hasta un principio que no es hipótesis, solo con ideas. :: 1.5 :: República VI, 511b-c
+Correspondencia :: txt` Teoría según la cual la verdad consiste en una relación con la realidad; en sentido estricto, con los hechos. :: 1.5 :: Aristóteles; Russell y Moore
+Coherencia :: txt` Teoría según la cual una creencia es verdadera si forma parte de un sistema coherente de creencias. :: 1.5 :: Joachim, 1906
+Pragmatismo :: txt` Corriente que relaciona la verdad con la investigación y con lo que puede verificarse en la experiencia. :: 1.5 :: Peirce, 1878; James, 1907
+Convención T :: txt` Condición que debe cumplir una teoría de la verdad: «p» es verdadera si y solo si p. :: 1.5 :: Tarski
+Metalenguaje :: txt` Lenguaje en el que se da la definición de verdad para otro lenguaje (el lenguaje objeto). :: 1.5 :: SEP, «Tarski’s Truth Definitions»
+Deducción :: txt` Aplicación de una regla general a un caso: regla + caso ⇒ resultado. Peirce la llama analítica. :: 1.5 :: Peirce, 1878
+Inducción :: txt` Inferencia de la regla a partir del caso y el resultado: generaliza de algunos casos a toda una clase. :: 1.5 :: Peirce, 1878
+Hipótesis (abducción) :: txt` Inferencia de un caso a partir de una regla y un resultado: supone un caso que explica un hecho curioso. :: 1.5 :: Peirce, 1878; SEP, «Abduction»
+Falsación :: txt` Refutación de una regla universal por un contraejemplo; según Popper, una regla universal no se verifica con la experiencia, pero sí se refuta. :: 1.5 :: SEP, «Karl Popper»
+Conocimiento situado :: txt` Conocimiento que refleja las perspectivas particulares de quien conoce. :: 1.5 :: SEP, «Feminist Epistemology…»
+Injusticia epistémica :: txt` Daño a alguien como sujeto que conoce: testimonial (se le resta credibilidad por prejuicio) o hermenéutica (faltan conceptos para entender su experiencia, porque a su grupo se le marginó de la creación de significados). :: 1.5 :: Fricker, 2007
+Posverdad :: txt` Circunstancias en las que los hechos objetivos influyen menos en la opinión pública que las apelaciones a la emoción y a las creencias personales. :: 1.5 :: Oxford Dictionaries, 2016
+Praxis (<i>prâxis</i>) :: txt` Para Aristóteles, la acción cuyo fin es la acción misma: obrar bien. Para Marx, la actividad humana sensible que transforma el mundo. :: 1.6 :: Ética nicomáquea VI 4-5; Tesis sobre Feuerbach
+Producción (<i>poíēsis</i>) :: txt` Actividad cuyo fin es una obra distinta de ella, como la casa que construye el arquitecto. La guía el arte (<i>téchnē</i>). :: 1.6 :: Ética nicomáquea VI 4
+Prudencia (<i>phrónēsis</i>) :: txt` Disposición verdadera, acompañada de razón, para actuar en lo que es bueno y malo para el ser humano. :: 1.6 :: Ética nicomáquea VI 5
+Ciudadano (Aristóteles) :: txt` Quien participa en la función judicial y en el gobierno de su ciudad. :: 1.6 :: Política III 1
+Estatus legal :: txt` Dimensión de la ciudadanía: tener derechos civiles, políticos y sociales, con la protección de la ley. :: 1.6 :: SEP, «Citizenship»
+Agencia política :: txt` Dimensión de la ciudadanía: participar activamente en las instituciones políticas. :: 1.6 :: SEP, «Citizenship»
+Pertenencia :: txt` Dimensión de la ciudadanía: ser miembro de una comunidad política que da identidad. :: 1.6 :: SEP, «Citizenship»
+Ilustración :: txt` La salida del ser humano de su minoría de edad, de la cual él mismo es culpable. Su lema: <i>Sapere aude</i>. :: 1.6 :: Kant, 1784
+Uso público de la razón :: txt` El que alguien hace de su razón como docto ante el público de lectores; según Kant, debe ser siempre libre. :: 1.6 :: Kant, 1784
+Voluntad general :: txt` La que solo mira al interés común; se distingue de la voluntad de todos, que es una suma de voluntades particulares. :: 1.6 :: Rousseau, 1762
+Constituciones rectas :: txt` Las que buscan el interés común: realeza, aristocracia y <i>politeía</i>. :: 1.6 :: Política III 6-7
+Desviaciones :: txt` Las que buscan solo el interés de los gobernantes: tiranía, oligarquía y democracia. :: 1.6 :: Política III 6-7
+Soberanía popular :: txt` «La soberanía nacional reside esencial y originariamente en el pueblo.» :: 1.6 :: CPEUM, art. 39
+Bien común :: txt` Las instalaciones materiales, culturales o institucionales que los miembros de una comunidad proporcionan a todos para cuidar intereses que comparten. :: 1.6 :: SEP, «The Common Good»
+Estado (Weber) :: txt` La comunidad humana que, dentro de un territorio, reclama con éxito el monopolio de la violencia física legítima. :: 1.6 :: Weber, 1919
+Dominación legítima :: txt` Para Weber, la que se justifica por la tradición, por el carisma o por la legalidad. :: 1.6 :: Weber, 1919
+Poder sobre, para y con :: txt` Dominar a otros; ser capaz de hacer algo; capacidad colectiva basada en la reciprocidad. :: 1.6 :: SEP, «Feminist Perspectives on Power»
+Poder (Arendt) :: txt` La capacidad de actuar concertadamente; se basa en el consentimiento y la persuasión, no en la violencia. :: 1.6 :: SEP, «Hannah Arendt»
+Panóptico :: txt` Edificio circular con las celdas en la circunferencia y una torre central desde la que se puede ver sin ser visto. :: 1.6 :: Bentham, 1791; Foucault, 1975
+Lo político (Echeverría) :: txt` La capacidad de decidir sobre los asuntos de la vida en sociedad y de fundar y alterar la legalidad que rige la convivencia. :: 1.6 :: Echeverría, 1997
+Estado plural (Villoro) :: txt` Estado basado en la aceptación de una diversidad en la unidad, en el que ciudadanía y autonomía no se contradicen. :: 1.6 :: Villoro, 1998
+## 2
+Argumento :: txt` Estructura en la que unas partes, las premisas, apoyan a otra, la conclusión. :: 2.1 :: Dutilh Novaes y Lewiński, SEP
+Argumentación :: txt` Actividad comunicativa de producir e intercambiar razones, sobre todo en situaciones de duda o desacuerdo. :: 2.1 :: Dutilh Novaes y Lewiński, SEP
+Premisa :: txt` Enunciado que se ofrece como razón para aceptar la conclusión. :: 2.1 :: Groarke, SEP
+Conclusión :: txt` Enunciado que las premisas buscan apoyar. :: 2.1 :: Groarke, SEP
+Inferencia :: txt` Paso de las premisas a la conclusión. :: 2.1 :: Hitchcock, según Groarke, SEP
+Indicador :: txt` Palabra que anuncia una premisa («porque») o una conclusión («por lo tanto»); ayuda, pero no es necesaria ni suficiente. :: 2.1 :: Groarke, SEP
+Acto de habla :: txt` Acto que se puede realizar al dar a entender que uno lo realiza: prometer, afirmar, preguntar, renunciar. :: 2.1 :: Green, SEP
+Realizativo (performativo) :: txt` Expresión con la que se hace algo al decirla: casarse, bautizar, legar, apostar. :: 2.1 :: Austin, pp. 5-6
+Constatativo :: txt` Expresión que sirve para enunciar hechos y se evalúa como verdadera o falsa. :: 2.1 :: Longworth, SEP
+Infortunio :: txt` Falla de un realizativo: desacierto, si el acto no se realiza, o abuso, si se realiza sin sinceridad. :: 2.1 :: Austin, pp. 15-16
+Acto locucionario :: txt` Decir algo con sentido: sonidos, palabras y contenido. :: 2.1 :: Austin, pp. 94-98
+Acto ilocucionario :: txt` Lo que se hace al decir algo, su fuerza: afirmar, advertir, prometer. :: 2.1 :: Austin, pp. 98-101
+Acto perlocucionario :: txt` Lo que se consigue por decir algo: sus efectos en sentimientos, pensamientos o acciones. :: 2.1 :: Austin, p. 101
+Dirección de ajuste :: txt` Si las palabras deben ajustarse al mundo (afirmar) o el mundo a las palabras (ordenar). :: 2.1 :: Green, SEP; Anscombe
+Silenciamiento ilocutivo :: txt` Cuando alguien no puede realizar un acto de habla porque los demás no lo reconocen. :: 2.1 :: Green, SEP; Langton
+Ambigüedad :: txt` Una expresión tiene varios significados; puede ser léxica o sintáctica. :: 2.1 :: Sennet, SEP
+Vaguedad :: txt` Falta de límites precisos de aplicación; produce casos dudosos. :: 2.1 :: Sennet y Raffman, SEP
+Sorites :: txt` Paradoja del montón: de premisas aceptables y pasos válidos se llega a que un grano es un montón. :: 2.1 :: Raffman, SEP
+Definición estipulativa :: txt` La que da un significado nuevo a un término, sin comprometerse con usos anteriores. :: 2.1 :: Gupta, SEP
+Definición ostensiva :: txt` La que se da señalando, en un contexto: «que este perro se llame Freddie». :: 2.1 :: Gupta, SEP
+Proposición :: txt` Objeto compartible de las actitudes (lo que se cree o se duda) y portador primario de la verdad y la falsedad. :: 2.2 :: McGrath y Frank, SEP
+Forma estándar :: txt` En su forma más simple, la lista de las premisas y la conclusión de un argumento. :: 2.2 :: Groarke, SEP
+Entimema :: txt` Silogismo con premisas que no se dicen; también se habla de conclusiones implícitas. :: 2.2 :: Groarke, SEP
+Principio de caridad :: txt` Favorecer la interpretación que haga el argumento lo más creíble posible. :: 2.2 :: Groarke, SEP
+Premisa lógicamente mínima :: txt` La premisa implícita más débil que basta para conectar las premisas con la conclusión. :: 2.2 :: Groarke, SEP
+Premisas convergentes :: txt` Razones independientes; cada una apoya por sí sola la conclusión. :: 2.2 :: Groarke, SEP
+Premisas enlazadas :: txt` Premisas que solo apoyan la conclusión cuando se combinan; se unen con «+». :: 2.2 :: Groarke, SEP
+Conclusión intermedia :: txt` Conclusión que sirve de premisa para otra. :: 2.2 :: Groarke, SEP
+Validez deductiva :: txt` Si las premisas son verdaderas, la conclusión no puede ser falsa. :: 2.2 :: Dutilh Novaes y Lewiński, SEP
+Solidez :: txt` Validez más premisas verdaderas. :: 2.2 :: Dutilh Novaes y Lewiński, SEP
+Monotonía :: txt` Propiedad de la deducción: agregar premisas no invalida un argumento válido. :: 2.2 :: Dutilh Novaes y Lewiński, SEP
+Inducción :: txt` Argumento que generaliza de lo observado a lo no observado. :: 2.2 :: Dutilh Novaes y Lewiński, SEP
+Abducción :: txt` Inferencia que busca lo que podría explicar unos hechos; hoy, inferencia a la mejor explicación. El término es de Peirce. :: 2.2 :: Dutilh Novaes y Lewiński, SEP
+Analogía :: txt` Argumento que pasa de un caso a otro relevantemente semejante. :: 2.2 :: Dutilh Novaes y Lewiński, SEP
+Datos (D) :: txt` Hechos en los que se apoya la afirmación, en el modelo de Toulmin. :: 2.2 :: Plantin
+Garantía (W) :: txt` Regla, principio o licencia de inferencia que autoriza el paso de los datos a la afirmación. :: 2.2 :: Plantin
+Respaldo (B) :: txt` Lo que hace aceptable la garantía. :: 2.2 :: Plantin
+Calificador modal (Q) :: txt` Indica la fuerza con que se afirma: «presumiblemente», no «necesariamente». :: 2.2 :: Plantin
+Refutación (R) :: txt` Circunstancias en que habría que dejar de lado la autoridad general de la garantía. :: 2.2 :: Plantin
+Falacia :: txt` Definición de trabajo: un argumento que parece mejor de lo que realmente es. :: 2.3 :: Hansen, SEP
+Falacia (Copi) :: txt` Forma de argumento que parece correcta pero que, examinada, resulta no serlo. :: 2.3 :: Copi (1961), en la SEP
+Definición estándar :: txt` Argumento que parece válido pero no lo es. Tiene tres condiciones: es un argumento, es inválido y parece válido. :: 2.3 :: Hamblin (1970), en la SEP
+Fuerza inductiva :: txt` La conclusión se cumple en una proporción significativa de los mundos donde se cumplen las premisas. :: 2.3 :: Dutilh Novaes y Lewiński, SEP
+Argumento cogente :: txt` El que tiene premisas aceptables, relevantes y suficientes para su conclusión. :: 2.3 :: Johnson y Blair, en la SEP
+Contraejemplo :: txt` Mundo o caso con premisas verdaderas y conclusión falsa; basta uno para mostrar que una forma no es válida. :: 2.3 :: Massey; Finocchiaro, en la SEP
+Modus ponens :: txt` p → q; p; luego, q. Forma válida. :: 2.3 :: Wikipedia, «Modus ponendo ponens»
+Modus tollens :: txt` p → q; ¬q; luego, ¬p. Forma válida. :: 2.3 :: Wikipedia, «Modus tollendo tollens»
+Silogismo disyuntivo :: txt` p ∨ q; ¬p; luego, q. Forma válida. :: 2.3 :: Wikipedia, «Silogismo disyuntivo»
+Silogismo hipotético :: txt` p → q; q → r; luego, p → r. Forma válida. :: 2.3 :: Wikipedia, «Silogismo hipotético»
+Afirmación del consecuente :: txt` p → q; q; luego, p. Falacia formal. :: 2.3 :: Hansen, SEP; Wikipedia, «Afirmación del consecuente»
+Negación del antecedente :: txt` p → q; ¬p; luego, ¬q. Falacia formal. :: 2.3 :: Hansen, SEP; Wikipedia, «Negación del antecedente»
+Falso silogismo disyuntivo :: txt` p ∨ q; p; luego, ¬q. Falacia formal: la «o» incluyente permite que las dos sean verdaderas. :: 2.3 :: Wikipedia, «Falacia»
+Ad hominem :: txt` Rechazar un punto de vista por algún rasgo negativo de quien lo sostiene (ofensivo), por su interés (circunstancial) o porque no lo practica (tu quoque). :: 2.3 :: Hansen, SEP
+Ad populum :: txt` Apelar a la opinión popular o a lo que todos hacen como si fuera una prueba. :: 2.3 :: Hansen, SEP
+Ad verecundiam :: txt` Aceptar algo por lo que dice alguien que no es una autoridad, o no lo es en ese tema. :: 2.3 :: Hansen, SEP
+Ad baculum :: txt` Apelar a una amenaza («al bastón»). :: 2.3 :: Hansen, SEP
+Post hoc ergo propter hoc :: txt` «Después de esto, luego por esto»: suponer una causa solo porque algo pasó antes. :: 2.3 :: Hansen, SEP
+Hombre de paja :: txt` Deformar el punto de vista contrario para refutarlo con facilidad; es una variante de la ignoratio elenchi. :: 2.3 :: Hansen, SEP
+Petición de principio :: txt` Suponer en las premisas lo que se quiere probar; con varias inferencias, razonamiento circular. :: 2.3 :: Hansen, SEP
+Equívoco :: txt` Aprovechar que una palabra tiene dos significados en el mismo argumento. :: 2.3 :: Hansen, SEP
+Pendiente resbaladiza :: txt` Llegar por pasos pequeños a un resultado indeseable y, por él, rechazar el punto de partida. :: 2.3 :: Hansen, SEP
+Pragma-dialéctica :: txt` Teoría de van Eemeren y Grootendorst: toda violación de las reglas de una discusión crítica es una falacia. :: 2.3 :: Hansen, SEP
+Argumento teórico :: txt` Apoya la verdad (o la probabilidad o plausibilidad) de una afirmación verificable. :: 2.4 :: Dutilh Novaes y Lewiński, SEP
+Argumento práctico :: txt` Justifica el valor de un curso de acción; forma gran parte de la deliberación jurídica y política y de las decisiones cotidianas. :: 2.4 :: Dutilh Novaes y Lewiński, SEP
+Razón práctica :: txt` Capacidad humana general de resolver, mediante la reflexión, la pregunta de qué se ha de hacer. :: 2.4 :: Wallace y Kiesewetter, SEP
+Deliberación (Aristóteles) :: txt` Investigación sobre lo que está en nuestro poder y puede hacerse; no versa sobre los fines, sino sobre los medios. :: 2.4 :: Aristóteles, Ética nicomáquea III, 3
+Elección :: txt` Deseo deliberado de cosas que están en nuestro poder. :: 2.4 :: Aristóteles, Ética nicomáquea III, 3
+Análisis y generación :: txt` Del fin hacia atrás hasta lo que podemos hacer (pensar) y, de ahí, de vuelta al fin (hacer): lo último del análisis es lo primero de la generación. :: 2.4 :: Aristóteles, Ética nicomáquea III, 3; Metafísica VII, 7
+Sabiduría práctica (frónesis) :: txt` Virtud de quien delibera bien; a veces se traduce como «prudencia». «La virtud hace recto el fin; la sabiduría práctica, lo que conduce a él». :: 2.4 :: Kraut, SEP; Wikipedia, «Frónesis»
+Silogismo práctico :: txt` Una premisa mayor identifica un bien que hay que lograr y una premisa menor lo ubica en la situación presente. :: 2.4 :: Kraut, SEP
+Género deliberativo :: txt` Discurso ante la asamblea que exhorta a hacer o a no hacer algo futuro, por ser conveniente o perjudicial. :: 2.4 :: Aristóteles, Retórica I, 3; Rapp, SEP
+Razonamiento práctico (esquema) :: txt` Tengo una meta G; realizar la acción A es un medio para lograr G; luego, debo realizar A. :: 2.4 :: Walton, Reed y Macagno (2008), en Wikipedia
+Preguntas críticas :: txt` Preguntas que acompañan a un esquema y ayudan a decidir si un uso concreto del argumento es correcto, débil o falaz. :: 2.4 :: Hansen, SEP
+Argumento conductivo :: txt` Apoya su conclusión acumulando razones que no son decisivas. :: 2.4 :: Groarke, SEP
+Nivel dialéctico :: txt` Parte de un argumento que sopesa puntos de vista alternativos y responde a las objeciones. :: 2.4 :: Johnson (2000), en Groarke, SEP
+Maximizar :: txt` Elegir la acción con la utilidad esperada más alta, según lo que se prefiere y lo probable que es cada resultado. :: 2.4 :: Wallace y Kiesewetter, SEP
+Satisfacer («satisficing») :: txt` Conformarse con una opción suficientemente buena, aunque haya otras que prometan más. :: 2.4 :: Slote (1989), en Wallace y Kiesewetter, SEP
+Acrasia :: txt` Debilidad de la voluntad: no formar la intención que uno mismo reconoce que piden sus razones. :: 2.4 :: Wallace y Kiesewetter, SEP
+Diálogo de deliberación :: txt` Parte de una elección práctica; cada participante busca ajustar metas y acciones, y el diálogo busca decidir qué hacer. :: 2.4 :: Walton y Krabbe (1995), en Groarke, SEP
+Consenso :: txt` Eliminar o resolver una diferencia de opinión; muchas teorías lo ven como la meta última de la argumentación. :: 2.4 :: Dutilh Novaes y Lewiński, SEP
+Democracia deliberativa :: txt` Para que una decisión sea legítima, debe precederla una deliberación pública auténtica: una amplia discusión de pros y contras. :: 2.4 :: Dutilh Novaes y Lewiński, SEP
+Contrapúblicos :: txt` Espacios de deliberación propios que forman quienes quedan excluidos de la esfera pública. :: 2.4 :: Fraser (1990), en Dutilh Novaes y Lewiński, SEP
+Desacuerdo profundo :: txt` Desacuerdo en el que la argumentación tiene muy poco potencial para llevar al consenso; para acordar, las partes necesitan coincidir en qué cuenta como argumento legítimo o evidencia convincente. :: 2.4 :: Fogelin (1985), en Dutilh Novaes y Lewiński, SEP
+Polarización de grupo :: txt` La posición o tendencia inicial de cada integrante se vuelve más extrema después de discutir en grupo. :: 2.4 :: Isenberg (1986), en Dutilh Novaes y Lewiński, SEP
+Democracia agonista :: txt` El conflicto no se elimina, pero se maneja: la deliberación puede transformar la hostilidad en formas de disputa más constructivas. :: 2.4 :: Mouffe (2000), en Dutilh Novaes y Lewiński, SEP
+Discusión crítica :: txt` Discusión dirigida a resolver de manera razonable una diferencia de opinión; modelo ideal de la pragmadialéctica. :: 2.5 :: Wikipedia, «Pragma-dialectics»
+Etapas de la discusión crítica :: txt` Confrontación, apertura, argumentación y conclusión. :: 2.5 :: van Eemeren y Grootendorst, en Wikipedia
+Regla de la libertad :: txt` Las partes no deben impedirse presentar puntos de vista ni ponerlos en duda. :: 2.5 :: Wikipedia, «Pragma-dialectics»
+Regla de la carga de la prueba :: txt` Quien presenta un punto de vista debe defenderlo si la otra parte se lo pide. :: 2.5 :: Wikipedia, «Pragma-dialectics»
+Regla de la premisa no expresada :: txt` No negar una premisa que uno dejó implícita ni atribuir falsamente a la otra parte una premisa que no dejó. :: 2.5 :: Wikipedia, «Pragma-dialectics»
+Falacia (pragmadialéctica) :: txt` Toda violación de las reglas de la discusión crítica. :: 2.5 :: van Eemeren y Grootendorst (2004), en Hansen, SEP
+Debate :: txt` Discusión en la que dos o más personas opinan acerca de uno o varios temas; cada una expone sus ideas y defiende sus opiniones. :: 2.5 :: Wikipedia en español, «Debate»
+Disertación :: txt` Ejercicio de argumentación normalizado, generalmente en tres partes (introducción, desarrollo y conclusión), que responde a una pregunta. :: 2.5 :: Wikipedia en español, «Disertación»
+Método adversarial :: txt` Estilo que usa las posturas opuestas como pruebas unas de otras; la que sobrevive gana «objetividad». :: 2.5 :: Moulton (1983), en Hundleby, SEP
+La discusión es una guerra :: txt` Metáfora estructural: ataque, defensa y contraataque organizan nuestra manera de ver la discusión. :: 2.5 :: Lakoff y Johnson (1980), en Hundleby, SEP
+Paradoja del voto :: txt` Como los costos esperados de votar parecen superar sus beneficios esperados, sorprende que alguien vote. :: 2.5 :: Downs (1957), en Brennan, SEP
+Valor esperado del voto :: txt` Uv = p · [V(D) − V(R)] − C, para quien solo quiere cambiar el resultado. :: 2.5 :: Brennan, SEP
+Modelo binomial del voto :: txt` Trata a quienes votan como monedas cargadas para estimar la probabilidad de que un voto sea decisivo. :: 2.5 :: Brennan, SEP
+Argumento de la generalización :: txt` Si todos se quedaran en casa sin votar, los resultados serían desastrosos; por lo tanto, cada quien debe votar. :: 2.5 :: Lomasky y G. Brennan (2000), en Brennan, SEP
+Aprovecharse («free riding») :: txt` Recibir el beneficio del esfuerzo de los demás sin poner la parte propia. :: 2.5 :: Brennan, SEP
+Problema de la particularidad :: txt` Para probar un deber de votar hay que mostrar que votar es la única manera, o la requerida, de cumplir el deber de fondo. :: 2.5 :: J. Brennan (2011a), en Brennan, SEP
+Ayuda fácil :: txt` Si uno puede ayudar a otras personas con muy poco costo, debe hacerlo; para quien está bien informado, votar es un caso. :: 2.5 :: Maskivker (2019), en Brennan, SEP
+Tragedia de los comunes :: txt` Lo que conviene a cada quien en un recurso compartido (agregar otra vaca) lleva a todos a la ruina. :: 2.5 :: Hardin (1968)
+Coerción mutua :: txt` Coerción acordada mutuamente por la mayoría de las personas afectadas, como los impuestos. :: 2.5 :: Hardin (1968)
+Principios de diseño :: txt` Ocho rasgos de las instituciones duraderas que manejan recursos de uso común, como límites definidos, monitoreo y sanciones graduadas. :: 2.5 :: Ostrom (1990), en Wikipedia
+Enfoque policéntrico :: txt` Tomar las decisiones de manejo lo más cerca posible del lugar de los hechos y de quienes participan. :: 2.5 :: Ostrom, en Wikipedia
+Argumento de «nada que ocultar» :: txt` Sostiene que quien no hace nada malo no tiene razones para temer la vigilancia. :: 2.5 :: Wikipedia, «Nothing to hide argument»
+Dilema de Collingridge :: txt` Al principio no se pueden prever los efectos de una tecnología; cuando ya se conocen, cambiarla es caro y difícil. :: 2.5 :: Collingridge (1980), en Wikipedia
+Ensayo y error inteligente :: txt` Decisiones descentralizadas, cambios manejables, diseños flexibles y aprendizaje rápido con bajo costo. :: 2.5 :: Collingridge, en Wikipedia

@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-25",
+ "actualizado": "2026-12-26",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -20,41 +20,41 @@
  },
  "resumen": {
   "paginas": {
-   "total": 273,
-   "hecho": 251,
-   "pendiente": 22
+   "total": 284,
+   "hecho": 264,
+   "pendiente": 20
   },
   "por_asignatura": {
    "mat1": {
-    "hecho": 26
+    "hecho": 27
    },
    "mat2": {
-    "hecho": 37
+    "hecho": 38
    },
    "mat3": {
-    "hecho": 36
+    "hecho": 37
    },
    "mat4": {
-    "hecho": 32
+    "hecho": 33
    },
    "est1": {
-    "hecho": 15
+    "hecho": 17
    },
    "est2": {
-    "hecho": 14
+    "hecho": 16
    },
    "cib1": {
-    "hecho": 39
+    "hecho": 40
    },
    "cib2": {
-    "hecho": 30
+    "hecho": 31
    },
    "fil1": {
-    "hecho": 12
+    "hecho": 13
    },
    "fil2": {
-    "hecho": 7,
-    "pendiente": 6
+    "hecho": 9,
+    "pendiente": 4
    },
    "tsf1": {
     "hecho": 1,
@@ -72,27 +72,27 @@
    "pendiente": 7
   },
   "verificaciones": {
-   "total": 136,
+   "total": 138,
    "en-progreso": 1,
-   "hecho": 129,
-   "pendiente": 6
+   "hecho": 132,
+   "pendiente": 5
   },
   "infografias": {
    "total": 199,
    "hecho": 199
   },
   "fig3d": {
-   "paginas": 260,
-   "figuras": 796,
-   "con3d": 211,
+   "paginas": 271,
+   "figuras": 798,
+   "con3d": 213,
    "por_estado": {
-    "hecho": 77,
-    "n/a": 28,
-    "pendiente": 155
+    "hecho": 79,
+    "n/a": 39,
+    "pendiente": 153
    }
   },
   "por_revisar": [],
-  "bitacora": 97
+  "bitacora": 102
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -417,7 +417,7 @@
     "css/fil/fil.css",
     "js/labs/fil/"
    ],
-   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2."
+   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2.  Avance (2026-12-25): FIL2 U2 iniciada; 2.1 «Génesis e historicidad de la estética» terminada (escalera de Diotima 2D | 3D con laboratorio de orden, línea de tiempo, Kant, Benjamin; verificación 123). El texto del programa de Filosofía I-II se extrae del PDF oficial con tools/pdftxt.php (sale en temporal/fil2u2/programa_fil.txt). Sigue 2.2 «Categorías estéticas» (la estrategia del programa: Invitación a la estética de Sánchez Vázquez, siete categorías y exposición de fotografía).  Avance (2026-12-26): 2.2 «Categorías estéticas» terminada (mapa de las siete categorías 2D | 3D con laboratorio; Sánchez Vázquez desde la Antología de Filosofía de la Olimpiada UNAM 2025, que también trae a Hume, Gadamer, Schopenhauer y Benjamin: útil para 2.3 y 2.4). Sigue 2.3 «El arte y la obra de arte»."
   },
   {
    "id": "G21",
@@ -635,7 +635,7 @@
     "tools/aula_est/",
     "README.md"
    ],
-   "notas": "Hallazgos V-129. (1) Los generadores de Python no conocen lo que se agregó a mano después de su último cambio (paginas_est.py, 16 de diciembre; paginas_est_nuevas.py y paginas_est_datos.py, 17 de diciembre): ninguno menciona ejercicios.css, ejercicios.js ni los *-ej.js, que ya cargan 6 páginas de Estadística, ni los módulos de sus 5 anexos (axioma.js, est/anexos.js, est1-anexo-02.js y est2-anexo-03.js). Volver a generar borraría esos módulos. En esta PC no hay Python: actualizar los .py a mano o anotar en el README que no se corran sin integrar antes esos cambios. (2) 152 archivos locales se cargan sin ?v= (3019 referencias en 271 páginas; entre ellos main.css, config.js, data.js, header.js, footer.js, util.js, app.js y los motores de los laboratorios). GitHub Pages los sirve con max-age=600: después de publicar, un navegador puede usar hasta 10 minutos una copia vieja y mezclar versiones. Propuesta: huella md5, como en Estadística. El anexo de Swing queda fuera a propósito: su service worker trae primero la red. (3) tools/aula_est/*.html se publican aunque nada los enlaza: 7 fragmentos sin lang, title ni viewport y 23 referencias rotas a auth-config.js, aula-header.js y aula-datos.js. Moverlos fuera de lo publicado o marcarlos con noindex. (4) Peso: mediana de 786 KB por página; las infografías más pesadas son las de Mat III (1566 KB), Mat IV (1424 KB), Mat II (1208 KB) y Cib I (1111 KB). Auditoría AUD-047 (2026-12-25): (5) css/est/fdp.css tenía ?v= viejo (89578d68) en los anexos A.1 y A.2 de Est II: corregido a a6d6076c; al cambiar una hoja con huella hay que recalcularla en todas las páginas que la cargan, no solo en la que se edita. (6) En la copia de trabajo, js/labs/est/tema.js, tools/paginas_est_datos.py y tools/paginas_est_nuevas.py tienen fines de línea mezclados (git los normaliza a LF con core.autocrlf=true, así que no cambia lo publicado); unificar a un solo estilo cuando se toquen. (7) Filosofía usa ?v=20261224 (fecha) en 17 páginas: si se cambia un archivo, subir la fecha. Nota (2026-12-25): en esta PC sí hay Python, en el entorno de Moodle_DGTIC_Bots."
+   "notas": "Hallazgos V-129. (1) Los generadores de Python no conocen lo que se agregó a mano después de su último cambio (paginas_est.py, 16 de diciembre; paginas_est_nuevas.py y paginas_est_datos.py, 17 de diciembre): ninguno menciona ejercicios.css, ejercicios.js ni los *-ej.js, que ya cargan 6 páginas de Estadística, ni los módulos de sus 5 anexos (axioma.js, est/anexos.js, est1-anexo-02.js y est2-anexo-03.js). Volver a generar borraría esos módulos. En esta PC no hay Python: actualizar los .py a mano o anotar en el README que no se corran sin integrar antes esos cambios. (2) 152 archivos locales se cargan sin ?v= (3019 referencias en 271 páginas; entre ellos main.css, config.js, data.js, header.js, footer.js, util.js, app.js y los motores de los laboratorios). GitHub Pages los sirve con max-age=600: después de publicar, un navegador puede usar hasta 10 minutos una copia vieja y mezclar versiones. Propuesta: huella md5, como en Estadística. El anexo de Swing queda fuera a propósito: su service worker trae primero la red. (3) tools/aula_est/*.html se publican aunque nada los enlaza: 7 fragmentos sin lang, title ni viewport y 23 referencias rotas a auth-config.js, aula-header.js y aula-datos.js. Moverlos fuera de lo publicado o marcarlos con noindex. (4) Peso: mediana de 786 KB por página; las infografías más pesadas son las de Mat III (1566 KB), Mat IV (1424 KB), Mat II (1208 KB) y Cib I (1111 KB). Auditoría AUD-047 (2026-12-25): (5) css/est/fdp.css tenía ?v= viejo (89578d68) en los anexos A.1 y A.2 de Est II: corregido a a6d6076c; al cambiar una hoja con huella hay que recalcularla en todas las páginas que la cargan, no solo en la que se edita. (6) En la copia de trabajo, js/labs/est/tema.js, tools/paginas_est_datos.py y tools/paginas_est_nuevas.py tienen fines de línea mezclados (git los normaliza a LF con core.autocrlf=true, así que no cambia lo publicado); unificar a un solo estilo cuando se toquen. (7) Filosofía usa ?v=20261224 (fecha) en 17 páginas: si se cambia un archivo, subir la fecha. Nota (2026-12-25): en esta PC sí hay Python, en el entorno de Moodle_DGTIC_Bots. Hallazgo AUD-054 (2026-12-26): las huellas ?v= se calculan sobre los bytes de la copia de trabajo, y con core.autocrlf=true el mismo contenido puede estar en LF o en CRLF (un pull con autostash dejó 17 archivos en CRLF), así que un mismo archivo puede tener dos huellas. No rompe nada, porque la huella solo cambia cuando cambia el texto; para que no dependa de la PC, los generadores pueden calcularla sobre el contenido normalizado a LF. js/labs/est/tema.js sigue con fines mezclados (su huella 2669a481 corresponde a esa copia, no a la publicada)."
   },
   {
    "id": "G27",
@@ -815,7 +815,7 @@
    "titulo": "Anexo de formulario en todos los programas (12 asignaturas): solo formulario con conceptos",
    "estado": "en-progreso",
    "fecha": null,
-   "notas": "Solicitud del autor (2026-12-25): crear para todos los programas (Matemáticas, Cibernética, Estadística, todos) un anexo de formulario, solo formulario. Contenido: solo formulario con conceptos. Sin descripciones, sin ejercicios y sin repasos. Alcance, un anexo por asignatura: Matemáticas I a IV, Estadística I y II, Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Diseño (solicitud del autor, 2026-12-25): tipo acordeón, con las fórmulas separadas por unidad. Diseño aprobado por el autor (2026-12-25): «un acordeón por unidad, cerrado al inicio, con el nombre de la unidad y cuántas fórmulas trae. Al abrirlo, cada concepto con su nombre y la fórmula en un recuadro de color, como en las infografías, sin texto extra. Arriba, un buscador y un botón para abrir o cerrar todo. Fondo blanco.» Avance (2026-12-25): 8 de 12 hechos (Matemáticas I a IV, Estadística I y II, Cibernética I y II). Faltan Filosofía I y II, y Temas Selectos de Filosofía I y II. Las páginas se generan con php tools/formularios.php y después php tools/meta_paginas.php; las fórmulas están en tools/formularios/*.txt.",
+   "notas": "Solicitud del autor (2026-12-25): crear para todos los programas (Matemáticas, Cibernética, Estadística, todos) un anexo de formulario, solo formulario. Contenido: solo formulario con conceptos. Sin descripciones, sin ejercicios y sin repasos. Alcance, un anexo por asignatura: Matemáticas I a IV, Estadística I y II, Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Diseño (solicitud del autor, 2026-12-25): tipo acordeón, con las fórmulas separadas por unidad. Diseño aprobado por el autor (2026-12-25): «un acordeón por unidad, cerrado al inicio, con el nombre de la unidad y cuántas fórmulas trae. Al abrirlo, cada concepto con su nombre y la fórmula en un recuadro de color, como en las infografías, sin texto extra. Arriba, un buscador y un botón para abrir o cerrar todo. Fondo blanco.» Avance (2026-12-25): 8 de 12 hechos (Matemáticas I a IV, Estadística I y II, Cibernética I y II). Faltan Filosofía I y II, y Temas Selectos de Filosofía I y II. Las páginas se generan con php tools/formularios.php y después php tools/meta_paginas.php; las fórmulas están en tools/formularios/*.txt.  Avance (2026-12-25): 9 de 12; Filosofía I hecha con 199 conceptos tomados de los glosarios de sus temáticas (verificación 137). Para Filosofía y Temas Selectos: php tools/formularios_fil.php <carpeta>, luego php tools/formularios.php && php tools/meta_paginas.php. Filosofía II (solo tiene la unidad 1) y Temas Selectos I y II esperan a G20, porque el generador exige todas las unidades y sin temáticas no hay conceptos comprobados.",
    "archivos": [
     "tools/formularios.php",
     "tools/formularios/",
@@ -2052,6 +2052,42 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-25"
+     }
+    },
+    {
+     "id": "MAT1-AX03",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.3",
+     "titulo": "Ejercicios: 46 problemas de las cuatro unidades (complementario)",
+     "archivo": "materias/mat1/anexo-03-ejercicios.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      138
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Anexo creado en otra sesión (commit 27def30, del autor): ejercicios con solución plegada. Registrado en el checklist en la auditoría AUD-054 (verificación 138): el número de ejercicios coincide con el título del catálogo, igualdades numéricas comprobadas y 0 errores a 390 y 1280 px.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-26",
+      "nota": "Sin figuras SVG ni lienzos: enunciados, soluciones y tablas en HTML."
      }
     }
    ]
@@ -3635,6 +3671,42 @@
       "con3d": 0,
       "revisado": "2026-12-25"
      }
+    },
+    {
+     "id": "MAT2-AX03",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.3",
+     "titulo": "Ejercicios: 46 problemas de las cuatro unidades (complementario)",
+     "archivo": "materias/mat2/anexo-03-ejercicios.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      138
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Anexo creado en otra sesión (commit f2b1a95, del autor): ejercicios con solución plegada. Registrado en el checklist en la auditoría AUD-054 (verificación 138): el número de ejercicios coincide con el título del catálogo, igualdades numéricas comprobadas y 0 errores a 390 y 1280 px.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-26",
+      "nota": "Sin figuras SVG ni lienzos: enunciados, soluciones y tablas en HTML."
+     }
     }
    ]
   },
@@ -5184,6 +5256,42 @@
       "con3d": 0,
       "revisado": "2026-12-25"
      }
+    },
+    {
+     "id": "MAT3-AX03",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.3",
+     "titulo": "Ejercicios: 44 problemas de las cinco unidades (complementario)",
+     "archivo": "materias/mat3/anexo-03-ejercicios.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      138
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Anexo creado en otra sesión (commit f2b1a95, del autor): ejercicios con solución plegada. Registrado en el checklist en la auditoría AUD-054 (verificación 138): el número de ejercicios coincide con el título del catálogo, igualdades numéricas comprobadas y 0 errores a 390 y 1280 px. Corregido en AUD-054: en el ejercicio 5, el valor intermedio tan 12° ≈ 0.2126 daba 282.2; ahora es 0.21256, que da el 282.3 del resultado.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-26",
+      "nota": "Sin figuras SVG ni lienzos: enunciados, soluciones y tablas en HTML."
+     }
     }
    ]
   },
@@ -6566,6 +6674,42 @@
       "con3d": 0,
       "revisado": "2026-12-25"
      }
+    },
+    {
+     "id": "MAT4-AX03",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.3",
+     "titulo": "Ejercicios: 49 problemas de las cuatro unidades (complementario)",
+     "archivo": "materias/mat4/anexo-03-ejercicios.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      138
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Anexo creado en otra sesión (commit f2b1a95, del autor): ejercicios con solución plegada. Registrado en el checklist en la auditoría AUD-054 (verificación 138): el número de ejercicios coincide con el título del catálogo, igualdades numéricas comprobadas y 0 errores a 390 y 1280 px.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-26",
+      "nota": "Sin figuras SVG ni lienzos: enunciados, soluciones y tablas en HTML."
+     }
     }
    ]
   },
@@ -7448,6 +7592,78 @@
       "con3d": 0,
       "revisado": "2026-12-25"
      }
+    },
+    {
+     "id": "EST1-AX04",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.4",
+     "titulo": "Ejercicios: 42 problemas de las tres unidades (complementario)",
+     "archivo": "materias/est1/anexo-04-ejercicios.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      138
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Anexo creado en otra sesión (commit f2b1a95, del autor): ejercicios con solución plegada. Registrado en el checklist en la auditoría AUD-054 (verificación 138): el número de ejercicios coincide con el título del catálogo, igualdades numéricas comprobadas y 0 errores a 390 y 1280 px.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-26",
+      "nota": "Sin figuras SVG ni lienzos: enunciados, soluciones y tablas en HTML."
+     }
+    },
+    {
+     "id": "EST1-AX05",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.5",
+     "titulo": "Práctica final: proyecto en equipo y rúbrica",
+     "archivo": "materias/est1/anexo-05-practica-final.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      138
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Anexo creado en otra sesión (commit f2b1a95, del autor): práctica final con rúbrica. Registrado en el checklist en la auditoría AUD-054 (verificación 138): la rúbrica suma 10 puntos, igual que su total; 0 errores a 390 y 1280 px.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-26",
+      "nota": "Sin figuras SVG ni lienzos: enunciados, soluciones y tablas en HTML."
+     }
     }
    ]
   },
@@ -8139,6 +8355,78 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-25"
+     }
+    },
+    {
+     "id": "EST2-AX05",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.5",
+     "titulo": "Ejercicios: 42 problemas de las tres unidades (complementario)",
+     "archivo": "materias/est2/anexo-05-ejercicios.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      138
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Anexo creado en otra sesión (commit f2b1a95, del autor): ejercicios con solución plegada. Registrado en el checklist en la auditoría AUD-054 (verificación 138): el número de ejercicios coincide con el título del catálogo, igualdades numéricas comprobadas y 0 errores a 390 y 1280 px.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-26",
+      "nota": "Sin figuras SVG ni lienzos: enunciados, soluciones y tablas en HTML."
+     }
+    },
+    {
+     "id": "EST2-AX06",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.6",
+     "titulo": "Práctica final: investigación, presentación y rúbrica",
+     "archivo": "materias/est2/anexo-06-practica-final.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      138
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Anexo creado en otra sesión (commit f2b1a95, del autor): práctica final con rúbrica. Registrado en el checklist en la auditoría AUD-054 (verificación 138): la rúbrica suma 10 puntos, igual que su total; 0 errores a 390 y 1280 px.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-26",
+      "nota": "Sin figuras SVG ni lienzos: enunciados, soluciones y tablas en HTML."
      }
     }
    ]
@@ -9916,6 +10204,42 @@
       "con3d": 0,
       "revisado": "2026-12-25"
      }
+    },
+    {
+     "id": "CIB1-AX05",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.5",
+     "titulo": "Ejercicios: 42 problemas de las tres unidades (complementario)",
+     "archivo": "materias/cib1/anexo-05-ejercicios.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      138
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Anexo creado en otra sesión (commit f2b1a95, del autor): ejercicios con solución plegada. Registrado en el checklist en la auditoría AUD-054 (verificación 138): el número de ejercicios coincide con el título del catálogo, igualdades numéricas comprobadas y 0 errores a 390 y 1280 px.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-26",
+      "nota": "Sin figuras SVG ni lienzos: enunciados, soluciones y tablas en HTML."
+     }
     }
    ],
    "recursos": {
@@ -11409,6 +11733,11 @@
        "fecha": "2026-12-22",
        "descripcion": "Anexo construido: 30 ejercicios de Java desde cero (verificación 106).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "De 30 a 40 ejercicios en otra sesión (commit f2b1a95). Revisado en AUD-054 (verificación 138): 40 ejercicios con id único y 0 errores a 390 y 1280 px. Los programas no se compilaron: en esta PC no hay Java.",
+       "aplicado": false
       }
      ],
      "fig3d": {
@@ -11453,6 +11782,42 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-25"
+     }
+    },
+    {
+     "id": "CIB2-AX04",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.4",
+     "titulo": "Práctica final: tres opciones y rúbrica",
+     "archivo": "materias/cib2/anexo-04-practica-final.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "hecho",
+      "7": "hecho"
+     },
+     "verificaciones": [
+      138
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Anexo creado en otra sesión (commit f2b1a95, del autor): práctica final con rúbrica. Registrado en el checklist en la auditoría AUD-054 (verificación 138): la rúbrica suma 10 puntos, igual que su total; 0 errores a 390 y 1280 px.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-26",
+      "nota": "Sin figuras SVG ni lienzos: enunciados, soluciones y tablas en HTML."
      }
     }
    ],
@@ -12114,7 +12479,43 @@
      }
     }
    ],
-   "anexos": []
+   "anexos": [
+    {
+     "id": "FIL1-AX01",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.1",
+     "titulo": "A.1 Formulario de Filosofía I",
+     "archivo": "materias/fil1/anexo-01-formulario-de-filosofia-1.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      137
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Anexo de formulario de conceptos creado (G39): 199 conceptos (90 en la unidad 1 y 109 en la unidad 2) en acordeones por unidad, con buscador y botón para abrir o cerrar todo. Cada concepto con su definición y su fuente, tomados tal cual de los glosarios de las 11 temáticas.",
+       "aplicado": true
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-25"
+     }
+    }
+   ]
   },
   {
    "clave": "fil2",
@@ -12484,14 +12885,14 @@
      "numeracion": "2.1",
      "titulo": "Génesis e historicidad de la estética",
      "archivo": "materias/fil2/u2-01-genesis-e-historicidad-de-la-estetica.html",
-     "estado": "pendiente",
+     "estado": "hecho",
      "bloques": {
       "1": "hecho",
-      "2": "pendiente",
-      "3": "pendiente",
-      "4": "pendiente",
-      "5": "pendiente",
-      "6": "pendiente",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "hecho",
+      "5": "hecho",
+      "6": "hecho",
       "7": "hecho"
      },
      "cambios": [
@@ -12499,15 +12900,20 @@
        "fecha": "2026-12-22",
        "descripcion": "Página creada vacía con header y footer compartidos; el diseño se hará cuando el autor lo indique (verificación 111).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Investigación cerrada (sin inventar). Programa 2024 de Filosofía II, unidad 2 (presentación, propósito, aprendizajes, temática, estrategia de la temática 2.2 y referencias), extraído del PDF oficial con un extractor propio en PHP (tools/pdftxt.php: flujos FlateDecode, ObjStm y ToUnicode). Fuentes: Wikipedia en español («Estética», «Alexander Gottlieb Baumgarten», «Adolfo Sánchez Vázquez») y en inglés («Alexander Gottlieb Baumgarten», «Four Dissertations», «A Philosophical Enquiry…», «Lectures on Aesthetics», «The Work of Art in the Age of Mechanical Reproduction», «Arthur Danto»); Platón, Banquete (Jowett, Gutenberg 1600); Aristóteles, Poética IV y VI (Butcher, Gutenberg 1974); Tomás de Aquino, Suma teológica I q. 5 a. 4 ad 1 y q. 39 a. 8 (New Advent); Kant, Crítica del juicio §5, §9, §17 y §22 (Bernard, Gutenberg 48433). No se abrieron: la entrada «Baumgarten» de la Stanford Encyclopedia (404), el Hipias mayor (el enlace de Gutenberg era el Hipias menor) ni «Of the Standard of Taste» completo (no está en los libros de Gutenberg consultados): de Hume solo se usa lo que dice la Wikipedia en inglés. Página escrita y generada: js/labs/fil/fil2-u2-t01.js y materias/fil2/u2-01-genesis-e-historicidad-de-la-estetica.html (tools/paginas_fil.php). Cuatro secciones (La palabra: aísthesis, filocalía y Baumgarten; Grecia: escalera de Diotima y Poética; Historia: línea de tiempo de 9 momentos, tabla Hume-Burke-Kant, los cuatro momentos de Kant, Hegel y Benjamin, clasificador de épocas; Vínculos: ética, conocimiento, tecnología e historia según la presentación de la unidad, y Sánchez Vázquez). Figura «La escalera de lo bello» en 2D con botón 2D | 3D (motor propio): siete peldaños que aparecen al colocarlos en orden en el laboratorio; los que faltan son grises, con «?», y no se pueden elegir; la lista de partes va en orden alfabético para no revelar el orden; en 3D, cada peldaño con su número y el elegido con su nombre. Laboratorio «Ordena la escalera» con errores marcados, citas de Diotima por peldaño, «Mostrar la escalera completa» y «Reiniciar» (revuelve). 2 actividades, 8 ejercicios, glosario de 13 términos y 10 fuentes. Verificación: arnés a 390, 768 y 1280 px: 7/7 ejercicios aceptados, 7/7 selecciones, 0 errores, 0 katex-error, sin desbordes, texto mínimo de la figura 13.1, 13.6 y 14.7 px, 3D con 26.5 % de píxeles dibujados; capturas del laboratorio a medias (3 de 7) y completo en 2D y 3D. Correcciones de la prueba: letra del SVG subida (estaba en 11.5 px a 390); etiquetas 3D solo con número (se enciman con el nombre) y cámara más cercana y de frente.",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 0,
+      "estado": "hecho",
+      "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Página por construir (G20): se hará con sus figuras 2D y la versión 3D acoplada."
+      "con3d": 1,
+      "revisado": "2026-12-25",
+      "nota": "Una figura grande, «La escalera de lo bello» (Banquete 210a-212a), con versión 3D del motor propio (G20)."
      }
     },
     {
@@ -12517,14 +12923,14 @@
      "numeracion": "2.2",
      "titulo": "Categorías estéticas",
      "archivo": "materias/fil2/u2-02-categorias-esteticas.html",
-     "estado": "pendiente",
+     "estado": "hecho",
      "bloques": {
       "1": "hecho",
-      "2": "pendiente",
-      "3": "pendiente",
-      "4": "pendiente",
-      "5": "pendiente",
-      "6": "pendiente",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "hecho",
+      "5": "hecho",
+      "6": "hecho",
       "7": "hecho"
      },
      "cambios": [
@@ -12532,15 +12938,20 @@
        "fecha": "2026-12-22",
        "descripcion": "Página creada vacía con header y footer compartidos; el diseño se hará cuando el autor lo indique (verificación 111).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-26",
+       "descripcion": "Investigación cerrada (sin inventar). Programa 2024 de Filosofía II, unidad 2: aprendizajes específicos, estrategia «Categorías estéticas» (6 sesiones, lecturas de la Invitación a la estética pp. 143-249, exposición de fotografía, evaluación y fuentes, pp. 48-52; texto extraído con tools/pdftxt.php). Hallazgo clave: la Antología de Filosofía de la Olimpiada Universitaria del Conocimiento 2025 (UNAM, PDF público) reproduce el cap. II «El objeto de la Estética» de la Invitación a la estética de Sánchez Vázquez (lo estético más amplio que lo bello; ejemplos Partenón, Victoria de Samotracia, Coatlicue, Saturno de Goya, El buey desollado, Un superviviente de Varsovia; Tzara 1918 y Apollinaire 1913), y también a Kant (trad. García Morente) y Cassirer (FCE, 1968). Citas cotejadas en los textos completos descargados de Gutenberg: Aristóteles, Poética II, V, VI y XIII (Butcher); Kant, Crítica del juicio §23, §25, §28 y §48 (Bernard); Bergson, La risa, cap. I. Hugo, prefacio de Cromwell (1827), tres frases en Wikisource. Wikipedia en español («Fealdad», «Grutesco», «Mijaíl Bajtín», «Coatlicue», «Saturno devorando a su hijo», «El buey desollado», «Victoria alada de Samotracia», «El grito») y en inglés («Sublime (philosophy)», «Grotesque», «Karl Rosenkranz», «Henri Bergson», «Observations on the Feeling of the Beautiful and Sublime», «A Survivor from Warsaw», «Cromwell (play)»). No existen en Wikipedia en español «Categoría estética», «Sublime (filosofía)» ni «Lo sublime» (404); el resumen automático de algunas páginas largas no se usó si no estaba en el texto literal. Página escrita y generada: js/labs/fil/fil2-u2-t02.js y materias/fil2/u2-02-categorias-esteticas.html. Seis secciones, una por sesión del programa (categorías y lo estético; lo bello; lo feo y lo sublime; lo trágico y lo cómico; lo grotesco; mapa y galería de fotografía), con los tres análisis comparativos que pide la estrategia, dos tablas comparativas (Kant §23; Aristóteles y Bergson) y dos clasificadores. Figura «El mapa de las categorías estéticas» en 2D con botón 2D | 3D: lo estético al centro y tres ejes de opuestos con fuente (bello-feo, Sánchez Vázquez; sublime-grotesco, Hugo; trágico-cómico, Poética II); cada categoría se colorea cuando el laboratorio le asigna su definición; las que faltan son grises y no se pueden elegir; en 3D, disco central, seis columnas en hexágono, esfera que cae al acertar, ejes punteados hasta completarse y la elegida muestra su opuesta. 8 ejercicios (7 automáticos), glosario de 15 términos y 9 fuentes. Verificación: arnés a 390, 768 y 1280 px: 7/7 ejercicios aceptados, 7/7 selecciones, 0 errores, 0 katex-error, sin desbordes, texto mínimo de la figura 13.1, 13.6 y 14.8 px, 3D con 42 a 51 % de píxeles; capturas del mapa a medias (3 de 7) y completo en 2D y 3D, y del laboratorio con un error. Correcciones de la prueba: cámara 3D girada y más baja (la etiqueta de la columna de enfrente caía sobre el disco) y etiquetas con línea guía; se quitaron cuatro agregados no verificados (el final de la frase de Hugo, «el mundo al revés» en Bajtín, «mexica» para la Coatlicue y el año 190 a. C. de la Victoria, que la fuente da también como 180 a. C.; queda «siglo II a. C.»).",
+       "aplicado": true
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 0,
+      "estado": "hecho",
+      "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Página por construir (G20): se hará con sus figuras 2D y la versión 3D acoplada."
+      "con3d": 1,
+      "revisado": "2026-12-26",
+      "nota": "Una figura grande, «El mapa de las categorías estéticas» (lo estético al centro y tres ejes de opuestos), con versión 3D del motor propio (G20)."
      }
     },
     {
@@ -14641,10 +15052,11 @@
     "alcance": "FIL2-U1-T01 a FIL2-U1-T06",
     "regla": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos»",
     "como": "Bloques 2 a 6 por página: hero con pregunta guía, desarrollo teórico con citas verificadas (autor, obra y pasaje), escena 3D del motor propio, laboratorio, actividades y autoevaluación plegadas con «Comprobar» y explicación, y Fuentes. Prueba en Chrome a 390, 768 y 1280 px: 0 errores de consola, 0 desbordes, escena 3D con píxeles dibujados.",
-    "estado": "en-progreso",
+    "estado": "hecho",
     "avance": [
      "2026-12-24 · FIL2-U1-T05 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 8/8 ejercicios, laboratorio 6/6 en 2D y 3D (tiempo real), contraste mínimo 7.18:1. Fuentes y cotejo en el registro de la página.",
-     "2026-12-24 · FIL2-U1-T06 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 8/8 ejercicios, laboratorio 3/3 en 2D y 3D (tiempo real), contraste mínimo 4.92:1. Fuentes y cotejo en el registro de la página."
+     "2026-12-24 · FIL2-U1-T06 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 8/8 ejercicios, laboratorio 3/3 en 2D y 3D (tiempo real), contraste mínimo 4.92:1. Fuentes y cotejo en el registro de la página.",
+     "2026-12-25 · Cerrada en la revisión de pendientes: las 6 temáticas de FIL2 U1 están en «hecho» y cada una tiene su prueba registrada (T05 y T06 arriba; T01 a T04 en sus registros de página). Solo faltaba cambiar el estado."
     ]
    },
    {
@@ -14653,7 +15065,11 @@
     "alcance": "FIL2-U2-T01 a FIL2-U2-T06",
     "regla": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos»",
     "como": "Bloques 2 a 6 por página: hero con pregunta guía, desarrollo teórico con citas verificadas (autor, obra y pasaje), escena 3D del motor propio, laboratorio, actividades y autoevaluación plegadas con «Comprobar» y explicación, y Fuentes. Prueba en Chrome a 390, 768 y 1280 px: 0 errores de consola, 0 desbordes, escena 3D con píxeles dibujados.",
-    "estado": "pendiente"
+    "estado": "en-progreso",
+    "avance": [
+     "2026-12-25 · FIL2-U2-T01 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 7/7 ejercicios, laboratorio de la escalera de Diotima en 2D y 3D, texto mínimo 13.1 px. Fuentes y cotejo en el registro de la página.",
+     "2026-12-26 · FIL2-U2-T02 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 7/7 ejercicios, mapa de las categorías en 2D y 3D con laboratorio, texto mínimo 13.1 px. Fuentes y cotejo en el registro de la página."
+    ]
    },
    {
     "n": 124,
@@ -14828,6 +15244,33 @@
     "resultado": "286 fórmulas: 131 en Cibernética I y 155 en Cibernética II. Leyes de Boole, sumadores, restadores y sumador con control M comprobados con todas las combinaciones. Los fragmentos de Java que son código compilan con el nivel Java 21; las listas de operadores, nombres de excepciones y firmas se revisaron aparte. A 390, 768 y 1280 px: 0 errores de KaTeX, 0 desbordes, 0 recuadros cortados; acordeones cerrados al inicio.",
     "correcciones": [
      "El buscador ahora también encuentra palabras dentro del código, por ejemplo «parseInt»."
+    ]
+   },
+   {
+    "n": 137,
+    "titulo": "Anexo de formulario de conceptos de Filosofía I",
+    "alcance": "materias/fil1/anexo-01, tools/formularios.php, tools/formularios_fil.php, tools/formularios/fil1.txt, css/formulario.css, js/views/formulario.js y data/catalogo.json (G39)",
+    "regla": "Solicitud del autor (2026-12-25): «si» a hacer el formulario de Filosofía I desde esta sesión. Diseño aprobado de G39; en Filosofía, «solo formulario con conceptos». Sin inventar: los conceptos salen de los glosarios ya investigados de cada temática.",
+    "como": "Extracción con PHP de los 11 glosarios (js/labs/fil/fil1-*.js); arnés en Chrome sin pantalla (temporal/g39fil/h.html) a 390, 768 y 1280 px; regresión de los formularios de Mat I y Cib II.",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-25).",
+    "resultado": "199 conceptos: 90 en la unidad 1 y 109 en la unidad 2; se omitieron 7 términos repetidos dentro de la misma unidad (Epistemología en 1.5; Premisa, Conclusión e Inferencia en 2.2; Validez deductiva y Solidez en 2.3; Contraejemplo en 2.5), y quedó la primera definición. A 390, 768 y 1280 px: 0 errores de JS, 0 desbordes, 0 recuadros con desplazamiento, 0 etiquetas sin interpretar (30 cursivas), acordeones cerrados al inicio, botón de 44 px a 390. Buscador: tlamatini 1, falacia 7, Jaspers 2, 2.3 23. Fuente de cada concepto en #3A4659 sobre pastel (más de 7:1) a 14 px. El índice de Filosofía I liga al anexo A.1. Los 8 formularios anteriores solo cambiaron en el ?v= de formulario.css y formulario.js.",
+    "correcciones": [
+     "El generador acepta renglones «txt` » de conceptos (definición y fuente) y cuenta «conceptos» en Filosofía y Temas Selectos; el buscador también busca dentro de la definición."
+    ]
+   },
+   {
+    "n": 138,
+    "titulo": "Auditoría general del sitio después de los anexos de ejercicios y las páginas 2.1 y 2.2 de Filosofía II (AUD-054)",
+    "alcance": "293 páginas: portal, 404, 12 índices, temáticas, anexos (con los 9 formularios, 8 anexos de ejercicios y 3 prácticas finales) y 8 infografías",
+    "regla": "Solicitud del autor (2026-12-26): «audita y revisa». Regla permanente: comprobar todos los resultados.",
+    "como": "Revisión estática (temporal/aud54/estatico.php): referencias locales, huellas ?v= (sobre el contenido en LF o CRLF), catálogo, checklist, data-codigo, JSON, fines de línea, conflictos y cabeceras. Arnés temporal/_haud.html en Chrome sin pantalla a 1280 y 390 px (586 cargas). Comprobación de las igualdades numéricas en TeX de todo el sitio (temporal/aud54/numeros.php). Suma de las rúbricas, conteo de ejercicios frente al catálogo y revisión a mano de muestras de Est I (22 a 33) y Est II (1 a 12).",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-26).",
+    "resultado": "0 errores de JS, 0 recursos fallidos, 0 errores de KaTeX, 0 desbordes, 0 ids repetidos, 0 ligas internas rotas y 0 controles chicos en 586 cargas; 0 referencias locales rotas; catálogo, archivos y data-codigo coinciden; JSON válidos; 0 marcadores de conflicto; 293 páginas con cabecera completa. 444 igualdades numéricas comprobadas, todas correctas; rúbricas de Est I, Est II y Cib II suman 10; cada anexo de ejercicios tiene los que anuncia (42 a 49). Falsos positivos revisados: contraste de los botones 2D | 3D de Cib II (transición de 0.2 s; en reposo #334155 sobre #E2E8F0 y blanco sobre #002663), y los ya conocidos de AUD-047.",
+    "correcciones": [
+     "Mat III A.3, ejercicio 5: tan 12° ≈ 0.2126 daba 60/0.2126 = 282.2, distinto del resultado 282.3; ahora dice 0.21256 (60/0.21256 = 282.27).",
+     "Checklist: se registraron los 10 anexos creados en otra sesión (ejercicios de Mat I a IV, Est I, Est II y Cib I; prácticas finales de Est I, Est II y Cib II)."
     ]
    }
   ]
@@ -15276,6 +15719,26 @@
   {
    "fecha": "2026-12-25",
    "descripcion": "G39: formularios de Cibernética I (131 fórmulas) y Cibernética II (155), con acordeón por unidad; el código de Java y PSeInt se muestra como código."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "G39: formulario de conceptos de Filosofía I (A.1, 199 conceptos de los glosarios de sus 11 temáticas); generador con modo de conceptos y extractor tools/formularios_fil.php; verificación 137. Van 9 de 12; Fil II y TSF I y II esperan a G20."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "Revisión de pendientes: verificación 122 (FIL2 U1) cerrada; solo tenía el estado atrasado."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "G20: Filosofía II 2.1 «Génesis e historicidad de la estética» terminada (verificación 123); 252 → 253 páginas hechas."
+  },
+  {
+   "fecha": "2026-12-26",
+   "descripcion": "G20: Filosofía II 2.2 «Categorías estéticas» terminada (verificación 123); 253 → 254 páginas hechas. Pull por avance rápido a 2834dbf (3 commits remotos: anexos de ejercicios y paquetes didácticos) sin conflictos."
+  },
+  {
+   "fecha": "2026-12-26",
+   "descripcion": "Auditoría general AUD-054 (verificación 138), pedida con «audita y revisa»: 293 páginas sin errores; 444 igualdades numéricas correctas; corregido el paso intermedio del ejercicio 5 de Mat III A.3; registrados en el checklist los 10 anexos de ejercicios y prácticas finales hechos en otra sesión. git fetch: HEAD = origin/main = 2834dbf, sin cambios remotos."
   }
  ]
 }
