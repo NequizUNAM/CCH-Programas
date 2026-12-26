@@ -804,8 +804,8 @@ textarea.jtext{min-height:90px;resize:vertical;font-family:Consolas,monospace}
   .cable--on,svg .flujo,.escalera__flecha{animation:none}
 }
 .gate-cat{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:.8rem;margin:.6rem 0 1rem}
-.gate-card{cursor:pointer;border-color:var(--borde-lavanda);background:#fff;border-top:5px solid #7B3FA0}
-.gate-card h3{font-size:1rem;margin:0 0 .2rem;color:#5B2C83}
+.gate-card{cursor:pointer;border-color:var(--borde);background:#fff;border-top:5px solid var(--op)}
+.gate-card h3{font-size:1rem;margin:0 0 .2rem;color:var(--op)}
 .gate-mini{max-width:200px;display:block;margin:.2rem auto}
 .gate-card .tabla-verdad{font-size:.8rem}
 
@@ -1747,6 +1747,13 @@ g.gx-g.on .gx-p{fill:#F08C00}
 
 /* ===== Cib I 2.1 · Sistemas de numeración (puntos 38 y 95): réplica del diseño y las animaciones de conversiones.html del autor =====
    Colores exactos de la referencia: binario #0d6efd · octal #198754 · decimal #6f42c1 · hexadecimal #fd7e14 (texto naranja #c25e00). */
+/* PALETA COMÚN (G42): un concepto lleva el mismo color en todas las materias.
+   Sistemas de numeración: --rc2 binario · --rc8 octal · --rc10 decimal · --rc16 hexadecimal (texto: --nb2t, --nb8t, --nb10t, --nb16t).
+   Operaciones: --op-and AND, conjunción, intersección · --op-or OR, disyunción, unión · --op-not NOT, negación, complemento · --op-xor XOR.
+   NAND, NOR y XNOR usan el color de su operación con la burbuja de NOT. Los mismos valores están en CIB.OPCOL (js/labs/motor-cib.js). */
+:root{--op-and:#0E7490;--op-or:#A8327A;--op-not:#C0392B;--op-xor:#8A5A00;--op-and-soft:#E6F4F7;--op-or-soft:#FBEAF4;--op-not-soft:#FCECEA;--op-xor-soft:#FBF3E0}
+.op-and{--op:var(--op-and);--ops:var(--op-and-soft)}.op-or{--op:var(--op-or);--ops:var(--op-or-soft)}.op-not{--op:var(--op-not);--ops:var(--op-not-soft)}.op-xor{--op:var(--op-xor);--ops:var(--op-xor-soft)}
+b[class*="op-"],strong[class*="op-"],span[class*="op-"]{color:var(--op)}.tabla-eq th[class*="op-"]{background:var(--op)}
 :root{--rc2:#0d6efd;--rc8:#198754;--rc16:#fd7e14;--rc10:#6f42c1;--rc2-soft:#e7f0ff;--rc8-soft:#e3f5ec;--rc16-soft:#fff0e1;--rc10-soft:#f0e9fb;
   --nb2t:#025FE8;--nb8t:#16784B;--nb10t:#6f42c1;--nb16t:#A75100;--rf-sm:0 2px 6px rgba(15,23,42,.08);--rf-md:0 8px 22px rgba(15,23,42,.12);--rf-lg:0 16px 38px rgba(15,23,42,.2)}
 .bg-b2{background:var(--rc2)!important;color:#fff}.bg-b8{background:var(--rc8)!important;color:#fff}.bg-b16{background:var(--rc16)!important;color:#212529}.bg-b10{background:var(--rc10)!important;color:#fff}
@@ -1772,39 +1779,15 @@ button.nb-chip{cursor:pointer;min-height:44px}button.nb-chip.on{background:var(-
 .nb-pesos{border:0;background:none;padding:0;min-height:44px;color:inherit;cursor:help}
 .nb-card__eq{color:#5B6A7F}
 /* Ventana */
-#nb-modal .modal-content{border:0;border-radius:18px;box-shadow:var(--rf-lg);overflow:hidden}
-.nb-mh{color:#fff}.nb-mh.nb-c2{background:linear-gradient(135deg,#0d6efd,#0a4fc2)}.nb-mh.nb-c8{background:linear-gradient(135deg,#198754,#115c39)}
-.nb-mh.nb-c16{background:linear-gradient(135deg,#fd7e14,#d45f00)}.nb-mh.nb-c10{background:linear-gradient(135deg,#6f42c1,#4d2a8c)}.nb-mh .modal-title{color:#fff}
-#nb-modal .modal-body{background:#f8f9fa}
-.nb-bases{display:flex;flex-wrap:wrap;gap:.35rem}
-.nb-ig{background:var(--nbc);color:#fff;border-color:var(--nbc)}.nb-ig.nb-c16{color:#212529}
-.bchip{display:inline-block;padding:.25rem .6rem;border-radius:8px;margin:.15rem;font-family:'Courier New',monospace;font-weight:700;box-shadow:var(--rf-sm);background:#fff;border:1px solid #dee2e6}
-.bchip small{display:block;font-size:.65rem;color:#626A71;font-weight:400;text-align:center}
-.nb-pills .nav-link{border-radius:12px;box-shadow:var(--rf-sm);background:#fff;color:#343a40;font-weight:600;min-height:44px}
-.nb-pills .nav-link.t2.active{background:var(--rc2);color:#fff}.nb-pills .nav-link.t8.active{background:var(--rc8);color:#fff}
-.nb-pills .nav-link.t16.active{background:var(--rc16);color:#212529}.nb-pills .nav-link.t10.active{background:var(--rc10);color:#fff}
-.nb-pane.pane-in{animation:nbFade .3s ease both}@keyframes nbFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .step-box{background:#fff;border-left:4px solid var(--nbc,var(--rc2));padding:.8rem 1rem;margin-bottom:.8rem;border-radius:0 10px 10px 0;box-shadow:var(--rf-sm);min-width:0}
 .step-num{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#212529;color:#fff;align-items:center;justify-content:center;font-size:.8rem;margin-right:.4rem}
 .result-line{background:#212529;color:#fff;border-radius:10px;padding:.6rem 1rem;font-family:'Courier New',monospace;font-weight:700;overflow-wrap:anywhere}
 .hex-letter{background:var(--rc16);color:#212529;border-radius:6px;padding:.1rem .5rem;box-shadow:var(--rf-sm)}
 /* Método de la escalera */
-.stair-box{background:#fff;border:2px solid #dbe4ff;border-radius:14px;padding:.7rem .8rem .8rem;margin-top:.5rem}
-.stair-ctl{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-bottom:.5rem}.stair-ctl .btn{font-weight:700;min-height:40px}
-.stair-scroll{overflow-x:auto;padding-bottom:.3rem}
 .stair{--cw:3.4rem;display:grid;grid-template-columns:repeat(var(--cols),var(--cw));grid-auto-rows:3rem;width:max-content;font-family:'Courier New',monospace;font-weight:800;font-size:1.3rem}
-.stair.small{--cw:2.7rem;font-size:1.1rem}
 .stair>div{display:flex;align-items:center;justify-content:center;opacity:0;transform:scale(.5)}
 .stair>div.on{opacity:1;transform:none}.stair>div.cur{animation:stPop .55s ease}
 @keyframes stPop{0%{opacity:0;transform:scale(.3) translateY(-10px)}60%{transform:scale(1.2)}100%{opacity:1;transform:none}}
-.st-q{color:#212529}.st-q.zero{color:#adb5bd}.st-red{color:#C62828}
-.st-d{color:#C62828;border-left:3px solid #212529;border-bottom:3px solid #212529}
-.st-r span{display:inline-flex;align-items:center;justify-content:center;width:2.3rem;height:2.3rem;border:3px solid #4263eb;border-radius:50%;color:#C62828;background:#edf2ff}
-.st-r.cur span,.st-r.hl span{background:#4263eb;color:#fff}
-.stair-arrow{position:relative;height:2.2rem}.st-ah{position:absolute;top:-.35rem;color:#186BB6;font-size:1.1rem}
-.stair-cap{background:#f1f3f5;border-radius:10px;padding:.45rem .7rem;font-size:.92rem;margin-top:.4rem;min-height:2.4rem}
-.stair-res{background:#212529;color:#fff;border-radius:10px;padding:.5rem 1rem;font-family:'Courier New',monospace;font-weight:700;font-size:1.2rem;margin-top:.5rem}
-.stair-res b{color:#74c0fc;letter-spacing:.08em}
 /* 2. Tabla de equivalencias (table-eq) */
 .nb-eq-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.7rem}.nb-eq-ctl__l{font-weight:700}.nb-eq-ctl small{color:#5B6A7F}
 .nb-rango{display:inline-flex;border-radius:10px;overflow:hidden;box-shadow:var(--rf-sm)}
@@ -1821,33 +1804,8 @@ button.nb-chip{cursor:pointer;min-height:44px}button.nb-chip.on{background:var(-
 .bit-on{display:inline-block;min-width:1.2rem;border-radius:4px;background:var(--rc2);color:#fff;margin:0 1px}
 .bit-off{display:inline-block;min-width:1.2rem;border-radius:4px;background:#e9ecef;color:#626A71;margin:0 1px}
 .nb-lee{min-height:2.6rem;margin:.6rem 0 1.2rem;padding:.55rem .8rem;background:#fff;border:1px solid #dee2e6;border-radius:12px;font-size:.95rem}
-/* 3. Simulador de interruptores y focos */
-.switch-card{background:linear-gradient(145deg,#0f172a,#1e293b);color:#fff;border-radius:20px;padding:1.5rem;box-shadow:var(--rf-lg);border:1px solid rgba(255,255,255,.1);margin-bottom:1.5rem;min-width:0}
-.bulb-row{display:flex;flex-wrap:nowrap;gap:.4rem;justify-content:space-between;overflow-x:auto;padding-bottom:.5rem}
-.bulb-col{flex:1 1 0;min-width:62px}
-.bulb-box{width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.6rem .2rem;background:rgba(255,255,255,.04);border-radius:14px;border:1px solid rgba(255,255,255,.08);transition:all .25s ease;cursor:pointer;user-select:none;color:#fff}
-.bulb-box:hover{background:rgba(255,255,255,.09);transform:translateY(-4px)}
-.bulb-icon{font-size:2rem;transition:all .3s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 2px 4px rgba(0,0,0,.6))}
-.bulb-box.bulb-off .bulb-icon{color:#475569;opacity:.4}
-.bulb-box.bulb-on .bulb-icon{color:#ffc107;transform:scale(1.15);filter:drop-shadow(0 0 12px rgba(255,193,7,.85))}
-.bit-weight{font-size:.75rem;color:#586A84;font-weight:700;letter-spacing:.5px}
-.bit-val{font-size:1.25rem;font-family:'Courier New',monospace;font-weight:800;margin-top:2px}
-.bulb-box.bulb-on .bit-val{color:#38bdf8;text-shadow:0 0 8px rgba(56,189,248,.5)}.bulb-box.bulb-off .bit-val{color:#64748b}
-.bit-ap{font-size:.72rem;font-family:'Courier New',monospace;color:#5B6A7F}.bulb-box.bulb-on .bit-ap{color:#7dd3fc}
-.form-check-input.custom-toggle{display:block;width:2.8em;height:1.4em;margin:0;float:none;cursor:pointer;background-color:#334155;border-color:#475569;border-radius:2em;
-  background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba(255,255,255,.35)'/%3e%3c/svg%3e");background-position:left center;background-repeat:no-repeat;background-size:contain;transition:background-position .15s ease-in-out}
-.form-check-input.custom-toggle.is-on{background-color:#0d6efd;border-color:#0d6efd;box-shadow:0 0 10px rgba(13,110,253,.5);background-position:right center;
-  background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e")}
-.calc-pill{background:rgba(15,23,42,.8);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:.75rem 1rem;font-family:'Courier New',monospace;min-width:0}
-.calc-pill .fs-4{color:#fff;word-break:break-all}
-.nb-badge{display:inline-block;border-radius:999px;padding:.12rem .55rem;font-family:'Segoe UI',system-ui,sans-serif;font-size:.72rem}
-#sw-res-math span{color:#5B6A7F}#sw-res-math span.on{color:#38bdf8}#sw-res-math b{color:#ffc107}
-.nb-panel__btns .btn{min-height:40px;font-weight:600}
-.nb-reto{background:rgba(255,193,7,.12);border:1px solid #ffc107;color:#ffe066;border-radius:12px;padding:.5rem .8rem;margin:0 0 1rem}
-.nb-reto.ok{background:rgba(25,135,84,.2);border-color:#198754;color:#b2f2bb}
 @media (max-width:575px){.switch-card{padding:1rem}.bulb-row{flex-wrap:wrap;overflow:visible}.bulb-col{flex:0 0 calc(25% - .3rem);min-width:0}.bit-weight{font-size:.68rem}.nb-badge{border-radius:10px}.bulb-icon{font-size:1.6rem}.form-check-input.custom-toggle{width:2.3em;height:1.15em}}
-@media (prefers-reduced-motion:reduce){.base-card,.bulb-box,.bulb-icon,.nb-eq tbody tr,.nb-pane.pane-in,.stair>div.cur{transition:none;animation:none}}
-.bulb-box .form-switch{padding-left:0;min-height:0;display:flex;justify-content:center}
+@media (prefers-reduced-motion:reduce){.base-card,.nb-eq tbody tr{transition:none;animation:none}}
 
 /* ===== Cib I 2.2 · Mapa mental «un mismo binario» (punto 97) ===== */
 .bm-comp th[scope="row"]{text-align:left;white-space:nowrap}

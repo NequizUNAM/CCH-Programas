@@ -15,11 +15,8 @@
 .ax-det__g.ax-ctl,.ax-det__g.ax-esp{font-size:1.5rem}
 @keyframes axPop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:none;opacity:1}}
 .ax-det__d{min-width:0;flex:1}.ax-det__nom{font-weight:800;font-size:1.1rem;margin-bottom:.35rem}
-.ax-det__bits{display:flex;gap:.25rem;margin-bottom:.35rem;flex-wrap:wrap}
-.ax-det__bits span{display:inline-flex;flex-direction:column;align-items:center;min-width:2rem;border-radius:8px;padding:.1rem .2rem;background:#e9ecef;color:#626A71}
-.ax-det__bits span b{font:800 1.15rem 'Courier New',monospace}.ax-det__bits span small{font-size:.65rem}
-.ax-det__bits span.c{box-shadow:inset 0 -3px 0 #fd7e14}.ax-det__bits span.r{box-shadow:inset 0 -3px 0 #6f42c1}
-.ax-det__bits span.on{background:#025FE8;color:#fff}
+.ax-det .fb-fila{justify-content:flex-start;margin-bottom:.5rem}.ax-det .fb-pot{display:none}.ax-det .fb-foco{width:1.9rem;height:2.3rem}
+@media (max-height:900px){.ax-det{position:static}}
 .ax-det__v{font-size:1rem;margin-bottom:.2rem;overflow-wrap:anywhere}
 /* Vistas */
 .ax-vistas,.ax-filtros,.ax-retos{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}

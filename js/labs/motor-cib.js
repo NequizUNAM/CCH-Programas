@@ -339,16 +339,19 @@
   /* =====================================================================
      6. COMPUERTAS Y CIRCUITOS (SVG)
      ===================================================================== */
+  /* Paleta común (css/main.css): NAND, NOR y XNOR llevan el color de su operación y la burbuja de negación, el de NOT */
+  CIB.OPCOL = { AND: '#0E7490', OR: '#A8327A', NOT: '#C0392B', XOR: '#8A5A00' };
+  CIB.opcol = function (t) { return CIB.OPCOL[t.replace(/^N(?=AND|OR)/, '').replace('XNOR', 'XOR')]; };
   /* dibuja una compuerta con salida en (x, y); ancho 56, alto 40 */
   CIB.compuerta = function (g, tipo, x, y, on) {
-    var w = 56, h = 40, x0 = x - w, y0 = y - h / 2, stroke = on ? '#1B5E20' : '#334155', fill = on ? '#E8F6EF' : '#FFFFFF', p;
+    var w = 56, h = 40, x0 = x - w, y0 = y - h / 2, stroke = CIB.opcol(tipo), fill = on ? '#E8F6EF' : '#FFFFFF', p;
     var base = tipo.replace(/^N(?=AND|OR)/, '').replace('XNOR', 'XOR'), neg = /^(NAND|NOR|XNOR|NOT)$/.test(tipo), xs = neg ? x - 8 : x;
     if (base === 'AND') p = 'M' + x0 + ' ' + y0 + ' H' + (xs - h / 2) + ' A' + h / 2 + ' ' + h / 2 + ' 0 0 1 ' + (xs - h / 2) + ' ' + (y0 + h) + ' H' + x0 + ' Z';
     else if (base === 'OR' || base === 'XOR') p = 'M' + x0 + ' ' + y0 + ' Q' + (x0 + 14) + ' ' + y + ' ' + x0 + ' ' + (y0 + h) + ' Q' + (xs - 18) + ' ' + (y0 + h) + ' ' + xs + ' ' + y + ' Q' + (xs - 18) + ' ' + y0 + ' ' + x0 + ' ' + y0 + ' Z';
     else p = 'M' + x0 + ' ' + y0 + ' L' + xs + ' ' + y + ' L' + x0 + ' ' + (y0 + h) + ' Z';
     el('path', { d: p, fill: fill, stroke: stroke, 'stroke-width': 2.5, 'stroke-linejoin': 'round' }, g);
     if (base === 'XOR') el('path', { d: 'M' + (x0 - 7) + ' ' + y0 + ' Q' + (x0 + 7) + ' ' + y + ' ' + (x0 - 7) + ' ' + (y0 + h), fill: 'none', stroke: stroke, 'stroke-width': 2.5 }, g);
-    if (neg) el('circle', { cx: x - 4, cy: y, r: 4, fill: '#fff', stroke: stroke, 'stroke-width': 2.2 }, g);
+    if (neg) el('circle', { cx: x - 4, cy: y, r: 4, fill: '#fff', stroke: CIB.OPCOL.NOT, 'stroke-width': 2.2 }, g);
     return { x0: x0, y0: y0, w: w, h: h };
   };
   /* Circuito a partir del árbol de la expresión: entradas a la izquierda, salida (LED) a la derecha */
@@ -382,7 +385,7 @@
         draw(c); var yin = n.h.length === 1 ? n.y : n.y - 12 + (24 * k) / (n.h.length - 1);
         wire(c.xo, c.y, x - 56 + (tipo === 'OR' || tipo === 'XOR' ? 6 : 0), yin, val(c));
       });
-      el('text', { x: x - 30, y: n.y - 24, 'text-anchor': 'middle', class: 'circ-tipo', text: tipo }, gG);
+      el('text', { x: x - 30, y: n.y - 24, 'text-anchor': 'middle', class: 'circ-tipo', style: 'fill:' + CIB.opcol(tipo), text: tipo }, gG);
     })(T);
     var on = val(T), xr = xOf(0);
     el('path', { d: 'M' + xr + ' ' + T.y + ' H' + (W - 38), fill: 'none', stroke: on ? '#2E7D32' : '#94A3B8', 'stroke-width': 3 }, gW);

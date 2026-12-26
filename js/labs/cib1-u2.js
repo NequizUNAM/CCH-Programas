@@ -52,7 +52,7 @@
     return { P: P, fig: fig, res: res, v: v };
   }
   C.pagina('CIB1-U2-T01', function () {
-    X.ejemplo({
+    var conv = X.ejemplo({
       raiz: '#ej-conv', id: 'CIB1-U2-T01-conv', propuesta: { n: '173', de: '10', a: '2' },
       validar: function (d) { var s = limpia(d.n), b = +d.de; if (!C.valido(s, b)) return 'En ' + NB(b) + ' solo se usan los dígitos ' + DIG.slice(0, b).split('').join(', ') + '.'; if (C.valor(s, b) > 1e9) return 'Usa un número menor que mil millones.'; return null; },
       preparar: function (d) { var s = sinCeros(limpia(d.n)); var r = rutaConv(s, +d.de, +d.a); r.s = s; r.de = +d.de; r.a = +d.a; return r; },
@@ -93,168 +93,17 @@
     $('.nb-rango').addEventListener('click', function (e) { var b = e.target.closest('[data-max]'); if (!b) return; $$('.nb-rango button').forEach(function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); tablaEq(+b.dataset.max); });
     tablaEq(15);
 
-    /* Tarjetas por sistema y ventana «Ver ejemplo» (punto 95: réplica de conversiones.html del autor: «Antes de empezar», pestañas
-       por destino, tablas de pasos, método de la escalera animado, agrupación y sustitución con fichas; adaptado: se puede cambiar el sistema de origen) */
-    var ORD = [2, 8, 10, 16], NOMB = { 2: 'Binario', 8: 'Octal', 10: 'Decimal', 16: 'Hexadecimal' }, ICO = { 2: 'bi-toggles', 8: 'bi-hash', 10: 'bi-123', 16: 'bi-type' };
-    var DIGS = { 2: '0 y 1', 8: '0 al 7', 10: '0 al 9', 16: '0-9 y A-F (A=10 … F=15)' };
-    var INFO = {
-      2: { what: 'Es el idioma del hardware: cada bit es un interruptor apagado (0) o encendido (1).', weights: '128 · 64 · 32 · 16 · 8 · 4 · 2 · 1', tip: 'Memoriza los pesos 128-64-32-16-8-4-2-1 y suma solo donde haya un 1.' },
-      8: { what: 'Cada dígito octal equivale exactamente a 3 bits, por eso abrevia el binario.', weights: '8<sup>3</sup>=512 · 8<sup>2</sup>=64 · 8<sup>1</sup>=8 · 8<sup>0</sup>=1', tip: 'Un dígito = 3 bits con pesos 4-2-1. Ejemplo: 5 = 4 + 1 = 101.' },
-      10: { what: 'El sistema de todos los días, con diez dígitos. Cada posición vale 10 veces la anterior.', weights: '10<sup>3</sup>=1000 · 10<sup>2</sup>=100 · 10<sup>1</sup>=10 · 10<sup>0</sup>=1', tip: 'Para salir del decimal: divide entre la base destino y lee los residuos de abajo hacia arriba.' },
-      16: { what: 'Cada dígito hexadecimal equivale exactamente a 4 bits. Usa letras para 10 a 15.', weights: '16<sup>3</sup>=4096 · 16<sup>2</sup>=256 · 16<sup>1</sup>=16 · 16<sup>0</sup>=1', tip: 'Un dígito = 4 bits con pesos 8-4-2-1. A=10, B=11, C=12, D=13, E=14, F=15.' }
-    };
-    var sb = function (s, b) { return s + '<sub>' + b + '</sub>'; };
-    $$('[data-nb-eq]').forEach(function (s) { var p = s.dataset.nbEq.split('|'), b = +p[0], v = C.valor(p[1], b); s.innerHTML = '= ' + ORD.filter(function (t) { return t !== b; }).map(function (t) { return sub(C.aBase(v, t), t); }).join(' = '); });
-
-    /* ----- Método de la escalera (divisiones sucesivas), animado paso a paso ----- */
-    function stairData(n, b) { var qs = [n], rs = []; while (qs[qs.length - 1] > 0) { var q = qs[qs.length - 1]; rs.push(q % b); qs.push(Math.floor(q / b)); } return { qs: qs, rs: rs, m: rs.length }; }
-    function stairInner(n, b, k) {
-      var S = stairData(n, b), qs = S.qs, rs = S.rs, m = S.m, done = k > m, kk = Math.min(k, m), cells = [];
-      function put(row, col, cls, html, vis, cur) { cells.push('<div class="' + cls + (vis ? ' on' : '') + (cur ? ' cur' : '') + '" style="grid-row:' + (row + 1) + ';grid-column:' + (col + 1) + '">' + html + '</div>'); }
-      put(0, 0, 'st-q', qs[0], true, kk === 0 && !done);
-      for (var i = 0; i < m; i++) {
-        var vis = kk >= i + 1, cur = kk === i + 1 && !done;
-        put(i, i + 1, 'st-d', b, vis, cur);
-        put(i + 1, i, 'st-r' + (done ? ' hl' : ''), '<span>' + DIG[rs[i]] + '</span>', vis, cur);
-        put(i + 1, i + 1, 'st-q' + (qs[i + 1] === 0 ? ' zero' : ''), qs[i + 1], vis, cur);
-      }
-      var cols = m + 1, small = m > 9, cap;
-      if (kk === 0) cap = 'Empieza con el número que quieres convertir: <b>' + n + '</b>. Lo vas a dividir entre la base <b class="st-red">' + b + '</b> (el divisor se coloca a la derecha).';
-      else if (!done) { var j = kk - 1, r = rs[j]; cap = '<b>' + qs[j] + ' ÷ ' + b + ' = ' + qs[j + 1] + '</b> y sobra <b>' + r + '</b>' + (r > 9 ? ' (= <b>' + DIG[r] + '</b>)' : '') + '. El cociente <b>' + qs[j + 1] + '</b> baja a la siguiente fila y el residuo <b>' + DIG[r] + '</b> se encierra en un círculo. Comprobación: ' + b + ' × ' + qs[j + 1] + ' + ' + r + ' = ' + qs[j] + ' ✔' + (qs[j + 1] === 0 ? ' · el cociente llegó a 0, ¡se acabó!' : ''); }
-      else cap = 'Con el cociente en 0 terminamos. Ahora <b>lee los residuos encerrados de abajo hacia arriba</b> (flecha azul): el último residuo es el dígito de más a la izquierda.';
-      var cw = small ? 2.7 : 3.4;
-      var arrow = done && m > 1 ? '<div class="stair-arrow" style="width:' + (cols * cw) + 'rem"><svg style="width:100%;height:100%;display:block" viewBox="0 0 ' + cols + ' 1" preserveAspectRatio="none" aria-hidden="true"><path d="M ' + (m - 0.5) + ' 0.05 Q ' + ((m - 1) / 2 + 0.5) + ' 1.6 0.5 0.15" fill="none" stroke="#1c7ed6" stroke-width="3" vector-effect="non-scaling-stroke"/></svg><span class="st-ah" style="left:' + (0.5 * cw - 0.55) + 'rem">▲</span></div>' : '';
-      var res = done ? '<div class="stair-res">' + n + '<sub>10</sub> = <b>' + rs.slice().reverse().map(function (x) { return DIG[x]; }).join('') + '</b><sub>' + b + '</sub></div>' : '';
-      return '<div class="stair-ctl"><button type="button" class="btn btn-sm btn-outline-dark" data-st="first" aria-label="Reiniciar"><i class="bi bi-skip-start-fill" aria-hidden="true"></i></button><button type="button" class="btn btn-sm btn-outline-dark" data-st="prev"' + (kk === 0 && !done ? ' disabled' : '') + '><i class="bi bi-chevron-left" aria-hidden="true"></i> Anterior</button><button type="button" class="btn btn-sm btn-primary" data-st="next"' + (done ? ' disabled' : '') + '>Siguiente <i class="bi bi-chevron-right" aria-hidden="true"></i></button><button type="button" class="btn btn-sm btn-success" data-st="play"><i class="bi bi-play-fill" aria-hidden="true"></i> Animar</button><button type="button" class="btn btn-sm btn-outline-secondary" data-st="all">Ver todo</button><span class="small text-muted ms-auto">Paso ' + Math.min(k, m + 1) + ' de ' + (m + 1) + '</span></div>' +
-        '<div class="stair-scroll"><div class="stair' + (small ? ' small' : '') + '" style="--cols:' + cols + '" role="img" aria-label="Escalera de divisiones de ' + n + ' entre ' + b + '">' + cells.join('') + '</div>' + arrow + '</div><div class="stair-cap" aria-live="polite">' + cap + '</div>' + res;
-    }
-    function stairHTML(n, b) { var m = stairData(n, b).m; return '<div class="stair-box" data-n="' + n + '" data-b="' + b + '" data-k="' + (m + 1) + '">' + stairInner(n, b, m + 1) + '</div>'; }
-    var stairT = new WeakMap();
-    function stairGo(box, act) {
-      var n = +box.dataset.n, b = +box.dataset.b, m = stairData(n, b).m, k = +box.dataset.k;
-      function stop() { var t = stairT.get(box); if (t) { clearInterval(t); stairT.delete(box); } }
-      function set(v) { k = Math.max(0, Math.min(m + 1, v)); box.dataset.k = k; box.innerHTML = stairInner(n, b, k); }
-      if (act === 'play') { if (stairT.get(box)) { stop(); return; } set(0); stairT.set(box, setInterval(function () { if (!box.isConnected || k >= m + 1) { stop(); return; } set(k + 1); }, 1100)); return; }
-      stop();
-      if (act === 'first') set(0); else if (act === 'prev') set(k - 1); else if (act === 'next') set(k + 1); else if (act === 'all') set(m + 1);
-    }
-
-    /* ----- Generadores de pasos (como en la página de referencia) ----- */
-    var step = function (k, html) { return '<div class="step-box"><span class="step-num">' + k + '</span>' + html + '</div>'; };
-    function stepsToDecimal(str, b) {
-      var n = str.length, rows = '', terms = [], total = 0;
-      str.split('').forEach(function (ch, i) { var p = n - 1 - i, v = DIG.indexOf(ch), w = Math.pow(b, p); total += v * w; terms.push(v * w); rows += '<tr><td class="mono">' + ch + (ch !== String(v) ? ' (=' + v + ')' : '') + '</td><td>' + b + '<sup>' + p + '</sup></td><td>' + w + '</td><td>' + v + ' × ' + w + ' = <strong>' + (v * w) + '</strong></td></tr>'; });
-      return step(1, 'Escribe cada dígito con su <strong>peso</strong> (la base elevada a su posición, empezando por 0 a la derecha).<div class="table-responsive mt-2"><table class="table table-sm table-bordered bg-white mb-0 text-center"><thead class="table-light"><tr><th>Dígito</th><th>Potencia</th><th>Peso</th><th>Producto</th></tr></thead><tbody>' + rows + '</tbody></table></div>') +
-        step(2, 'Suma todos los productos:<div class="result-line mt-2">' + terms.join(' + ') + ' = ' + total + '</div>');
-    }
-    function stepsFromDecimal(n, b) {
-      if (n === 0) return '<div class="step-box">El cero se escribe igual en cualquier base: <strong>0</strong></div>';
-      var q = n, rows = '', rems = [];
-      while (q > 0) { var r = q % b, nq = Math.floor(q / b); rows += '<tr><td>' + q + ' ÷ ' + b + '</td><td>' + nq + '</td><td><strong>' + r + '</strong>' + (r > 9 ? ' → <span class="hex-letter">' + DIG[r] + '</span>' : '') + '</td></tr>'; rems.push(DIG[r]); q = nq; }
-      return step(1, '<strong>Método de la escalera:</strong> divide entre <strong>' + b + '</strong> una y otra vez. Cada cociente baja a la siguiente fila (debajo del divisor) y cada residuo se encierra en un círculo. Usa los botones para verlo paso a paso.' + stairHTML(n, b)) +
-        step(2, 'Lo mismo en forma de tabla: se divide hasta que el cociente sea 0 y se guarda cada residuo.<div class="table-responsive mt-2"><table class="table table-sm table-bordered bg-white mb-0 text-center"><thead class="table-light"><tr><th>División</th><th>Cociente</th><th>Residuo</th></tr></thead><tbody>' + rows + '</tbody></table></div>') +
-        step(3, 'Lee los residuos <strong>de abajo hacia arriba</strong> <i class="bi bi-arrow-up-circle-fill text-primary" aria-hidden="true"></i><div class="result-line mt-2">' + rems.slice().reverse().join('') + '</div>');
-    }
-    function stepsGroup(bin, size) {
-      var g = C.grupos(bin, size);
-      return step(1, 'Agrupa los bits de <strong>' + size + ' en ' + size + '</strong>, de derecha a izquierda (rellena con ceros a la izquierda si falta).<div class="mt-2">' + g.map(function (x) { return '<span class="bchip">' + x + '<small>= ' + DIG[parseInt(x, 2)] + '</small></span>'; }).join('') + '</div>') +
-        step(2, 'Convierte cada grupo a su dígito (' + (size === 3 ? 'pesos 4-2-1' : 'pesos 8-4-2-1') + '):<div class="result-line mt-2">' + g.map(function (x) { return DIG[parseInt(x, 2)]; }).join('') + '</div>');
-    }
-    function stepsExpand(str, b) {
-      var size = b === 8 ? 3 : 4, parts = str.split('').map(function (ch) { return { ch: ch, bits: pad(DIG.indexOf(ch).toString(2), size) }; });
-      var all = parts.map(function (p) { return p.bits; }).join(''), clean = all.replace(/^0+(?=.)/, '');
-      return step(1, 'Cambia cada dígito por sus <strong>' + size + ' bits</strong>:<div class="mt-2">' + parts.map(function (p) { return '<span class="bchip">' + p.ch + '<small>' + p.bits + '</small></span>'; }).join('') + '</div>') +
-        step(2, 'Une todos los bits' + (clean !== all ? ' y quita los ceros sobrantes de la izquierda' : '') + ':<div class="result-line mt-2">' + clean + '</div>');
-    }
-    function explain(from, to, str) {
-      var n = C.valor(str, from), result = C.aBase(n, to), html;
-      if (to === 10) html = stepsToDecimal(str, from);
-      else if (from === 10) html = stepsFromDecimal(n, to);
-      else if (from === 2) html = stepsGroup(str, to === 8 ? 3 : 4);
-      else if (to === 2) html = stepsExpand(str, from);
-      else html = '<div class="alert alert-info py-2 small mb-3"><i class="bi bi-info-circle me-1" aria-hidden="true"></i>Octal y hexadecimal no se convierten directo: se pasa por <strong>binario</strong>.</div>' +
-        '<h6 class="fw-bold b2"><i class="bi bi-1-circle-fill me-1" aria-hidden="true"></i>' + NOMB[from] + ' → Binario</h6>' + stepsExpand(str, from) +
-        '<h6 class="fw-bold b2 mt-3"><i class="bi bi-2-circle-fill me-1" aria-hidden="true"></i>Binario → ' + NOMB[to] + '</h6>' + stepsGroup(C.aBase(n, 2), to === 8 ? 3 : 4);
-      return { html: html, result: result, n: n };
-    }
-
-    /* ----- Ventana ----- */
-    var MB = { b: 10, s: '187', t: 0 }, modalEl = $('#nb-modal');
-    function modal(foco) {
-      var b = MB.b, info = INFO[b], dest = ORD.filter(function (x) { return x !== b; });
-      var ok = C.valido(MB.s, b) && C.valor(MB.s, b) <= 4294967295;
-      $('#nb-mh').className = 'modal-header nb-mh nb-c' + b;
-      $('#nb-modal-t').innerHTML = '<i class="bi ' + ICO[b] + ' me-2" aria-hidden="true"></i>' + NOMB[b] + ' (base ' + b + ') → ' + dest.map(function (t) { return NOMB[t]; }).join(', ');
-      var h = '<div class="row g-3 mb-3"><div class="col-lg-5"><div class="card border-0 shadow-sm h-100"><div class="card-body">' +
-        '<h3 class="h6 fw-bold b' + b + '"><i class="bi bi-mortarboard me-1" aria-hidden="true"></i>Antes de empezar</h3><p class="small mb-2">' + info.what + '</p><p class="small mb-2"><strong>Dígitos:</strong> ' + DIGS[b] + '</p><p class="small mb-2"><strong>Pesos:</strong> ' + info.weights + '</p><div class="tip-box nb-s' + b + '"><i class="bi bi-lightbulb-fill me-1" aria-hidden="true"></i>' + info.tip + '</div></div></div></div>' +
-        '<div class="col-lg-7"><div class="card border-0 shadow-sm h-100"><div class="card-body">' +
-        '<span class="form-label fw-bold d-block">Sistema de origen <small class="text-muted fw-normal">(adaptación: elige cualquiera)</small></span><div class="nb-bases mb-2" role="group" aria-label="Sistema de origen">' + ORD.map(function (x) { return '<button type="button" class="nb-chip nb-c' + x + (x === b ? ' on' : '') + '" data-nb-base="' + x + '" aria-pressed="' + (x === b) + '">' + NOMB[x] + '</button>'; }).join('') + '</div>' +
-        '<label class="form-label fw-bold" for="nb-in">Número de ejemplo en ' + NB(b) + ' <small class="text-muted fw-normal">(puedes cambiarlo)</small></label>' +
-        '<div class="input-group mb-2"><span class="input-group-text nb-ig nb-c' + b + '"><i class="bi ' + ICO[b] + '" aria-hidden="true"></i></span><input type="text" id="nb-in" class="form-control form-control-lg mono' + (ok ? '' : ' is-invalid') + '" value="' + esc(MB.s) + '" autocomplete="off" spellcheck="false" aria-describedby="nb-in-msg"><button type="button" class="btn btn-outline-dark" data-nb-reset aria-label="Restaurar ejemplo"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i></button></div>' +
-        '<div class="invalid-feedback d-block small" id="nb-in-msg" role="alert">' + (ok ? '' : (C.valido(MB.s, b) ? 'El número es demasiado grande (máximo 4 294 967 295).' : 'Usa solo dígitos válidos de la base ' + b + ': ' + DIGS[b] + '.')) + '</div>';
-      if (ok) { var v = C.valor(MB.s, b); h += '<div class="mt-2 nb-mres">' + dest.map(function (t) { return '<span class="bchip nb-s' + t + '"><span class="b' + t + '">' + C.aBase(v, t) + '</span><small>' + NOMB[t] + ' (' + t + ')</small></span>'; }).join('') + '</div>'; }
-      h += '</div></div></div></div>';
-      if (ok) h += '<ul class="nav nav-pills nav-fill gap-2 mb-3 nb-pills" role="tablist">' + dest.map(function (t, i) { return '<li class="nav-item" role="presentation"><button type="button" role="tab" class="nav-link t' + t + (i === MB.t ? ' active' : '') + '" aria-selected="' + (i === MB.t) + '" data-nb-t="' + i + '"><i class="bi ' + ICO[t] + ' me-1" aria-hidden="true"></i>A ' + NOMB[t] + '</button></li>'; }).join('') + '</ul><div id="nb-pane" class="nb-pane" role="tabpanel"></div>';
-      $('#nb-mb').innerHTML = h;
-      if (ok) pane();
-      if (foco) { var i = $('#nb-in'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
-    }
-    function pane() {
-      var t = ORD.filter(function (x) { return x !== MB.b; })[MB.t], ex = explain(MB.b, t, MB.s), box = $('#nb-pane');
-      box.innerHTML = '<h3 class="h6 fw-bold mb-3">' + sub(MB.s, MB.b) + ' <i class="bi bi-arrow-right" aria-hidden="true"></i> ' + sub(ex.result, t) + '</h3><div class="nb-steps nb-c' + t + '">' + ex.html + '</div>';
-      box.classList.remove('pane-in'); void box.offsetWidth; box.classList.add('pane-in');
-    }
-    document.addEventListener('click', function (e) {
-      var ab = e.target.closest('[data-nb-abrir]');
-      if (ab) { MB.b = +ab.dataset.nbAbrir; MB.s = ab.dataset.nbEj; MB.t = 0; modal(); bootstrap.Modal.getOrCreateInstance(modalEl).show(); }
+    /* Tarjetas por sistema: equivalencias del ejemplo y botón que lo lleva al convertidor con pasos (G42: sustituye a la ventana que repetía los mismos pasos) */
+    $$('[data-nb-eq]').forEach(function (s) { var p = s.dataset.nbEq.split('|'), b = +p[0], v = C.valor(p[1], b); s.innerHTML = '= ' + [2, 8, 10, 16].filter(function (t) { return t !== b; }).map(function (t) { return sub(C.aBase(v, t), t); }).join(' = '); });
+    $$('[data-nb-abrir]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var r = $('#ej-conv'), d = { n: b.dataset.nbEj, de: b.dataset.nbAbrir, a: b.dataset.nbAbrir === '10' ? '2' : '10' };
+        Object.keys(d).forEach(function (k) { $('[name="' + k + '"]', r).value = d[k]; });
+        if (conv.calcular(true)) conv.pasos.reproducir();
+        r.scrollIntoView(); $('[name="n"]', r).focus({ preventScroll: true });
+      });
     });
-    modalEl.addEventListener('click', function (e) {
-      var bb = e.target.closest('[data-nb-base]'), tb = e.target.closest('[data-nb-t]'), st = e.target.closest('[data-st]');
-      if (st) { stairGo(st.closest('.stair-box'), st.dataset.st); return; }
-      if (e.target.closest('[data-nb-reset]')) { var c = $('[data-nb-abrir="' + MB.b + '"]'); MB.s = c ? c.dataset.nbEj : '0'; MB.t = 0; modal(true); return; }
-      if (bb) { var nb = +bb.dataset.nbBase; if (nb !== MB.b) { var v = C.valido(MB.s, MB.b) ? C.valor(MB.s, MB.b) : 0; MB.b = nb; MB.s = C.aBase(v, nb); MB.t = 0; modal(); } }
-      if (tb) { MB.t = +tb.dataset.nbT; $$('[data-nb-t]', modalEl).forEach(function (x) { var on = x === tb; x.classList.toggle('active', on); x.setAttribute('aria-selected', on); }); pane(); }
-    });
-    modalEl.addEventListener('input', function (e) {
-      if (e.target.id !== 'nb-in') return;
-      var s = limpia(e.target.value); if (C.valido(s, MB.b) && C.valor(s, MB.b) > 4294967295) s = s.slice(0, -1);
-      MB.s = s.length > 1 ? sinCeros(s) : s; modal(true);
-    });
-
-    /* Tabla de focos binarios (punto 38; réplica del «Simulador de interruptores y focos» de la referencia, con la tabla de pesos y los colores por sistema) */
-    var fb = $('#focos'), bits = [1, 0, 1, 0, 1, 1, 0, 1], W8 = [128, 64, 32, 16, 8, 4, 2, 1], cont = null, meta = null;
-    function pinta() {
-      fb.innerHTML = bits.map(function (b, i) {
-        var on = b === 1;
-        return '<div class="bulb-col"><button type="button" class="bulb-box ' + (on ? 'bulb-on' : 'bulb-off') + '" data-i="' + i + '" aria-pressed="' + on + '" aria-label="Bit ' + (7 - i) + ', peso ' + W8[i] + ', ' + (on ? 'encendido' : 'apagado') + '">' +
-          '<span class="bit-weight">2<sup>' + (7 - i) + '</sup> = ' + W8[i] + '</span><i class="bi bi-lightbulb-fill bulb-icon my-1" aria-hidden="true"></i>' +
-          '<span class="form-check form-switch m-0" aria-hidden="true"><span class="form-check-input custom-toggle' + (on ? ' is-on' : '') + '"></span></span>' +
-          '<span class="bit-val">' + b + '</span><span class="bit-ap">' + (on ? '+' + W8[i] : '+0') + '</span></button></div>';
-      }).join('');
-      var v = 0, T = [], ap = [];
-      bits.forEach(function (b, i) { if (b) { v += W8[i]; ap.push(W8[i]); } T.push('<span class="' + (b ? 'on' : '') + '">(' + b + '×' + W8[i] + ')</span>'); });
-      $('#sw-res-bin').textContent = bits.join('');
-      $('#sw-res-dec').textContent = v;
-      $('#sw-res-hex').textContent = '0x' + pad(v.toString(16).toUpperCase(), 2);
-      $('#sw-res-oct').textContent = pad(v.toString(8), 3);
-      $('#sw-res-math').innerHTML = T.join(' + ') + ' = ' + (ap.length > 1 ? ap.join(' + ') + ' = ' : '') + '<b>' + v + '</b>';
-      if (meta !== null) { var r = $('#nb-reto'); if (v === meta) { r.className = 'nb-reto ok'; r.innerHTML = '<i class="bi bi-check-circle-fill" aria-hidden="true"></i> ¡Lo lograste! ' + meta + ' = ' + ap.join(' + ') + ' = ' + bits.join('') + '<sub>2</sub>. Pulsa «Reto» para otro número.'; meta = null; } else { r.className = 'nb-reto'; r.innerHTML = '<i class="bi bi-bullseye" aria-hidden="true"></i> Reto: enciende los focos necesarios para formar el número <b>' + meta + '</b>. Ahora llevas ' + v + (v > meta ? ' (te pasaste).' : '.'); } }
-    }
-    function pon(v) { for (var i = 0; i < 8; i++) bits[i] = (v >> (7 - i)) & 1; pinta(); }
-    function paraCont() { if (!cont) return; clearInterval(cont); cont = null; var b = $('#sw-animate'); b.classList.remove('btn-danger'); b.classList.add('btn-primary'); b.setAttribute('aria-pressed', 'false'); b.innerHTML = '<i class="bi bi-play-fill me-1" aria-hidden="true"></i><span>Contador +1</span>'; }
-    fb.addEventListener('click', function (e) { var b = e.target.closest('[data-i]'); if (!b) return; paraCont(); bits[+b.dataset.i] ^= 1; pinta(); fb.querySelector('[data-i="' + b.dataset.i + '"]').focus(); });
-    $('#nb-focos .nb-panel__btns').addEventListener('click', function (e) {
-      var b = e.target.closest('[data-f]'); if (!b) return; var f = b.dataset.f;
-      if (f === 'cont') {
-        if (cont) { paraCont(); return; }
-        b.classList.remove('btn-primary'); b.classList.add('btn-danger'); b.setAttribute('aria-pressed', 'true'); b.innerHTML = '<i class="bi bi-stop-fill me-1" aria-hidden="true"></i><span>Pausar</span>';
-        var count = parseInt(bits.join(''), 2); cont = setInterval(function () { count = (count + 1) % 256; pon(count); }, 350); return;
-      }
-      paraCont();
-      if (f === 'cero') pon(0); else if (f === 'todo') pon(255); else if (f === 'alt') pon(170); else if (f === 'azar') pon(Math.floor(Math.random() * 256));
-      else if (f === 'reto') { var v = parseInt(bits.join(''), 2); do { meta = R.int(1, 255); } while (meta === v); $('#nb-reto').hidden = false; pinta(); }
-    });
-    pinta();
+    window.Focos.panel($('#fb-panel')); /* cards editables y focos (G42) */
     function genConv(de, a, lo, hi, tag) {
       return function () {
         var v = R.int(lo, hi), s = C.aBase(v, de), r = C.aBase(v, a), ac = [r, r.toLowerCase(), pad(r, 8), pad(r, 4)];
@@ -267,8 +116,7 @@
 
   /* ================= 2.2 Tipos de datos primitivos ================= */
   C.pagina('CIB1-U2-T02', function () {
-    function bitsHTML(b, n, con) { return '<div class="tabla-wrap"><table class="tabla-eq pesos"><thead><tr><th scope="row">Peso</th>' + b.split('').map(function (c, i) { var p = n - 1 - i; return '<th>' + (con && i === 0 ? '−2<sup>' + p + '</sup>' : '2<sup>' + p + '</sup>') + '</th>'; }).join('') + '</tr></thead><tbody><tr><th scope="row">Bit</th>' + b.split('').map(function (c) { return '<td class="pesos__d' + (c === '1' ? ' on' : '') + '">' + c + '</td>'; }).join('') + '</tr></tbody></table></div>'; }
-    X.ejemplo({
+    var c2 = X.ejemplo({
       raiz: '#ej-c2', id: 'CIB1-U2-T02-c2', propuesta: { x: '-75', n: '8', modo: 'con' },
       validar: function (d) { if (d.x === '' || !Number.isInteger(+d.x)) return 'Escribe un número entero.'; if (Math.abs(+d.x) > 1e6) return 'Usa un entero entre −1 000 000 y 1 000 000.'; if (d.modo === 'sin' && +d.x < 0) return 'Un entero sin signo no puede ser negativo.'; return null; },
       preparar: function (d) {
@@ -290,8 +138,9 @@
         P.push(['Comprobación', 'Suma de pesos: ' + (tr.length ? tr.join(' + ').replace(/\+ -/g, '− ') : '0') + ' = ' + v.leido + (v.cabe ? ' ✔' : ' (por eso se dice que el valor «da la vuelta»)')]);
         return P;
       },
-      dibujar: function (v, i, raiz) { $('#c2-fig', raiz).innerHTML = bitsHTML(v.bits, v.n, v.con); }
+      dibujar: function (v, i, raiz) { $('#c2-fig', raiz).innerHTML = window.Focos.fila(v.bits, { signo: v.con }); }
     });
+    window.Focos.alPulsar($('#c2-fig'), function (i) { var v = c2.valor(); $('#ej-c2 [name="x"]').value = window.Focos.valor(window.Focos.cambia(v.bits, i), v.con); c2.calcular(true); });
     var ci = $('#char-in'), co = $('#char-out');
     function chars() { var s = ci.value || ''; co.innerHTML = s ? X.htable(['Carácter', 'Código (decimal)', 'Hexadecimal', 'Binario'], s.split('').map(function (c) { var k = c.charCodeAt(0); return ['<code>' + esc(c) + '</code>', k, 'U+' + pad(k.toString(16).toUpperCase(), 4), '<code>' + pad(k.toString(2), k < 256 ? 8 : 16) + '</code>']; })) : ''; }
     ci.addEventListener('input', chars); chars();
@@ -542,9 +391,9 @@
       function swt(x, y, on, et) { el('circle', { cx: x, cy: y, r: 4, fill: '#334155' }, svg); el('circle', { cx: x + 44, cy: y, r: 4, fill: '#334155' }, svg); el('line', { x1: x, y1: y, x2: x + 42, y2: on ? y : y - 22, stroke: '#334155', 'stroke-width': 4, 'stroke-linecap': 'round' }, svg); el('text', { x: x + 22, y: y + 22, 'text-anchor': 'middle', class: 'circ-lbl', text: et }, svg); }
       function foco(x, y, on, et) { el('circle', { cx: x, cy: y, r: 16, fill: on ? '#FFD54F' : '#E2E8F0', stroke: on ? '#C9A227' : '#94A3B8', 'stroke-width': 3, class: on ? 'led led--on' : 'led' }, svg); el('text', { x: x, y: y + 36, 'text-anchor': 'middle', class: 'circ-lbl', text: et }, svg); }
       var s = env.A && env.B, p = env.A || env.B, w = function (d, on) { el('path', { d: d, fill: 'none', stroke: on ? '#2E7D32' : '#94A3B8', 'stroke-width': 3, class: on ? 'cable cable--on' : '' }, svg); };
-      el('text', { x: 20, y: 24, class: 'sis-tit', text: 'Serie = AND' }, svg);
+      el('text', { x: 20, y: 24, class: 'sis-tit', style: 'fill:' + C.OPCOL.AND, text: 'Serie = AND' }, svg);
       w('M20 80 H60', s); swt(60, 80, env.A, 'A'); w('M104 80 H140', s); swt(140, 80, env.B, 'B'); w('M184 80 H240', s); foco(260, 80, s, 'A·B = ' + (s ? 1 : 0));
-      el('text', { x: 340, y: 24, class: 'sis-tit', text: 'Paralelo = OR' }, svg);
+      el('text', { x: 340, y: 24, class: 'sis-tit', style: 'fill:' + C.OPCOL.OR, text: 'Paralelo = OR' }, svg);
       w('M340 60 H380 M340 60 V140 H380', p); swt(380, 60, env.A, 'A'); swt(380, 140, env.B, 'B'); w('M424 60 H470 V100 M424 140 H470 V100 H540', p); foco(560, 100, p, 'A+B = ' + (p ? 1 : 0));
     }
     $$('#lab-serie [data-sw]').forEach(function (b) { b.addEventListener('click', function () { var v = b.dataset.sw; env[v] ^= 1; b.classList.toggle('on', !!env[v]); b.setAttribute('aria-pressed', env[v] ? 'true' : 'false'); b.textContent = v + ' = ' + env[v]; serie(); }); });

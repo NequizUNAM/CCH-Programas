@@ -33,6 +33,7 @@ foreach ($cat['asignaturas'] as $a) {
         'asig' => $a['codigo'], 'asig_nombre' => $a['nombre'], 'archivo' => $t['archivo'], 'codigo' => $t['codigo'],
         'titulo_doc' => $t['numeracion'] . ' ' . $t['titulo'], 'tema_tit' => $t['numeracion'] . ' ' . $t['titulo'],
         'sub' => $s['sub'], 'sub_aria' => $s['sub_aria'], 'cuerpo' => $cuerpo,
+        'css' => $s['css'] ?? [],
         'js' => $s['js'] ?? (in_array($a['carpeta'] . '-u' . $u['numero'], ['cib1-u3', 'cib2-u2']) ? ['java-eval.js'] : []) + [9 => $a['carpeta'] . '-u' . $u['numero'] . '.js'],
       ]);
       $hechas[] = $t['codigo'];

@@ -10,6 +10,15 @@ chdir(dirname(__DIR__));
 $RAW = file_get_contents('data/catalogo.json'); $cat = json_decode($RAW, true);
 function h($s) { return htmlspecialchars($s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); }
 function hi($s) { return str_replace(['&lt;i&gt;', '&lt;/i&gt;'], ['<i>', '</i>'], h($s)); }
+/* Paleta común (css/main.css): compuertas y sistemas de numeración llevan siempre su color */
+function color($n) {
+  $op = ['AND' => 'and', 'NAND' => 'and', 'OR' => 'or', 'NOR' => 'or', 'NOT' => 'not', 'XOR' => 'xor', 'XNOR' => 'xor'][$n] ?? null;
+  if ($op) return " style=\"--c:var(--op-$op);--cd:var(--op-$op);--cp:var(--op-$op-soft)\"";
+  $b = array_values(array_filter(['2' => 'binari', '8' => 'octal', '16' => 'hexadecimal', '10' => 'decimal'], function ($p) use ($n) { return preg_match("/(?<!hexa)$p/iu", $n); }));
+  if (count($b) !== 1) return '';
+  $k = ['binari' => 2, 'octal' => 8, 'hexadecimal' => 16, 'decimal' => 10][$b[0]];
+  return " style=\"--c:var(--rc$k);--cd:var(--nb{$k}t);--cp:var(--rc$k-soft)\"";
+}
 function v($f) { return $f . '?v=' . substr(md5_file($f), 0, 8); }
 $UC = ['#1F5FA8', '#226B42', '#5B39AB', '#A94A10', '#0F6B72'];
 foreach ($cat['asignaturas'] as &$a) {
@@ -40,7 +49,7 @@ foreach ($cat['asignaturas'] as &$a) {
       } elseif (preg_match('/^(java|psc|cmd|uml)` /', $f[1], $m)) {
         $r = '<pre class="fml-j">' . implode("\n", array_map(function ($t) { preg_match('/^(>*) ?(.*)$/', $t, $q); return str_repeat('  ', strlen($q[1])) . h($q[2]); }, explode(' ;; ', substr($f[1], strlen($m[0]))))) . '</pre>';
       } else $r = implode('', array_map(function ($t) { return '<div data-tex="\displaystyle ' . h(trim($t)) . '"></div>'; }, explode(' ;; ', $f[1])));
-      $cuerpo .= '          <article class="fml-c c' . ($j % 6 + 1) . "\"$k><h2>$nom</h2><div class=\"fml-f\">$r</div></article>\n";
+      $cuerpo .= '          <article class="fml-c c' . ($j % 6 + 1) . '"' . color($f[0]) . "$k><h2>$nom</h2><div class=\"fml-f\">$r</div></article>\n";
     }
     $cuerpo .= "        </div>\n      </details>\n";
   }

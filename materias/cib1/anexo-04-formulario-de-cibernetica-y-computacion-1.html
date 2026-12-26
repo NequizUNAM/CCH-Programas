@@ -11,7 +11,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
-  <link href="../../css/formulario.css?v=571ebfc1" rel="stylesheet">
+  <link href="../../css/formulario.css?v=0338663b" rel="stylesheet">
 </head>
 <body class="fml-pag" data-base="../../" data-codigo="CIB1-AX04">
   <div id="site-header"></div>
@@ -51,11 +51,11 @@
         <summary><span class="fml-u__n">Unidad 2. Representación de información en sistema binario y álgebra de Boole</span><span class="fml-u__c">56 fórmulas</span><span class="fml-u__f" aria-hidden="true"></span></summary>
         <div class="fml-g">
           <article class="fml-c c1" data-k="conversión a decimal sistemas de numeración"><h2>Notación posicional</h2><div class="fml-f"><div data-tex="\displaystyle N_b=d_{n-1}b^{n-1}+\cdots+d_1b+d_0"></div><div data-tex="\displaystyle 0\le d_i&lt;b"></div></div></article>
-          <article class="fml-c c2" data-k="conversión divisiones sucesivas"><h2>Decimal a base b</h2><div class="fml-f"><div data-tex="\displaystyle N=b\cdot c+r,\quad 0\le r&lt;b"></div><div data-tex="\displaystyle \text{residuos de abajo hacia arriba}"></div></div></article>
+          <article class="fml-c c2" style="--c:var(--rc10);--cd:var(--nb10t);--cp:var(--rc10-soft)" data-k="conversión divisiones sucesivas"><h2>Decimal a base b</h2><div class="fml-f"><div data-tex="\displaystyle N=b\cdot c+r,\quad 0\le r&lt;b"></div><div data-tex="\displaystyle \text{residuos de abajo hacia arriba}"></div></div></article>
           <article class="fml-c c3" data-k="binario"><h2>Pesos del byte</h2><div class="fml-f"><div data-tex="\displaystyle 128\ \ 64\ \ 32\ \ 16\ \ 8\ \ 4\ \ 2\ \ 1"></div></div></article>
           <article class="fml-c c4" data-k="conversión"><h2>Octal y binario</h2><div class="fml-f"><div data-tex="\displaystyle 8=2^3\Rightarrow 1\text{ dígito octal}=3\text{ bits}"></div></div></article>
           <article class="fml-c c5" data-k="conversión"><h2>Hexadecimal y binario</h2><div class="fml-f"><div data-tex="\displaystyle 16=2^4\Rightarrow 1\text{ dígito hex}=4\text{ bits}"></div></div></article>
-          <article class="fml-c c6"><h2>Dígitos hexadecimales</h2><div class="fml-f"><div data-tex="\displaystyle \text{A}=10\quad\text{B}=11\quad\text{C}=12"></div><div data-tex="\displaystyle \text{D}=13\quad\text{E}=14\quad\text{F}=15"></div></div></article>
+          <article class="fml-c c6" style="--c:var(--rc16);--cd:var(--nb16t);--cp:var(--rc16-soft)"><h2>Dígitos hexadecimales</h2><div class="fml-f"><div data-tex="\displaystyle \text{A}=10\quad\text{B}=11\quad\text{C}=12"></div><div data-tex="\displaystyle \text{D}=13\quad\text{E}=14\quad\text{F}=15"></div></div></article>
           <article class="fml-c c1"><h2>Byte</h2><div class="fml-f"><div data-tex="\displaystyle 1\text{ byte}=8\text{ bits}"></div></div></article>
           <article class="fml-c c2" data-k="combinaciones"><h2>Valores con n bits</h2><div class="fml-f"><div data-tex="\displaystyle 2^n"></div></div></article>
           <article class="fml-c c3"><h2>Rango de enteros sin signo</h2><div class="fml-f"><div data-tex="\displaystyle 0\le x\le2^n-1"></div></div></article>
@@ -63,21 +63,21 @@
           <article class="fml-c c5" data-k="negativo binario"><h2>Complemento a dos</h2><div class="fml-f"><div data-tex="\displaystyle -x=\overline{x}+1"></div></div></article>
           <article class="fml-c c6" data-k="primitivos"><h2>Tipos enteros en Java</h2><div class="fml-f"><div data-tex="\displaystyle \texttt{byte}:8\quad\texttt{short}:16"></div><div data-tex="\displaystyle \texttt{int}:32\quad\texttt{long}:64\text{ bits}"></div></div></article>
           <article class="fml-c c1" data-k="primitivos punto flotante"><h2>Tipos reales en Java</h2><div class="fml-f"><div data-tex="\displaystyle \texttt{float}:32\quad\texttt{double}:64\text{ bits}"></div></div></article>
-          <article class="fml-c c2" data-k="aritmética acarreo"><h2>Suma binaria</h2><div class="fml-f"><div data-tex="\displaystyle 0+0=0\quad0+1=1"></div><div data-tex="\displaystyle 1+1=10_2\quad1+1+1=11_2"></div></div></article>
-          <article class="fml-c c3" data-k="resta aritmética"><h2>Préstamo binario</h2><div class="fml-f"><div data-tex="\displaystyle 10_2-1=1"></div></div></article>
+          <article class="fml-c c2" style="--c:var(--rc2);--cd:var(--nb2t);--cp:var(--rc2-soft)" data-k="aritmética acarreo"><h2>Suma binaria</h2><div class="fml-f"><div data-tex="\displaystyle 0+0=0\quad0+1=1"></div><div data-tex="\displaystyle 1+1=10_2\quad1+1+1=11_2"></div></div></article>
+          <article class="fml-c c3" style="--c:var(--rc2);--cd:var(--nb2t);--cp:var(--rc2-soft)" data-k="resta aritmética"><h2>Préstamo binario</h2><div class="fml-f"><div data-tex="\displaystyle 10_2-1=1"></div></div></article>
           <article class="fml-c c4" data-k="binaria aritmética"><h2>Resta con complemento a dos</h2><div class="fml-f"><div data-tex="\displaystyle A-B=A+(\overline{B}+1)"></div></div></article>
-          <article class="fml-c c5" data-k="multiplicación aritmética"><h2>Producto binario</h2><div class="fml-f"><div data-tex="\displaystyle 0\cdot0=0\quad0\cdot1=0"></div><div data-tex="\displaystyle 1\cdot0=0\quad1\cdot1=1"></div></div></article>
-          <article class="fml-c c6" data-k="dividendo divisor cociente residuo"><h2>División binaria</h2><div class="fml-f"><div data-tex="\displaystyle D=d\cdot c+r,\quad0\le r&lt;d"></div></div></article>
+          <article class="fml-c c5" style="--c:var(--rc2);--cd:var(--nb2t);--cp:var(--rc2-soft)" data-k="multiplicación aritmética"><h2>Producto binario</h2><div class="fml-f"><div data-tex="\displaystyle 0\cdot0=0\quad0\cdot1=0"></div><div data-tex="\displaystyle 1\cdot0=0\quad1\cdot1=1"></div></div></article>
+          <article class="fml-c c6" style="--c:var(--rc2);--cd:var(--nb2t);--cp:var(--rc2-soft)" data-k="dividendo divisor cociente residuo"><h2>División binaria</h2><div class="fml-f"><div data-tex="\displaystyle D=d\cdot c+r,\quad0\le r&lt;d"></div></div></article>
           <article class="fml-c c1" data-k="suma octal hexadecimal"><h2>Acarreo en base b</h2><div class="fml-f"><div data-tex="\displaystyle d_a+d_b+c\ge b\Rightarrow"></div><div data-tex="\displaystyle \text{escribe }(d_a+d_b+c)-b,\ \text{lleva }1"></div></div></article>
           <article class="fml-c c2"><h2>Variable booleana</h2><div class="fml-f"><div data-tex="\displaystyle A\in\{0,1\}"></div></div></article>
           <article class="fml-c c3" data-k="voltaje"><h2>Niveles TTL de entrada</h2><div class="fml-f"><div data-tex="\displaystyle V_{IL}\le0.8\text{ V}\quad(0)"></div><div data-tex="\displaystyle V_{IH}\ge2\text{ V}\quad(1)"></div></div></article>
-          <article class="fml-c c4" data-k="negación complemento compuerta"><h2>NOT</h2><div class="fml-f"><div data-tex="\displaystyle F=\overline{A}"></div></div></article>
-          <article class="fml-c c5" data-k="producto conjunción compuerta"><h2>AND</h2><div class="fml-f"><div data-tex="\displaystyle F=A\cdot B"></div></div></article>
-          <article class="fml-c c6" data-k="suma disyunción compuerta"><h2>OR</h2><div class="fml-f"><div data-tex="\displaystyle F=A+B"></div></div></article>
-          <article class="fml-c c1" data-k="compuerta"><h2>NAND</h2><div class="fml-f"><div data-tex="\displaystyle F=\overline{A\cdot B}"></div></div></article>
-          <article class="fml-c c2" data-k="compuerta"><h2>NOR</h2><div class="fml-f"><div data-tex="\displaystyle F=\overline{A+B}"></div></div></article>
-          <article class="fml-c c3" data-k="or exclusiva compuerta"><h2>XOR</h2><div class="fml-f"><div data-tex="\displaystyle F=A\oplus B=\overline{A}B+A\overline{B}"></div></div></article>
-          <article class="fml-c c4" data-k="compuerta"><h2>XNOR</h2><div class="fml-f"><div data-tex="\displaystyle F=\overline{A\oplus B}=\overline{A}\,\overline{B}+AB"></div></div></article>
+          <article class="fml-c c4" style="--c:var(--op-not);--cd:var(--op-not);--cp:var(--op-not-soft)" data-k="negación complemento compuerta"><h2>NOT</h2><div class="fml-f"><div data-tex="\displaystyle F=\overline{A}"></div></div></article>
+          <article class="fml-c c5" style="--c:var(--op-and);--cd:var(--op-and);--cp:var(--op-and-soft)" data-k="producto conjunción compuerta"><h2>AND</h2><div class="fml-f"><div data-tex="\displaystyle F=A\cdot B"></div></div></article>
+          <article class="fml-c c6" style="--c:var(--op-or);--cd:var(--op-or);--cp:var(--op-or-soft)" data-k="suma disyunción compuerta"><h2>OR</h2><div class="fml-f"><div data-tex="\displaystyle F=A+B"></div></div></article>
+          <article class="fml-c c1" style="--c:var(--op-and);--cd:var(--op-and);--cp:var(--op-and-soft)" data-k="compuerta"><h2>NAND</h2><div class="fml-f"><div data-tex="\displaystyle F=\overline{A\cdot B}"></div></div></article>
+          <article class="fml-c c2" style="--c:var(--op-or);--cd:var(--op-or);--cp:var(--op-or-soft)" data-k="compuerta"><h2>NOR</h2><div class="fml-f"><div data-tex="\displaystyle F=\overline{A+B}"></div></div></article>
+          <article class="fml-c c3" style="--c:var(--op-xor);--cd:var(--op-xor);--cp:var(--op-xor-soft)" data-k="or exclusiva compuerta"><h2>XOR</h2><div class="fml-f"><div data-tex="\displaystyle F=A\oplus B=\overline{A}B+A\overline{B}"></div></div></article>
+          <article class="fml-c c4" style="--c:var(--op-xor);--cd:var(--op-xor);--cp:var(--op-xor-soft)" data-k="compuerta"><h2>XNOR</h2><div class="fml-f"><div data-tex="\displaystyle F=\overline{A\oplus B}=\overline{A}\,\overline{B}+AB"></div></div></article>
           <article class="fml-c c5" data-k="ley de Boole"><h2>Identidad</h2><div class="fml-f"><div data-tex="\displaystyle A+0=A\qquad A\cdot1=A"></div></div></article>
           <article class="fml-c c6" data-k="ley de Boole"><h2>Elemento nulo</h2><div class="fml-f"><div data-tex="\displaystyle A+1=1\qquad A\cdot0=0"></div></div></article>
           <article class="fml-c c1" data-k="ley de Boole"><h2>Complemento</h2><div class="fml-f"><div data-tex="\displaystyle A+\overline{A}=1\qquad A\cdot\overline{A}=0"></div></div></article>
@@ -242,6 +242,6 @@ String linea = sc.nextLine();</pre></div></article>
   <script src="../../js/views/asignatura-view.js"></script>
   <script src="../../js/views/tema-view.js"></script>
   <script src="../../js/controllers/app.js"></script>
-  <script src="../../js/views/formulario.js?v=03957713"></script>
+  <script src="../../js/views/formulario.js?v=b926844e"></script>
 </body>
 </html>

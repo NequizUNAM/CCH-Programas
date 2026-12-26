@@ -187,7 +187,7 @@ function pagina($p) {
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="' . $base . 'css/main.css" rel="stylesheet">
-' . ($c3d ? '  <link href="' . $base . 'css/c3d.css" rel="stylesheet">' . "\n" : '') . '</head>
+' . implode('', array_map(function ($c) use ($base) { return '  <link href="' . $base . 'css/' . $c . '" rel="stylesheet">' . "\n"; }, $p['css'] ?? [])) . ($c3d ? '  <link href="' . $base . 'css/c3d.css" rel="stylesheet">' . "\n" : '') . '</head>
 <body data-base="' . $base . '" data-codigo="' . $p['codigo'] . '"' . ($c3d2 ? ' data-c3d="abre"' : '') . '>
   <div id="site-header"></div>
   <main id="contenido">

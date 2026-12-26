@@ -12,11 +12,13 @@
 
     /* ---------- Detalle de un carácter ---------- */
     function filaDe(n) { return $('#ax-lista tr[data-n="' + n + '"]'); }
+    var actual = 65;
     function det(n) {
+      actual = n;
       var tr = filaDe(n), g = tr.querySelector('.ax-g span').textContent, nom = tr.querySelector('.ax-nom').innerHTML, tipo = tr.dataset.t, b = pad(n.toString(2), 7);
       var col = n >> 4, row = n & 15;
       $('#ax-det').innerHTML = '<div class="ax-det__g ax-' + tipo + '">' + esc(g) + '</div><div class="ax-det__d"><div class="ax-det__nom">' + nom + '</div>' +
-        '<div class="ax-det__bits" aria-label="Bits b7 a b1">' + b.split('').map(function (c, i) { return '<span class="' + (i < 3 ? 'c' : 'r') + (c === '1' ? ' on' : '') + '"><b>' + c + '</b><small>b' + (7 - i) + '</small></span>'; }).join('') + '</div>' +
+        window.Focos.fila(b, { grupos: ['Columna', 'Fila'] }) +
         '<div class="ax-det__v">' + sub(n, 10) + ' = ' + sub(pad(n.toString(16).toUpperCase(), 2), 16) + ' = ' + sub(pad(n.toString(8), 3), 8) + ' = ' + sub(b, 2) + '</div>' +
         '<div class="mx-nota">Posición ' + col + '/' + row + ': columna <span class="b2">' + pad(col.toString(2), 3) + '</span> y fila <span class="b2">' + pad(row.toString(2), 4) + '</span> → ' + col + ' × 16 + ' + row + ' = ' + n + '.' +
         (tipo === 'may' ? ' Su minúscula es ' + String.fromCharCode(n + 32) + ' = ' + n + ' + 32 = ' + (n + 32) + '.' : tipo === 'min' ? ' Su mayúscula es ' + String.fromCharCode(n - 32) + ' = ' + n + ' − 32 = ' + (n - 32) + '.' : tipo === 'dig' ? ' Su valor es ' + n + ' − 48 = ' + (n - 48) + '.' : '') + '</div></div>';
@@ -30,6 +32,7 @@
       t.addEventListener('click', function (e) { var c = e.target.closest('[data-n]'); if (c) det(+c.dataset.n); });
       t.addEventListener('keydown', function (e) { var c = e.target.closest('[data-n]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); det(+c.dataset.n); } });
     });
+    window.Focos.alPulsar($('#ax-det'), function (i) { det(actual ^ (1 << (6 - i))); }); /* tocar un foco cambia de carácter */
     det(65);
 
     /* ---------- Vistas, filtros y búsqueda ---------- */

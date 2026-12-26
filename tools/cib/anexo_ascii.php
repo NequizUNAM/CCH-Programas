@@ -75,7 +75,7 @@ $s1 = <<<HTML
 HTML;
 
 $s2 = '<section class="leccion revela" id="x2" data-nav="2. Tabla completa" style="--c:#6f42c1" aria-labelledby="x2-t"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">2</span><div><h2 class="leccion__tit" id="x2-t">Tabla ASCII completa (0–127)</h2><small>Vista oficial 8 × 16 y lista con decimal, hexadecimal, octal y binario</small></div></div><div class="leccion__body">' .
-  '<p>Pulsa (o elige con el teclado) cualquier carácter para ver su detalle. Colores: <span class="nb-chip nb-c10">decimal</span> <span class="nb-chip nb-c16">hexadecimal</span> <span class="nb-chip nb-c8">octal</span> <span class="nb-chip nb-c2">binario</span>.</p>' .
+  '<p>Pulsa (o elige con el teclado) cualquier carácter para ver su detalle, o toca los focos para formar su código. Colores: <span class="nb-chip nb-c10">decimal</span> <span class="nb-chip nb-c16">hexadecimal</span> <span class="nb-chip nb-c8">octal</span> <span class="nb-chip nb-c2">binario</span>.</p>' .
   '<div class="ax-det" id="ax-det" aria-live="polite"></div>' .
   '<div class="ax-vistas" role="tablist" aria-label="Vista de la tabla"><button type="button" role="tab" class="ax-v on" aria-selected="true" data-v="grid"><i class="bi bi-grid-3x3" aria-hidden="true"></i> Vista oficial (8 × 16)</button><button type="button" role="tab" class="ax-v" aria-selected="false" data-v="lista"><i class="bi bi-list-ol" aria-hidden="true"></i> Lista completa</button></div>' .
   '<div class="ax-panel" data-vp="grid">' . $grid . '<p class="mx-nota">Ejemplo: la <code>A</code> está en la columna 4 (<span class="b2">100</span>) y la fila 1 (<span class="b2">0001</span>): <span class="b2">1000001</span><sub>2</sub> = 4 × 16 + 1 = 65.</p></div>' .
@@ -113,6 +113,7 @@ $page = <<<HTML
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/focos-binarios.css" rel="stylesheet">
   <link href="../../css/anexo-ascii.css" rel="stylesheet">
   <link href="../../css/c3d.css" rel="stylesheet">
 </head>
@@ -150,6 +151,7 @@ $fhtml
   <script src="../../js/controllers/app.js"></script>
   <script src="../../js/labs/motor-mat.js"></script>
   <script src="../../js/labs/motor-cib.js"></script>
+  <script src="../../js/labs/focos-binarios.js"></script>
   <script src="../../js/labs/cib1-anexo-ascii.js"></script>
   <script src="../../js/3d/c3d.js"></script>
   <script src="../../js/3d/c3d-cib1.js"></script>
