@@ -11,7 +11,9 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
   <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/cafe-excel.css" rel="stylesheet">
   <link href="../../css/c3d.css" rel="stylesheet">
+  <link href="../../css/glosario.css?v=9ddb967f" rel="stylesheet">
 </head>
 <body data-base="../../" data-codigo="CIB1-U3-T05">
   <div id="site-header"></div>
@@ -49,7 +51,7 @@ FinSi</pre></article><article class="tarjeta tarjeta--def"><h3>Condicional múlt
 	2: Escribir "Baja"
 	De Otro Modo:
 		Escribir "Inválida"
-FinSegun</pre></article></div><p>En el diagrama de flujo, la decisión es el <b>rombo</b> con dos salidas (Sí / No); en pseudocódigo, <code>Si … Entonces … SiNo … FinSi</code>.</p><h3 class="seccion-titulo">Condicional anidada: índice de masa corporal</h3><p>El IMC es <span data-tex="\text{IMC}=\dfrac{\text{peso (kg)}}{\text{estatura}^2\ (\text{m}^2)}"></span>. Para personas adultas, la OMS considera sobrepeso un IMC ≥ 25 y obesidad un IMC ≥ 30; el intervalo 18.5 a 24.9 se considera normal y menos de 18.5, bajo peso. Es un indicador de población, no un diagnóstico individual.</p><figure class="code-card code-card--oscuro" id="cod-u3-03" data-lang="pseudo"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-03</span><span class="code-card__tit">IMC.psc (condicionales anidadas)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>Algoritmo IMC
+FinSegun</pre></article></div><p>En el diagrama de flujo, la decisión es el <b>rombo</b> con dos salidas (Sí / No); en pseudocódigo, <code>Si … Entonces … SiNo … FinSi</code>.</p><h3 class="seccion-titulo">La misma decisión en Excel</h3><div class="xl" id="xl-mini"><p>En Excel, «Si… Entonces… SiNo…» se escribe con una función: <code><b class="op-si">SI</b>(condición, si es verdadera, si es falsa)</code>. Las condiciones se unen con <b class="op-and">Y</b> (conjunción) o con <b class="op-or">O</b> (disyunción), y <b class="op-not">NO</b> invierte una.</p><p>Cambia los datos y compara: ¿cuándo dan resultados distintos?</p><div class="xl-in"><label>A2 · Calificación<input name="cal" type="number" min="0" max="10" step="0.1" value="7"></label><label>B2 · Asistencia (%)<input name="asi" type="number" min="0" max="100" value="70"></label></div><div class="xl-sal" aria-live="polite"></div><p class="mt-3 mb-0"><button type="button" class="btn-lab btn-lab--sec" data-gl-abre="conectivos">AND, OR y NOT en el glosario</button> El ejercicio final está en la <a href="u3-11-sentencias-condicionales-en-java.html#excel">3.11</a>.</p></div><h3 class="seccion-titulo">Condicional anidada: índice de masa corporal</h3><p>El IMC es <span data-tex="\text{IMC}=\dfrac{\text{peso (kg)}}{\text{estatura}^2\ (\text{m}^2)}"></span>. Para personas adultas, la OMS considera sobrepeso un IMC ≥ 25 y obesidad un IMC ≥ 30; el intervalo 18.5 a 24.9 se considera normal y menos de 18.5, bajo peso. Es un indicador de población, no un diagnóstico individual.</p><figure class="code-card code-card--oscuro" id="cod-u3-03" data-lang="pseudo"><figcaption class="code-card__cab"><span class="code-card__clave">COD-U3-03</span><span class="code-card__tit">IMC.psc (condicionales anidadas)</span></figcaption><pre class="code-card__pre" tabindex="0"><code>Algoritmo IMC
 	Definir peso, estatura, imc Como Real
 	Escribir &quot;Peso (kg):&quot;
 	Leer peso
@@ -132,7 +134,9 @@ No circula el martes (engomado rosa)</pre></div></figure><section class="intenta
   <script src="../../js/labs/motor-cib.js"></script>
   <script src="../../js/labs/java-eval.js"></script>
   <script src="../../js/labs/cib1-u3.js"></script>
+  <script src="../../js/labs/cafe-excel.js"></script>
   <script src="../../js/3d/c3d.js"></script>
   <script src="../../js/3d/c3d-cib1.js"></script>
+  <script src="../../js/views/glosario.js?v=fc881880"></script>
 </body>
 </html>

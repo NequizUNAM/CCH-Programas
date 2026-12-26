@@ -1749,10 +1749,11 @@ g.gx-g.on .gx-p{fill:#F08C00}
    Colores exactos de la referencia: binario #0d6efd · octal #198754 · decimal #6f42c1 · hexadecimal #fd7e14 (texto naranja #c25e00). */
 /* PALETA COMÚN (G42): un concepto lleva el mismo color en todas las materias.
    Sistemas de numeración: --rc2 binario · --rc8 octal · --rc10 decimal · --rc16 hexadecimal (texto: --nb2t, --nb8t, --nb10t, --nb16t).
-   Operaciones: --op-and AND, conjunción, intersección · --op-or OR, disyunción, unión · --op-not NOT, negación, complemento · --op-xor XOR.
+   Operaciones: --op-and AND, conjunción, intersección · --op-or OR, disyunción, unión · --op-not NOT, negación, complemento · --op-xor XOR · --op-si SI, condicional.
    NAND, NOR y XNOR usan el color de su operación con la burbuja de NOT. Los mismos valores están en CIB.OPCOL (js/labs/motor-cib.js). */
-:root{--op-and:#0E7490;--op-or:#A8327A;--op-not:#C0392B;--op-xor:#8A5A00;--op-and-soft:#E6F4F7;--op-or-soft:#FBEAF4;--op-not-soft:#FCECEA;--op-xor-soft:#FBF3E0}
+:root{--op-and:#0E7490;--op-or:#A8327A;--op-not:#C0392B;--op-xor:#8A5A00;--op-si:#3730A3;--op-si-soft:#ECEBFB;--op-and-soft:#E6F4F7;--op-or-soft:#FBEAF4;--op-not-soft:#FCECEA;--op-xor-soft:#FBF3E0}
 .op-and{--op:var(--op-and);--ops:var(--op-and-soft)}.op-or{--op:var(--op-or);--ops:var(--op-or-soft)}.op-not{--op:var(--op-not);--ops:var(--op-not-soft)}.op-xor{--op:var(--op-xor);--ops:var(--op-xor-soft)}
+.op-si{--op:var(--op-si);--ops:var(--op-si-soft)}
 b[class*="op-"],strong[class*="op-"],span[class*="op-"]{color:var(--op)}.tabla-eq th[class*="op-"]{background:var(--op)}
 :root{--rc2:#0d6efd;--rc8:#198754;--rc16:#fd7e14;--rc10:#6f42c1;--rc2-soft:#e7f0ff;--rc8-soft:#e3f5ec;--rc16-soft:#fff0e1;--rc10-soft:#f0e9fb;
   --nb2t:#025FE8;--nb8t:#16784B;--nb10t:#6f42c1;--nb16t:#A75100;--rf-sm:0 2px 6px rgba(15,23,42,.08);--rf-md:0 8px 22px rgba(15,23,42,.12);--rf-lg:0 16px 38px rgba(15,23,42,.2)}

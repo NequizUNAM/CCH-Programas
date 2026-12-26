@@ -26,7 +26,7 @@
    · G34: en Cibernética I (body data-codigo «CIB1-…», o cualquier página con <body data-c3d="3d">) las figuras
      abren en 3D y sin el interruptor; la figura 2D sigue debajo como fuente, para el lector de pantalla, al
      imprimir y como respaldo si no hay WebGL o no se descarga three.js (entonces vuelve el interruptor).
-   · G41: <body data-c3d="abre"> (Cibernética II) abre las figuras en 3D y conserva el interruptor «2D | 3D».
+   · G41 (Cibernética II): también abre en 2D con el interruptor (regla G50).
    · Los lienzos animados (canvas 2D) no tienen formas que leer: cada uno
      registra su escena propia con C3D.lienzo(selector, def) (por ejemplo
      js/3d/c3d-circuitos.js) y la vista la anima con el mismo estado que usa
@@ -57,10 +57,10 @@
   var FORMA = { rect: 1, circle: 1, ellipse: 1, line: 1, polyline: 1, polygon: 1, path: 1 };
   var ROLES = /^(button|link|checkbox|radio|switch|tab|option|menuitem|slider|spinbutton)$/;
   var VISTA = (/(?:^|[?&])vista=(2d|3d)(?:&|$)/.exec(location.search) || [])[1] || '', AUTO = VISTA === '3d';
-  /* G34: la página pide sus figuras solo en 3D (Cibernética I); Estadística y las demás siguen en 2D con el interruptor */
+  /* Regla G50 (2026-12-26): todo abre en 2D y three.js se descarga al elegir 3D; solo las páginas 3D por naturaleza (anexos de protoboard y de componentes) llevan <body data-c3d="3d"> */
   function solo3d() {
     var b = document.body; if (VISTA || !b) return false;
-    var d = b.getAttribute('data-c3d'); return d ? d === '3d' : /^CIB1-/.test(b.getAttribute('data-codigo') || '');
+    return b.getAttribute('data-c3d') === '3d';
   }
 
   function lim(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -407,7 +407,7 @@
     s.alinea();
     /* el laboratorio volvió a dibujar la figura (otro SVG en el mismo lugar): conserva el modo que se eligió */
     /* G38: <svg data-c3d-modo="3d"> abre en 3D aunque la página sea 2D, salvo que se haya elegido 2D (botón, memoria o ?vista=2d) */
-    var pide3d = ((svg.getAttribute && svg.getAttribute('data-c3d-modo') === '3d') || document.body.getAttribute('data-c3d') === 'abre') && VISTA !== '2d' && !(slot && slot.__c3dModo === '2d') && !(s.clave && memo[s.clave] === '2d');
+    var pide3d = ((svg.getAttribute && svg.getAttribute('data-c3d-modo') === '3d')) && VISTA !== '2d' && !(slot && slot.__c3dModo === '2d') && !(s.clave && memo[s.clave] === '2d');
     if (s.solo || AUTO || pide3d || (slot && slot.__c3dModo === '3d') || (s.clave && memo[s.clave] === '3d')) setTimeout(function () { s.modo('3d'); }, 30);
   }
   var V = Vista.prototype;

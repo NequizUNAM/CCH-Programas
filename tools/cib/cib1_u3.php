@@ -448,8 +448,8 @@ return [
   'cuerpo' => function () use ($C1, $tut) {
     $a = '<div class="setdef">' . tex('\\text{expresión lógica} \\;\\longrightarrow\\; \\text{verdadero (true) o falso (false)}', true) . '</div>' .
       st('Conceptos y descripciones formales') . tarjetas([
-        tarjeta('def', 'Operadores relacionales', '<p>Comparan dos valores y producen un valor <b>lógico</b> (booleano).</p>' . tabla(['Matemáticas', 'PSeInt', 'Java', 'Significado'], [[tex('='), '<code>=</code>', '<code>==</code>', 'igual a'], [tex('\\ne'), '<code>&lt;&gt;</code>', '<code>!=</code>', 'distinto de'], [tex('<'), '<code>&lt;</code>', '<code>&lt;</code>', 'menor que'], [tex('>'), '<code>&gt;</code>', '<code>&gt;</code>', 'mayor que'], [tex('\\le'), '<code>&lt;=</code>', '<code>&lt;=</code>', 'menor o igual'], [tex('\\ge'), '<code>&gt;=</code>', '<code>&gt;=</code>', 'mayor o igual']]), $tut('java/nutsandbolts/op2.html', 'Equality, Relational, and Conditional Operators')),
-        tarjeta('def', 'Operadores lógicos', '<p>Combinan valores lógicos; son las operaciones del álgebra de Boole de la Unidad 2.</p>' . tabla(['Boole', 'PSeInt', 'Java', 'Es verdadero cuando…'], [[tex('\\overline{p}'), '<code>NO p</code>', '<code>!p</code>', 'p es falso'], [tex('p\\cdot q'), '<code>p Y q</code>', '<code>p &amp;&amp; q</code>', 'ambos son verdaderos'], [tex('p+q'), '<code>p O q</code>', '<code>p || q</code>', 'al menos uno es verdadero']]) . '<p class="mb-0 mt-2">En Java, <code>&amp;&amp;</code> y <code>||</code> son de <b>cortocircuito</b>: si el lado izquierdo ya decide el resultado, el derecho no se evalúa.</p>', $tut('java/nutsandbolts/op2.html', 'Equality, Relational, and Conditional Operators')),
+        tarjeta('def', 'Operadores relacionales', '<p>Comparan dos valores y producen un valor <b>lógico</b> (booleano).</p>' . tabla(['Matemáticas', 'PSeInt y Excel', 'Java', 'Significado'], [[tex('='), '<code>=</code>', '<code>==</code>', 'igual a'], [tex('\\ne'), '<code>&lt;&gt;</code>', '<code>!=</code>', 'distinto de'], [tex('<'), '<code>&lt;</code>', '<code>&lt;</code>', 'menor que'], [tex('>'), '<code>&gt;</code>', '<code>&gt;</code>', 'mayor que'], [tex('\\le'), '<code>&lt;=</code>', '<code>&lt;=</code>', 'menor o igual'], [tex('\\ge'), '<code>&gt;=</code>', '<code>&gt;=</code>', 'mayor o igual']]), $tut('java/nutsandbolts/op2.html', 'Equality, Relational, and Conditional Operators')),
+        tarjeta('def', 'Operadores lógicos', '<p>Combinan valores lógicos; son las operaciones del álgebra de Boole de la Unidad 2.</p>' . tabla(['Boole', 'PSeInt', 'Java', 'Excel', 'Es verdadero cuando…'], [['<b class="op-not">NOT</b> ' . tex('\\overline{p}'), '<code>NO p</code>', '<code>!p</code>', '<code>NO(p)</code>', 'p es falso'], ['<b class="op-and">AND</b> ' . tex('p\\cdot q'), '<code>p Y q</code>', '<code>p &amp;&amp; q</code>', '<code>Y(p, q)</code>', 'ambos son verdaderos'], ['<b class="op-or">OR</b> ' . tex('p+q'), '<code>p O q</code>', '<code>p || q</code>', '<code>O(p, q)</code>', 'al menos uno es verdadero']]) . '<p class="mb-0 mt-2">En Java, <code>&amp;&amp;</code> y <code>||</code> son de <b>cortocircuito</b>: si el lado izquierdo ya decide el resultado, el derecho no se evalúa.</p>', $tut('java/nutsandbolts/op2.html', 'Equality, Relational, and Conditional Operators')),
       ]) .
       st('Jerarquía (precedencia) en Java') .
       tabla(['Prioridad', 'Operadores', 'Asociatividad'], [['1 (mayor)', '<code>( )</code> agrupación', '—'], ['2', '<code>!</code> &nbsp; <code>-</code> (unario)', 'derecha a izquierda'], ['3', '<code>*</code> &nbsp; <code>/</code> &nbsp; <code>%</code>', 'izquierda a derecha'], ['4', '<code>+</code> &nbsp; <code>-</code>', 'izquierda a derecha'], ['5', '<code>&lt;</code> <code>&gt;</code> <code>&lt;=</code> <code>&gt;=</code>', 'izquierda a derecha'], ['6', '<code>==</code> &nbsp; <code>!=</code>', 'izquierda a derecha'], ['7', '<code>&amp;&amp;</code>', 'izquierda a derecha'], ['8 (menor)', '<code>||</code>', 'izquierda a derecha']]) .
@@ -459,101 +459,14 @@ return [
         '<div class="ev-linea" aria-live="polite"></div><figure class="mx-figura">' . svg('Árbol de la expresión en orden de evaluación', '0 0 640 300', 'mx-fig ev-arbol') . '</figure>', '', '',
         [['¿Puede votar?', ['e' => 'edad >= 18 && credencial', 'vars' => 'edad=17, credencial=true']], ['Adolescente', ['e' => 'edad >= 13 && edad <= 19', 'vars' => 'edad=15']], ['Con NO', ['e' => '!(x > 5) || y == 3', 'vars' => 'x=8, y=3']], ['Cortocircuito', ['e' => 'n != 0 && 10 / n > 2', 'vars' => 'n=0']]], 'Evaluar') .
       actividad('act-cond', '<p>Escribe en Java la condición que se pide. Se prueba con varios valores y se compara con la respuesta correcta.</p><div id="cond-reto"></div><form class="lab-form" id="cond-form" novalidate><label for="cond-in">Tu expresión<input id="cond-in" autocomplete="off" spellcheck="false" class="mx-ancho" style="--w:28ch"></label><button type="submit" class="btn-lab">Probar</button><button type="button" class="btn-lab btn-lab--sec" id="cond-otro">Otro reto</button></form><p class="lab-msg" id="cond-msg" role="alert"></p><div id="cond-tabla"></div>');
-    $excel = leccion('excel', 'Ejercicio en Excel', '#1D6F42', '▦', '<p><b>Problema.</b> Un profesor registra en Excel la calificación final, el porcentaje de asistencia y si cada alumno entregó el proyecto. Con <b>operadores relacionales</b> (<code>&gt;=</code>, <code>&lt;</code>, <code>=</code>, <code>&lt;&gt;</code>) y las funciones <b>lógicas</b> <code>Y</code>, <code>O</code>, <code>NO</code> y <code>SI</code>, calcula para cada alumno:</p>' . lista(['<b>E · ¿Aprueba?</b> Verdadero si la calificación es al menos 6 <b>y</b> la asistencia es al menos 80 %.', '<b>F · ¿Tiene extraordinario?</b> Verdadero si <b>no</b> aprueba <b>y</b> su asistencia es al menos 50 %.', '<b>G · ¿Mención?</b> Verdadero si la calificación es al menos 9, <b>o</b> si es al menos 8.5 <b>y</b> entregó el proyecto.', '<b>H · Estado:</b> «Aprobado», «Extraordinario» o «Recursa».']) . '<p class="mb-1">Captura estos datos a partir de la celda A1 (la fila 1 lleva los encabezados):</p>' . tabla(['Fila', 'A · Alumno', 'B · Calificación', 'C · Asistencia (%)', 'D · Proyecto'], array (
-  0 => 
-  array (
-    0 => '<b>2</b>',
-    1 => 'Ana',
-    2 => '9.2',
-    3 => 95,
-    4 => 'SI',
-  ),
-  1 => 
-  array (
-    0 => '<b>3</b>',
-    1 => 'Luis',
-    2 => '5.5',
-    3 => 90,
-    4 => 'SI',
-  ),
-  2 => 
-  array (
-    0 => '<b>4</b>',
-    1 => 'Sofía',
-    2 => '8.7',
-    3 => 85,
-    4 => 'SI',
-  ),
-  3 => 
-  array (
-    0 => '<b>5</b>',
-    1 => 'Iván',
-    2 => '7.0',
-    3 => 40,
-    4 => 'NO',
-  ),
-  4 => 
-  array (
-    0 => '<b>6</b>',
-    1 => 'Mar',
-    2 => '8.6',
-    3 => 82,
-    4 => 'NO',
-  ),
-)) . actividad('excel-pasos', '<ol class="mb-0"><li>Escribe en E1 a H1 los encabezados: <code>Aprueba</code>, <code>Extraordinario</code>, <code>Mención</code>, <code>Estado</code>.</li><li>En <b>E2</b> escribe <code>=Y(B2&gt;=6, C2&gt;=80)</code>. <code>Y</code> devuelve VERDADERO solo si las dos comparaciones son verdaderas.</li><li>En <b>F2</b> escribe <code>=Y(NO(E2), C2&gt;=50)</code>. <code>NO</code> invierte el valor de E2.</li><li>En <b>G2</b> escribe <code>=O(B2&gt;=9, Y(B2&gt;=8.5, D2="SI"))</code>. <code>O</code> devuelve VERDADERO si al menos una condición lo es; el texto se compara entre comillas.</li><li>En <b>H2</b> escribe <code>=SI(E2, "Aprobado", SI(F2, "Extraordinario", "Recursa"))</code>: un <code>SI</code> anidado elige entre tres textos.</li><li>Selecciona E2:H2 y arrastra el controlador de relleno (el cuadrito de la esquina) hasta la fila 6: Excel ajusta las referencias (B3, C3…).</li><li>Opcional: <i>Inicio → Formato condicional → Resaltar reglas de celdas → Es igual a…</i> «Recursa» en rojo.</li></ol><p class="mx-nota mb-0">Si tu Excel usa coma decimal (configuración de España), separa los argumentos con punto y coma: <code>=Y(B2&gt;=6; C2&gt;=80)</code>. En inglés las funciones se llaman AND, OR, NOT e IF.</p>', 'Ejercicio: Inténtalo tú mismo · pasos en Excel') . actividad('excel-sol', '<p>Resultados que debe mostrar tu hoja:</p>' . tabla(['Fila', 'Alumno', 'E · Aprueba', 'F · Extraordinario', 'G · Mención', 'H · Estado'], array (
-  0 => 
-  array (
-    0 => '<b>2</b>',
-    1 => 'Ana',
-    2 => 'VERDADERO',
-    3 => 'FALSO',
-    4 => 'VERDADERO',
-    5 => '<b>Aprobado</b>',
-  ),
-  1 => 
-  array (
-    0 => '<b>3</b>',
-    1 => 'Luis',
-    2 => 'FALSO',
-    3 => 'VERDADERO',
-    4 => 'FALSO',
-    5 => '<b>Extraordinario</b>',
-  ),
-  2 => 
-  array (
-    0 => '<b>4</b>',
-    1 => 'Sofía',
-    2 => 'VERDADERO',
-    3 => 'FALSO',
-    4 => 'VERDADERO',
-    5 => '<b>Aprobado</b>',
-  ),
-  3 => 
-  array (
-    0 => '<b>5</b>',
-    1 => 'Iván',
-    2 => 'FALSO',
-    3 => 'FALSO',
-    4 => 'FALSO',
-    5 => '<b>Recursa</b>',
-  ),
-  4 => 
-  array (
-    0 => '<b>6</b>',
-    1 => 'Mar',
-    2 => 'VERDADERO',
-    3 => 'FALSO',
-    4 => 'FALSO',
-    5 => '<b>Aprobado</b>',
-  ),
-)) . '<p class="mb-1"><b>Por qué:</b> Sofía tiene 8.7 (menos de 9) pero entregó el proyecto, así que la segunda parte del <code>O</code> es verdadera. Iván tiene 7, pero con 40 % de asistencia no aprueba y tampoco alcanza el 50 % para el extraordinario. Mar tiene 8.6 sin proyecto: no obtiene mención.</p>' . tabla(['Excel', 'PSeInt', 'Java'], [['<code>Y(p, q)</code>', '<code>p Y q</code>', '<code>p &amp;&amp; q</code>'], ['<code>O(p, q)</code>', '<code>p O q</code>', '<code>p || q</code>'], ['<code>NO(p)</code>', '<code>NO p</code>', '<code>!p</code>'], ['<code>&lt;&gt;</code>', '<code>&lt;&gt;</code>', '<code>!=</code>'], ['<code>=</code> (comparar)', '<code>=</code>', '<code>==</code>']]), 'Ver la solución'), null, 'Ejercicio propuesto: operadores relacionales y lógicos en Excel', 'Relacionales · Y · O · NO · SI');
     return leccion('a7', 'Operadores', $C1, '7', $a, 7, null, 'Relacionales · lógicos · jerarquía · evaluación') .
-      ejercicios() . $excel . fuentes([F('prog'), $tut('java/nutsandbolts/operators.html', 'Operators'), 'Microsoft. ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-y-5f19b2e8-e1df-4408-897a-ce285a19e9d9', '«Función Y»') . ', ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-o-7d17ad14-8700-4281-b308-00b131e22af0', '«Función O»') . ', ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-no-9cfc6011-a054-40c7-a140-cd4ba2d87d77', '«Función NO»') . ' y ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-si-69aed7c9-4e8a-4755-a9bc-aa8bbff73be2', '«Función SI»') . ', Soporte técnico de Microsoft.', $tut('java/nutsandbolts/op2.html', 'Equality, Relational, and Conditional Operators'), F('jls'), F('pseint')]);
+      ejercicios() . fuentes([F('prog'), $tut('java/nutsandbolts/operators.html', 'Operators'), $tut('java/nutsandbolts/op2.html', 'Equality, Relational, and Conditional Operators'), F('jls'), F('pseint')]);
   },
 ],
 
 /* ===================== 3.5 ===================== */
 'CIB1-U3-T05' => [
+  'css' => ['cafe-excel.css'], 'js' => ['java-eval.js', 'cib1-u3.js', 'cafe-excel.js'],
   'sub' => 'Si … Entonces … SiNo … FinSi', 'sub_aria' => 'Si, entonces, si no, fin si',
   'cuerpo' => function () use ($C5, $psImc, $psHnc, $flujoFig, $fOMS, $fHNC, $fISO) {
     $a = st('Conceptos y descripciones formales') . tarjetas([
@@ -563,6 +476,8 @@ return [
         tarjeta('def', 'Condicional múltiple', '<p>Cuando la variable toma valores <b>atómicos</b> (un dígito, una opción de menú, una tecla), se elige el caso que coincide; <code>De Otro Modo</code> atiende los demás.</p><pre class="mini-pre">Segun opcion Hacer\n\t1: Escribir "Alta"\n\t2: Escribir "Baja"\n\tDe Otro Modo:\n\t\tEscribir "Inválida"\nFinSegun</pre>'),
       ]) .
       '<p>En el diagrama de flujo, la decisión es el <b>rombo</b> con dos salidas (Sí / No); en pseudocódigo, <code>Si … Entonces … SiNo … FinSi</code>.</p>' .
+      st('La misma decisión en Excel') .
+      '<div class="xl" id="xl-mini"><p>En Excel, «Si… Entonces… SiNo…» se escribe con una función: <code><b class="op-si">SI</b>(condición, si es verdadera, si es falsa)</code>. Las condiciones se unen con <b class="op-and">Y</b> (conjunción) o con <b class="op-or">O</b> (disyunción), y <b class="op-not">NO</b> invierte una.</p><p>Cambia los datos y compara: ¿cuándo dan resultados distintos?</p><div class="xl-in"><label>A2 · Calificación<input name="cal" type="number" min="0" max="10" step="0.1" value="7"></label><label>B2 · Asistencia (%)<input name="asi" type="number" min="0" max="100" value="70"></label></div><div class="xl-sal" aria-live="polite"></div><p class="mt-3 mb-0"><button type="button" class="btn-lab btn-lab--sec" data-gl-abre="conectivos">AND, OR y NOT en el glosario</button> El ejercicio final está en la <a href="u3-11-sentencias-condicionales-en-java.html#excel">3.11</a>.</p></div>' .
       st('Condicional anidada: índice de masa corporal') .
       '<p>El IMC es ' . tex('\\text{IMC}=\\dfrac{\\text{peso (kg)}}{\\text{estatura}^2\\ (\\text{m}^2)}') . '. Para personas adultas, la OMS considera sobrepeso un IMC ≥ 25 y obesidad un IMC ≥ 30; el intervalo 18.5 a 24.9 se considera normal y menos de 18.5, bajo peso. Es un indicador de población, no un diagnóstico individual.</p>' .
       codigo(3, 'IMC.psc (condicionales anidadas)', $psImc, "Peso (kg):\n> 70\nEstatura (m):\n> 1.75\nPeso normal", 'pseudo') .
@@ -753,14 +668,15 @@ return [
 
 /* ===================== 3.11 ===================== */
 'CIB1-U3-T11' => [
+  'css' => ['cafe-excel.css'], 'js' => ['java-eval.js', 'cib1-u3.js', 'cafe-excel.js'],
   'sub' => 'if · if-else · if-else-if · switch', 'sub_aria' => 'if, if else, if else if, switch',
   'cuerpo' => function () use ($C1, $jPar, $jImc, $jSwitch, $tut, $fOMS, $fHNC) {
     $a = st('Conceptos y descripciones formales') .
-      tabla(['Pseudocódigo (PSeInt)', 'Java', 'Uso'], [
-        ['<code>Si c Entonces … FinSi</code>', '<code>if (c) { … }</code>', 'simple'],
-        ['<code>Si c Entonces … SiNo … FinSi</code>', '<code>if (c) { … } else { … }</code>', 'doble'],
-        ['<code>Si … SiNo Si … FinSi FinSi</code>', '<code>if (c1) { … } else if (c2) { … } else { … }</code>', 'anidada / rangos'],
-        ['<code>Segun x Hacer … FinSegun</code>', '<code>switch (x) { case v: … break; default: … }</code>', 'múltiple (valores atómicos)'],
+      tabla(['Pseudocódigo (PSeInt)', 'Java', 'Excel', 'Uso'], [
+        ['<code>Si c Entonces … FinSi</code>', '<code>if (c) { … }</code>', '<code>=SI(c, a, "")</code>', 'simple'],
+        ['<code>Si c Entonces … SiNo … FinSi</code>', '<code>if (c) { … } else { … }</code>', '<code>=SI(c, a, b)</code>', 'doble'],
+        ['<code>Si … SiNo Si … FinSi FinSi</code>', '<code>if (c1) { … } else if (c2) { … } else { … }</code>', '<code>=SI(c1, a, SI(c2, b, d))</code>', 'anidada / rangos'],
+        ['<code>Segun x Hacer … FinSegun</code>', '<code>switch (x) { case v: … break; default: … }</code>', '—', 'múltiple (valores atómicos)'],
       ]) .
       tarjetas([
         tarjeta('def', 'Sentencias y bloques', '<p>Una <b>sentencia simple</b> termina en <code>;</code>. Un <b>bloque</b> <code>{ … }</code> agrupa varias sentencias y cuenta como una sola. La condición del <code>if</code> va entre paréntesis y debe ser <code>boolean</code>.</p>', $tut('java/nutsandbolts/if.html', 'The if-then and if-then-else Statements')),
@@ -774,8 +690,98 @@ return [
         codigo(3, 'Imc.java (prueba de escritorio)', $jImc), [['70 y 1.75', ['peso' => '70', 'est' => '1.75']], ['50 y 1.70', ['peso' => '50', 'est' => '1.70']], ['85 y 1.68', ['peso' => '85', 'est' => '1.68']], ['98 y 1.65', ['peso' => '98', 'est' => '1.65']]]) .
       codigo(3, 'NoCircula.java (switch)', $jSwitch, "Último dígito de la placa: 8\nMartes · engomado rosa") .
       actividad('act-break', '<p>Escribe un dígito y activa o desactiva los <code>break</code> del programa <code>NoCircula</code> para ver el efecto «cascada».</p><form class="lab-form" id="brk-form" novalidate>' . campo('d', 'Dígito', '5', 'number', ['fid' => 'brk-d', 'min' => '0', 'max' => '9', 'ancho' => '6ch']) . '<label class="mx-check"><input type="checkbox" id="brk-sin"> Quitar todos los <code>break</code></label><button type="submit" class="btn-lab">Ejecutar</button></form><pre class="traza-consola" id="brk-out" aria-live="polite"></pre>');
+    $cafe = '<p>Antes de escribir una fórmula conviene ver el camino. Toca una pregunta del diagrama, o su celda en la hoja, para cambiar entre Sí y No.</p><div class="xl" id="cafe"><div class="xl-dos"><figure class="m-0">' . svg('Diagrama de flujo: quieres café, tienes azúcar, tienes taza, tienes cuchara', '0 0 460 660', 'mx-fig', ' id="cafe-flujo"') . '</figure>' .
+      '<div><div class="xl-pasos" role="group" aria-label="Pasos en Excel"></div><h4 class="xl-tit" aria-live="polite"></h4><p class="xl-exp"></p><div class="xl-barra"></div><table class="xl-hoja"></table><div class="xl-sal" aria-live="polite"></div><div class="xl-ir"><button type="button" data-ir="-1">Anterior</button><button type="button" data-ir="1">Siguiente</button></div></div></div></div>';
+    $excel = leccion('excel', 'Ejercicio en Excel', '#1D6F42', '▦', st('Primero: ¿ya puedo preparar un café?') . $cafe . st('Después: las calificaciones de un grupo') . '<p><b>Problema.</b> Un profesor registra en Excel la calificación final, el porcentaje de asistencia y si cada alumno entregó el proyecto. Con <b>operadores relacionales</b> (<code>&gt;=</code>, <code>&lt;</code>, <code>=</code>, <code>&lt;&gt;</code>) y las funciones <b>lógicas</b> <code>Y</code>, <code>O</code>, <code>NO</code> y <code>SI</code>, calcula para cada alumno:</p>' . lista(['<b>E · ¿Aprueba?</b> Verdadero si la calificación es al menos 6 <b>y</b> la asistencia es al menos 80 %.', '<b>F · ¿Tiene extraordinario?</b> Verdadero si <b>no</b> aprueba <b>y</b> su asistencia es al menos 50 %.', '<b>G · ¿Mención?</b> Verdadero si la calificación es al menos 9, <b>o</b> si es al menos 8.5 <b>y</b> entregó el proyecto.', '<b>H · Estado:</b> «Aprobado», «Extraordinario» o «Recursa».']) . '<p class="mb-1">Captura estos datos a partir de la celda A1 (la fila 1 lleva los encabezados):</p>' . tabla(['Fila', 'A · Alumno', 'B · Calificación', 'C · Asistencia (%)', 'D · Proyecto'], array (
+  0 => 
+  array (
+    0 => '<b>2</b>',
+    1 => 'Ana',
+    2 => '9.2',
+    3 => 95,
+    4 => 'SI',
+  ),
+  1 => 
+  array (
+    0 => '<b>3</b>',
+    1 => 'Luis',
+    2 => '5.5',
+    3 => 90,
+    4 => 'SI',
+  ),
+  2 => 
+  array (
+    0 => '<b>4</b>',
+    1 => 'Sofía',
+    2 => '8.7',
+    3 => 85,
+    4 => 'SI',
+  ),
+  3 => 
+  array (
+    0 => '<b>5</b>',
+    1 => 'Iván',
+    2 => '7.0',
+    3 => 40,
+    4 => 'NO',
+  ),
+  4 => 
+  array (
+    0 => '<b>6</b>',
+    1 => 'Mar',
+    2 => '8.6',
+    3 => 82,
+    4 => 'NO',
+  ),
+)) . actividad('excel-pasos', '<ol class="mb-0"><li>Escribe en E1 a H1 los encabezados: <code>Aprueba</code>, <code>Extraordinario</code>, <code>Mención</code>, <code>Estado</code>.</li><li>En <b>E2</b> escribe <code>=Y(B2&gt;=6, C2&gt;=80)</code>. <code>Y</code> devuelve VERDADERO solo si las dos comparaciones son verdaderas.</li><li>En <b>F2</b> escribe <code>=Y(NO(E2), C2&gt;=50)</code>. <code>NO</code> invierte el valor de E2.</li><li>En <b>G2</b> escribe <code>=O(B2&gt;=9, Y(B2&gt;=8.5, D2="SI"))</code>. <code>O</code> devuelve VERDADERO si al menos una condición lo es; el texto se compara entre comillas.</li><li>En <b>H2</b> escribe <code>=SI(E2, "Aprobado", SI(F2, "Extraordinario", "Recursa"))</code>: un <code>SI</code> anidado elige entre tres textos.</li><li>Selecciona E2:H2 y arrastra el controlador de relleno (el cuadrito de la esquina) hasta la fila 6: Excel ajusta las referencias (B3, C3…).</li><li>Opcional: <i>Inicio → Formato condicional → Resaltar reglas de celdas → Es igual a…</i> «Recursa» en rojo.</li></ol><p class="mx-nota mb-0">Si tu Excel usa coma decimal (configuración de España), separa los argumentos con punto y coma: <code>=Y(B2&gt;=6; C2&gt;=80)</code>. En inglés las funciones se llaman AND, OR, NOT e IF.</p>', 'Ejercicio: Inténtalo tú mismo · pasos en Excel') . actividad('excel-sol', '<p>Resultados que debe mostrar tu hoja:</p>' . tabla(['Fila', 'Alumno', 'E · Aprueba', 'F · Extraordinario', 'G · Mención', 'H · Estado'], array (
+  0 => 
+  array (
+    0 => '<b>2</b>',
+    1 => 'Ana',
+    2 => 'VERDADERO',
+    3 => 'FALSO',
+    4 => 'VERDADERO',
+    5 => '<b>Aprobado</b>',
+  ),
+  1 => 
+  array (
+    0 => '<b>3</b>',
+    1 => 'Luis',
+    2 => 'FALSO',
+    3 => 'VERDADERO',
+    4 => 'FALSO',
+    5 => '<b>Extraordinario</b>',
+  ),
+  2 => 
+  array (
+    0 => '<b>4</b>',
+    1 => 'Sofía',
+    2 => 'VERDADERO',
+    3 => 'FALSO',
+    4 => 'VERDADERO',
+    5 => '<b>Aprobado</b>',
+  ),
+  3 => 
+  array (
+    0 => '<b>5</b>',
+    1 => 'Iván',
+    2 => 'FALSO',
+    3 => 'FALSO',
+    4 => 'FALSO',
+    5 => '<b>Recursa</b>',
+  ),
+  4 => 
+  array (
+    0 => '<b>6</b>',
+    1 => 'Mar',
+    2 => 'VERDADERO',
+    3 => 'FALSO',
+    4 => 'FALSO',
+    5 => '<b>Aprobado</b>',
+  ),
+)) . '<p class="mb-1"><b>Por qué:</b> Sofía tiene 8.7 (menos de 9) pero entregó el proyecto, así que la segunda parte del <code>O</code> es verdadera. Iván tiene 7, pero con 40 % de asistencia no aprueba y tampoco alcanza el 50 % para el extraordinario. Mar tiene 8.6 sin proyecto: no obtiene mención.</p>', 'Ver la solución'), null, 'Ejercicio final en Excel: SI, Y, O y NO', 'Del diagrama de flujo a la fórmula');
     return leccion('a16', 'if / switch', $C1, '16', $a, 16, null, 'if · if-else · if-else-if · switch · bloques · sentencia nula') .
-      ejercicios() . fuentes([F('prog'), $tut('java/nutsandbolts/if.html', 'The if-then and if-then-else Statements'), $tut('java/nutsandbolts/switch.html', 'The switch Statement'), F('jls'), $fOMS, $fHNC]);
+      ejercicios() . $excel . fuentes([F('prog'), 'Microsoft. ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-y-5f19b2e8-e1df-4408-897a-ce285a19e9d9', '«Función Y»') . ', ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-o-7d17ad14-8700-4281-b308-00b131e22af0', '«Función O»') . ', ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-no-9cfc6011-a054-40c7-a140-cd4ba2d87d77', '«Función NO»') . ' y ' . enlace('https://support.microsoft.com/es-es/office/funci%C3%B3n-si-69aed7c9-4e8a-4755-a9bc-aa8bbff73be2', '«Función SI»') . ', Soporte técnico de Microsoft.', $tut('java/nutsandbolts/if.html', 'The if-then and if-then-else Statements'), $tut('java/nutsandbolts/switch.html', 'The switch Statement'), F('jls'), $fOMS, $fHNC]);
   },
 ],
 

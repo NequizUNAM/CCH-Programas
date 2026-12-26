@@ -1,0 +1,22 @@
+/* Excel: SI, Y, O, NO y ejercicio del café (G47, G48) · js/labs/cafe-excel.js. Texto a 20 px o más. */
+.xl{font-size:1.25rem;line-height:1.45;color:#1E293B;background:#fff;border:1px solid #E1E6EE;border-radius:18px;padding:1.2rem;margin:0 0 1.5rem;min-width:0}
+.xl code{font:600 1.25rem Consolas,"Courier New",monospace;color:#1E293B;background:none;padding:0;overflow-wrap:anywhere;white-space:normal}
+.xl code b{font-weight:800}
+.xl-in{display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:.8rem}.xl-in label{font-weight:600}.xl-in input{display:block;width:9rem;min-height:48px;padding:.3rem .7rem;font-size:1.25rem;border:1.5px solid #8292A8;border-radius:8px}
+.xl-err{color:#C62828;font-weight:600}
+.xl-f{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:space-between;padding:.6rem .9rem;margin-top:.5rem;border-left:5px solid var(--op);background:var(--ops)}.xl-f>b{color:var(--op)}
+.xl-dos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:1.5rem;align-items:start}.xl-dos>*{min-width:0}
+.cafe-t{font:600 20px "Segoe UI",Roboto,Arial,sans-serif;fill:#1E293B}.cafe-si{fill:#2F855A;font-weight:800}.cafe-no{fill:#C0392B;font-weight:800}
+#cafe-flujo{display:block;width:100%;max-width:500px;height:auto;margin:0 auto}.cafe-d{cursor:pointer}.cafe-d:focus{outline:none}.cafe-d:focus-visible{outline:3px solid #e8590c;outline-offset:3px}
+.xl-pasos{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}.xl-pasos button{min-width:48px;min-height:48px;border:2px solid var(--unam-azul);border-radius:50%;background:#fff;color:var(--unam-azul);font-weight:700;font-size:1.25rem}
+.xl-pasos button[aria-current]{background:var(--unam-azul);color:#fff}
+.xl-tit{font-size:1.35rem;font-weight:700;margin:0 0 .3rem}
+.xl-barra{display:flex;align-items:baseline;gap:.8rem;border:1px solid #CBD5E1;border-radius:8px;padding:.6rem .8rem;margin-bottom:.6rem;background:#fff}.xl-ref{font-weight:700;color:#475569}
+.xl-hoja{width:100%;border-collapse:collapse;margin-bottom:.8rem}.xl-hoja th,.xl-hoja td{border:1px solid #CBD5E1;padding:.35rem .6rem;text-align:left}.xl-hoja th,.xl-hoja thead td{background:#F1F5F9;color:#475569;text-align:center;width:2.6rem}.xl-hoja thead th{width:auto}
+.xl-vf{width:100%;min-height:46px;border:1.5px solid #94A3B8;border-radius:8px;background:#fff;color:#475569;font-weight:700;font-size:1.25rem}.xl-vf.si{border-color:#2F855A;background:#E6F6EC;color:#1F6B45}
+.xl-res td:last-child{background:var(--op-si-soft);color:var(--op-si)}
+.xl-par{display:flex;flex-wrap:wrap;gap:.6rem}.xl-par span{flex:1 1 12rem;padding:.4rem .8rem;border-left:5px solid var(--op);background:var(--ops);color:var(--op);font-weight:600}
+.xl-ir{display:flex;gap:.6rem;margin-top:1rem}.xl-ir button{min-height:48px;padding:.3rem 1.1rem;border:2px solid var(--unam-azul);border-radius:10px;background:var(--unam-azul);color:#fff;font-size:1.25rem;font-weight:600}.xl-ir button:disabled{background:#fff;color:#64748B;border-color:#CBD5E1}
+.xl button:focus-visible,.xl input:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+@media (max-width:991px){.xl-dos{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:575px){.xl{padding:.9rem .7rem}.xl-vf{font-size:1.25rem;padding:.2rem}.xl-hoja th,.xl-hoja td{padding:.3rem .4rem}.xl-hoja th{width:2rem}}

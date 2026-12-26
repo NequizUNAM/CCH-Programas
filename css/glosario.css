@@ -1,0 +1,36 @@
+/* Glosario común, callout «y / o» y tabla de conectivos (G44 a G46) · js/views/glosario.js */
+.gl,.pareja{font-size:1.25rem;line-height:1.45;color:#1E293B}
+#glosario .modal-content{background:#fff}#glosario-t{font-size:1.5rem;font-weight:700;margin:0}
+.gl-c{border:1px solid #E1E6EE;border-radius:14px;margin-bottom:.8rem;background:#fff}
+.gl-c>summary{padding:.8rem 1.1rem;font-weight:700;cursor:pointer;min-height:48px}
+.gl-c>summary:focus-visible{outline:3px solid #e8590c;outline-offset:2px;border-radius:14px}
+.gl-cu{padding:0 1.1rem 1.1rem}
+.gl-t{width:100%;table-layout:fixed;border-collapse:collapse;margin:0 0 1rem}
+.gl-t th,.gl-t td{border:1px solid #E1E6EE;padding:.6rem .7rem;vertical-align:top;text-align:left}
+.gl-t thead th{background:#F1F5F9;color:#1E293B}.gl-t thead th:first-child,.gl-t tbody th{width:17%}
+.gl-t [class*="op-"]{color:var(--op)}
+.gl-ops{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.8rem}
+.gl-ops button,.gl-anima{min-height:48px;padding:.35rem 1rem;border:2px solid var(--op,var(--unam-azul));border-radius:10px;background:#fff;color:var(--op,var(--unam-azul));font-size:1.25rem;font-weight:600}
+.gl-ops button[aria-pressed="true"]{background:var(--op);color:#fff}
+.gl-anima:hover{background:var(--unam-azul);color:#fff}.gl-ops button:focus-visible,.gl-anima:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.gl-casos{list-style:none;margin:0 0 .9rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:.6rem}
+.gl-casos--8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gl-casos li{border:1px solid #CBD5E1;border-radius:10px;padding:.5rem .6rem;text-align:center;color:#475569}
+.gl-casos li span,.gl-casos li b{display:block}.gl-casos li.si{border-color:var(--op);background:var(--ops);color:var(--op)}
+.gl-3d{margin-bottom:.8rem;border:1px solid #E1E6EE;border-radius:14px;overflow:hidden}.gl-3d canvas{display:block;width:100%}
+.gl-dt{margin:1rem 0 .2rem}.gl-donde{margin:0;padding-left:1.3rem}
+.pareja{margin:1rem 0;padding:1rem 1.2rem;background:#fff;border:1px solid #E1E6EE;border-left:6px solid var(--unam-azul);border-radius:10px}
+.pareja__t{font-weight:700;margin:0 0 .6rem}
+.pareja__in{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:.8rem}.pareja__in label{flex:1 1 12rem;max-width:18rem;font-weight:600}
+.pareja__in input{display:block;width:100%;min-height:48px;padding:.3rem .7rem;border:1.5px solid #8292A8;border-radius:8px;font-size:1.25rem;color:#1E293B;background:#fff}
+.pareja__l{margin:.5rem 0 0;padding:.5rem .8rem;border-left:5px solid var(--op);background:var(--ops);overflow-wrap:anywhere}.pareja__l b,.pareja__l span{color:var(--op);font-weight:700}
+.tabla-con{width:100%;border-collapse:separate;border-spacing:0 .4rem;font-size:1.25rem;margin:0 0 1rem}
+.tabla-con thead th{padding:.4rem .8rem;color:#1E293B;text-align:left}
+.tabla-con tbody th,.tabla-con tbody td{padding:.6rem .8rem;background:var(--ops);color:var(--op);font-weight:700}
+.tabla-con tbody th{background:var(--op);color:#fff;border-radius:8px 0 0 8px}.tabla-con tbody td:last-child{border-radius:0 8px 8px 0}
+@media (max-width:767px){
+  .gl-t,.gl-t tbody,.gl-t tr,.gl-t th,.gl-t td{display:block;width:auto!important}.gl-t thead{display:none}.gl-t tr{border:1px solid #E1E6EE;border-radius:10px;margin-bottom:.7rem;overflow:hidden}
+  .gl-t th,.gl-t td{border:0;border-top:1px solid #E1E6EE}.gl-t tbody th{border-top:0;background:#F8FAFC}.gl-t td::before{content:attr(data-m);display:block;font-weight:600;color:#475569}
+  .gl-cu{padding:0 .8rem .9rem}.gl-casos--8{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabla-con tbody th,.tabla-con tbody td,.tabla-con thead th{padding:.5rem .4rem;overflow-wrap:anywhere;hyphens:auto}.tabla-con{table-layout:fixed}
+}

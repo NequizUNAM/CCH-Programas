@@ -15,6 +15,7 @@
   <link href="../../css/est/probabilidad.css?v=b4891ded" rel="stylesheet">
   <link href="../../css/est/extras.css?v=35c792df" rel="stylesheet">
   <link href="../../css/c3d.css?v=cc4ff9a4" rel="stylesheet">
+  <link href="../../css/glosario.css?v=9ddb967f" rel="stylesheet">
 </head>
 <body class="est-aula" data-base="../../" data-codigo="EST1-U3-T03">
   <div id="site-header"></div>
@@ -101,9 +102,9 @@
       </section>
 
       <section class="sec" id="s5" data-g="v"><div class="sec-h"><span class="num">7</span><h2>Diagramas de Venn: conjunción y disyunción</h2><span class="lvtag lt2">Intermedio</span></div>
+        <table class="tabla-con"><thead><tr><th scope="col">Conectivo</th><th scope="col">Palabra</th><th scope="col">Lógica</th><th scope="col">Eventos</th></tr></thead><tbody><tr class="op-and"><th scope="row">AND</th><td>«y»</td><td>Conjunción</td><td>Intersección ∩</td></tr><tr class="op-or"><th scope="row">OR</th><td>«o»</td><td>Disyunción</td><td>Unión ∪</td></tr><tr class="op-not"><th scope="row">NOT</th><td>«no»</td><td>Negación</td><td>Complemento ′</td></tr></tbody></table>
+        <div data-pareja="est"></div>
         <div class="row g-4"><div class="col-lg-4"><div class="lesson"><h5>Dos eventos, cuatro zonas</h5>
-          <p><span class="badge-s" style="background:#7048e8">A ∩ B</span> <b>Conjunción</b> («A <b>y</b> B»): ocurren los dos a la vez.</p>
-          <p><span class="badge-s" style="background:#1c7ed6">A ∪ B</span> <b>Disyunción</b> («A <b>o</b> B»): ocurre al menos uno.</p>
           <p class="small mb-1">Pulsa los resultados para cambiarlos de zona (ninguno → solo A → solo B → ambos) o elige reglas para A y B. Luego selecciona la región y mira su probabilidad.</p>
           <div class="text-center">$P(A \cup B) = P(A) + P(B) - P(A \cap B)$</div></div></div>
         <div class="col-lg-8"><div class="demo"><ul class="nav nav-pills tabx mb-2" id="vn-tabs"><li class="nav-item"><button class="nav-link active" data-vm="el">Con los resultados de Ω</button></li><li class="nav-item"><button class="nav-link" data-vm="pr">Con porcentajes</button></li></ul>
@@ -183,5 +184,6 @@
   <script src="../../js/3d/c3d.js?v=dc6866ac"></script>
   <script src="../../js/3d/c3d-est1.js?v=c31c84e3"></script>
   <script src="../../js/3d/c3d-est.js?v=cdd94512"></script>
+  <script src="../../js/views/glosario.js?v=fc881880"></script>
 </body>
 </html>
