@@ -127,6 +127,7 @@ $fhtml
 HTML;
 file_put_contents("$R/materias/cib1/anexo-01-circuitos-electricos.html", a11y(nivelH($page)));
 echo "ok\n";
+require __DIR__ . "/protoboard.php";
 
 /* Accesibilidad (auditoría 2026-12-21): nombre accesible en las figuras SVG, símbolos decorativos ocultos
    (su nombre ya está en el texto de la tarjeta) y zonas del triángulo de Ohm operables con teclado. */
