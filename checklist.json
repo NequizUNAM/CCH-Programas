@@ -72,9 +72,9 @@
    "pendiente": 8
   },
   "verificaciones": {
-   "total": 140,
+   "total": 141,
    "en-progreso": 1,
-   "hecho": 134,
+   "hecho": 135,
    "pendiente": 5
   },
   "infografias": {
@@ -92,7 +92,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 104
+  "bitacora": 105
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -866,7 +866,7 @@
     "css/focos-binarios.css",
     "tools/cib/cib1_u2.php"
    ],
-   "notas": "Tomado de CCH-Docs. El panel con cards (decimal, binario, octal, hexadecimal) está completo solo en 2.1; en 2.2 y en el anexo A.2 (ASCII) se reutiliza la fila de focos. Quitado por repetido: panel oscuro de interruptores, ventana de bases, tabla «Las cuatro bases» y filas de bits estáticas de 2.2 y de ASCII. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Tomado de CCH-Docs. El panel con cards (decimal, binario, octal, hexadecimal) está completo solo en 2.1; en 2.2 y en el anexo A.2 (ASCII) se reutiliza la fila de focos. Quitado por repetido: panel oscuro de interruptores, ventana de bases, tabla «Las cuatro bases» y filas de bits estáticas de 2.2 y de ASCII. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G43",
@@ -878,7 +878,7 @@
     "css/main.css",
     "js/labs/motor-cib.js"
    ],
-   "notas": "Binario azul, octal verde, decimal morado, hexadecimal naranja; AND #0E7490, OR #A8327A, NOT #C0392B, XOR #8A5A00, SI #3730A3. En focos, cards, glosario, tablas, Excel, compuertas y protoboard; en Estadística I 3.3, la intersección lleva el color de AND y la unión el de OR. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Binario azul, octal verde, decimal morado, hexadecimal naranja; AND #0E7490, OR #A8327A, NOT #C0392B, XOR #8A5A00, SI #3730A3. En focos, cards, glosario, tablas, Excel, compuertas y protoboard; en Estadística I 3.3, la intersección lleva el color de AND y la unión el de OR. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G44",
@@ -891,7 +891,7 @@
     "css/glosario.css",
     "tools/glosario.php"
    ],
-   "notas": "Modal «Glosario» con botón en la barra. AND, OR y NOT: Filosofía I 2.3; Estadística I 3.1, 3.2, 3.3, 3.4; Cibernética I 2.5, 2.6, 2.7, 2.12, 2.15, 3.4, 3.5, 3.11, y los tres formularios. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Modal «Glosario» con botón en la barra. AND, OR y NOT: Filosofía I 2.3; Estadística I 3.1, 3.2, 3.3, 3.4; Cibernética I 2.5, 2.6, 2.7, 2.12, 2.15, 3.4, 3.5, 3.11, y los tres formularios. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G45",
@@ -902,7 +902,7 @@
    "archivos": [
     "js/views/glosario.js"
    ],
-   "notas": "Conceptos y páginas (además de los tres formularios). Proposición, evento y variable booleana: Filosofía I 2.2, 2.3; Estadística I 3.1, 3.3; Cibernética I 2.5, 2.15. Todos los casos posibles (2ⁿ): Filosofía I 2.3; Estadística I 3.1, 3.3; Cibernética I 2.7. Condicional: «si…, entonces…»: Filosofía I 2.1, 2.3; Estadística I 3.4; Cibernética I 3.5, 3.11. «O» incluyente y «o» exclusiva: Filosofía I 2.3; Estadística I 3.3, 3.4; Cibernética I 2.6. Causa y relación: Filosofía I 2.3; Estadística I 2.1, 2.3; Cibernética I 1.4. No se incluyeron, por unir solo dos materias: leyes de De Morgan (Cibernética I y Estadística I) e inferencia inductiva (Filosofía I y Estadística II). ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Conceptos y páginas (además de los tres formularios). Proposición, evento y variable booleana: Filosofía I 2.2, 2.3; Estadística I 3.1, 3.3; Cibernética I 2.5, 2.15. Todos los casos posibles (2ⁿ): Filosofía I 2.3; Estadística I 3.1, 3.3; Cibernética I 2.7. Condicional: «si…, entonces…»: Filosofía I 2.1, 2.3; Estadística I 3.4; Cibernética I 3.5, 3.11. «O» incluyente y «o» exclusiva: Filosofía I 2.3; Estadística I 3.3, 3.4; Cibernética I 2.6. Causa y relación: Filosofía I 2.3; Estadística I 2.1, 2.3; Cibernética I 1.4. No se incluyeron, por unir solo dos materias: leyes de De Morgan (Cibernética I y Estadística I) e inferencia inductiva (Filosofía I y Estadística II). Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G46",
@@ -914,7 +914,7 @@
     "materias/est1/u3-03-calculo-de-la-probabilidad-de-eventos-simples-y-compuestos.html",
     "js/views/glosario.js"
    ],
-   "notas": "Tabla sencilla: conectivo, palabra, lógica y eventos, sin ejemplos. Callout con línea de color a la izquierda, también en Cibernética I 2.6; el alumno cambia solo los nombres (letras, máximo 15). Se quitaron de 3.3 las dos líneas de unión e intersección que se repetían. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Tabla sencilla: conectivo, palabra, lógica y eventos, sin ejemplos. Callout con línea de color a la izquierda, también en Cibernética I 2.6; el alumno cambia solo los nombres (letras, máximo 15). Se quitaron de 3.3 las dos líneas de unión e intersección que se repetían. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G47",
@@ -926,7 +926,7 @@
     "tools/cib/cib1_u2.php",
     "tools/cib/cib1_u3.php"
    ],
-   "notas": "Tipos de datos en 2.2; equivalencias en 3.4, 3.5 y 3.11; ejercicio sencillo de Y contra O en 3.5. Se quitó la tabla repetida Excel/PSeInt/Java. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Tipos de datos en 2.2; equivalencias en 3.4, 3.5 y 3.11; ejercicio sencillo de Y contra O en 3.5. Se quitó la tabla repetida Excel/PSeInt/Java. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G48",
@@ -938,7 +938,7 @@
     "js/labs/cafe-excel.js",
     "css/cafe-excel.css"
    ],
-   "notas": "Diagrama de flujo que se toca y siete pasos hasta la fórmula completa; 3D al elegirlo. Unificado con el ejercicio de Excel que estaba en 3.4, ahora en 3.11. En celular la letra del diagrama se ve de unos 14 px. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Diagrama de flujo que se toca y siete pasos hasta la fórmula completa; 3D al elegirlo. Unificado con el ejercicio de Excel que estaba en 3.4, ahora en 3.11. En celular la letra del diagrama se ve de unos 14 px. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G49",
@@ -951,7 +951,7 @@
     "js/labs/cib1-u2.js",
     "tools/cib/cib1_u2.php"
    ],
-   "notas": "Un solo modal en 2.6, 2.8 y 2.12: pines, VCC, GND e interior en 3D (base, marco y pines, chip de silicio, hilos, tapa), que se separa y se une. Se quitó de 2.12 la tabla de patas repetida. 2.13 enlaza al laboratorio de protoboard. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Un solo modal en 2.6, 2.8 y 2.12: pines, VCC, GND e interior en 3D (base, marco y pines, chip de silicio, hilos, tapa), que se separa y se une. Se quitó de 2.12 la tabla de patas repetida. 2.13 enlaza al laboratorio de protoboard. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G50",
@@ -964,7 +964,7 @@
     "tools/cib/plantilla.php",
     "js/labs/est/fdp.js"
    ],
-   "notas": "Cambian a 2D las figuras de Cibernética I y II y la FDP de Estadística II. three.js en versión minificada. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main. Corrección: la versión minificada de jsDelivr seguía pidiendo el núcleo sin minificar; quedó resuelto con la copia local (G53)."
+   "notas": "Cambian a 2D las figuras de Cibernética I y II y la FDP de Estadística II. three.js en versión minificada. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5). Corrección: la versión minificada de jsDelivr seguía pidiendo el núcleo sin minificar; quedó resuelto con la copia local (G53)."
   },
   {
    "id": "G51",
@@ -980,7 +980,7 @@
     "js/labs/pc-interior.js",
     "tools/cib/anexo_componentes.php"
    ],
-   "notas": "Anexo A.1: cuatro pestañas (protoboard por dentro; LED, resistencia y batería; armar el circuito en serie o paralelo con 1 a 3 LED, voltaje de 0 a 24 V, LED débil o quemado y ley de Ohm con cálculo del alumno; AND, OR y NOT). Anexo A.3: control «Separación» del equipo de escritorio y 15 componentes por dentro en capas que se separan y se unen. Límites didácticos del LED: menos de 5 mA débil, más de 20 mA excesivo, más de 30 mA se quema. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Anexo A.1: cuatro pestañas (protoboard por dentro; LED, resistencia y batería; armar el circuito en serie o paralelo con 1 a 3 LED, voltaje de 0 a 24 V, LED débil o quemado y ley de Ohm con cálculo del alumno; AND, OR y NOT). Anexo A.3: control «Separación» del equipo de escritorio y 15 componentes por dentro en capas que se separan y se unen. Límites didácticos del LED: menos de 5 mA débil, más de 20 mA excesivo, más de 30 mA se quema. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G52",
@@ -991,7 +991,7 @@
    "archivos": [
     "checklist.json"
    ],
-   "notas": "Ver verificación 139. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Ver verificación 139. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G53",
@@ -1006,7 +1006,7 @@
     "js/views/glosario.js",
     ".gitattributes"
    ],
-   "notas": "Descarga autorizada por Nekiz el 2026-12-26 (jsDelivr, licencia MIT): three.module.min.js (401 KB) y three.core.min.js (426 KB). Único cambio al original: three.module.min.js importaba three.core.js, sin minificar y no incluido; ahora importa three.core.min.js. Las páginas ya no piden three.js a jsDelivr; solo se usa si se abren como archivo (file://), donde el navegador no permite importar módulos locales. Comprimido pesa 198 KB; antes, desde jsDelivr, 389 KB. En la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Descarga autorizada por Nekiz el 2026-12-26 (jsDelivr, licencia MIT): three.module.min.js (401 KB) y three.core.min.js (426 KB). Único cambio al original: three.module.min.js importaba three.core.js, sin minificar y no incluido; ahora importa three.core.min.js. Las páginas ya no piden three.js a jsDelivr; solo se usa si se abren como archivo (file://), donde el navegador no permite importar módulos locales. Comprimido pesa 198 KB; antes, desde jsDelivr, 389 KB. Autorizado por Nekiz y unido a main el 2026-12-26 (commit 5183cc5)."
   },
   {
    "id": "G54",
@@ -7518,8 +7518,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Tabla de conectivos y callout (G46). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Tabla de conectivos y callout (G46).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9038,8 +9038,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Panel de focos y cards de conversión (G42). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Panel de focos y cards de conversión (G42).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9090,8 +9090,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Fila de focos y tipos de datos en Excel (G42, G47). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Fila de focos y tipos de datos en Excel (G42, G47).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9280,8 +9280,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Callout «torta y refresco», glosario y datasheets (G44, G46, G49). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Callout «torta y refresco», glosario y datasheets (G44, G46, G49).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9379,8 +9379,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Datasheets con interior en 3D (G49). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Datasheets con interior en 3D (G49).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9560,8 +9560,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Tabla de patas sustituida por el modal de datasheets (G49). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Tabla de patas sustituida por el modal de datasheets (G49).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9609,8 +9609,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Enlace al laboratorio de protoboard (G51). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Enlace al laboratorio de protoboard (G51).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9888,8 +9888,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Equivalencias en Excel; el ejercicio pasó a 3.11 (G47, G48). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Equivalencias en Excel; el ejercicio pasó a 3.11 (G47, G48).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -9940,8 +9940,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Ejercicio Y contra O en Excel (G47). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Ejercicio Y contra O en Excel (G47).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -10212,8 +10212,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Ejercicio final del café (G48). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Ejercicio final del café (G48).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -10300,8 +10300,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Laboratorio de protoboard en 3D (G51). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Laboratorio de protoboard en 3D (G51).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -10347,8 +10347,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Fila de focos común (G42). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Fila de focos común (G42).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -10388,8 +10388,8 @@
       },
       {
        "fecha": "2026-12-26",
-       "descripcion": "Separación gradual y componentes por dentro (G51). Espera autorización.",
-       "aplicado": false
+       "descripcion": "Separación gradual y componentes por dentro (G51).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -15521,6 +15521,15 @@
     "como": "Chromium sin pantalla a 390 px: errores, desborde y peticiones de three.js. Velocidad: celular simulado (10 Mbit/s, 60 ms, procesador 4 veces más lento), rama contra main, una medición por página, servidor local sin compresión. 3D a pedido en 8 páginas.",
     "estado": "hecho",
     "resultado": "117 páginas sin errores ni desborde. three.js se pide al abrir solo en los anexos A.1 y A.3, siempre de la copia local. Contenido principal visible entre 1.2 y 1.7 s; la mayor diferencia con main es de 0.12 s (Estadística I 3.3)."
+   },
+   {
+    "n": 141,
+    "titulo": "Auditoría de carga en main después de unir cib1-focos-binarios",
+    "alcance": "Velocidad en 11 páginas: 4 de Estadística I, 3 de Estadística II y 4 de Cibernética II. Regresión en 117 páginas (también Cibernética I y Filosofía I)",
+    "regla": "Solicitud del autor (2026-12-26) y regla permanente de medir la carga al final de cada trabajo.",
+    "como": "Chromium sin pantalla a 390 px, con servidor local. Velocidad: celular simulado (10 Mbit/s, 60 ms, procesador 4 veces más lento), main nuevo (5183cc5) contra el anterior (1eb6da5), una medición por página.",
+    "estado": "hecho",
+    "resultado": "117 páginas sin errores ni desborde. Contenido principal visible: Estadística I, 1.4 a 1.8 s; Estadística II, 1.2 a 1.8 s; Cibernética II, 1.5 a 1.6 s. Mayor aumento: 0.15 s en Estadística I 3.3, por el glosario y la tabla. La carga completa más larga es la de Estadística II 1.1 (4.2 s; antes 4.0 s). three.js no se pide al abrir en ninguna de estas tres materias."
    }
   ]
  },
@@ -15996,6 +16005,10 @@
   {
    "fecha": "2026-12-26",
    "descripcion": "three.js 0.188.0 en copia local (G53) y verificación 140, en la rama cib1-focos-binarios; main no se tocó."
+  },
+  {
+   "fecha": "2026-12-26",
+   "descripcion": "La rama cib1-focos-binarios (G42 a G53) se unió a main con autorización de Nekiz. Auditoría de carga: verificación 141. G54 sigue pendiente de decisión."
   }
  ],
  "comentarios": [
