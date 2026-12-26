@@ -20,8 +20,8 @@
  },
  "resumen": {
   "paginas": {
-   "total": 271,
-   "hecho": 249,
+   "total": 273,
+   "hecho": 251,
    "pendiente": 22
   },
   "por_asignatura": {
@@ -44,10 +44,10 @@
     "hecho": 14
    },
    "cib1": {
-    "hecho": 38
+    "hecho": 39
    },
    "cib2": {
-    "hecho": 29
+    "hecho": 30
    },
    "fil1": {
     "hecho": 12
@@ -72,9 +72,9 @@
    "pendiente": 7
   },
   "verificaciones": {
-   "total": 135,
+   "total": 136,
    "en-progreso": 1,
-   "hecho": 128,
+   "hecho": 129,
    "pendiente": 6
   },
   "infografias": {
@@ -82,17 +82,17 @@
    "hecho": 199
   },
   "fig3d": {
-   "paginas": 258,
+   "paginas": 260,
    "figuras": 796,
    "con3d": 211,
    "por_estado": {
     "hecho": 77,
-    "n/a": 26,
+    "n/a": 28,
     "pendiente": 155
    }
   },
   "por_revisar": [],
-  "bitacora": 96
+  "bitacora": 97
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -815,7 +815,7 @@
    "titulo": "Anexo de formulario en todos los programas (12 asignaturas): solo formulario con conceptos",
    "estado": "en-progreso",
    "fecha": null,
-   "notas": "Solicitud del autor (2026-12-25): crear para todos los programas (Matemáticas, Cibernética, Estadística, todos) un anexo de formulario, solo formulario. Contenido: solo formulario con conceptos. Sin descripciones, sin ejercicios y sin repasos. Alcance, un anexo por asignatura: Matemáticas I a IV, Estadística I y II, Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Diseño (solicitud del autor, 2026-12-25): tipo acordeón, con las fórmulas separadas por unidad. Diseño aprobado por el autor (2026-12-25): «un acordeón por unidad, cerrado al inicio, con el nombre de la unidad y cuántas fórmulas trae. Al abrirlo, cada concepto con su nombre y la fórmula en un recuadro de color, como en las infografías, sin texto extra. Arriba, un buscador y un botón para abrir o cerrar todo. Fondo blanco.» Avance (2026-12-25): 6 de 12 hechos (Matemáticas I a IV, Estadística I y II). Faltan Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Las páginas se generan con php tools/formularios.php y después php tools/meta_paginas.php; las fórmulas están en tools/formularios/*.txt.",
+   "notas": "Solicitud del autor (2026-12-25): crear para todos los programas (Matemáticas, Cibernética, Estadística, todos) un anexo de formulario, solo formulario. Contenido: solo formulario con conceptos. Sin descripciones, sin ejercicios y sin repasos. Alcance, un anexo por asignatura: Matemáticas I a IV, Estadística I y II, Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Diseño (solicitud del autor, 2026-12-25): tipo acordeón, con las fórmulas separadas por unidad. Diseño aprobado por el autor (2026-12-25): «un acordeón por unidad, cerrado al inicio, con el nombre de la unidad y cuántas fórmulas trae. Al abrirlo, cada concepto con su nombre y la fórmula en un recuadro de color, como en las infografías, sin texto extra. Arriba, un buscador y un botón para abrir o cerrar todo. Fondo blanco.» Avance (2026-12-25): 8 de 12 hechos (Matemáticas I a IV, Estadística I y II, Cibernética I y II). Faltan Filosofía I y II, y Temas Selectos de Filosofía I y II. Las páginas se generan con php tools/formularios.php y después php tools/meta_paginas.php; las fórmulas están en tools/formularios/*.txt.",
    "archivos": [
     "tools/formularios.php",
     "tools/formularios/",
@@ -9881,6 +9881,41 @@
       "revisado": "2026-12-24",
       "nota": "Tres escenas 3D propias (no salen de un SVG): explorador del equipo (escritorio y laptop), unidades de almacenamiento y simulador de mantenimiento. Solo 3D, como el resto de Cib I (G34); sin WebGL aparecen los botones de componentes con sus fichas."
      }
+    },
+    {
+     "id": "CIB1-AX04",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.4",
+     "titulo": "A.4 Formulario de Cibernética y Computación I",
+     "archivo": "materias/cib1/anexo-04-formulario-de-cibernetica-y-computacion-1.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      136
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Anexo de formulario creado (G39): 131 fórmulas en acordeones por unidad, con buscador y botón para abrir o cerrar todo. Solo conceptos y fórmulas.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-25"
+     }
     }
    ],
    "recursos": {
@@ -11383,6 +11418,41 @@
       "con3d": 0,
       "revisado": "2026-12-25",
       "nota": "Sin figuras SVG ni lienzos (G41): sus arreglos, tablas y código son HTML."
+     }
+    },
+    {
+     "id": "CIB2-AX03",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.3",
+     "titulo": "A.3 Formulario de Cibernética y Computación II",
+     "archivo": "materias/cib2/anexo-03-formulario-de-cibernetica-y-computacion-2.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      136
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-25",
+       "descripcion": "Anexo de formulario creado (G39): 155 fórmulas en acordeones por unidad, con buscador y botón para abrir o cerrar todo. Solo conceptos y fórmulas.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-25"
      }
     }
    ],
@@ -14746,6 +14816,19 @@
      "Los globos UML salían donde está la figura 2D: ahora siguen a la pieza 3D (CIB.umlPos).",
      "El motor omitía el HTML dentro del SVG (foreignObject): los componentes de Swing de 4.4 tienen pieza propia."
     ]
+   },
+   {
+    "n": 136,
+    "titulo": "Anexos de formulario de Cibernética I y II",
+    "alcance": "materias/cib1/anexo-04, materias/cib2/anexo-03, tools/formularios.php, css/formulario.css y js/views/formulario.js (G39)",
+    "regla": "Solicitud del autor (2026-12-25): «sigue con los formularios de Cibernética I y II, con el mismo diseño de acordeón por unidad».",
+    "como": "Chrome sin pantalla con Playwright a 390, 768 y 1280 px; tablas de verdad completas en Python; compilador ecj de la extensión de Java de VS Code.",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-25).",
+    "resultado": "286 fórmulas: 131 en Cibernética I y 155 en Cibernética II. Leyes de Boole, sumadores, restadores y sumador con control M comprobados con todas las combinaciones. Los fragmentos de Java que son código compilan con el nivel Java 21; las listas de operadores, nombres de excepciones y firmas se revisaron aparte. A 390, 768 y 1280 px: 0 errores de KaTeX, 0 desbordes, 0 recuadros cortados; acordeones cerrados al inicio.",
+    "correcciones": [
+     "El buscador ahora también encuentra palabras dentro del código, por ejemplo «parseInt»."
+    ]
    }
   ]
  },
@@ -15189,6 +15272,10 @@
   {
    "fecha": "2026-12-25",
    "descripcion": "G41: las 22 figuras de 18 temáticas de Cibernética II abren en 3D con three.js (motor de Cib I) y conservan el interruptor 2D | 3D."
+  },
+  {
+   "fecha": "2026-12-25",
+   "descripcion": "G39: formularios de Cibernética I (131 fórmulas) y Cibernética II (155), con acordeón por unidad; el código de Java y PSeInt se muestra como código."
   }
  ]
 }

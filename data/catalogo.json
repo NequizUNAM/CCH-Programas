@@ -1423,6 +1423,12 @@
      "numeracion": "A.3",
      "titulo": "Componentes de una computadora en 3D: desarmado y mantenimiento (complementario)",
      "archivo": "materias/cib1/anexo-03-componentes-de-la-computadora.html"
+    },
+    {
+     "codigo": "CIB1-AX04",
+     "numeracion": "A.4",
+     "titulo": "Formulario de Cibernética y Computación I",
+     "archivo": "materias/cib1/anexo-04-formulario-de-cibernetica-y-computacion-1.html"
     }
    ]
   },
@@ -1633,6 +1639,12 @@
      "numeracion": "A.2",
      "titulo": "Ejercicios: Java desde cero (complementario)",
      "archivo": "materias/cib2/anexo-02-ejercicios.html"
+    },
+    {
+     "codigo": "CIB2-AX03",
+     "numeracion": "A.3",
+     "titulo": "Formulario de Cibernética y Computación II",
+     "archivo": "materias/cib2/anexo-03-formulario-de-cibernetica-y-computacion-2.html"
     }
    ]
   },

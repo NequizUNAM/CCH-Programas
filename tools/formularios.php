@@ -1,7 +1,9 @@
 <?php
 /* G39: genera el anexo de formulario de cada asignatura con archivo en tools/formularios/{carpeta}.txt y lo da de alta en
    data/catalogo.json. Uso (desde la raíz): php tools/formularios.php && php tools/meta_paginas.php
-   Formato del .txt:  «## n» abre la unidad n;  «Concepto :: LaTeX :: palabras extra para el buscador»;  « ;; » separa renglones. */
+   Formato del .txt:  «## n» abre la unidad n;  «Concepto :: LaTeX :: palabras extra para el buscador»;  « ;; » separa renglones.
+   Código (Cibernética): si la fórmula empieza con «java`», «psc`», «cmd`» o «uml`» se muestra como código, y cada «>» al inicio de un
+   renglón es un nivel de sangría. */
 chdir(dirname(__DIR__));
 $RAW = file_get_contents('data/catalogo.json'); $cat = json_decode($RAW, true);
 function h($s) { return htmlspecialchars($s, ENT_QUOTES | ENT_HTML5, 'UTF-8'); }
@@ -29,7 +31,9 @@ foreach ($cat['asignaturas'] as &$a) {
     $cuerpo .= "      <details class=\"fml-u\" id=\"u{$u['numero']}\" style=\"--uc:{$UC[$i % 5]}\">\n        <summary><span class=\"fml-u__n\">Unidad {$u['numero']}. " . h(rtrim($u['titulo'], '.')) . "</span><span class=\"fml-u__c\">$c fórmulas</span><span class=\"fml-u__f\" aria-hidden=\"true\"></span></summary>\n        <div class=\"fml-g\">\n";
     foreach ($fs as $j => $f) {
       $k = isset($f[2]) ? ' data-k="' . h($f[2]) . '"' : '';
-      $r = implode('', array_map(function ($t) { return '<div data-tex="\displaystyle ' . h(trim($t)) . '"></div>'; }, explode(' ;; ', $f[1])));
+      if (preg_match('/^(java|psc|cmd|uml)` /', $f[1], $m)) {
+        $r = '<pre class="fml-j">' . implode("\n", array_map(function ($t) { preg_match('/^(>*) ?(.*)$/', $t, $q); return str_repeat('  ', strlen($q[1])) . h($q[2]); }, explode(' ;; ', substr($f[1], strlen($m[0]))))) . '</pre>';
+      } else $r = implode('', array_map(function ($t) { return '<div data-tex="\displaystyle ' . h(trim($t)) . '"></div>'; }, explode(' ;; ', $f[1])));
       $cuerpo .= '          <article class="fml-c c' . ($j % 6 + 1) . "\"$k><h2>" . h($f[0]) . "</h2><div class=\"fml-f\">$r</div></article>\n";
     }
     $cuerpo .= "        </div>\n      </details>\n";

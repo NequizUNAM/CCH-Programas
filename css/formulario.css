@@ -26,6 +26,7 @@
   background:var(--cp);border:1.5px solid var(--c);border-radius:.6rem;color:#16294F;font-size:1.08rem}
 .fml-f>div{width:max-content;margin-inline:auto}
 .fml-f .katex{white-space:nowrap}
+.fml-f>.fml-j{width:max-content;margin:0 auto;padding:0;overflow:visible;font-family:Consolas,"Cascadia Mono",Menlo,"DejaVu Sans Mono",monospace;font-size:.92em;line-height:1.5;color:inherit;background:none;border:0;white-space:pre}
 .c1{--c:#14838B;--cd:#0F6B72;--cp:#E8F4F5}
 .c2{--c:#D9661F;--cd:#A94A10;--cp:#FBF0E9}
 .c3{--c:#6B46C1;--cd:#5B39AB;--cp:#F0ECF9}

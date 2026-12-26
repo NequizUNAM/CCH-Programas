@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A.3 Formulario de Cibernética y Computación II · NEQUIZ</title>
+  <meta name="description" content="Cibernética y Computación II · Anexo A.3: Formulario de Cibernética y Computación II. Material de apoyo del sitio Programas de Estudio 2024 del CCH-UNAM, Plantel Oriente." data-g27>
+  <link rel="icon" href="../../assets/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icono-512.png">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
+  <link href="../../css/main.css" rel="stylesheet">
+  <link href="../../css/formulario.css?v=5d8edea2" rel="stylesheet">
+</head>
+<body class="fml-pag" data-base="../../" data-codigo="CIB2-AX03">
+  <div id="site-header"></div>
+  <main id="contenido">
+    <div class="fml">
+      <h1>Formulario de Cibernética y Computación II</h1>
+      <div class="fml-barra" role="search">
+        <input type="search" id="fml-q" placeholder="Buscar un concepto" aria-label="Buscar un concepto" autocomplete="off">
+        <button type="button" id="fml-todo">Abrir todo</button>
+      </div>
+      <p class="fml-res" id="fml-res" role="status"></p>
+      <details class="fml-u" id="u1" style="--uc:#1F5FA8">
+        <summary><span class="fml-u__n">Unidad 1. Fundamentos de programación orientada a objetos con Java</span><span class="fml-u__c">32 fórmulas</span><span class="fml-u__f" aria-hidden="true"></span></summary>
+        <div class="fml-g">
+          <article class="fml-c c1" data-k="instancia"><h2>Clase y objeto</h2><div class="fml-f"><div data-tex="\displaystyle \text{Clase}\ \xrightarrow{\ \texttt{new}\ }\ \text{Objeto}"></div></div></article>
+          <article class="fml-c c2" data-k="instancia"><h2>Objeto</h2><div class="fml-f"><div data-tex="\displaystyle \text{identidad}+\text{estado}+\text{comportamiento}"></div></div></article>
+          <article class="fml-c c3" data-k="programación orientada a objetos"><h2>Principios de la POO</h2><div class="fml-f"><div data-tex="\displaystyle \text{Abstracción}\quad\text{Encapsulamiento}"></div><div data-tex="\displaystyle \text{Herencia}\quad\text{Polimorfismo}"></div></div></article>
+          <article class="fml-c c4" data-k="package"><h2>Paquete</h2><div class="fml-f"><pre class="fml-j">package escuela;</pre></div></article>
+          <article class="fml-c c5" data-k="import"><h2>Importación</h2><div class="fml-f"><pre class="fml-j">import java.util.Scanner;</pre></div></article>
+          <article class="fml-c c6" data-k="declaración"><h2>Clase</h2><div class="fml-f"><pre class="fml-j">public class Alumno {
+  atributos
+  constructores
+  métodos
+}</pre></div></article>
+          <article class="fml-c c1" data-k="encapsulamiento variable de instancia"><h2>Atributo privado</h2><div class="fml-f"><pre class="fml-j">private double promedio;</pre></div></article>
+          <article class="fml-c c2" data-k="inicializar this"><h2>Constructor</h2><div class="fml-f"><pre class="fml-j">public Alumno(String nombre) {
+  this.nombre = nombre;
+}</pre></div></article>
+          <article class="fml-c c3" data-k="sobrecarga"><h2>Llamar a otro constructor</h2><div class="fml-f"><pre class="fml-j">this(1, 1);</pre></div></article>
+          <article class="fml-c c4" data-k="get método de acceso"><h2>Getter</h2><div class="fml-f"><pre class="fml-j">public String getNombre() {
+  return nombre;
+}</pre></div></article>
+          <article class="fml-c c5" data-k="set validar"><h2>Setter</h2><div class="fml-f"><pre class="fml-j">public void setBase(double base) {
+  if (base &gt; 0) this.base = base;
+}</pre></div></article>
+          <article class="fml-c c6" data-k="instanciación new"><h2>Crear un objeto</h2><div class="fml-f"><pre class="fml-j">Alumno a = new Alumno(&quot;Ana&quot;);</pre></div></article>
+          <article class="fml-c c1" data-k="mensaje"><h2>Notación punto</h2><div class="fml-f"><pre class="fml-j">objeto.metodo(argumentos)</pre></div></article>
+          <article class="fml-c c2" data-k="visibilidad modificador de acceso"><h2>Público en UML</h2><div class="fml-f"><pre class="fml-j">+   public</pre></div></article>
+          <article class="fml-c c3" data-k="visibilidad modificador de acceso"><h2>Protegido en UML</h2><div class="fml-f"><pre class="fml-j">#   protected</pre></div></article>
+          <article class="fml-c c4" data-k="visibilidad modificador de acceso"><h2>De paquete en UML</h2><div class="fml-f"><pre class="fml-j">~   (sin modificador)</pre></div></article>
+          <article class="fml-c c5" data-k="visibilidad modificador de acceso"><h2>Privado en UML</h2><div class="fml-f"><pre class="fml-j">-   private</pre></div></article>
+          <article class="fml-c c6" data-k="diagrama de clase"><h2>Atributo en UML</h2><div class="fml-f"><pre class="fml-j">-nombre: Tipo</pre></div></article>
+          <article class="fml-c c1" data-k="diagrama de clase"><h2>Método en UML</h2><div class="fml-f"><pre class="fml-j">+nombre(parametro: Tipo): TipoRetorno</pre></div></article>
+          <article class="fml-c c2" data-k="diagrama de objetos"><h2>Objeto en UML</h2><div class="fml-f"><div data-tex="\displaystyle \underline{\texttt{a : Alumno}}"></div><div data-tex="\displaystyle \texttt{nombre = &quot;Ana&quot;}"></div></div></article>
+          <article class="fml-c c3" data-k="final"><h2>Constante</h2><div class="fml-f"><pre class="fml-j">static final double IVA = 0.16;</pre></div></article>
+          <article class="fml-c c4"><h2>Patrón MVC</h2><div class="fml-f"><div data-tex="\displaystyle \text{Modelo}\leftrightarrow\text{Controlador}\leftrightarrow\text{Vista}"></div></div></article>
+          <article class="fml-c c5" data-k="modificador tipo de retorno parámetros"><h2>Partes de un método</h2><div class="fml-f"><pre class="fml-j">public static double media(double a, double b) {
+  return (a + b) / 2;
+}</pre></div></article>
+          <article class="fml-c c6" data-k="nombre y tipos"><h2>Firma de un método</h2><div class="fml-f"><pre class="fml-j">media(double, double)</pre></div></article>
+          <article class="fml-c c1" data-k="invocar"><h2>Método de instancia</h2><div class="fml-f"><pre class="fml-j">objeto.metodo()</pre></div></article>
+          <article class="fml-c c2" data-k="static invocar"><h2>Método de clase</h2><div class="fml-f"><pre class="fml-j">Clase.metodo()</pre></div></article>
+          <article class="fml-c c3" data-k="uso colaboración"><h2>Dependencia</h2><div class="fml-f"><pre class="fml-j">void agregar(Producto p)</pre></div></article>
+          <article class="fml-c c4" data-k="colaboración es un"><h2>Herencia entre clases</h2><div class="fml-f"><pre class="fml-j">class Estudiante extends Persona</pre></div></article>
+          <article class="fml-c c5" data-k="colaboración interfaz"><h2>Implementación</h2><div class="fml-f"><pre class="fml-j">class Fijo implements Imprimible</pre></div></article>
+          <article class="fml-c c6" data-k="colaboración tiene un"><h2>Agregación</h2><div class="fml-f"><pre class="fml-j">private ArrayList&lt;Alumno&gt; alumnos;</pre></div></article>
+          <article class="fml-c c1"><h2>Área y perímetro del rectángulo</h2><div class="fml-f"><div data-tex="\displaystyle A=b\,h\qquad P=2(b+h)"></div></div></article>
+          <article class="fml-c c2" data-k="temperatura"><h2>Celsius a Fahrenheit</h2><div class="fml-f"><div data-tex="\displaystyle F=\dfrac{9}{5}\,C+32"></div></div></article>
+        </div>
+      </details>
+      <details class="fml-u" id="u2" style="--uc:#226B42">
+        <summary><span class="fml-u__n">Unidad 2. Estructuras de control de secuencia en Java</span><span class="fml-u__c">49 fórmulas</span><span class="fml-u__f" aria-hidden="true"></span></summary>
+        <div class="fml-g">
+          <article class="fml-c c1" data-k="if else"><h2>Condicional doble</h2><div class="fml-f"><pre class="fml-j">if (condicion) {
+  sentencias;
+} else {
+  sentencias;
+}</pre></div></article>
+          <article class="fml-c c2" data-k="else if"><h2>Condicional anidada</h2><div class="fml-f"><pre class="fml-j">if (condicion1) {
+  sentencias;
+} else if (condicion2) {
+  sentencias;
+} else {
+  sentencias;
+}</pre></div></article>
+          <article class="fml-c c3" data-k="condicional"><h2>Operador ternario</h2><div class="fml-f"><pre class="fml-j">condicion ? valor1 : valor2</pre></div></article>
+          <article class="fml-c c4" data-k="switch"><h2>Condicional múltiple</h2><div class="fml-f"><pre class="fml-j">switch (x) {
+  case 1:
+    sentencias;
+    break;
+  default:
+    sentencias;
+}</pre></div></article>
+          <article class="fml-c c5" data-k="try catch finally error"><h2>Manejo de excepciones</h2><div class="fml-f"><pre class="fml-j">try {
+  sentencias;
+} catch (Exception e) {
+  sentencias;
+} finally {
+  sentencias;
+}</pre></div></article>
+          <article class="fml-c c6" data-k="throw error"><h2>Lanzar una excepción</h2><div class="fml-f"><pre class="fml-j">throw new IllegalArgumentException(&quot;Texto&quot;);</pre></div></article>
+          <article class="fml-c c1" data-k="error"><h2>Mensaje de una excepción</h2><div class="fml-f"><pre class="fml-j">e.getMessage()</pre></div></article>
+          <article class="fml-c c2" data-k="excepción error"><h2>División entera entre cero</h2><div class="fml-f"><pre class="fml-j">ArithmeticException</pre></div></article>
+          <article class="fml-c c3" data-k="excepción error"><h2>Índice fuera del arreglo</h2><div class="fml-f"><pre class="fml-j">ArrayIndexOutOfBoundsException</pre></div></article>
+          <article class="fml-c c4" data-k="excepción error null"><h2>Referencia nula</h2><div class="fml-f"><pre class="fml-j">NullPointerException</pre></div></article>
+          <article class="fml-c c5" data-k="excepción error"><h2>Texto que no es número</h2><div class="fml-f"><pre class="fml-j">NumberFormatException</pre></div></article>
+          <article class="fml-c c6" data-k="excepción error"><h2>Dato de otro tipo en Scanner</h2><div class="fml-f"><pre class="fml-j">InputMismatchException</pre></div></article>
+          <article class="fml-c c1" data-k="repetitiva"><h2>Ciclo for</h2><div class="fml-f"><pre class="fml-j">for (int i = 0; i &lt; n; i++) {
+  sentencias;
+}</pre></div></article>
+          <article class="fml-c c2" data-k="repetitiva"><h2>Ciclo while</h2><div class="fml-f"><pre class="fml-j">while (condicion) {
+  sentencias;
+}</pre></div></article>
+          <article class="fml-c c3" data-k="repetitiva"><h2>Ciclo do-while</h2><div class="fml-f"><pre class="fml-j">do {
+  sentencias;
+} while (condicion);</pre></div></article>
+          <article class="fml-c c4"><h2>Factorial</h2><div class="fml-f"><div data-tex="\displaystyle n!=1\cdot2\cdots n,\qquad0!=1"></div></div></article>
+          <article class="fml-c c5" data-k="algoritmo de Euclides"><h2>Máximo común divisor</h2><div class="fml-f"><div data-tex="\displaystyle \text{mcd}(a,b)=\text{mcd}(b,\ a\bmod b)"></div><div data-tex="\displaystyle \text{mcd}(a,0)=a"></div></div></article>
+          <article class="fml-c c6" data-k="residuo"><h2>Último dígito</h2><div class="fml-f"><pre class="fml-j">n % 10</pre></div></article>
+          <article class="fml-c c1" data-k="división entera"><h2>Quitar el último dígito</h2><div class="fml-f"><pre class="fml-j">n /= 10;</pre></div></article>
+          <article class="fml-c c2" data-k="declaración unidimensional"><h2>Arreglo con tamaño</h2><div class="fml-f"><pre class="fml-j">int[] a = new int[4];</pre></div></article>
+          <article class="fml-c c3" data-k="declaración unidimensional"><h2>Arreglo con valores</h2><div class="fml-f"><pre class="fml-j">double[] x = {8.5, 6.0, 9.5};</pre></div></article>
+          <article class="fml-c c4" data-k="unidimensional"><h2>Índices de un arreglo</h2><div class="fml-f"><div data-tex="\displaystyle 0\le i\le\texttt{a.length}-1"></div></div></article>
+          <article class="fml-c c5" data-k="acceso"><h2>Elemento de un arreglo</h2><div class="fml-f"><pre class="fml-j">a[i]</pre></div></article>
+          <article class="fml-c c6" data-k="longitud"><h2>Tamaño de un arreglo</h2><div class="fml-f"><pre class="fml-j">a.length</pre></div></article>
+          <article class="fml-c c1" data-k="for unidimensional"><h2>Recorrido de un arreglo</h2><div class="fml-f"><pre class="fml-j">for (int i = 0; i &lt; a.length; i++) {
+  sentencias;
+}</pre></div></article>
+          <article class="fml-c c2" data-k="media"><h2>Promedio de un arreglo</h2><div class="fml-f"><div data-tex="\displaystyle \overline{x}=\dfrac{x_0+x_1+\cdots+x_{n-1}}{n}"></div></div></article>
+          <article class="fml-c c3" data-k="clase Arrays"><h2>Ordenar un arreglo</h2><div class="fml-f"><pre class="fml-j">Arrays.sort(a);</pre></div></article>
+          <article class="fml-c c4" data-k="clase Arrays"><h2>Arreglo a texto</h2><div class="fml-f"><pre class="fml-j">Arrays.toString(a)</pre></div></article>
+          <article class="fml-c c5" data-k="clase Arrays"><h2>Llenar un arreglo</h2><div class="fml-f"><pre class="fml-j">Arrays.fill(a, v);</pre></div></article>
+          <article class="fml-c c6" data-k="clase Arrays"><h2>Copiar un arreglo</h2><div class="fml-f"><pre class="fml-j">Arrays.copyOf(a, n)</pre></div></article>
+          <article class="fml-c c1" data-k="clase Arrays"><h2>Comparar arreglos</h2><div class="fml-f"><pre class="fml-j">Arrays.equals(a, b)</pre></div></article>
+          <article class="fml-c c2" data-k="recorrido"><h2>Ciclo for-each</h2><div class="fml-f"><pre class="fml-j">for (int x : a) {
+  sentencias;
+}</pre></div></article>
+          <article class="fml-c c3" data-k="arreglo bidimensional declaración"><h2>Matriz con tamaño</h2><div class="fml-f"><pre class="fml-j">int[][] m = new int[3][4];</pre></div></article>
+          <article class="fml-c c4" data-k="arreglo bidimensional declaración"><h2>Matriz con valores</h2><div class="fml-f"><pre class="fml-j">int[][] m = {{1, 2, 3}, {4, 5, 6}};</pre></div></article>
+          <article class="fml-c c5" data-k="arreglo bidimensional fila columna"><h2>Elemento de una matriz</h2><div class="fml-f"><pre class="fml-j">m[f][c]</pre></div></article>
+          <article class="fml-c c6" data-k="arreglo bidimensional tamaño matriz"><h2>Filas y columnas</h2><div class="fml-f"><pre class="fml-j">m.length
+m[f].length</pre></div></article>
+          <article class="fml-c c1" data-k="arreglo bidimensional for anidado"><h2>Recorrido de una matriz</h2><div class="fml-f"><pre class="fml-j">for (int f = 0; f &lt; m.length; f++) {
+  for (int c = 0; c &lt; m[f].length; c++) {
+    sentencias;
+  }
+}</pre></div></article>
+          <article class="fml-c c2" data-k="matriz suma"><h2>Total de una fila</h2><div class="fml-f"><div data-tex="\displaystyle T_f=\sum_{c}v_{f,c}"></div></div></article>
+          <article class="fml-c c3" data-k="matriz suma"><h2>Total de una columna</h2><div class="fml-f"><div data-tex="\displaystyle T_c=\sum_{f}v_{f,c}"></div></div></article>
+          <article class="fml-c c4" data-k="matriz cuadrada"><h2>Diagonal principal</h2><div class="fml-f"><pre class="fml-j">v[i][i]</pre></div></article>
+          <article class="fml-c c5" data-k="matriz"><h2>Transpuesta</h2><div class="fml-f"><pre class="fml-j">t[c][f] = v[f][c];</pre></div></article>
+          <article class="fml-c c6" data-k="lista dinámica"><h2>Crear un ArrayList</h2><div class="fml-f"><pre class="fml-j">ArrayList&lt;String&gt; l = new ArrayList&lt;&gt;();</pre></div></article>
+          <article class="fml-c c1" data-k="ArrayList insertar"><h2>Agregar a la lista</h2><div class="fml-f"><pre class="fml-j">l.add(x);
+l.add(i, x);</pre></div></article>
+          <article class="fml-c c2" data-k="ArrayList elemento"><h2>Leer de la lista</h2><div class="fml-f"><pre class="fml-j">l.get(i)</pre></div></article>
+          <article class="fml-c c3" data-k="ArrayList"><h2>Reemplazar en la lista</h2><div class="fml-f"><pre class="fml-j">l.set(i, x);</pre></div></article>
+          <article class="fml-c c4" data-k="ArrayList"><h2>Eliminar de la lista</h2><div class="fml-f"><pre class="fml-j">l.remove(i);
+l.remove(x);</pre></div></article>
+          <article class="fml-c c5" data-k="ArrayList"><h2>Tamaño de la lista</h2><div class="fml-f"><pre class="fml-j">l.size()</pre></div></article>
+          <article class="fml-c c6" data-k="ArrayList"><h2>Buscar en la lista</h2><div class="fml-f"><pre class="fml-j">l.contains(x)
+l.indexOf(x)</pre></div></article>
+          <article class="fml-c c1" data-k="ArrayList"><h2>Vaciar la lista</h2><div class="fml-f"><pre class="fml-j">l.clear();
+l.isEmpty()</pre></div></article>
+        </div>
+      </details>
+      <details class="fml-u" id="u3" style="--uc:#5B39AB">
+        <summary><span class="fml-u__n">Unidad 3. Herencia y polimorfismo</span><span class="fml-u__c">28 fórmulas</span><span class="fml-u__f" aria-hidden="true"></span></summary>
+        <div class="fml-g">
+          <article class="fml-c c1" data-k="subclase superclase extends"><h2>Herencia</h2><div class="fml-f"><pre class="fml-j">public class Estudiante extends Persona {
+  atributos
+  métodos
+}</pre></div></article>
+          <article class="fml-c c2"><h2>Relación de herencia</h2><div class="fml-f"><div data-tex="\displaystyle \text{subclase}\ \textbf{es un}\ \text{superclase}"></div></div></article>
+          <article class="fml-c c3" data-k="agregación"><h2>Relación de composición</h2><div class="fml-f"><div data-tex="\displaystyle \text{clase}\ \textbf{tiene un}\ \text{objeto}"></div></div></article>
+          <article class="fml-c c4" data-k="protected"><h2>Atributo protegido</h2><div class="fml-f"><pre class="fml-j">protected String nombre;</pre></div></article>
+          <article class="fml-c c5" data-k="super"><h2>Constructor de la superclase</h2><div class="fml-f"><pre class="fml-j">super(nombre, edad);</pre></div></article>
+          <article class="fml-c c6" data-k="super"><h2>Método de la superclase</h2><div class="fml-f"><pre class="fml-j">super.metodo()</pre></div></article>
+          <article class="fml-c c1" data-k="this"><h2>Miembro del objeto actual</h2><div class="fml-f"><pre class="fml-j">this.atributo
+this.metodo()</pre></div></article>
+          <article class="fml-c c2" data-k="Object"><h2>Raíz de la jerarquía</h2><div class="fml-f"><pre class="fml-j">java.lang.Object</pre></div></article>
+          <article class="fml-c c3" data-k="wrapper"><h2>Clases envolventes</h2><div class="fml-f"><div data-tex="\displaystyle \texttt{int}\to\texttt{Integer}\quad\texttt{double}\to\texttt{Double}"></div><div data-tex="\displaystyle \texttt{char}\to\texttt{Character}\quad\texttt{boolean}\to\texttt{Boolean}"></div></div></article>
+          <article class="fml-c c4" data-k="envolvente"><h2>Autoboxing</h2><div class="fml-f"><pre class="fml-j">Integer a = 5;</pre></div></article>
+          <article class="fml-c c5" data-k="envolvente"><h2>Unboxing</h2><div class="fml-f"><pre class="fml-j">int b = a;</pre></div></article>
+          <article class="fml-c c6" data-k="override redefinir"><h2>Sobrescritura</h2><div class="fml-f"><pre class="fml-j">@Override
+public double getArea() {
+  return base * altura;
+}</pre></div></article>
+          <article class="fml-c c1" data-k="overload distinta firma"><h2>Sobrecarga</h2><div class="fml-f"><pre class="fml-j">String mover()
+String mover(int km)</pre></div></article>
+          <article class="fml-c c2" data-k="enlace dinámico"><h2>Polimorfismo</h2><div class="fml-f"><pre class="fml-j">Figura f = new Circulo(1);
+f.getArea();</pre></div></article>
+          <article class="fml-c c3" data-k="polimorfismo for-each"><h2>Ciclo polimórfico</h2><div class="fml-f"><pre class="fml-j">for (Figura f : figs) {
+  total += f.getArea();
+}</pre></div></article>
+          <article class="fml-c c4" data-k="toString"><h2>Objeto a texto</h2><div class="fml-f"><pre class="fml-j">@Override
+public String toString() {
+  return &quot;Texto&quot;;
+}</pre></div></article>
+          <article class="fml-c c5" data-k="abstract método abstracto"><h2>Clase abstracta</h2><div class="fml-f"><pre class="fml-j">public abstract class Funcion {
+  public abstract double f(double x);
+}</pre></div></article>
+          <article class="fml-c c6" data-k="interface"><h2>Interfaz</h2><div class="fml-f"><pre class="fml-j">public interface Evaluable {
+  double f(double x);
+}</pre></div></article>
+          <article class="fml-c c1" data-k="implements"><h2>Clase que implementa una interfaz</h2><div class="fml-f"><pre class="fml-j">public class Recta implements Evaluable {
+  métodos
+}</pre></div></article>
+          <article class="fml-c c2" data-k="implementación"><h2>Clase anónima</h2><div class="fml-f"><pre class="fml-j">Funcion lin = new Funcion() {
+  @Override
+  public double f(double x) {
+    return 2 * x + 1;
+  }
+};</pre></div></article>
+          <article class="fml-c c3" data-k="instanceof"><h2>Tipo de un objeto</h2><div class="fml-f"><pre class="fml-j">objeto instanceof Clase</pre></div></article>
+          <article class="fml-c c4" data-k="getClass"><h2>Clase de un objeto</h2><div class="fml-f"><pre class="fml-j">objeto.getClass()</pre></div></article>
+          <article class="fml-c c5"><h2>Área del círculo</h2><div class="fml-f"><div data-tex="\displaystyle A=\pi r^2"></div></div></article>
+          <article class="fml-c c6"><h2>Área del rectángulo</h2><div class="fml-f"><div data-tex="\displaystyle A=b\,h"></div></div></article>
+          <article class="fml-c c1" data-k="integral"><h2>Ancho del rectángulo de Riemann</h2><div class="fml-f"><div data-tex="\displaystyle h=\dfrac{b-a}{n}"></div></div></article>
+          <article class="fml-c c2" data-k="integral"><h2>Suma de Riemann por la izquierda</h2><div class="fml-f"><div data-tex="\displaystyle \int_a^b f(x)\,dx\approx h\sum_{i=0}^{n-1}f(a+ih)"></div></div></article>
+          <article class="fml-c c3"><h2>Índice de masa corporal</h2><div class="fml-f"><div data-tex="\displaystyle \text{IMC}=\dfrac{\text{peso (kg)}}{\text{estatura}^2\ (\text{m}^2)}"></div></div></article>
+          <article class="fml-c c4" data-k="vista modelo"><h2>Capas de un proyecto</h2><div class="fml-f"><div data-tex="\displaystyle \text{Presentación}\leftrightarrow\text{Lógica}"></div></div></article>
+        </div>
+      </details>
+      <details class="fml-u" id="u4" style="--uc:#A94A10">
+        <summary><span class="fml-u__n">Unidad 4. Interfaz Gráfica de Usuario</span><span class="fml-u__c">46 fórmulas</span><span class="fml-u__f" aria-hidden="true"></span></summary>
+        <div class="fml-g">
+          <article class="fml-c c1" data-k="AWT eventos"><h2>Importar Swing</h2><div class="fml-f"><pre class="fml-j">import javax.swing.*;
+import java.awt.*;
+import java.awt.event.*;</pre></div></article>
+          <article class="fml-c c2" data-k="píxeles"><h2>Coordenadas de la pantalla</h2><div class="fml-f"><div data-tex="\displaystyle \text{origen }(0,0):\text{ arriba a la izquierda}"></div><div data-tex="\displaystyle x\to\text{derecha}\qquad y\to\text{abajo}"></div></div></article>
+          <article class="fml-c c3" data-k="conversión cadena"><h2>Texto a entero</h2><div class="fml-f"><pre class="fml-j">int n = Integer.parseInt(s);</pre></div></article>
+          <article class="fml-c c4" data-k="conversión cadena"><h2>Texto a decimal</h2><div class="fml-f"><pre class="fml-j">double d = Double.parseDouble(s);</pre></div></article>
+          <article class="fml-c c5" data-k="conversión cadena"><h2>Texto a booleano</h2><div class="fml-f"><pre class="fml-j">boolean b = Boolean.parseBoolean(s);</pre></div></article>
+          <article class="fml-c c6" data-k="conversión cadena"><h2>Número a texto</h2><div class="fml-f"><pre class="fml-j">String s = String.valueOf(n);</pre></div></article>
+          <article class="fml-c c1" data-k="herencia Swing"><h2>Jerarquía de JButton</h2><div class="fml-f"><div data-tex="\displaystyle \texttt{Object}\to\texttt{Component}\to\texttt{Container}\to"></div><div data-tex="\displaystyle \texttt{JComponent}\to\texttt{AbstractButton}\to\texttt{JButton}"></div></div></article>
+          <article class="fml-c c2" data-k="JFrame"><h2>Ventana</h2><div class="fml-f"><pre class="fml-j">JFrame v = new JFrame(&quot;Título&quot;);</pre></div></article>
+          <article class="fml-c c3" data-k="JFrame"><h2>Tamaño de la ventana</h2><div class="fml-f"><pre class="fml-j">v.setSize(ancho, alto);</pre></div></article>
+          <article class="fml-c c4" data-k="JFrame"><h2>Cerrar la ventana</h2><div class="fml-f"><pre class="fml-j">v.setDefaultCloseOperation(
+  JFrame.EXIT_ON_CLOSE);</pre></div></article>
+          <article class="fml-c c5" data-k="JFrame"><h2>Mostrar la ventana</h2><div class="fml-f"><pre class="fml-j">v.setVisible(true);</pre></div></article>
+          <article class="fml-c c6" data-k="hilo de eventos"><h2>Iniciar la interfaz</h2><div class="fml-f"><pre class="fml-j">SwingUtilities.invokeLater(
+  () -&gt; new Ventana().setVisible(true));</pre></div></article>
+          <article class="fml-c c1" data-k="JPanel contenedor"><h2>Panel</h2><div class="fml-f"><pre class="fml-j">JPanel p = new JPanel();</pre></div></article>
+          <article class="fml-c c2" data-k="JPanel coordenadas layout"><h2>Panel sin administrador</h2><div class="fml-f"><pre class="fml-j">JPanel p = new JPanel(null);</pre></div></article>
+          <article class="fml-c c3" data-k="contenedor"><h2>Agregar un componente</h2><div class="fml-f"><pre class="fml-j">p.add(componente);</pre></div></article>
+          <article class="fml-c c4" data-k="coordenadas"><h2>Posición y tamaño</h2><div class="fml-f"><pre class="fml-j">componente.setBounds(x, y, ancho, alto);</pre></div></article>
+          <article class="fml-c c5" data-k="JPanel"><h2>Color de fondo</h2><div class="fml-f"><pre class="fml-j">p.setBackground(Color.RED);</pre></div></article>
+          <article class="fml-c c6" data-k="JLabel"><h2>Etiqueta</h2><div class="fml-f"><pre class="fml-j">JLabel et = new JLabel(&quot;Texto&quot;);</pre></div></article>
+          <article class="fml-c c1" data-k="JTextField"><h2>Campo de texto</h2><div class="fml-f"><pre class="fml-j">JTextField campo = new JTextField(10);</pre></div></article>
+          <article class="fml-c c2" data-k="JTextArea"><h2>Área de texto</h2><div class="fml-f"><pre class="fml-j">JTextArea area = new JTextArea();</pre></div></article>
+          <article class="fml-c c3" data-k="JTextField JTextArea"><h2>Leer el texto</h2><div class="fml-f"><pre class="fml-j">campo.getText()</pre></div></article>
+          <article class="fml-c c4" data-k="JLabel JTextField"><h2>Cambiar el texto</h2><div class="fml-f"><pre class="fml-j">et.setText(&quot;Texto&quot;);</pre></div></article>
+          <article class="fml-c c5" data-k="JTextArea"><h2>Agregar texto al final</h2><div class="fml-f"><pre class="fml-j">area.append(&quot;Texto&quot;);</pre></div></article>
+          <article class="fml-c c6" data-k="JTextArea"><h2>Ajustar los renglones</h2><div class="fml-f"><pre class="fml-j">area.setLineWrap(true);</pre></div></article>
+          <article class="fml-c c1" data-k="Graphics"><h2>Dibujar en un panel</h2><div class="fml-f"><pre class="fml-j">@Override
+protected void paintComponent(Graphics g) {
+  super.paintComponent(g);
+  sentencias;
+}</pre></div></article>
+          <article class="fml-c c2" data-k="Graphics"><h2>Dibujar una línea</h2><div class="fml-f"><pre class="fml-j">g.drawLine(x1, y1, x2, y2);</pre></div></article>
+          <article class="fml-c c3" data-k="Graphics"><h2>Dibujar un rectángulo</h2><div class="fml-f"><pre class="fml-j">g.drawRect(x, y, ancho, alto);
+g.fillRect(x, y, ancho, alto);</pre></div></article>
+          <article class="fml-c c4" data-k="Graphics círculo"><h2>Dibujar un óvalo</h2><div class="fml-f"><pre class="fml-j">g.drawOval(x, y, ancho, alto);
+g.fillOval(x, y, ancho, alto);</pre></div></article>
+          <article class="fml-c c5" data-k="Graphics"><h2>Dibujar un arco</h2><div class="fml-f"><pre class="fml-j">g.drawArc(x, y, ancho, alto,
+  inicio, angulo);</pre></div></article>
+          <article class="fml-c c6" data-k="Graphics"><h2>Dibujar un texto</h2><div class="fml-f"><pre class="fml-j">g.drawString(&quot;Texto&quot;, x, y);</pre></div></article>
+          <article class="fml-c c1" data-k="Graphics"><h2>Color del dibujo</h2><div class="fml-f"><pre class="fml-j">g.setColor(Color.BLUE);</pre></div></article>
+          <article class="fml-c c2" data-k="JButton"><h2>Botón</h2><div class="fml-f"><pre class="fml-j">JButton boton = new JButton(&quot;Texto&quot;);</pre></div></article>
+          <article class="fml-c c3" data-k="JButton"><h2>Ciclo de un evento</h2><div class="fml-f"><div data-tex="\displaystyle \text{Clic}\to\texttt{ActionEvent}\to\texttt{actionPerformed}"></div></div></article>
+          <article class="fml-c c4" data-k="ActionListener evento"><h2>Escuchador con lambda</h2><div class="fml-f"><pre class="fml-j">boton.addActionListener(e -&gt; {
+  sentencias;
+});</pre></div></article>
+          <article class="fml-c c5" data-k="ActionListener evento"><h2>Escuchador con la ventana</h2><div class="fml-f"><pre class="fml-j">boton.addActionListener(this);</pre></div></article>
+          <article class="fml-c c6" data-k="ActionListener evento"><h2>Método del escuchador</h2><div class="fml-f"><pre class="fml-j">@Override
+public void actionPerformed(ActionEvent e) {
+  sentencias;
+}</pre></div></article>
+          <article class="fml-c c1" data-k="ActionEvent"><h2>Origen del evento</h2><div class="fml-f"><pre class="fml-j">e.getSource()</pre></div></article>
+          <article class="fml-c c2" data-k="JCheckBox"><h2>Casilla de verificación</h2><div class="fml-f"><pre class="fml-j">JCheckBox c = new JCheckBox(&quot;Texto&quot;);</pre></div></article>
+          <article class="fml-c c3" data-k="JRadioButton"><h2>Botón de opción</h2><div class="fml-f"><pre class="fml-j">JRadioButton r = new JRadioButton(&quot;Texto&quot;);</pre></div></article>
+          <article class="fml-c c4" data-k="ButtonGroup JRadioButton"><h2>Grupo de botones de opción</h2><div class="fml-f"><pre class="fml-j">ButtonGroup grupo = new ButtonGroup();
+grupo.add(r);</pre></div></article>
+          <article class="fml-c c5" data-k="JCheckBox JRadioButton"><h2>Saber si está seleccionado</h2><div class="fml-f"><pre class="fml-j">c.isSelected()</pre></div></article>
+          <article class="fml-c c6" data-k="ChangeListener evento"><h2>Escuchador de cambios</h2><div class="fml-f"><pre class="fml-j">r.addChangeListener(e -&gt; {
+  sentencias;
+});</pre></div></article>
+          <article class="fml-c c1" data-k="JMenuBar"><h2>Barra de menús</h2><div class="fml-f"><pre class="fml-j">JMenuBar barra = new JMenuBar();
+v.setJMenuBar(barra);</pre></div></article>
+          <article class="fml-c c2" data-k="JMenu"><h2>Menú</h2><div class="fml-f"><pre class="fml-j">JMenu menu = new JMenu(&quot;Archivo&quot;);
+barra.add(menu);</pre></div></article>
+          <article class="fml-c c3" data-k="JMenuItem"><h2>Elemento de menú</h2><div class="fml-f"><pre class="fml-j">JMenuItem item = new JMenuItem(&quot;Nuevo&quot;);
+menu.add(item);</pre></div></article>
+          <article class="fml-c c4" data-k="JMenu"><h2>Separador de menú</h2><div class="fml-f"><pre class="fml-j">menu.addSeparator();</pre></div></article>
+        </div>
+      </details>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsrender@1.0.13/jsrender.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/model/data.js"></script>
+  <script src="../../js/views/header.js"></script>
+  <script src="../../js/views/footer.js"></script>
+  <script src="../../js/views/util.js"></script>
+  <script src="../../js/views/asignatura-view.js"></script>
+  <script src="../../js/views/tema-view.js"></script>
+  <script src="../../js/controllers/app.js"></script>
+  <script src="../../js/views/formulario.js?v=befc804f"></script>
+</body>
+</html>

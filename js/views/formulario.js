@@ -8,7 +8,7 @@
   function norma(t) { return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
   us.forEach(function (u) {
     u._c = [].slice.call(u.querySelectorAll('.fml-c'));
-    u._c.forEach(function (c) { c._t = norma(c.querySelector('h2').textContent + ' ' + (c.getAttribute('data-k') || '')); });
+    u._c.forEach(function (c) { c._t = norma(c.querySelector('h2').textContent + ' ' + (c.getAttribute('data-k') || '') + ' ' + [].map.call(c.querySelectorAll('.fml-j'), function (j) { return j.textContent; }).join(' ')); });
   });
   function cuenta(n) { return n + (n === 1 ? ' fórmula' : ' fórmulas'); }
 

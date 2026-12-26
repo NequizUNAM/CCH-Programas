@@ -1,0 +1,134 @@
+## 1
+Cibernética :: \text{control}+\text{comunicación} :: Wiener
+Ciclo cibernético :: \text{medir}\to\text{comparar}\to\text{corregir} :: retroalimentación
+Sistema :: \text{Entradas}\to\text{Proceso}\to\text{Salidas} :: elementos
+Sistema según su origen :: \text{natural}\ \mid\ \text{artificial} :: clasificación
+Sistema según su ambiente :: \text{abierto}\ \mid\ \text{cerrado} :: clasificación
+Lazo abierto :: r\to\text{Controlador}\to\text{Actuador}\to y :: control
+Lazo cerrado :: r-y\to\text{Controlador}\to\text{Actuador}\to y ;; y\to\text{Sensor}\to r-y :: control retroalimentación
+Error de control :: e=r-y :: referencia medición salida
+Retroalimentación negativa :: \text{corrección opuesta a }e\Rightarrow\text{estabiliza}
+Retroalimentación positiva :: \text{refuerza el cambio}\Rightarrow\text{amplifica}
+Corriente de un aparato :: I=\dfrac{P}{V} :: potencia tensión voltaje
+Flecha causal positiva :: x\uparrow\ \Rightarrow\ y\uparrow :: diagrama de ciclos mismo sentido
+Flecha causal negativa :: x\uparrow\ \Rightarrow\ y\downarrow :: diagrama de ciclos sentido opuesto
+Ciclo de refuerzo (R) :: \text{número de signos }(-)=\text{par} :: causal
+Ciclo de balance (B) :: \text{número de signos }(-)=\text{impar} :: causal
+Dimensiones de la sustentabilidad :: \text{ambiental}+\text{social}+\text{económica} :: desarrollo sostenible
+Modelo de llenado :: V(t)=V_0+Q\,t :: matemático tanque caudal volumen
+Tiempo de llenado :: t=\dfrac{C-V_0}{Q} :: tanque capacidad caudal
+Etapas de un modelo :: \text{Definir}\to\text{Identificar}\to\text{Relacionar}\to ;; \text{Representar}\to\text{Simular}\to\text{Validar} :: desarrollo
+## 2
+Notación posicional :: N_b=d_{n-1}b^{n-1}+\cdots+d_1b+d_0 ;; 0\le d_i<b :: conversión a decimal sistemas de numeración
+Decimal a base b :: N=b\cdot c+r,\quad 0\le r<b ;; \text{residuos de abajo hacia arriba} :: conversión divisiones sucesivas
+Pesos del byte :: 128\ \ 64\ \ 32\ \ 16\ \ 8\ \ 4\ \ 2\ \ 1 :: binario
+Octal y binario :: 8=2^3\Rightarrow 1\text{ dígito octal}=3\text{ bits} :: conversión
+Hexadecimal y binario :: 16=2^4\Rightarrow 1\text{ dígito hex}=4\text{ bits} :: conversión
+Dígitos hexadecimales :: \text{A}=10\quad\text{B}=11\quad\text{C}=12 ;; \text{D}=13\quad\text{E}=14\quad\text{F}=15
+Byte :: 1\text{ byte}=8\text{ bits}
+Valores con n bits :: 2^n :: combinaciones
+Rango de enteros sin signo :: 0\le x\le2^n-1
+Rango de enteros con signo :: -2^{n-1}\le x\le2^{n-1}-1 :: complemento a dos
+Complemento a dos :: -x=\overline{x}+1 :: negativo binario
+Tipos enteros en Java :: \texttt{byte}:8\quad\texttt{short}:16 ;; \texttt{int}:32\quad\texttt{long}:64\text{ bits} :: primitivos
+Tipos reales en Java :: \texttt{float}:32\quad\texttt{double}:64\text{ bits} :: primitivos punto flotante
+Suma binaria :: 0+0=0\quad0+1=1 ;; 1+1=10_2\quad1+1+1=11_2 :: aritmética acarreo
+Préstamo binario :: 10_2-1=1 :: resta aritmética
+Resta con complemento a dos :: A-B=A+(\overline{B}+1) :: binaria aritmética
+Producto binario :: 0\cdot0=0\quad0\cdot1=0 ;; 1\cdot0=0\quad1\cdot1=1 :: multiplicación aritmética
+División binaria :: D=d\cdot c+r,\quad0\le r<d :: dividendo divisor cociente residuo
+Acarreo en base b :: d_a+d_b+c\ge b\Rightarrow ;; \text{escribe }(d_a+d_b+c)-b,\ \text{lleva }1 :: suma octal hexadecimal
+Variable booleana :: A\in\{0,1\}
+Niveles TTL de entrada :: V_{IL}\le0.8\text{ V}\quad(0) ;; V_{IH}\ge2\text{ V}\quad(1) :: voltaje
+NOT :: F=\overline{A} :: negación complemento compuerta
+AND :: F=A\cdot B :: producto conjunción compuerta
+OR :: F=A+B :: suma disyunción compuerta
+NAND :: F=\overline{A\cdot B} :: compuerta
+NOR :: F=\overline{A+B} :: compuerta
+XOR :: F=A\oplus B=\overline{A}B+A\overline{B} :: or exclusiva compuerta
+XNOR :: F=\overline{A\oplus B}=\overline{A}\,\overline{B}+AB :: compuerta
+Identidad :: A+0=A\qquad A\cdot1=A :: ley de Boole
+Elemento nulo :: A+1=1\qquad A\cdot0=0 :: ley de Boole
+Complemento :: A+\overline{A}=1\qquad A\cdot\overline{A}=0 :: ley de Boole
+Idempotencia :: A+A=A\qquad A\cdot A=A :: ley de Boole
+Involución :: \overline{\overline{A}}=A :: ley de Boole doble negación
+Ley conmutativa :: A+B=B+A\qquad AB=BA :: Boole
+Ley asociativa :: A+(B+C)=(A+B)+C ;; A(BC)=(AB)C :: Boole
+Ley distributiva :: A(B+C)=AB+AC ;; A+BC=(A+B)(A+C) :: Boole
+Absorción :: A+AB=A\qquad A(A+B)=A :: ley de Boole
+Leyes de De Morgan :: \overline{A+B}=\overline{A}\cdot\overline{B} ;; \overline{A\cdot B}=\overline{A}+\overline{B} :: Boole
+Combinación de términos :: XY+X\overline{Y}=X :: simplificación adyacencia
+Función booleana :: F:\{0,1\}^n\to\{0,1\}
+Filas de la tabla de verdad :: 2^n
+Orden de las operaciones :: \text{NOT}\to\text{AND}\to\text{XOR}\to\text{OR} :: jerarquía Boole
+Mintérmino :: m_k=1\text{ solo en la fila }k
+Suma de productos :: F=\sum m(\dots) :: forma canónica mintérminos
+Orden del mapa de Karnaugh :: 00\quad01\quad11\quad10 :: código Gray
+Grupos de Karnaugh :: 1,\ 2,\ 4,\ 8,\ 16\text{ celdas} :: mapa potencias de 2
+Resistencia del LED :: R=\dfrac{V_{\text{fuente}}-V_{\text{LED}}}{I} :: ley de Ohm
+Semisumador :: S=A\oplus B\qquad C=A\cdot B :: half adder acarreo
+Sumador completo :: S=A\oplus B\oplus C_{in} ;; C_{out}=AB+C_{in}(A\oplus B) :: full adder acarreo
+Semirrestador :: D=A\oplus B\qquad B_{out}=\overline{A}B :: préstamo
+Restador completo :: D=A\oplus B\oplus B_{in} ;; B_{out}=\overline{A}B+\overline{(A\oplus B)}\,B_{in} :: préstamo
+Sumador de n bits :: C_{in,\,i+1}=C_{out,\,i} :: cascada acarreo
+Sumador y restador con control M :: M=0:\ A+B\qquad M=1:\ A-B ;; B_i\oplus M,\quad C_{in,\,0}=M
+Negación lógica :: \neg p\ \equiv\ \overline{p} :: proposición no
+Conjunción lógica :: p\land q\ \equiv\ p\cdot q :: proposición y
+Disyunción lógica :: p\lor q\ \equiv\ p+q :: proposición o
+## 3
+Problema :: \text{Estado inicial}\to\text{Proceso}\to\text{Meta}
+Diagrama EPS :: \text{Entrada}\to\text{Proceso}\to\text{Salida}
+Etapas de solución :: \text{Plantear}\to\text{Analizar}\to\text{Diseñar}\to ;; \text{Algoritmo}\to\text{Representar}\to\text{Probar} :: metodología
+Algoritmo en PSeInt :: psc` Algoritmo Nombre ;; > acciones ;; FinAlgoritmo :: pseudocódigo
+Definir variables en PSeInt :: psc` Definir n Como Entero ;; Definir x Como Real ;; Definir b Como Logico :: tipos pseudocódigo
+Entrada y salida en PSeInt :: psc` Leer x ;; Escribir "Texto", x :: pseudocódigo
+Asignación en PSeInt :: psc` x <- expresion :: pseudocódigo
+Operadores relacionales en PSeInt :: psc` =   <>   <   >   <=   >= :: pseudocódigo
+Operadores lógicos en PSeInt :: psc` NO p     p Y q     p O q :: pseudocódigo
+Residuo en PSeInt :: psc` a MOD b :: módulo pseudocódigo
+Condicional en PSeInt :: psc` Si condicion Entonces ;; > acciones ;; SiNo ;; > acciones ;; FinSi :: pseudocódigo simple doble
+Condicional múltiple en PSeInt :: psc` Segun x Hacer ;; > 1: ;; >> acciones ;; > De Otro Modo: ;; >> acciones ;; FinSegun :: pseudocódigo
+Ciclo Mientras :: psc` Mientras condicion Hacer ;; > acciones ;; FinMientras :: pseudocódigo PSeInt
+Ciclo Repetir :: psc` Repetir ;; > acciones ;; Hasta Que condicion :: pseudocódigo PSeInt
+Ciclo Para :: psc` Para i <- 1 Hasta n Con Paso 1 Hacer ;; > acciones ;; FinPara :: pseudocódigo PSeInt
+Contador :: c\leftarrow c+1 :: ciclo
+Acumulador :: s\leftarrow s+x :: ciclo suma
+Área del triángulo :: A=\dfrac{b\,h}{2}
+Promedio de tres datos :: \overline{x}=\dfrac{a+b+c}{3} :: media
+Celsius a Fahrenheit :: F=\dfrac{9}{5}\,C+32 :: temperatura
+Índice de masa corporal :: \text{IMC}=\dfrac{\text{peso (kg)}}{\text{estatura}^2\ (\text{m}^2)}
+Discriminante :: d=b^2-4ac :: ecuación cuadrática
+Fórmula general :: x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a} :: ecuación cuadrática
+Traducción de un programa en Java :: \texttt{.java}\ \xrightarrow{\ \texttt{javac}\ }\ \texttt{.class}\ \xrightarrow{\ \texttt{java}\ }\ \text{JVM} :: compilar bytecode
+Compilar y ejecutar :: cmd` javac Programa.java ;; java Programa :: consola
+Clase principal en Java :: java` public class Programa { ;; > public static void main(String[] args) { ;; >> sentencias; ;; > } ;; } :: main estructura
+Salida en Java :: java` System.out.println(x); ;; System.out.print(x); :: imprimir consola
+Declarar una variable :: java` tipo nombre = valor; :: Java asignación
+Asignación abreviada :: java` x += 3; ;; x -= 3; ;; x *= 3; ;; x /= 3; :: Java operadores
+Incremento y decremento :: java` i++; ;; i--; :: Java contador
+Operadores aritméticos en Java :: java` +   -   *   /   % :: suma resta producto división residuo
+División entera en Java :: \texttt{17 / 5}=3\qquad\texttt{17 \% 5}=2 :: cociente residuo módulo
+División real en Java :: \texttt{17 / 5.0}=3.4 :: double
+Operadores relacionales en Java :: java` ==   !=   <   >   <=   >= :: comparación
+Operadores lógicos en Java :: java` !p     p && q     p || q :: and or not
+Jerarquía de operadores en Java :: \texttt{( )}\to\texttt{!}\to\texttt{* / \%}\to\texttt{+ -}\to ;; \texttt{< > <= >=}\to\texttt{== !=}\to\texttt{\&\&}\to\texttt{||} :: precedencia
+Raíz cuadrada en Java :: java` Math.sqrt(x) :: función
+Potencia en Java :: java` Math.pow(a, b) :: función
+Valor absoluto en Java :: java` Math.abs(x) :: función
+Mayor y menor en Java :: java` Math.max(a, b) ;; Math.min(a, b) :: función máximo mínimo
+Redondeo en Java :: java` Math.round(x) ;; Math.ceil(x) ;; Math.floor(x) :: función techo piso
+Número pi en Java :: java` Math.PI :: constante
+Importar Scanner :: java` import java.util.Scanner; :: entrada teclado
+Crear un Scanner :: java` Scanner sc = new Scanner(System.in); :: entrada teclado
+Leer números :: java` int n = sc.nextInt(); ;; double x = sc.nextDouble(); :: Scanner entrada
+Leer texto :: java` String palabra = sc.next(); ;; String linea = sc.nextLine(); :: Scanner entrada cadena
+Leer un booleano :: java` boolean b = sc.nextBoolean(); :: Scanner entrada
+Leer un carácter :: java` char c = sc.next().charAt(0); :: Scanner entrada
+Condicional simple :: java` if (condicion) { ;; > sentencias; ;; } :: Java if
+Condicional doble :: java` if (condicion) { ;; > sentencias; ;; } else { ;; > sentencias; ;; } :: Java if else
+Condicional anidada :: java` if (condicion1) { ;; > sentencias; ;; } else if (condicion2) { ;; > sentencias; ;; } else { ;; > sentencias; ;; } :: Java else if rangos
+Condicional múltiple :: java` switch (x) { ;; > case 1: ;; >> sentencias; ;; >> break; ;; > default: ;; >> sentencias; ;; } :: Java switch
+Número par :: java` n % 2 == 0 :: módulo residuo Java
+Ciclo for :: java` for (int i = 1; i <= n; i++) { ;; > sentencias; ;; } :: Java
+Ciclo while :: java` while (condicion) { ;; > sentencias; ;; } :: Java
+Ciclo do-while :: java` do { ;; > sentencias; ;; } while (condicion); :: Java

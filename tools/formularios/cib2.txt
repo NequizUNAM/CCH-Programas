@@ -1,0 +1,159 @@
+## 1
+Clase y objeto :: \text{Clase}\ \xrightarrow{\ \texttt{new}\ }\ \text{Objeto} :: instancia
+Objeto :: \text{identidad}+\text{estado}+\text{comportamiento} :: instancia
+Principios de la POO :: \text{Abstracción}\quad\text{Encapsulamiento} ;; \text{Herencia}\quad\text{Polimorfismo} :: programación orientada a objetos
+Paquete :: java` package escuela; :: package
+Importación :: java` import java.util.Scanner; :: import
+Clase :: java` public class Alumno { ;; > atributos ;; > constructores ;; > métodos ;; } :: declaración
+Atributo privado :: java` private double promedio; :: encapsulamiento variable de instancia
+Constructor :: java` public Alumno(String nombre) { ;; > this.nombre = nombre; ;; } :: inicializar this
+Llamar a otro constructor :: java` this(1, 1); :: sobrecarga
+Getter :: java` public String getNombre() { ;; > return nombre; ;; } :: get método de acceso
+Setter :: java` public void setBase(double base) { ;; > if (base > 0) this.base = base; ;; } :: set validar
+Crear un objeto :: java` Alumno a = new Alumno("Ana"); :: instanciación new
+Notación punto :: java` objeto.metodo(argumentos) :: mensaje
+Público en UML :: uml` +   public :: visibilidad modificador de acceso
+Protegido en UML :: uml` #   protected :: visibilidad modificador de acceso
+De paquete en UML :: uml` ~   (sin modificador) :: visibilidad modificador de acceso
+Privado en UML :: uml` -   private :: visibilidad modificador de acceso
+Atributo en UML :: uml` -nombre: Tipo :: diagrama de clase
+Método en UML :: uml` +nombre(parametro: Tipo): TipoRetorno :: diagrama de clase
+Objeto en UML :: \underline{\texttt{a : Alumno}} ;; \texttt{nombre = "Ana"} :: diagrama de objetos
+Constante :: java` static final double IVA = 0.16; :: final
+Patrón MVC :: \text{Modelo}\leftrightarrow\text{Controlador}\leftrightarrow\text{Vista}
+Partes de un método :: java` public static double media(double a, double b) { ;; > return (a + b) / 2; ;; } :: modificador tipo de retorno parámetros
+Firma de un método :: java` media(double, double) :: nombre y tipos
+Método de instancia :: java` objeto.metodo() :: invocar
+Método de clase :: java` Clase.metodo() :: static invocar
+Dependencia :: java` void agregar(Producto p) :: uso colaboración
+Herencia entre clases :: java` class Estudiante extends Persona :: colaboración es un
+Implementación :: java` class Fijo implements Imprimible :: colaboración interfaz
+Agregación :: java` private ArrayList<Alumno> alumnos; :: colaboración tiene un
+Área y perímetro del rectángulo :: A=b\,h\qquad P=2(b+h)
+Celsius a Fahrenheit :: F=\dfrac{9}{5}\,C+32 :: temperatura
+## 2
+Condicional doble :: java` if (condicion) { ;; > sentencias; ;; } else { ;; > sentencias; ;; } :: if else
+Condicional anidada :: java` if (condicion1) { ;; > sentencias; ;; } else if (condicion2) { ;; > sentencias; ;; } else { ;; > sentencias; ;; } :: else if
+Operador ternario :: java` condicion ? valor1 : valor2 :: condicional
+Condicional múltiple :: java` switch (x) { ;; > case 1: ;; >> sentencias; ;; >> break; ;; > default: ;; >> sentencias; ;; } :: switch
+Manejo de excepciones :: java` try { ;; > sentencias; ;; } catch (Exception e) { ;; > sentencias; ;; } finally { ;; > sentencias; ;; } :: try catch finally error
+Lanzar una excepción :: java` throw new IllegalArgumentException("Texto"); :: throw error
+Mensaje de una excepción :: java` e.getMessage() :: error
+División entera entre cero :: java` ArithmeticException :: excepción error
+Índice fuera del arreglo :: java` ArrayIndexOutOfBoundsException :: excepción error
+Referencia nula :: java` NullPointerException :: excepción error null
+Texto que no es número :: java` NumberFormatException :: excepción error
+Dato de otro tipo en Scanner :: java` InputMismatchException :: excepción error
+Ciclo for :: java` for (int i = 0; i < n; i++) { ;; > sentencias; ;; } :: repetitiva
+Ciclo while :: java` while (condicion) { ;; > sentencias; ;; } :: repetitiva
+Ciclo do-while :: java` do { ;; > sentencias; ;; } while (condicion); :: repetitiva
+Factorial :: n!=1\cdot2\cdots n,\qquad0!=1
+Máximo común divisor :: \text{mcd}(a,b)=\text{mcd}(b,\ a\bmod b) ;; \text{mcd}(a,0)=a :: algoritmo de Euclides
+Último dígito :: java` n % 10 :: residuo
+Quitar el último dígito :: java` n /= 10; :: división entera
+Arreglo con tamaño :: java` int[] a = new int[4]; :: declaración unidimensional
+Arreglo con valores :: java` double[] x = {8.5, 6.0, 9.5}; :: declaración unidimensional
+Índices de un arreglo :: 0\le i\le\texttt{a.length}-1 :: unidimensional
+Elemento de un arreglo :: java` a[i] :: acceso
+Tamaño de un arreglo :: java` a.length :: longitud
+Recorrido de un arreglo :: java` for (int i = 0; i < a.length; i++) { ;; > sentencias; ;; } :: for unidimensional
+Promedio de un arreglo :: \overline{x}=\dfrac{x_0+x_1+\cdots+x_{n-1}}{n} :: media
+Ordenar un arreglo :: java` Arrays.sort(a); :: clase Arrays
+Arreglo a texto :: java` Arrays.toString(a) :: clase Arrays
+Llenar un arreglo :: java` Arrays.fill(a, v); :: clase Arrays
+Copiar un arreglo :: java` Arrays.copyOf(a, n) :: clase Arrays
+Comparar arreglos :: java` Arrays.equals(a, b) :: clase Arrays
+Ciclo for-each :: java` for (int x : a) { ;; > sentencias; ;; } :: recorrido
+Matriz con tamaño :: java` int[][] m = new int[3][4]; :: arreglo bidimensional declaración
+Matriz con valores :: java` int[][] m = {{1, 2, 3}, {4, 5, 6}}; :: arreglo bidimensional declaración
+Elemento de una matriz :: java` m[f][c] :: arreglo bidimensional fila columna
+Filas y columnas :: java` m.length ;; m[f].length :: arreglo bidimensional tamaño matriz
+Recorrido de una matriz :: java` for (int f = 0; f < m.length; f++) { ;; > for (int c = 0; c < m[f].length; c++) { ;; >> sentencias; ;; > } ;; } :: arreglo bidimensional for anidado
+Total de una fila :: T_f=\sum_{c}v_{f,c} :: matriz suma
+Total de una columna :: T_c=\sum_{f}v_{f,c} :: matriz suma
+Diagonal principal :: java` v[i][i] :: matriz cuadrada
+Transpuesta :: java` t[c][f] = v[f][c]; :: matriz
+Crear un ArrayList :: java` ArrayList<String> l = new ArrayList<>(); :: lista dinámica
+Agregar a la lista :: java` l.add(x); ;; l.add(i, x); :: ArrayList insertar
+Leer de la lista :: java` l.get(i) :: ArrayList elemento
+Reemplazar en la lista :: java` l.set(i, x); :: ArrayList
+Eliminar de la lista :: java` l.remove(i); ;; l.remove(x); :: ArrayList
+Tamaño de la lista :: java` l.size() :: ArrayList
+Buscar en la lista :: java` l.contains(x) ;; l.indexOf(x) :: ArrayList
+Vaciar la lista :: java` l.clear(); ;; l.isEmpty() :: ArrayList
+## 3
+Herencia :: java` public class Estudiante extends Persona { ;; > atributos ;; > métodos ;; } :: subclase superclase extends
+Relación de herencia :: \text{subclase}\ \textbf{es un}\ \text{superclase}
+Relación de composición :: \text{clase}\ \textbf{tiene un}\ \text{objeto} :: agregación
+Atributo protegido :: java` protected String nombre; :: protected
+Constructor de la superclase :: java` super(nombre, edad); :: super
+Método de la superclase :: java` super.metodo() :: super
+Miembro del objeto actual :: java` this.atributo ;; this.metodo() :: this
+Raíz de la jerarquía :: java` java.lang.Object :: Object
+Clases envolventes :: \texttt{int}\to\texttt{Integer}\quad\texttt{double}\to\texttt{Double} ;; \texttt{char}\to\texttt{Character}\quad\texttt{boolean}\to\texttt{Boolean} :: wrapper
+Autoboxing :: java` Integer a = 5; :: envolvente
+Unboxing :: java` int b = a; :: envolvente
+Sobrescritura :: java` @Override ;; public double getArea() { ;; > return base * altura; ;; } :: override redefinir
+Sobrecarga :: java` String mover() ;; String mover(int km) :: overload distinta firma
+Polimorfismo :: java` Figura f = new Circulo(1); ;; f.getArea(); :: enlace dinámico
+Ciclo polimórfico :: java` for (Figura f : figs) { ;; > total += f.getArea(); ;; } :: polimorfismo for-each
+Objeto a texto :: java` @Override ;; public String toString() { ;; > return "Texto"; ;; } :: toString
+Clase abstracta :: java` public abstract class Funcion { ;; > public abstract double f(double x); ;; } :: abstract método abstracto
+Interfaz :: java` public interface Evaluable { ;; > double f(double x); ;; } :: interface
+Clase que implementa una interfaz :: java` public class Recta implements Evaluable { ;; > métodos ;; } :: implements
+Clase anónima :: java` Funcion lin = new Funcion() { ;; > @Override ;; > public double f(double x) { ;; >> return 2 * x + 1; ;; > } ;; }; :: implementación
+Tipo de un objeto :: java` objeto instanceof Clase :: instanceof
+Clase de un objeto :: java` objeto.getClass() :: getClass
+Área del círculo :: A=\pi r^2
+Área del rectángulo :: A=b\,h
+Ancho del rectángulo de Riemann :: h=\dfrac{b-a}{n} :: integral
+Suma de Riemann por la izquierda :: \int_a^b f(x)\,dx\approx h\sum_{i=0}^{n-1}f(a+ih) :: integral
+Índice de masa corporal :: \text{IMC}=\dfrac{\text{peso (kg)}}{\text{estatura}^2\ (\text{m}^2)}
+Capas de un proyecto :: \text{Presentación}\leftrightarrow\text{Lógica} :: vista modelo
+## 4
+Importar Swing :: java` import javax.swing.*; ;; import java.awt.*; ;; import java.awt.event.*; :: AWT eventos
+Coordenadas de la pantalla :: \text{origen }(0,0):\text{ arriba a la izquierda} ;; x\to\text{derecha}\qquad y\to\text{abajo} :: píxeles
+Texto a entero :: java` int n = Integer.parseInt(s); :: conversión cadena
+Texto a decimal :: java` double d = Double.parseDouble(s); :: conversión cadena
+Texto a booleano :: java` boolean b = Boolean.parseBoolean(s); :: conversión cadena
+Número a texto :: java` String s = String.valueOf(n); :: conversión cadena
+Jerarquía de JButton :: \texttt{Object}\to\texttt{Component}\to\texttt{Container}\to ;; \texttt{JComponent}\to\texttt{AbstractButton}\to\texttt{JButton} :: herencia Swing
+Ventana :: java` JFrame v = new JFrame("Título"); :: JFrame
+Tamaño de la ventana :: java` v.setSize(ancho, alto); :: JFrame
+Cerrar la ventana :: java` v.setDefaultCloseOperation( ;; > JFrame.EXIT_ON_CLOSE); :: JFrame
+Mostrar la ventana :: java` v.setVisible(true); :: JFrame
+Iniciar la interfaz :: java` SwingUtilities.invokeLater( ;; > () -> new Ventana().setVisible(true)); :: hilo de eventos
+Panel :: java` JPanel p = new JPanel(); :: JPanel contenedor
+Panel sin administrador :: java` JPanel p = new JPanel(null); :: JPanel coordenadas layout
+Agregar un componente :: java` p.add(componente); :: contenedor
+Posición y tamaño :: java` componente.setBounds(x, y, ancho, alto); :: coordenadas
+Color de fondo :: java` p.setBackground(Color.RED); :: JPanel
+Etiqueta :: java` JLabel et = new JLabel("Texto"); :: JLabel
+Campo de texto :: java` JTextField campo = new JTextField(10); :: JTextField
+Área de texto :: java` JTextArea area = new JTextArea(); :: JTextArea
+Leer el texto :: java` campo.getText() :: JTextField JTextArea
+Cambiar el texto :: java` et.setText("Texto"); :: JLabel JTextField
+Agregar texto al final :: java` area.append("Texto"); :: JTextArea
+Ajustar los renglones :: java` area.setLineWrap(true); :: JTextArea
+Dibujar en un panel :: java` @Override ;; protected void paintComponent(Graphics g) { ;; > super.paintComponent(g); ;; > sentencias; ;; } :: Graphics
+Dibujar una línea :: java` g.drawLine(x1, y1, x2, y2); :: Graphics
+Dibujar un rectángulo :: java` g.drawRect(x, y, ancho, alto); ;; g.fillRect(x, y, ancho, alto); :: Graphics
+Dibujar un óvalo :: java` g.drawOval(x, y, ancho, alto); ;; g.fillOval(x, y, ancho, alto); :: Graphics círculo
+Dibujar un arco :: java` g.drawArc(x, y, ancho, alto, ;; > inicio, angulo); :: Graphics
+Dibujar un texto :: java` g.drawString("Texto", x, y); :: Graphics
+Color del dibujo :: java` g.setColor(Color.BLUE); :: Graphics
+Botón :: java` JButton boton = new JButton("Texto"); :: JButton
+Ciclo de un evento :: \text{Clic}\to\texttt{ActionEvent}\to\texttt{actionPerformed} :: JButton
+Escuchador con lambda :: java` boton.addActionListener(e -> { ;; > sentencias; ;; }); :: ActionListener evento
+Escuchador con la ventana :: java` boton.addActionListener(this); :: ActionListener evento
+Método del escuchador :: java` @Override ;; public void actionPerformed(ActionEvent e) { ;; > sentencias; ;; } :: ActionListener evento
+Origen del evento :: java` e.getSource() :: ActionEvent
+Casilla de verificación :: java` JCheckBox c = new JCheckBox("Texto"); :: JCheckBox
+Botón de opción :: java` JRadioButton r = new JRadioButton("Texto"); :: JRadioButton
+Grupo de botones de opción :: java` ButtonGroup grupo = new ButtonGroup(); ;; grupo.add(r); :: ButtonGroup JRadioButton
+Saber si está seleccionado :: java` c.isSelected() :: JCheckBox JRadioButton
+Escuchador de cambios :: java` r.addChangeListener(e -> { ;; > sentencias; ;; }); :: ChangeListener evento
+Barra de menús :: java` JMenuBar barra = new JMenuBar(); ;; v.setJMenuBar(barra); :: JMenuBar
+Menú :: java` JMenu menu = new JMenu("Archivo"); ;; barra.add(menu); :: JMenu
+Elemento de menú :: java` JMenuItem item = new JMenuItem("Nuevo"); ;; menu.add(item); :: JMenuItem
+Separador de menú :: java` menu.addSeparator(); :: JMenu
