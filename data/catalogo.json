@@ -191,6 +191,12 @@
      "numeracion": "A.2",
      "titulo": "Formulario de Matemáticas I",
      "archivo": "materias/mat1/anexo-02-formulario-de-matematicas-1.html"
+    },
+    {
+     "codigo": "MAT1-AX03",
+     "numeracion": "A.3",
+     "titulo": "Ejercicios: 46 problemas de las cuatro unidades (complementario)",
+     "archivo": "materias/mat1/anexo-03-ejercicios.html"
     }
    ]
   },
