@@ -1,6 +1,6 @@
 <?php
 /* Genera el anexo «Ejercicios: Java desde cero» de Cibernética y Computación II (CIB2-AX02, checklist.json, verificación 106).
-   30 ejercicios graduados para quien nunca ha programado: empiezan con «Hola mundo» y recorren los aprendizajes de las
+   40 ejercicios graduados para quien nunca ha programado: empiezan con «Hola mundo» y recorren los aprendizajes de las
    cuatro unidades del Programa de Estudio 2024. Cada ejercicio trae su planteamiento y la solución completa (plegada),
    con el código escrito completo y comentado, sin abreviaturas, y la salida esperada.
    Uso: php tools/cib/anexo_ejercicios_cib2.php  (desde la raíz del proyecto) */
@@ -1581,12 +1581,420 @@ JAVA]],
   'salida' => "Escribe «hola mundo java» → Editar › Contar palabras → «Palabras: 3»\nEditar › Mayúsculas → el texto queda «HOLA MUNDO JAVA»\nArchivo › Nuevo → el área queda vacía",
   'como' => 'Los menús siguen una jerarquía de contenedores (barra → menú → opción), igual que la jerarquía de clases de Swing que se estudia en 4.3. Cada <code>JMenuItem</code> funciona como un botón: responde con un <code>ActionListener</code>.'];
 
+
+/* ======================= Práctica extra (31 a 40): del básico al intermedio, con el carro como hilo conductor ======================= */
+$E[] = ['u' => 5, 'apr' => 'U1 · A2 y A5', 'tema' => '1.1 y 1.3', 'nivel' => 1, 'tit' => 'Mi primera clase: Carro',
+  'plan' => '<p>Crea la clase <b>Carro</b> con los atributos <b>marca</b>, <b>modelo</b> (año) y <b>velocidad</b> (empieza en 0) y un método <code>mostrar()</code> que escriba sus datos. En otra clase con <code>main</code> crea un carro Nissan 2020 y muéstralo.</p>',
+  'pistas' => ['Una clase es el molde; el objeto se crea con <code>new</code>.', 'El constructor se llama igual que la clase y no lleva tipo de retorno.'],
+  'archivos' => [['Carro.java', <<<'JAVA'
+public class Carro {
+
+    // Atributos: lo que el carro "tiene"
+    private String marca;
+    private int modelo;
+    private int velocidad;
+
+    // Constructor: da valores iniciales al crear el objeto
+    public Carro(String marca, int modelo) {
+        this.marca = marca;
+        this.modelo = modelo;
+        this.velocidad = 0;
+    }
+
+    // Método: lo que el carro "hace"
+    public void mostrar() {
+        System.out.println("Marca: " + marca);
+        System.out.println("Modelo: " + modelo);
+        System.out.println("Velocidad: " + velocidad + " km/h");
+    }
+}
+JAVA], ['PruebaCarro.java', <<<'JAVA'
+public class PruebaCarro {
+
+    public static void main(String[] args) {
+        Carro miCarro = new Carro("Nissan", 2020);
+        miCarro.mostrar();
+    }
+}
+JAVA]],
+  'salida' => "Marca: Nissan\nModelo: 2020\nVelocidad: 0 km/h",
+  'como' => '<code>this.marca</code> es el atributo del objeto y <code>marca</code> (sin this) el parámetro del constructor. Los atributos son <b>privados</b> para que solo los métodos de la clase los cambien.'];
+
+$E[] = ['u' => 5, 'apr' => 'U1 · A5 y A7', 'tema' => '1.3 y 1.5', 'nivel' => 1, 'tit' => 'Acelerar y frenar con límites',
+  'plan' => '<p>Agrega a la clase <b>Carro</b> los métodos <code>acelerar(int cuanto)</code> y <code>frenar(int cuanto)</code>. La velocidad nunca debe pasar de 180 km/h ni bajar de 0. Prueba: acelera 50, acelera 150, frena 200.</p>',
+  'pistas' => ['Dentro del método, revisa con <code>if</code> antes de cambiar el atributo.', 'Un método <code>getVelocidad()</code> permite leer el atributo privado desde fuera.'],
+  'archivos' => [['Carro.java', <<<'JAVA'
+public class Carro {
+
+    private String marca;
+    private int velocidad;
+    private final int VELOCIDAD_MAXIMA = 180;
+
+    public Carro(String marca) {
+        this.marca = marca;
+        this.velocidad = 0;
+    }
+
+    public void acelerar(int cuanto) {
+        velocidad = velocidad + cuanto;
+        if (velocidad > VELOCIDAD_MAXIMA) {
+            velocidad = VELOCIDAD_MAXIMA;
+        }
+    }
+
+    public void frenar(int cuanto) {
+        velocidad = velocidad - cuanto;
+        if (velocidad < 0) {
+            velocidad = 0;
+        }
+    }
+
+    public int getVelocidad() {
+        return velocidad;
+    }
+
+    public String getMarca() {
+        return marca;
+    }
+}
+JAVA], ['PruebaVelocidad.java', <<<'JAVA'
+public class PruebaVelocidad {
+
+    public static void main(String[] args) {
+        Carro carro = new Carro("Mazda");
+        carro.acelerar(50);
+        System.out.println("Después de acelerar 50: " + carro.getVelocidad() + " km/h");
+        carro.acelerar(150);
+        System.out.println("Después de acelerar 150: " + carro.getVelocidad() + " km/h");
+        carro.frenar(200);
+        System.out.println("Después de frenar 200: " + carro.getVelocidad() + " km/h");
+    }
+}
+JAVA]],
+  'salida' => "Después de acelerar 50: 50 km/h\nDespués de acelerar 150: 180 km/h\nDespués de frenar 200: 0 km/h",
+  'como' => 'Así se protege el estado del objeto: nadie puede poner la velocidad en 250 o en −20, porque el único camino para cambiarla pasa por los métodos que la revisan (<b>encapsulamiento</b>).'];
+
+$E[] = ['u' => 5, 'apr' => 'U1 · A7', 'tema' => '1.5', 'nivel' => 2, 'tit' => 'Contar cuántos carros se han creado (static)',
+  'plan' => '<p>Agrega a <b>Carro</b> un atributo de clase <code>static int totalCarros</code> que aumente cada vez que se crea un carro, y un método de clase <code>getTotalCarros()</code>. Crea tres carros y muestra el total.</p>',
+  'pistas' => ['Un atributo <code>static</code> es uno solo para toda la clase, no uno por objeto.', 'Un método <code>static</code> se llama con el nombre de la clase: <code>Carro.getTotalCarros()</code>.'],
+  'archivos' => [['Carro.java', <<<'JAVA'
+public class Carro {
+
+    private static int totalCarros = 0;   // de la clase: lo comparten todos
+    private String placa;                 // de instancia: uno por carro
+
+    public Carro(String placa) {
+        this.placa = placa;
+        totalCarros = totalCarros + 1;
+    }
+
+    public static int getTotalCarros() {
+        return totalCarros;
+    }
+
+    public String getPlaca() {
+        return placa;
+    }
+}
+JAVA], ['PruebaContador.java', <<<'JAVA'
+public class PruebaContador {
+
+    public static void main(String[] args) {
+        System.out.println("Carros al inicio: " + Carro.getTotalCarros());
+        Carro a = new Carro("ABC-123");
+        Carro b = new Carro("XYZ-987");
+        Carro c = new Carro("MEX-2026");
+        System.out.println("Placas: " + a.getPlaca() + ", " + b.getPlaca() + ", " + c.getPlaca());
+        System.out.println("Carros creados: " + Carro.getTotalCarros());
+    }
+}
+JAVA]],
+  'salida' => "Carros al inicio: 0\nPlacas: ABC-123, XYZ-987, MEX-2026\nCarros creados: 3",
+  'como' => 'Cada objeto tiene su propia placa, pero <code>totalCarros</code> es uno solo. Por eso, aunque se crean tres objetos, el contador acumula: 0, 1, 2, 3.'];
+
+$E[] = ['u' => 5, 'apr' => 'U2 · A1', 'tema' => '2.1', 'nivel' => 1, 'tit' => '¿Hay multa? (if, else if, else)',
+  'plan' => '<p>Pide la velocidad de un carro en una vía de 80 km/h. Muestra «Sin multa» si va a 80 o menos, «Advertencia» si va a más de 80 y hasta 100, y «Multa» si va a más de 100.</p>',
+  'ejemplo' => "Velocidad (km/h): 95\nAdvertencia: vas 15 km/h arriba del límite",
+  'pistas' => ['Revisa las condiciones de la más estricta a la más general.', 'Con <code>else if</code> solo se ejecuta la primera condición verdadera.'],
+  'archivos' => [['Multa.java', <<<'JAVA'
+import java.util.Scanner;
+
+public class Multa {
+
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        final int LIMITE = 80;
+
+        System.out.print("Velocidad (km/h): ");
+        int velocidad = entrada.nextInt();
+
+        if (velocidad <= LIMITE) {
+            System.out.println("Sin multa");
+        } else if (velocidad <= 100) {
+            System.out.println("Advertencia: vas " + (velocidad - LIMITE) + " km/h arriba del límite");
+        } else {
+            System.out.println("Multa: vas " + (velocidad - LIMITE) + " km/h arriba del límite");
+        }
+        entrada.close();
+    }
+}
+JAVA]],
+  'salida' => "Velocidad (km/h): 95\nAdvertencia: vas 15 km/h arriba del límite",
+  'como' => 'Si la velocidad es 95, la primera condición (95 ≤ 80) es falsa y la segunda (95 ≤ 100) es verdadera: se muestra la advertencia y ya no se revisa el <code>else</code>.'];
+
+$E[] = ['u' => 5, 'apr' => 'U2 · A3', 'tema' => '2.3', 'nivel' => 1, 'tit' => 'Cuenta regresiva del semáforo (for)',
+  'plan' => '<p>Un semáforo peatonal cuenta de 10 a 1 antes de cambiar a rojo. Muestra la cuenta en un renglón y al final «¡Alto!».</p>',
+  'pistas' => ['El contador puede ir hacia atrás: <code>for (int i = 10; i >= 1; i--)</code>.', '<code>print</code> deja todo en el mismo renglón.'],
+  'archivos' => [['Semaforo.java', <<<'JAVA'
+public class Semaforo {
+
+    public static void main(String[] args) {
+        for (int segundos = 10; segundos >= 1; segundos--) {
+            System.out.print(segundos + " ");
+        }
+        System.out.println();
+        System.out.println("¡Alto!");
+    }
+}
+JAVA]],
+  'salida' => "10 9 8 7 6 5 4 3 2 1 \n¡Alto!",
+  'como' => 'El <code>for</code> tiene tres partes: inicio (10), condición (mientras sea ≥ 1) y cambio (restar 1). Se repite 10 veces.'];
+
+$E[] = ['u' => 5, 'apr' => 'U2 · A4 y A5', 'tema' => '2.4', 'nivel' => 2, 'tit' => 'Velocidades registradas en un arreglo',
+  'plan' => '<p>Un radar registró estas velocidades: 72, 95, 64, 110, 88, 79. Guárdalas en un arreglo y muestra el promedio, la velocidad máxima y cuántos carros pasaron de 80 km/h.</p>',
+  'pistas' => ['Recorre el arreglo con un <code>for</code> de 0 a <code>length - 1</code>.', 'Para la máxima, empieza suponiendo que la primera es la mayor.'],
+  'archivos' => [['Radar.java', <<<'JAVA'
+public class Radar {
+
+    public static void main(String[] args) {
+        int[] velocidades = {72, 95, 64, 110, 88, 79};
+        int suma = 0;
+        int maxima = velocidades[0];
+        int excedidos = 0;
+
+        for (int i = 0; i < velocidades.length; i++) {
+            suma = suma + velocidades[i];
+            if (velocidades[i] > maxima) {
+                maxima = velocidades[i];
+            }
+            if (velocidades[i] > 80) {
+                excedidos = excedidos + 1;
+            }
+        }
+
+        double promedio = (double) suma / velocidades.length;
+        System.out.println("Promedio: " + promedio + " km/h");
+        System.out.println("Máxima: " + maxima + " km/h");
+        System.out.println("Pasaron de 80 km/h: " + excedidos);
+    }
+}
+JAVA]],
+  'salida' => "Promedio: 84.66666666666667 km/h\nMáxima: 110 km/h\nPasaron de 80 km/h: 3",
+  'como' => '<code>(double) suma</code> convierte la suma a decimal antes de dividir; sin él, 508 / 6 daría 84 (división entera). Comprobación: 508 / 6 ≈ 84.67.'];
+
+$E[] = ['u' => 5, 'apr' => 'U2 · A2', 'tema' => '2.2', 'nivel' => 2, 'tit' => 'Pedir el kilometraje hasta que sea un número',
+  'plan' => '<p>Pide el kilometraje de un carro. Si el usuario escribe letras, muestra «Escribe solo números» y vuelve a preguntar; si escribe un número negativo, también vuelve a preguntar. Al final muestra el kilometraje válido.</p>',
+  'ejemplo' => "Kilometraje: mucho\nEscribe solo números\nKilometraje: -5\nNo puede ser negativo\nKilometraje: 45000\nKilometraje registrado: 45000 km",
+  'pistas' => ['<code>Integer.parseInt(texto)</code> lanza <code>NumberFormatException</code> si el texto no es un número.', 'Repite con un <code>while</code> mientras no tengas un dato válido.'],
+  'archivos' => [['Kilometraje.java', <<<'JAVA'
+import java.util.Scanner;
+
+public class Kilometraje {
+
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+        int km = -1;
+        boolean valido = false;
+
+        while (!valido) {
+            System.out.print("Kilometraje: ");
+            String texto = entrada.nextLine();
+            try {
+                km = Integer.parseInt(texto);
+                if (km < 0) {
+                    System.out.println("No puede ser negativo");
+                } else {
+                    valido = true;
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Escribe solo números");
+            }
+        }
+        System.out.println("Kilometraje registrado: " + km + " km");
+        entrada.close();
+    }
+}
+JAVA]],
+  'salida' => "Kilometraje: mucho\nEscribe solo números\nKilometraje: -5\nNo puede ser negativo\nKilometraje: 45000\nKilometraje registrado: 45000 km",
+  'como' => 'El <code>try</code> intenta convertir el texto; si falla, el programa no se detiene: salta al <code>catch</code>, avisa y el <code>while</code> vuelve a preguntar.'];
+
+$E[] = ['u' => 5, 'apr' => 'U3 · A1', 'tema' => '3.1', 'nivel' => 1, 'tit' => 'Herencia: Vehiculo, Carro y Moto',
+  'plan' => '<p>Crea la clase <b>Vehiculo</b> (marca y número de ruedas, método <code>describir()</code>) y las clases hijas <b>Carro</b> y <b>Moto</b>, que usan <code>super</code> para dar las ruedas (4 y 2). Crea un carro y una moto y descríbelos.</p>',
+  'pistas' => ['<code>class Carro extends Vehiculo</code> hereda atributos y métodos.', 'El constructor de la hija llama al del padre con <code>super(...)</code>.'],
+  'archivos' => [['Vehiculo.java', <<<'JAVA'
+public class Vehiculo {
+
+    protected String marca;
+    protected int ruedas;
+
+    public Vehiculo(String marca, int ruedas) {
+        this.marca = marca;
+        this.ruedas = ruedas;
+    }
+
+    public void describir() {
+        System.out.println(marca + " con " + ruedas + " ruedas");
+    }
+}
+JAVA], ['Carro.java', <<<'JAVA'
+public class Carro extends Vehiculo {
+
+    public Carro(String marca) {
+        super(marca, 4);
+    }
+}
+JAVA], ['Moto.java', <<<'JAVA'
+public class Moto extends Vehiculo {
+
+    public Moto(String marca) {
+        super(marca, 2);
+    }
+}
+JAVA], ['PruebaVehiculos.java', <<<'JAVA'
+public class PruebaVehiculos {
+
+    public static void main(String[] args) {
+        Carro carro = new Carro("Toyota");
+        Moto moto = new Moto("Italika");
+        carro.describir();
+        moto.describir();
+    }
+}
+JAVA]],
+  'salida' => "Toyota con 4 ruedas\nItalika con 2 ruedas",
+  'como' => 'Carro y Moto no escriben <code>describir()</code>: lo heredan de Vehiculo. Solo cambian el número de ruedas que mandan con <code>super</code>.'];
+
+$E[] = ['u' => 5, 'apr' => 'U3 · A2 y A3', 'tema' => '3.2 y 3.3', 'nivel' => 3, 'tit' => 'Polimorfismo: la tenencia de cada vehículo',
+  'plan' => '<p>Haz <b>Vehiculo</b> una clase <b>abstracta</b> con el método abstracto <code>double tenencia()</code>. El carro paga 3 % de su valor y la moto 1.5 %. Guarda en un arreglo de <b>Vehiculo</b> un carro de $250 000 y una moto de $40 000, y muestra la tenencia de cada uno y el total.</p>',
+  'pistas' => ['Una clase abstracta no se puede instanciar; sus hijas deben escribir los métodos abstractos.', 'Un arreglo <code>Vehiculo[]</code> puede guardar carros y motos.'],
+  'archivos' => [['Vehiculo.java', <<<'JAVA'
+public abstract class Vehiculo {
+
+    protected String nombre;
+    protected double valor;
+
+    public Vehiculo(String nombre, double valor) {
+        this.nombre = nombre;
+        this.valor = valor;
+    }
+
+    public abstract double tenencia();
+
+    public String getNombre() {
+        return nombre;
+    }
+}
+JAVA], ['Carro.java', <<<'JAVA'
+public class Carro extends Vehiculo {
+
+    public Carro(String nombre, double valor) {
+        super(nombre, valor);
+    }
+
+    @Override
+    public double tenencia() {
+        return valor * 0.03;
+    }
+}
+JAVA], ['Moto.java', <<<'JAVA'
+public class Moto extends Vehiculo {
+
+    public Moto(String nombre, double valor) {
+        super(nombre, valor);
+    }
+
+    @Override
+    public double tenencia() {
+        return valor * 0.015;
+    }
+}
+JAVA], ['PruebaTenencia.java', <<<'JAVA'
+public class PruebaTenencia {
+
+    public static void main(String[] args) {
+        Vehiculo[] flotilla = new Vehiculo[2];
+        flotilla[0] = new Carro("Carro", 250000);
+        flotilla[1] = new Moto("Moto", 40000);
+
+        double total = 0;
+        for (int i = 0; i < flotilla.length; i++) {
+            double pago = flotilla[i].tenencia();
+            System.out.println(flotilla[i].getNombre() + ": $" + pago);
+            total = total + pago;
+        }
+        System.out.println("Total: $" + total);
+    }
+}
+JAVA]],
+  'salida' => "Carro: \$7500.0\nMoto: \$600.0\nTotal: \$8100.0",
+  'como' => 'La misma instrucción <code>flotilla[i].tenencia()</code> hace cosas distintas según el objeto: eso es <b>polimorfismo</b>. Comprobación: 250 000 × 0.03 = 7 500 y 40 000 × 0.015 = 600. (Para valores con decimales, Java puede mostrar dígitos de redondeo de <code>double</code>.)'];
+
+$E[] = ['u' => 5, 'apr' => 'U4 · A3 y A4', 'tema' => '4.4 y 4.5', 'nivel' => 2, 'tit' => 'Tablero del carro: botones acelerar y frenar',
+  'plan' => '<p>Haz una ventana con una etiqueta que muestre «Velocidad: 0 km/h» y dos botones, <b>Acelerar</b> y <b>Frenar</b>, que cambien la velocidad de 10 en 10 sin pasar de 180 ni bajar de 0. Usa la clase <b>Carro</b> del ejercicio 32 para la lógica.</p>',
+  'pistas' => ['La ventana hereda de <code>JFrame</code>; los componentes se agregan a un panel.', 'Cada botón necesita un <code>ActionListener</code> que llame al método del carro y actualice la etiqueta.'],
+  'archivos' => [['VentanaCarro.java', <<<'JAVA'
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+
+public class VentanaCarro extends JFrame implements ActionListener {
+
+    private Carro carro = new Carro("Mazda");      // la lógica (ejercicio 32)
+    private JLabel etiqueta = new JLabel("Velocidad: 0 km/h");
+    private JButton acelerar = new JButton("Acelerar");
+    private JButton frenar = new JButton("Frenar");
+
+    public VentanaCarro() {
+        super("Tablero del carro");
+        setLayout(new FlowLayout());
+        add(etiqueta);
+        add(acelerar);
+        add(frenar);
+        acelerar.addActionListener(this);
+        frenar.addActionListener(this);
+        setSize(320, 110);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLocationRelativeTo(null);
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent evento) {
+        if (evento.getSource() == acelerar) {
+            carro.acelerar(10);
+        } else {
+            carro.frenar(10);
+        }
+        etiqueta.setText("Velocidad: " + carro.getVelocidad() + " km/h");
+    }
+
+    public static void main(String[] args) {
+        new VentanaCarro().setVisible(true);
+    }
+}
+JAVA]],
+  'salida' => "Al abrir: «Velocidad: 0 km/h»\nAcelerar × 3 → «Velocidad: 30 km/h»\nFrenar × 5 → «Velocidad: 0 km/h» (no baja de 0)",
+  'como' => 'La ventana solo <b>presenta</b>; los límites de velocidad están en la clase Carro (la <b>lógica</b>). Si mañana cambian a consola o a otra ventana, Carro no se toca.'];
+
 /* ======================= Página ======================= */
 $UN = [
   1 => ['Unidad 1 · Fundamentos de programación orientada a objetos con Java', '#0d6efd', 'De «Hola mundo» a clases, objetos, UML, colaboración y métodos static'],
   2 => ['Unidad 2 · Estructuras de control y estructuras de datos', '#198754', 'if, switch, try-catch, for, while, do-while, arreglos, for-each, matrices y ArrayList'],
   3 => ['Unidad 3 · Herencia y polimorfismo', '#6f42c1', 'extends, super, sobrescritura, clases abstractas y lógica separada de la presentación'],
   4 => ['Unidad 4 · Interfaz gráfica de usuario (Swing)', '#d63384', 'JFrame, JLabel, JTextField, JTextArea, JButton, JCheckBox, JRadioButton y menús'],
+  5 => ['Práctica extra · El carro, del básico al intermedio', '#fd7e14', 'Diez ejercicios más de las cuatro unidades con un mismo ejemplo: la clase Carro'],
 ];
 $NIV = [1 => ['Básico', 'bas'], 2 => ['Intermedio', 'int'], 3 => ['Reto', 'ret']];
 
@@ -1617,21 +2025,21 @@ foreach ($UN as $u => $info) {
   $desde = $n - count($porU[$u]) + 1;
   $secs .= '<section class="leccion revela" id="u' . $u . '" data-nav="U' . $u . ' (' . $desde . '–' . $n . ')" style="--c:' . $info[1] . '" aria-labelledby="u' . $u . '-t"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">' . $u . '</span><div><h2 class="leccion__tit" id="u' . $u . '-t">' . h($info[0]) . '</h2><small>Ejercicios ' . $desde . ' a ' . $n . ' · ' . h($info[2]) . '</small></div></div><div class="leccion__body">' . $cards . '</div></section>' . "\n";
 }
-if ($n !== 30) { fwrite(STDERR, "Se esperaban 30 ejercicios y hay $n\n"); exit(1); }
+if ($n !== 40) { fwrite(STDERR, "Se esperaban 40 ejercicios y hay $n\n"); exit(1); }
 
 $indice = '<ol class="ej-indice">';
 $k = 0; foreach ($UN as $u => $info) foreach ($porU[$u] as $e) { $k++; $indice .= '<li><a href="#' . sprintf('ej-%02d', $k) . '"><span class="ej-indice__n" style="--c:' . $info[1] . '">' . $k . '</span> ' . h($e['tit']) . '</a></li>'; }
 $indice .= '</ol>';
 
 $intro = <<<HTML
-<section class="leccion revela" id="x0" data-nav="Cómo empezar" style="--c:#0f172a" aria-labelledby="x0-t"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">0</span><div><h2 class="leccion__tit" id="x0-t">Cómo usar estos ejercicios</h2><small>30 ejercicios para practicar Java desde cero, del más sencillo al más completo</small></div></div><div class="leccion__body">
+<section class="leccion revela" id="x0" data-nav="Cómo empezar" style="--c:#0f172a" aria-labelledby="x0-t"><div class="leccion__head"><span class="leccion__num" aria-hidden="true">0</span><div><h2 class="leccion__tit" id="x0-t">Cómo usar estos ejercicios</h2><small>40 ejercicios para practicar Java desde cero, del más sencillo al más completo</small></div></div><div class="leccion__body">
 <div class="tarjetas tarjetas--3">
 <article class="tarjeta tarjeta--def"><h3>1. Lee el planteamiento</h3><p class="mb-0">Cada ejercicio dice qué problema resolver, un ejemplo de lo que debe mostrar el programa y algunas pistas. Escribe tu propio código antes de mirar la solución.</p></article>
 <article class="tarjeta tarjeta--def"><h3>2. Escribe y ejecuta</h3><p class="mb-0">Puedes usar NetBeans, IntelliJ, VS Code o la terminal: guarda el archivo con el <b>mismo nombre que la clase</b> (<code>HolaMundo.java</code>), compílalo con <code>javac HolaMundo.java</code> y ejecútalo con <code>java HolaMundo</code>. Usa una <b>carpeta por ejercicio</b>: varios ejercicios tienen clases con el mismo nombre (por ejemplo, Persona).</p></article>
 <article class="tarjeta tarjeta--ctx"><h3>3. Compara con la solución</h3><p class="mb-0">La solución está plegada: ábrela con «Ver la solución». Tu programa puede ser distinto y estar bien si da la misma salida. Marca «Lo resolví» para llevar tu avance (se guarda en este navegador).</p></article>
 </div>
-<div class="ej-progreso" aria-live="polite"><div class="ej-progreso__barra"><span id="ej-barra"></span></div><span id="ej-cuenta">0 de 30 resueltos</span><button type="button" class="btn-lab btn-lab--sec" id="ej-abrir"><i class="bi bi-arrows-expand" aria-hidden="true"></i> Abrir todas las soluciones</button></div>
-<details class="ej-lista"><summary>Ver la lista de los 30 ejercicios</summary>$indice</details>
+<div class="ej-progreso" aria-live="polite"><div class="ej-progreso__barra"><span id="ej-barra"></span></div><span id="ej-cuenta">0 de 40 resueltos</span><button type="button" class="btn-lab btn-lab--sec" id="ej-abrir"><i class="bi bi-arrows-expand" aria-hidden="true"></i> Abrir todas las soluciones</button></div>
+<details class="ej-lista"><summary>Ver la lista de los 40 ejercicios</summary>$indice</details>
 </div></section>
 HTML;
 
@@ -1651,6 +2059,9 @@ $page = <<<HTML
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A.2 Ejercicios: Java desde cero · Cibernética y Computación II · NEQUIZ</title>
+  <meta name="description" content="Cibernética y Computación II · Anexo A.2: Ejercicios: Java desde cero (complementario). Material de apoyo del sitio Programas de Estudio 2024 del CCH-UNAM, Plantel Oriente." data-g27>
+  <link rel="icon" href="../../assets/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/icono-512.png">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet">
@@ -1665,7 +2076,7 @@ $page = <<<HTML
         <h1 class="tema-hero__unidad">Anexo complementario · Cibernética y Computación II</h1>
         <p class="tema-hero__tema">A.2 Ejercicios: Java desde cero</p>
         <p class="tema-hero__sub">System.out.println("¡Hola, mundo!");</p>
-        <div class="tema-hero__acciones"><span class="tema-hero__horas">30 ejercicios · 4 unidades · planteamiento y solución paso a paso</span></div>
+        <div class="tema-hero__acciones"><span class="tema-hero__horas">40 ejercicios · 4 unidades y práctica extra · planteamiento y solución paso a paso</span></div>
       </div>
     </header>
     <nav class="sec-nav" id="sec-nav" aria-label="Secciones de esta página"></nav>

@@ -455,6 +455,12 @@
      "numeracion": "A.2",
      "titulo": "Formulario de Matemáticas II",
      "archivo": "materias/mat2/anexo-02-formulario-de-matematicas-2.html"
+    },
+    {
+     "codigo": "MAT2-AX03",
+     "numeracion": "A.3",
+     "titulo": "Ejercicios: 46 problemas de las cuatro unidades (complementario)",
+     "archivo": "materias/mat2/anexo-03-ejercicios.html"
     }
    ]
   },
@@ -715,6 +721,12 @@
      "numeracion": "A.2",
      "titulo": "Formulario de Matemáticas III",
      "archivo": "materias/mat3/anexo-02-formulario-de-matematicas-3.html"
+    },
+    {
+     "codigo": "MAT3-AX03",
+     "numeracion": "A.3",
+     "titulo": "Ejercicios: 44 problemas de las cinco unidades (complementario)",
+     "archivo": "materias/mat3/anexo-03-ejercicios.html"
     }
    ]
   },
@@ -943,6 +955,12 @@
      "numeracion": "A.2",
      "titulo": "Formulario de Matemáticas IV",
      "archivo": "materias/mat4/anexo-02-formulario-de-matematicas-4.html"
+    },
+    {
+     "codigo": "MAT4-AX03",
+     "numeracion": "A.3",
+     "titulo": "Ejercicios: 49 problemas de las cuatro unidades (complementario)",
+     "archivo": "materias/mat4/anexo-03-ejercicios.html"
     }
    ]
   },
@@ -1061,6 +1079,18 @@
      "numeracion": "A.3",
      "titulo": "Formulario de Estadística y Probabilidad I",
      "archivo": "materias/est1/anexo-03-formulario-de-estadistica-y-probabilidad-1.html"
+    },
+    {
+     "codigo": "EST1-AX04",
+     "numeracion": "A.4",
+     "titulo": "Ejercicios: 42 problemas de las tres unidades (complementario)",
+     "archivo": "materias/est1/anexo-04-ejercicios.html"
+    },
+    {
+     "codigo": "EST1-AX05",
+     "numeracion": "A.5",
+     "titulo": "Práctica final: proyecto en equipo y rúbrica",
+     "archivo": "materias/est1/anexo-05-practica-final.html"
     }
    ]
   },
@@ -1173,6 +1203,18 @@
      "numeracion": "A.4",
      "titulo": "Formulario de Estadística y Probabilidad II",
      "archivo": "materias/est2/anexo-04-formulario-de-estadistica-y-probabilidad-2.html"
+    },
+    {
+     "codigo": "EST2-AX05",
+     "numeracion": "A.5",
+     "titulo": "Ejercicios: 42 problemas de las tres unidades (complementario)",
+     "archivo": "materias/est2/anexo-05-ejercicios.html"
+    },
+    {
+     "codigo": "EST2-AX06",
+     "numeracion": "A.6",
+     "titulo": "Práctica final: investigación, presentación y rúbrica",
+     "archivo": "materias/est2/anexo-06-practica-final.html"
     }
    ]
   },
@@ -1435,6 +1477,12 @@
      "numeracion": "A.4",
      "titulo": "Formulario de Cibernética y Computación I",
      "archivo": "materias/cib1/anexo-04-formulario-de-cibernetica-y-computacion-1.html"
+    },
+    {
+     "codigo": "CIB1-AX05",
+     "numeracion": "A.5",
+     "titulo": "Ejercicios: 42 problemas de las tres unidades (complementario)",
+     "archivo": "materias/cib1/anexo-05-ejercicios.html"
     }
    ]
   },
@@ -1651,6 +1699,12 @@
      "numeracion": "A.3",
      "titulo": "Formulario de Cibernética y Computación II",
      "archivo": "materias/cib2/anexo-03-formulario-de-cibernetica-y-computacion-2.html"
+    },
+    {
+     "codigo": "CIB2-AX04",
+     "numeracion": "A.4",
+     "titulo": "Práctica final: tres opciones y rúbrica",
+     "archivo": "materias/cib2/anexo-04-practica-final.html"
     }
    ]
   },
