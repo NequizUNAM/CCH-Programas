@@ -68,13 +68,13 @@
   "tareas": {
    "total": 67,
    "en-progreso": 4,
-   "hecho": 54,
-   "pendiente": 9
+   "hecho": 55,
+   "pendiente": 8
   },
   "verificaciones": {
-   "total": 139,
+   "total": 140,
    "en-progreso": 1,
-   "hecho": 133,
+   "hecho": 134,
    "pendiente": 5
   },
   "infografias": {
@@ -92,7 +92,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 103
+  "bitacora": 104
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -964,7 +964,7 @@
     "tools/cib/plantilla.php",
     "js/labs/est/fdp.js"
    ],
-   "notas": "Cambian a 2D las figuras de Cibernética I y II y la FDP de Estadística II. three.js en versión minificada. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main."
+   "notas": "Cambian a 2D las figuras de Cibernética I y II y la FDP de Estadística II. three.js en versión minificada. ESPERA AUTORIZACIÓN de Nekiz: construido y probado en la rama cib1-focos-binarios, sin unir a main. Corrección: la versión minificada de jsDelivr seguía pidiendo el núcleo sin minificar; quedó resuelto con la copia local (G53)."
   },
   {
    "id": "G51",
@@ -996,14 +996,17 @@
   {
    "id": "G53",
    "grupo": "construccion",
-   "titulo": "Tener three.js en copia local",
-   "estado": "pendiente",
+   "titulo": "three.js 0.188.0 en copia local",
+   "estado": "hecho",
    "fecha": "2026-12-26",
    "archivos": [
+    "js/vendor/three-0.188.0/",
+    "js/vendor/README.md",
     "js/3d/c3d.js",
-    "js/views/glosario.js"
+    "js/views/glosario.js",
+    ".gitattributes"
    ],
-   "notas": "Hoy se descarga de jsDelivr solo cuando hace falta; si no llega, queda el 2D. Para tenerla local falta autorizar la descarga de three.module.min.js (401 KB) y three.core.min.js (426 KB), versión 0.188.0."
+   "notas": "Descarga autorizada por Nekiz el 2026-12-26 (jsDelivr, licencia MIT): three.module.min.js (401 KB) y three.core.min.js (426 KB). Único cambio al original: three.module.min.js importaba three.core.js, sin minificar y no incluido; ahora importa three.core.min.js. Las páginas ya no piden three.js a jsDelivr; solo se usa si se abren como archivo (file://), donde el navegador no permite importar módulos locales. Comprimido pesa 198 KB; antes, desde jsDelivr, 389 KB. En la rama cib1-focos-binarios, sin unir a main."
   },
   {
    "id": "G54",
@@ -15509,6 +15512,15 @@
     "como": "Chromium sin pantalla. Regresión a 390 px (y a 1280 px en Cibernética I): errores, desborde y peticiones de three.js al abrir. Componentes nuevos a 390, 768 y 1280 px, contraste, nombres accesibles y teclado. Velocidad: celular simulado (10 Mbit/s, 60 ms, procesador 4 veces más lento), rama contra main, 12 páginas, una medición por página.",
     "estado": "hecho",
     "resultado": "157 cargas sin errores ni desborde; three.js al abrir solo en los anexos A.1 y A.3. Contenido principal visible entre 1.2 y 1.8 s en las 12 páginas, igual que main (diferencia máxima de 0.15 s). Cálculos del laboratorio comprobados en 32 combinaciones."
+   },
+   {
+    "n": 140,
+    "titulo": "Regresión y auditoría de carga con three.js local (G53)",
+    "alcance": "117 páginas de Cibernética I y II, Estadística I y II y Filosofía I; velocidad en 9 páginas de Estadística I, II y Cibernética II y en los anexos A.1 y A.3 de Cibernética I",
+    "regla": "Solicitud del autor (2026-12-26) y regla permanente de medir la carga al final de cada trabajo.",
+    "como": "Chromium sin pantalla a 390 px: errores, desborde y peticiones de three.js. Velocidad: celular simulado (10 Mbit/s, 60 ms, procesador 4 veces más lento), rama contra main, una medición por página, servidor local sin compresión. 3D a pedido en 8 páginas.",
+    "estado": "hecho",
+    "resultado": "117 páginas sin errores ni desborde. three.js se pide al abrir solo en los anexos A.1 y A.3, siempre de la copia local. Contenido principal visible entre 1.2 y 1.7 s; la mayor diferencia con main es de 0.12 s (Estadística I 3.3)."
    }
   ]
  },
@@ -15980,6 +15992,10 @@
   {
    "fecha": "2026-12-26",
    "descripcion": "Rama cib1-focos-binarios (G42 a G52): focos y cards, paleta común, glosario de tres materias, Excel, café, integrados, protoboard y componentes explosionados. Todo espera autorización de Nekiz; main no se tocó."
+  },
+  {
+   "fecha": "2026-12-26",
+   "descripcion": "three.js 0.188.0 en copia local (G53) y verificación 140, en la rama cib1-focos-binarios; main no se tocó."
   }
  ],
  "comentarios": [

@@ -1,2 +1,4 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Librerías de terceros: se guardan byte por byte
+js/vendor/**/*.js -text
