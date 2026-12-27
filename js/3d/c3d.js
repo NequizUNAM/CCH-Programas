@@ -58,6 +58,16 @@
   var ROLES = /^(button|link|checkbox|radio|switch|tab|option|menuitem|slider|spinbutton)$/;
   var VISTA = (/(?:^|[?&])vista=(2d|3d)(?:&|$)/.exec(location.search) || [])[1] || '', AUTO = VISTA === '3d';
   /* Regla G50 (2026-12-26): todo abre en 2D y three.js se descarga al elegir 3D; solo las páginas 3D por naturaleza (anexos de protoboard y de componentes) llevan <body data-c3d="3d"> */
+  /* G55 (2026-12-27): estilo realista en Cibernética I (body data-codigo «CIB1-…» o <body data-c3d-real="si">):
+     js/3d/realista.js se pide junto con three.js; luz de estudio, ACES y sombras suaves. Las caras de arriba conservan
+     el color exacto del 2D (sin mapeo de tonos) y los costados reflejan el entorno. Otras materias no cambian. */
+  function esReal() { var b = document.body; if (!b) return false; var c = b.getAttribute('data-c3d-real'); if (c) return c === 'si'; return /^CIB1/.test(b.getAttribute('data-codigo') || ''); }
+  var REALJS = new URL('realista.js', document.currentScript.src).href, pReal = null;
+  function cargaReal() {
+    if (window.REAL || !esReal()) return Promise.resolve();
+    if (!pReal) pReal = new Promise(function (ok) { var s = document.createElement('script'); s.src = REALJS; s.onload = function () { ok(); }; s.onerror = function () { pReal = null; ok(); }; document.head.appendChild(s); });
+    return pReal;
+  }
   function solo3d() {
     var b = document.body; if (VISTA || !b) return false;
     return b.getAttribute('data-c3d') === '3d';
@@ -82,7 +92,7 @@
 
   /* ---------------- three.js bajo demanda y un solo renderizador ---------------- */
   function carga() {
-    if (!pT) pT = import(URL3).then(function (m) { T = m; return m; }, function (e) { pT = null; throw e; });
+    if (!pT) pT = import(URL3).then(function (m) { T = m; return cargaReal().then(function () { return m; }); }, function (e) { pT = null; throw e; });
     return pT;
   }
   function motor() {
@@ -92,6 +102,7 @@
     catch (e) { errR = e; throw e; }
     R.setPixelRatio(1); R.setClearColor(0x000000, 0);
     R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
+    if (window.REAL && esReal()) REAL.estudio(T, R, null);
     R.domElement.addEventListener('webglcontextrestored', function () { vistas.forEach(function (v) { v.pide(); }); });
     return R;
   }
@@ -131,6 +142,10 @@
     var k = Math.round(c[0]) + ',' + Math.round(c[1]) + ',' + Math.round(c[2]) + ',' + a.toFixed(2);
     if (MATS[k]) return MATS[k];
     var col = colT(c), tr = a < 0.985;
+    if (window.REAL && esReal()) {
+      var tapa = new T.MeshBasicMaterial({ color: col, transparent: tr, opacity: a, depthWrite: !tr }); tapa.toneMapped = false;
+      return (MATS[k] = [tapa, new T.MeshStandardMaterial({ color: col, roughness: 0.42, metalness: 0, envMapIntensity: 0.9, transparent: tr, opacity: a, depthWrite: !tr })]);
+    }
     return (MATS[k] = [new T.MeshBasicMaterial({ color: col, transparent: tr, opacity: a, depthWrite: !tr }),
       new T.MeshLambertMaterial({ color: col, transparent: tr, opacity: a, depthWrite: !tr })]);
   }
@@ -557,18 +572,21 @@
   V.escena = function () {
     var s = this, vb = s.vb, D = s.D, e = s.esc = new T.Scene();
     s.cam = new T.PerspectiveCamera(30, 1.6, D / 40, D * 40); s.cam.up.set(0, 0, 1);
-    var cielo = new T.HemisphereLight(0xffffff, 0xaab6c6, 2.6); cielo.position.set(0, 0, 1); e.add(cielo);
-    var luz = new T.DirectionalLight(0xffffff, 1.05); luz.position.set(-0.5 * D, 0.7 * D, 1.5 * D); luz.castShadow = true;
+    var real = !!(window.REAL && esReal());
+    var cielo = new T.HemisphereLight(0xffffff, 0xaab6c6, real ? 1.1 : 2.6); cielo.position.set(0, 0, 1); e.add(cielo);
+    var luz = new T.DirectionalLight(real ? 0xFFF7EE : 0xffffff, real ? 1.9 : 1.05); luz.position.set(-0.5 * D, 0.7 * D, 1.5 * D); luz.castShadow = true;
+    if (real) { e.environment = REAL.estudio(T, motor(), null); var contra = new T.DirectionalLight(0xDCEBFF, 0.55); contra.position.set(0.6 * D, -0.9 * D, 0.7 * D); e.add(contra); }
     var sc = luz.shadow.camera, L = 0.75 * D; sc.left = -L; sc.right = L; sc.top = L; sc.bottom = -L; sc.near = 0.2 * D; sc.far = 4 * D;
-    var ms = s.def && s.def.anima ? 1024 : 2048; luz.shadow.mapSize.set(ms, ms); luz.shadow.bias = -0.0005; luz.shadow.radius = 3;
+    var ms = s.def && s.def.anima ? 1024 : 2048; luz.shadow.mapSize.set(ms, ms); luz.shadow.bias = -0.0005; luz.shadow.radius = real ? 5 : 3; if (real) luz.shadow.normalBias = 0.002 * D;
     e.add(luz); e.add(luz.target);
     var bg = rgba((s.def && s.def.fondo) || getComputedStyle(s.svg).backgroundColor); if (!bg || bg[3] < 0.5) bg = [255, 255, 255, 1];
     var gr = 0.022 * D, rr = Math.min(14, 0.025 * D), w = vb.width, h = vb.height, x = -w / 2, y = -h / 2, sh = new T.Shape();
     sh.moveTo(x + rr, y); sh.lineTo(x + w - rr, y); sh.quadraticCurveTo(x + w, y, x + w, y + rr); sh.lineTo(x + w, y + h - rr); sh.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
     sh.lineTo(x + rr, y + h); sh.quadraticCurveTo(x, y + h, x, y + h - rr); sh.lineTo(x, y + rr); sh.quadraticCurveTo(x, y, x + rr, y);
     var tab = new T.Mesh(new T.ExtrudeGeometry(sh, { depth: gr, bevelEnabled: false, curveSegments: 6 }), new T.MeshLambertMaterial({ color: colT(bg) }));
+    if (real) { tab.material.toneMapped = false; tab.material.emissive = colT(bg); tab.material.emissiveIntensity = 0.42; }
     tab.position.z = -gr; tab.receiveShadow = true; tab.castShadow = true; e.add(tab);
-    var suelo = new T.Mesh(new T.PlaneGeometry(w * 2.2, h * 2.2), new T.ShadowMaterial({ opacity: 0.14 }));
+    var suelo = new T.Mesh(new T.PlaneGeometry(w * 2.2, h * 2.2), new T.ShadowMaterial({ opacity: real ? 0.18 : 0.14 }));
     suelo.position.z = -gr - 0.003 * D; suelo.receiveShadow = true; e.add(suelo);
     s.zMin = -gr; s.raiz = new T.Group(); e.add(s.raiz);
     s.ray = new T.Raycaster();

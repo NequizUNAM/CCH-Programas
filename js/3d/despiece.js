@@ -9,7 +9,10 @@
   /* ================= visor: órbita, separación, rótulos ================= */
   function Visor(el) {
     var s = this; s.el = el; s.cv = $('canvas', el); s.r = new T.WebGLRenderer({ canvas: s.cv, antialias: true, alpha: true }); s.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    s.e = new T.Scene(); s.e.add(new T.HemisphereLight(0xffffff, 0xb6c2d1, 2.1)); var l = new T.DirectionalLight(0xffffff, 2.2); l.position.set(-12, 30, 18); s.e.add(l);
+    s.e = new T.Scene();
+    /* G55: estilo realista (js/3d/realista.js): luz de estudio, ACES, sombras suaves sobre un piso blanco invisible */
+    if (window.REAL) { REAL.estudio(T, s.r, s.e); s.luz = REAL.luces(T, s.e, 20); s.piso = REAL.sombra(T, s.e, 400, 0, 0.18); }
+    else { s.e.add(new T.HemisphereLight(0xffffff, 0xb6c2d1, 2.1)); var l = new T.DirectionalLight(0xffffff, 2.2); l.position.set(-12, 30, 18); s.e.add(l); }
     s.cam = new T.PerspectiveCamera(32, 1.6, 0.5, 400); s.tw = []; s.cada = null; s.ver = true; s.raf = 0; s.ini = [-0.45, 0.75, 1]; s.vista0();
     new ResizeObserver(function () { s.mide(); }).observe(el);
     new IntersectionObserver(function (q) { s.ver = q[0].isIntersecting; if (s.ver) s.pide(); }).observe(el);
@@ -27,7 +30,14 @@
   V.mueve = function (a) { var s = this; if (a === 'izq') s.az += 0.25; else if (a === 'der') s.az -= 0.25; else if (a === 'arr') s.al = lim(s.al + 0.15, -0.3, 1.5); else if (a === 'aba') s.al = lim(s.al - 0.15, -0.3, 1.5); else if (a === 'mas') s.zm = Math.min(3.5, s.zm * 1.2); else if (a === 'men') s.zm = Math.max(0.5, s.zm / 1.2); else s.vista0(); s.pide(); };
   V.mide = function () { var w = this.el.clientWidth, h = this.cv.clientHeight; if (!w || !h) return; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.pide(); };
   V.rayo = function (e) { var b = this.cv.getBoundingClientRect(), r = new T.Raycaster(); this.camara(); r.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), this.cam); return r; };
-  V.usa = function (m, ini) { var s = this; if (s.m) { s.e.remove(s.m.g); s.m.g.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); } s.m = m; s.tw = []; s.cada = m.cada || null; s.toca = m.toca || null; s.e.add(m.g); if (ini) { s.ini = ini; s.vista0(); } s.mide(); s.pide(); };
+  V.usa = function (m, ini) { var s = this; if (s.m) { s.e.remove(s.m.g); s.m.g.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(function (q) { if (q.map && q.map.dispose) q.map.dispose(); q.dispose(); }); }); } s.m = m; s.tw = []; s.cada = m.cada || null; s.toca = m.toca || null; s.e.add(m.g); if (ini) { s.ini = ini; s.vista0(); } if (s.luz) s.sombras(); s.mide(); s.pide(); };
+  /* sombras a la medida del modelo: el piso va debajo de su punto más bajo y la luz encuadra su tamaño */
+  V.sombras = function () {
+    var s = this, b = new T.Box3(); s.m.g.updateMatrixWorld(true); s.m.g.traverse(function (o) { if (o.isMesh && !o.material.transparent) { o.castShadow = true; o.receiveShadow = true; } if (o.isMesh || o.isSprite) { if (!o.isSprite) b.expandByObject(o); } });
+    if (b.isEmpty()) return; var c = b.getCenter(new T.Vector3()), r = Math.max(4, b.getSize(new T.Vector3()).length() / 2), k = s.luz.clave, sc = k.shadow.camera;
+    s.piso.position.y = b.min.y - 0.02; s.piso.position.x = c.x; s.piso.position.z = c.z;
+    k.position.set(c.x - 0.55 * r * 2, c.y + 1.1 * r * 2, c.z + 0.75 * r * 2); k.target.position.copy(c); sc.left = sc.bottom = -r * 1.3; sc.right = sc.top = r * 1.3; sc.near = 0.1; sc.far = r * 8; sc.updateProjectionMatrix();
+  };
   function medida(m) { var u = new T.Box3(), b = new T.Box3(); m.g.updateMatrixWorld(true); m.g.traverse(function (o) { if (o.isMesh && o.visible || o.isLine) { b.setFromObject(o); u.union(b); } }); var c = u.getCenter(new T.Vector3()), z = u.getSize(new T.Vector3()); return { c: c.toArray(), r: z.length() / 2 }; }
   V.camara = function () { var s = this, m = s.m, q = m.k || 0, E = m.enc; if (E) { m.radio = E[0].r + (E[1].r - E[0].r) * q; m.c = E[0].c.map(function (v, i) { return v + (E[1].c[i] - v) * q; }); } var R = (m.radio || 18) * (m.aire || 0.92), d = R / Math.sin(16 * Math.PI / 180) / Math.min(1, Math.max(0.5, s.cam.aspect * 0.8)) / s.zm, c = m.c || [0, 0, 0]; s.cam.position.set(c[0] + d * Math.cos(s.al) * Math.sin(s.az), c[1] + d * Math.sin(s.al), c[2] + d * Math.cos(s.al) * Math.cos(s.az)); s.cam.lookAt(c[0], c[1], c[2]); };
   V.pide = function () { var s = this; if (!s.raf && s.m) s.raf = requestAnimationFrame(function (t) { s.raf = 0; s.cuadro(t); }); };
@@ -42,7 +52,7 @@
   };
 
   /* ================= piezas ================= */
-  function mat(c, o) { o = o || {}; var m = new T.MeshStandardMaterial({ color: c, roughness: o.r == null ? 0.55 : o.r, metalness: o.m || 0 }); if (o.op) { m.transparent = true; m.opacity = o.op; m.depthWrite = false; } return m; }
+  function mat(c, o) { o = o || {}; var m = new T.MeshStandardMaterial({ color: c, roughness: o.r == null ? 0.55 : o.r, metalness: o.m || 0 }); if (o.m && window.REAL) { m.metalness = Math.max(m.metalness, 0.9); m.roughness = Math.min(m.roughness, 0.3); } if (o.op) { m.transparent = true; m.opacity = o.op; m.depthWrite = false; } return m; }
   var METAL = { r: 0.3, m: 0.75 };
   function caja(g, w, h, d, m, x, y, z) { var o = new T.Mesh(new T.BoxGeometry(w, h, d), m); o.position.set(x || 0, y || 0, z || 0); g.add(o); return o; }
   function cil(g, r1, r2, h, m, x, y, z, eje) { var o = new T.Mesh(new T.CylinderGeometry(r1, r2, h, 28), m); if (eje === 'x') o.rotation.z = Math.PI / 2; o.position.set(x || 0, y || 0, z || 0); g.add(o); return o; }
@@ -81,7 +91,10 @@
       }],
       ['Chip de silicio', 'aquí están los transistores que forman las compuertas.', function (g) { caja(g, 1.1, 0.12, 0.8, mat('#5B7DB1', METAL), 0, 0.12, 0); for (i = -2; i <= 2; i++) caja(g, 0.08, 0.02, 0.7, mat('#C9A227'), i * 0.2, 0.2, 0); }],
       ['Hilos de conexión', 'más delgados que un cabello: unen el chip con cada pin.', function (g) { for (i = 0; i < 7; i++) [1, -1].forEach(function (s) { tubo(g, [[(i - 3) * 0.32, 0.05, s * 0.66], [(i - 3) * 0.22, 0.5, s * 0.5], [(i - 3) * 0.14, 0.2, s * 0.3]], 0.03, mat('#C9A227', METAL)); }); }],
-      ['Tapa del encapsulado', 'lleva el nombre y la muesca que indica dónde está el pin 1.', function (g) { caja(g, 7.6, 0.6, 2.5, mat(ne), 0, 0.5, 0); cil(g, 0.35, 0.35, 0.04, mat('#94A3B8'), -3.5, 0.81, 0); rot(g, nombre, 0, 1.3, 0, '#002663'); }]
+      ['Tapa del encapsulado', 'lleva el nombre y la muesca que indica dónde está el pin 1.', function (g) { caja(g, 7.6, 0.6, 2.5, mat(ne), 0, 0.5, 0); cil(g, 0.35, 0.35, 0.04, mat('#94A3B8'), -3.5, 0.81, 0);
+        var tx = window.REAL && REAL.rotulo(T, [[nombre.split(' · ')[0] + 'N', 0.6, '700'], [nombre.split(' · ')[1] || '', 0.4, '500']], { w: 300, h: 80 });
+        if (tx) { var et = new T.Mesh(new T.PlaneGeometry(5.4, 1.5), new T.MeshStandardMaterial({ map: tx, transparent: true, roughness: 0.85, depthWrite: false })); et.rotation.x = -Math.PI / 2; et.position.set(0.3, 0.81, 0); g.add(et); }
+        rot(g, nombre, 0, 1.6, 0, '#002663'); }]
     ] }); return m;
   }
   /* vista + controles dentro de un elemento */

@@ -112,4 +112,27 @@
     }
     return g;
   });
+  /* ---------- G55 · Datasheets (modal de 2.6, 2.8 y 2.12, #ds-svg en js/labs/cib1-u2.js) ----------
+     El cuerpo del dibujo se vuelve un DIP-14 real (resina negra, muesca, patas estañadas dobladas hacia la
+     protoboard; js/3d/realista.js) a la escala del dibujo: 1 paso de 2.54 mm = 70 unidades. Las compuertas
+     y el cableado del 2D quedan en relieve sobre la tapa, como en la hoja de datos. Cada recuadro de pin es
+     una ficha de su color (blanca, verde si vale 1, roja VCC, negra GND) sobre el hombro de su pata; tocarla
+     cambia la entrada como en 2D. */
+  var DSP = 70;
+  C3D.pieza('#ds-svg', 'path.ds-cuerpo', function (el, api, T) {
+    if (!window.REAL) return null;
+    var c = api.caja, k = api.escala * DSP, d = REAL.dip(T, { n: 14, hombro: true }), g = new T.Group();
+    d.g.rotation.x = Math.PI / 2; d.g.scale.setScalar(k); g.add(d.g);
+    g.position.copy(api.punto(c.cx, c.cy, api.base));
+    api.huella(d.alto * k);
+    return g;
+  }, function () { return 'dip14'; });
+  C3D.pieza('#ds-svg', 'rect.ds-pata', function (el, api, T) {
+    var c = api.caja, k = api.escala * DSP, alto = 0.78 * k, gr = 0.07 * k;
+    var col = el.getAttribute('fill') || '#FFFFFF', m = new T.MeshStandardMaterial({ color: api.colorT(col), roughness: 0.45, metalness: 0 });
+    var f = new T.Mesh(new T.BoxGeometry(c.w * 0.92, c.h * 0.86, gr), m), p = api.punto(c.cx, c.cy, api.base + alto + gr / 2);
+    f.position.copy(p);
+    api.huella(alto + gr);
+    return f;
+  });
 })();

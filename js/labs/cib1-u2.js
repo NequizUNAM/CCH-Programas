@@ -744,40 +744,47 @@
   };
   var dsChip = '00', dsNiv = {}, dsIni = false;
   var dsOp = function (f, a, b) { return f === 'NOT' ? 1 - a : f === 'AND' ? a & b : f === 'OR' ? a | b : f === 'NAND' ? 1 - (a & b) : f === 'NOR' ? 1 - (a | b) : a ^ b; };
-  var dsY = function (p) { return p <= 7 ? 62 + (p - 1) * 46 : 62 + (14 - p) * 46; };
+  /* G55: hoja de datos como en el manual del fabricante: encapsulado horizontal visto desde arriba, pines 14 a 8 arriba (de izquierda
+     a derecha) y 1 a 7 abajo, número de cada pin en su recuadro y su nombre afuera, compuertas dibujadas dentro con su cableado.
+     Medidas en la escala real del DIP-14 (1 paso = 2.54 mm = 70 unidades): así el modelo 3D (js/3d/c3d-cib1.js) cae sobre el dibujo. */
+  var DSP = 70, DSX0 = 150, DSC = 205, DSE = [117.5, 292.5];
+  var dsX = function (p) { return p <= 7 ? DSX0 + (p - 1) * DSP : DSX0 + (14 - p) * DSP; };
   function dsNombres(c) { var nm = { 7: 'GND', 14: 'VCC' }; c.g.forEach(function (g, i) { var k = i + 1; if (g.length === 2) { nm[g[0]] = k + 'A'; nm[g[1]] = k + 'Y'; } else { nm[g[0]] = k + 'A'; nm[g[1]] = k + 'B'; nm[g[2]] = k + 'Y'; } }); return nm; }
   function dsDibuja() {
     var svg = document.getElementById('ds-svg'); if (!svg) return;
-    var c = DS[dsChip], nm = dsNombres(c), on = '#2E7D32', off = '#94A3B8', L = 190, Rx = 450;
-    X.clear(svg);
+    var c = DS[dsChip], nm = dsNombres(c), on = '#2E7D32', off = '#94A3B8', L = 105, Rx = 615;
+    X.clear(svg); svg.setAttribute('viewBox', '0 0 720 420'); svg.setAttribute('data-c3d-el', '50'); svg.setAttribute('data-c3d-az', '-14');
     $$('.ds-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ds === dsChip ? 'true' : 'false'); b.classList.toggle('activo', b.dataset.ds === dsChip); });
-    var gB = el('g', {}, svg), gW = el('g', {}, svg), gG = el('g', {}, svg), gP = el('g', {}, svg), sal = {};
-    c.g.forEach(function (g) { var ins = g.slice(0, g.length - 1); sal[g[g.length - 1]] = dsOp(c.f, dsNiv[ins[0]] || 0, dsNiv[ins[1]] || 0); });
-    el('rect', { x: L, y: 28, width: Rx - L, height: 350, rx: 10, fill: '#334155', stroke: '#0F172A', 'stroke-width': 2 }, gB);
-    el('path', { d: 'M' + (320 - 18) + ' 28 A18 18 0 0 0 ' + (320 + 18) + ' 28', fill: '#F8FAFC', stroke: '#0F172A', 'stroke-width': 2 }, gB);
-    el('circle', { cx: L + 18, cy: 46, r: 5, fill: '#94A3B8' }, gB);
-    el('text', { x: 320, y: 362, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#CBD5E1', text: 'SN74LS' + dsChip }, gB);
-    el('text', { x: 320, y: 400, 'text-anchor': 'middle', 'font-size': 14, fill: '#334155', text: 'Vista superior · ' + c.n }, gB);
-    /* compuertas: las del lado izquierdo miran a la derecha; las del derecho, en espejo */
+    var sal = {}; c.g.forEach(function (g) { var ins = g.slice(0, g.length - 1); sal[g[g.length - 1]] = dsOp(c.f, dsNiv[ins[0]] || 0, dsNiv[ins[1]] || 0); });
+    el('text', { x: L, y: 36, 'font-size': 28, 'font-weight': 800, fill: '#0F172A', 'letter-spacing': 1, text: 'SN74LS' + dsChip }, svg);
+    el('text', { x: Rx, y: 36, 'text-anchor': 'end', 'font-size': 20, 'font-weight': 700, fill: C.opcol(c.f), text: c.f + ' · ' + (c.f === 'NOT' ? '6 inversores' : '4 compuertas') }, svg);
+    /* cuerpo con la muesca de la pata 1 en el extremo izquierdo */
+    el('path', { class: 'ds-cuerpo', d: 'M' + L + ' ' + DSE[0] + ' H' + Rx + ' V' + DSE[1] + ' H' + L + ' V' + (DSC + 20) + ' A20 20 0 0 0 ' + L + ' ' + (DSC - 20) + ' Z', fill: '#FFFFFF', stroke: '#0F172A', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
+    el('circle', { cx: L + 22, cy: DSE[1] - 20, r: 6, fill: '#475569', 'data-c3d': 'no' }, svg);
+    var gW = el('g', {}, svg), gG = el('g', {}, svg), gP = el('g', {}, svg);
+    /* alimentación: VCC (pin 14) y GND (pin 7) entran al circuito */
+    el('path', { d: 'M' + dsX(14) + ' ' + DSE[0] + ' v24', fill: 'none', stroke: '#C62828', 'stroke-width': 3, 'stroke-linecap': 'round' }, gW);
+    el('path', { d: 'M' + dsX(7) + ' ' + DSE[1] + ' v-24', fill: 'none', stroke: '#0F172A', 'stroke-width': 3, 'stroke-linecap': 'round' }, gW);
+    /* cada compuerta junto a sus pines: la entrada cercana baja y entra derecho; la lejana corre más adentro; la salida sube a su pin */
     c.g.forEach(function (g) {
-      var ins = g.slice(0, g.length - 1), o = g[g.length - 1], izq = o <= 7, yc = ins.map(dsY).reduce(function (s, y) { return s + y; }, 0) / ins.length, yo = dsY(o), v = sal[o];
-      var gx = 96, sx = izq ? 1 : -1, ox = izq ? L : Rx, X0 = function (d) { return ox + sx * d; };
-      var gg = el('g', { transform: izq ? 'translate(' + L + ' 0)' : 'translate(' + Rx + ' 0) scale(-1 1)' }, gG);
-      C.compuerta(gg, c.f, gx, yc, !!v);
-      ins.forEach(function (p, j) { var yi = ins.length === 1 ? yc : yc + (j ? 10 : -10), lv = dsNiv[p] || 0; el('path', { d: 'M' + X0(0) + ' ' + dsY(p) + ' H' + X0(gx - 72) + ' V' + yi + ' H' + X0(gx - 56), fill: 'none', stroke: lv ? on : off, 'stroke-width': lv ? 3 : 2.2 }, gW); });
-      el('path', { d: 'M' + X0(gx) + ' ' + yc + ' H' + X0(gx + 22) + ' V' + yo + ' H' + X0(0), fill: 'none', stroke: v ? on : off, 'stroke-width': v ? 3 : 2.2 }, gW);
+      var ins = g.slice(0, g.length - 1), o = g[g.length - 1], arriba = o > 7, s = arriba ? 1 : -1, ed = arriba ? DSE[0] : DSE[1], yg = ed + s * 52;
+      var xo = dsX(o), dir = xo > ins.reduce(function (t, p) { return t + dsX(p); }, 0) / ins.length ? 1 : -1, gxo = xo - dir * 4, xin = gxo - dir * 56, v = sal[o];
+      var gg = el('g', dir > 0 ? {} : { transform: 'translate(' + 2 * gxo + ' 0) scale(-1 1)' }, gG);
+      C.compuerta(gg, c.f, gxo, yg, !!v);
+      var orden = ins.slice().sort(function (a, b) { return dir * (dsX(b) - dsX(a)); });
+      orden.forEach(function (p, j) { var lv = dsNiv[p] || 0, yl = ins.length === 1 ? yg : yg + (j ? s * 10 : -s * 10); el('path', { d: 'M' + dsX(p) + ' ' + ed + ' V' + yl + ' H' + xin, fill: 'none', stroke: lv ? on : off, 'stroke-width': lv ? 3.4 : 2.6, 'stroke-linejoin': 'round' }, gW); });
+      el('path', { d: 'M' + gxo + ' ' + yg + ' H' + xo + ' V' + ed, fill: 'none', stroke: v ? on : off, 'stroke-width': v ? 3.4 : 2.6, 'stroke-linejoin': 'round' }, gW);
     });
-    el('path', { d: 'M' + Rx + ' ' + dsY(14) + ' H' + (Rx - 26), stroke: '#EF9A9A', 'stroke-width': 2.4 }, gW);
-    el('path', { d: 'M' + L + ' ' + dsY(7) + ' H' + (L + 26), stroke: '#CBD5E1', 'stroke-width': 2.4 }, gW);
     for (var p = 1; p <= 14; p++) (function (p) {
-      var izq = p <= 7, y = dsY(p), n = nm[p], ent = /[AB]$/.test(n), sv = /Y$/.test(n), lv = ent ? (dsNiv[p] || 0) : sv ? sal[p] : null;
-      var px = izq ? L - 34 : Rx, col = n === 'VCC' ? '#C62828' : n === 'GND' ? '#0F172A' : lv ? on : '#E2E8F0';
+      var arriba = p > 7, x = dsX(p), n = nm[p], ent = /[AB]$/.test(n), sv = /Y$/.test(n), lv = ent ? (dsNiv[p] || 0) : sv ? sal[p] : null;
+      var col = n === 'VCC' ? '#C62828' : n === 'GND' ? '#0F172A' : lv ? on : '#FFFFFF', yb = arriba ? DSE[0] - 34 : DSE[1] + 2;
       var g = el('g', ent ? { class: 'ds-pin', role: 'button', tabindex: 0, 'data-pin': p, 'aria-pressed': lv ? 'true' : 'false', 'aria-label': 'Pin ' + p + ', entrada ' + n + ', vale ' + lv + '. Activa para cambiar' } : { 'aria-hidden': 'true' }, gP);
-      if (ent) el('rect', { x: izq ? 0 : Rx, y: y - 22, width: L, height: 44, fill: 'transparent' }, g);
-      el('rect', { x: px, y: y - 9, width: 34, height: 18, rx: 3, fill: col, stroke: '#475569', 'stroke-width': 1.2 }, g);
-      el('text', { x: izq ? L - 17 : Rx + 17, y: y + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: lv || n === 'VCC' || n === 'GND' ? '#fff' : '#0F172A', text: String(p) }, g);
-      el('text', { x: izq ? L - 42 : Rx + 42, y: y + 5, 'text-anchor': izq ? 'end' : 'start', 'font-size': 15, 'font-weight': 700, fill: ent ? '#1565C0' : sv ? (lv ? on : '#475569') : col, text: n + (lv === null ? '' : ' = ' + lv) }, g);
+      if (ent) el('rect', { class: 'ds-toque', x: x - 34, y: arriba ? 0 : DSE[1], width: 68, height: arriba ? DSE[0] : 420 - DSE[1], fill: '#FFFFFF', 'fill-opacity': 0, 'data-c3d': 'no' }, g);
+      el('rect', { class: 'ds-pata', 'data-pata': p, x: x - 18, y: yb, width: 36, height: 32, fill: col, stroke: '#0F172A', 'stroke-width': 2.4 }, g);
+      el('text', { x: x, y: yb + 23, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: lv || n === 'VCC' || n === 'GND' ? '#FFFFFF' : '#0F172A', text: String(p) }, g);
+      el('text', { x: x, y: arriba ? yb - 12 : yb + 56, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: n === 'VCC' ? '#C62828' : n === 'GND' ? '#0F172A' : ent ? '#1565C0' : sv ? (lv ? on : '#334155') : '#334155', text: n }, g);
     })(p);
+    el('text', { x: 360, y: 410, 'text-anchor': 'middle', 'font-size': 20, fill: '#334155', text: 'Vista superior · ' + c.n }, svg);
     var lista = c.g.map(function (g, i) {
       var k = i + 1, ins = g.slice(0, g.length - 1), o = g[g.length - 1], A = '\\mathrm{' + k + 'A}', B = '\\mathrm{' + k + 'B}';
       var ex = c.f === 'NOT' ? '\\overline{' + A + '}' : { AND: A + '\\cdot ' + B, OR: A + '+' + B, NAND: '\\overline{' + A + '\\cdot ' + B + '}', NOR: '\\overline{' + A + '+' + B + '}', XOR: A + '\\oplus ' + B }[c.f];

@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-26",
+ "actualizado": "2026-12-27",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -66,33 +66,24 @@
    }
   },
   "tareas": {
-   "total": 67,
+   "total": 69,
    "en-progreso": 4,
-   "hecho": 55,
-   "pendiente": 8
+   "hecho": 56,
+   "pendiente": 9
   },
   "verificaciones": {
-   "total": 141,
+   "total": 142,
    "en-progreso": 1,
    "hecho": 135,
-   "pendiente": 5
+   "pendiente": 5,
+   "revisar": 1
   },
   "infografias": {
    "total": 199,
    "hecho": 199
   },
-  "fig3d": {
-   "paginas": 271,
-   "figuras": 798,
-   "con3d": 213,
-   "por_estado": {
-    "hecho": 79,
-    "n/a": 39,
-    "pendiente": 153
-   }
-  },
   "por_revisar": [],
-  "bitacora": 105
+  "bitacora": 106
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1018,6 +1009,36 @@
     "tools/cib/cib1_u2.php"
    ],
    "notas": "Decidir si se dejan: la actividad de caracteres y «Decimal y binario, lado a lado» de 2.2, la tabla 0 a 15 de 2.4, los colores propios de las infografías y los distintos colores de la media en Estadística."
+  },
+  {
+   "id": "G55",
+   "grupo": "construccion",
+   "titulo": "Datasheets como hoja del fabricante y 3D realista en Cibernética I",
+   "estado": "hecho",
+   "fecha": "2026-12-27",
+   "archivos": [
+    "js/3d/realista.js",
+    "js/3d/c3d.js",
+    "js/3d/c3d-cib1.js",
+    "js/3d/despiece.js",
+    "js/labs/cib1-u2.js",
+    "js/labs/protoboard.js",
+    "js/labs/cib1-anexo-componentes.js",
+    "tools/cib/cib1_u2.php",
+    "tools/cib/protoboard.php"
+   ],
+   "notas": "Petición de Nekiz (2026-12-27): «Así quiero que se vean los datasheet en cibernética 1. Crearlos en 4d» (se tomó como 3D), «ve si puedes implementar así todos los diseños 3d de cibernética 1, fondo blanco todo pero más realista», «Para la protoboard este me gustó, tómalo de base así como el código» y «Realízalos hiper realistas». Hecho: modal Datasheets de 2.6, 2.8 y 2.12 rehecho como hoja del fabricante (encapsulado horizontal, pines 14 a 8 arriba y 1 a 7 abajo, nombre de cada pin, compuertas y cableado dentro) para los 6 CI (74LS00, 02, 04, 08, 32 y 86); en 3D el cuerpo es un DIP-14 real (resina, muesca, patas estañadas) a la escala del dibujo. Nuevo js/3d/realista.js (luz de estudio, ACES, sombras suaves, materiales con nombre y piezas: DIP, resistencia, LED, cable puente, serigrafía) que c3d.js pide con three.js solo en Cibernética I. Se aplica al motor C3D de las 36 páginas, al visor de despiece (protoboard, PC por dentro, interior del CI) y al anexo A.3. Protoboard del anexo A.1 rehecha con la referencia de Nekiz como base (serigrafía impresa, orificios hundidos, tiras de bronce fosforado, rayos X, resistencias de perfil real, LED de resina con reborde y luz propia, cables con puntas metálicas, CI con su rótulo); no se copió su código (three r128 global, Tailwind y CDN), se reescribió para three 0.188 local. Rama cib1-3d-realista."
+  },
+  {
+   "id": "G56",
+   "grupo": "contenido",
+   "titulo": "Decisiones de Nekiz sobre los datasheets 3D",
+   "estado": "pendiente",
+   "fecha": "2026-12-27",
+   "archivos": [
+    "js/labs/cib1-u2.js"
+   ],
+   "notas": "1) El 74LS74 (flip-flop D) de la imagen de referencia no se dibujó: los flip-flops no aparecen en el Programa 2024 de Cibernética I. ¿Se agrega como extra? 2) Confirmar que «4d» era 3D. 3) Revisar en su navegador el aspecto realista antes de unir a main: la prueba se hizo con un render sin pantalla (WebGL 1 y three 0.154), no con el navegador."
   }
  ],
  "portal": {
@@ -15530,6 +15551,15 @@
     "como": "Chromium sin pantalla a 390 px, con servidor local. Velocidad: celular simulado (10 Mbit/s, 60 ms, procesador 4 veces más lento), main nuevo (5183cc5) contra el anterior (1eb6da5), una medición por página.",
     "estado": "hecho",
     "resultado": "117 páginas sin errores ni desborde. Contenido principal visible: Estadística I, 1.4 a 1.8 s; Estadística II, 1.2 a 1.8 s; Cibernética II, 1.5 a 1.6 s. Mayor aumento: 0.15 s en Estadística I 3.3, por el glosario y la tabla. La carga completa más larga es la de Estadística II 1.1 (4.2 s; antes 4.0 s). three.js no se pide al abrir en ninguna de estas tres materias."
+   },
+   {
+    "n": 142,
+    "titulo": "Carga después de G55 (rama cib1-3d-realista)",
+    "alcance": "Estadística I, Estadística II y Cibernética II (33 páginas que cargan c3d.js); Cibernética I (36 páginas)",
+    "regla": "Solicitud del autor (2026-12-26) y regla permanente de medir la carga al final de cada trabajo.",
+    "como": "Revisión estática de lo que pide cada página al abrir (no había Chromium en esta sesión): bytes de los archivos que cambian y ruta de carga de realista.js. Render sin pantalla de la protoboard (4 pestañas) y del DIP con headless-gl.",
+    "estado": "revisar",
+    "resultado": "Al abrir, Estadística I, II y Cibernética II solo suman 1.9 KB sin comprimir (c3d.js); no piden realista.js ni three.js. Cibernética I suma lo mismo más 1.3 KB (cib1-u2.js) en 2.6, 2.8 y 2.12. realista.js (19 KB) y three.js solo se piden al elegir 3D, o al abrir los anexos A.1 y A.3 (3D por naturaleza). El entorno de estudio se genera una vez por página, sin texturas descargadas. Falta medir tiempos en Chromium con celular simulado, como en las verificaciones 140 y 141."
    }
   ]
  },
@@ -16009,6 +16039,10 @@
   {
    "fecha": "2026-12-26",
    "descripcion": "La rama cib1-focos-binarios (G42 a G53) se unió a main con autorización de Nekiz. Auditoría de carga: verificación 141. G54 sigue pendiente de decisión."
+  },
+  {
+   "fecha": "2026-12-27",
+   "descripcion": "G55 en la rama cib1-3d-realista (sin unir a main): datasheets como hoja del fabricante con DIP-14 en 3D, estilo realista para todo el 3D de Cibernética I y protoboard del anexo A.1 rehecha. G56 pendiente de decisión. Verificación 142 (revisión estática; falta la medición en Chromium)."
   }
  ],
  "comentarios": [

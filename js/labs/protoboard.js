@@ -20,50 +20,78 @@
   var D = window.DESPIECE, vis = null, lim = D.lim, mat = D.mat, caja = D.caja, cil = D.cil, tubo = D.tubo, rot = D.rot, capa = D.capa, abre = D.abre, medida = D.medida, METAL = D.METAL;
   /* protoboard de 30 columnas (400 orificios): tapa, tiras de 5 contactos, rieles y base adhesiva */
   function tablero(g, op) {
-    var capas = [], tapa = capa(g, [0, 13, -11]), tiras = capa(g, [0, 0, 0]), base = capa(g, [0, -10, 9]), mp = mat('#F4F1EA', { r: 0.7, op: op || 0 }); capas.push(tapa, tiras, base);
-    caja(tapa, 32.5, 2.2, 21.4, mp, 0, -1.1, 0); caja(tapa, 32.5, 0.06, 1.4, mat('#CFC9BB'), 0, 0.02, 0);
+    var capas = [], tapa = capa(g, [0, 13, -11]), tiras = capa(g, [0, 0, 0]), base = capa(g, [0, -10, 9]), RL = window.REAL; capas.push(tapa, tiras, base);
     var H = []; for (var c = 1; c <= 30; c++) 'jihgfedcba'.split('').forEach(function (f) { H.push([X(c), Z[f]]); });
     for (c = 1; c <= 30; c++) if (c % 6) [-9.5, -8.5, 8.5, 9.5].forEach(function (z) { H.push([X(c), z]); });
-    var ins = new T.InstancedMesh(new T.BoxGeometry(0.42, 0.05, 0.42), mat('#1F2937'), H.length), mt = new T.Matrix4(); H.forEach(function (h, i) { mt.setPosition(h[0], 0.02, h[1]); ins.setMatrixAt(i, mt); }); tapa.add(ins); ins.userData.H = H;
-    [[-10.15, '#C62828'], [-7.85, '#1D4ED8'], [7.85, '#C62828'], [10.15, '#1D4ED8']].forEach(function (l) { caja(tapa, 30, 0.05, 0.14, mat(l[1]), 0, 0.03, l[0]); });
-    var mm = mat('#AEB8C4', METAL), S = {};
+    var rieles = [[-10.15, '#C62828', '+'], [-7.85, '#1D4ED8', '−'], [7.85, '#C62828', '+'], [10.15, '#1D4ED8', '−']], mp, mTapa = [];
+    if (RL) {
+      /* G55: plástico ABS con la serigrafía impresa (letras, números y rieles) y orificios oscuros hundidos */
+      var tx = RL.serigrafia(T, { ancho: 32.5, fondo: 21.4, cols: 30, xDe: X, zDe: function (f) { return Z[f]; }, rieles: rieles });
+      var arriba = new T.MeshStandardMaterial({ map: tx, roughness: 0.6, metalness: 0 }), lado = RL.mat(T, 'absLado').clone();
+      mTapa = [lado, lado, arriba, lado, lado, lado];
+      caja(tapa, 32.5, 2.2, 21.4, mTapa, 0, -1.1, 0);
+    } else {
+      mp = mat('#F4F1EA', { r: 0.7, op: op || 0 }); mTapa = [mp]; caja(tapa, 32.5, 2.2, 21.4, mp, 0, -1.1, 0); caja(tapa, 32.5, 0.06, 1.4, mat('#CFC9BB'), 0, 0.02, 0);
+      rieles.forEach(function (l) { caja(tapa, 30, 0.05, 0.14, mat(l[1]), 0, 0.03, l[0]); });
+    }
+    var ins = new T.InstancedMesh(new T.BoxGeometry(RL ? 0.38 : 0.42, RL ? 0.02 : 0.05, RL ? 0.38 : 0.42), RL ? RL.mat(T, 'agujero').clone() : mat('#1F2937'), H.length), mt = new T.Matrix4(); H.forEach(function (h, i) { mt.setPosition(h[0], RL ? 0.004 : 0.02, h[1]); ins.setMatrixAt(i, mt); }); tapa.add(ins); ins.userData.H = H;
+    /* tiras de bronce fosforado con sus pinzas */
+    var C0 = RL ? '#D2B07A' : '#AEB8C4', mm = RL ? RL.mat(T, 'bronce').clone() : mat('#AEB8C4', METAL), S = {};
     for (c = 1; c <= 30; c++) [['s', -3.5], ['i', 3.5]].forEach(function (l) { var t = new T.Group(), m1 = mm.clone(); caja(t, 0.5, 0.12, 4.7, m1, 0, -1.9, 0); for (var k = -2; k <= 2; k++) { caja(t, 0.08, 1.1, 0.5, m1, -0.2, -1.35, k); caja(t, 0.08, 1.1, 0.5, m1, 0.2, -1.35, k); } t.position.set(X(c), 0, l[1]); tiras.add(t); S[l[0] + c] = m1; });
     [-9.5, -8.5, 8.5, 9.5].forEach(function (z) { var m1 = mm.clone(); caja(tiras, 30, 0.5, 0.5, m1, 0, -1.6, z); S['r' + z] = m1; });
     caja(base, 32.5, 0.25, 21.4, mat('#E7C873', { r: 0.9 }), 0, -2.35, 0);
-    return { capas: capas, tapa: tapa, tiras: tiras, base: base, S: S, agujeros: ins };
+    if (RL) RL.sombras(g);
+    /* rayos X: el plástico se vuelve transparente y se ven las tiras sin despiezar */
+    var rx = function (k) { mTapa.forEach(function (m) { m.transparent = k > 0.01; m.opacity = 1 - 0.85 * k; m.depthWrite = k < 0.5; m.needsUpdate = true; }); ins.material.transparent = k > 0.01; ins.material.opacity = 1 - 0.85 * k; };
+    return { capas: capas, tapa: tapa, tiras: tiras, base: base, S: S, agujeros: ins, C0: C0, rx: rx };
   }
   /* cable con arco entre dos orificios; devuelve sus puntos para animar la corriente */
-  function cable(g, a, b, col, alto) { var L = Math.hypot(a[0] - b[0], a[1] - b[1]), h = alto || 1.6 + L * 0.22; return tubo(g, [[a[0], -0.4, a[1]], [a[0], 0.9, a[1]], [(a[0] + b[0]) / 2, h, (a[1] + b[1]) / 2], [b[0], 0.9, b[1]], [b[0], -0.4, b[1]]], 0.2, mat(col, { r: 0.45 })); }
+  function cable(g, a, b, col, alto) {
+    var L = Math.hypot(a[0] - b[0], a[1] - b[1]), h = alto || 1.6 + L * 0.22, P = [[a[0], -0.4, a[1]], [a[0], 0.9, a[1]], [(a[0] + b[0]) / 2, h, (a[1] + b[1]) / 2], [b[0], 0.9, b[1]], [b[0], -0.4, b[1]]];
+    if (window.REAL) { var q = REAL.puente(T, P, col); g.add(q.g); return q.pts; }
+    return tubo(g, P, 0.2, mat(col, { r: 0.45 }));
+  }
   function bandas(R) { var e = Math.floor(Math.log10(R)) - 1, d = Math.round(R / Math.pow(10, e)); return [Math.floor(d / 10), d % 10, e]; }
   function resistencia(g, x, z, L, R) {
-    var m = mat('#C7CDD6', METAL), y = 1.5; tubo(g, [[x, -0.4, z], [x, y - 0.3, z], [x + 0.5, y, z], [x + L - 0.5, y, z], [x + L, y - 0.3, z], [x + L, -0.4, z]], 0.1, m);
-    cil(g, 0.5, 0.5, 2.5, mat('#E3C08F'), x + L / 2, y, z, 'x'); [-1, 1].forEach(function (s) { cil(g, 0.6, 0.6, 0.55, mat('#E3C08F'), x + L / 2 + s * 1.05, y, z, 'x'); });
-    bandas(R).concat('oro').forEach(function (b, i) { cil(g, 0.63, 0.63, 0.24, mat(b === 'oro' ? '#C9A227' : COLB[b]), x + L / 2 + [-1.05, -0.45, 0.1, 1.05][i], y, z, 'x'); });
+    var y = 1.5;
+    if (window.REAL) { g.add(REAL.resistencia(T, x, x + L, z, y, bandas(R).map(function (b) { return COLB[b]; }).concat('oro'))); }
+    else {
+      var m = mat('#C7CDD6', METAL); tubo(g, [[x, -0.4, z], [x, y - 0.3, z], [x + 0.5, y, z], [x + L - 0.5, y, z], [x + L, y - 0.3, z], [x + L, -0.4, z]], 0.1, m);
+      cil(g, 0.5, 0.5, 2.5, mat('#E3C08F'), x + L / 2, y, z, 'x'); [-1, 1].forEach(function (s) { cil(g, 0.6, 0.6, 0.55, mat('#E3C08F'), x + L / 2 + s * 1.05, y, z, 'x'); });
+      bandas(R).concat('oro').forEach(function (b, i) { cil(g, 0.63, 0.63, 0.24, mat(b === 'oro' ? '#C9A227' : COLB[b]), x + L / 2 + [-1.05, -0.45, 0.1, 1.05][i], y, z, 'x'); });
+    }
     return [[x, 0, z], [x, y, z], [x + L, y, z], [x + L, 0, z]].map(function (p) { return new T.Vector3(p[0], p[1], p[2]); });
   }
   function led(g, x, z, L, col) {
-    var o = { m: new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0, transparent: true, opacity: 0.75, roughness: 0.2 }) }, mt = mat('#C7CDD6', METAL), cx = x + L / 2, y = 2.6;
-    tubo(g, [[x, -0.4, z], [x, 1.1, z], [cx - 0.45, 1.8, z], [cx - 0.45, y + 0.3, z]], 0.1, mt); tubo(g, [[x + L, -0.4, z], [x + L, 1.1, z], [cx + 0.45, 1.8, z], [cx + 0.45, y + 0.2, z]], 0.1, mt);
-    cil(g, 1.15, 1.15, 0.3, o.m, cx, y, z); cil(g, 0.98, 0.98, 1.6, o.m, cx, y + 0.9, z); var d = new T.Mesh(new T.SphereGeometry(0.98, 28, 14, 0, 6.3, 0, Math.PI / 2), o.m); d.position.set(cx, y + 1.7, z); g.add(d);
+    var o = {}, cx = x + L / 2, y = 2.6, i;
+    if (window.REAL) {
+      /* G55: cápsula de resina transparente con reborde, lado plano del cátodo, yunque y poste por dentro */
+      var q = REAL.led(T, x, x + L, z, y - 0.2, col); g.add(q.g); o.m = q.m; o.chip = q.chip;
+    } else {
+      o.m = new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0, transparent: true, opacity: 0.75, roughness: 0.2 }); var mt = mat('#C7CDD6', METAL);
+      tubo(g, [[x, -0.4, z], [x, 1.1, z], [cx - 0.45, 1.8, z], [cx - 0.45, y + 0.3, z]], 0.1, mt); tubo(g, [[x + L, -0.4, z], [x + L, 1.1, z], [cx + 0.45, 1.8, z], [cx + 0.45, y + 0.2, z]], 0.1, mt);
+      cil(g, 1.15, 1.15, 0.3, o.m, cx, y, z); cil(g, 0.98, 0.98, 1.6, o.m, cx, y + 0.9, z); var d = new T.Mesh(new T.SphereGeometry(0.98, 28, 14, 0, 6.3, 0, Math.PI / 2), o.m); d.position.set(cx, y + 1.7, z); g.add(d);
+    }
     o.halo = new T.Mesh(new T.SphereGeometry(2.1, 24, 16), new T.MeshBasicMaterial({ color: col, transparent: true, opacity: 0, depthWrite: false })); o.halo.position.set(cx, y + 1.3, z); g.add(o.halo);
-    o.humo = []; for (var i = 0; i < 5; i++) { var h = new T.Mesh(new T.SphereGeometry(0.5, 12, 8), new T.MeshBasicMaterial({ color: '#475569', transparent: true, opacity: 0, depthWrite: false })); h.position.set(cx, y + 2, z); g.add(h); o.humo.push(h); }
+    if (window.REAL) { o.luz = new T.PointLight(col, 0, 9, 2); o.luz.position.set(cx, y + 1.4, z); g.add(o.luz); }
+    o.humo = []; for (i = 0; i < 5; i++) { var h = new T.Mesh(new T.SphereGeometry(0.5, 12, 8), new T.MeshBasicMaterial({ color: '#475569', transparent: true, opacity: 0, depthWrite: false })); h.position.set(cx, y + 2, z); g.add(h); o.humo.push(h); }
     o.p = [cx, y, z]; o.pts = [[x, 0, z], [cx - 0.45, 1.8, z], [cx, y + 0.6, z], [cx + 0.45, 1.8, z], [x + L, 0, z]].map(function (p) { return new T.Vector3(p[0], p[1], p[2]); });
-    o.brillo = function (k) { o.m.emissiveIntensity = k * 1.1; o.halo.material.opacity = k * 0.3; };
-    o.quema = function () { o.m.color.set('#30343B'); o.m.emissiveIntensity = 0; o.halo.material.opacity = 0; };
+    o.brillo = function (k) { o.m.emissiveIntensity = k * (window.REAL ? 1.6 : 1.1); o.halo.material.opacity = k * (window.REAL ? 0.1 : 0.3); if (o.chip) o.chip.material.emissiveIntensity = k * 3; if (o.luz) o.luz.intensity = k * 6; };
+    o.quema = function () { o.m.color.set('#30343B'); o.m.emissiveIntensity = 0; o.halo.material.opacity = 0; if (o.chip) { o.chip.material.emissiveIntensity = 0; o.chip.material.color.set('#1F2937'); } if (o.luz) o.luz.intensity = 0; };
     return o;
   }
   function bateria(g, x, z) {
-    var b = new T.Group(); b.position.set(x, 0, z); g.add(b); caja(b, 6.6, 9, 10.4, mat('#1E293B'), 0, 2.4, 0); caja(b, 6.7, 9.05, 3, mat('#C9A227'), 0, 2.4, -3.75);
-    cil(b, 0.9, 0.9, 0.7, mat('#D6DCE4', METAL), 0, 7.2, -2.6); cil(b, 1.25, 1.25, 0.7, mat('#D6DCE4', METAL), 0, 7.2, 2.6); rot(b, '+', 0, 8.9, -2.6, '#C62828'); rot(b, '−', 0, 8.9, 2.6, '#1D4ED8'); return b;
+    var RL = window.REAL, b = new T.Group(); b.position.set(x, 0, z); g.add(b); caja(b, 6.6, 9, 10.4, RL ? RL.plastico(T, '#1E293B', { r: 0.5 }) : mat('#1E293B'), 0, 2.4, 0); caja(b, 6.7, 9.05, 3, RL ? RL.mat(T, 'oro', { roughness: 0.4, metalness: 0.6 }) : mat('#C9A227'), 0, 2.4, -3.75);
+    cil(b, 0.9, 0.9, 0.7, mat('#D6DCE4', METAL), 0, 7.2, -2.6); cil(b, 1.25, 1.25, 0.7, mat('#D6DCE4', METAL), 0, 7.2, 2.6); rot(b, '+', 0, 8.9, -2.6, '#C62828'); rot(b, '−', 0, 8.9, 2.6, '#1D4ED8'); if (RL) RL.sombras(b); return b;
   }
   /* puntos de corriente que recorren un camino cerrado (sentido convencional: de + a −) */
   function flujo(g, pts, n) { var c = new T.CatmullRomCurve3(pts, false, 'centripetal'), L = [], m = new T.MeshBasicMaterial({ color: '#F59E0B' }), geo = new T.SphereGeometry(0.28, 10, 8); c.arcLengthDivisions = 300; for (var i = 0; i < n; i++) { var o = new T.Mesh(geo, m); g.add(o); L.push(o); } var u = 0; return { v: 0, ver: function (s) { L.forEach(function (o) { o.visible = s; }); }, avanza: function (dt) { u = (u + dt * this.v) % 1; L.forEach(function (o, i) { c.getPointAt((u + i / n) % 1, o.position); }); } }; }
 
   /* ================= 1 · protoboard ================= */
   function mTablero() {
-    var g = new T.Group(), b = tablero(g), m = { g: g, capas: b.capas, radio: 17.5, abre: 0.35, k: 0, c: [0, 0, 0] }, act = [];
+    var g = new T.Group(), b = tablero(g), m = { g: g, capas: b.capas, radio: 17.5, abre: 0.35, k: 0, c: [0, 0, 0], rx: b.rx }, act = [];
     rot(b.tapa, 'Tapa', 0, 3.4, -10.7, '', [0, 0, -10.7]); rot(b.tiras, 'Tiras de 5', 0, 3, -3.5, '', [0, -1, -3.5]); rot(b.tiras, 'Rieles + y −', 0, 1.4, 11.5, '', [0, -1.4, 9.5]); rot(b.base, 'Base adhesiva', 0, -2, 12.5, '', [0, -2.3, 10.7]);
-    m.marca = function (id, txt) { act.forEach(function (x) { x.color.set('#AEB8C4'); x.emissive.set(0); }); act = []; id.forEach(function (i) { var x = b.S[i]; x.color.set('#F59E0B'); x.emissive.set('#7A4B00'); act.push(x); }); $('#pb-une').innerHTML = txt; if (vis) vis.pide(); };
+    m.marca = function (id, txt) { act.forEach(function (x) { x.color.set(b.C0); x.emissive.set(0); }); act = []; id.forEach(function (i) { var x = b.S[i]; x.color.set('#F59E0B'); x.emissive.set('#7A4B00'); act.push(x); }); $('#pb-une').innerHTML = txt; if (vis) vis.pide(); };
     m.col = function (c, l) { m.marca([(l === 's' ? 's' : 'i') + c], 'Columna ' + c + ', filas ' + (l === 's' ? 'f a j' : 'a a e') + ': los <b>5 orificios</b> están unidos por la misma tira. El canal central separa las dos mitades.'); };
     m.toca = function (r) { var q = r.intersectObject(b.agujeros)[0]; if (!q) return; var h = b.agujeros.userData.H[q.instanceId], c = Math.round(h[0] + 15.5); if (Math.abs(h[1]) > 6) m.marca(['r' + h[1]], 'Riel de alimentación: <b>todos sus orificios</b> están unidos a lo largo. En algunas protoboards el riel se interrumpe a la mitad.'); else { $('#pb-col').value = c; $('#pb-mitad').value = h[1] < 0 ? 's' : 'i'; $('#pb-col-v').textContent = c; m.col(c, h[1] < 0 ? 's' : 'i'); } };
     return m;
@@ -147,8 +175,10 @@
   /* ================= 4 · compuertas ================= */
   var gt = { t: 'and', A: 1, B: 0, ab: 0 };
   function integrado(g, id) {
-    var c = CHIP[id], L = [], o = {}, x0 = X(12), xc = x0 + 3, ne = mat('#26303D', { r: 0.6 }), pl = mat('#C7CDD6', METAL), i;
-    var ta = capa(g, [0, 6, -4]); caja(ta, 7.6, 0.55, 2.5, ne, xc, 1.15, 0); rot(ta, 'SN' + c.n + ' · ' + c.t, xc + 3, 4, -3, OPC[id], [xc + 3, 1.4, 0]); cil(ta, 0.32, 0.32, 0.08, mat('#94A3B8'), xc - 3.4, 1.45, 0); var ba = capa(g, [0, 0, 0]); caja(ba, 7.6, 0.55, 2.5, ne, xc, 0.55, 0); L.push(ta, ba);
+    var RL = window.REAL, c = CHIP[id], L = [], o = {}, x0 = X(12), xc = x0 + 3, ne = RL ? RL.mat(T, 'resina') : mat('#26303D', { r: 0.6 }), pl = RL ? RL.mat(T, 'estano') : mat('#C7CDD6', METAL), i;
+    var ta = capa(g, [0, 6, -4]); caja(ta, 7.6, 0.55, 2.5, ne, xc, 1.15, 0);
+    var tx = RL && RL.rotulo(T, [['SN' + c.n + 'N', 0.6, '700'], [c.t, 0.4, '500']], { w: 300, h: 80 });
+    if (tx) { var et = new T.Mesh(new T.PlaneGeometry(5.2, 1.5), new T.MeshStandardMaterial({ map: tx, transparent: true, roughness: 0.85, depthWrite: false })); et.rotation.x = -Math.PI / 2; et.position.set(xc + 0.3, 1.43, 0); ta.add(et); } rot(ta, 'SN' + c.n + ' · ' + c.t, xc + 3, 4, -3, OPC[id], [xc + 3, 1.4, 0]); cil(ta, 0.32, 0.32, 0.08, mat('#94A3B8'), xc - 3.4, 1.45, 0); var ba = capa(g, [0, 0, 0]); caja(ba, 7.6, 0.55, 2.5, ne, xc, 0.55, 0); L.push(ta, ba);
     var int = new T.Group(); ba.add(int); caja(int, 1.4, 0.16, 1, mat('#8FA3BF', METAL), xc, 0.92, 0);
     for (i = 0; i < 7; i++) [1.5, -1.5].forEach(function (z) { var x = x0 + i, s = z > 0 ? 1 : -1; caja(ba, 0.45, 0.14, 0.5, pl, x, 0.75, s * 1.35); caja(ba, 0.3, 1.5, 0.14, pl, x, 0, z); tubo(int, [[x, 0.9, s * 1.05], [(x + xc) / 2, 1.25, s * 0.8], [xc + (i - 3) * 0.18, 1.02, s * 0.4]], 0.035, mat('#C9A227', METAL)); });
     o.capas = L; o.pin = function (p) { return p <= 7 ? [x0 + p - 1, 1.5] : [x0 + 14 - p, -1.5]; }; return o;
@@ -175,7 +205,7 @@
   function pinta(ini) {
     var V0 = { t1: [-0.45, 0.75, 1], t2: [-0.5, 0.3, 1], t3: [-0.25, 0.8, 1], t4: [-0.2, 0.85, 1] }[tab];
     if (T) { mod = tab === 't1' ? mTablero() : tab === 't2' ? mComp(comp) : tab === 't3' ? mCircuito() : mGate(); if (tab !== 't3') { abre(mod, 1); var e1 = medida(mod); abre(mod, 0); mod.enc = [medida(mod), tab === 't4' ? medida(mod) : e1]; } vis.usa(mod, ini ? V0 : null); abre(mod, 0); if (tab === 't3') { mod.pasos(est.paso, false); mod.pon(); } if (tab === 't4' && gt.ab) abre(mod, gt.ab); }
-    if (tab === 't1') { $('#pb-sep').value = 0; } if (tab === 't2') { $('#pb-sep2').value = 0; $('[data-pb="anda"]').setAttribute('aria-pressed', 'false'); compTexto(); } if (tab === 't3') texto(); if (tab === 't4') gTexto();
+    if (tab === 't1') { $('#pb-sep').value = 0; if ($('#pb-rx')) $('#pb-rx').value = 0; } if (tab === 't2') { $('#pb-sep2').value = 0; $('[data-pb="anda"]').setAttribute('aria-pressed', 'false'); compTexto(); } if (tab === 't3') texto(); if (tab === 't4') gTexto();
   }
   function compTexto() { var c = COMP[comp]; $$('[data-comp]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.comp === comp); }); $('#pb-comp').innerHTML = '<p>' + c.d + '</p><dl class="pb-dl">' + c.p.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>'; }
   function separa(meta, sl) { if (!mod) return; var a = mod.k; vis.anima(1.6, function (k) { var v = a + (meta - a) * k; abre(mod, v); if (sl) sl.value = Math.round(v * 100); }); }
@@ -183,7 +213,8 @@
   raiz.addEventListener('shown.bs.tab', function (e) { tab = e.target.dataset.t; $('#' + e.target.getAttribute('aria-controls') + ' .pb-lugar').appendChild($('.pb-vista')); pinta(true); });
   raiz.addEventListener('input', function (e) {
     var t = e.target;
-    if (t.id === 'pb-sep' || t.id === 'pb-sep2') { if (mod) { vis.tw = []; abre(mod, t.value / 100); vis.pide(); } }
+    if (t.id === 'pb-rx') { if (mod && mod.rx) { mod.rx(t.value / 100); vis.pide(); } }
+    else if (t.id === 'pb-sep' || t.id === 'pb-sep2') { if (mod) { vis.tw = []; abre(mod, t.value / 100); vis.pide(); } }
     else if (t.id === 'pb-col' || t.id === 'pb-mitad') { $('#pb-col-v').textContent = $('#pb-col').value; if (mod && mod.col) { if (mod.k < 0.3) { separa(1, $('#pb-sep')); } mod.col(+$('#pb-col').value, $('#pb-mitad').value); } }
     else if (t.id === 'pb-v') { est.V = +t.value; if (mod && mod.pon) mod.pon(); else texto(); }
     else if (t.id === 'pb-r') { est.R = +t.value; rehace(); } else if (t.id === 'pb-n') { est.n = +t.value; rehace(); } else if (t.id === 'pb-con') { est.con = t.value; rehace(); } else if (t.id === 'pb-led') { est.led = t.value; rehace(); }
