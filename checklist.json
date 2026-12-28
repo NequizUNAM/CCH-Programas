@@ -1038,7 +1038,7 @@
    "archivos": [
     "js/labs/cib1-u2.js"
    ],
-   "notas": "1) Resuelto (2026-12-28, Nekiz: «Agrégalos como anexo donde está el protoboard»): el 74LS74 va en la nueva sección «Datasheets de circuitos integrados» del anexo A.1, junto a la protoboard, marcado fuera del Programa 2024 (G57). 2) Confirmar que «4d» era 3D. 3) Revisar en su navegador el aspecto realista antes de unir a main: la prueba se hizo con un render sin pantalla (WebGL 1 y three 0.154), no con el navegador. 4) Decidir si la sección del anexo, que repite los 6 CI del modal de 2.6, 2.8 y 2.12, se queda con los 7 o solo con el 74LS74 (regla de no repetir elementos)."
+   "notas": "1) Resuelto (2026-12-28, Nekiz: «Agrégalos como anexo donde está el protoboard»): el 74LS74 va en la nueva sección «Datasheets de circuitos integrados» del anexo A.1, junto a la protoboard, marcado fuera del Programa 2024 (G57). 2) Confirmar que «4d» era 3D. 3) Revisar en su navegador el aspecto realista antes de unir a main: la prueba se hizo con un render sin pantalla (WebGL 1 y three 0.154), no con el navegador. 4) Resuelto (2026-12-28, Nekiz: «Deja los 7»): la sección del anexo A.1 conserva los 7 CI."
   },
   {
    "id": "G57",
