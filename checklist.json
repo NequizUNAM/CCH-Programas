@@ -83,7 +83,7 @@
    "hecho": 199
   },
   "por_revisar": [],
-  "bitacora": 107
+  "bitacora": 108
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -16062,6 +16062,10 @@
   {
    "fecha": "2026-12-28",
    "descripcion": "G57 en la rama cib1-3d-realista: datasheets del anexo A.1 junto a la protoboard, con el 74LS74 fuera del programa; el código de los datasheets pasa a js/labs/datasheets.js."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "La rama cib1-3d-realista (G55 y G57) se unió a main con autorización de Nekiz («Únelo a main»). La verificación 142 sigue en «revisar»: falta medir tiempos en Chromium."
   }
  ],
  "comentarios": [
