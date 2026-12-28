@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-27",
+ "actualizado": "2026-12-28",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -66,9 +66,9 @@
    }
   },
   "tareas": {
-   "total": 69,
+   "total": 70,
    "en-progreso": 4,
-   "hecho": 56,
+   "hecho": 57,
    "pendiente": 9
   },
   "verificaciones": {
@@ -83,7 +83,7 @@
    "hecho": 199
   },
   "por_revisar": [],
-  "bitacora": 106
+  "bitacora": 107
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1038,7 +1038,22 @@
    "archivos": [
     "js/labs/cib1-u2.js"
    ],
-   "notas": "1) El 74LS74 (flip-flop D) de la imagen de referencia no se dibujó: los flip-flops no aparecen en el Programa 2024 de Cibernética I. ¿Se agrega como extra? 2) Confirmar que «4d» era 3D. 3) Revisar en su navegador el aspecto realista antes de unir a main: la prueba se hizo con un render sin pantalla (WebGL 1 y three 0.154), no con el navegador."
+   "notas": "1) Resuelto (2026-12-28, Nekiz: «Agrégalos como anexo donde está el protoboard»): el 74LS74 va en la nueva sección «Datasheets de circuitos integrados» del anexo A.1, junto a la protoboard, marcado fuera del Programa 2024 (G57). 2) Confirmar que «4d» era 3D. 3) Revisar en su navegador el aspecto realista antes de unir a main: la prueba se hizo con un render sin pantalla (WebGL 1 y three 0.154), no con el navegador. 4) Decidir si la sección del anexo, que repite los 6 CI del modal de 2.6, 2.8 y 2.12, se queda con los 7 o solo con el 74LS74 (regla de no repetir elementos)."
+  },
+  {
+   "id": "G57",
+   "grupo": "construccion",
+   "titulo": "Sección «Datasheets de circuitos integrados» en el anexo A.1 con el 74LS74",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "archivos": [
+    "js/labs/datasheets.js",
+    "js/labs/cib1-u2.js",
+    "js/3d/c3d.js",
+    "tools/cib/protoboard.php",
+    "materias/cib1/anexo-01-circuitos-electricos.html"
+   ],
+   "notas": "Petición de Nekiz (2026-12-28): «Agrégalos como anexo donde está el protoboard». El código de los datasheets salió de cib1-u2.js a js/labs/datasheets.js (cib1-u2.js lo pide solo en las páginas con el modal; el anexo A.1 lo carga directo). Nuevo SN74LS74A: dos flip-flops D con PRE′ y CLR′ activos en 0 y disparo por flanco de subida, simulados con su tabla de funciones; color índigo (#3730A3) para el flip-flop, que no tenía color común. <svg data-c3d-modo=\"2d\"> abre en 2D con el interruptor aunque el anexo sea 3D por naturaleza. tools/cib/protoboard.php genera la sección (probado: idempotente)."
   }
  ],
  "portal": {
@@ -16043,6 +16058,10 @@
   {
    "fecha": "2026-12-27",
    "descripcion": "G55 en la rama cib1-3d-realista (sin unir a main): datasheets como hoja del fabricante con DIP-14 en 3D, estilo realista para todo el 3D de Cibernética I y protoboard del anexo A.1 rehecha. G56 pendiente de decisión. Verificación 142 (revisión estática; falta la medición en Chromium)."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G57 en la rama cib1-3d-realista: datasheets del anexo A.1 junto a la protoboard, con el 74LS74 fuera del programa; el código de los datasheets pasa a js/labs/datasheets.js."
   }
  ],
  "comentarios": [

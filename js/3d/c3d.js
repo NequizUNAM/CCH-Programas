@@ -407,7 +407,8 @@
       '<div class="c3d__modo" role="group" aria-label="Tipo de vista de la figura">' +
       '<button type="button" data-m="2d" aria-pressed="true" title="Figura plana (2D)">2D</button>' +
       '<button type="button" data-m="3d" aria-pressed="false" title="Modelo en 3D hecho con three.js">3D</button></div></div><div class="c3d__lienzo"></div>';
-    s.solo = solo3d(); if (s.solo) w.classList.add('c3d--solo3d');
+    /* G55: <svg data-c3d-modo="2d"> abre en 2D con el interruptor aunque la página sea 3D por naturaleza (datasheets del anexo A.1) */
+    s.solo = solo3d() && !(svg.getAttribute && svg.getAttribute('data-c3d-modo') === '2d'); if (s.solo) w.classList.add('c3d--solo3d');
     if (!def && vb.width < 200) w.classList.add('c3d--mini');
     slot.insertBefore(w, svg);
     s.cab = w.firstChild; s.lz = w.lastChild; s.lz.appendChild(svg);

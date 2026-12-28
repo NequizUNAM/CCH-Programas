@@ -731,88 +731,9 @@
     banco([gE, gT, gR]);
   });
 
-  /* ---------- 2.8 · Modal «Datasheets»: vista superior de CI 74LS (DIP-14) ----------
-     Pines verificados en las hojas de datos de Texas Instruments (SN74LS00/02/04/08/32/86A).
-     Cada compuerta: [entradas…, salida]. */
-  var DS = {
-    '00': { f: 'NAND', n: 'cuatro compuertas NAND de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [10, 9, 8], [13, 12, 11]] },
-    '02': { f: 'NOR', n: 'cuatro compuertas NOR de 2 entradas', g: [[2, 3, 1], [5, 6, 4], [8, 9, 10], [11, 12, 13]] },
-    '04': { f: 'NOT', n: 'seis inversores (NOT)', g: [[1, 2], [3, 4], [5, 6], [9, 8], [11, 10], [13, 12]] },
-    '08': { f: 'AND', n: 'cuatro compuertas AND de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]] },
-    '32': { f: 'OR', n: 'cuatro compuertas OR de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]] },
-    '86': { f: 'XOR', n: 'cuatro compuertas XOR de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]] }
-  };
-  var dsChip = '00', dsNiv = {}, dsIni = false;
-  var dsOp = function (f, a, b) { return f === 'NOT' ? 1 - a : f === 'AND' ? a & b : f === 'OR' ? a | b : f === 'NAND' ? 1 - (a & b) : f === 'NOR' ? 1 - (a | b) : a ^ b; };
-  /* G55: hoja de datos como en el manual del fabricante: encapsulado horizontal visto desde arriba, pines 14 a 8 arriba (de izquierda
-     a derecha) y 1 a 7 abajo, número de cada pin en su recuadro y su nombre afuera, compuertas dibujadas dentro con su cableado.
-     Medidas en la escala real del DIP-14 (1 paso = 2.54 mm = 70 unidades): así el modelo 3D (js/3d/c3d-cib1.js) cae sobre el dibujo. */
-  var DSP = 70, DSX0 = 150, DSC = 205, DSE = [117.5, 292.5];
-  var dsX = function (p) { return p <= 7 ? DSX0 + (p - 1) * DSP : DSX0 + (14 - p) * DSP; };
-  function dsNombres(c) { var nm = { 7: 'GND', 14: 'VCC' }; c.g.forEach(function (g, i) { var k = i + 1; if (g.length === 2) { nm[g[0]] = k + 'A'; nm[g[1]] = k + 'Y'; } else { nm[g[0]] = k + 'A'; nm[g[1]] = k + 'B'; nm[g[2]] = k + 'Y'; } }); return nm; }
-  function dsDibuja() {
-    var svg = document.getElementById('ds-svg'); if (!svg) return;
-    var c = DS[dsChip], nm = dsNombres(c), on = '#2E7D32', off = '#94A3B8', L = 105, Rx = 615;
-    X.clear(svg); svg.setAttribute('viewBox', '0 0 720 420'); svg.setAttribute('data-c3d-el', '50'); svg.setAttribute('data-c3d-az', '-14');
-    $$('.ds-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ds === dsChip ? 'true' : 'false'); b.classList.toggle('activo', b.dataset.ds === dsChip); });
-    var sal = {}; c.g.forEach(function (g) { var ins = g.slice(0, g.length - 1); sal[g[g.length - 1]] = dsOp(c.f, dsNiv[ins[0]] || 0, dsNiv[ins[1]] || 0); });
-    el('text', { x: L, y: 36, 'font-size': 28, 'font-weight': 800, fill: '#0F172A', 'letter-spacing': 1, text: 'SN74LS' + dsChip }, svg);
-    el('text', { x: Rx, y: 36, 'text-anchor': 'end', 'font-size': 20, 'font-weight': 700, fill: C.opcol(c.f), text: c.f + ' · ' + (c.f === 'NOT' ? '6 inversores' : '4 compuertas') }, svg);
-    /* cuerpo con la muesca de la pata 1 en el extremo izquierdo */
-    el('path', { class: 'ds-cuerpo', d: 'M' + L + ' ' + DSE[0] + ' H' + Rx + ' V' + DSE[1] + ' H' + L + ' V' + (DSC + 20) + ' A20 20 0 0 0 ' + L + ' ' + (DSC - 20) + ' Z', fill: '#FFFFFF', stroke: '#0F172A', 'stroke-width': 3, 'stroke-linejoin': 'round' }, svg);
-    el('circle', { cx: L + 22, cy: DSE[1] - 20, r: 6, fill: '#475569', 'data-c3d': 'no' }, svg);
-    var gW = el('g', {}, svg), gG = el('g', {}, svg), gP = el('g', {}, svg);
-    /* alimentación: VCC (pin 14) y GND (pin 7) entran al circuito */
-    el('path', { d: 'M' + dsX(14) + ' ' + DSE[0] + ' v24', fill: 'none', stroke: '#C62828', 'stroke-width': 3, 'stroke-linecap': 'round' }, gW);
-    el('path', { d: 'M' + dsX(7) + ' ' + DSE[1] + ' v-24', fill: 'none', stroke: '#0F172A', 'stroke-width': 3, 'stroke-linecap': 'round' }, gW);
-    /* cada compuerta junto a sus pines: la entrada cercana baja y entra derecho; la lejana corre más adentro; la salida sube a su pin */
-    c.g.forEach(function (g) {
-      var ins = g.slice(0, g.length - 1), o = g[g.length - 1], arriba = o > 7, s = arriba ? 1 : -1, ed = arriba ? DSE[0] : DSE[1], yg = ed + s * 52;
-      var xo = dsX(o), dir = xo > ins.reduce(function (t, p) { return t + dsX(p); }, 0) / ins.length ? 1 : -1, gxo = xo - dir * 4, xin = gxo - dir * 56, v = sal[o];
-      var gg = el('g', dir > 0 ? {} : { transform: 'translate(' + 2 * gxo + ' 0) scale(-1 1)' }, gG);
-      C.compuerta(gg, c.f, gxo, yg, !!v);
-      var orden = ins.slice().sort(function (a, b) { return dir * (dsX(b) - dsX(a)); });
-      orden.forEach(function (p, j) { var lv = dsNiv[p] || 0, yl = ins.length === 1 ? yg : yg + (j ? s * 10 : -s * 10); el('path', { d: 'M' + dsX(p) + ' ' + ed + ' V' + yl + ' H' + xin, fill: 'none', stroke: lv ? on : off, 'stroke-width': lv ? 3.4 : 2.6, 'stroke-linejoin': 'round' }, gW); });
-      el('path', { d: 'M' + gxo + ' ' + yg + ' H' + xo + ' V' + ed, fill: 'none', stroke: v ? on : off, 'stroke-width': v ? 3.4 : 2.6, 'stroke-linejoin': 'round' }, gW);
-    });
-    for (var p = 1; p <= 14; p++) (function (p) {
-      var arriba = p > 7, x = dsX(p), n = nm[p], ent = /[AB]$/.test(n), sv = /Y$/.test(n), lv = ent ? (dsNiv[p] || 0) : sv ? sal[p] : null;
-      var col = n === 'VCC' ? '#C62828' : n === 'GND' ? '#0F172A' : lv ? on : '#FFFFFF', yb = arriba ? DSE[0] - 34 : DSE[1] + 2;
-      var g = el('g', ent ? { class: 'ds-pin', role: 'button', tabindex: 0, 'data-pin': p, 'aria-pressed': lv ? 'true' : 'false', 'aria-label': 'Pin ' + p + ', entrada ' + n + ', vale ' + lv + '. Activa para cambiar' } : { 'aria-hidden': 'true' }, gP);
-      if (ent) el('rect', { class: 'ds-toque', x: x - 34, y: arriba ? 0 : DSE[1], width: 68, height: arriba ? DSE[0] : 420 - DSE[1], fill: '#FFFFFF', 'fill-opacity': 0, 'data-c3d': 'no' }, g);
-      el('rect', { class: 'ds-pata', 'data-pata': p, x: x - 18, y: yb, width: 36, height: 32, fill: col, stroke: '#0F172A', 'stroke-width': 2.4 }, g);
-      el('text', { x: x, y: yb + 23, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 800, fill: lv || n === 'VCC' || n === 'GND' ? '#FFFFFF' : '#0F172A', text: String(p) }, g);
-      el('text', { x: x, y: arriba ? yb - 12 : yb + 56, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: n === 'VCC' ? '#C62828' : n === 'GND' ? '#0F172A' : ent ? '#1565C0' : sv ? (lv ? on : '#334155') : '#334155', text: n }, g);
-    })(p);
-    el('text', { x: 360, y: 410, 'text-anchor': 'middle', 'font-size': 20, fill: '#334155', text: 'Vista superior · ' + c.n }, svg);
-    var lista = c.g.map(function (g, i) {
-      var k = i + 1, ins = g.slice(0, g.length - 1), o = g[g.length - 1], A = '\\mathrm{' + k + 'A}', B = '\\mathrm{' + k + 'B}';
-      var ex = c.f === 'NOT' ? '\\overline{' + A + '}' : { AND: A + '\\cdot ' + B, OR: A + '+' + B, NAND: '\\overline{' + A + '\\cdot ' + B + '}', NOR: '\\overline{' + A + '+' + B + '}', XOR: A + '\\oplus ' + B }[c.f];
-      return '<span class="text-nowrap">' + M('\\mathrm{' + k + 'Y}=' + ex + '=' + sal[o]) + ' <small>(pines ' + ins.join(', ') + ' → ' + o + ')</small></span>';
-    });
-    var sw = document.getElementById('ds-sw');
-    if (sw) sw.innerHTML = Object.keys(nm).filter(function (p) { return /[AB]$/.test(nm[p]); }).sort(function (a, b) { return nm[a] < nm[b] ? -1 : 1; }).map(function (p) { var lv = dsNiv[p] || 0; return '<button type="button" class="sw' + (lv ? ' on' : '') + '" data-dspin="' + p + '" aria-pressed="' + (lv ? 'true' : 'false') + '">' + nm[p] + ' (pin ' + p + ') = ' + lv + '</button>'; }).join('');
-    var info = document.getElementById('ds-info'); if (info) { info.innerHTML = '<b>SN74LS' + dsChip + ':</b> ' + lista.join(' · ') + '<br>Alimentación: VCC en el pin 14 y GND en el pin 7.'; if (window.Util) Util.tex(info); }
+  /* ---------- Datasheets (G49, G55): el modal de 2.6, 2.8 y 2.12 vive en js/labs/datasheets.js, que también usa el anexo A.1.
+     Se pide solo en las páginas que traen el modal. */
+  if (document.querySelector('template.consulta[data-id="ds"], #cons-ds, #ds-svg') && !window.DATASHEETS) {
+    var dsJs = document.createElement('script'); dsJs.src = (document.body.dataset.base || '../../') + 'js/labs/datasheets.js'; document.head.appendChild(dsJs);
   }
-  /* interior del integrado en 3D: se carga solo al pedirlo (js/3d/despiece.js) */
-  var ds3 = null;
-  function dsDentro() {
-    var caja = document.getElementById('ds-3d'), bt = document.getElementById('ds-dentro');
-    if (ds3 && ds3.abierto) { ds3.abierto = false; caja.hidden = true; bt.innerHTML = '<i class="bi bi-boxes" aria-hidden="true"></i> Ver por dentro en 3D'; return; }
-    var base = document.body.dataset.base || '../../';
-    function listo() { if (!ds3) { ds3 = { p: DESPIECE.panel(caja) }; ds3.muestra = function () { ds3.p.pon(function () { return DESPIECE.integrado('SN74LS' + dsChip + ' · ' + DS[dsChip].f); }, true); }; } ds3.abierto = true; caja.hidden = false; bt.innerHTML = '<i class="bi bi-box" aria-hidden="true"></i> Ocultar el interior'; ds3.muestra(); }
-    if (window.DESPIECE) { listo(); return; }
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'css/protoboard.css'; l.onload = function () { var s = document.createElement('script'); s.src = base + 'js/3d/despiece.js'; s.onload = listo; document.head.appendChild(s); }; document.head.appendChild(l);
-  }
-  function dsPin(p) { dsNiv[p] = dsNiv[p] ? 0 : 1; dsDibuja(); var b = document.querySelector('#ds-svg [data-pin="' + p + '"]'); if (b) b.focus(); }
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest) return;
-    var b = e.target.closest('.ds-chip'); if (b) { dsChip = b.dataset.ds; dsNiv = {}; dsDibuja(); if (ds3 && ds3.abierto) ds3.muestra(); return; }
-    if (e.target.closest('#ds-dentro')) { dsDentro(); return; }
-    var p = e.target.closest('#ds-svg .ds-pin'); if (p) dsPin(+p.dataset.pin);
-    var s = e.target.closest('#ds-sw [data-dspin]'); if (s) { var k = s.dataset.dspin; dsNiv[k] = dsNiv[k] ? 0 : 1; dsDibuja(); var n = document.querySelector('#ds-sw [data-dspin="' + k + '"]'); if (n) n.focus(); }
-  });
-  document.addEventListener('keydown', function (e) { var p = e.target.closest && e.target.closest('#ds-svg .ds-pin'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dsPin(+p.dataset.pin); } });
-  document.addEventListener('shown.bs.modal', function (e) { if (!e.target || e.target.id !== 'cons-ds') return; if (!dsIni) { var c = e.target.querySelector('.ds-chips'); dsIni = true; if (c && DS[c.dataset.ini]) dsChip = c.dataset.ini; } dsDibuja(); });
-  window.addEventListener('load', function () { if (!/[?&]consulta=ds/.test(location.search)) return; var n = 0; (function abre() { var m = document.getElementById('cons-ds'); if (m && window.bootstrap) bootstrap.Modal.getOrCreateInstance(m).show(); else if (++n < 40) setTimeout(abre, 100); })(); });
 })();
