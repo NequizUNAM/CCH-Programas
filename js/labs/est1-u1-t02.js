@@ -358,7 +358,7 @@
   function pdfDoc(paginas, W, H) {
     var objs = ['<< /Type /Catalog /Pages 2 0 R >>', '', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'], kids = [];
     paginas.forEach(function (items) {
-      var st = items.map(function (it) { return 'BT /' + (it[3] ? 'F2' : 'F1') + ' ' + it[2] + ' Tf ' + it[0].toFixed(2) + ' ' + it[1].toFixed(2) + ' Td (' + pdfTxt(it[4]) + ') Tj ET'; }).join('\n');
+      var st = items.map(function (it) { if (typeof it === 'string') return it; /* G59: trazos (cuadrícula y rellenos) en operadores PDF */ return 'BT /' + (it[3] ? 'F2' : 'F1') + ' ' + it[2] + ' Tf ' + it[0].toFixed(2) + ' ' + it[1].toFixed(2) + ' Td (' + pdfTxt(it[4]) + ') Tj ET'; }).join('\n');
       objs.push('<< /Length ' + st.length + ' >>\nstream\n' + st + '\nendstream');
       objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (objs.length) + ' 0 R >>');
       kids.push(objs.length + ' 0 R');
@@ -381,17 +381,46 @@
     lineas.forEach(function (l) { if (y < M) { pags.push([]); y = H - M; } pags[pags.length - 1].push([M, y, T, false, l]); y -= LH; });
     return { pdf: pdfDoc(pags, W, H), nombre: 'datos-' + (TQ.src === 'mio' ? 'propios' : TQ.src) + '.pdf' };
   }
-  /* PDF de toda la hoja: una columna por variable, con sus datos tal como están en la hoja (sin celdas vacías). */
+  /* Anchos de Helvetica y Helvetica-Bold (métricas AFM estándar, en milésimas del tamaño de letra): miden y centran el texto de cada celda. */
+  var AFM = (function () {
+    var U = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', L = 'abcdefghijklmnopqrstuvwxyz', A = 'ÁÉÍÓÚÑáéíóúñ', D = '0123456789', S = ' ,.:;/()-@·', m = { r: {}, b: {} };
+    var W = {
+      r: [[U, [667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611]], [L, [556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500]], [A, [667, 667, 278, 778, 722, 722, 556, 556, 278, 556, 556, 556]], [S, [278, 278, 278, 278, 278, 278, 333, 333, 333, 1015, 278]]],
+      b: [[U, [722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611]], [L, [556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500]], [A, [722, 667, 278, 778, 722, 722, 556, 556, 278, 611, 611, 611]], [S, [278, 278, 278, 333, 333, 278, 333, 333, 333, 975, 278]]]
+    };
+    ['r', 'b'].forEach(function (k) { W[k].forEach(function (g) { for (var i = 0; i < g[0].length; i++) m[k][g[0][i]] = g[1][i]; }); for (var i = 0; i < D.length; i++) m[k][D[i]] = 556; });
+    return m;
+  })();
+  function anchoPt(s, t, neg) { var w = 0, m = neg ? AFM.b : AFM.r; for (var i = 0; i < s.length; i++) w += m[s[i]] || 556; return w * t / 1000; }
+  /* PDF de toda la hoja (G59): una sola hoja carta vertical, todo el texto a 10 pt, cuadrícula y una primera columna «No.» numerada
+     desde 1 para contar los datos. Cada columna mide lo que su texto más ancho y el sobrante se reparte; el alto de fila sale del espacio
+     libre entre el número de filas (60 datos de Calf. → 11.7 pt por fila). Las celdas sin dato quedan vacías. */
   function pdfHoja() {
-    var ids = Object.keys(HOJA), W = 792, H = 612, M = 36, cw = (W - 2 * M) / ids.length, POR = 40, LH = 12;
-    var filas = Math.max.apply(null, ids.map(function (id) { return HOJA[id].valores.length; })), pags = [];
-    for (var a = 0; a < filas; a += POR) {
-      var it = [[M, H - M, 12, true, 'Hoja de datos']];
-      ids.forEach(function (id, c) { it.push([M + c * cw + 2, H - M - 22, 9, true, HOJA[id].nombre]); it.push([M + c * cw + 2, H - M - 33, 8, false, '(' + HOJA[id].valores.length + ')']); });
-      for (var r = a; r < Math.min(filas, a + POR); r++) ids.forEach(function (id, c) { var v = HOJA[id].valores[r]; if (v !== undefined) it.push([M + c * cw + 2, H - M - 50 - (r - a) * LH, 9, false, String(v)]); });
-      pags.push(it);
-    }
-    return { pdf: pdfDoc(pags, W, H), nombre: 'hoja-de-datos.pdf' };
+    var ids = Object.keys(HOJA), W = 612, H = 792, M = 22, T = 10, PAD = 3, CAP = 7.18;
+    var filas = Math.max.apply(null, ids.map(function (id) { return HOJA[id].valores.length; }));
+    var cols = [{ t: 'No.', s: '', v: function (r) { return String(r + 1); } }].concat(ids.map(function (id) {
+      var h = HOJA[id]; return { t: h.nombre, s: '(' + h.valores.length + ')', v: function (r) { return h.valores[r] === undefined ? '' : String(h.valores[r]); } };
+    }));
+    cols.forEach(function (c) { var m = Math.max(anchoPt(c.t, T, true), anchoPt(c.s, T, false)); for (var r = 0; r < filas; r++) m = Math.max(m, anchoPt(c.v(r), T, false)); c.w = m + 2 * PAD; });
+    var libre = W - 2 * M - cols.reduce(function (a, c) { return a + c.w; }, 0), x = M;
+    cols.forEach(function (c) { c.w += Math.max(0, libre) / cols.length; c.x = x; x += c.w; });
+    var yT = H - M - 16, HH = 2 * T + 7, LH = Math.min(14, (yT - HH - M) / filas), yB = yT - HH - filas * LH, xR = x;
+    function f2(n) { return n.toFixed(2); }
+    function rect(x0, y0, w, h, g) { return g + ' g ' + f2(x0) + ' ' + f2(y0) + ' ' + f2(w) + ' ' + f2(h) + ' re f'; }
+    function centro(c, s, neg) { return c.x + (c.w - anchoPt(s, T, neg)) / 2; }
+    var it = [rect(M, yT - HH, xR - M, HH, 0.86), rect(M, yB, cols[0].w, yT - HH - yB, 0.93)];
+    for (var r = 5; r < filas; r += 10) it.push(rect(M + cols[0].w, yT - HH - Math.min(filas, r + 5) * LH, xR - M - cols[0].w, (Math.min(filas, r + 5) - r) * LH, 0.95));
+    var g = ['0.4 w 0.55 G'];
+    cols.forEach(function (c, i) { if (i) g.push(f2(c.x) + ' ' + f2(yT) + ' m ' + f2(c.x) + ' ' + f2(yB) + ' l S'); });
+    for (r = 1; r < filas; r++) g.push(f2(M) + ' ' + f2(yT - HH - r * LH) + ' m ' + f2(xR) + ' ' + f2(yT - HH - r * LH) + ' l S');
+    g.push('0.9 w 0 G ' + f2(M) + ' ' + f2(yB) + ' ' + f2(xR - M) + ' ' + f2(yT - yB) + ' re S', f2(M) + ' ' + f2(yT - HH) + ' m ' + f2(xR) + ' ' + f2(yT - HH) + ' l S', f2(M + cols[0].w) + ' ' + f2(yT) + ' m ' + f2(M + cols[0].w) + ' ' + f2(yB) + ' l S', '0 g');
+    it.push(g.join('\n'));
+    it.push([M, H - M - T, T, true, 'Hoja de datos']);
+    var nota = ids.length + ' variables · No. = número de dato (1 a ' + filas + ')';
+    it.push([xR - anchoPt(nota, T, false), H - M - T, T, false, nota]);
+    cols.forEach(function (c) { it.push([centro(c, c.t, true), yT - 11, T, true, c.t]); if (c.s) it.push([centro(c, c.s, false), yT - 22, T, false, c.s]); });
+    for (r = 0; r < filas; r++) cols.forEach(function (c, i) { var v = c.v(r); if (v) it.push([centro(c, v, !i), yT - HH - r * LH - (LH + CAP) / 2, T, !i, v]); });
+    return { pdf: pdfDoc([it], W, H), nombre: 'hoja-de-datos.pdf', medidas: { paginas: 1, W: W, H: H, filas: filas, columnas: cols.length, libre: libre, alto: LH, base: yB, derecha: xR } };
   }
   function baja(o) {
     if (!o) return;

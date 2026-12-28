@@ -35,6 +35,23 @@
 .fb-reto{margin:1rem 0 0!important;padding:.6rem 1rem;border:1px solid #C9A227;border-radius:12px;background:#FFFBEB;text-align:center}
 .fb-reto.ok{border-color:#2F855A;background:#ECFDF3}
 #ej-c2 code{color:var(--nb2t)}
+/* G64 · fondo claro u oscuro para los focos */
+.fb-fondo{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.5rem;margin:0 0 .7rem}
+.fb-fondo span{font-weight:600;color:#475569}
+.fb-fondo button{min-height:44px;padding:.2rem .9rem;border:1.5px solid #475569;border-radius:999px;background:#fff;color:#1E293B;font-size:1.25rem;font-weight:600}
+.fb-fondo button[aria-pressed="true"]{background:#1E293B;border-color:#1E293B;color:#fff}
+.fb-fondo button:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.fb-caja{border-radius:16px;transition:background .3s,padding .3s}
+.fb-caja.fb-oscuro{--nb2t:#8EC5FF;--nb16t:#FFB870;background:#0B1220;padding:1rem .75rem;box-shadow:inset 0 0 0 1px #1E293B}
+.fb-oscuro .fb-gt{color:#CBD5E1}
+.fb-oscuro .fb-bit{background:#1E293B;border-color:#334155;color:#CBD5E1}
+.fb-oscuro .fb-bit:hover{border-color:#8EC5FF}
+.fb-oscuro .fb-luz{fill:#334155;stroke:#64748B}.fb-oscuro .fb-rosca{stroke:#64748B}
+.fb-oscuro .fb-bit.on{background:#3A2F0B;border-color:#FFD43B;color:#FFE58A}
+.fb-oscuro .fb-bit.on .fb-luz{fill:#FFE066;stroke:#FCC419}.fb-oscuro .fb-bit.on .fb-rosca{stroke:#CBD5E1}
+.fb-oscuro .fb-bit.on .fb-foco{filter:drop-shadow(0 0 10px rgba(255,212,59,.95)) drop-shadow(0 0 22px rgba(255,193,7,.55))}
+.fb-oscuro .fb-hex{color:#E2E8F0}
 @media (max-width:991px){.fb-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:575px){.fb{padding:.9rem .7rem}.fb-cards{gap:.6rem}.fb-card{padding:.5rem}.fb-card input{font-size:1.25rem;padding:.2rem .4rem}.fb-card--ancha{grid-column:1/-1;order:1}.fb-foco{width:2.1rem;height:2.6rem}}
-@media (prefers-reduced-motion:reduce){.fb-bit,.fb-luz{transition:none}}
+@media (max-width:575px){.fb-fondo{justify-content:center}.fb-fondo span{flex-basis:100%;text-align:center}}
+@media (prefers-reduced-motion:reduce){.fb-bit,.fb-luz,.fb-caja{transition:none}}

@@ -3,6 +3,7 @@
    - Focos.fila(bits, op): fila de focos en grupos de 4 bits. La usan 2.1 (panel), 2.2 (entero en n bits) y el anexo A.2 (ASCII).
        op.signo: el primer foco pesa −2^(n−1) (complemento a dos) · op.hex: dígito hexadecimal bajo cada grupo · op.grupos: nombres
    - Focos.panel(raiz): cards editables (decimal, hexadecimal, binario, octal) enlazadas con los focos. Solo en 2.1.
+   - Fondo claro u oscuro para los focos (G64): botones «Claro / Oscuro» sobre la caja; la elección se guarda en localStorage (fb-fondo).
    Colores: css/main.css, «Paleta común». */
 (function () {
   'use strict';
@@ -45,6 +46,7 @@
   function panel(raiz) {
     var $ = function (s) { return raiz.querySelector(s); }, caja = $('.fb-caja'), out = $('.fb-suma'), msg = $('.fb-msg'), reto = $('.fb-reto'), cards = [].slice.call(raiz.querySelectorAll('[data-fb-base]'));
     var v = 0, n = 8, meta = null, reloj = null, bCont = $('[data-fb="cont"]');
+    fondo(raiz, caja);
     function escribe(menos) { cards.forEach(function (c) { c.classList.remove('fb-mal'); c.removeAttribute('aria-invalid'); if (c !== menos) c.value = v.toString(+c.dataset.fbBase).toUpperCase(); }); }
     function pinta(menos) {
       var bits = pad(v.toString(2), n);
@@ -81,6 +83,17 @@
     });
     pon(parseInt($('[data-fb-base="10"]').value, 10) || 0);
     return { pon: pon };
+  }
+  /* selector de fondo de los focos: claro (por defecto) u oscuro */
+  function fondo(raiz, caja) {
+    var g = document.createElement('div'), f = 'claro';
+    try { f = localStorage.getItem('fb-fondo') === 'oscuro' ? 'oscuro' : 'claro'; } catch (e) {}
+    g.className = 'fb-fondo'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'Fondo de los focos');
+    g.innerHTML = '<span>Fondo de los focos:</span><button type="button" data-fb-fondo="claro"><i class="bi bi-sun-fill" aria-hidden="true"></i> Claro</button><button type="button" data-fb-fondo="oscuro"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i> Oscuro</button>';
+    caja.parentNode.insertBefore(g, caja);
+    function usa(x) { f = x; caja.classList.toggle('fb-oscuro', x === 'oscuro'); [].forEach.call(g.querySelectorAll('[data-fb-fondo]'), function (b) { b.setAttribute('aria-pressed', b.dataset.fbFondo === x); }); }
+    g.addEventListener('click', function (e) { var b = e.target.closest('[data-fb-fondo]'); if (!b) return; usa(b.dataset.fbFondo); try { localStorage.setItem('fb-fondo', f); } catch (e2) {} });
+    usa(f);
   }
   window.Focos = { fila: fila, suma: suma, valor: valor, cambia: cambia, alPulsar: alPulsar, panel: panel };
 })();

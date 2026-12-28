@@ -1,12 +1,12 @@
 /* V-130 (D11): texto de color y fondos con texto blanco llevados a 4.6:1 o más (mismo matiz, menos luminosidad; rojo de resultados #C62828). --ct es el tono de texto del acento --c (js/views/util.js): bordes, muestras y figuras siguen con --c. */
 /* V-130 (D11), segunda pasada: texto también contra el pastel #DFEDF9; cada acento definido aquí trae su tono (--ct, --mct, --kt…), y el texto y los fondos con texto blanco usan ese tono. */
-/* Anexo A.1 · Swing en tu celular (CIB2-AX01). Diseño exclusivo para celular: una columna en vertical,
-   lienzo y controles lado a lado en horizontal, y marco de celular centrado en pantallas grandes.
+/* Anexo A.1 · Swing en tu celular (CIB2-AX01). Celular: tipo app (una columna con hoja inferior; en horizontal, lienzo y hoja lado a lado);
+   tableta vertical: marco de celular; PC (992 px o más): tres columnas (G61, al final de este archivo).
    Colores de argumentos definidos en js/labs/swing-movil.js (ARG); el mismo color en llamada, deslizador y guía.
    El texto usa --at (TINTA en el JS): el mismo tono, algo más oscuro donde hace falta para llegar a 4.5:1. */
 .anexo-swing{--sw-borde:#C39BD3;--sw-tinta:#1E293B}
 .sw-marco{max-width:480px;margin-inline:auto}
-@media (min-width:768px) and (orientation:portrait),(min-width:1000px){
+@media (min-width:768px) and (max-width:991.98px) and (orientation:portrait){
   .sw-marco{border:10px solid #1E293B;border-radius:34px;padding:.6rem;box-shadow:0 18px 40px rgba(15,23,42,.18);background:#fff}
   .sw-aviso{display:block}
 }
@@ -30,7 +30,6 @@
 .sw--libre .sw-fig{cursor:inherit}
 .sw-sel:focus-visible,.sw-colocar:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
 /* Ventana tipo JFrame con el lienzo (JPanel) */
-.sw-area{display:flex;flex-direction:column;gap:.75rem}
 .sw-ventana{border:1px solid #E2E8F0;border-radius:12px;overflow:hidden;background:#fff}
 .sw-ventana__barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.2rem .6rem;background:#F8FAFC;border-bottom:1px solid #E2E8F0;padding:.3rem .6rem;font-size:.75rem;font-weight:700;color:#334155}
 .sw-medida{font-family:Consolas,"Courier New",monospace;font-weight:700}
@@ -85,7 +84,6 @@
 .sw-que summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:#334155}
 .sw-args{margin:.2rem 0 0;padding-left:1.1rem;font-size:.85rem}
 /* Código aparte, con aspecto de IDE (estándar estilo_v2.grafica_ide): oscuro por defecto y claro con un botón */
-.sw-lado{display:flex;flex-direction:column;gap:.75rem;min-width:0}
 .sw-ide{--ide-bg:#1E1E2E;--ide-barra:#2A2A3C;--ide-txt:#E2E8F0;--ide-num:#6B7280;--ide-borde:#3F3F55;
   --kw:#C792EA;--cls:#82AAFF;--met:#5FD7D7;--str:#A5D6A7;--nu:#F2B66D;--ann:#F48FB1;--com:#8B93A5;
   font-variant-ligatures:none;font-feature-settings:"liga" 0,"calt" 0;background:var(--ide-bg);color:var(--ide-txt);border:1.5px solid var(--ide-borde);border-radius:14px;overflow:hidden;box-shadow:0 8px 22px rgba(15,23,42,.18)}
@@ -191,15 +189,6 @@ details[open]>.sw-ref__sum{border-bottom:1px solid #EEF1F6;border-radius:11px 11
 }
 @media (prefers-reduced-motion:reduce){.sw-refm__paso--der,.sw-refm__paso--izq{animation:none}.sw-ref__flecha{transition:none}}
 .sw-ejes{display:block;width:100%;max-width:300px;height:auto;margin:.5rem auto 0}
-/* Celular en horizontal: lienzo a la izquierda (alto limitado); panel e IDE a la derecha */
-@media (orientation:landscape) and (max-height:520px){
-  .sw-marco{max-width:none}
-  .sw-area{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:start}
-  .sw-lienzo-col{width:min(50vw,calc(100vh - 6rem));max-width:100%}
-  .sw-lado{max-height:calc(100vh - 6.5rem);overflow:auto}
-  .sw-ide__pre{max-height:55vh}
-  .sw-giro{display:none}
-}
 /* Cards de entrada: un apartado por card para no amontonar la información */
 .sw-entradas{display:grid;grid-template-columns:1fr;gap:.6rem;margin:0 0 1rem}
 @media (min-width:768px){.sw-entradas{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -302,4 +291,80 @@ details[open]>.sw-ref__sum{border-bottom:1px solid #EEF1F6;border-radius:11px 11
   .sw-vista{justify-content:flex-end;margin-bottom:.3rem}
   .sw-vista__txt{display:none}
   .sw-3d .m3d__ayuda{display:none}
+}
+/* G61 · Swing: figuras. Celular (menos de 992 px): tipo app, barra con la figura y «Colocar», JPanel a todo el ancho y hoja inferior
+   fija con pestañas Editar · Código · Métodos · Retos. PC: catálogo | JPanel 1:1 con esquina ◢ y pestañas Métodos · Retos | argumentos
+   y código (desde 1200 px en tres columnas; de 992 a 1199 px el catálogo pasa a una fila arriba). sw--pc y sw--app los pone el JS. */
+.sw:not(.sw--pc) .sw-solo-pc{display:none!important}
+.sw--pc .sw-solo-app{display:none!important}
+.sw-tit{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#475569;margin:0 0 .45rem}
+#s2.leccion{overflow:clip}
+.sw-cat__b{display:flex;align-items:center;gap:.6rem;min-height:48px;padding:.4rem .65rem;border:1.5px solid #E2E8F0;border-radius:12px;background:#fff;color:#1E293B;text-align:left;font-size:.88rem;line-height:1.15}
+.sw-cat__b i{flex:0 0 auto;font-size:1.2rem;color:#0F766E}
+.sw-cat__b span{display:flex;flex-direction:column;gap:.1rem}
+.sw-cat__b code{font-size:.74rem;color:#475569;background:none;padding:0}
+.sw-cat__b:hover:not(:disabled){border-color:#0F766E;background:#F0FDFA}
+.sw-cat__b[aria-pressed="true"]{background:#1E293B;border-color:#1E293B;color:#fff}
+.sw-cat__b[aria-pressed="true"] i,.sw-cat__b[aria-pressed="true"] code{color:#fff}
+.sw-cat__b:disabled{opacity:.5;cursor:not-allowed}
+.sw-cat__b:focus-visible,.sw-tab:focus-visible,.sw-redim:focus-visible,.sw-hoja__asa:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.sw-tab{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;min-height:44px;border:0;border-radius:10px;background:#F1F5F9;color:#334155;font-weight:700;font-size:.84rem;padding:.2rem .7rem;white-space:nowrap}
+.sw-tab[aria-pressed="true"]{background:#1E293B;color:#fff}
+.sw-met .sw-ref-barra{margin-top:0}
+.sw-met h3,.sw-retos h3{font-size:1rem;font-weight:800;color:#1E293B;margin:0 0 .5rem}
+.sw-retos ol{padding-left:1.2rem}
+.sw-lienzo-wrap{position:relative}
+.sw-redim{position:absolute;z-index:2;width:44px;height:44px;display:flex;align-items:flex-end;justify-content:flex-end;padding:3px;border:0;border-radius:8px;background:transparent;color:#0F766E;font-size:20px;line-height:1;cursor:nwse-resize;touch-action:none}
+.sw-redim:hover{background:rgba(15,118,110,.08)}
+/* Celular: hoja inferior (se queda abajo mientras el laboratorio está a la vista; el asa la agranda) */
+.sw--app .sw-hoja{position:sticky;bottom:0;z-index:6;display:flex;flex-direction:column;max-height:min(42vh,400px);background:#fff;border:1px solid #E2E8F0;border-bottom:0;border-radius:18px 18px 0 0;box-shadow:0 -10px 24px rgba(15,23,42,.16)}
+.sw--app .sw-hoja--alta{max-height:85vh}
+.sw-hoja__asa{flex:0 0 auto;align-self:center;display:flex;align-items:center;justify-content:center;width:88px;height:44px;margin-bottom:-.4rem;border:0;background:transparent}
+.sw-hoja__asa span{width:44px;height:5px;border-radius:3px;background:#94A3B8}
+.sw--app .sw-tabs{flex:0 0 auto;display:flex;gap:.25rem;padding:.3rem .5rem .45rem;border-bottom:1px solid #E2E8F0}
+.sw--app .sw-tab{flex:1 1 0;padding:.2rem .25rem;font-size:.8rem}
+.sw--app .sw-hoja__cuerpo{overflow:auto;overscroll-behavior:contain;padding:.6rem}
+.sw--app .sw-hoja__cuerpo>*{display:none}
+.sw--app[data-tm="edit"] .sw-panel,.sw--app[data-tm="code"] .sw-ide,.sw--app[data-tm="met"] .sw-met,.sw--app[data-tm="retos"] .sw-retos{display:block}
+.sw--app .sw-panel{border:0;padding:0}
+.sw--app .sw-ide__pre{max-height:none}
+/* PC */
+@media (min-width:992px){
+  .sw-marco{max-width:none}
+  .sw-aviso{display:block}
+  .sw--pc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,350px);grid-template-rows:auto auto auto auto 1fr;grid-template-areas:"cat cat" "lienzo edit" "pie edit" "tabs code" "met code";gap:.75rem 1.1rem;align-items:start}
+  .sw--pc .sw-elegir{grid-area:cat}
+  .sw--pc .sw-cat{display:flex;flex-wrap:wrap;gap:.4rem}
+  .sw--pc .sw-cat__b{flex:1 1 9.5rem}
+  .sw--pc .sw-elegir__l,.sw--pc .sw-elegir__fila{display:none}
+  .sw--pc .sw-lienzo-col{grid-area:lienzo}
+  .sw--pc .sw-ventana{width:fit-content;max-width:100%}
+  .sw--pc .sw-lienzo-wrap{overflow:hidden}
+  .sw--pc .sw-pie{grid-area:pie}
+  .sw--pc .sw-hoja,.sw--pc .sw-hoja__cuerpo{display:contents}
+  .sw--pc .sw-tabs{grid-area:tabs;display:flex;gap:.3rem;border-bottom:2px solid #E2E8F0;padding-bottom:.4rem}
+  .sw--pc .sw-tab--edit,.sw--pc .sw-tab--code{display:none}
+  .sw--pc .sw-panel{grid-area:edit}
+  .sw--pc .sw-ide{grid-area:code;position:sticky;top:calc(var(--header-h,var(--nav-h,64px)) + 4.5rem)}
+  .sw--pc .sw-ide__pre{max-height:min(420px,calc(100vh - 16rem))}
+  .sw--pc .sw-met,.sw--pc .sw-retos{grid-area:met;display:none}
+  .sw--pc[data-tp="met"] .sw-met,.sw--pc[data-tp="retos"] .sw-retos{display:block}
+  .sw--pc .sw-met .sw-ref:not(.sw-ref--movil){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:1200px){
+  .sw--pc{grid-template-rows:auto auto auto 1fr;grid-template-columns:minmax(0,200px) minmax(0,1fr) minmax(0,370px);grid-template-areas:"cat lienzo edit" "cat pie edit" "cat tabs code" "cat met code"}
+  .sw--pc .sw-elegir{position:sticky;top:calc(var(--header-h,var(--nav-h,64px)) + 4.5rem)}
+  .sw--pc .sw-cat{flex-direction:column;flex-wrap:nowrap}
+  .sw--pc .sw-cat__b{flex:0 0 auto}
+}
+/* Celular en horizontal: lienzo a la izquierda (alto limitado) y la hoja con sus pestañas a la derecha (G61) */
+@media (orientation:landscape) and (max-height:520px){
+  .sw-marco{max-width:none}
+  .sw--app{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);grid-template-areas:"cat cat" "lienzo hoja" "pie hoja";gap:.5rem .75rem;align-items:start}
+  .sw--app .sw-elegir{grid-area:cat}
+  .sw--app .sw-lienzo-col{grid-area:lienzo;width:min(50vw,calc(100vh - 6rem));max-width:100%}
+  .sw--app .sw-pie{grid-area:pie}
+  .sw--app .sw-hoja{grid-area:hoja;position:static;max-height:calc(100vh - 6.5rem);border-bottom:1px solid #E2E8F0;border-radius:14px;box-shadow:none}
+  .sw--app .sw-hoja__asa{display:none!important}
+  .sw-giro{display:none}
 }

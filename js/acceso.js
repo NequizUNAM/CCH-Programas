@@ -61,7 +61,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var h = md5(inp.value);
-      if (h === APP.accesoMd5) {
+      if (APP.claveValida ? APP.claveValida(h) : h === APP.accesoMd5) {
         APP.abrir(h);
         ocultos.forEach(function (el) { if (el) el.style.display = ''; });
         document.dispatchEvent(new CustomEvent('acceso:abierto'));

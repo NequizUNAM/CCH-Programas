@@ -342,6 +342,65 @@
     booth: ['Lenguaje ensamblador', 'Lenguaje en el que cada instrucción de máquina se escribe con una abreviatura (mnemónico) en lugar de números binarios; un traductor la convierte después en código de máquina. Kathleen Booth lo describió en «Coding for A.R.C.» (1947).']
   };
   function iniciales(n) { var w = n.split(' '); return w[0][0] + w[w.length - 1][0]; }
+  /* G58 · ilustraciones de la obra de cada persona, con aspecto de archivo. Son dibujos simplificados de obras documentadas
+     (no son las piezas originales ni retratos). Los datos de cada pie coinciden con P (arriba) y con sus fuentes. */
+  var ARTE = {
+    babbage: 'Máquina Analítica (desde 1834): columnas de ruedas con cifras, como las del «almacén» (memoria). Ilustración simplificada.',
+    lovelace: 'Nota G (1843): tabla de operaciones para calcular los números de Bernoulli con la Máquina Analítica. Ilustración simplificada.',
+    turing: 'Máquina de Turing (1936): una cinta dividida en casillas y un cabezal que lee, escribe y se mueve. Ilustración simplificada.',
+    shannon: 'Circuito de relevadores (1937): dos contactos en serie; la lámpara enciende solo si A y B se cierran. Ilustración simplificada.',
+    rosenblueth: '«Behavior, Purpose and Teleology» (1943), artículo de Rosenblueth, Wiener y Bigelow en Philosophy of Science. Ilustración simplificada.',
+    bartik: 'ENIAC (1945–1946): paneles con interruptores, perillas y cables de conexión con los que se programaba. Ilustración simplificada.',
+    booth: '«Coding for A.R.C.» (1947): informe en el que Kathleen Booth describió el lenguaje ensamblador. Ilustración simplificada.',
+    wiener: 'Cybernetics (1948), libro de Norbert Wiener. Ilustración simplificada.'
+  };
+  function arte(k, mini) {
+    var s = '', i, j;
+    function t(x, y, txt, z, o) { if (mini) return ''; o = o || ''; return '<text x="' + x + '" y="' + y + '" font-size="' + (z || 13) + '" ' + o + (o.indexOf('fill=') >= 0 ? '' : ' fill="#3B2E20"') + '>' + txt + '</text>'; }
+    var M = 'text-anchor="middle"', G = 'font-family="Georgia,\'Times New Roman\',serif"', CN = 'font-family="\'Courier New\',monospace"';
+    function lineas(x, y, w, n, paso) { var r = ''; for (var q = 0; q < n; q++) r += '<rect x="' + x + '" y="' + (y + q * paso) + '" width="' + (w * (0.62 + ((q * 37) % 38) / 100)) + '" height="3.5" rx="1.5" fill="#8B7355" opacity=".55"/>'; return r; }
+    if (k === 'babbage') {
+      var D = [[3, 1, 4, 1, 5], [2, 7, 1, 8, 2], [1, 4, 1, 4, 2]];
+      s += '<rect x="16" y="150" width="208" height="14" rx="2" fill="#6B4F2A"/><rect x="16" y="15" width="208" height="9" rx="2" fill="#8A6B3D"/>';
+      [58, 118, 178].forEach(function (c, n) { s += '<line x1="' + c + '" y1="24" x2="' + c + '" y2="150" stroke="#5C4425" stroke-width="4"/>'; for (j = 0; j < 5; j++) { var y = 31 + j * 23; s += '<rect x="' + (c - 25) + '" y="' + y + '" width="50" height="16" rx="8" fill="#C8A464" stroke="#6B4F2A" stroke-width="1.5"/><line x1="' + (c - 25) + '" y1="' + (y + 8) + '" x2="' + (c + 25) + '" y2="' + (y + 8) + '" stroke="#A3824A" stroke-width=".8"/>' + t(c, y + 12.5, D[n][j], 13, M + ' ' + G + ' font-weight="700"'); } });
+    } else if (k === 'lovelace') {
+      s += '<rect x="20" y="10" width="200" height="160" fill="#FBF5E6" stroke="#C9B48A"/>' + t(120, 30, 'Nota G · números de Bernoulli', 13, M + ' ' + G + ' font-style="italic"');
+      var X = [20, 48, 80, 142, 182, 220], OP = ['×', '−', '+', '÷', '÷', '−'], VA = ['V₂ × V₃', 'V₄ − V₁', 'V₅ + V₁', 'V₅ ÷ V₄', 'V₁₁ ÷ V₂', 'V₁₃ − V₁₁'];
+      for (i = 0; i <= 6; i++) s += '<line x1="20" y1="' + (40 + i * 21) + '" x2="220" y2="' + (40 + i * 21) + '" stroke="#B79E72" stroke-width="' + (i ? 0.8 : 1.6) + '"/>';
+      X.forEach(function (x) { s += '<line x1="' + x + '" y1="40" x2="' + x + '" y2="166" stroke="#B79E72" stroke-width=".8"/>'; });
+      for (i = 0; i < 6; i++) { var y = 56 + i * 21; s += t(34, y, i + 1, 13, M + ' ' + G) + t(66, y, OP[i], 15, M + ' ' + G + ' font-weight="700"') + t(111, y, VA[i], 13, M + ' ' + G + ' font-style="italic"') + '<path d="M147 ' + (y - 4) + ' q5 -5 10 0 t10 0 t10 0" fill="none" stroke="#6B5640" stroke-width="1.2"/><path d="M186 ' + (y - 4) + ' q5 -5 10 0 t10 0 t10 0" fill="none" stroke="#6B5640" stroke-width="1.2"/>'; }
+    } else if (k === 'turing') {
+      var SY = ['1', '0', '1', '1', '0', '', '1', '0', ''];
+      for (i = 0; i < 9; i++) s += '<rect x="' + (3 + i * 26) + '" y="98" width="26" height="34" fill="#FBF5E6" stroke="#6B4F2A" stroke-width="1.5"/>' + t(16 + i * 26, 121, SY[i], 18, M + ' ' + CN + ' font-weight="700"');
+      s += '<rect x="90" y="24" width="66" height="44" rx="6" fill="#5C4425"/><path d="M113 68 L133 68 L123 92 Z" fill="#5C4425"/>' + t(123, 43, 'estado', 13, M + ' ' + G + ' fill="#F3E9D2"') + t(123, 60, 'q₁', 15, M + ' ' + G + ' font-weight="700" fill="#F3E9D2"');
+      s += '<path d="M60 46 h20 M60 46 l7 -5 M60 46 l7 5 M186 46 h-20 M186 46 l-7 -5 M186 46 l-7 5" stroke="#5C4425" stroke-width="2.5" fill="none" stroke-linecap="round"/>' + t(120, 158, 'lee · escribe · se mueve', 13, M + ' ' + G + ' font-style="italic"');
+    } else if (k === 'shannon') {
+      s += '<path d="M28 74 V40 H212 V86 M212 114 V146 H28 V100" fill="none" stroke="#3B2E20" stroke-width="2.5"/><line x1="16" y1="74" x2="40" y2="74" stroke="#3B2E20" stroke-width="3"/><line x1="22" y1="82" x2="34" y2="82" stroke="#3B2E20" stroke-width="3"/><line x1="16" y1="92" x2="40" y2="92" stroke="#3B2E20" stroke-width="3"/><line x1="22" y1="100" x2="34" y2="100" stroke="#3B2E20" stroke-width="3"/>';
+      s += '<circle cx="212" cy="100" r="14" fill="#FBF5E6" stroke="#3B2E20" stroke-width="2.5"/><path d="M202 90 L222 110 M222 90 L202 110" stroke="#3B2E20" stroke-width="2"/>';
+      [[78, 1], [146, 0]].forEach(function (c, n) { var x = c[0]; s += '<rect x="' + (x - 6) + '" y="36" width="56" height="8" fill="#F3E9D2"/><circle cx="' + x + '" cy="40" r="3.5" fill="#3B2E20"/><circle cx="' + (x + 44) + '" cy="40" r="3.5" fill="#3B2E20"/><line x1="' + x + '" y1="40" x2="' + (x + (c[1] ? 44 : 40)) + '" y2="' + (c[1] ? 40 : 24) + '" stroke="#3B2E20" stroke-width="3" stroke-linecap="round"/>';
+        s += '<rect x="' + (x + 8) + '" y="62" width="28" height="36" rx="3" fill="#B08D57" stroke="#5C4425" stroke-width="1.5"/>'; for (j = 0; j < 6; j++) s += '<line x1="' + (x + 8) + '" y1="' + (66 + j * 5.5) + '" x2="' + (x + 36) + '" y2="' + (68 + j * 5.5) + '" stroke="#5C4425" stroke-width="1"/>';
+        s += '<line x1="' + (x + 22) + '" y1="62" x2="' + (x + 22) + '" y2="46" stroke="#5C4425" stroke-width="1.5" stroke-dasharray="3 2"/>' + t(x + 22, 118, n ? 'B' : 'A', 16, M + ' ' + G + ' font-weight="700"'); });
+      s += t(120, 168, 'contactos en serie', 13, M + ' ' + G + ' font-style="italic"');
+    } else if (k === 'rosenblueth') {
+      s += '<rect x="10" y="8" width="220" height="166" fill="#FBF5E6" stroke="#C9B48A"/>' + t(120, 29, 'PHILOSOPHY OF SCIENCE', 13, M + ' ' + G + ' font-weight="700"') + '<line x1="24" y1="36" x2="216" y2="36" stroke="#6B5640"/>' + t(120, 52, 'Vol. 10 · núm. 1 · 1943', 13, M + ' ' + G + ' font-style="italic"');
+      s += t(120, 80, 'BEHAVIOR, PURPOSE', 15, M + ' ' + G + ' font-weight="700"') + t(120, 98, 'AND TELEOLOGY', 15, M + ' ' + G + ' font-weight="700"') + t(120, 118, 'A. Rosenblueth, N. Wiener', 13, M + ' ' + G) + t(120, 134, 'y J. Bigelow', 13, M + ' ' + G) + lineas(46, 146, 148, 5, 6);
+      if (mini) s += '<rect x="56" y="74" width="128" height="8" fill="#6B5640"/><rect x="66" y="90" width="108" height="8" fill="#6B5640"/>' + lineas(46, 112, 148, 9, 6);
+    } else if (k === 'bartik') {
+      var CAB = ['#8B5E3C', '#4A6A8A', '#9B3B2E'];
+      [8, 84, 160].forEach(function (x, n) { s += '<rect x="' + x + '" y="12" width="72" height="146" rx="2" fill="#3A332B"/><rect x="' + (x + 4) + '" y="16" width="64" height="20" fill="#2B2620"/>'; for (i = 0; i < 6; i++) s += '<circle cx="' + (x + 12 + i * 10) + '" cy="26" r="3" fill="#E8A33A"/>';
+        for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) s += '<circle cx="' + (x + 16 + j * 20) + '" cy="' + (52 + i * 22) + '" r="6.5" fill="#CFC3A8" stroke="#1E1A15"/><line x1="' + (x + 16 + j * 20) + '" y1="' + (52 + i * 22) + '" x2="' + (x + 16 + j * 20 + 4) + '" y2="' + (52 + i * 22 - 4) + '" stroke="#1E1A15" stroke-width="1.5"/>';
+        for (i = 0; i < 6; i++) s += '<rect x="' + (x + 9 + i * 10) + '" y="122" width="5" height="12" rx="1" fill="#CFC3A8"/>'; });
+      s += '<path d="M44 140 C60 160 110 160 120 140" fill="none" stroke="' + CAB[0] + '" stroke-width="3.5"/><path d="M124 140 C140 158 186 158 196 140" fill="none" stroke="' + CAB[1] + '" stroke-width="3.5"/><path d="M30 140 C70 164 170 164 210 140" fill="none" stroke="' + CAB[2] + '" stroke-width="3"/>' + t(120, 176, 'ENIAC', 13, M + ' ' + G + ' font-weight="700"');
+    } else if (k === 'booth') {
+      s += '<rect x="46" y="10" width="150" height="162" fill="#FBF5E6" stroke="#C9B48A"/><line x1="56" y1="18" x2="72" y2="18" stroke="#8C96A3" stroke-width="3"/>' + t(121, 50, 'CODING FOR', 16, M + ' ' + CN + ' font-weight="700"') + t(121, 72, 'A.R.C.', 20, M + ' ' + CN + ' font-weight="700"') + t(121, 94, '1947', 14, M + ' ' + CN) + '<line x1="70" y1="104" x2="172" y2="104" stroke="#6B5640"/>' + lineas(64, 114, 114, 8, 7);
+      if (mini) s += '<rect x="76" y="40" width="90" height="10" fill="#3B2E20"/><rect x="90" y="60" width="62" height="12" fill="#3B2E20"/>';
+    } else if (k === 'wiener') {
+      s += '<rect x="26" y="12" width="14" height="158" fill="#431E18"/><rect x="40" y="12" width="168" height="158" fill="#5B2A22"/><rect x="48" y="20" width="152" height="142" fill="none" stroke="#C9A86A" stroke-width="1.2"/>';
+      var C2 = ' fill="#EAD9B8"'; s += t(124, 52, 'CYBERNETICS', 17, M + ' ' + G + ' font-weight="700" letter-spacing="1"' + C2) + t(124, 76, 'or control and', 13, M + ' ' + G + ' font-style="italic"' + C2) + t(124, 92, 'communication in the', 13, M + ' ' + G + ' font-style="italic"' + C2) + t(124, 108, 'animal and the machine', 13, M + ' ' + G + ' font-style="italic"' + C2) + t(124, 138, 'NORBERT WIENER', 13, M + ' ' + G + ' font-weight="700"' + C2) + t(124, 155, '1948', 13, M + ' ' + G + C2);
+      if (mini) s += '<rect x="70" y="42" width="108" height="10" fill="#EAD9B8"/><rect x="82" y="72" width="84" height="5" fill="#C9A86A"/><rect x="76" y="86" width="96" height="5" fill="#C9A86A"/><rect x="86" y="132" width="76" height="6" fill="#EAD9B8"/>';
+    }
+    return '<svg viewBox="0 0 240 180" ' + (mini ? 'aria-hidden="true" focusable="false"' : 'role="img" data-c3d="no" aria-label="' + ARTE[k] + '"') + '><rect width="240" height="180" fill="#F3E9D2"/>' + s + '</svg>';
+  }
   function redLab(alElegir) {
     alElegir = alElegir || function (k) { verPersona(k); };
     var svg = $('#red-svg'), chips = $('#red-chips'), info = $('#red-info'); if (!svg) return;
@@ -403,7 +462,13 @@
        elegir(k) sincroniza la línea de tiempo, la ficha, la red y el visual de su obra. */
     var lt = $('#ltiempo'), pe = $('#persona'), CLAVE = 'nequiz:cib1-u1-t02:persona', actual = null, paso = 0, obraPend = true;
     var red = redLab(function (k) { elegir(k); });
-    lt.innerHTML = ORDEN.map(function (k) { return '<button type="button" data-k="' + k + '" aria-pressed="false" style="--pc:' + RED_C[k] + '"><span>' + P[k].a + '</span>' + P[k].n + '</button>'; }).join('');
+    /* G58: línea de tiempo como fotos de archivo colgadas; un corte marca el salto entre 1843 y 1936 */
+    lt.innerHTML = ORDEN.map(function (k, i) {
+      var c = '';
+      if (i && P[k].a - P[ORDEN[i - 1]].a > 50) c = '<span class="lt-corte" aria-hidden="true"><b>' + (P[k].a - P[ORDEN[i - 1]].a) + ' años</b></span>';
+      return c + '<button type="button" data-k="' + k + '" aria-pressed="false" style="--pc:' + RED_C[k] + '"><span class="lt-foto">' + arte(k, true) + '</span><span class="lt-a">' + P[k].a + '</span><span class="lt-n">' + P[k].n + '</span></button>';
+    }).join('');
+    lt.classList.add('ltiempo--arch');
     function pasosDe(k) {
       var p = P[k], d = RED_D[k];
       return [
@@ -415,8 +480,10 @@
       ];
     }
     function pintaFicha() {
-      var k = actual, p = P[k], L = pasosDe(k);
-      pe.innerHTML = '<article class="pp-ficha" style="--pc:' + RED_C[k] + '"><header class="pp-ficha__h"><span class="pp-ficha__ini" aria-hidden="true">' + iniciales(p.n) + '</span><div><h4>' + p.n + '</h4><p>' + p.v + ' · ' + p.pa + ' · <i class="bi ' + RED_I[k] + '" aria-hidden="true"></i> ' + RED_D[k][0] + '</p></div></header>' +
+      var k = actual, p = P[k], L = pasosDe(k), n = ORDEN.indexOf(k) + 1;
+      pe.innerHTML = '<article class="pp-ficha pp-arch" style="--pc:' + RED_C[k] + '"><header class="pp-ficha__h"><div><p class="pp-exp">Expediente ' + (n < 10 ? '0' : '') + n + ' de 0' + ORDEN.length + '<span class="pp-exp__a"> · Archivo de la cibernética</span></p><h4>' + p.n + '</h4><p>' + p.v + ' · ' + p.pa + '</p></div><span class="pp-sello" aria-hidden="true">' + p.a + '</span></header>' +
+        '<div class="pp-arch__c"><figure class="pp-lamina">' + arte(k) + '<figcaption>' + ARTE[k] + '</figcaption></figure>' +
+        '<dl class="pp-datos"><div><dt>Vida</dt><dd>' + p.v + '</dd></div><div><dt>País</dt><dd>' + p.pa + '</dd></div><div><dt>Año clave</dt><dd>' + p.a + '</dd></div><div><dt>Aporte</dt><dd>' + RED_K[k] + '</dd></div><div><dt>Concepto clave</dt><dd><i class="bi ' + RED_I[k] + '" aria-hidden="true"></i> ' + RED_D[k][0] + '</dd></div></dl></div>' +
         '<ol class="pp-pasos">' + L.slice(0, paso).map(function (s, i) { return '<li class="pp-paso"><b class="pp-paso__n">' + (i + 1) + '</b><div><h5>' + s[0] + '</h5><p>' + s[1] + '</p></div></li>'; }).join('') + '</ol>' +
         '<div class="pp-ctl">' + (paso < L.length ? '<button type="button" class="btn-lab" data-pp="sig"><i class="bi bi-hammer" aria-hidden="true"></i> ' + (paso ? 'Siguiente paso (' + (paso + 1) + ' de ' + L.length + ')' : 'Construir ficha') + '</button><button type="button" class="btn-lab btn-lab--sec" data-pp="todo"><i class="bi bi-list-check" aria-hidden="true"></i> Mostrar todo</button>' : '<button type="button" class="btn-lab btn-lab--sec" data-pp="rei"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Construir de nuevo</button>') +
         '<button type="button" class="btn-lab btn-lab--sec" data-pp-ir="red"><i class="bi bi-diagram-3" aria-hidden="true"></i> Ver sus relaciones</button><button type="button" class="btn-lab btn-lab--sec" data-pp-ir="obra"><i class="bi bi-easel2" aria-hidden="true"></i> Ver su obra</button></div></article>';

@@ -473,34 +473,19 @@
       const brightness = !c.ok ? 0 : burnt ? 0 : Math.min(1, 0.15 + 0.85 * (I * 1000) / 20);
       const on = led.on && c.ok;
       const rLabel = hasR && c.ok ? eng(c.Rstd, 'Ω') : (hasR ? 'R' : '(sin R)');
-      const hex = s.col.h;
-      const flowStyle = I > 0 ? `animation-duration:${flowDur(burnt ? 1 : I)}` : 'display:none';
-      const svg = `
-      <svg id="led-svg" viewBox="0 0 430 260" data-hl="${led.hl}" style="width:100%;height:auto" role="img" aria-label="Esquema: fuente, resistencia, LED e interruptor en serie">
-        <defs><radialGradient id="lg"><stop offset="0" stop-color="${hex}" stop-opacity="${brightness}"/><stop offset="1" stop-color="${hex}" stop-opacity="0"/></radialGradient></defs>
-        <path class="wire" d="M50,50 H150 M250,50 H370 V105 M370,148 V210 H250 M190,210 H50 V150 M50,115 V50"/>
-        <path class="flow" style="${flowStyle}" d="M50,150 V50 H370 V210 H50 V150"/>
-        <g class="g-bat"><rect x="30" y="100" width="40" height="60" fill="#fff"/>
-          <line class="sym" x1="33" y1="115" x2="67" y2="115"/><line class="sym" x1="41" y1="136" x2="59" y2="136"/>
-          <text class="svg-text" x="76" y="119" style="fill:#e03131">+</text><text class="svg-text" x="76" y="142">−</text>
-          <text class="svg-text small" x="8" y="182">Fuente</text><text class="svg-text" x="8" y="198">${s.Vs} V</text></g>
-        <g class="g-res"><rect x="146" y="26" width="108" height="48" fill="#fff"/>
-          ${hasR ? `<polyline class="sym" points="${zigPts(200, 50, 96, false)}"/>` : `<path class="sym" d="M150,50 H250" stroke-dasharray="4 6"/>`}
-          <text class="svg-text" x="200" y="22" text-anchor="middle">${rLabel}</text></g>
-        <g class="g-led"><circle cx="370" cy="127" r="46" fill="url(#lg)" ${led.on ? '' : 'opacity="0"'}/>
-          <rect x="344" y="100" width="52" height="52" fill="#fff" fill-opacity="${brightness > 0 ? 0.0 : 1}"/>
-          <polygon class="sym" points="352,105 388,105 370,143" fill="${on && !burnt ? hex : '#f1f3f5'}" fill-opacity="${on && !burnt ? 0.55 : 1}"/>
-          <line class="sym" x1="350" y1="145" x2="390" y2="145"/>
-          <path class="sym" d="M394,110 L410,94 M404,94 H410 V100 M398,124 L414,108 M408,108 H414 V114"/>
-          <text class="svg-text small" x="338" y="104" text-anchor="end">ánodo (+)</text><text class="svg-text small" x="338" y="152" text-anchor="end">cátodo (−)</text>
-          ${burnt ? `<text x="370" y="132" text-anchor="middle" font-size="30" fill="#e03131" font-weight="800">✖</text><circle class="burst" cx="370" cy="127" r="26" fill="#ffa94d"/>` : ''}
-          <text class="svg-text" x="370" y="178" text-anchor="middle">LED ${s.col.n.toLowerCase()}</text></g>
-        <g class="g-sw"><rect x="186" y="186" width="68" height="40" fill="#fff"/>
-          <circle cx="250" cy="210" r="4" fill="#212529"/><circle cx="190" cy="210" r="4" fill="#212529"/>
-          <line class="sym" x1="250" y1="210" x2="${led.on ? 191 : 205}" y2="${led.on ? 209 : 184}"/>
-          <text class="svg-text" x="220" y="244" text-anchor="middle">Interruptor ${led.on ? '(cerrado)' : '(abierto)'}</text></g>
-      </svg>`;
-      $('#led-svg-wrap').innerHTML = svg;
+      /* G55 (2026-12-27): el circuito se ve solo en 3D (escena propia en js/3d/c3d-circuitos.js, lienzo #led-3d);
+         aquí queda el estado que lee en cada cuadro. La corriente avanza 15 px por ciclo de flowDur, como antes en el SVG. */
+      const b4 = hasR && c.ok ? bandsForValue(c.Rstd, 4) : null, cv3 = $('#led-3d');
+      if (cv3) {
+        const e = cv3.__c3dLed || (cv3.__c3dLed = { v: 0 });
+        if (burnt && !e.burnt) e.tQuema = performance.now();
+        Object.assign(e, {
+          ok: !!c.ok, on: led.on, hasR, burnt, brillo: brightness, hex: s.col.h, color: s.col.n.toLowerCase(), tVs: s.Vs + ' V', rLabel,
+          franjas: b4 ? [b4.digits[0], b4.digits[1], b4.mult, 'dorado'].map(k => rcBy(k).h) : null,
+          hl: led.hl, dur: I > 0 ? parseFloat(flowDur(burnt ? 1 : I)) : 0, v: e.v + 1
+        });
+        cv3.setAttribute('aria-label', 'Circuito del LED en 3D: fuente de ' + s.Vs + ' V, ' + (hasR ? 'resistencia de ' + rLabel : 'sin resistencia') + ', LED ' + s.col.n.toLowerCase() + ' e interruptor ' + (led.on ? 'cerrado' : 'abierto') + '. ' + (!c.ok ? 'La fuente no alcanza para encender el LED.' : burnt ? 'El LED se quemó.' : on ? 'El LED está encendido.' : 'El LED está apagado.'));
+      }
       const sw = $('#led-sw'); sw.className = 'btn ' + (led.on ? 'btn-success' : 'btn-outline-secondary');
       sw.innerHTML = `<i class="bi bi-toggle-${led.on ? 'on' : 'off'} me-1"></i><span>Interruptor: ${led.on ? 'cerrado' : 'abierto'}</span>`;
 
@@ -539,42 +524,19 @@
       $('#sp-v-out').textContent = V + ' V';
       const c = calcCircuit(sp.mode, V, R, broken);
       const maxP = Math.max(...c.rows.map(r => r.P), 1e-12);
-      const fl = I => I > 1e-12 ? `style="animation-duration:${flowDur(I)}"` : 'style="display:none"';
-      let svg;
-      if (sp.mode === 'serie') {
-        const xs = [150, 260, 370];
-        svg = `<svg viewBox="0 0 520 290" style="width:100%;height:auto" role="img" aria-label="Esquema de tres resistencias en serie">
-          <path class="wire" d="M50,240 V60 H470 V240 H50"/>
-          <path class="flow" ${fl(c.Itot)} d="M50,150 V60 H470 V240 H50 V150"/>
-          <rect x="35" y="125" width="30" height="50" fill="#fff"/>
-          <line class="sym" x1="33" y1="135" x2="67" y2="135"/><line class="sym" x1="41" y1="156" x2="59" y2="156"/>
-          <text class="svg-text" x="74" y="139" style="fill:#e03131">+</text><text class="svg-text" x="74" y="162">−</text><text class="svg-text" x="10" y="200">${V} V</text>
-          ${xs.map((x, i) => `<rect x="${x - 40}" y="42" width="80" height="36" fill="#fff"/><polyline class="sym" points="${zigPts(x, 60, 70, false)}"/>
-            ${broken[i] ? `<path d="M${x - 14},44 L${x + 14},76 M${x + 14},44 L${x - 14},76" stroke="#e03131" stroke-width="4"/>` : ''}
-            <text class="svg-text" x="${x}" y="32" text-anchor="middle">R${i + 1} = ${eng(R[i], 'Ω')}</text>
-            ${bulb(x, 130, c.rows[i].P / maxP, c.rows[i].P > 0)}
-            <text class="svg-text small" x="${x}" y="172" text-anchor="middle">${eng(c.rows[i].V, 'V')}</text>`).join('')}
-          <text class="svg-text" x="260" y="275" text-anchor="middle">Un solo camino: la misma corriente pasa por todas</text>
-        </svg>`;
-      } else {
-        const xs = [180, 290, 400], i1 = c.rows[0].I, i2 = c.rows[1].I, i3 = c.rows[2].I;
-        svg = `<svg viewBox="0 0 520 290" style="width:100%;height:auto" role="img" aria-label="Esquema de tres resistencias en paralelo">
-          <path class="wire" d="M60,240 V60 H400 M60,240 H400 M180,60 V240 M290,60 V240 M400,60 V240"/>
-          <path class="flow" ${fl(c.Itot)} d="M60,150 V60 H180"/><path class="flow" ${fl(i2 + i3)} d="M180,60 H290"/><path class="flow" ${fl(i3)} d="M290,60 H400"/>
-          <path class="flow" ${fl(i1)} d="M180,60 V240"/><path class="flow" ${fl(i2)} d="M290,60 V240"/><path class="flow" ${fl(i3)} d="M400,60 V240"/>
-          <path class="flow" ${fl(i3)} d="M400,240 H290"/><path class="flow" ${fl(i2 + i3)} d="M290,240 H180"/><path class="flow" ${fl(c.Itot)} d="M180,240 H60 V150"/>
-          <rect x="45" y="125" width="30" height="50" fill="#fff"/>
-          <line class="sym" x1="43" y1="135" x2="77" y2="135"/><line class="sym" x1="51" y1="156" x2="69" y2="156"/>
-          <text class="svg-text" x="84" y="139" style="fill:#e03131">+</text><text class="svg-text" x="84" y="162">−</text><text class="svg-text" x="8" y="200">${V} V</text>
-          ${xs.map((x, i) => `<rect x="${x - 16}" y="108" width="32" height="84" fill="#fff"/><polyline class="sym" points="${zigPts(x, 150, 70, true)}"/>
-            ${broken[i] ? `<path d="M${x - 16},120 L${x + 16},180 M${x + 16},120 L${x - 16},180" stroke="#e03131" stroke-width="4"/>` : ''}
-            <text class="svg-text" x="${x}" y="48" text-anchor="middle">R${i + 1} = ${eng(R[i], 'Ω')}</text>
-            ${bulb(x + 44, 150, c.rows[i].P / maxP, c.rows[i].P > 0)}
-            <text class="svg-text small" x="${x}" y="262" text-anchor="middle">${eng(c.rows[i].I, 'A')}</text>`).join('')}
-          <text class="svg-text" x="330" y="282" text-anchor="middle">Varios caminos: el voltaje es el mismo, la corriente se reparte</text>
-        </svg>`;
+      /* G55 (2026-12-27): el circuito se ve solo en 3D (escena propia en js/3d/c3d-circuitos.js, lienzo #sp-3d); aquí queda su estado */
+      const du = I => I > 1e-12 ? parseFloat(flowDur(I)) : 0, cv3 = $('#sp-3d');
+      if (cv3) {
+        const e = cv3.__c3dSP || (cv3.__c3dSP = { v: 0 }), r = c.rows;
+        Object.assign(e, {
+          modo: sp.mode, tV: V + ' V', broken: broken.slice(),
+          tR: R.map((x, i) => 'R' + (i + 1) + ' = ' + eng(x, 'Ω')), tVr: r.map(x => eng(x.V, 'V')), tIr: r.map(x => eng(x.I, 'A')),
+          brillo: r.map(x => x.P > 0 ? x.P / maxP : 0),
+          franjas: R.map(x => { const b = bandsForValue(x, 4); return b ? [b.digits[0], b.digits[1], b.mult, 'dorado'].map(k => rcBy(k).h) : null; }),
+          dur: { tot: du(c.Itot), i1: du(r[0].I), i2: du(r[1].I), i3: du(r[2].I), i23: du(r[1].I + r[2].I) }, v: e.v + 1
+        });
+        cv3.setAttribute('aria-label', 'Circuito de tres resistencias en ' + sp.mode + ' en 3D con una fuente de ' + V + ' V. ' + (sp.mode === 'serie' ? 'Corriente única de ' + eng(c.Itot, 'A') + '.' : 'Corriente total de ' + eng(c.Itot, 'A') + ', repartida entre las ramas.') + (broken.some(Boolean) ? ' Hay un foco fundido.' : ''));
       }
-      $('#sp-svg-wrap').innerHTML = svg;
       $('#sp-table').innerHTML = c.rows.map((r, i) => `<tr class="${r.broken ? 'table-danger' : ''}"><td class="fw-bold">R${i + 1}${r.broken ? ' <span class="badge bg-danger">abierto</span>' : ''}</td><td class="mono">${eng(r.R, 'Ω')}</td><td class="mono">${eng(r.V, 'V')}</td><td class="mono">${eng(r.I, 'A')}</td><td class="mono">${eng(r.P, 'W')}</td></tr>`).join('')
         + `<tr class="table-light fw-bold"><td>Total</td><td class="mono">${isFinite(c.Req) ? eng(c.Req, 'Ω') : '∞ (abierto)'}</td><td class="mono">${eng(V, 'V')}</td><td class="mono">${eng(c.Itot, 'A')}</td><td class="mono">${eng(c.rows.reduce((a, r) => a + r.P, 0), 'W')}</td></tr>`;
       const anyBroken = broken.some(Boolean);
@@ -701,9 +663,12 @@
       $('#rc-rev').addEventListener('keydown', e => { if (e.key === 'Enter') rcReverse(); });
       renderRCTable(); renderRC();
 
+      // 6 y 7 (G55): los circuitos solo existen en 3D; si no hay WebGL, el lienzo lo dice
+      ['#led-3d', '#sp-3d'].forEach(s => { const cv = $(s); if (!cv) return; const x = cv.getContext('2d'); x.fillStyle = '#f8f9fa'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#495057'; x.font = '600 16px "Segoe UI", Roboto, Arial, sans-serif'; x.textAlign = 'center'; x.fillText('Este circuito se ve en 3D: tu navegador necesita WebGL.', cv.width / 2, cv.height / 2); });
+
       // 6. LED
       $('#led-color').innerHTML = LED_COLORS.map((l, i) => `<option value="${i}">${l.n} (${l.vf} V)</option>`).join('');
-      makeStepper('led-stepper', LSTEPS, i => { led.hl = LSTEPS[i].hl; const svg = $('#led-svg'); if (svg) svg.setAttribute('data-hl', led.hl); });
+      makeStepper('led-stepper', LSTEPS, i => { led.hl = LSTEPS[i].hl; const cv3 = $('#led-3d'); if (cv3 && cv3.__c3dLed) { cv3.__c3dLed.hl = led.hl; cv3.__c3dLed.v++; } });
       ['#led-vs', '#led-vs-c', '#led-color', '#led-if'].forEach(s => $(s).addEventListener('input', () => { $('#led-vs-c').classList.toggle('d-none', $('#led-vs').value !== 'custom'); renderLed(); }));
       $('#led-sw').addEventListener('click', () => { led.on = !led.on; renderLed(); });
       $('#led-noR').addEventListener('change', e => { led.noR = e.target.checked; renderLed(); });

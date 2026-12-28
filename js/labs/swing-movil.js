@@ -2,7 +2,9 @@
    Lienzo táctil que imita el JPanel de Java Swing: el alumno coloca figuras, las mueve y redimensiona con el dedo
    o con deslizadores, y ve en tiempo real el método de Graphics con sus argumentos dentro de paintComponent.
    Coordenadas como en Java: origen (0, 0) arriba a la izquierda, x crece a la derecha y y crece hacia abajo.
-   Uso: SwingMovil.crear(contenedor, { ancho: 300, alto: 300 }). Sin dependencias; si existe window.CIB usa su resaltado Java. */
+   Uso: SwingMovil.crear(contenedor, { ancho: 300, alto: 300 }). Sin dependencias; si existe window.CIB usa su resaltado Java.
+   G61 (2026-12-27): en PC (992 px o más), tres columnas: catálogo, JPanel con esquina ◢ para cambiar ancho y alto (escala 1:1) y
+   pestañas Métodos y Retos, y a la derecha argumentos y código; en celular, tipo app con barra superior y hoja inferior con pestañas. */
 (function () {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
@@ -509,8 +511,11 @@
     if (op.desc) e.cv.setAttribute('aria-label', op.desc);
     e.pide();
   }
-  /* interruptor 2D | 3D (el mismo de Filosofía, css/3d.css) */
+  /* interruptor 2D | 3D (el mismo de Filosofía, css/3d.css).
+     G60 (2026-12-27): por petición del autor esta página ya no ofrece la vista 3D: no se dibuja el interruptor
+     y la página ya no carga js/3d/motor3d.js (sin M3D, hay3d() es falso). El código 3D se conserva por si se vuelve a pedir. */
   function modoBotones(et, cls) {
+    if (!hay3d()) return '';
     return '<div class="f23__modo' + (cls ? ' ' + cls : '') + '" role="group" aria-label="' + et + '"><button type="button" data-m="2d" aria-pressed="true">2D</button>' +
       '<button type="button" data-m="3d" aria-pressed="false"' + (hay3d() ? '' : ' disabled title="Tu navegador no puede mostrar la vista 3D"') + '>3D</button></div>';
   }
@@ -522,11 +527,17 @@
     var W = op.ancho || 300, H = op.alto || 300, figs = [], tema = 'oscuro', sel = -1, completo = false, guias = true, cuenta = 0;
     host.classList.add('sw');
     host.innerHTML =
-      '<div class="sw-elegir"><label class="sw-elegir__l" for="' + host.id + '-fig">Figura de Java Swing</label>' +
+      /* G61: una sola estructura para dos diseños. PC (992 px o más): catálogo | JPanel con esquina ◢ y pestañas Métodos y Retos |
+         argumentos y código. Celular (y celular acostado): barra con la figura y «Colocar», JPanel a todo el ancho y hoja inferior
+         con Editar, Código, Métodos y Retos. Las clases sw--pc y sw--app las pone medir(); la hoja usa display:contents en PC. */
+      '<div class="sw-elegir"><h3 class="sw-tit sw-solo-pc">Figuras</h3><label class="sw-elegir__l" for="' + host.id + '-fig">Figura de Java Swing</label>' +
         '<div class="sw-elegir__fila"><select id="' + host.id + '-fig" class="sw-sel">' + Object.keys(FIG).filter(function (k) { return !FIG[k].libre; }).map(function (k) {
           var d = FIG[k]; return '<option value="' + k + '">' + d.nombre + ' · ' + d.draw + '</option>'; }).join('') +
         '<option value="libre">Modo libre · dibuja con el dedo o el lápiz</option></select>' +
         '<button type="button" class="btn-lab sw-colocar"><i class="bi bi-plus-lg" aria-hidden="true"></i> Colocar</button></div>' +
+        '<div class="sw-cat sw-solo-pc" role="group" aria-label="Catálogo de figuras: toca una para colocarla en el panel">' + Object.keys(FIG).filter(function (k) { return !FIG[k].libre; }).map(function (k) {
+          var d = FIG[k]; return '<button type="button" class="sw-cat__b" data-poner="' + k + '"><i class="bi ' + d.icono + '" aria-hidden="true"></i><span><b>' + (d.corto || d.nombre) + '</b><code>' + d.draw + '</code></span></button>'; }).join('') +
+          '<button type="button" class="sw-cat__b sw-cat__libre" data-poner="libre" aria-pressed="false"><i class="bi bi-pencil" aria-hidden="true"></i><span><b>Modo libre</b><code>drawPolyline</code></span></button></div>' +
         '<div class="sw-libre" hidden><p class="sw-libre__aviso"><i class="bi bi-pencil" aria-hidden="true"></i> Dibuja sobre el panel. Cada trazo se escribe como <code>g.drawPolyline(...)</code> y un toque como <code>g.fillOval(...)</code>.</p>' +
           '<div class="sw-fila" role="group" aria-label="Herramienta del modo libre"><button type="button" class="sw-tog sw-herr" data-h="lapiz" aria-pressed="true"><i class="bi bi-pencil" aria-hidden="true"></i> Lápiz</button>' +
           '<button type="button" class="sw-tog sw-herr" data-h="borrador" aria-pressed="false"><i class="bi bi-eraser" aria-hidden="true"></i> Borrador</button>' +
@@ -534,17 +545,22 @@
           '<div class="sw-fila sw-colores-libre" role="group" aria-label="Color del lápiz">' + COLORES.map(function (c, i) {
             return '<button type="button" class="sw-color sw-color-libre" data-c="' + i + '" style="--sw:' + rgb(c.rgb) + '" aria-label="Lápiz ' + c.n + '" aria-pressed="' + (i === 5 ? 'true' : 'false') + '"></button>'; }).join('') + '</div>' +
           '<p class="sw-libre__cuenta" aria-live="polite"></p></div></div>' +
-      '<div class="sw-area">' +
-        '<div class="sw-lienzo-col" data-f23>' +
-          '<div class="sw-vista"><span class="sw-vista__txt" aria-hidden="true">Vista del panel</span>' + modoBotones('Vista del panel', 'sw-vista3d') + '</div>' +
-          '<div class="sw-ventana"><div class="sw-ventana__barra"><span class="sw-ventana__tit">JPanel</span><span class="sw-medida" aria-live="polite"></span></div>' +
-          '<div class="sw-lienzo-wrap"><svg class="sw-lienzo" viewBox="-14 -14 ' + (W + 28) + ' ' + (H + 28) + '" role="application" tabindex="0" aria-label="Lienzo de ' + W + ' por ' + H + ' píxeles. Toca una figura para elegirla; arrástrala para moverla y arrastra el punto naranja para cambiar su tamaño. Con el teclado, las flechas la mueven."></svg></div><div class="sw-3d" hidden></div></div>' +
-          '<p class="sw-coord" aria-live="off"><span>(0, 0) arriba a la izquierda · 1 unidad = 1 píxel de tu pantalla</span><span class="sw-dedo"></span></p>' +
-          '<p class="sw-nota3d" hidden><i class="bi bi-box" aria-hidden="true"></i> Vista 3D del mismo panel: cada relleno (<code>fill</code>) es una placa y cada contorno (<code>draw</code>), un tubo. Lo que Java pinta después queda encima. Toca una figura para elegirla; para moverla o dibujar, vuelve a 2D.</p>' +
-          '<p class="sw-giro">Gira el celular: el panel cambia su <b class="sw-w">ancho</b> y su <b class="sw-h">alto</b>, como cuando alguien redimensiona la ventana. Las figuras conservan sus coordenadas y lo que queda fuera del panel no se ve.</p>' +
-        '</div>' +
-        '<div class="sw-lado">' +
-        '<div class="sw-panel">' +
+      '<div class="sw-lienzo-col" data-f23>' +
+        (hay3d() ? '<div class="sw-vista"><span class="sw-vista__txt" aria-hidden="true">Vista del panel</span>' + modoBotones('Vista del panel', 'sw-vista3d') + '</div>' : '') +
+        '<div class="sw-ventana"><div class="sw-ventana__barra"><span class="sw-ventana__tit">JPanel</span><span class="sw-medida" aria-live="polite"></span></div>' +
+        '<div class="sw-lienzo-wrap"><svg class="sw-lienzo" viewBox="-14 -14 ' + (W + 28) + ' ' + (H + 28) + '" role="application" tabindex="0" aria-label="Lienzo de ' + W + ' por ' + H + ' píxeles. Toca una figura para elegirla; arrástrala para moverla y arrastra el punto naranja para cambiar su tamaño. Con el teclado, las flechas la mueven."></svg>' +
+        '<button type="button" class="sw-redim sw-solo-pc" aria-label="Cambiar el tamaño del panel: arrastra esta esquina o usa las flechas (de 10 en 10 píxeles; con Mayús, de 1 en 1)" title="Arrastra para cambiar el ancho y el alto del panel"><span aria-hidden="true">◢</span></button></div><div class="sw-3d" hidden></div></div>' +
+        '<p class="sw-coord" aria-live="off"><span>(0, 0) arriba a la izquierda · 1 unidad = 1 píxel de tu pantalla</span><span class="sw-dedo"></span></p>' +
+        '<p class="sw-nota3d" hidden><i class="bi bi-box" aria-hidden="true"></i> Vista 3D del mismo panel: cada relleno (<code>fill</code>) es una placa y cada contorno (<code>draw</code>), un tubo. Lo que Java pinta después queda encima. Toca una figura para elegirla; para moverla o dibujar, vuelve a 2D.</p>' +
+        '<p class="sw-giro"><span class="sw-solo-app">Gira el celular: el panel cambia su <b class="sw-w">ancho</b> y su <b class="sw-h">alto</b>, como cuando alguien redimensiona la ventana. Las figuras conservan sus coordenadas y lo que queda fuera del panel no se ve.</span>' +
+          '<span class="sw-solo-pc">Arrastra la esquina <b aria-hidden="true">◢</b> del panel para cambiar su <b class="sw-w">ancho</b> y su <b class="sw-h">alto</b>, como cuando alguien redimensiona la ventana. Las figuras conservan sus coordenadas y lo que queda fuera del panel no se ve.</span></p>' +
+      '</div>' +
+      '<div class="sw-fila sw-pie"><label class="sw-check"><input type="checkbox" class="sw-guias" checked> Ver guías de medidas</label><button type="button" class="btn-lab btn-lab--sec sw-limpiar"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Empezar de nuevo</button></div>' +
+      '<div class="sw-hoja"><button type="button" class="sw-hoja__asa sw-solo-app" aria-expanded="false" aria-label="Agrandar la hoja de abajo"><span aria-hidden="true"></span></button>' +
+        '<div class="sw-tabs" role="group" aria-label="Qué ver">' + [['edit', 'bi-sliders', 'Editar'], ['code', 'bi-code-slash', 'Código'], ['met', 'bi-list-ol', 'Métodos'], ['retos', 'bi-trophy', 'Retos']].map(function (t) {
+          return '<button type="button" class="sw-tab sw-tab--' + t[0] + '" data-tab="' + t[0] + '" aria-pressed="false"><i class="bi ' + t[1] + '" aria-hidden="true"></i> ' + t[2] + '</button>'; }).join('') + '</div>' +
+        '<div class="sw-hoja__cuerpo">' +
+        '<div class="sw-panel"><h3 class="sw-tit sw-solo-pc">Argumentos</h3>' +
           '<div class="sw-vacio">Toca una figura de arriba para colocarla en el lienzo.</div>' +
           '<div class="sw-edit" hidden>' +
             '<div class="sw-llamada" aria-live="polite"></div>' +
@@ -564,13 +580,14 @@
           '<button type="button" class="sw-ide__btn sw-copiar"><i class="bi bi-clipboard" aria-hidden="true"></i><span>Copiar</span></button></span></div>' +
           '<pre class="sw-ide__pre" tabindex="0" aria-label="Código Java generado"><code></code></pre>' +
           '<div class="sw-ide__estado"><span>Java</span><span class="sw-ide__pos"></span></div></div>' +
-        '</div>' +
-      '</div>' +
-      '<div class="sw-fila sw-pie"><label class="sw-check"><input type="checkbox" class="sw-guias" checked> Ver guías de medidas</label><button type="button" class="btn-lab btn-lab--sec sw-limpiar"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Empezar de nuevo</button></div>';
+        '<div class="sw-met"></div><div class="sw-retos"></div>' +
+        '</div></div>';
 
     var $ = function (s) { return host.querySelector(s); };
     var lienzo = $('.sw-lienzo'), codeEl = $('.sw-ide code'), pre = $('.sw-ide__pre');
     var vista3d = false, esc3 = null, c3 = $('.sw-3d'), nota3 = $('.sw-nota3d');   /* vista 3D del panel: el visor se crea al pedirla */
+    /* G61: pestaña en celular (tabM) y en PC (tabP), tamaño elegido con la esquina ◢ (tam) y última figura de la lista */
+    var tabM = 'edit', tabP = 'met', tam = null, ultFig = 'ovalo', pcMq = window.matchMedia ? window.matchMedia('(min-width: 992px)') : null;
 
     function fondo() { return fondoSvg(W, H); }
     function dibujaFig(f, i) { return figSvg(f, i, i === sel); }
@@ -625,7 +642,7 @@
       codeEl.innerHTML = p.lineas.map(function (l, i) {
         var n = i + 1, act = on && n >= on[0] && n <= on[1];
         return '<span class="ln' + (act ? ' ln--on' : '') + '" data-l="' + n + '"' + (act ? ' style="--m:' + rgb(figs[sel].color) + '"' : '') + '>' + (resaltar(l) || ' ') + '</span>';
-      }).join('\n');
+      }).join('');   /* G61: sin \n entre líneas: dentro de <pre> cada salto entre bloques agregaba una línea vacía */
       $('.sw-ide__pos').textContent = on ? 'Líneas ' + on[0] + '–' + on[1] + ' · figura ' + (sel + 1) : p.lineas.length + ' líneas';
       codeEl._texto = p.texto;
       var x = codeEl.querySelector('.ln--on');
@@ -651,7 +668,7 @@
 
     function panel() {
       var hay = sel >= 0; $('.sw-vacio').hidden = hay; $('.sw-edit').hidden = !hay;
-      $('.sw-vacio').textContent = libre ? 'Modo libre: dibuja en el panel con el dedo o el lápiz.' : 'Elige una figura en la lista y toca «Colocar». Toca una figura del panel para editarla.';
+      $('.sw-vacio').textContent = libre ? 'Modo libre: dibuja en el panel con el dedo o el lápiz.' : (host.classList.contains('sw--pc') ? 'Toca una figura del catálogo para colocarla. Toca una figura del panel para editarla.' : 'Elige una figura en la lista y toca «Colocar». Toca una figura del panel para editarla.');
       if (!hay) return;
       var f = figs[sel], d = FIG[f.tipo];
       $('.sw-modo').hidden = !d.fill;
@@ -670,13 +687,20 @@
       c.textContent = 'Trazos: ' + n + ' de ' + MAXTRAZOS + (n >= MAXTRAZOS ? '. Llegaste al límite: borra o deshaz un trazo para seguir dibujando.' : '');
       c.classList.toggle('sw-limite', n >= MAXTRAZOS);
     }
-    function todo() { pintar(); codigo(); panel(); $('.sw-colocar').disabled = nFig() >= MAXFIG; cuentaLibre(); }
+    function todo() { pintar(); codigo(); panel(); $('.sw-colocar').disabled = nFig() >= MAXFIG; host.querySelectorAll('.sw-cat__b:not(.sw-cat__libre)').forEach(function (b) { b.disabled = nFig() >= MAXFIG; }); cuentaLibre(); }
     var libre = false, herr = 'lapiz', colorLibre = COLORES[5].rgb.slice();
     function modoLibre(on) {
       if (on && vista3d) cambiaVista('2d');   /* se dibuja con el dedo sobre el panel 2D */
       libre = on; host.classList.toggle('sw--libre', on); host.classList.toggle('sw--borrar', on && herr === 'borrador');
       $('.sw-libre').hidden = !on; $('.sw-colocar').hidden = on;
+      var cl = host.querySelector('.sw-cat__libre'), ls = $('.sw-sel'); if (cl) cl.setAttribute('aria-pressed', on ? 'true' : 'false');
+      if (on) ls.value = 'libre'; else if (ls.value === 'libre') ls.value = ultFig;
       sel = -1; todo();
+    }
+    /* G61: botón del catálogo (PC): coloca la figura o entra y sale del modo libre */
+    function poner(k) {
+      if (k === 'libre') { modoLibre(!libre); return; }
+      ultFig = k; $('.sw-sel').value = k; if (libre) modoLibre(false); agregar(k);
     }
     /* Un solo repintado por cuadro de animación mientras se arrastra o se dibuja */
     var pend = false;
@@ -702,7 +726,7 @@
       if (nFig() >= MAXFIG) return;
       var f = FIG[tipo].nuevo(); f.tipo = tipo; f.relleno = false; f.color = COLORES[cuenta % COLORES.length].rgb.slice(); cuenta++;
       var dx = (figs.length % 4) * 12; ['x', 'x1', 'x2'].forEach(function (k) { if (f[k] !== undefined) f[k] += dx; }); ['y', 'y1', 'y2'].forEach(function (k) { if (f[k] !== undefined) f[k] += dx; });
-      ajustar(f); figs.push(f); sel = figs.length - 1; todo();
+      ajustar(f); figs.push(f); sel = figs.length - 1; todo(); tabM = 'edit'; tabs();
     }
 
     /* ---------------- eventos del panel ---------------- */
@@ -710,6 +734,10 @@
       var b = e.target.closest('button'); if (!b || !host.contains(b)) return;
       if (b.closest('.m3d')) return;   /* botones de la vista 3D: los atiende el motor */
       if (b.closest('.sw-vista3d')) { cambiaVista(b.dataset.m); return; }
+      if (b.dataset.poner) { poner(b.dataset.poner); return; }
+      if (b.dataset.tab) { if (host.classList.contains('sw--pc')) tabP = b.dataset.tab; else tabM = b.dataset.tab; tabs(); return; }
+      if (b.classList.contains('sw-hoja__asa')) { var hj = $('.sw-hoja'), al = !hj.classList.contains('sw-hoja--alta'); hj.classList.toggle('sw-hoja--alta', al); b.setAttribute('aria-expanded', al ? 'true' : 'false'); b.setAttribute('aria-label', al ? 'Achicar la hoja de abajo' : 'Agrandar la hoja de abajo'); return; }
+      if (b.classList.contains('sw-redim')) return;
       if (b.classList.contains('sw-colocar')) return agregar($('.sw-sel').value);
       if (b.classList.contains('sw-herr')) { if (vista3d) cambiaVista('2d'); herr = b.dataset.h; host.querySelectorAll('.sw-herr').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); host.classList.toggle('sw--borrar', herr === 'borrador'); return; }
       if (b.classList.contains('sw-deshacer')) { for (var j = figs.length - 1; j >= 0; j--) if (figs[j].tipo === 'trazo') { figs.splice(j, 1); sel = -1; todo(); break; } return; }
@@ -730,7 +758,7 @@
     });
     host.addEventListener('input', function (e) {
       var t = e.target;
-      if (t.matches('.sw-sel')) { modoLibre(t.value === 'libre'); return; }
+      if (t.matches('.sw-sel')) { if (t.value !== 'libre') ultFig = t.value; modoLibre(t.value === 'libre'); return; }
       if (sel < 0) return; var f = figs[sel];
       if (t.matches('.sw-sl input')) {
         var k = t.dataset.k; f[k] = +t.value;
@@ -834,27 +862,59 @@
       try { localStorage.setItem('nequiz:tema-codigo', t); } catch (e) { /* sin almacenamiento */ }
     }
     function medida() { $('.sw-medida').innerHTML = '<span class="sw-w">getWidth() = ' + W + '</span> · <span class="sw-h">getHeight() = ' + H + '</span>'; }
-    /* El panel mide lo que mide en tu pantalla: en vertical es un poco más alto que ancho; en horizontal usa el alto disponible */
-    var wrap = $('.sw-lienzo-wrap');
+    function esPC() { return !!(pcMq && pcMq.matches) && !horizontal(); }
+    /* pestañas: en celular, Editar · Código · Métodos · Retos en la hoja inferior; en PC solo Métodos · Retos bajo el panel */
+    function tabs() {
+      var pc = host.classList.contains('sw--pc'), t = pc ? tabP : tabM;
+      host.setAttribute('data-tm', tabM); host.setAttribute('data-tp', tabP);
+      host.querySelectorAll('.sw-tab').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === t ? 'true' : 'false'); });
+    }
+    /* El panel mide lo que mide en tu pantalla. Celular: en vertical es un poco más alto que ancho; en horizontal usa el alto disponible.
+       PC (G61): escala 1:1 con el tamaño elegido con la esquina ◢ (480 de ancho al empezar), sin pasar del ancho de su columna. */
+    var wrap = $('.sw-lienzo-wrap'), red = $('.sw-redim'), col = $('.sw-lienzo-col');
     function medir() {
-      var w = (vista3d ? c3 : wrap).clientWidth; if (!w) { medida(); return; }
-      var horiz = horizontal(), fila = $('.sw-vista'), extra = horiz && fila ? fila.offsetHeight + 6 : 0;
-      var nw = Math.max(160, Math.round(w) - 28), nh = horiz ? Math.max(140, Math.round(window.innerHeight - 150 - extra)) : Math.round(nw * 1.15);
+      var pc = esPC(), antes = host.classList.contains('sw--pc');
+      host.classList.toggle('sw--pc', pc); host.classList.toggle('sw--app', !pc);
+      if (pc !== antes || !host.hasAttribute('data-tm')) { tabs(); if (sel < 0) panel(); }
+      var w = (vista3d ? c3 : (pc ? col : wrap)).clientWidth; if (!w) { medida(); return; }
+      var horiz = horizontal(), fila = $('.sw-vista'), extra = horiz && fila ? fila.offsetHeight + 6 : 0, nw, nh;
+      if (pc) {
+        var max = Math.max(160, Math.round(w) - 30);
+        nw = tam ? lim(tam.w, 160, max) : Math.min(max, 480);
+        nh = tam ? lim(tam.h, 140, 900) : lim(Math.round(nw * 0.9), 240, Math.max(240, window.innerHeight - 320));
+      } else {
+        nw = Math.max(160, Math.round(w) - 28); nh = horiz ? Math.max(140, Math.round(window.innerHeight - 150 - extra)) : Math.round(nw * 1.15);
+      }
+      lienzo.style.width = pc ? (nw + 28) + 'px' : '';
       if (nw !== W || nh !== H) {
         W = nw; H = nh; lienzo.setAttribute('viewBox', '-14 -14 ' + (W + 28) + ' ' + (H + 28));
         lienzo.setAttribute('aria-label', 'Lienzo de ' + W + ' por ' + H + ' píxeles. Toca una figura para elegirla; arrástrala para moverla y arrastra el punto naranja para cambiar su tamaño. Con el teclado, las flechas la mueven.');
         todo();
       }
+      /* esquina ◢: su lado inferior derecho coincide con el del lienzo (el panel está 14 px adentro) */
+      if (red) { red.style.left = (W - 16) + 'px'; red.style.top = (H - 16) + 'px'; }
       medida();
       if (vista3d && esc3) { var a = aspecto3d(); esc3.o.aspectoMovil = esc3.o.aspectoTableta = esc3.o.aspecto = a; esc3.medir(); pinta3d(); }
     }
-    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { medir(); }); ro.observe(wrap); ro.observe(c3); }
+    /* arrastre de la esquina ◢ (un repintado por cuadro) y flechas del teclado */
+    var rz = null;
+    if (red) {
+      red.addEventListener('pointerdown', function (ev) { if (!host.classList.contains('sw--pc')) return; ev.preventDefault(); try { red.setPointerCapture(ev.pointerId); } catch (x) { /* sin captura */ } rz = { x: ev.clientX, y: ev.clientY, w: W, h: H, cx: ev.clientX, cy: ev.clientY }; });
+      red.addEventListener('pointermove', function (ev) { if (!rz) return; rz.cx = ev.clientX; rz.cy = ev.clientY; pronto(function () { if (rz) { tam = { w: ent(rz.w + rz.cx - rz.x), h: ent(rz.h + rz.cy - rz.y) }; medir(); } }); });
+      /* al soltar se aplica la última posición (si se suelta antes del siguiente cuadro, el arrastre no se pierde) */
+      var finRz = function (ev) { if (!rz) return; if (ev) { rz.cx = ev.clientX; rz.cy = ev.clientY; } tam = { w: ent(rz.w + rz.cx - rz.x), h: ent(rz.h + rz.cy - rz.y) }; rz = null; medir(); tam = { w: W, h: H }; };
+      red.addEventListener('pointerup', finRz); red.addEventListener('pointercancel', function () { finRz(); });
+      red.addEventListener('keydown', function (ev) { var d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[ev.key]; if (!d) return; ev.preventDefault(); var s = ev.shiftKey ? 1 : 10; tam = { w: W + d[0] * s, h: H + d[1] * s }; medir(); tam = { w: W, h: H }; });
+    }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { medir(); }); ro.observe(wrap); ro.observe(c3); ro.observe(col); }
+    if (pcMq) { if (pcMq.addEventListener) pcMq.addEventListener('change', medir); else if (pcMq.addListener) pcMq.addListener(medir); }
     window.addEventListener('orientationchange', function () { setTimeout(medir, 250); });
     var guardado = null; try { guardado = localStorage.getItem('nequiz:tema-codigo'); } catch (e) { /* sin almacenamiento */ }
     aplicarTema(guardado === 'claro' ? 'claro' : 'oscuro');
     todo(); medir();
     host._sw = { agregar: agregar, figuras: function () { return figs; }, codigo: function () { return programa(figs, completo, W, H).texto; }, seleccionar: function (i) { sel = i; todo(); },
-      vista: function (m) { if (m) cambiaVista(m); return vista3d ? '3d' : '2d'; }, escena3d: function () { return esc3; } };
+      vista: function (m) { if (m) cambiaVista(m); return vista3d ? '3d' : '2d'; }, escena3d: function () { return esc3; },
+      tam: function (w, h) { if (w) tam = { w: w, h: h }; medir(); return { w: W, h: H, pc: host.classList.contains('sw--pc') }; } };
     return host._sw;
   }
 
@@ -935,11 +995,11 @@
   }
 
   /* ---------------- referencia de métodos (sección 4) ----------------
-     Plegada por defecto. En celular (menos de 768 px, o celular en horizontal) cada figura es un botón que abre un modal
+     Plegada por defecto. En celular y tableta (menos de 992 px, o celular en horizontal) cada figura es un botón que abre un modal
      a pantalla completa con un paso por figura: Anterior y Siguiente, puntos para saltar, deslizar con el dedo y flechas
      del teclado. En PC y tableta son tarjetas plegables en dos columnas (tres desde 1200 px), con «Abrir todas».
      Cada figura trae sus métodos, qué es cada argumento y un ejemplo dibujado con las mismas funciones del laboratorio. */
-  var MOVIL = '(max-width: 767.98px), (orientation: landscape) and (max-height: 520px)';
+  var MOVIL = '(max-width: 991.98px), (orientation: landscape) and (max-height: 520px)';   /* G61: el mismo corte que la vista tipo app */
   var REF_W = 300, REF_H = 300;
   /* valores de ejemplo: caben con sus etiquetas dentro del panel de 300 × 300, por eso el rectángulo, el óvalo y el arco
      son algo más angostos que al colocarlos en el laboratorio (el óvalo, con ancho distinto del alto); el trazo libre,
@@ -1008,7 +1068,7 @@
       el.setAttribute('aria-labelledby', 'modal-ref-t'); el.setAttribute('aria-hidden', 'true');
       el.innerHTML = '<div class="modal-dialog modal-dialog-scrollable modal-fullscreen-md-down modal-lg"><div class="modal-content">' +
         '<div class="modal-header"><h2 class="modal-title h6" id="modal-ref-t"><i class="bi bi-list-ol" aria-hidden="true"></i> Los métodos de cada figura</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>' +
-        '<div class="modal-body"><article class="sw-refm__paso" aria-labelledby="sw-refm-tit"></article></div>' +
+        '<div class="modal-body"><article class="sw-refm__paso"></article></div>' +
         /* pie: puntos para saltar (abajo, al alcance del pulgar) y Anterior / Siguiente */
         '<div class="modal-footer sw-refm__pie"><div class="sw-refm__pasos" role="group" aria-label="Ir a una figura">' + K.map(function (k, i) {
           return '<button type="button" class="sw-refm__dot" data-i="' + i + '" aria-label="Paso ' + (i + 1) + ' de ' + K.length + ': ' + FIG[k].nombre + '"><i class="bi ' + FIG[k].icono + '" aria-hidden="true"></i></button>'; }).join('') + '</div>' +
@@ -1024,6 +1084,7 @@
       if (!M) return;
       paso = lim(i, 0, K.length - 1); vistos[paso] = 1;
       var k = K[paso], d = FIG[k], ult = paso === K.length - 1, tenia = document.activeElement === ant;
+      cuerpo.setAttribute('aria-labelledby', 'sw-refm-tit');   /* G61: solo cuando ya existe su título */
       cuerpo.innerHTML = '<h3 class="sw-refm__tit" id="sw-refm-tit"><i class="bi ' + d.icono + '" aria-hidden="true"></i> ' + d.nombre + '</h3>' + cuerpoRef(k, paso);
       if (refModo === '3d') ponModoEj(cuerpo.querySelector('.sw-ref__ej'), '3d');
       cuerpo.classList.remove('sw-refm__paso--der', 'sw-refm__paso--izq');
@@ -1101,6 +1162,12 @@
     var h = document.getElementById('sw-lab'); if (!h || h.dataset.swListo) return;
     var lab = crear(h, { ancho: 300, alto: 300 });
     lab.agregar('ovalo');
+    /* G61: la referencia de métodos y los retos (en #sw-extra de la página) se mueven a sus pestañas antes de armar la referencia */
+    var ex = document.getElementById('sw-extra');
+    if (ex) {
+      [['sw-extra-met', '.sw-met'], ['sw-extra-retos', '.sw-retos']].forEach(function (p) { var de = document.getElementById(p[0]), a = h.querySelector(p[1]); while (de && a && de.firstChild) a.appendChild(de.firstChild); });
+      ex.parentNode.removeChild(ex);
+    }
     instalable();
     vistas();
     referencia();

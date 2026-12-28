@@ -1,5 +1,6 @@
 /* DESPIECE 3D (G51) · módulo común: visor three.js con órbita, piezas básicas, capas que se separan y se vuelven a unir, y panel listo para usar.
    Lo usan el laboratorio de protoboard (anexo A.1), los componentes por dentro (anexo A.3) y el modal de datasheets (2.6, 2.8 y 2.12).
+   Visor(el, {env: k}) y D.panel(el, {env: k}): entorno de reflejos opcional (PMREM de una sala con paneles de luz) para que los metales se vean reales (G57, anexo A.3).
    D.panel(el) crea la vista con «Separación», «Despiezar» y «Volver a unir»; D.modelo({eje, gap, capas:[[nombre, texto, fn(grupo)]]}) numera cada capa. */
 (function () {
   'use strict';
@@ -7,9 +8,9 @@
   var RM = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), T = null;
   function $(s, r) { return (r || document).querySelector(s); }
   /* ================= visor: órbita, separación, rótulos ================= */
-  function Visor(el) {
+  function Visor(el, op) {
     var s = this; s.el = el; s.cv = $('canvas', el); s.r = new T.WebGLRenderer({ canvas: s.cv, antialias: true, alpha: true }); s.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    s.e = new T.Scene(); s.e.add(new T.HemisphereLight(0xffffff, 0xb6c2d1, 2.1)); var l = new T.DirectionalLight(0xffffff, 2.2); l.position.set(-12, 30, 18); s.e.add(l);
+    s.e = new T.Scene(); if (op && op.env) entorno(s, op.env); s.e.add(new T.HemisphereLight(0xffffff, 0xb6c2d1, op && op.env ? 1.5 : 2.1)); var l = new T.DirectionalLight(0xffffff, 2.2); l.position.set(-12, 30, 18); s.e.add(l);
     s.cam = new T.PerspectiveCamera(32, 1.6, 0.5, 400); s.tw = []; s.cada = null; s.ver = true; s.raf = 0; s.ini = [-0.45, 0.75, 1]; s.vista0();
     new ResizeObserver(function () { s.mide(); }).observe(el);
     new IntersectionObserver(function (q) { s.ver = q[0].isIntersecting; if (s.ver) s.pide(); }).observe(el);
@@ -21,13 +22,19 @@
     s.cv.addEventListener('keydown', function (e) { var a = { ArrowLeft: 'izq', ArrowRight: 'der', ArrowUp: 'arr', ArrowDown: 'aba', '+': 'mas', '-': 'men', 0: 'ini' }[e.key]; if (a) { e.preventDefault(); s.mueve(a); } });
     $('.pb-ctl', el).addEventListener('click', function (e) { var b = e.target.closest('[data-v]'); if (b) s.mueve(b.dataset.v); });
   }
+  /* sala gris con paneles de luz: solo sirve de reflejo (no se dibuja) */
+  function entorno(s, k) {
+    var pm = new T.PMREMGenerator(s.r), es = new T.Scene(), B = function (w, h, d, c, x, y, z) { var o = new T.Mesh(new T.BoxGeometry(w, h, d), new T.MeshBasicMaterial({ color: c, side: T.BackSide })); o.position.set(x, y, z); es.add(o); return o; };
+    B(40, 24, 40, 0x6b7584, 0, 0, 0); [[18, 0.3, 18, 4, 0, 11.6, 0], [0.3, 10, 16, 2.4, -19.6, 3, 0], [0.3, 8, 10, 1.5, 19.6, 2, 6], [14, 8, 0.3, 1.2, 0, 3, -19.6], [30, 0.3, 30, 0.35, 0, -11.8, 0]].forEach(function (p) { var o = new T.Mesh(new T.BoxGeometry(p[0], p[1], p[2]), new T.MeshBasicMaterial({ color: new T.Color(1, 1, 1).multiplyScalar(p[3]) })); o.position.set(p[4], p[5], p[6]); es.add(o); });
+    s.e.environment = pm.fromScene(es, 0.035).texture; s.e.environmentIntensity = k; pm.dispose(); es.traverse(function (o) { if (o.geometry) { o.geometry.dispose(); o.material.dispose(); } });
+  }
   function lim(v, a, b) { return v < a ? a : v > b ? b : v; }
   var V = Visor.prototype;
   V.vista0 = function () { this.az = this.ini[0]; this.al = this.ini[1]; this.zm = this.ini[2]; };
   V.mueve = function (a) { var s = this; if (a === 'izq') s.az += 0.25; else if (a === 'der') s.az -= 0.25; else if (a === 'arr') s.al = lim(s.al + 0.15, -0.3, 1.5); else if (a === 'aba') s.al = lim(s.al - 0.15, -0.3, 1.5); else if (a === 'mas') s.zm = Math.min(3.5, s.zm * 1.2); else if (a === 'men') s.zm = Math.max(0.5, s.zm / 1.2); else s.vista0(); s.pide(); };
   V.mide = function () { var w = this.el.clientWidth, h = this.cv.clientHeight; if (!w || !h) return; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.pide(); };
   V.rayo = function (e) { var b = this.cv.getBoundingClientRect(), r = new T.Raycaster(); this.camara(); r.setFromCamera(new T.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2), this.cam); return r; };
-  V.usa = function (m, ini) { var s = this; if (s.m) { s.e.remove(s.m.g); s.m.g.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } }); } s.m = m; s.tw = []; s.cada = m.cada || null; s.toca = m.toca || null; s.e.add(m.g); if (ini) { s.ini = ini; s.vista0(); } s.mide(); s.pide(); };
+  V.usa = function (m, ini) { var s = this; if (s.m) { s.e.remove(s.m.g); s.m.g.traverse(function (o) { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(function (q) { if (q.map) q.map.dispose(); q.dispose(); }); }); } s.m = m; s.tw = []; s.cada = m.cada || null; s.toca = m.toca || null; s.e.add(m.g); if (ini) { s.ini = ini; s.vista0(); } s.mide(); s.pide(); };
   function medida(m) { var u = new T.Box3(), b = new T.Box3(); m.g.updateMatrixWorld(true); m.g.traverse(function (o) { if (o.isMesh && o.visible || o.isLine) { b.setFromObject(o); u.union(b); } }); var c = u.getCenter(new T.Vector3()), z = u.getSize(new T.Vector3()); return { c: c.toArray(), r: z.length() / 2 }; }
   V.camara = function () { var s = this, m = s.m, q = m.k || 0, E = m.enc; if (E) { m.radio = E[0].r + (E[1].r - E[0].r) * q; m.c = E[0].c.map(function (v, i) { return v + (E[1].c[i] - v) * q; }); } var R = (m.radio || 18) * (m.aire || 0.92), d = R / Math.sin(16 * Math.PI / 180) / Math.min(1, Math.max(0.5, s.cam.aspect * 0.8)) / s.zm, c = m.c || [0, 0, 0]; s.cam.position.set(c[0] + d * Math.cos(s.al) * Math.sin(s.az), c[1] + d * Math.sin(s.al), c[2] + d * Math.cos(s.al) * Math.cos(s.az)); s.cam.lookAt(c[0], c[1], c[2]); };
   V.pide = function () { var s = this; if (!s.raf && s.m) s.raf = requestAnimationFrame(function (t) { s.raf = 0; s.cuadro(t); }); };
@@ -85,14 +92,14 @@
     ] }); return m;
   }
   /* vista + controles dentro de un elemento */
-  function panel(el) {
+  function panel(el, op) {
     el.classList.add('pb');
     el.innerHTML = '<div class="pb-dos"><div class="pb-vista"><canvas tabindex="0" role="img" aria-label="Modelo 3D. Arrastra para girar; con el teclado, usa las flechas, más y menos."></canvas><p class="pb-carga" role="status">Cargando el modelo 3D…</p><div class="pb-ctl" role="toolbar" aria-label="Controles de la vista 3D">' +
       [['izq', '⟲', 'Girar a la izquierda'], ['der', '⟳', 'Girar a la derecha'], ['arr', '▲', 'Ver desde arriba'], ['aba', '▼', 'Ver desde abajo'], ['mas', '+', 'Acercar'], ['men', '−', 'Alejar'], ['ini', '◎', 'Vista inicial']].map(function (b) { return '<button type="button" data-v="' + b[0] + '" aria-label="' + b[2] + '" title="' + b[2] + '"><span aria-hidden="true">' + b[1] + '</span></button>'; }).join('') +
       '</div></div><div class="pb-panel"><label class="pb-rango">Separación<input type="range" min="0" max="100" value="0"></label><div class="pb-bot"><button type="button" data-d="1">Despiezar</button><button type="button" data-d="0">Volver a unir</button></div><ol class="pb-capas" aria-live="polite"></ol></div></div>';
     var P = { vis: null, m: null }, sl = $('input', el);
     P.separa = function (meta) { if (!P.m) return; var a = P.m.k; P.vis.tw = []; P.vis.anima(1.8, function (k) { var v = a + (meta - a) * k; abre(P.m, v); sl.value = Math.round(v * 100); }); };
-    P.pon = function (fn, abrir) { return carga().then(function () { if (!P.vis) { P.vis = new Visor($('.pb-vista', el)); $('.pb-carga', el).hidden = true; } P.m = fn(); P.vis.usa(P.m, [-0.45, 0.38, 1]); sl.value = 0; $('.pb-capas', el).innerHTML = P.m.lista.map(function (c) { return '<li><b>' + c[0] + ':</b> ' + c[1] + '</li>'; }).join(''); if (abrir) P.separa(1); }).catch(function (e) { $('.pb-carga', el).textContent = 'Este navegador no pudo dibujar el 3D.'; if (window.console) console.warn(e); }); };
+    P.pon = function (fn, abrir) { return carga().then(function () { if (!P.vis) { P.vis = new Visor($('.pb-vista', el), op); $('.pb-carga', el).hidden = true; } P.m = fn(); P.vis.usa(P.m, [-0.45, 0.38, 1]); sl.value = 0; $('.pb-capas', el).innerHTML = P.m.lista.map(function (c) { return '<li><b>' + c[0] + ':</b> ' + c[1] + '</li>'; }).join(''); if (abrir) P.separa(1); }).catch(function (e) { $('.pb-carga', el).textContent = 'Este navegador no pudo dibujar el 3D.'; if (window.console) console.warn(e); }); };
     sl.addEventListener('input', function () { if (P.m) { P.vis.tw = []; abre(P.m, sl.value / 100); P.vis.pide(); } });
     el.addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (b) P.separa(+b.dataset.d); });
     return P;

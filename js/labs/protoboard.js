@@ -1,5 +1,6 @@
 /* LABORATORIO DE PROTOBOARD EN 3D (G51) · Cibernética I, anexo A.1. Cuatro pestañas de Bootstrap con un solo visor three.js que pasa de una a otra:
-   1) protoboard por dentro · 2) componentes por separado · 3) armar el circuito del LED (serie o paralelo) · 4) compuertas 74LS08, 74LS32 y 74LS04.
+   1) protoboard por dentro · 2) componentes por separado · 3) armar el circuito del LED (serie o paralelo) · 4) compuertas 74LS08, 74LS32 y 74LS04,
+   en la protoboard o el integrado por separado (G56): compuertas unidas a sus pines, rieles VCC (pin 14) y GND (pin 7), niveles 1 y 0 y corriente.
    Unidad del modelo: 1 = 2.54 mm (separación entre orificios). La página es 3D por naturaleza: three.js se pide al abrir (C3D.carga, js/3d/c3d.js).
    Simulación: I = (V − n·V_LED)/R en serie; en paralelo cada LED lleva su propia resistencia. Umbrales didácticos: menos de 5 mA, débil; más de 30 mA, se quema. */
 (function () {
@@ -145,7 +146,7 @@
     f.innerHTML = h; tex(f); $('#pb-calc').hidden = !yo; $('#pb-calc-r').textContent = '';
   }
   /* ================= 4 · compuertas ================= */
-  var gt = { t: 'and', A: 1, B: 0, ab: 0 };
+  var gt = { t: 'and', A: 1, B: 0, ab: 0, v: 'pb' };
   function integrado(g, id) {
     var c = CHIP[id], L = [], o = {}, x0 = X(12), xc = x0 + 3, ne = mat('#26303D', { r: 0.6 }), pl = mat('#C7CDD6', METAL), i;
     var ta = capa(g, [0, 6, -4]); caja(ta, 7.6, 0.55, 2.5, ne, xc, 1.15, 0); rot(ta, 'SN' + c.n + ' · ' + c.t, xc + 3, 4, -3, OPC[id], [xc + 3, 1.4, 0]); cil(ta, 0.32, 0.32, 0.08, mat('#94A3B8'), xc - 3.4, 1.45, 0); var ba = capa(g, [0, 0, 0]); caja(ba, 7.6, 0.55, 2.5, ne, xc, 0.55, 0); L.push(ta, ba);
@@ -163,18 +164,114 @@
     rot(g, 'Pin 14: 5 V', X(12), 2.4, -11.5, '#C62828', [X(12), 0.6, -9.5]); rot(g, 'Pin 7: GND', X(19), 0.6, 12, '#1D4ED8', [X(19), 0.6, 9.5]); rot(g, 'F = ' + sal, X(26), 7.4, 2.5, OPC[id]); b.capas.forEach(function (q) { q.userData.dir = [0, 0, 0]; });
     return m;
   }
+  /* ================= 4b · el integrado por separado (G56) =================
+     Modelo AMPLIADO (no a escala) del DIP-14 por dentro: cada compuerta unida a sus pines, el riel VCC (pin 14, +5 V) y el de tierra (pin 7, GND).
+     Pines de las hojas de datos de Texas Instruments (SN74LS04, SN74LS08 y SN74LS32), los mismos del modal de la 2.8 (js/labs/cib1-u2.js, DS).
+     Solo la compuerta 1 recibe A y B (como en la protoboard); las demás quedan sin conectar. Niveles: hoja de datos, V_IH ≥ 2 V y V_IL ≤ 0.8 V. */
+  var PINES = { and: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]], or: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]], not: [[1, 2], [3, 4], [5, 6], [9, 8], [11, 10], [13, 12]] };
+  var NIV = { alto: '#16A34A', bajo: '#64748B', nada: '#CBD5E1', vcc: '#C62828', gnd: '#1D4ED8' };
+  function nombres(id) { var nm = { 7: 'GND', 14: 'VCC' }; PINES[id].forEach(function (q, i) { var k = i + 1; nm[q[0]] = k + 'A'; if (q.length === 3) { nm[q[1]] = k + 'B'; nm[q[2]] = k + 'Y'; } else nm[q[1]] = k + 'Y'; }); return nm; }
+  function valores() { var id = gt.t, q = PINES[id][0], dos = q.length === 3, s = dos ? CHIP[id].f(gt.A, gt.B) : CHIP[id].f(gt.A), v = {}; v[q[0]] = gt.A; if (dos) v[q[1]] = gt.B; v[q[q.length - 1]] = s; return v; }
+  function pX(p) { return p <= 7 ? (p - 4) * 2 : (11 - p) * 2; }
+  function pZ(p) { return p <= 7 ? 4.5 : -4.5; }
+  function V3(a) { return a.map(function (p) { return new T.Vector3(p[0], p[1], p[2]); }); }
+  /* pista recta por tramos (como las de un circuito impreso) */
+  function linea(g, P, r, m) {
+    for (var i = 1; i < P.length; i++) { var a = P[i - 1], d = P[i].clone().sub(a), L = d.length(); if (L < 1e-6) continue; var o = new T.Mesh(new T.CylinderGeometry(r, r, L, 10), m); o.position.copy(a).addScaledVector(d, 0.5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.normalize()); g.add(o); }
+    for (i = 1; i < P.length - 1; i++) { var s = new T.Mesh(new T.SphereGeometry(r, 10, 8), m); s.position.copy(P[i]); g.add(s); }
+  }
+  /* puntos de corriente que recorren una polilínea a velocidad constante */
+  function corriente(g, P) {
+    var L = [0], i; for (i = 1; i < P.length; i++) L.push(L[i - 1] + P[i].distanceTo(P[i - 1])); var tot = L[L.length - 1], n = Math.max(4, Math.round(tot / 1.4)), geo = new T.SphereGeometry(0.2, 10, 8), m = new T.MeshBasicMaterial({ color: '#F59E0B' }), O = [], u = 0;
+    for (i = 0; i < n; i++) { var o = new T.Mesh(geo, m); g.add(o); O.push(o); }
+    function en(d, o) { d = ((d % tot) + tot) % tot; var j = 1; while (j < L.length - 1 && L[j] < d) j++; o.position.lerpVectors(P[j - 1], P[j], (d - L[j - 1]) / ((L[j] - L[j - 1]) || 1)); }
+    var f = { avanza: function (dt) { u += dt * 2.6; O.forEach(function (o, k) { en(u + k * tot / n, o); }); } }; f.avanza(0); return f;
+  }
+  /* rótulo plano sobre el modelo: crece y gira con él, así no se enciman al alejar la vista */
+  function placa(g, lineas, x, y, z, w, h, fondo) {
+    var cv = document.createElement('canvas'), q = cv.getContext('2d'), W = 256, H = Math.round(W * h / w); cv.width = W; cv.height = H;
+    if (fondo) { q.fillStyle = fondo; q.fillRect(0, 0, W, H); }
+    q.textAlign = 'center'; q.textBaseline = 'middle';
+    lineas.forEach(function (l, i) { var f = l[2]; do { q.font = '800 ' + f + 'px "Segoe UI",Roboto,Arial,sans-serif'; f -= 4; } while (q.measureText(l[0]).width > W * 0.94 && f > 12); q.fillStyle = l[1]; q.fillText(l[0], W / 2, H * (i + 0.5) / lineas.length); });
+    var tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = 4;
+    var o = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: tx, transparent: true, depthWrite: false })); o.rotation.x = -Math.PI / 2; o.position.set(x, y, z); g.add(o); return o;
+  }
+  function forma(t) {
+    var s = new T.Shape();
+    if (t === 'and') { s.moveTo(-1.1, -0.9); s.lineTo(0.2, -0.9); s.absarc(0.2, 0, 0.9, -Math.PI / 2, Math.PI / 2, false); s.lineTo(-1.1, 0.9); s.lineTo(-1.1, -0.9); }
+    else if (t === 'or') { s.moveTo(-1.1, -0.9); s.quadraticCurveTo(0.4, -0.9, 1.15, 0); s.quadraticCurveTo(0.4, 0.9, -1.1, 0.9); s.quadraticCurveTo(-0.6, 0, -1.1, -0.9); }
+    else { s.moveTo(-0.8, -0.75); s.lineTo(0.75, 0); s.lineTo(-0.8, 0.75); s.lineTo(-0.8, -0.75); }
+    return s;
+  }
+  function mSolo() {
+    var id = gt.t, c = CHIP[id], Q = PINES[id], nm = nombres(id), val = valores(), sal = val[Q[0][Q[0].length - 1]];
+    var g = new T.Group(), base = capa(g, [0, 0, 0]), tapa = capa(g, [0, 3, 0]), m = { g: g, capas: [tapa, base], solo: true, k: 0, c: [0, 0, 0], radio: 11, aire: vis && vis.el.clientWidth < 600 ? 0.75 : 0.8 };
+    var y = 0.35, ME = mat('#C7CDD6', METAL), mV = mat(NIV.vcc, { r: 0.4 }), mG = mat(NIV.gnd, { r: 0.4 }), k = vis && vis.el.clientWidth < 600 ? 0.8 : 1;
+    function mt(v) { var q = mat(v == null ? NIV.nada : v ? NIV.alto : NIV.bajo, { r: 0.4 }); if (v) { q.emissive.set(NIV.alto); q.emissiveIntensity = 0.35; } return q; }
+    function et(t, x, yy, z, col, a) { var s = rot(base, t, x, yy, z, col, a); s.userData.px = [s.userData.px[0] * k, s.userData.px[1] * k]; return s; }
+    /* cuerpo y pastilla de silicio (ampliada) */
+    caja(base, 15, 0.9, 10.4, mat('#26303D', { r: 0.6 }), 0, -0.45, 0); caja(base, 12, 0.08, 6.8, mat('#5B7DB1', METAL), 0, 0.04, 0);
+    /* 14 pines: plaquita interior, hombro y pata; rótulo plano con número, señal y valor */
+    for (var p = 1; p <= 14; p++) {
+      var x = pX(p), z = pZ(p), s = z > 0 ? 1 : -1, col = p === 14 ? NIV.vcc : p === 7 ? NIV.gnd : null, mp = col ? mat(col, METAL) : ME, v = val[p];
+      caja(base, 0.8, 0.12, 1.2, mp, x, 0.1, z + s * 0.2); caja(base, 0.5, 0.14, 0.9, mp, x, -0.25, s * 5.55); caja(base, 0.3, 2.6, 0.14, mp, x, -1.5, s * 5.95);
+      placa(base, [[String(p), '#0F172A', 110], [nm[p] + (v != null ? '=' + v : ''), col || (v != null ? (v ? '#15803D' : '#334155') : '#64748B'), 92]], x, -0.3, s * 7.4, 1.95, 2.5);
+    }
+    /* compuertas, pistas de señal y bajadas de VCC y GND */
+    var xv = [], xg = [], P1 = null;
+    Q.forEach(function (q, i) {
+      var uno = i === 0, n = q.length, ins = q.slice(0, n - 1), out = q[n - 1], abajo = ins[0] <= 7, t = n === 3 ? id : 'not', cx, cz, phi, Pin, Po, zc;
+      if (n === 3) { cx = (pX(ins[0]) + pX(ins[1])) / 2; cz = abajo ? 1.8 : -1.8; phi = abajo ? Math.PI / 2 : -Math.PI / 2; Pin = ins.map(function (p) { return [cx + Math.sign(pX(p) - cx) * 0.45, abajo ? 2.7 : -2.7]; }); Po = [cx, abajo ? 0.7 : -0.7]; zc = abajo ? 0.3 : -0.3; }
+      else { cx = (pX(ins[0]) + pX(out)) / 2; cz = abajo ? 2.4 : -2.4; phi = 0; Pin = [[cx - 0.6, cz]]; Po = [cx + 1.15, cz]; zc = (cz + pZ(out)) / 2; }
+      var mc = mat(uno ? OPC[id] : '#94A3B8', { r: 0.45 }), gg = new T.Group(); gg.position.set(cx, 0, cz); gg.rotation.y = phi; base.add(gg);
+      var me = new T.Mesh(new T.ExtrudeGeometry(forma(t), { depth: 0.55, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 2, curveSegments: 20 }), mc); me.rotation.x = -Math.PI / 2; me.position.y = 0.3; gg.add(me);
+      if (t === 'not') cil(gg, 0.2, 0.2, 0.55, mc, 0.95, 0.575, 0);
+      placa(base, [[String(i + 1), '#FFFFFF', 170]], n === 3 ? cx : cx - 0.25, 0.93, n === 3 ? cz + (abajo ? 0.25 : -0.25) : cz, 0.8, 0.8);
+      ins.forEach(function (p, j) { var a = Pin[j], zm = (pZ(p) + a[1]) / 2; linea(base, V3([[pX(p), y, pZ(p)], [pX(p), y, zm], [a[0], y, zm], [a[0], y, a[1]]]), 0.11, mt(uno ? val[p] : null)); });
+      var PO = V3([[Po[0], y, Po[1]], [Po[0], y, zc], [pX(out), y, zc], [pX(out), y, pZ(out)]]); linea(base, PO, 0.11, mt(uno ? sal : null));
+      var a1 = cx - 0.3, a2 = cx + 0.3; xv.push(a1); xg.push(a2);
+      linea(base, V3([[a1, 0.9, cz], [a1, 2.3, cz], [a1, 2.3, -0.35]]), 0.08, mV); linea(base, V3([[a2, 0.9, cz], [a2, 1.8, cz], [a2, 1.8, 0.35]]), 0.08, mG);
+      if (uno) P1 = { a1: a1, a2: a2, cz: cz, PO: PO, out: out };
+    });
+    /* rieles: VCC entra por el pin 14 y pasa por arriba; GND va un poco más abajo y sale por el pin 7 */
+    var vx = Math.max.apply(null, xv), gx = Math.min.apply(null, xg);
+    linea(base, V3([[-6, y, -4.5], [-6, 2.3, -4.5], [-6, 2.3, -0.35], [vx, 2.3, -0.35]]), 0.14, mV);
+    linea(base, V3([[gx, 1.8, 0.35], [6, 1.8, 0.35], [6, 1.8, 4.5], [6, y, 4.5]]), 0.14, mG);
+    et('VCC · +5 V', -6, 4.1, -4.5, NIV.vcc, [-6, 2.45, -4.5]); et('GND · 0 V', 6, 3.5, 4.5, NIV.gnd, [6, 1.95, 4.5]);
+    /* corriente: entra por el pin 14, alimenta la compuerta 1 y sale por el pin 7; si F = 1, también sale por la salida hacia el LED */
+    var pata = function (p, ida) { var x = pX(p), s = pZ(p) > 0 ? 1 : -1, P = [[x, -2.6, s * 5.95], [x, -0.25, s * 5.95], [x, 0.15, s * 5.0], [x, y, s * 4.5]]; return ida ? P : P.reverse(); };
+    var F = [corriente(base, V3(pata(14, true).concat([[-6, 2.3, -4.5], [-6, 2.3, -0.35], [P1.a1, 2.3, -0.35], [P1.a1, 2.3, P1.cz], [P1.a1, 0.9, P1.cz], [P1.a2, 0.9, P1.cz], [P1.a2, 1.8, P1.cz], [P1.a2, 1.8, 0.35], [6, 1.8, 0.35], [6, 1.8, 4.5]]).concat(pata(7, false))))];
+    if (sal) F.push(corriente(base, P1.PO.concat(V3(pata(P1.out, false).slice(1)))));
+    /* tapa: se levanta y se desvanece con «Ver el integrado por dentro» */
+    var mt1 = mat('#26303D', { r: 0.6, op: 0.92 }), mt2 = mat('#94A3B8', { op: 0.92 }), mt3 = mat('#151B24', { op: 0.92 });
+    caja(tapa, 15, 2.9, 10.4, mt1, 0, 1.45, 0); cil(tapa, 0.4, 0.4, 0.05, mt2, -6.3, 2.93, 3.6);
+    var mu = new T.Mesh(new T.CylinderGeometry(0.9, 0.9, 0.06, 28, 1, false, 0, Math.PI), mt3); mu.position.set(-7.5, 2.93, 0); tapa.add(mu);
+    var rt = placa(tapa, [['SN' + c.n, '#E2E8F0', 120], [c.t === 'NOT' ? 'seis inversores NOT' : 'cuatro compuertas ' + c.t, '#CBD5E1', 64]], 0.4, 2.94, 0, 9, 3.4);
+    tapa.userData.al = function (v) { tapa.visible = v < 0.97; [mt1, mt2, mt3].forEach(function (q) { q.opacity = 0.92 * (1 - v); }); rt.material.opacity = 1 - v; };
+    m.cada = function (dt) { F.forEach(function (f) { f.avanza(dt); }); return true; };
+    return m;
+  }
+  function tablaPines() {
+    var id = gt.t, c = CHIP[id], nm = nombres(id), val = valores();
+    function celda(p) { var cl = p === 14 ? ' class="pb-vcc"' : p === 7 ? ' class="pb-gnd"' : val[p] != null ? ' class="pb-uso"' : ''; return '<td' + cl + '>' + p + '</td><td' + cl + '>' + nm[p] + (val[p] != null ? ' = ' + val[p] : '') + '</td>'; }
+    var f = ''; for (var r = 1; r <= 7; r++) f += '<tr>' + celda(r) + celda(15 - r) + '</tr>';
+    return '<p class="pb-h">Pines del SN' + c.n + '</p><div class="pb-tabla"><table class="pb-pines"><caption>Vista superior con la muesca a la izquierda: pines 1 a 7 abajo y 8 a 14 arriba.</caption><thead><tr><th scope="col">Pin</th><th scope="col">Señal</th><th scope="col">Pin</th><th scope="col">Señal</th></tr></thead><tbody>' + f + '</tbody></table></div>' +
+      '<ul class="pb-ley"><li><i style="--c:' + NIV.vcc + '"></i><b>VCC</b>: +5 V entran por el pin 14 y llegan a todas las compuertas.</li><li><i style="--c:' + NIV.gnd + '"></i><b>GND</b>: tierra (0 V); la corriente sale por el pin 7.</li><li><i style="--c:' + NIV.alto + '"></i><b>1</b>: nivel alto (una entrada lo reconoce desde 2 V).</li><li><i style="--c:' + NIV.bajo + '"></i><b>0</b>: nivel bajo (hasta 0.8 V).</li><li><i style="--c:#94A3B8"></i>Compuertas sin conectar. En un circuito real, sus entradas no se dejan al aire: se unen a VCC o a GND.</li><li><i style="--c:#F59E0B"></i>Corriente (sentido convencional).</li></ul>' +
+      '<p class="pb-nota">Modelo ampliado, no a escala: en el chip real, las compuertas son transistores dentro de una pastilla de silicio de pocos milímetros, unida a los pines con hilos muy delgados.</p>';
+  }
   function gTexto() {
     var c = CHIP[gt.t], dos = c.p.length === 3, s = dos ? c.f(gt.A, gt.B) : c.f(gt.A);
     $$('[data-gt]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.gt === gt.t); }); $('[data-ge="B"]').hidden = !dos; $$('[data-ge]').forEach(function (b) { var v = gt[b.dataset.ge]; b.textContent = b.dataset.ge + ' = ' + v; b.setAttribute('aria-pressed', !!v); });
     var L = dos ? [[0, 0], [0, 1], [1, 0], [1, 1]] : [[0], [1]];
-    $('#pb-gt').innerHTML = '<p><b class="op-' + gt.t + '">' + c.t + ' (SN' + c.n + ')</b> ' + M(c.x) + '. ' + (dos ? 'Entradas en los pines 1 y 2, salida en el 3.' : 'Entrada en el pin 1, salida en el 2.') + ' Alimentación de 5 V en el pin 14 y tierra en el 7. Una entrada en 1 va al riel +; en 0, al riel −.</p><table class="pb-tv op-' + gt.t + '"><thead><tr><th scope="col">A</th>' + (dos ? '<th scope="col">B</th>' : '') + '<th scope="col">F</th></tr></thead><tbody>' + L.map(function (r) { var on = r[0] === gt.A && (!dos || r[1] === gt.B); return '<tr' + (on ? ' class="on" aria-current="true"' : '') + '>' + r.map(function (v) { return '<td>' + v + '</td>'; }).join('') + '<td><b>' + c.f(r[0], r[1]) + '</b></td></tr>'; }).join('') + '</tbody></table><p aria-live="polite">Ahora la salida vale <b>' + s + '</b>: el LED está ' + (s ? 'encendido' : 'apagado') + '.</p>'; tex($('#pb-gt'));
+    $('#pb-gt').innerHTML = '<p><b class="op-' + gt.t + '">' + c.t + ' (SN' + c.n + ')</b> ' + M(c.x) + '. ' + (dos ? 'Entradas en los pines 1 y 2, salida en el 3.' : 'Entrada en el pin 1, salida en el 2.') + ' Alimentación de 5 V en el pin 14 y tierra en el 7. Una entrada en 1 va al riel +; en 0, al riel −.</p><table class="pb-tv op-' + gt.t + '"><thead><tr><th scope="col">A</th>' + (dos ? '<th scope="col">B</th>' : '') + '<th scope="col">F</th></tr></thead><tbody>' + L.map(function (r) { var on = r[0] === gt.A && (!dos || r[1] === gt.B); return '<tr' + (on ? ' class="on" aria-current="true"' : '') + '>' + r.map(function (v) { return '<td>' + v + '</td>'; }).join('') + '<td><b>' + c.f(r[0], r[1]) + '</b></td></tr>'; }).join('') + '</tbody></table><p aria-live="polite">Ahora la salida vale <b>' + s + '</b>' + (gt.v === 'solo' ? ': el pin ' + c.p[c.p.length - 1] + ' queda en nivel ' + (s ? 'alto' : 'bajo') + (s ? ' y da corriente al LED.' : '.') : ': el LED está ' + (s ? 'encendido' : 'apagado') + '.') + '</p>' + (gt.v === 'solo' ? tablaPines() : ''); tex($('#pb-gt'));
+    $$('[data-v4]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v4 === gt.v); }); var bc = $('[data-pb="chip"]'); bc.setAttribute('aria-pressed', !!gt.ab); bc.textContent = gt.ab ? 'Cerrar el integrado' : 'Ver el integrado por dentro';
   }
 
   /* ================= pestañas y controles ================= */
   var tab = 't1', comp = 'led', mod = null;
   function pinta(ini) {
-    var V0 = { t1: [-0.45, 0.75, 1], t2: [-0.5, 0.3, 1], t3: [-0.25, 0.8, 1], t4: [-0.2, 0.85, 1] }[tab];
-    if (T) { mod = tab === 't1' ? mTablero() : tab === 't2' ? mComp(comp) : tab === 't3' ? mCircuito() : mGate(); if (tab !== 't3') { abre(mod, 1); var e1 = medida(mod); abre(mod, 0); mod.enc = [medida(mod), tab === 't4' ? medida(mod) : e1]; } vis.usa(mod, ini ? V0 : null); abre(mod, 0); if (tab === 't3') { mod.pasos(est.paso, false); mod.pon(); } if (tab === 't4' && gt.ab) abre(mod, gt.ab); }
+    var V0 = { t1: [-0.45, 0.75, 1], t2: [-0.5, 0.3, 1], t3: [-0.25, 0.8, 1], t4: gt.v === 'solo' ? [-0.2, 1.2, 1] : [-0.2, 0.85, 1] }[tab];
+    if (T) { mod = tab === 't1' ? mTablero() : tab === 't2' ? mComp(comp) : tab === 't3' ? mCircuito() : gt.v === 'solo' ? mSolo() : mGate(); if (tab !== 't3') { abre(mod, 1); var e1 = medida(mod); abre(mod, 0); mod.enc = [medida(mod), tab === 't4' && !mod.solo ? medida(mod) : e1]; } vis.usa(mod, ini ? V0 : null); abre(mod, 0); if (tab === 't3') { mod.pasos(est.paso, false); mod.pon(); } if (tab === 't4' && gt.ab) abre(mod, gt.ab); }
     if (tab === 't1') { $('#pb-sep').value = 0; } if (tab === 't2') { $('#pb-sep2').value = 0; $('[data-pb="anda"]').setAttribute('aria-pressed', 'false'); compTexto(); } if (tab === 't3') texto(); if (tab === 't4') gTexto();
   }
   function compTexto() { var c = COMP[comp]; $$('[data-comp]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.comp === comp); }); $('#pb-comp').innerHTML = '<p>' + c.d + '</p><dl class="pb-dl">' + c.p.map(function (p) { return '<div><dt>' + p[0] + '</dt><dd>' + p[1] + '</dd></div>'; }).join('') + '</dl>'; }
@@ -192,6 +289,7 @@
   raiz.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return; var a = b.dataset.pb;
     if (b.dataset.comp) { comp = b.dataset.comp; pinta(true); }
+    else if (b.dataset.v4) { if (gt.v === b.dataset.v4) return; gt.v = b.dataset.v4; gt.ab = gt.v === 'solo' ? 1 : 0; pinta(true); }
     else if (b.dataset.gt) { gt.t = b.dataset.gt; pinta(false); } else if (b.dataset.ge) { gt[b.dataset.ge] ^= 1; pinta(false); }
     else if (a === 'abre') separa(1, $('#pb-sep')); else if (a === 'une') separa(0, $('#pb-sep')); else if (a === 'abre2') separa(1, $('#pb-sep2')); else if (a === 'une2') separa(0, $('#pb-sep2'));
     else if (a === 'anda' && mod) { mod.anda = !mod.anda; b.setAttribute('aria-pressed', mod.anda); if (!mod.anda) mod.para(); vis.pide(); }
