@@ -3,7 +3,7 @@
    o con deslizadores, y ve en tiempo real el método de Graphics con sus argumentos dentro de paintComponent.
    Coordenadas como en Java: origen (0, 0) arriba a la izquierda, x crece a la derecha y y crece hacia abajo.
    Uso: SwingMovil.crear(contenedor, { ancho: 300, alto: 300 }). Sin dependencias; si existe window.CIB usa su resaltado Java.
-   G61 (2026-12-27): en PC (992 px o más), tres columnas: catálogo, JPanel con esquina ◢ para cambiar ancho y alto (escala 1:1) y
+   G64 (2026-12-27): en PC (992 px o más), tres columnas: catálogo, JPanel con esquina ◢ para cambiar ancho y alto (escala 1:1) y
    pestañas Métodos y Retos, y a la derecha argumentos y código; en celular, tipo app con barra superior y hoja inferior con pestañas. */
 (function () {
   'use strict';
@@ -512,7 +512,7 @@
     e.pide();
   }
   /* interruptor 2D | 3D (el mismo de Filosofía, css/3d.css).
-     G60 (2026-12-27): por petición del autor esta página ya no ofrece la vista 3D: no se dibuja el interruptor
+     G63 (2026-12-27): por petición del autor esta página ya no ofrece la vista 3D: no se dibuja el interruptor
      y la página ya no carga js/3d/motor3d.js (sin M3D, hay3d() es falso). El código 3D se conserva por si se vuelve a pedir. */
   function modoBotones(et, cls) {
     if (!hay3d()) return '';
@@ -527,7 +527,7 @@
     var W = op.ancho || 300, H = op.alto || 300, figs = [], tema = 'oscuro', sel = -1, completo = false, guias = true, cuenta = 0;
     host.classList.add('sw');
     host.innerHTML =
-      /* G61: una sola estructura para dos diseños. PC (992 px o más): catálogo | JPanel con esquina ◢ y pestañas Métodos y Retos |
+      /* G64: una sola estructura para dos diseños. PC (992 px o más): catálogo | JPanel con esquina ◢ y pestañas Métodos y Retos |
          argumentos y código. Celular (y celular acostado): barra con la figura y «Colocar», JPanel a todo el ancho y hoja inferior
          con Editar, Código, Métodos y Retos. Las clases sw--pc y sw--app las pone medir(); la hoja usa display:contents en PC. */
       '<div class="sw-elegir"><h3 class="sw-tit sw-solo-pc">Figuras</h3><label class="sw-elegir__l" for="' + host.id + '-fig">Figura de Java Swing</label>' +
@@ -586,7 +586,7 @@
     var $ = function (s) { return host.querySelector(s); };
     var lienzo = $('.sw-lienzo'), codeEl = $('.sw-ide code'), pre = $('.sw-ide__pre');
     var vista3d = false, esc3 = null, c3 = $('.sw-3d'), nota3 = $('.sw-nota3d');   /* vista 3D del panel: el visor se crea al pedirla */
-    /* G61: pestaña en celular (tabM) y en PC (tabP), tamaño elegido con la esquina ◢ (tam) y última figura de la lista */
+    /* G64: pestaña en celular (tabM) y en PC (tabP), tamaño elegido con la esquina ◢ (tam) y última figura de la lista */
     var tabM = 'edit', tabP = 'met', tam = null, ultFig = 'ovalo', pcMq = window.matchMedia ? window.matchMedia('(min-width: 992px)') : null;
 
     function fondo() { return fondoSvg(W, H); }
@@ -642,7 +642,7 @@
       codeEl.innerHTML = p.lineas.map(function (l, i) {
         var n = i + 1, act = on && n >= on[0] && n <= on[1];
         return '<span class="ln' + (act ? ' ln--on' : '') + '" data-l="' + n + '"' + (act ? ' style="--m:' + rgb(figs[sel].color) + '"' : '') + '>' + (resaltar(l) || ' ') + '</span>';
-      }).join('');   /* G61: sin \n entre líneas: dentro de <pre> cada salto entre bloques agregaba una línea vacía */
+      }).join('');   /* G64: sin \n entre líneas: dentro de <pre> cada salto entre bloques agregaba una línea vacía */
       $('.sw-ide__pos').textContent = on ? 'Líneas ' + on[0] + '–' + on[1] + ' · figura ' + (sel + 1) : p.lineas.length + ' líneas';
       codeEl._texto = p.texto;
       var x = codeEl.querySelector('.ln--on');
@@ -697,7 +697,7 @@
       if (on) ls.value = 'libre'; else if (ls.value === 'libre') ls.value = ultFig;
       sel = -1; todo();
     }
-    /* G61: botón del catálogo (PC): coloca la figura o entra y sale del modo libre */
+    /* G64: botón del catálogo (PC): coloca la figura o entra y sale del modo libre */
     function poner(k) {
       if (k === 'libre') { modoLibre(!libre); return; }
       ultFig = k; $('.sw-sel').value = k; if (libre) modoLibre(false); agregar(k);
@@ -870,7 +870,7 @@
       host.querySelectorAll('.sw-tab').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === t ? 'true' : 'false'); });
     }
     /* El panel mide lo que mide en tu pantalla. Celular: en vertical es un poco más alto que ancho; en horizontal usa el alto disponible.
-       PC (G61): escala 1:1 con el tamaño elegido con la esquina ◢ (480 de ancho al empezar), sin pasar del ancho de su columna. */
+       PC (G64): escala 1:1 con el tamaño elegido con la esquina ◢ (480 de ancho al empezar), sin pasar del ancho de su columna. */
     var wrap = $('.sw-lienzo-wrap'), red = $('.sw-redim'), col = $('.sw-lienzo-col');
     function medir() {
       var pc = esPC(), antes = host.classList.contains('sw--pc');
@@ -999,7 +999,7 @@
      a pantalla completa con un paso por figura: Anterior y Siguiente, puntos para saltar, deslizar con el dedo y flechas
      del teclado. En PC y tableta son tarjetas plegables en dos columnas (tres desde 1200 px), con «Abrir todas».
      Cada figura trae sus métodos, qué es cada argumento y un ejemplo dibujado con las mismas funciones del laboratorio. */
-  var MOVIL = '(max-width: 991.98px), (orientation: landscape) and (max-height: 520px)';   /* G61: el mismo corte que la vista tipo app */
+  var MOVIL = '(max-width: 991.98px), (orientation: landscape) and (max-height: 520px)';   /* G64: el mismo corte que la vista tipo app */
   var REF_W = 300, REF_H = 300;
   /* valores de ejemplo: caben con sus etiquetas dentro del panel de 300 × 300, por eso el rectángulo, el óvalo y el arco
      son algo más angostos que al colocarlos en el laboratorio (el óvalo, con ancho distinto del alto); el trazo libre,
@@ -1084,7 +1084,7 @@
       if (!M) return;
       paso = lim(i, 0, K.length - 1); vistos[paso] = 1;
       var k = K[paso], d = FIG[k], ult = paso === K.length - 1, tenia = document.activeElement === ant;
-      cuerpo.setAttribute('aria-labelledby', 'sw-refm-tit');   /* G61: solo cuando ya existe su título */
+      cuerpo.setAttribute('aria-labelledby', 'sw-refm-tit');   /* G64: solo cuando ya existe su título */
       cuerpo.innerHTML = '<h3 class="sw-refm__tit" id="sw-refm-tit"><i class="bi ' + d.icono + '" aria-hidden="true"></i> ' + d.nombre + '</h3>' + cuerpoRef(k, paso);
       if (refModo === '3d') ponModoEj(cuerpo.querySelector('.sw-ref__ej'), '3d');
       cuerpo.classList.remove('sw-refm__paso--der', 'sw-refm__paso--izq');
@@ -1162,7 +1162,7 @@
     var h = document.getElementById('sw-lab'); if (!h || h.dataset.swListo) return;
     var lab = crear(h, { ancho: 300, alto: 300 });
     lab.agregar('ovalo');
-    /* G61: la referencia de métodos y los retos (en #sw-extra de la página) se mueven a sus pestañas antes de armar la referencia */
+    /* G64: la referencia de métodos y los retos (en #sw-extra de la página) se mueven a sus pestañas antes de armar la referencia */
     var ex = document.getElementById('sw-extra');
     if (ex) {
       [['sw-extra-met', '.sw-met'], ['sw-extra-retos', '.sw-retos']].forEach(function (p) { var de = document.getElementById(p[0]), a = h.querySelector(p[1]); while (de && a && de.firstChild) a.appendChild(de.firstChild); });

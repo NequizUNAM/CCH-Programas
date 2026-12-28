@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-27",
+ "actualizado": "2026-12-28",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -66,16 +66,17 @@
    }
   },
   "tareas": {
-   "total": 77,
+   "total": 80,
    "en-progreso": 4,
-   "hecho": 64,
-   "pendiente": 9
+   "hecho": 66,
+   "pendiente": 10
   },
   "verificaciones": {
-   "total": 148,
+   "total": 149,
    "en-progreso": 1,
    "hecho": 142,
-   "pendiente": 5
+   "pendiente": 5,
+   "revisar": 1
   },
   "infografias": {
    "total": 199,
@@ -92,7 +93,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 116
+  "bitacora": 120
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -464,7 +465,7 @@
     "js/3d/c3d-circuitos.js",
     "css/c3d.css"
    ],
-   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131. Cibernética I terminada con G29 (2026-12-24): 25 páginas y 62 figuras con 3D (three.js r188, js/3d/c3d.js); sus 11 páginas sin figuras quedan en n/a. Total del sitio: 101 de 790 figuras con 3D. Estadística I, anexo A.2 (G30, 2026-12-24): sus 9 figuras tienen 3D (three.js, js/3d/c3d-est.js). Estadística I terminada con G40 (2026-12-25). Cibernética II terminada con G41 (2026-12-25): 22 figuras en 18 temáticas. G60 (2026-12-27): Estadística I y II quedan fuera (solo 2D, fig3d n/a). G62: Cibernética I pendiente de rehacer su 3D con volumen (tipo cubo).",
+   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131. Cibernética I terminada con G29 (2026-12-24): 25 páginas y 62 figuras con 3D (three.js r188, js/3d/c3d.js); sus 11 páginas sin figuras quedan en n/a. Total del sitio: 101 de 790 figuras con 3D. Estadística I, anexo A.2 (G30, 2026-12-24): sus 9 figuras tienen 3D (three.js, js/3d/c3d-est.js). Estadística I terminada con G40 (2026-12-25). Cibernética II terminada con G41 (2026-12-25): 22 figuras en 18 temáticas. G63 (2026-12-27): Estadística I y II quedan fuera (solo 2D, fig3d n/a). G65: Cibernética I pendiente de rehacer su 3D con volumen (tipo cubo).",
    "avance": {
     "fecha": "2026-12-24",
     "total": {
@@ -837,7 +838,7 @@
     "css/c3d.css",
     "materias/est1/"
    ],
-   "notas": "Petición del autor (2026-12-25): «en Estadística I, los diagramas y demás elementos gráficos deben permitir alternar entre 2D y 3D. Los diseños 3D se hacen con la librería Three.js, desde cero, para que se pueda interactuar con ellos». Hecho; ver verificación 134. Revertido por G60 (2026-12-27): por petición del autor, Estadística I ya no lleva 3D."
+   "notas": "Petición del autor (2026-12-25): «en Estadística I, los diagramas y demás elementos gráficos deben permitir alternar entre 2D y 3D. Los diseños 3D se hacen con la librería Three.js, desde cero, para que se pueda interactuar con ellos». Hecho; ver verificación 134. Revertido por G63 (2026-12-27): por petición del autor, Estadística I ya no lleva 3D."
   },
   {
    "id": "G41",
@@ -1022,6 +1023,51 @@
   {
    "id": "G55",
    "grupo": "construccion",
+   "titulo": "Datasheets como hoja del fabricante y 3D realista en Cibernética I",
+   "estado": "hecho",
+   "fecha": "2026-12-27",
+   "archivos": [
+    "js/3d/realista.js",
+    "js/3d/c3d.js",
+    "js/3d/c3d-cib1.js",
+    "js/3d/despiece.js",
+    "js/labs/cib1-u2.js",
+    "js/labs/protoboard.js",
+    "js/labs/cib1-anexo-componentes.js",
+    "tools/cib/cib1_u2.php",
+    "tools/cib/protoboard.php"
+   ],
+   "notas": "Petición de Nekiz (2026-12-27): «Así quiero que se vean los datasheet en cibernética 1. Crearlos en 4d» (se tomó como 3D), «ve si puedes implementar así todos los diseños 3d de cibernética 1, fondo blanco todo pero más realista», «Para la protoboard este me gustó, tómalo de base así como el código» y «Realízalos hiper realistas». Hecho: modal Datasheets de 2.6, 2.8 y 2.12 rehecho como hoja del fabricante (encapsulado horizontal, pines 14 a 8 arriba y 1 a 7 abajo, nombre de cada pin, compuertas y cableado dentro) para los 6 CI (74LS00, 02, 04, 08, 32 y 86); en 3D el cuerpo es un DIP-14 real (resina, muesca, patas estañadas) a la escala del dibujo. Nuevo js/3d/realista.js (luz de estudio, ACES, sombras suaves, materiales con nombre y piezas: DIP, resistencia, LED, cable puente, serigrafía) que c3d.js pide con three.js solo en Cibernética I. Se aplica al motor C3D de las 36 páginas, al visor de despiece (protoboard, PC por dentro, interior del CI) y al anexo A.3. Protoboard del anexo A.1 rehecha con la referencia de Nekiz como base (serigrafía impresa, orificios hundidos, tiras de bronce fosforado, rayos X, resistencias de perfil real, LED de resina con reborde y luz propia, cables con puntas metálicas, CI con su rótulo); no se copió su código (three r128 global, Tailwind y CDN), se reescribió para three 0.188 local. Rama cib1-3d-realista."
+  },
+  {
+   "id": "G56",
+   "grupo": "contenido",
+   "titulo": "Decisiones de Nekiz sobre los datasheets 3D",
+   "estado": "pendiente",
+   "fecha": "2026-12-27",
+   "archivos": [
+    "js/labs/cib1-u2.js"
+   ],
+   "notas": "1) Resuelto (2026-12-28, Nekiz: «Agrégalos como anexo donde está el protoboard»): el 74LS74 va en la nueva sección «Datasheets de circuitos integrados» del anexo A.1, junto a la protoboard, marcado fuera del Programa 2024 (G57). 2) Confirmar que «4d» era 3D. 3) Revisar en su navegador el aspecto realista antes de unir a main: la prueba se hizo con un render sin pantalla (WebGL 1 y three 0.154), no con el navegador. 4) Resuelto (2026-12-28, Nekiz: «Deja los 7»): la sección del anexo A.1 conserva los 7 CI."
+  },
+  {
+   "id": "G57",
+   "grupo": "construccion",
+   "titulo": "Sección «Datasheets de circuitos integrados» en el anexo A.1 con el 74LS74",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "archivos": [
+    "js/labs/datasheets.js",
+    "js/labs/cib1-u2.js",
+    "js/3d/c3d.js",
+    "tools/cib/protoboard.php",
+    "materias/cib1/anexo-01-circuitos-electricos.html"
+   ],
+   "notas": "Petición de Nekiz (2026-12-28): «Agrégalos como anexo donde está el protoboard». El código de los datasheets salió de cib1-u2.js a js/labs/datasheets.js (cib1-u2.js lo pide solo en las páginas con el modal; el anexo A.1 lo carga directo). Nuevo SN74LS74A: dos flip-flops D con PRE′ y CLR′ activos en 0 y disparo por flanco de subida, simulados con su tabla de funciones; color índigo (#3730A3) para el flip-flop, que no tenía color común. <svg data-c3d-modo=\"2d\"> abre en 2D con el interruptor aunque el anexo sea 3D por naturaleza. tools/cib/protoboard.php genera la sección (probado: idempotente)."
+  },
+  {
+   "id": "G58",
+   "grupo": "construccion",
    "titulo": "Cib I A.1: secciones 6 «El LED y cómo conectarlo» y 7 «Circuitos en serie y en paralelo» solo en 3D, con la simulación funcionando",
    "estado": "hecho",
    "fecha": "2026-12-27",
@@ -1030,10 +1076,10 @@
     "js/labs/cib1-anexo-circuitos.js",
     "js/3d/c3d-circuitos.js"
    ],
-   "notas": "Petición del autor (2026-12-27): «en la pagina anexo-01-circuitos-electricos.html la seccion El LED y cómo conectarlo no se reproduce bien quita el 2d y cualquier otro conflicto para que se reproducza correctamente el 3d y la simulaicon del led» y «lo mismo sucede con el circuito Circuitos en serie y en paralelo». Causa: el SVG que redibuja el laboratorio en cada cambio se extruía con el modelo genérico de c3d.js; la corriente (animación CSS de .flow) quedaba como guiones fijos, el brillo del LED como disco plano y el modelo se rehacía entero en cada control. Hecho (2026-12-27, verificación 142): los dos circuitos son ahora lienzos (#led-3d y #sp-3d) con escena propia en js/3d/c3d-circuitos.js; el laboratorio ya no arma SVG y solo deja su estado (__c3dLed y __c3dSP). LED: pila, resistencia con las franjas de su valor E12, LED de 5 mm de epoxi que brilla con su color, interruptor de cuchilla que se levanta al abrir, puente rojo al quitar la resistencia, LED negro con «¡LED quemado!» y destello, y resaltado azul del paso elegido. Serie y paralelo: resistencias con las franjas de cada valor, focos que brillan según su potencia, cruz roja en la que se funde y corriente que avanza más rápido donde hay más (15 px por ciclo de flowDur, como el SVG anterior). Si no hay WebGL, el lienzo lo dice. tools/cib/anexo_circuitos.php ya no reproduce esta página ni su laboratorio (tampoco el protoboard de G51): no correrlo."
+   "notas": "Petición del autor (2026-12-27): «en la pagina anexo-01-circuitos-electricos.html la seccion El LED y cómo conectarlo no se reproduce bien quita el 2d y cualquier otro conflicto para que se reproducza correctamente el 3d y la simulaicon del led» y «lo mismo sucede con el circuito Circuitos en serie y en paralelo». Causa: el SVG que redibuja el laboratorio en cada cambio se extruía con el modelo genérico de c3d.js; la corriente (animación CSS de .flow) quedaba como guiones fijos, el brillo del LED como disco plano y el modelo se rehacía entero en cada control. Hecho (2026-12-27, verificación 143): los dos circuitos son ahora lienzos (#led-3d y #sp-3d) con escena propia en js/3d/c3d-circuitos.js; el laboratorio ya no arma SVG y solo deja su estado (__c3dLed y __c3dSP). LED: pila, resistencia con las franjas de su valor E12, LED de 5 mm de epoxi que brilla con su color, interruptor de cuchilla que se levanta al abrir, puente rojo al quitar la resistencia, LED negro con «¡LED quemado!» y destello, y resaltado azul del paso elegido. Serie y paralelo: resistencias con las franjas de cada valor, focos que brillan según su potencia, cruz roja en la que se funde y corriente que avanza más rápido donde hay más (15 px por ciclo de flowDur, como el SVG anterior). Si no hay WebGL, el lienzo lo dice. tools/cib/anexo_circuitos.php ya no reproduce esta página ni su laboratorio (tampoco el protoboard de G51): no correrlo."
   },
   {
-   "id": "G56",
+   "id": "G59",
    "grupo": "construccion",
    "titulo": "Cib I A.1, «Laboratorio de protoboard en 3D»: circuito integrado por separado con sus conexiones internas (compuertas, tierra y alimentación)",
    "estado": "hecho",
@@ -1046,7 +1092,7 @@
    "notas": "Petición del autor (2026-12-27): «en la seccion Laboratorio de protoboard en 3D coloca por separado el circuito integrado para que se puedan ver sus conecciones internas asi como tierra corriente etc.» Hecho (2026-12-27): en la pestaña «4. AND, OR y NOT», interruptor «En la protoboard / Integrado por separado». La vista por separado es un DIP-14 ampliado (no a escala) por dentro: las 4 compuertas AND u OR (74LS08, 74LS32) o los 6 inversores (74LS04) en volumen, unidos a sus pines con pistas; riel VCC rojo que entra por el pin 14 (+5 V) y baja a cada compuerta, y riel GND azul que sale por el pin 7; la compuerta 1 recibe A y B con pistas verdes (1) o grises (0) y las demás quedan sin conectar; puntos de corriente de 14 a 7 y, si F = 1, del pin de salida hacia el LED; rótulos planos con número, señal y valor en cada pin; la tapa se levanta y se desvanece con «Ver el integrado por dentro». En el panel: tabla de pines en vista superior (1 a 7 y 14 a 8) y leyenda de colores con los niveles de la hoja de datos (V_IH ≥ 2 V, V_IL ≤ 0.8 V). Pines tomados de las hojas de datos de Texas Instruments, los mismos del modal de datasheets de la 2.8."
   },
   {
-   "id": "G57",
+   "id": "G60",
    "grupo": "construccion",
    "titulo": "Cib I A.3 «Componentes de la computadora»: componentes más realistas y con más detalle",
    "estado": "hecho",
@@ -1058,7 +1104,7 @@
    "notas": "Petición del autor (2026-12-27): «la pagina anexo-03-componentes-de-la-computadora.html mejora los componentes coloca algunos elementos mas a detalle de cada componente que se vea mas realista». Hecho (2026-12-27): los 15 modelos de «Componentes por dentro» se rehicieron con más detalle y las mismas capas. Texturas dibujadas (pistas, vías y serigrafía; marcas láser de chips sin números de parte inventados; rejillas; etiquetas genéricas), bordes redondeados y entorno de reflejos para los metales (opcional en despiece.js, solo en A.3). Detalles reales: gabinete con frente de malla, botón y USB, salida trasera con 7 ranuras de expansión, ventiladores (2 al frente y 1 atrás), bandeja con pasacables y separadores, cubierta de la fuente y vidrio con borde; tarjeta madre ATX con zócalo LGA (marco y palanca), VRM (bobinas, capacitores y disipadores en L), 4 DIMM con seguros, PCI Express x16 reforzada, x1 y x16, M.2 con disipador, ATX de 24 pines, EPS de 8, SATA, CR2032, puertos traseros, audio y conectores del panel; procesador con ~1000 contactos, capacitores al centro, sustrato con muescas y triángulo del pin 1, chip con núcleos y caché, tapa con meseta; pasta con superficie irregular; disipador con 4 tubos, 34 aletas, cubierta y ventilador de aspas curvas con clips; DDR4 con muesca descentrada y muescas laterales, 8 chips, SPD y disipadores con perfil; tarjeta de video con PCI Express x16 (muesca tras el pin 11), soporte con 3 DisplayPort y 1 HDMI, 8 pines, 8 chips de memoria, VRM, 4 tubos y 63 aletas, cubierta con 2 ventiladores; fuente con rejilla de panal, toma IEC, interruptor, cables, etiqueta de alto voltaje, placa de fenólico, transformadores con cinta, capacitor principal, toroide y disipadores; disco duro con placa inferior y conectores SATA, base con paredes, motor, imán de la bobina, rampa, 2 platos espejo con abrazadera, brazo con suspensión, cabezas, bobina y cable flexible, tapa con etiqueta y tornillos; SSD SATA con conectores de 7 y 15 pines, controlador, caché y 4 chips flash; NVMe M.2 2280 con llave M (29 + 5 contactos por cara) y media luna para el tornillo; ventilador con marco de 4 orificios, brazos, estator con bobinas y aspas torcidas con imán; cable SATA con conector en L, seguro metálico y 7 conductores; pantalla con bisagras, guía de luz, hojas difusoras, LED, subpíxeles RGB, películas del controlador y cámara; batería con celdas tipo bolsa, pestañas, circuito de protección y etiqueta de advertencias. El gabinete abre de frente (girado media vuelta)."
   },
   {
-   "id": "G58",
+   "id": "G61",
    "grupo": "diseno",
    "titulo": "Cib I 1.2 «Obra de autores y autoras de la cibernética»: rediseño más realista",
    "estado": "hecho",
@@ -1070,7 +1116,7 @@
    "notas": "Petición del autor (2026-12-27): «No me gusto el diseño de la pagina 1-02-obra-de-autores-y-autoras-de-la-cibernetica.html puedes mejorarlo que sea mas realista». Hecho (2026-12-27): Cib I 1.2 con aspecto de archivo histórico, sin retratos inventados. Línea de tiempo: 8 fotos colgadas con chinche (la elegida sube y toma el color de la persona) y un corte de 93 años entre 1843 y 1936 (calculado con los años de P). Ficha: expediente de papel rayado con margen, número de expediente, sello rojo del año, lámina con la ilustración simplificada de una obra documentada y su pie, y datos de catálogo (vida, país, año clave, aporte y concepto clave); los pasos «Construir ficha» se conservan. Ilustraciones: ruedas de cifras del almacén de la Máquina Analítica; las 6 primeras operaciones reales de la tabla de la Nota G (× V2×V3, − V4−V1, + V5+V1, ÷ V5÷V4, ÷ V11÷V2, − V13−V11); cinta y cabezal de la máquina de Turing; contactos de relevador en serie (Shannon, 1937); portada de «Behavior, Purpose and Teleology», Philosophy of Science 10(1), 1943; paneles de la ENIAC con perillas y cables; informe «Coding for A.R.C.» (1947); libro Cybernetics (1948). Estilos con clases propias (.ltiempo--arch, .pp-arch) para no alterar la línea de tiempo de Cib I 3.7. Se mantienen ids, datos, fuentes, localStorage y la red de relaciones."
   },
   {
-   "id": "G59",
+   "id": "G62",
    "grupo": "construccion",
    "titulo": "Est I 1.2 «Representación tabular»: PDF de la hoja de datos cuadriculado, con columna numerada desde 1, letra de 10 y en una sola hoja vertical",
    "estado": "hecho",
@@ -1082,7 +1128,7 @@
    "notas": "Petición del autor (2026-12-27): «en la pagina u1-02-representacion-tabular.html para la hoja de datos cuadricula el PDF y enumera siempre una primer columna desde el 1 y consecutivo para tener contabilizado los datos reduce el texto a un tamaño 10 para que se puede imprimir en una sola hoja vertical haz pruebas hasta que se ajuste en una sola hoja todos los datos». Hecho (2026-12-27): el «PDF de toda la hoja» de Est I 1.2 sale en una sola hoja carta vertical (612 × 792 pt), con cuadrícula, todo el texto a 10 pt y una primera columna «No.» numerada del 1 al 60 (el máximo de datos, Calf.). Cada columna mide lo que su texto más ancho con las métricas reales de Helvetica y Helvetica-Bold, y el sobrante se reparte (sobran 59.6 pt); filas de 11.75 pt, bloques sombreados de 5 en 5 para contar, encabezado gris con nombre y número de datos de cada variable, celdas sin dato vacías. Antes era horizontal, de 2 páginas (40 filas por página), sin cuadrícula ni numeración, con letra de 8 y 9. El PDF de una sola variable no cambia. Versión del script actualizada en la página (?v=93180db2)."
   },
   {
-   "id": "G60",
+   "id": "G63",
    "grupo": "construccion",
    "titulo": "Quitar el 3D en Estadística I y II (y en el anexo «Swing en tu celular» de Cib II)",
    "estado": "hecho",
@@ -1097,7 +1143,7 @@
    "notas": "Peticiones del autor (2026-12-27): «quita el 3D en toda estadistica 2 y estadistca 1 unicamente en esas dos materias» y «para la pagina anexo-01-swing-en-tu-celular.html#figuras quita tambien el 3d». Hecho: 15 páginas de Estadística (13 de Est I y 2 de Est II) ya no cargan css/c3d.css ni js/3d/c3d.js, c3d-est.js, c3d-est1.js y c3d-est1-t03.js; se quitaron data-c3d-raiz y data-c3d=\"si\". Los módulos siguen en js/3d/ sin usarse. Swing: sin interruptor 2D | 3D (modoBotones devuelve vacío sin M3D) y sin js/3d/motor3d.js; service worker a swing-v10. Probado: 33 páginas de Estadística a 390 y 1280 px y Swing a 390 y 1280 px, 0 errores de JS; los avisos son los falsos positivos ya conocidos (contraste en transición o desactivado, emoji, chips de Est I 3.2 medidos a media animación, ARIA de Swing)."
   },
   {
-   "id": "G61",
+   "id": "G64",
    "grupo": "diseno",
    "titulo": "Cib II A.1 «Swing en tu celular», vista Figuras: refactorizar con dos vistas, celular y PC a pantalla completa",
    "estado": "hecho",
@@ -1111,7 +1157,7 @@
    "notas": "Petición del autor (2026-12-27): «Refactoriza anexo-01-swing-en-tu-celular.html#figuras y ajusta para que también se pueda ocupar desde la computadora; serán dos vistas, una para celular y otra para PC, ocupando toda la pantalla, mejor distribuido todo; proponme un diseño para ambos». Se presentó la propuesta; espera la elección del autor. Diseño elegido por el autor (2026-12-27). PC: tres columnas a pantalla completa: izquierda, catálogo de figuras y modo libre con «Colocar»; centro, JPanel grande con esquina ◢ que se arrastra para cambiar ancho y alto (en lugar de girar el celular) y, bajo el lienzo, pestañas Métodos y Retos; derecha, argumentos (deslizadores y colores) arriba y código Java abajo. Celular: tipo app a pantalla completa: barra superior con la figura y «+ Colocar», JPanel a todo el ancho y hoja inferior deslizable con pestañas Editar, Código y Métodos; girar el celular sigue cambiando ancho y alto. Hecho (2026-12-27) con los diseños elegidos. PC (992 px o más): desde 1200 px tres columnas: catálogo de figuras con su método y Modo libre (fijo al desplazarse) | JPanel a escala 1:1 con esquina ◢ que se arrastra (o se mueve con las flechas: 10 px, con Mayús 1 px) para cambiar getWidth() y getHeight(), con pestañas Métodos y Retos debajo | argumentos (llamada, contorno o relleno, deslizadores, colores) y código Java fijo al desplazarse; de 992 a 1199 px el catálogo pasa a una fila arriba. Celular (y tableta de menos de 992 px): tipo app, barra con la figura y «+ Colocar», JPanel a todo el ancho y hoja inferior fija con asa (42 % o 85 % de la pantalla) y pestañas Editar, Código, Métodos y Retos; al colocar una figura se abre Editar; celular acostado: panel a la izquierda y la hoja a la derecha. Las secciones 4 (Métodos) y 5 (Retos) pasan a las pestañas del laboratorio (mismo contenido). El JPanel ya no va en marco de celular en PC. Service worker a swing-v11. Correcciones: el código del IDE tenía doble espacio entre líneas (salto entre bloques dentro de <pre>); aria-labelledby del modal de métodos solo cuando ya existe su título; al soltar la esquina ◢ se aplica la última posición."
   },
   {
-   "id": "G62",
+   "id": "G65",
    "grupo": "diseno",
    "titulo": "Cibernética I: refactorizar y mejorar los elementos 3D con diseño tipo cubo (volumen), no plano",
    "estado": "pendiente",
@@ -1124,7 +1170,7 @@
    "notas": "Petición del autor (2026-12-27): «deja como pendiente cibernética 1 para elementos 3d; quiero un diseño tipo cubo, no plano en el 3D; se refactoriza y se mejora»."
   },
   {
-   "id": "G63",
+   "id": "G66",
    "grupo": "construccion",
    "titulo": "Contraseña de prueba del candado (MD5)",
    "estado": "hecho",
@@ -1136,7 +1182,7 @@
    "notas": "Petición del autor (2026-12-27): «deja una contraseña de prueba cifrada en MD5». En config.js, accesoPrueba guarda solo su huella MD5 (cc66bc63aa72adbc8b22ff56c8d2c99d) y APP.claveValida acepta la principal o cualquiera de prueba; acceso.js la usa. Probado sin sesión: una contraseña incorrecta se rechaza y la de prueba abre el candado; la principal no cambió. Nota: una huella MD5 publicada de un número de 9 cifras se puede adivinar probando todas las combinaciones; el candado es de interfaz, no de seguridad."
   },
   {
-   "id": "G64",
+   "id": "G67",
    "grupo": "diseno",
    "titulo": "Cib I 2.1: fondo claro u oscuro para los focos binarios",
    "estado": "hecho",
@@ -7101,7 +7147,7 @@
       "pequenas": 21,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7161,7 +7207,7 @@
       "pequenas": 1,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7226,7 +7272,7 @@
       "pequenas": 1,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7281,7 +7327,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7336,7 +7382,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7401,7 +7447,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7476,7 +7522,7 @@
       "pequenas": 3,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7531,7 +7577,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7596,7 +7642,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7656,7 +7702,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7711,7 +7757,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     }
    ],
@@ -7813,7 +7859,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7854,7 +7900,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7890,7 +7936,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7926,7 +7972,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -7962,7 +8008,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     }
    ]
@@ -8069,7 +8115,7 @@
       "pequenas": 6,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8131,7 +8177,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8191,7 +8237,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8241,7 +8287,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8296,7 +8342,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8356,7 +8402,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8406,7 +8452,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8456,7 +8502,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8506,7 +8552,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     }
    ],
@@ -8553,7 +8599,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8593,7 +8639,7 @@
       "pequenas": 5,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8629,7 +8675,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8665,7 +8711,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8701,7 +8747,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     },
     {
@@ -8737,7 +8783,7 @@
       "pequenas": 0,
       "con3d": 0,
       "revisado": "2026-12-27",
-      "nota": "G60 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
+      "nota": "G63 (2026-12-27): por petición del autor, Estadística I y II no llevan 3D; sus figuras quedan solo en 2D."
      }
     }
    ]
@@ -10445,7 +10491,7 @@
       },
       {
        "fecha": "2026-12-27",
-       "descripcion": "G55: secciones 6 (LED) y 7 (serie y paralelo) solo en 3D con escena propia y la simulación completa (corriente animada, brillo, interruptor, LED quemado, foco fundido). Probado a 390, 768 y 1280 px (verificación 142).",
+       "descripcion": "G58: secciones 6 (LED) y 7 (serie y paralelo) solo en 3D con escena propia y la simulación completa (corriente animada, brillo, interruptor, LED quemado, foco fundido). Probado a 390, 768 y 1280 px (verificación 143).",
        "aplicado": false
       }
      ],
@@ -15678,7 +15724,16 @@
    },
    {
     "n": 142,
-    "titulo": "Cib I A.1: LED y serie/paralelo solo en 3D (G55)",
+    "titulo": "Carga después de G55 (rama cib1-3d-realista)",
+    "alcance": "Estadística I, Estadística II y Cibernética II (33 páginas que cargan c3d.js); Cibernética I (36 páginas)",
+    "regla": "Solicitud del autor (2026-12-26) y regla permanente de medir la carga al final de cada trabajo.",
+    "como": "Revisión estática de lo que pide cada página al abrir (no había Chromium en esta sesión): bytes de los archivos que cambian y ruta de carga de realista.js. Render sin pantalla de la protoboard (4 pestañas) y del DIP con headless-gl.",
+    "estado": "revisar",
+    "resultado": "Al abrir, Estadística I, II y Cibernética II solo suman 1.9 KB sin comprimir (c3d.js); no piden realista.js ni three.js. Cibernética I suma lo mismo más 1.3 KB (cib1-u2.js) en 2.6, 2.8 y 2.12. realista.js (19 KB) y three.js solo se piden al elegir 3D, o al abrir los anexos A.1 y A.3 (3D por naturaleza). El entorno de estudio se genera una vez por página, sin texturas descargadas. Falta medir tiempos en Chromium con celular simulado, como en las verificaciones 140 y 141."
+   },
+   {
+    "n": 143,
+    "titulo": "Cib I A.1: LED y serie/paralelo solo en 3D (G58)",
     "alcance": "materias/cib1/anexo-01-circuitos-electricos.html, js/labs/cib1-anexo-circuitos.js, js/3d/c3d-circuitos.js",
     "regla": "Petición del autor (2026-12-27): quitar el 2D y lo que impida que el 3D y la simulación del LED, y del circuito en serie y en paralelo, se reproduzcan bien.",
     "como": "Arnés temporal/cib1led/h.html en Chrome sin pantalla: carga, desplazamiento a la sección y acciones (interruptor, quitar la resistencia, modo paralelo, foco fundido), con estado y capturas a 1280 y 390 px; arnés general temporal/_haud.html a 390, 768 y 1280 px.",
@@ -15691,8 +15746,8 @@
     ]
    },
    {
-    "n": 143,
-    "titulo": "Cib I 2.1: fondo claro u oscuro de los focos (G64)",
+    "n": 144,
+    "titulo": "Cib I 2.1: fondo claro u oscuro de los focos (G67)",
     "alcance": "materias/cib1/u2-01-sistemas-de-numeracion-y-conversiones.html, js/labs/focos-binarios.js, css/focos-binarios.css",
     "regla": "Petición del autor (2026-12-27): poder alternar un fondo claro u oscuro para los focos.",
     "como": "Arnés temporal/g64/h.html en Chrome sin pantalla a 1280 y 390 px: pulsa «Oscuro» y «Al azar», mide botones, colores calculados, desborde y errores; capturas de ambos modos.",
@@ -15701,8 +15756,8 @@
     "resultado": "0 errores de JS y 0 desbordes (1280/1280 y 390/390). Botones Claro 104×44 y Oscuro 120×44 px. Al pulsar «Oscuro» la caja toma la clase fb-oscuro y la elección queda guardada; foco encendido: texto #FFE58A sobre #3A2F0B; apagado: #CBD5E1 sobre #1E293B; binario #8EC5FF y hexadecimal #FFB870 sobre #0B1220. Modo claro sin cambios respecto al anterior."
    },
    {
-    "n": 144,
-    "titulo": "Cib I A.1: integrado por separado en el laboratorio de protoboard (G56)",
+    "n": 145,
+    "titulo": "Cib I A.1: integrado por separado en el laboratorio de protoboard (G59)",
     "alcance": "materias/cib1/anexo-01-circuitos-electricos.html, js/labs/protoboard.js, css/protoboard.css",
     "regla": "Petición del autor (2026-12-27): ver por separado el circuito integrado con sus conexiones internas, tierra y alimentación. Pines de los datasheets (sin inventar).",
     "como": "Arnés temporal/g56/h.html en Chrome sin pantalla: abre ?pb=t4, pulsa «Integrado por separado», cambia de compuerta y de entradas, abre y cierra la tapa y regresa a la protoboard; texto del panel, botones, desborde, errores y capturas a 1280, 768 y 390 px.",
@@ -15715,8 +15770,8 @@
     ]
    },
    {
-    "n": 145,
-    "titulo": "Cib I A.3: componentes por dentro más reales (G57)",
+    "n": 146,
+    "titulo": "Cib I A.3: componentes por dentro más reales (G60)",
     "alcance": "materias/cib1/anexo-03-componentes-de-la-computadora.html, js/labs/pc-interior.js, js/3d/despiece.js",
     "regla": "Petición del autor (2026-12-27): componentes más detallados y realistas, sin inventar: solo piezas que tiene el hardware real.",
     "como": "Arnés temporal/g57/h.html en Chrome sin pantalla: carga cada uno de los 15 modelos (unido y despiezado), cuenta mallas y triángulos, errores y desborde a 1280 y 390 px; mosaicos de capturas (temporal/g57/mos2.html); arnés general temporal/_haud.html a 390 y 1280 px; prueba de regresión del laboratorio de protoboard (usa el mismo visor).",
@@ -15732,8 +15787,8 @@
     ]
    },
    {
-    "n": 146,
-    "titulo": "Cib I 1.2: diseño de archivo más realista (G58)",
+    "n": 147,
+    "titulo": "Cib I 1.2: diseño de archivo más realista (G61)",
     "alcance": "materias/cib1/u1-02-obra-de-autores-y-autoras-de-la-cibernetica.html, js/labs/cib1-u1.js, css/main.css",
     "regla": "Petición del autor (2026-12-27): rediseño más realista de la obra de autores y autoras; sin inventar: solo obras y datos documentados en las fuentes de la página.",
     "como": "Arneses temporal/g58/h.html y h2.html en Chrome sin pantalla a 1280, 768 y 390 px (cambio de persona, Construir ficha, Mostrar todo y las tres pestañas); mosaico de las 8 ilustraciones (temporal/g58/mos.html, extraídas del JS publicado); arnés general temporal/_haud.html a 1280 y 390 px.",
@@ -15748,8 +15803,8 @@
     ]
    },
    {
-    "n": 147,
-    "titulo": "Est I 1.2: hoja de datos en PDF en una sola hoja vertical (G59)",
+    "n": 148,
+    "titulo": "Est I 1.2: hoja de datos en PDF en una sola hoja vertical (G62)",
     "alcance": "materias/est1/u1-02-representacion-tabular.html, js/labs/est1-u1-t02.js",
     "regla": "Petición del autor (2026-12-27): PDF de la hoja de datos con cuadrícula, primera columna numerada desde 1 y consecutiva, letra de 10 y todo en una sola hoja vertical; probar hasta que quepa.",
     "como": "Arnés temporal/g59/h.html en Chrome sin pantalla: genera el PDF con EST12.pdfHoja(), cuenta páginas, tamaños de letra, textos y la numeración, y guarda el archivo; visor propio en canvas (temporal/g59/ver.html) que dibuja los mismos operadores del PDF; arnés general temporal/_haud.html a 1280 y 390 px.",
@@ -15761,8 +15816,8 @@
     ]
    },
    {
-    "n": 148,
-    "titulo": "Cib II A.1 Swing: figuras en tres columnas (PC) y tipo app (celular) (G61)",
+    "n": 149,
+    "titulo": "Cib II A.1 Swing: figuras en tres columnas (PC) y tipo app (celular) (G64)",
     "alcance": "materias/cib2/anexo-01-swing-en-tu-celular.html, js/labs/swing-movil.js, css/anexo-swing.css, materias/cib2/swing-sw.js",
     "regla": "Petición del autor: refactorizar #figuras; eligió «Tres columnas» para PC y «Tipo app con hoja inferior» para celular.",
     "como": "Guion temporal/g61/t.html en Chrome sin pantalla (27 comprobaciones: catálogo, lista sincronizada, modo libre, pestañas en PC y en celular, arrastre y teclado de la esquina ◢, viewBox y escala 1:1, medida y código con el tamaño, límites, posición de ◢, paso de PC a celular y de vuelta, hoja sticky, asa, Colocar, desborde y errores); arnés temporal/g61/h.html a 1280×900, 1024×768, 390×844 y 844×390 con capturas; modal de métodos desde la hoja; vistas Eventos y Componentes; arnés general temporal/_haud.html a 1280 y 390 px.",
@@ -16256,47 +16311,63 @@
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "Peticiones del autor registradas como G55 (LED y serie/paralelo solo en 3D), G56 (integrado del protoboard por separado) y G57 (componentes de la computadora más realistas)."
+   "descripcion": "G55 en la rama cib1-3d-realista (sin unir a main): datasheets como hoja del fabricante con DIP-14 en 3D, estilo realista para todo el 3D de Cibernética I y protoboard del anexo A.1 rehecha. G56 pendiente de decisión. Verificación 142 (revisión estática; falta la medición en Chromium)."
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "Peticiones del autor registradas como G58 (rediseño de Cib I 1.2) y G59 (PDF de la hoja de datos de Est I 1.2 en una hoja)."
+   "descripcion": "Peticiones del autor registradas como G58 (LED y serie/paralelo solo en 3D), G59 (integrado del protoboard por separado) y G60 (componentes de la computadora más realistas)."
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "G55 terminada (verificación 142): LED y serie/paralelo de Cib I A.1 solo en 3D, con la simulación completa. git fetch: HEAD = origin/main = 39042f9."
+   "descripcion": "Peticiones del autor registradas como G61 (rediseño de Cib I 1.2) y G62 (PDF de la hoja de datos de Est I 1.2 en una hoja)."
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "G60 hecha: sin 3D en Estadística I y II y en el anexo de Swing. G63 hecha: contraseña de prueba con huella MD5. Registradas G61 (Swing en dos vistas, propuesta al autor) y G62 (3D tipo cubo en Cib I, pendiente)."
+   "descripcion": "G58 terminada (verificación 143): LED y serie/paralelo de Cib I A.1 solo en 3D, con la simulación completa. git fetch: HEAD = origin/main = 39042f9."
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "G61: el autor eligió tres columnas en PC y tipo app con hoja inferior en celular."
+   "descripcion": "G63 hecha: sin 3D en Estadística I y II y en el anexo de Swing. G66 hecha: contraseña de prueba con huella MD5. Registradas G64 (Swing en dos vistas, propuesta al autor) y G65 (3D tipo cubo en Cib I, pendiente)."
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "G64 hecha: fondo claro u oscuro para los focos binarios de Cib I 2.1."
+   "descripcion": "G64: el autor eligió tres columnas en PC y tipo app con hoja inferior en celular."
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "G56 hecha: integrado por separado con compuertas, pines, VCC, GND y corriente en el laboratorio de protoboard de Cib I A.1."
+   "descripcion": "G67 hecha: fondo claro u oscuro para los focos binarios de Cib I 2.1."
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "G57 hecha: los 15 componentes de Cib I A.3 con más detalle y más reales."
+   "descripcion": "G59 hecha: integrado por separado con compuertas, pines, VCC, GND y corriente en el laboratorio de protoboard de Cib I A.1."
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "G58 hecha: Cib I 1.2 con diseño de archivo (fotos, expediente e ilustraciones de obras documentadas)."
+   "descripcion": "G60 hecha: los 15 componentes de Cib I A.3 con más detalle y más reales."
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "G59 hecha: hoja de datos de Est I 1.2 en PDF, una sola hoja vertical con cuadrícula y numeración."
+   "descripcion": "G61 hecha: Cib I 1.2 con diseño de archivo (fotos, expediente e ilustraciones de obras documentadas)."
   },
   {
    "fecha": "2026-12-27",
-   "descripcion": "G61 hecha: Swing figuras en tres columnas en PC y tipo app con hoja inferior en celular."
+   "descripcion": "G62 hecha: hoja de datos de Est I 1.2 en PDF, una sola hoja vertical con cuadrícula y numeración."
+  },
+  {
+   "fecha": "2026-12-27",
+   "descripcion": "G64 hecha: Swing figuras en tres columnas en PC y tipo app con hoja inferior en celular."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G57 en la rama cib1-3d-realista: datasheets del anexo A.1 junto a la protoboard, con el 74LS74 fuera del programa; el código de los datasheets pasa a js/labs/datasheets.js."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "La rama cib1-3d-realista (G55 y G57) se unió a main con autorización de Nekiz («Únelo a main»). La verificación 142 sigue en «revisar»: falta medir tiempos en Chromium."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "Unión de los cambios locales (commit b3b5558) con origin/main (05bf8c7). Los dos lados habían usado los mismos números: se conservan G55 a G57 y la verificación 142 ya publicados, y los locales se recorren: G55 a G64 pasan a G58 a G67, y las verificaciones 142 a 148 pasan a 143 a 149. Se combinaron el integrado por separado (G59) con los rayos X, los datasheets y el estilo realista del anexo A.1."
   }
  ],
  "comentarios": [

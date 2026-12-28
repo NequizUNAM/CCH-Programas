@@ -1,7 +1,7 @@
 /* V-130 (D11): texto de color y fondos con texto blanco llevados a 4.6:1 o más (mismo matiz, menos luminosidad; rojo de resultados #C62828). --ct es el tono de texto del acento --c (js/views/util.js): bordes, muestras y figuras siguen con --c. */
 /* V-130 (D11), segunda pasada: texto también contra el pastel #DFEDF9; cada acento definido aquí trae su tono (--ct, --mct, --kt…), y el texto y los fondos con texto blanco usan ese tono. */
 /* Anexo A.1 · Swing en tu celular (CIB2-AX01). Celular: tipo app (una columna con hoja inferior; en horizontal, lienzo y hoja lado a lado);
-   tableta vertical: marco de celular; PC (992 px o más): tres columnas (G61, al final de este archivo).
+   tableta vertical: marco de celular; PC (992 px o más): tres columnas (G64, al final de este archivo).
    Colores de argumentos definidos en js/labs/swing-movil.js (ARG); el mismo color en llamada, deslizador y guía.
    El texto usa --at (TINTA en el JS): el mismo tono, algo más oscuro donde hace falta para llegar a 4.5:1. */
 .anexo-swing{--sw-borde:#C39BD3;--sw-tinta:#1E293B}
@@ -292,7 +292,7 @@ details[open]>.sw-ref__sum{border-bottom:1px solid #EEF1F6;border-radius:11px 11
   .sw-vista__txt{display:none}
   .sw-3d .m3d__ayuda{display:none}
 }
-/* G61 · Swing: figuras. Celular (menos de 992 px): tipo app, barra con la figura y «Colocar», JPanel a todo el ancho y hoja inferior
+/* G64 · Swing: figuras. Celular (menos de 992 px): tipo app, barra con la figura y «Colocar», JPanel a todo el ancho y hoja inferior
    fija con pestañas Editar · Código · Métodos · Retos. PC: catálogo | JPanel 1:1 con esquina ◢ y pestañas Métodos · Retos | argumentos
    y código (desde 1200 px en tres columnas; de 992 a 1199 px el catálogo pasa a una fila arriba). sw--pc y sw--app los pone el JS. */
 .sw:not(.sw--pc) .sw-solo-pc{display:none!important}
@@ -357,7 +357,7 @@ details[open]>.sw-ref__sum{border-bottom:1px solid #EEF1F6;border-radius:11px 11
   .sw--pc .sw-cat{flex-direction:column;flex-wrap:nowrap}
   .sw--pc .sw-cat__b{flex:0 0 auto}
 }
-/* Celular en horizontal: lienzo a la izquierda (alto limitado) y la hoja con sus pestañas a la derecha (G61) */
+/* Celular en horizontal: lienzo a la izquierda (alto limitado) y la hoja con sus pestañas a la derecha (G64) */
 @media (orientation:landscape) and (max-height:520px){
   .sw-marco{max-width:none}
   .sw--app{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);grid-template-areas:"cat cat" "lienzo hoja" "pie hoja";gap:.5rem .75rem;align-items:start}

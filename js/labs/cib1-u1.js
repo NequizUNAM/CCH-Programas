@@ -342,7 +342,7 @@
     booth: ['Lenguaje ensamblador', 'Lenguaje en el que cada instrucción de máquina se escribe con una abreviatura (mnemónico) en lugar de números binarios; un traductor la convierte después en código de máquina. Kathleen Booth lo describió en «Coding for A.R.C.» (1947).']
   };
   function iniciales(n) { var w = n.split(' '); return w[0][0] + w[w.length - 1][0]; }
-  /* G58 · ilustraciones de la obra de cada persona, con aspecto de archivo. Son dibujos simplificados de obras documentadas
+  /* G61 · ilustraciones de la obra de cada persona, con aspecto de archivo. Son dibujos simplificados de obras documentadas
      (no son las piezas originales ni retratos). Los datos de cada pie coinciden con P (arriba) y con sus fuentes. */
   var ARTE = {
     babbage: 'Máquina Analítica (desde 1834): columnas de ruedas con cifras, como las del «almacén» (memoria). Ilustración simplificada.',
@@ -462,7 +462,7 @@
        elegir(k) sincroniza la línea de tiempo, la ficha, la red y el visual de su obra. */
     var lt = $('#ltiempo'), pe = $('#persona'), CLAVE = 'nequiz:cib1-u1-t02:persona', actual = null, paso = 0, obraPend = true;
     var red = redLab(function (k) { elegir(k); });
-    /* G58: línea de tiempo como fotos de archivo colgadas; un corte marca el salto entre 1843 y 1936 */
+    /* G61: línea de tiempo como fotos de archivo colgadas; un corte marca el salto entre 1843 y 1936 */
     lt.innerHTML = ORDEN.map(function (k, i) {
       var c = '';
       if (i && P[k].a - P[ORDEN[i - 1]].a > 50) c = '<span class="lt-corte" aria-hidden="true"><b>' + (P[k].a - P[ORDEN[i - 1]].a) + ' años</b></span>';

@@ -1914,7 +1914,7 @@ button.nb-chip{cursor:pointer;min-height:44px}button.nb-chip.on{background:var(-
 .pp-ctl{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
 @keyframes ppIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pp-paso{animation:none}}
-/* G58 · Cib I 1.2 con aspecto de archivo: fotos colgadas en la línea de tiempo y expediente de papel. Las ilustraciones son simplificadas y no son retratos */
+/* G61 · Cib I 1.2 con aspecto de archivo: fotos colgadas en la línea de tiempo y expediente de papel. Las ilustraciones son simplificadas y no son retratos */
 .ltiempo--arch{gap:.55rem;padding:1.6rem .5rem 1rem;align-items:flex-start;background:repeating-linear-gradient(0deg,rgba(120,90,50,.035) 0 2px,transparent 2px 5px),#EFE6D2;border:1px solid #D8C7A3;border-radius:14px}
 .ltiempo--arch::before{top:.9rem;height:2px;background:#8B7355;border-radius:0;left:.5rem;right:.5rem}
 .ltiempo--arch button{min-width:0;width:128px;padding:.4rem .4rem .55rem;background:#FFFDF7;border:1px solid #D8C7A3;border-radius:3px;box-shadow:0 3px 8px rgba(59,46,32,.18);gap:.25rem;color:#3B2E20;transform:rotate(-1.2deg);transition:transform .2s,box-shadow .2s}

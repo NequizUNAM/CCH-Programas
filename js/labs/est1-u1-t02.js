@@ -358,7 +358,7 @@
   function pdfDoc(paginas, W, H) {
     var objs = ['<< /Type /Catalog /Pages 2 0 R >>', '', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>'], kids = [];
     paginas.forEach(function (items) {
-      var st = items.map(function (it) { if (typeof it === 'string') return it; /* G59: trazos (cuadrícula y rellenos) en operadores PDF */ return 'BT /' + (it[3] ? 'F2' : 'F1') + ' ' + it[2] + ' Tf ' + it[0].toFixed(2) + ' ' + it[1].toFixed(2) + ' Td (' + pdfTxt(it[4]) + ') Tj ET'; }).join('\n');
+      var st = items.map(function (it) { if (typeof it === 'string') return it; /* G62: trazos (cuadrícula y rellenos) en operadores PDF */ return 'BT /' + (it[3] ? 'F2' : 'F1') + ' ' + it[2] + ' Tf ' + it[0].toFixed(2) + ' ' + it[1].toFixed(2) + ' Td (' + pdfTxt(it[4]) + ') Tj ET'; }).join('\n');
       objs.push('<< /Length ' + st.length + ' >>\nstream\n' + st + '\nendstream');
       objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ' + (objs.length) + ' 0 R >>');
       kids.push(objs.length + ' 0 R');
@@ -392,7 +392,7 @@
     return m;
   })();
   function anchoPt(s, t, neg) { var w = 0, m = neg ? AFM.b : AFM.r; for (var i = 0; i < s.length; i++) w += m[s[i]] || 556; return w * t / 1000; }
-  /* PDF de toda la hoja (G59): una sola hoja carta vertical, todo el texto a 10 pt, cuadrícula y una primera columna «No.» numerada
+  /* PDF de toda la hoja (G62): una sola hoja carta vertical, todo el texto a 10 pt, cuadrícula y una primera columna «No.» numerada
      desde 1 para contar los datos. Cada columna mide lo que su texto más ancho y el sobrante se reparte; el alto de fila sale del espacio
      libre entre el número de filas (60 datos de Calf. → 11.7 pt por fila). Las celdas sin dato quedan vacías. */
   function pdfHoja() {

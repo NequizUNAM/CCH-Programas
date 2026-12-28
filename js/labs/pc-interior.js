@@ -1,6 +1,6 @@
-/* COMPONENTES POR DENTRO (G51, G57) · anexo A.3: cada pieza de la computadora se separa en capas numeradas y se vuelve a unir.
+/* COMPONENTES POR DENTRO (G51, G60) · anexo A.3: cada pieza de la computadora se separa en capas numeradas y se vuelve a unir.
    Visor y piezas básicas: js/3d/despiece.js (con entorno de reflejos para los metales). Modelos didácticos: no están a escala entre sí.
-   G57: modelos con más detalle y más reales: texturas de pistas y serigrafía, bordes redondeados, ranuras con seguros, conectores,
+   G60: modelos con más detalle y más reales: texturas de pistas y serigrafía, bordes redondeados, ranuras con seguros, conectores,
    componentes de montaje superficial, aletas, tubos de calor y aspas curvas. Las piezas siguen lo que tiene el hardware real:
    ATX (zócalo LGA, 4 ranuras DIMM, PCI Express x16 y x1, M.2, ATX de 24 pines, EPS de 8, SATA, pila CR2032), DDR4 con muesca
    descentrada, PCI Express x16 con muesca tras el pin 11, M.2 2280 con llave M (pines 59 a 66), SATA de 7 conductores

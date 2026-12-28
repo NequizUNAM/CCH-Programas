@@ -3,7 +3,7 @@
    - Focos.fila(bits, op): fila de focos en grupos de 4 bits. La usan 2.1 (panel), 2.2 (entero en n bits) y el anexo A.2 (ASCII).
        op.signo: el primer foco pesa −2^(n−1) (complemento a dos) · op.hex: dígito hexadecimal bajo cada grupo · op.grupos: nombres
    - Focos.panel(raiz): cards editables (decimal, hexadecimal, binario, octal) enlazadas con los focos. Solo en 2.1.
-   - Fondo claro u oscuro para los focos (G64): botones «Claro / Oscuro» sobre la caja; la elección se guarda en localStorage (fb-fondo).
+   - Fondo claro u oscuro para los focos (G67): botones «Claro / Oscuro» sobre la caja; la elección se guarda en localStorage (fb-fondo).
    Colores: css/main.css, «Paleta común». */
 (function () {
   'use strict';

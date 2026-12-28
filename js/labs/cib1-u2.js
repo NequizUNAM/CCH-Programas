@@ -731,81 +731,9 @@
     banco([gE, gT, gR]);
   });
 
-  /* ---------- 2.8 · Modal «Datasheets»: vista superior de CI 74LS (DIP-14) ----------
-     Pines verificados en las hojas de datos de Texas Instruments (SN74LS00/02/04/08/32/86A).
-     Cada compuerta: [entradas…, salida]. */
-  var DS = {
-    '00': { f: 'NAND', n: 'cuatro compuertas NAND de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [10, 9, 8], [13, 12, 11]] },
-    '02': { f: 'NOR', n: 'cuatro compuertas NOR de 2 entradas', g: [[2, 3, 1], [5, 6, 4], [8, 9, 10], [11, 12, 13]] },
-    '04': { f: 'NOT', n: 'seis inversores (NOT)', g: [[1, 2], [3, 4], [5, 6], [9, 8], [11, 10], [13, 12]] },
-    '08': { f: 'AND', n: 'cuatro compuertas AND de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]] },
-    '32': { f: 'OR', n: 'cuatro compuertas OR de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]] },
-    '86': { f: 'XOR', n: 'cuatro compuertas XOR de 2 entradas', g: [[1, 2, 3], [4, 5, 6], [9, 10, 8], [12, 13, 11]] }
-  };
-  var dsChip = '00', dsNiv = {}, dsIni = false;
-  var dsOp = function (f, a, b) { return f === 'NOT' ? 1 - a : f === 'AND' ? a & b : f === 'OR' ? a | b : f === 'NAND' ? 1 - (a & b) : f === 'NOR' ? 1 - (a | b) : a ^ b; };
-  var dsY = function (p) { return p <= 7 ? 62 + (p - 1) * 46 : 62 + (14 - p) * 46; };
-  function dsNombres(c) { var nm = { 7: 'GND', 14: 'VCC' }; c.g.forEach(function (g, i) { var k = i + 1; if (g.length === 2) { nm[g[0]] = k + 'A'; nm[g[1]] = k + 'Y'; } else { nm[g[0]] = k + 'A'; nm[g[1]] = k + 'B'; nm[g[2]] = k + 'Y'; } }); return nm; }
-  function dsDibuja() {
-    var svg = document.getElementById('ds-svg'); if (!svg) return;
-    var c = DS[dsChip], nm = dsNombres(c), on = '#2E7D32', off = '#94A3B8', L = 190, Rx = 450;
-    X.clear(svg);
-    $$('.ds-chip').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ds === dsChip ? 'true' : 'false'); b.classList.toggle('activo', b.dataset.ds === dsChip); });
-    var gB = el('g', {}, svg), gW = el('g', {}, svg), gG = el('g', {}, svg), gP = el('g', {}, svg), sal = {};
-    c.g.forEach(function (g) { var ins = g.slice(0, g.length - 1); sal[g[g.length - 1]] = dsOp(c.f, dsNiv[ins[0]] || 0, dsNiv[ins[1]] || 0); });
-    el('rect', { x: L, y: 28, width: Rx - L, height: 350, rx: 10, fill: '#334155', stroke: '#0F172A', 'stroke-width': 2 }, gB);
-    el('path', { d: 'M' + (320 - 18) + ' 28 A18 18 0 0 0 ' + (320 + 18) + ' 28', fill: '#F8FAFC', stroke: '#0F172A', 'stroke-width': 2 }, gB);
-    el('circle', { cx: L + 18, cy: 46, r: 5, fill: '#94A3B8' }, gB);
-    el('text', { x: 320, y: 362, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 700, fill: '#CBD5E1', text: 'SN74LS' + dsChip }, gB);
-    el('text', { x: 320, y: 400, 'text-anchor': 'middle', 'font-size': 14, fill: '#334155', text: 'Vista superior · ' + c.n }, gB);
-    /* compuertas: las del lado izquierdo miran a la derecha; las del derecho, en espejo */
-    c.g.forEach(function (g) {
-      var ins = g.slice(0, g.length - 1), o = g[g.length - 1], izq = o <= 7, yc = ins.map(dsY).reduce(function (s, y) { return s + y; }, 0) / ins.length, yo = dsY(o), v = sal[o];
-      var gx = 96, sx = izq ? 1 : -1, ox = izq ? L : Rx, X0 = function (d) { return ox + sx * d; };
-      var gg = el('g', { transform: izq ? 'translate(' + L + ' 0)' : 'translate(' + Rx + ' 0) scale(-1 1)' }, gG);
-      C.compuerta(gg, c.f, gx, yc, !!v);
-      ins.forEach(function (p, j) { var yi = ins.length === 1 ? yc : yc + (j ? 10 : -10), lv = dsNiv[p] || 0; el('path', { d: 'M' + X0(0) + ' ' + dsY(p) + ' H' + X0(gx - 72) + ' V' + yi + ' H' + X0(gx - 56), fill: 'none', stroke: lv ? on : off, 'stroke-width': lv ? 3 : 2.2 }, gW); });
-      el('path', { d: 'M' + X0(gx) + ' ' + yc + ' H' + X0(gx + 22) + ' V' + yo + ' H' + X0(0), fill: 'none', stroke: v ? on : off, 'stroke-width': v ? 3 : 2.2 }, gW);
-    });
-    el('path', { d: 'M' + Rx + ' ' + dsY(14) + ' H' + (Rx - 26), stroke: '#EF9A9A', 'stroke-width': 2.4 }, gW);
-    el('path', { d: 'M' + L + ' ' + dsY(7) + ' H' + (L + 26), stroke: '#CBD5E1', 'stroke-width': 2.4 }, gW);
-    for (var p = 1; p <= 14; p++) (function (p) {
-      var izq = p <= 7, y = dsY(p), n = nm[p], ent = /[AB]$/.test(n), sv = /Y$/.test(n), lv = ent ? (dsNiv[p] || 0) : sv ? sal[p] : null;
-      var px = izq ? L - 34 : Rx, col = n === 'VCC' ? '#C62828' : n === 'GND' ? '#0F172A' : lv ? on : '#E2E8F0';
-      var g = el('g', ent ? { class: 'ds-pin', role: 'button', tabindex: 0, 'data-pin': p, 'aria-pressed': lv ? 'true' : 'false', 'aria-label': 'Pin ' + p + ', entrada ' + n + ', vale ' + lv + '. Activa para cambiar' } : { 'aria-hidden': 'true' }, gP);
-      if (ent) el('rect', { x: izq ? 0 : Rx, y: y - 22, width: L, height: 44, fill: 'transparent' }, g);
-      el('rect', { x: px, y: y - 9, width: 34, height: 18, rx: 3, fill: col, stroke: '#475569', 'stroke-width': 1.2 }, g);
-      el('text', { x: izq ? L - 17 : Rx + 17, y: y + 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 700, fill: lv || n === 'VCC' || n === 'GND' ? '#fff' : '#0F172A', text: String(p) }, g);
-      el('text', { x: izq ? L - 42 : Rx + 42, y: y + 5, 'text-anchor': izq ? 'end' : 'start', 'font-size': 15, 'font-weight': 700, fill: ent ? '#1565C0' : sv ? (lv ? on : '#475569') : col, text: n + (lv === null ? '' : ' = ' + lv) }, g);
-    })(p);
-    var lista = c.g.map(function (g, i) {
-      var k = i + 1, ins = g.slice(0, g.length - 1), o = g[g.length - 1], A = '\\mathrm{' + k + 'A}', B = '\\mathrm{' + k + 'B}';
-      var ex = c.f === 'NOT' ? '\\overline{' + A + '}' : { AND: A + '\\cdot ' + B, OR: A + '+' + B, NAND: '\\overline{' + A + '\\cdot ' + B + '}', NOR: '\\overline{' + A + '+' + B + '}', XOR: A + '\\oplus ' + B }[c.f];
-      return '<span class="text-nowrap">' + M('\\mathrm{' + k + 'Y}=' + ex + '=' + sal[o]) + ' <small>(pines ' + ins.join(', ') + ' → ' + o + ')</small></span>';
-    });
-    var sw = document.getElementById('ds-sw');
-    if (sw) sw.innerHTML = Object.keys(nm).filter(function (p) { return /[AB]$/.test(nm[p]); }).sort(function (a, b) { return nm[a] < nm[b] ? -1 : 1; }).map(function (p) { var lv = dsNiv[p] || 0; return '<button type="button" class="sw' + (lv ? ' on' : '') + '" data-dspin="' + p + '" aria-pressed="' + (lv ? 'true' : 'false') + '">' + nm[p] + ' (pin ' + p + ') = ' + lv + '</button>'; }).join('');
-    var info = document.getElementById('ds-info'); if (info) { info.innerHTML = '<b>SN74LS' + dsChip + ':</b> ' + lista.join(' · ') + '<br>Alimentación: VCC en el pin 14 y GND en el pin 7.'; if (window.Util) Util.tex(info); }
+  /* ---------- Datasheets (G49, G55): el modal de 2.6, 2.8 y 2.12 vive en js/labs/datasheets.js, que también usa el anexo A.1.
+     Se pide solo en las páginas que traen el modal. */
+  if (document.querySelector('template.consulta[data-id="ds"], #cons-ds, #ds-svg') && !window.DATASHEETS) {
+    var dsJs = document.createElement('script'); dsJs.src = (document.body.dataset.base || '../../') + 'js/labs/datasheets.js'; document.head.appendChild(dsJs);
   }
-  /* interior del integrado en 3D: se carga solo al pedirlo (js/3d/despiece.js) */
-  var ds3 = null;
-  function dsDentro() {
-    var caja = document.getElementById('ds-3d'), bt = document.getElementById('ds-dentro');
-    if (ds3 && ds3.abierto) { ds3.abierto = false; caja.hidden = true; bt.innerHTML = '<i class="bi bi-boxes" aria-hidden="true"></i> Ver por dentro en 3D'; return; }
-    var base = document.body.dataset.base || '../../';
-    function listo() { if (!ds3) { ds3 = { p: DESPIECE.panel(caja) }; ds3.muestra = function () { ds3.p.pon(function () { return DESPIECE.integrado('SN74LS' + dsChip + ' · ' + DS[dsChip].f); }, true); }; } ds3.abierto = true; caja.hidden = false; bt.innerHTML = '<i class="bi bi-box" aria-hidden="true"></i> Ocultar el interior'; ds3.muestra(); }
-    if (window.DESPIECE) { listo(); return; }
-    var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'css/protoboard.css'; l.onload = function () { var s = document.createElement('script'); s.src = base + 'js/3d/despiece.js'; s.onload = listo; document.head.appendChild(s); }; document.head.appendChild(l);
-  }
-  function dsPin(p) { dsNiv[p] = dsNiv[p] ? 0 : 1; dsDibuja(); var b = document.querySelector('#ds-svg [data-pin="' + p + '"]'); if (b) b.focus(); }
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest) return;
-    var b = e.target.closest('.ds-chip'); if (b) { dsChip = b.dataset.ds; dsNiv = {}; dsDibuja(); if (ds3 && ds3.abierto) ds3.muestra(); return; }
-    if (e.target.closest('#ds-dentro')) { dsDentro(); return; }
-    var p = e.target.closest('#ds-svg .ds-pin'); if (p) dsPin(+p.dataset.pin);
-    var s = e.target.closest('#ds-sw [data-dspin]'); if (s) { var k = s.dataset.dspin; dsNiv[k] = dsNiv[k] ? 0 : 1; dsDibuja(); var n = document.querySelector('#ds-sw [data-dspin="' + k + '"]'); if (n) n.focus(); }
-  });
-  document.addEventListener('keydown', function (e) { var p = e.target.closest && e.target.closest('#ds-svg .ds-pin'); if (p && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); dsPin(+p.dataset.pin); } });
-  document.addEventListener('shown.bs.modal', function (e) { if (!e.target || e.target.id !== 'cons-ds') return; if (!dsIni) { var c = e.target.querySelector('.ds-chips'); dsIni = true; if (c && DS[c.dataset.ini]) dsChip = c.dataset.ini; } dsDibuja(); });
-  window.addEventListener('load', function () { if (!/[?&]consulta=ds/.test(location.search)) return; var n = 0; (function abre() { var m = document.getElementById('cons-ds'); if (m && window.bootstrap) bootstrap.Modal.getOrCreateInstance(m).show(); else if (++n < 40) setTimeout(abre, 100); })(); });
 })();

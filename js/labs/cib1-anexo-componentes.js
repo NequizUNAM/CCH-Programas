@@ -186,7 +186,7 @@
   /* ---------------- herramientas de modelado ---------------- */
   function H(par) {
     var h = {
-      mat: function (col, o) { o = o || {}; var m = new T.MeshStandardMaterial({ color: col, roughness: o.r == null ? 0.55 : o.r, metalness: o.m || 0 });
+      mat: function (col, o) { o = o || {}; var m = new T.MeshStandardMaterial({ color: col, roughness: o.r == null ? 0.55 : o.r, metalness: o.m || 0 }); if (window.REAL && o.m >= 0.5) { m.metalness = Math.max(m.metalness, 0.9); m.roughness = Math.min(m.roughness, 0.32); }
         if (o.op != null) { m.transparent = true; m.opacity = o.op; m.depthWrite = o.op > 0.6; } return m; },
       caja: function (w, hh, d, m, x, y, z, p) { var me = new T.Mesh(new T.BoxGeometry(w, hh, d), m); me.position.set(x, y, z); me.castShadow = me.receiveShadow = true; (p || par).add(me); return me; },
       cil: function (rt, rb, hh, m, x, y, z, eje, p, seg) { var me = new T.Mesh(new T.CylinderGeometry(rt, rb, hh, seg || 28), m); if (eje === 'x') me.rotation.z = Math.PI / 2; if (eje === 'z') me.rotation.x = Math.PI / 2; me.position.set(x, y, z); me.castShadow = me.receiveShadow = true; (p || par).add(me); return me; },
@@ -428,8 +428,10 @@
     s.cvA = $('.pc-cv--fondo', el); s.cvB = $('.pc-cv--frente', el); s.cA = s.cvA.getContext('2d'); s.cB = s.cvB.getContext('2d');
     s.az = s.opt.az == null ? -0.85 : s.opt.az; s.elv = s.opt.el == null ? 0.38 : s.opt.el; s.zoom = 1; s.tw = []; s.foco = null; s.vis = false; s.raf = 0; s.giro = false; s.res = null; s.efx = [];
     s.esc = new T.Scene();
-    s.esc.add(new T.HemisphereLight(0xffffff, 0x94a3b8, 1.25));
-    var dl = new T.DirectionalLight(0xffffff, 1.9); dl.position.set(-40, 80, 50); dl.castShadow = true; dl.shadow.mapSize.set(1024, 1024);
+    /* G55: estilo realista (js/3d/realista.js): luz de estudio blanca, ACES y sombras suaves */
+    var real = !!window.REAL; if (real) REAL.estudio(T, motor(), s.esc);
+    s.esc.add(new T.HemisphereLight(0xffffff, 0x94a3b8, real ? 0.6 : 1.25));
+    var dl = new T.DirectionalLight(real ? 0xFFF7EE : 0xffffff, real ? 2.1 : 1.9); dl.position.set(-40, 80, 50); dl.castShadow = true; dl.shadow.mapSize.set(real ? 2048 : 1024, real ? 2048 : 1024); if (real) { dl.shadow.radius = 4; dl.shadow.bias = -0.0004; }
     var sc = dl.shadow.camera; sc.left = sc.bottom = -60; sc.right = sc.top = 60; sc.near = 1; sc.far = 220; s.esc.add(dl); s.luz = dl;
     var fl = new T.DirectionalLight(0xffffff, 0.5); fl.position.set(50, 30, -40); s.esc.add(fl);
     s.suelo = new T.Mesh(new T.PlaneGeometry(400, 400), new T.ShadowMaterial({ opacity: 0.16 })); s.suelo.rotation.x = -Math.PI / 2; s.suelo.position.y = -0.95; s.suelo.receiveShadow = true; s.esc.add(s.suelo);

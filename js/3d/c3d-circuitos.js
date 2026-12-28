@@ -9,7 +9,7 @@
    la gráfica de Ohm), así que las dos vistas cuentan lo mismo.
    Coordenadas: las del dibujo 2D en px (x a la derecha, y hacia abajo); la
    altura z sale del tablero.
-   G55 (2026-12-27): el LED (#led-3d) y serie / paralelo (#sp-3d) ya no tienen 2D;
+   G58 (2026-12-27): el LED (#led-3d) y serie / paralelo (#sp-3d) ya no tienen 2D;
    su laboratorio deja el estado en el lienzo y aquí se arman sus circuitos.
    ========================================================================== */
 (function () {
@@ -344,7 +344,7 @@
   });
 
   /* ================== 6 y 7. El LED (#led-3d, 430 × 260) y serie / paralelo (#sp-3d, 520 × 290) ==================
-     G55 (2026-12-27): estas dos figuras ya no tienen 2D. El SVG que el laboratorio rehacía en cada cambio se
+     G58 (2026-12-27): estas dos figuras ya no tienen 2D. El SVG que el laboratorio rehacía en cada cambio se
      extruía con el modelo genérico: la corriente (animación CSS) quedaba como guiones fijos y el brillo del LED
      como un disco plano. Ahora el laboratorio solo deja su estado en el lienzo (__c3dLed y __c3dSP) y aquí se arma
      el circuito con piezas físicas. La corriente avanza 15 px por cada ciclo de flowDur, igual que el SVG anterior. */

@@ -23,7 +23,7 @@
 @media (max-width:575px){.pb{padding:.8rem .6rem}.pb .nav-link{padding:.4rem .7rem}.pb.pb .pb-vista canvas{height:300px}}
 .pb-capas{margin:0;padding-left:1.6rem}.pb-capas li{margin-bottom:.45rem}.pb-capas li::marker{font-weight:700;color:var(--unam-azul)}
 .pb-comps{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.pb-comps button{min-height:48px;padding:.3rem 1rem;border:2px solid #CBD5E1;border-radius:10px;background:#fff;color:#1E293B;font-size:1.25rem;font-weight:600}.pb-comps button[aria-pressed="true"]{background:var(--unam-azul);border-color:var(--unam-azul);color:#fff}
-/* G56 · integrado por separado: tabla de pines y leyenda de colores */
+/* G59 · integrado por separado: tabla de pines y leyenda de colores */
 .pb-tabla{overflow-x:auto;margin-bottom:.8rem}.pb-pines{width:100%;max-width:24rem;border-collapse:collapse;text-align:center}.pb-pines caption{caption-side:bottom;padding-top:.3rem;color:#475569;font-size:1.1rem;text-align:left}
 .pb-pines th,.pb-pines td{border:1px solid #CBD5E1;padding:.25rem .5rem}.pb-pines th{background:#1E293B;color:#fff}.pb-pines td:nth-child(odd){font-weight:700;background:#F8FAFC}.pb-pines td:nth-child(3){border-left:3px solid #1E293B}
 .pb-pines .pb-vcc{color:#B71C1C;font-weight:700;background:#FDECEC!important}.pb-pines .pb-gnd{color:#1D4ED8;font-weight:700;background:#E7EEFD!important}.pb-pines .pb-uso{color:#15803D;font-weight:700}

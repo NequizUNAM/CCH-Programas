@@ -35,7 +35,7 @@
 .fb-reto{margin:1rem 0 0!important;padding:.6rem 1rem;border:1px solid #C9A227;border-radius:12px;background:#FFFBEB;text-align:center}
 .fb-reto.ok{border-color:#2F855A;background:#ECFDF3}
 #ej-c2 code{color:var(--nb2t)}
-/* G64 · fondo claro u oscuro para los focos */
+/* G67 · fondo claro u oscuro para los focos */
 .fb-fondo{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:.5rem;margin:0 0 .7rem}
 .fb-fondo span{font-weight:600;color:#475569}
 .fb-fondo button{min-height:44px;padding:.2rem .9rem;border:1.5px solid #475569;border-radius:999px;background:#fff;color:#1E293B;font-size:1.25rem;font-weight:600}

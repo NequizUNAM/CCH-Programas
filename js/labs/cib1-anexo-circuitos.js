@@ -473,7 +473,7 @@
       const brightness = !c.ok ? 0 : burnt ? 0 : Math.min(1, 0.15 + 0.85 * (I * 1000) / 20);
       const on = led.on && c.ok;
       const rLabel = hasR && c.ok ? eng(c.Rstd, 'Ω') : (hasR ? 'R' : '(sin R)');
-      /* G55 (2026-12-27): el circuito se ve solo en 3D (escena propia en js/3d/c3d-circuitos.js, lienzo #led-3d);
+      /* G58 (2026-12-27): el circuito se ve solo en 3D (escena propia en js/3d/c3d-circuitos.js, lienzo #led-3d);
          aquí queda el estado que lee en cada cuadro. La corriente avanza 15 px por ciclo de flowDur, como antes en el SVG. */
       const b4 = hasR && c.ok ? bandsForValue(c.Rstd, 4) : null, cv3 = $('#led-3d');
       if (cv3) {
@@ -524,7 +524,7 @@
       $('#sp-v-out').textContent = V + ' V';
       const c = calcCircuit(sp.mode, V, R, broken);
       const maxP = Math.max(...c.rows.map(r => r.P), 1e-12);
-      /* G55 (2026-12-27): el circuito se ve solo en 3D (escena propia en js/3d/c3d-circuitos.js, lienzo #sp-3d); aquí queda su estado */
+      /* G58 (2026-12-27): el circuito se ve solo en 3D (escena propia en js/3d/c3d-circuitos.js, lienzo #sp-3d); aquí queda su estado */
       const du = I => I > 1e-12 ? parseFloat(flowDur(I)) : 0, cv3 = $('#sp-3d');
       if (cv3) {
         const e = cv3.__c3dSP || (cv3.__c3dSP = { v: 0 }), r = c.rows;
@@ -663,7 +663,7 @@
       $('#rc-rev').addEventListener('keydown', e => { if (e.key === 'Enter') rcReverse(); });
       renderRCTable(); renderRC();
 
-      // 6 y 7 (G55): los circuitos solo existen en 3D; si no hay WebGL, el lienzo lo dice
+      // 6 y 7 (G58): los circuitos solo existen en 3D; si no hay WebGL, el lienzo lo dice
       ['#led-3d', '#sp-3d'].forEach(s => { const cv = $(s); if (!cv) return; const x = cv.getContext('2d'); x.fillStyle = '#f8f9fa'; x.fillRect(0, 0, cv.width, cv.height); x.fillStyle = '#495057'; x.font = '600 16px "Segoe UI", Roboto, Arial, sans-serif'; x.textAlign = 'center'; x.fillText('Este circuito se ve en 3D: tu navegador necesita WebGL.', cv.width / 2, cv.height / 2); });
 
       // 6. LED
