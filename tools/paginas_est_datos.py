@@ -1,3 +1,7 @@
+# ATENCIÓN (G26, 2026-12-29): este generador no conoce lo que se agregó a mano a las páginas de Estadística
+# después del 17 de diciembre (ejercicios.css, ejercicios.js, los *-ej.js y los módulos de los anexos:
+# axioma.js, est/anexos.js, est1-anexo-02.js, est2-anexo-03.js). No se corre sin integrar antes esos cambios:
+# regenerar los borraría. Después de cualquier generador: php tools/huellas.php. Ver README, «Mantenimiento».
 """Configuración de las temáticas de Estadística y Probabilidad I y II (ver tools/paginas_est.py).
 
 Textos editoriales (hero, secciones nuevas) en español; los aprendizajes NO se copian aquí:

@@ -413,6 +413,12 @@ Es el **único checklist** del repositorio (reemplaza a `CHECKLIST.md`, `checkli
 
 **Cada cambio que se haga se anota ahí en el mismo momento** y después se corre `python3 tools/checklist.py`.
 
+### Mantenimiento: generadores, huellas `?v=` y lo que no se publica (G26)
+
+- **Generadores de Estadística desactualizados.** `tools/paginas_est.py`, `tools/paginas_est_nuevas.py` y `tools/paginas_est_datos.py` no conocen lo que se agregó a mano a las páginas después del 17 de diciembre: `css/ejercicios.css`, `js/labs/ejercicios.js`, los `*-ej.js` de 6 páginas de Estadística y los módulos de los anexos (`js/labs/est/axioma.js`, `js/labs/est/anexos.js`, `est1-anexo-02.js`, `est2-anexo-03.js`). **No se corren** sin integrar antes esos cambios en los `.py`: regenerar borraría esos módulos de las páginas. Lo mismo avisa el encabezado de cada uno de esos tres archivos.
+- **Huellas `?v=` en todas las páginas.** Cada `<link>` y `<script>` local lleva `?v=` con los 8 primeros caracteres del md5 de su contenido, con los fines de línea normalizados a LF (la huella es la misma en Windows y en GitHub). Así un navegador no mezcla versiones después de publicar (GitHub Pages sirve con `max-age=600`). Después de cambiar cualquier `.css` o `.js`, o de correr un generador, se ejecuta `php tools/huellas.php`; `php tools/huellas.php --revisar` solo cuenta lo que cambiaría y sale con 1 si falta actualizar algo. Queda fuera a propósito el anexo de Swing (`materias/cib2/anexo-01-swing-en-tu-celular.html`), cuyo service worker trae primero la red. Sustituye a las huellas de fecha de Filosofía (`?v=20261224`).
+- **Lo que no se publica.** `_config.yml` excluye `tools/`, `docs/` y `temporal/` de GitHub Pages (Jekyll), así no se publican los fragmentos de `tools/aula_est/` (sin `lang`, `title` ni `viewport` y con referencias rotas). Ninguna página enlaza a esas carpetas.
+
 ## 13. Ejecutar en local
 
 Los JSON se cargan con `fetch`, así que no abre con doble clic: desde `proyecto-web/` ejecutar `python3 -m http.server 8000` y abrir `http://localhost:8000`. En GitHub Pages funciona tal cual.

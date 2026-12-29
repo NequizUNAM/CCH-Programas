@@ -1,3 +1,7 @@
+# ATENCIÓN (G26, 2026-12-29): este generador no conoce lo que se agregó a mano a las páginas de Estadística
+# después del 17 de diciembre (ejercicios.css, ejercicios.js, los *-ej.js y los módulos de los anexos:
+# axioma.js, est/anexos.js, est1-anexo-02.js, est2-anexo-03.js). No se corre sin integrar antes esos cambios:
+# regenerar los borraría. Después de cualquier generador: php tools/huellas.php. Ver README, «Mantenimiento».
 """Páginas nuevas de Estadística (sin página Aula previa del autor); ver tools/paginas_est.py.
 
 Mismo diseño que las apps del autor (normal.css: hero, barra de control, .sec/.sec-h, .demo, .intro-box, .tbox, kpi, stp,

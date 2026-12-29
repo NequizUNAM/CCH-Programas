@@ -1,0 +1,6 @@
+# GitHub Pages (Jekyll): carpetas del repositorio que no se publican (G26, 2026-12-29).
+# tools/ tiene generadores y fragmentos de trabajo (tools/aula_est/); docs/ notas de diseño; temporal/ pruebas.
+exclude:
+  - tools/
+  - docs/
+  - temporal/
