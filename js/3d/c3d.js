@@ -61,6 +61,8 @@
   /* G55 (2026-12-27): estilo realista en Cibernética I (body data-codigo «CIB1-…» o <body data-c3d-real="si">):
      js/3d/realista.js se pide junto con three.js; luz de estudio, ACES y sombras suaves. Las caras de arriba conservan
      el color exacto del 2D (sin mapeo de tonos) y los costados reflejan el entorno. Otras materias no cambian. */
+  /* G65: volumen tipo cubo (no relieve plano) en Cibernética I, o en cualquier página con <body data-c3d-cubo="si"> */
+  function esCubo() { var b = document.body; if (!b) return false; var c = b.getAttribute('data-c3d-cubo'); if (c) return c === 'si'; return /^CIB1/.test(b.getAttribute('data-codigo') || ''); }
   function esReal() { var b = document.body; if (!b) return false; var c = b.getAttribute('data-c3d-real'); if (c) return c === 'si'; return /^CIB1/.test(b.getAttribute('data-codigo') || ''); }
   var REALJS = new URL('realista.js', document.currentScript.src).href, pReal = null;
   function cargaReal() {
@@ -830,6 +832,15 @@
           alto = Math.min(alto, Math.max(0.9 * grosor, 0.003 * D));
           base = s.apoyo(ps, bb, X);
           var bis = grosor > 6 && alto > 2 ? Math.min(0.22 * alto, 0.0035 * D, 0.12 * grosor) : 0;
+          if (frac <= 0.5 && esCubo()) {
+            /* G65 (2026-12-29): volumen tipo cubo en Cibernética I. Una pieza chica sube tanto como su lado corto
+               (0.6 del lado: casi un cubo); una tarjeta o panel grande (más del 12 % de la figura) es una plataforma
+               baja para que lo de encima no forme torres. Ninguna pila pasa de 0.16 del lado mayor de la figura. */
+            var lado = Math.min(bb[2] - bb[0], bb[3] - bb[1]);
+            alto = frac > 0.12 ? lim(0.06 * lado, 0.006 * D, 0.02 * D) : lim(0.6 * lado, 0.02 * D, 0.075 * D);
+            alto = Math.min(alto, Math.max(1.2 * grosor, 0.004 * D), Math.max(0.16 * D - base, 0.004 * D));
+            bis = grosor > 6 && alto > 2 ? Math.min(0.14 * alto, 0.006 * D, 0.12 * grosor) : 0;
+          }
           var rr = Math.sqrt(A / Math.PI);
           if (tag === 'circle' && fs.length === 1 && !fs[0].h.length && rr <= 0.02 * D) { alto = Math.min(rr * 1.1, Math.max(alto, rr * 0.8)); partes.push({ t: 'd', x: (bb[0] + bb[2]) / 2, y: (bb[1] + bb[3]) / 2, r: rr, base: base, alto: alto, c: rel, a: fA }); }
           else partes.push({ t: 'r', f: fs, base: base, alto: alto, c: rel, a: fA, bisel: bis });
