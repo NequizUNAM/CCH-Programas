@@ -645,6 +645,13 @@
 
   /* ================= 3.12 Ciclos en Java ================= */
   C.pagina('CIB1-U3-T12', function () {
+    /* G25 (2026-12-29): diagramas de flujo de los ciclos (condición antes y después) */
+    $$('.fl-ciclo-fig').forEach(function (s) {
+      var cuerpo = [{ t: 'sal', x: 'Imprimir i' }, { t: 'pro', x: 'i <- i + 1' }];
+      C.flujo(s, s.dataset.ciclo === 'despues'
+        ? [{ t: 'ini' }, { t: 'pro', x: 'i <- 1' }, { t: 'repetir', x: 'i <= 5', cuerpo: cuerpo }, { t: 'fin' }]
+        : [{ t: 'ini' }, { t: 'pro', x: 'i <- 1' }, { t: 'mientras', x: 'i <= 5', cuerpo: cuerpo }, { t: 'fin' }]);
+    });
     var CMP = { '<=': function (a, b) { return a <= b; }, '<': function (a, b) { return a < b; }, '>=': function (a, b) { return a >= b; }, '>': function (a, b) { return a > b; }, '!=': function (a, b) { return a !== b; } };
     X.ejemplo({
       raiz: '#ej-for', id: 'CIB1-U3-T12-for', propuesta: { ini: '1', op: '<=', lim: '10', inc: '3' },

@@ -833,6 +833,9 @@ textarea.jtext{min-height:90px;resize:vertical;font-family:Consolas,monospace}
 .flujo-fig figcaption{font-size:.85rem;color:var(--texto-suave);margin-bottom:.3rem}
 .fl-svg{width:100%;max-width:560px;height:auto;max-height:820px}
 .fl-mini{width:100%;max-width:300px;height:auto;display:block;margin:.4rem auto 0}
+/* G25: dos diagramas de ciclos lado a lado en PC y uno bajo otro en celular (Cib I 3.12) */
+.fl-ciclos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin:1rem 0}
+.fl-ciclos .flujo-fig{margin:0}
 .fl-txt{font:600 12.5px "Segoe UI",Roboto,sans-serif;fill:#1e293b}
 .fl-n.fl-on rect,.fl-n.fl-on path{fill:#FFE08A!important;stroke:#C62828!important;stroke-width:3.2!important}
 .fl-n path,.fl-n rect{transition:fill .25s,stroke .25s}

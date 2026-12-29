@@ -796,6 +796,12 @@ return [
         ['<code>Repetir … Hasta Que c</code>', '<code>do { … } while (!c);</code>', 'después', '1'],
       ]) .
       '<p class="mx-nota">Ojo: <code>Repetir … Hasta Que</code> termina cuando la condición es <b>verdadera</b>, mientras que <code>do … while</code> repite mientras es verdadera; por eso la condición se niega al traducir.</p>' .
+      /* G25 (2026-12-29): los ciclos como diagrama de flujo, con el mismo conteo de 1 a 5. for y while dan el mismo
+         diagrama (la condición se revisa antes de cada vuelta); do-while la revisa al final */
+      '<div class="fl-ciclos">' . implode('', array_map(function ($c) { return '<figure class="mx-figura flujo-fig"><figcaption>' . $c[1] . '</figcaption><svg class="mx-fig fl-mini fl-ciclo-fig" data-ciclo="' . $c[0] . '" role="img" aria-label="' . $c[2] . '"></svg></figure>'; }, [
+        ['antes', '<code>for</code> y <code>while</code>: la condición va antes', 'Diagrama de flujo de un for o un while que cuenta de 1 a 5: i empieza en 1; si i es menor o igual que 5 se imprime i, se le suma 1 y se vuelve a preguntar; si no, el ciclo termina'],
+        ['despues', '<code>do … while</code>: la condición va después', 'Diagrama de flujo de un do while que cuenta de 1 a 5: primero se imprime i y se le suma 1, y después se pregunta si i es menor o igual que 5; si es verdadero se regresa al inicio del cuerpo'],
+      ])) . '</div>' .
       tarjetas([
         tarjeta('def', 'Sentencia for', '<p><code>for (inicialización; condición; actualización) sentencia</code>. Reúne en una línea los tres lugares de la variable de control: valor inicial, evaluación para continuar y modificación del estado.</p>', $tut('java/nutsandbolts/for.html', 'The for Statement')),
         tarjeta('def', 'Sentencias while y do-while', '<p><code>while</code> evalúa la condición antes de cada vuelta. <code>do { … } while (c);</code> la evalúa al final, de modo que el cuerpo se ejecuta al menos una vez (útil en menús). Nota el <code>;</code> final del <code>do-while</code>.</p>', $tut('java/nutsandbolts/while.html', 'The while and do-while Statements')),

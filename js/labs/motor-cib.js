@@ -419,7 +419,7 @@
   CIB.wrap = wrap;
 
   /* =====================================================================
-     8. DIAGRAMA DE FLUJO (ISO 5807 simplificado): ini, fin, pro, ent, sal, dec{si,no}, mientras{cuerpo}
+     8. DIAGRAMA DE FLUJO (ISO 5807 simplificado): ini, fin, pro, ent, sal, dec{si,no}, mientras{cuerpo}, repetir{cuerpo, vuelve}
         Cada nodo puede llevar id para resaltarlo durante la prueba de escritorio.
      ===================================================================== */
   var FW = 170, FH = 42, FG = 26;
@@ -429,6 +429,7 @@
       var m;
       if (n.t === 'dec') { var a = medir(n.si || []), b = medir(n.no || []); m = { w: Math.max(FW, a.w + b.w + 40), h: 56 + FG + Math.max(a.h, b.h) + FG }; n._a = a; n._b = b; }
       else if (n.t === 'mientras') { var c = medir(n.cuerpo || []); m = { w: c.w + 90, h: 56 + FG + c.h + FG + 10 }; n._c = c; }
+      else if (n.t === 'repetir') { var r = medir(n.cuerpo || []); m = { w: Math.max(r.w, FW) + 90, h: 10 + r.h + FG + 56 + FG }; n._c = r; }
       else m = { w: FW, h: FH };
       n._m = m; w = Math.max(w, m.w); h += m.h + FG;
     });
@@ -471,6 +472,18 @@
         el('text', { x: cx + FW / 2 + 4, y: y + 22, class: 'fl-no', text: 'No' }, g);
         flecha(g, 'M' + cx + ' ' + (yfin - 6) + ' V' + yfin);
         y = yfin + FG;
+      } else if (n.t === 'repetir') {
+        /* G25 (2026-12-29): ciclo con la condición al final (Repetir … Hasta Que, do … while): el cuerpo va primero y
+           el rombo después; la salida «Sí» (n.vuelve, por omisión «Sí») regresa al inicio del cuerpo */
+        var c2 = n._c, y0 = y + 10, yF = dibLista(g, n.cuerpo || [], cx, y0, M), yd = yF + FG, xL2 = cx - Math.max(c2.w, FW) / 2 - 22, vu = n.vuelve || 'Sí', sa = vu === 'Sí' ? 'No' : 'Sí';
+        el('circle', { cx: cx, cy: y + 4, r: 4, fill: '#475569' }, g); flecha(g, 'M' + cx + ' ' + (y + 4) + ' V' + (y0 - 2), M);
+        flecha(g, 'M' + cx + ' ' + yF + ' V' + (yd - 2), M);
+        rombo(g, n, cx, yd);
+        flecha(g, 'M' + (cx - FW / 2) + ' ' + (yd + 28) + ' H' + xL2 + ' V' + (y + 4) + ' H' + (cx - 4), M, 'fl-ciclo');
+        el('text', { x: cx - FW / 2 - 4, y: yd + 22, 'text-anchor': 'end', class: vu === 'Sí' ? 'fl-si' : 'fl-no', text: vu }, g);
+        el('text', { x: cx + 6, y: yd + 56 + 16, class: sa === 'Sí' ? 'fl-si' : 'fl-no', text: sa }, g);
+        flecha(g, 'M' + cx + ' ' + (yd + 56) + ' V' + (y + n._m.h));
+        y += n._m.h + FG;
       } else { caja(g, n, cx, y); y += FH + FG; }
     });
     return y - FG;
