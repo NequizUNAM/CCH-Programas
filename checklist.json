@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-28",
+ "actualizado": "2026-12-29",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -68,13 +68,13 @@
   "tareas": {
    "total": 80,
    "en-progreso": 4,
-   "hecho": 66,
-   "pendiente": 10
+   "hecho": 68,
+   "pendiente": 8
   },
   "verificaciones": {
-   "total": 149,
+   "total": 150,
    "en-progreso": 1,
-   "hecho": 142,
+   "hecho": 143,
    "pendiente": 5,
    "revisar": 1
   },
@@ -93,7 +93,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 120
+  "bitacora": 121
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -431,7 +431,7 @@
    "archivos": [
     "js/3d/motor3d.js"
    ],
-   "notas": "Se hace al terminar G20 (verificación 128): revisar cada asignatura y unidad (contenido, cifras, consola, desborde a 390/768/1280 px) y agregar elementos 3D del motor propio donde ayuden a entender. En las demás materias, las figuras 2D existentes se conservan por defecto y se les agrega el cambio a 3D donde aporte. Incluir (2026-12-23, LEC-024): en las páginas de Filosofía ya terminadas (1.1 a 1.6, 2.1 y 2.2), cotejar con el texto descargado de cada fuente las frases que se le atribuyen, no solo las citas textuales. Avance (2026-12-24): la auditoría general del sitio se hizo como V-129 (AUD-032): estática, 816 corridas en Chrome y contenido contra el programa. Sirve de punto de partida; la revisión de cada materia y unidad (V-128) sigue pendiente."
+   "notas": "Se hace al terminar G20 (verificación 128): revisar cada asignatura y unidad (contenido, cifras, consola, desborde a 390/768/1280 px) y agregar elementos 3D del motor propio donde ayuden a entender. En las demás materias, las figuras 2D existentes se conservan por defecto y se les agrega el cambio a 3D donde aporte. Incluir (2026-12-23, LEC-024): en las páginas de Filosofía ya terminadas (1.1 a 1.6, 2.1 y 2.2), cotejar con el texto descargado de cada fuente las frases que se le atribuyen, no solo las citas textuales. Avance (2026-12-24): la auditoría general del sitio se hizo como V-129 (AUD-032): estática, 816 corridas en Chrome y contenido contra el programa. Sirve de punto de partida; la revisión de cada materia y unidad (V-128) sigue pendiente. Avance (2026-12-29): barrido de las 293 páginas publicadas con un arnés jsdom (con lienzo 2D, sin Chromium): 0 errores de JavaScript al cargar, 0 archivos locales faltantes y 0 enlaces internos rotos. Falta la parte que necesita un navegador real: desborde a 390, 768 y 1280 px y escenas 3D."
   },
   {
    "id": "G22",
@@ -465,7 +465,7 @@
     "js/3d/c3d-circuitos.js",
     "css/c3d.css"
    ],
-   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131. Cibernética I terminada con G29 (2026-12-24): 25 páginas y 62 figuras con 3D (three.js r188, js/3d/c3d.js); sus 11 páginas sin figuras quedan en n/a. Total del sitio: 101 de 790 figuras con 3D. Estadística I, anexo A.2 (G30, 2026-12-24): sus 9 figuras tienen 3D (three.js, js/3d/c3d-est.js). Estadística I terminada con G40 (2026-12-25). Cibernética II terminada con G41 (2026-12-25): 22 figuras en 18 temáticas. G63 (2026-12-27): Estadística I y II quedan fuera (solo 2D, fig3d n/a). G65: Cibernética I pendiente de rehacer su 3D con volumen (tipo cubo).",
+   "notas": "Solicitud del autor (2026-12-23): «anota en el checklist revisar todoas las materias y unidades para realziar sus imagenes y diseños DE 2D A 3D e irlos anotando en el checklists para ir revisando el avanzvce». Método: (1) inventario de cada página de las 12 asignaturas (figuras 2D: SVG, canvas e imágenes de contenido, y cuántas ya tienen interruptor 2D | 3D), anotado en el campo fig3d de cada temática y anexo; (2) conversión por materia y unidad: la figura 2D se conserva por defecto y se le acopla la versión 3D del motor propio (js/3d/motor3d.js y figura23.js, como en Filosofía), comprobada con PHP (encuadre, choques y rótulos) y en el arnés a 390, 768 y 1280 px; (3) cada página convertida se anota en su fig3d y en la bitácora. Relación: G20 (Filosofía, en curso) y G21 (auditoría de cada materia y unidad, verificación 128). Inventario (2026-12-23, arnés temporal _hfig.html a 1280 px, figuras presentes al cargar cada página): 251 temáticas y anexos, 780 figuras grandes (SVG, canvas o imágenes de 300 px o más de ancho, o de viewBox si están ocultas), 328 pequeñas (ilustraciones de enunciados, como dados o fichas: se conservan en 2D salvo que el 3D ayude) y 28 con 3D (Filosofía I y Filosofía II 1.1 a 1.3). Sin figuras grandes al cargar: 1 página de Matemáticas I, 11 de Cibernética I y 9 de Cibernética II (revisar a mano: pueden dibujarse al interactuar) y las 25 páginas de Filosofía II y Temas Selectos por construir. Estado por página en fig3d: hecho si todas sus figuras grandes tienen 3D, en-progreso si solo algunas, pendiente si ninguna. Orden: Filosofía y Temas Selectos dentro de G20 (sus páginas nuevas ya nacen con 2D y 3D); después Estadística I y II, Matemáticas I a IV y Cibernética I y II, unidad por unidad, eligiendo primero las figuras donde el 3D ayuda a entender (cuerpos, superficies, espacio muestral, circuitos, sistemas); cada página convertida se vuelve a inventariar y se anota. Cibernética I (2026-12-24): por solicitud del autor, sus modelos 3D se hacen con three.js en lugar del motor propio; ver G29 y la verificación 131. Cibernética I terminada con G29 (2026-12-24): 25 páginas y 62 figuras con 3D (three.js r188, js/3d/c3d.js); sus 11 páginas sin figuras quedan en n/a. Total del sitio: 101 de 790 figuras con 3D. Estadística I, anexo A.2 (G30, 2026-12-24): sus 9 figuras tienen 3D (three.js, js/3d/c3d-est.js). Estadística I terminada con G40 (2026-12-25). Cibernética II terminada con G41 (2026-12-25): 22 figuras en 18 temáticas. G63 (2026-12-27): Estadística I y II quedan fuera (solo 2D, fig3d n/a). G65: Cibernética I pendiente de rehacer su 3D con volumen (tipo cubo). Avance (2026-12-29): Cibernética I con volumen tipo cubo (G65).",
    "avance": {
     "fecha": "2026-12-24",
     "total": {
@@ -623,14 +623,14 @@
     "materias/cib1/",
     "materias/cib2/"
    ],
-   "notas": "Hallazgos V-129. (1) 39 temáticas sin infografía, todas de Filosofía I (11), Filosofía II (12), TSF I (8) y TSF II (8); las otras 8 asignaturas la tienen en cada tema. (2) Filosofía y Temas Selectos no tienen anexos; las otras 8 asignaturas tienen de 1 a 3, de repaso (como «Todo Matemáticas I») o complementarios (como «Código ASCII»). (3) 20 páginas construidas sin SVG ni lienzo: Mat I 4.5; Cib I 2.1, 2.3, 2.9, 2.10, 2.11, 2.15, 3.10, 3.11, 3.12 y el anexo del código ASCII; Cib II 2.1, 2.3, 2.5, 2.6, 2.7, 3.2, 4.5, 4.7 y el anexo de ejercicios. Usan tablas, código o texto; valorar en cada una si ayuda una figura (diagrama de flujo de las estructuras de control, mapa de Karnaugh con sus agrupaciones, escalera de conversión de bases, arreglo bidimensional, jerarquía de menús). Hacer después de G20, con las reglas de cada asignatura y las cifras comprobadas con PHP."
+   "notas": "Hallazgos V-129. (1) 39 temáticas sin infografía, todas de Filosofía I (11), Filosofía II (12), TSF I (8) y TSF II (8); las otras 8 asignaturas la tienen en cada tema. (2) Filosofía y Temas Selectos no tienen anexos; las otras 8 asignaturas tienen de 1 a 3, de repaso (como «Todo Matemáticas I») o complementarios (como «Código ASCII»). (3) 20 páginas construidas sin SVG ni lienzo: Mat I 4.5; Cib I 2.1, 2.3, 2.9, 2.10, 2.11, 2.15, 3.10, 3.11, 3.12 y el anexo del código ASCII; Cib II 2.1, 2.3, 2.5, 2.6, 2.7, 3.2, 4.5, 4.7 y el anexo de ejercicios. Usan tablas, código o texto; valorar en cada una si ayuda una figura (diagrama de flujo de las estructuras de control, mapa de Karnaugh con sus agrupaciones, escalera de conversión de bases, arreglo bidimensional, jerarquía de menús). Hacer después de G20, con las reglas de cada asignatura y las cifras comprobadas con PHP. Punto 3 valorado (2026-12-29): Cib I 3.12 lleva ya dos diagramas de flujo (for y while con la condición antes; do-while con la condición después), con el nuevo tipo «repetir» en CIB.flujo (js/labs/motor-cib.js) y tools/cib/cib1_u3.php. En las demás páginas de la lista la figura ya existe en HTML y la cuenta de V-129 solo buscaba SVG o lienzo: mapa de Karnaugh con agrupaciones (C.kmapHTML, 2.9 a 2.11), cards y focos binarios (2.1, 2.2, A.2), cuadrícula de la matriz (Cib II 2.6 y 2.7), visor de código tipo IDE (Cib I 3.10 y 3.11, Cib II 2.x, 3.2, 4.x) y la gráfica del sistema en Mat I 4.2 (repetirla en 4.5 iría contra la regla de no repetir elementos). Los diagramas de ciclos tampoco se repiten en Cib II 2.3 por la misma regla. Puntos 1 y 2 (infografías y anexos de Filosofía y Temas Selectos) siguen esperando a G20."
   },
   {
    "id": "G26",
    "grupo": "construccion",
    "titulo": "Mantenimiento: generadores desactualizados, versiones de los recursos base y archivos sueltos publicados",
-   "estado": "pendiente",
-   "fecha": null,
+   "estado": "hecho",
+   "fecha": "2026-12-29",
    "archivos": [
     "tools/paginas_est.py",
     "tools/paginas_est_nuevas.py",
@@ -638,7 +638,7 @@
     "tools/aula_est/",
     "README.md"
    ],
-   "notas": "Hallazgos V-129. (1) Los generadores de Python no conocen lo que se agregó a mano después de su último cambio (paginas_est.py, 16 de diciembre; paginas_est_nuevas.py y paginas_est_datos.py, 17 de diciembre): ninguno menciona ejercicios.css, ejercicios.js ni los *-ej.js, que ya cargan 6 páginas de Estadística, ni los módulos de sus 5 anexos (axioma.js, est/anexos.js, est1-anexo-02.js y est2-anexo-03.js). Volver a generar borraría esos módulos. En esta PC no hay Python: actualizar los .py a mano o anotar en el README que no se corran sin integrar antes esos cambios. (2) 152 archivos locales se cargan sin ?v= (3019 referencias en 271 páginas; entre ellos main.css, config.js, data.js, header.js, footer.js, util.js, app.js y los motores de los laboratorios). GitHub Pages los sirve con max-age=600: después de publicar, un navegador puede usar hasta 10 minutos una copia vieja y mezclar versiones. Propuesta: huella md5, como en Estadística. El anexo de Swing queda fuera a propósito: su service worker trae primero la red. (3) tools/aula_est/*.html se publican aunque nada los enlaza: 7 fragmentos sin lang, title ni viewport y 23 referencias rotas a auth-config.js, aula-header.js y aula-datos.js. Moverlos fuera de lo publicado o marcarlos con noindex. (4) Peso: mediana de 786 KB por página; las infografías más pesadas son las de Mat III (1566 KB), Mat IV (1424 KB), Mat II (1208 KB) y Cib I (1111 KB). Auditoría AUD-047 (2026-12-25): (5) css/est/fdp.css tenía ?v= viejo (89578d68) en los anexos A.1 y A.2 de Est II: corregido a a6d6076c; al cambiar una hoja con huella hay que recalcularla en todas las páginas que la cargan, no solo en la que se edita. (6) En la copia de trabajo, js/labs/est/tema.js, tools/paginas_est_datos.py y tools/paginas_est_nuevas.py tienen fines de línea mezclados (git los normaliza a LF con core.autocrlf=true, así que no cambia lo publicado); unificar a un solo estilo cuando se toquen. (7) Filosofía usa ?v=20261224 (fecha) en 17 páginas: si se cambia un archivo, subir la fecha. Nota (2026-12-25): en esta PC sí hay Python, en el entorno de Moodle_DGTIC_Bots. Hallazgo AUD-054 (2026-12-26): las huellas ?v= se calculan sobre los bytes de la copia de trabajo, y con core.autocrlf=true el mismo contenido puede estar en LF o en CRLF (un pull con autostash dejó 17 archivos en CRLF), así que un mismo archivo puede tener dos huellas. No rompe nada, porque la huella solo cambia cuando cambia el texto; para que no dependa de la PC, los generadores pueden calcularla sobre el contenido normalizado a LF. js/labs/est/tema.js sigue con fines mezclados (su huella 2669a481 corresponde a esa copia, no a la publicada)."
+   "notas": "Hallazgos V-129. (1) Los generadores de Python no conocen lo que se agregó a mano después de su último cambio (paginas_est.py, 16 de diciembre; paginas_est_nuevas.py y paginas_est_datos.py, 17 de diciembre): ninguno menciona ejercicios.css, ejercicios.js ni los *-ej.js, que ya cargan 6 páginas de Estadística, ni los módulos de sus 5 anexos (axioma.js, est/anexos.js, est1-anexo-02.js y est2-anexo-03.js). Volver a generar borraría esos módulos. En esta PC no hay Python: actualizar los .py a mano o anotar en el README que no se corran sin integrar antes esos cambios. (2) 152 archivos locales se cargan sin ?v= (3019 referencias en 271 páginas; entre ellos main.css, config.js, data.js, header.js, footer.js, util.js, app.js y los motores de los laboratorios). GitHub Pages los sirve con max-age=600: después de publicar, un navegador puede usar hasta 10 minutos una copia vieja y mezclar versiones. Propuesta: huella md5, como en Estadística. El anexo de Swing queda fuera a propósito: su service worker trae primero la red. (3) tools/aula_est/*.html se publican aunque nada los enlaza: 7 fragmentos sin lang, title ni viewport y 23 referencias rotas a auth-config.js, aula-header.js y aula-datos.js. Moverlos fuera de lo publicado o marcarlos con noindex. (4) Peso: mediana de 786 KB por página; las infografías más pesadas son las de Mat III (1566 KB), Mat IV (1424 KB), Mat II (1208 KB) y Cib I (1111 KB). Auditoría AUD-047 (2026-12-25): (5) css/est/fdp.css tenía ?v= viejo (89578d68) en los anexos A.1 y A.2 de Est II: corregido a a6d6076c; al cambiar una hoja con huella hay que recalcularla en todas las páginas que la cargan, no solo en la que se edita. (6) En la copia de trabajo, js/labs/est/tema.js, tools/paginas_est_datos.py y tools/paginas_est_nuevas.py tienen fines de línea mezclados (git los normaliza a LF con core.autocrlf=true, así que no cambia lo publicado); unificar a un solo estilo cuando se toquen. (7) Filosofía usa ?v=20261224 (fecha) en 17 páginas: si se cambia un archivo, subir la fecha. Nota (2026-12-25): en esta PC sí hay Python, en el entorno de Moodle_DGTIC_Bots. Hallazgo AUD-054 (2026-12-26): las huellas ?v= se calculan sobre los bytes de la copia de trabajo, y con core.autocrlf=true el mismo contenido puede estar en LF o en CRLF (un pull con autostash dejó 17 archivos en CRLF), así que un mismo archivo puede tener dos huellas. No rompe nada, porque la huella solo cambia cuando cambia el texto; para que no dependa de la PC, los generadores pueden calcularla sobre el contenido normalizado a LF. js/labs/est/tema.js sigue con fines mezclados (su huella 2669a481 corresponde a esa copia, no a la publicada). Resuelto (2026-12-29, pedido de Nekiz: «todo el checklist, sube la rama main y únelo»): (1) aviso en el encabezado de tools/paginas_est.py, paginas_est_nuevas.py y paginas_est_datos.py y en el README («Mantenimiento»): no se corren sin integrar antes los módulos agregados a mano. (2) tools/huellas.php: ?v= con md5 de 8 caracteres sobre el contenido normalizado a LF en los 3665 <link> y <script> locales de 292 páginas (fuera el anexo de Swing, por su service worker); sustituye las huellas de fecha de Filosofía y corrige huellas viejas como la de axioma.css (ed9411f3 → 0c19f35d). Se corre después de cualquier cambio de .css o .js o de un generador; --revisar solo cuenta. (3) _config.yml excluye tools/, docs/ y temporal/ de GitHub Pages; ninguna página enlaza ahí. (4) Peso: queda como dato. (5) y (7) los resuelve huellas.php. (6) En el repositorio los tres archivos ya están en LF (git ls-files --eol); la mezcla solo era de la copia de trabajo en Windows."
   },
   {
    "id": "G27",
@@ -663,7 +663,7 @@
     "materias/mat1/u1-01-significado-de-los-numeros.html",
     "materias/cib1/u1-05-sustentabilidad.html"
    ],
-   "notas": "Hallazgo V-129: de 577 ligas externas responden 563 y 2 de LibreTexts que daban 404 se corrigieron (Mat I 1.2). Quedan por abrir a mano en un navegador: 9 sitios que rechazan a los clientes automáticos con 403 (artículo de Turing en Mind de OUP, Wiley, ACM, ETHW, UMN, MIT Press, Royal Society, Banxico e ISO); un PDF de redescolar.ilce.edu.mx que no respondió en 90 s (Mat I 1.1); y el artículo de nature.com s41591-023-02419-z, que dio 502 dos veces (Cib I 1.5). No se intentó saltar esos bloqueos. El texto «http://www. unamiradaalaciencia…» viene así en el programa (data) y no es una liga: se deja igual."
+   "notas": "Hallazgo V-129: de 577 ligas externas responden 563 y 2 de LibreTexts que daban 404 se corrigieron (Mat I 1.2). Quedan por abrir a mano en un navegador: 9 sitios que rechazan a los clientes automáticos con 403 (artículo de Turing en Mind de OUP, Wiley, ACM, ETHW, UMN, MIT Press, Royal Society, Banxico e ISO); un PDF de redescolar.ilce.edu.mx que no respondió en 90 s (Mat I 1.1); y el artículo de nature.com s41591-023-02419-z, que dio 502 dos veces (Cib I 1.5). No se intentó saltar esos bloqueos. El texto «http://www. unamiradaalaciencia…» viene así en el programa (data) y no es una liga: se deja igual. Sin cambio (2026-12-29): esos sitios rechazan a los navegadores automáticos, así que solo se pueden abrir a mano en el navegador del autor."
   },
   {
    "id": "G29",
@@ -712,7 +712,7 @@
     "js/labs/motor-cib.js",
     "css/main.css"
    ],
-   "notas": "Hallazgo de V-130 (2026-12-24). Queda para decisión del autor porque cambia cómo se usan las figuras en el celular. (1) En 9 páginas de Cib II (1.1, 1.2, 1.3, 1.5, 2.2, 2.9, 3.1, 3.4 y 4.3), cada renglón de un diagrama UML (nombre de la clase, atributos y métodos: text.uml-nom y text.uml-txt con tabindex=0) se toca para ver su explicación. A 390 px esos renglones miden de 4 a 17 px de alto (109 en total) y están pegados, así que un área invisible no alcanza los 44 px. Opciones: (a) en celular, bajo cada diagrama, la lista de sus miembros como botones de 44 px que abren la misma explicación; (b) en celular, tocar una clase abre una ficha con sus miembros; (c) dejarlo a la vista ampliada (botón Ampliar), donde los renglones se ven más grandes. (2) .mx-fig lleva touch-action: none en todas las figuras de Matemáticas para que los puntos se puedan arrastrar. Eso impide desplazar la página cuando el dedo empieza sobre una figura que solo se toca o solo se mira. Propuesta: touch-action: none solo en las figuras con puntos arrastrables (role=slider) y manipulation en las demás. En V-130 ya se aplicó en el muro de fracciones (Mat I 1.3) y en el diagrama sagital (Mat IV 1.1)."
+   "notas": "Hallazgo de V-130 (2026-12-24). Queda para decisión del autor porque cambia cómo se usan las figuras en el celular. (1) En 9 páginas de Cib II (1.1, 1.2, 1.3, 1.5, 2.2, 2.9, 3.1, 3.4 y 4.3), cada renglón de un diagrama UML (nombre de la clase, atributos y métodos: text.uml-nom y text.uml-txt con tabindex=0) se toca para ver su explicación. A 390 px esos renglones miden de 4 a 17 px de alto (109 en total) y están pegados, así que un área invisible no alcanza los 44 px. Opciones: (a) en celular, bajo cada diagrama, la lista de sus miembros como botones de 44 px que abren la misma explicación; (b) en celular, tocar una clase abre una ficha con sus miembros; (c) dejarlo a la vista ampliada (botón Ampliar), donde los renglones se ven más grandes. (2) .mx-fig lleva touch-action: none en todas las figuras de Matemáticas para que los puntos se puedan arrastrar. Eso impide desplazar la página cuando el dedo empieza sobre una figura que solo se toca o solo se mira. Propuesta: touch-action: none solo en las figuras con puntos arrastrables (role=slider) y manipulation en las demás. En V-130 ya se aplicó en el muro de fracciones (Mat I 1.3) y en el diagrama sagital (Mat IV 1.1). Punto 2 hecho (2026-12-29): .mx-fig pasa a touch-action: manipulation y solo .mx-fig:has(.mx-drag) y .mx-drag (puntos arrastrables, role=slider) quedan en none; ningún otro laboratorio de Matemáticas arrastra sobre .mx-fig (revisado: pointerdown solo en motor-mat.js, Cc.drag). Punto 1 (renglones UML en celular, opciones a, b o c) sigue esperando la decisión del autor."
   },
   {
    "id": "G31",
@@ -1160,14 +1160,14 @@
    "id": "G65",
    "grupo": "diseno",
    "titulo": "Cibernética I: refactorizar y mejorar los elementos 3D con diseño tipo cubo (volumen), no plano",
-   "estado": "pendiente",
-   "fecha": null,
+   "estado": "hecho",
+   "fecha": "2026-12-29",
    "archivos": [
     "js/3d/c3d.js",
     "js/3d/c3d-cib1.js",
     "materias/cib1/"
    ],
-   "notas": "Petición del autor (2026-12-27): «deja como pendiente cibernética 1 para elementos 3d; quiero un diseño tipo cubo, no plano en el 3D; se refactoriza y se mejora»."
+   "notas": "Petición del autor (2026-12-27): «deja como pendiente cibernética 1 para elementos 3d; quiero un diseño tipo cubo, no plano en el 3D; se refactoriza y se mejora». Hecho (2026-12-29): js/3d/c3d.js, en Cibernética I (body data-codigo CIB1-… o <body data-c3d-cubo=\"si\">) cada relleno sube como bloque: una pieza chica tanto como 0.6 de su lado corto (casi un cubo, entre 0.02 y 0.075 del lado mayor de la figura); una tarjeta o panel de más del 12 % de la figura es una plataforma baja (0.006 a 0.02), y ninguna pila pasa de 0.16. Bisel mayor (hasta 0.006). Las demás materias no cambian. Medido sobre los rectángulos de las 52 figuras de Cib I: altura media de 0.011 a 0.032 del lado mayor (unas 3 veces) y la pila más alta 0.15 (1.1). 0 errores de JS en las 40 páginas de Cib I y las 31 de Cib II. Falta que el autor lo vea en su navegador: aquí no hay Chromium ni WebGL."
   },
   {
    "id": "G66",
@@ -15729,7 +15729,7 @@
     "regla": "Solicitud del autor (2026-12-26) y regla permanente de medir la carga al final de cada trabajo.",
     "como": "Revisión estática de lo que pide cada página al abrir (no había Chromium en esta sesión): bytes de los archivos que cambian y ruta de carga de realista.js. Render sin pantalla de la protoboard (4 pestañas) y del DIP con headless-gl.",
     "estado": "revisar",
-    "resultado": "Al abrir, Estadística I, II y Cibernética II solo suman 1.9 KB sin comprimir (c3d.js); no piden realista.js ni three.js. Cibernética I suma lo mismo más 1.3 KB (cib1-u2.js) en 2.6, 2.8 y 2.12. realista.js (19 KB) y three.js solo se piden al elegir 3D, o al abrir los anexos A.1 y A.3 (3D por naturaleza). El entorno de estudio se genera una vez por página, sin texturas descargadas. Falta medir tiempos en Chromium con celular simulado, como en las verificaciones 140 y 141."
+    "resultado": "Al abrir, Estadística I, II y Cibernética II solo suman 1.9 KB sin comprimir (c3d.js); no piden realista.js ni three.js. Cibernética I suma lo mismo más 1.3 KB (cib1-u2.js) en 2.6, 2.8 y 2.12. realista.js (19 KB) y three.js solo se piden al elegir 3D, o al abrir los anexos A.1 y A.3 (3D por naturaleza). El entorno de estudio se genera una vez por página, sin texturas descargadas. Falta medir tiempos en Chromium con celular simulado, como en las verificaciones 140 y 141. Repetido el 2026-12-29 con el arnés jsdom (bytes locales pedidos al abrir, sin comprimir, después de G26 y G65): Estadística I, 17 páginas, mediana 529 KB (máx. 782); Estadística II, 16, mediana 472 KB (máx. 679); Cibernética II, 31, mediana 676 KB (máx. 754); Cibernética I, 40, mediana 784 KB (máx. 940). Ninguna página de esas cuatro pide three.js ni realista.js al abrir, salvo los anexos A.1 y A.3 de Cib I, que son 3D por naturaleza. Lo más pesado en Estadística es main.css (169 KB), el motor de su laboratorio y data/catalogo.json (66 KB); GitHub Pages los sirve comprimidos. Sigue en «revisar»: los tiempos en Chromium con celular simulado no se pueden medir aquí (no hay navegador); se miden en la PC del autor."
    },
    {
     "n": 143,
@@ -15829,6 +15829,16 @@
      "Modal de métodos: aria-labelledby apuntaba a un título que no existía hasta abrir un paso.",
      "Arrastre de ◢: si se soltaba antes del siguiente cuadro se perdía el último movimiento."
     ]
+   },
+   {
+    "n": 150,
+    "titulo": "Barrido de las 293 páginas después de G26, D13, G65 y G25 (2026-12-29)",
+    "alcance": "Todas las páginas publicadas (index, 404, materias/*, infografias/*)",
+    "regla": "Pedido de Nekiz (2026-12-29): «todo el checklist, sube la rama main y únelo»; regla de auditar la carga al final.",
+    "como": "Arnés jsdom 31 con @napi-rs/canvas: carga cada página con sus scripts locales y los de CDN desde copias de npm, espera la carga y 0.8 s, y anota errores, archivos que faltan y bytes pedidos. Script aparte para enlaces internos (href y src locales que no existen). Panel de focos de 2.1 probado con clic y con 200 en la card decimal (C8, 11001000, 310). Diagramas de 3.12 dibujados y revisados como imagen.",
+    "estado": "hecho",
+    "resultado": "293 páginas: 0 errores de JavaScript (solo las fuentes de Google Fonts y sweetalert2 de CDN, que el arnés no descarga), 0 archivos locales faltantes, 0 enlaces internos rotos. php tools/huellas.php --revisar: 0 referencias por cambiar.",
+    "correcciones": []
    }
   ]
  },
@@ -16368,6 +16378,10 @@
   {
    "fecha": "2026-12-28",
    "descripcion": "Unión de los cambios locales (commit b3b5558) con origin/main (05bf8c7). Los dos lados habían usado los mismos números: se conservan G55 a G57 y la verificación 142 ya publicados, y los locales se recorren: G55 a G64 pasan a G58 a G67, y las verificaciones 142 a 148 pasan a 143 a 149. Se combinaron el integrado por separado (G59) con los rayos X, los datasheets y el estilo realista del anexo A.1."
+  },
+  {
+   "fecha": "2026-12-29",
+   "descripcion": "Pendientes del checklist en la rama pendientes-checklist-2026-12-29 (pedido de Nekiz: «todo el checklist, sube la rama main y únelo»): G26 hecha (huellas ?v= con tools/huellas.php, aviso en los generadores de Estadística y _config.yml), D13 punto 2 hecho, G65 hecha (volumen tipo cubo en Cib I), G25 punto 3 valorado (diagramas de ciclos en Cib I 3.12), verificación 150 (barrido de 293 páginas sin errores) y 142 actualizada con bytes. Panel de focos (G42/G67) y datasheets del anexo A.1 (G55 a G57) confirmados en main."
   }
  ],
  "comentarios": [
