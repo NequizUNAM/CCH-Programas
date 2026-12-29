@@ -574,7 +574,10 @@ button.chipx:hover{transform:translateY(-2px)}
 .tabla-mx{min-width:0}
 .tabla-mx td,.tabla-mx th{padding:.4rem .6rem}
 .tabla-mx td.hl{background:var(--pastel-crema);font-weight:800}
-.mx-fig{width:100%;height:auto;display:block;background:var(--blanco);border:1px solid var(--borde);border-radius:12px;touch-action:none}
+.mx-fig{width:100%;height:auto;display:block;background:var(--blanco);border:1px solid var(--borde);border-radius:12px;touch-action:manipulation}
+/* D13 (2026-12-29): solo las figuras con puntos que se arrastran (role=slider, .mx-drag) bloquean el desplazamiento con el dedo;
+   en las demás, el dedo que empieza sobre la figura desplaza la página. */
+.mx-fig:has(.mx-drag),.mx-drag{touch-action:none}
 .mx-leyenda{display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.85rem;margin:.5rem 0 0}
 .mx-leyenda i{display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.3rem;vertical-align:-1px}
 .mx-big{font-size:1.15rem}
