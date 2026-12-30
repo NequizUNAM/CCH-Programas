@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-29",
+ "actualizado": "2026-12-30",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -21,8 +21,8 @@
  "resumen": {
   "paginas": {
    "total": 284,
-   "hecho": 264,
-   "pendiente": 20
+   "hecho": 265,
+   "pendiente": 19
   },
   "por_asignatura": {
    "mat1": {
@@ -53,8 +53,8 @@
     "hecho": 13
    },
    "fil2": {
-    "hecho": 9,
-    "pendiente": 4
+    "hecho": 10,
+    "pendiente": 3
    },
    "tsf1": {
     "hecho": 1,
@@ -84,16 +84,16 @@
   },
   "fig3d": {
    "paginas": 271,
-   "figuras": 798,
-   "con3d": 130,
+   "figuras": 799,
+   "con3d": 131,
    "por_estado": {
-    "hecho": 64,
+    "hecho": 65,
     "n/a": 64,
-    "pendiente": 143
+    "pendiente": 142
    }
   },
   "por_revisar": [],
-  "bitacora": 121
+  "bitacora": 122
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -420,7 +420,7 @@
     "css/fil/fil.css",
     "js/labs/fil/"
    ],
-   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2.  Avance (2026-12-25): FIL2 U2 iniciada; 2.1 «Génesis e historicidad de la estética» terminada (escalera de Diotima 2D | 3D con laboratorio de orden, línea de tiempo, Kant, Benjamin; verificación 123). El texto del programa de Filosofía I-II se extrae del PDF oficial con tools/pdftxt.php (sale en temporal/fil2u2/programa_fil.txt). Sigue 2.2 «Categorías estéticas» (la estrategia del programa: Invitación a la estética de Sánchez Vázquez, siete categorías y exposición de fotografía).  Avance (2026-12-26): 2.2 «Categorías estéticas» terminada (mapa de las siete categorías 2D | 3D con laboratorio; Sánchez Vázquez desde la Antología de Filosofía de la Olimpiada UNAM 2025, que también trae a Hume, Gadamer, Schopenhauer y Benjamin: útil para 2.3 y 2.4). Sigue 2.3 «El arte y la obra de arte»."
+   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2.  Avance (2026-12-25): FIL2 U2 iniciada; 2.1 «Génesis e historicidad de la estética» terminada (escalera de Diotima 2D | 3D con laboratorio de orden, línea de tiempo, Kant, Benjamin; verificación 123). El texto del programa de Filosofía I-II se extrae del PDF oficial con tools/pdftxt.php (sale en temporal/fil2u2/programa_fil.txt). Sigue 2.2 «Categorías estéticas» (la estrategia del programa: Invitación a la estética de Sánchez Vázquez, siete categorías y exposición de fotografía).  Avance (2026-12-26): 2.2 «Categorías estéticas» terminada (mapa de las siete categorías 2D | 3D con laboratorio; Sánchez Vázquez desde la Antología de Filosofía de la Olimpiada UNAM 2025, que también trae a Hume, Gadamer, Schopenhauer y Benjamin: útil para 2.3 y 2.4). Sigue 2.3 «El arte y la obra de arte». Avance (2026-12-30): FIL2 U2 2.3 «El arte y la obra de arte» terminada (figura «Los indiscernibles» 2D | 3D y laboratorio de concepciones); sigue 2.4 «Experiencia estética y juicio estético»."
   },
   {
    "id": "G21",
@@ -13383,14 +13383,14 @@
      "numeracion": "2.3",
      "titulo": "El arte y la obra de arte",
      "archivo": "materias/fil2/u2-03-el-arte-y-la-obra-de-arte.html",
-     "estado": "pendiente",
+     "estado": "hecho",
      "bloques": {
       "1": "hecho",
-      "2": "pendiente",
-      "3": "pendiente",
-      "4": "pendiente",
-      "5": "pendiente",
-      "6": "pendiente",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "hecho",
+      "5": "hecho",
+      "6": "hecho",
       "7": "hecho"
      },
      "cambios": [
@@ -13398,16 +13398,29 @@
        "fecha": "2026-12-22",
        "descripcion": "Página creada vacía con header y footer compartidos; el diseño se hará cuando el autor lo indique (verificación 111).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-30",
+       "descripcion": "Investigación cerrada (sin inventar) con lo que se leyó el 2026-12-30: programa 2024 de Filosofía II, unidad 2 (aprendizajes, temática y referencias, pp. 53-54; la unidad no trae estrategia propia para esta temática); T. Adajian, «The Definition of Art», SEP (revisión de 2024); Platón, República X (versión inglesa de Pressbooks, Toronto Metropolitan University); Kant, Crítica del juicio §46 (eBooks@Adelaide); Tolstói, ¿Qué es el arte?, cap. V (Maude, Standard Ebooks); Bell, Art (1914), párr. 4 (extracto de CSULB) y Tate; Wikipedia en inglés «Fountain (Duchamp)», «Arthur Danto» y «What Is Art?»; Wellesley Magazine (Brillo Box del Davis Museum) y L. Bordonaba (Books & Ideas, 2016). Cada cita se cotejó con la página fuente; las traducciones son de la página. No se repite lo de la 2.1 (mímesis de Aristóteles, aura de Benjamin, «mundo del arte» de Danto).",
+       "aplicado": false
+      },
+      {
+       "fecha": "2026-12-30",
+       "descripcion": "Página construida: 6 secciones (concepciones; imitación y las tres camas de Platón; expresión de Tolstói y genio de Kant; forma significante de Bell; Fuente de 1917, Weitz, Dickie, Brillo Box y Danto; figura y laboratorio), figura acoplada 2D | 3D «Los indiscernibles» (dos cajas genéricas iguales, en tienda y en galería, y cinco lentes; versión de celular con las lentes en dos filas), laboratorio «¿qué concepción habla?» con 8 tarjetas, 7 ejercicios, glosario de 12 conceptos y 9 fuentes. Prueba con el arnés jsdom: 0 errores de JS, 2D a 720 y 400 de ancho y 3D dibujado (motor propio en lienzo 2D) revisados como imagen.",
+       "aplicado": false
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 0,
+      "estado": "hecho",
+      "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Página por construir (G20): se hará con sus figuras 2D y la versión 3D acoplada."
-     }
+      "con3d": 1,
+      "revisado": "2026-12-30",
+      "nota": "Los indiscernibles: 2D por defecto y 3D acoplado (motor propio)."
+     },
+     "verificaciones": [
+      123
+     ]
     },
     {
      "id": "FIL2-U2-T04",
@@ -15490,7 +15503,8 @@
     "estado": "en-progreso",
     "avance": [
      "2026-12-25 · FIL2-U2-T01 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 7/7 ejercicios, laboratorio de la escalera de Diotima en 2D y 3D, texto mínimo 13.1 px. Fuentes y cotejo en el registro de la página.",
-     "2026-12-26 · FIL2-U2-T02 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 7/7 ejercicios, mapa de las categorías en 2D y 3D con laboratorio, texto mínimo 13.1 px. Fuentes y cotejo en el registro de la página."
+     "2026-12-26 · FIL2-U2-T02 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 7/7 ejercicios, mapa de las categorías en 2D y 3D con laboratorio, texto mínimo 13.1 px. Fuentes y cotejo en el registro de la página.",
+     "2026-12-30 · FIL2-U2-T03 terminada: 0 errores de JS en el arnés jsdom (no hay Chromium en la nube; el desborde a 390, 768 y 1280 px queda para la PC), figura 2D revisada a 720 y 400 de ancho y 3D dibujado, 8/8 tarjetas del laboratorio, 7 ejercicios. Fuentes y cotejo en el registro de la página."
     ]
    },
    {
@@ -16382,6 +16396,10 @@
   {
    "fecha": "2026-12-29",
    "descripcion": "Pendientes del checklist en la rama pendientes-checklist-2026-12-29 (pedido de Nekiz: «todo el checklist, sube la rama main y únelo»): G26 hecha (huellas ?v= con tools/huellas.php, aviso en los generadores de Estadística y _config.yml), D13 punto 2 hecho, G65 hecha (volumen tipo cubo en Cib I), G25 punto 3 valorado (diagramas de ciclos en Cib I 3.12), verificación 150 (barrido de 293 páginas sin errores) y 142 actualizada con bytes. Panel de focos (G42/G67) y datasheets del anexo A.1 (G55 a G57) confirmados en main."
+  },
+  {
+   "fecha": "2026-12-30",
+   "descripcion": "FIL2-U2-T03 «El arte y la obra de arte» construida (G20, verificación 123), a pedido de Nekiz («Sí, sigue»), en la rama fil2-u2-t03."
   }
  ],
  "comentarios": [

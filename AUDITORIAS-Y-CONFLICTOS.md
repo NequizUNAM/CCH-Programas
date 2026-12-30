@@ -97,6 +97,7 @@ Cada entrada lleva fecha, alcance (archivos), qué se encontró, qué se hizo y 
 | AUD-064 | 2026-12-29 | Figuras de Matemáticas que no dejaban desplazar la página en el celular (D13, punto 2) | Revisado que solo `Cc.drag` de `motor-mat.js` arrastra dentro de `.mx-fig` | `.mx-fig` pasa a `touch-action: manipulation`; `.mx-fig:has(.mx-drag)` y `.mx-drag` quedan en `none` |
 | AUD-065 | 2026-12-29 | Volumen tipo cubo en el 3D de Cib I (G65) | 0 errores de JS en Cib I y Cib II con jsdom; alturas medidas sobre los rectángulos de 52 figuras: media de 0.011 a 0.032 del lado mayor, pila máxima 0.15 | Sin prueba visual: no hay Chromium ni WebGL en la sesión; la revisa el autor en su navegador |
 | AUD-066 | 2026-12-29 | Diagramas de flujo de los ciclos en Cib I 3.12 (G25) | Dibujados en jsdom y revisados como imagen (napi-rs/canvas): for/while con la condición antes y do-while con la condición después | Nuevo tipo `repetir` en `CIB.flujo`; regenerado con `tools/cib/generar.php cib1 3`, `meta_paginas.php`, `glosario.php` y `huellas.php` |
+| AUD-067 | 2026-12-30 | FIL2 2.3 «El arte y la obra de arte» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada como imagen a 720 y 400 de ancho y 3D dibujado con el motor propio; laboratorio de 8 tarjetas probado | Citas cotejadas en sus páginas fuente con lectura web (sin Gutenberg ni el PDF del CCH por curl: la red de la sesión los bloquea). Cajas genéricas para no reproducir la obra de Warhol ni el diseño comercial |
 
 ## Pulls y conflictos (CNF)
 
