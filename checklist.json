@@ -66,10 +66,11 @@
    }
   },
   "tareas": {
-   "total": 80,
+   "total": 81,
    "en-progreso": 4,
    "hecho": 68,
-   "pendiente": 8
+   "pendiente": 8,
+   "revisar": 1
   },
   "verificaciones": {
    "total": 150,
@@ -93,7 +94,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 124
+  "bitacora": 125
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1192,6 +1193,23 @@
     "css/focos-binarios.css"
    ],
    "notas": "Petición del autor (2026-12-27): «para la página u2-01-sistemas-de-numeracion-y-conversiones.html la sección Cards de conversión y focos binarios: se puede alternar un fondo claro u oscuro para los focos». Hecho: Focos.panel agrega sobre los focos el grupo «Fondo de los focos: Claro / Oscuro» (botones de 44 px con aria-pressed); la elección se guarda en localStorage (fb-fondo, con try/catch). En oscuro: caja #0B1220, focos apagados gris pizarra, encendidos amarillos con brillo, y los colores de binario y hexadecimal se aclaran (#8EC5FF y #FFB870) para que se lean. Solo afecta al panel de 2.1; las filas de focos de 2.2 y del anexo A.2 no cambian."
+  },
+  {
+   "id": "G68",
+   "grupo": "diseno",
+   "titulo": "Tres piezas de diseño de Motion y affectUI: entrada escalonada en infografías, cifras que ruedan en Estadística y selector 2D | 3D deslizante",
+   "estado": "revisar",
+   "fecha": "2026-12-30",
+   "archivos": [
+    "js/vendor/motion-15.0.3/",
+    "infografias/assets/ig.js",
+    "js/views/cifras.js",
+    "css/c3d.css",
+    "tools/paginas_est.py",
+    "materias/est1/",
+    "materias/est2/"
+   ],
+   "notas": "Petición del autor (2026-12-30), tras la auditoría de Motion y affectUI: «Integrar las tres». (1) Infografías: al abrir una en el visor, el encabezado, las tarjetas, la gráfica y el pie aparecen uno tras otro; en la galería, las miniaturas que aún no se ven entran escalonadas al llegar a ellas. Usa Motion 15.0.3 (MIT) autoalojado, solo animate (mini), stagger e inView: 4.6 KB comprimido, se descarga en paralelo sin frenar la página; al exportar PNG o PDF se termina la animación. (2) Estadística I y II: js/views/cifras.js hace rodar como odómetro los números de las tarjetas de resultado (.kpi .kv, .est-kpi .kv) y de las píldoras de datos (.stat-pill b); idea de «Number Ticker» de affectUI (MIT), reescrita en JS sin React; el texto final es el mismo que escribe el laboratorio (Regla 10.2). Se agregó a las 33 páginas de Est I y II y a tools/paginas_est.py. (3) css/c3d.css: el interruptor 2D | 3D es un control segmentado con píldora que se desliza (solo CSS, idea de «Segmented Control» de affectUI); se ve en Cib II y, en Cib I, cuando el 3D falla. Todo respeta prefers-reduced-motion. Auditoría de carga: Est I y II +2.8 KB comprimidos por página (1 archivo con defer); Cib II +0.4 KB; infografías +0.9 KB más 4.6 KB de Motion en paralelo. Queda en «revisar» hasta que el autor lo vea en el navegador: no se pudo probar con un navegador real, solo con jsdom."
   }
  ],
  "portal": {
@@ -16436,6 +16454,10 @@
   {
    "fecha": "2026-12-30",
    "descripcion": "FIL2-U2-T05 «Dimensiones morales y políticas del arte» construida (G20, verificación 123) en la rama fil2-u2-t05."
+  },
+  {
+   "fecha": "2026-12-30",
+   "descripcion": "G68: entrada escalonada con Motion en infografías, cifras que ruedan en Estadística I y II y selector 2D | 3D deslizante, en la rama diseno/tres-piezas-motion; huellas ?v= actualizadas (96 páginas)."
   }
  ],
  "comentarios": [

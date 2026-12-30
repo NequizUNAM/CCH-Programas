@@ -10,6 +10,48 @@
   var vw = document.getElementById('vw'), fit = vw.querySelector('.vw-fit'), titulo = document.getElementById('vw-t');
   var msg = vw.querySelector('.vw-msg'), actual = -1, origen = null, solo = false;
 
+  /* ---- Entrada animada con Motion (js/vendor/motion-15.0.3, MIT): las piezas aparecen una tras otra ----
+     Se descarga aparte (4.4 KB comprimido) sin frenar la página; con «menos movimiento» o si no carga, todo se ve igual, sin animar.
+     Al exportar se termina la animación para que el PNG y el PDF salgan completos. */
+  var SRC_JS = (document.currentScript && document.currentScript.src) || '';
+  var REDUCE = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var entrada = null, motionListo = null;
+  function motion() {
+    if (REDUCE || !SRC_JS || !(window.Element && 'animate' in Element.prototype)) return Promise.resolve(null);
+    if (!motionListo) motionListo = new Promise(function (ok) {
+      if (window.Motion) return ok(window.Motion);
+      var s = document.createElement('script');
+      s.src = new URL('../../js/vendor/motion-15.0.3/motion-mini.min.js', SRC_JS).href;
+      s.onload = function () { ok(window.Motion || null); }; s.onerror = function () { ok(null); };
+      document.head.appendChild(s);
+    });
+    return motionListo;
+  }
+  function terminar() { if (entrada) { try { entrada.complete(); } catch (e) { /* sin animación activa */ } entrada = null; } }
+  function escalonar(ig) {
+    terminar();
+    var M = window.Motion;   /* solo si ya cargó: así nunca se oculta algo que ya se veía */
+    if (REDUCE || !M || !ig) return;
+    entrada = M.animate(ig.querySelectorAll('.ig-head, .ig-card, .ig-graf, .ig-foot'),
+      { opacity: [0, 1], transform: ['translateY(28px)', 'none'] },
+      { duration: 0.5, delay: M.stagger(0.08), ease: [0.22, 0.7, 0.2, 1] });
+  }
+  /* Galería: solo las miniaturas que aún no se ven entran escalonadas al llegar a ellas */
+  function galeria(M) {
+    if (!M || solo) return;
+    var abajo = window.innerHeight, lote = [], t = 0;
+    var items = Array.prototype.filter.call(document.querySelectorAll('.pg-item'), function (it) { return it.getBoundingClientRect().top > abajo; });
+    if (!items.length) return;
+    items.forEach(function (it) { it.style.opacity = '0'; });
+    M.inView(items, function (el) {
+      lote.push(el);
+      if (!t) t = requestAnimationFrame(function () {
+        M.animate(lote, { opacity: [0, 1], transform: ['translateY(22px)', 'none'] }, { duration: 0.45, delay: M.stagger(0.07), ease: [0.22, 0.7, 0.2, 1] });
+        lote = []; t = 0;
+      });
+    }, { amount: 0.15 });
+  }
+
   /* ---- Ajuste: ningún texto se corta ni se desborda (pasos de 5 %, como pide la guía) ---- */
   function ajustar(ig) {
     var t = ig.querySelector('.ig-title'), ts = 64;
@@ -89,12 +131,13 @@
     if (vw.hidden) { origen = document.activeElement; vw.hidden = false; document.body.classList.add('vw-open'); }
     if (solo) ajustar(copia);   /* en modo compartido la galería está oculta: se ajusta la copia visible */
     escalarVisor();
+    escalonar(copia);
     if (!solo && !sinHistorial) history.replaceState(null, '', '#' + ids[i]);
     vw.querySelector(solo ? '.vw-b' : '.vw-x').focus({ preventScroll: true });
   }
   function cerrar() {
     if (solo) return;
-    vw.hidden = true; document.body.classList.remove('vw-open'); fit.innerHTML = '';
+    terminar(); vw.hidden = true; document.body.classList.remove('vw-open'); fit.innerHTML = '';
     history.replaceState(null, '', location.pathname + location.search);
     if (origen && origen.focus) origen.focus();
   }
@@ -113,6 +156,7 @@
     });
   }
   function png() {
+    terminar();
     var nodo = fit.querySelector('.ig');
     return cargar(CDN.img).then(function () { return document.fonts.ready; }).then(function () {
       return window.htmlToImage.toPng(nodo, { width: 1920, height: 1080, pixelRatio: 1, backgroundColor: '#FFFFFF' });
@@ -185,6 +229,7 @@
   var ver = new URLSearchParams(location.search).get('ver');
   if (ver !== null) { solo = true; document.body.classList.add('solo'); }
   escalarMiniaturas();
+  var conMotion = motion();   /* empieza a bajar en paralelo con las fuentes */
   var fuentes = document.fonts ? Promise.all(['700 64px "Libre Baskerville"', '700 28px "Barlow Semi Condensed"', '600 20px "Barlow Semi Condensed"', '500 23px "Source Sans 3"', '400 21px "JetBrains Mono"',
     '20px KaTeX_Main', 'italic 20px KaTeX_Math', '20px KaTeX_Size1', '20px KaTeX_Size2', '20px KaTeX_AMS'].map(function (f) {
       return document.fonts.load(f).catch(function () {});
@@ -192,6 +237,7 @@
   fuentes.then(function () {
     if (!solo) ajustarTodo();
     document.documentElement.dataset.listo = '1';
+    conMotion.then(galeria);
     if (solo) {
       var i = ids.indexOf(ver);
       if (i < 0) {

@@ -17,11 +17,19 @@
 /* figura oculta por su laboratorio: tampoco se ve su modelo 3D */
 .c3d--oculta>.c3d__lienzo>.c3d__cv,.c3d--oculta>.c3d__ctl,.c3d--oculta>.c3d__ayuda{display:none!important}
 .c3d__msg{margin-right:auto;font-size:.8rem;font-weight:600;color:#475569}
-.c3d__modo{display:inline-flex;flex:0 0 auto;padding:3px;border-radius:999px;background:#E2E8F0}
-.c3d__modo button{min-height:44px;min-width:56px;border:0;border-radius:999px;background:transparent;color:#334155;font-weight:800;letter-spacing:.04em;
-  padding:.2rem .85rem;line-height:1;transition:background .2s,color .2s,box-shadow .2s}
+/* Interruptor 2D | 3D como control segmentado: una píldora azul se desliza bajo la opción elegida
+   (idea de «Segmented Control» de affectUI, MIT, (c) 2026 Florian Höller; hecho solo con CSS, sin JS ni React).
+   La píldora sigue a [data-modo] del envoltorio, que ya pone c3d.js; los botones y su aria-pressed no cambian. */
+.c3d__modo{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;flex:0 0 auto;padding:3px;border-radius:999px;background:#E2E8F0;
+  box-shadow:inset 0 1px 2px rgba(15,23,42,.08);isolation:isolate}
+.c3d__modo::before{content:"";position:absolute;z-index:-1;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;
+  background:var(--unam-azul,#002663);box-shadow:0 3px 10px rgba(0,38,99,.3);transition:transform .32s cubic-bezier(.22,.8,.2,1)}
+.c3d[data-modo="3d"]>.c3d__cab>.c3d__modo::before{transform:translateX(100%)}
+.c3d__modo button{position:relative;min-height:44px;min-width:56px;border:0;border-radius:999px;background:transparent;color:#334155;font-weight:800;letter-spacing:.04em;
+  padding:.2rem .85rem;line-height:1;transition:color .25s}
 .c3d__modo button:hover{color:#0F172A}
-.c3d__modo button[aria-pressed="true"]{background:var(--unam-azul,#002663);color:#fff;box-shadow:0 3px 10px rgba(0,38,99,.3)}
+.c3d__modo button[aria-pressed="true"]{color:#fff}
+.c3d__modo button[aria-pressed="true"]:hover{color:#fff}
 .c3d__modo button:focus-visible{outline:3px solid #F08C00;outline-offset:2px}
 .c3d__lienzo{position:relative}
 .c3d--3d>.c3d__lienzo>svg,.c3d--3d>.c3d__lienzo>canvas:not(.c3d__cv){opacity:0!important;pointer-events:none!important}
@@ -51,7 +59,8 @@
 /* G40 · miniaturas (data-c3d="si"): un solo botón, el del modo al que se cambia; se gira arrastrando o con las flechas del teclado */
 .c3d--mini>.c3d__cab{justify-content:center;margin:0;padding:0!important}
 .c3d--mini .c3d__msg,.c3d--mini .c3d__modo button[aria-pressed="true"],.c3d--mini>.c3d__ctl,.c3d--mini>.c3d__ayuda{display:none!important}
-.c3d--mini .c3d__modo{padding:0;background:transparent}
+.c3d--mini .c3d__modo{display:inline-flex;padding:0;background:transparent;box-shadow:none}
+.c3d--mini .c3d__modo::before{display:none}
 .c3d--mini .c3d__modo button{color:var(--unam-azul,#002663);text-decoration:underline;text-underline-offset:3px}
 /* en celular «Ampliar» va en su propio renglón: flotando tapaba el botón 3D de la miniatura */
 @media (max-width:991.98px){:has(>.c3d--mini)>.amp-btn{float:none;display:flex;width:max-content;max-width:100%;margin:0 auto .2rem}}
@@ -60,5 +69,5 @@
 .c3d__sin{margin:.45rem 0 0;padding:.6rem .8rem;background:#FFF7ED;border:1px dashed #F59E0B;border-radius:12px;font-size:.88rem;color:#7C2D12}
 .c3d__sin[hidden]{display:none}
 @media (max-width:575.98px){.c3d__ctl{gap:.25rem}.c3d__b{padding:.2rem .4rem}}
-@media (prefers-reduced-motion:reduce){.c3d__modo button,.c3d__b{transition:none}}
+@media (prefers-reduced-motion:reduce){.c3d__modo button,.c3d__modo::before,.c3d__b{transition:none}}
 @media print{.c3d__cab,.c3d__ctl,.c3d__ayuda,.c3d__cv,.c3d__sin{display:none!important}.c3d__lienzo{padding-bottom:0!important}.c3d__lienzo>svg,.c3d__lienzo>canvas:not(.c3d__cv){opacity:1!important}}

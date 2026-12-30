@@ -187,6 +187,7 @@ def pagina(clave, p):
   <script src="{base}js/views/asignatura-view.js"></script>
   <script src="{base}js/views/tema-view.js"></script>
   <script src="{base}js/controllers/app.js"></script>
+  <script src="{base}js/views/cifras.js" defer></script>
   <script>window.EST_DEC = 2; /* README Regla 10.2: decimales de los resultados por defecto */</script>
 {pre}{chr(10).join(f'  <script src="{ver(j)}"></script>' for j in js)}
 </body>
