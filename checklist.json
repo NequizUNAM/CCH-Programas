@@ -21,8 +21,8 @@
  "resumen": {
   "paginas": {
    "total": 284,
-   "hecho": 266,
-   "pendiente": 18
+   "hecho": 267,
+   "pendiente": 17
   },
   "por_asignatura": {
    "mat1": {
@@ -53,8 +53,8 @@
     "hecho": 13
    },
    "fil2": {
-    "hecho": 11,
-    "pendiente": 2
+    "hecho": 12,
+    "pendiente": 1
    },
    "tsf1": {
     "hecho": 1,
@@ -84,16 +84,16 @@
   },
   "fig3d": {
    "paginas": 271,
-   "figuras": 800,
-   "con3d": 132,
+   "figuras": 801,
+   "con3d": 133,
    "por_estado": {
-    "hecho": 66,
+    "hecho": 67,
     "n/a": 64,
-    "pendiente": 141
+    "pendiente": 140
    }
   },
   "por_revisar": [],
-  "bitacora": 123
+  "bitacora": 124
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -420,7 +420,7 @@
     "css/fil/fil.css",
     "js/labs/fil/"
    ],
-   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2.  Avance (2026-12-25): FIL2 U2 iniciada; 2.1 «Génesis e historicidad de la estética» terminada (escalera de Diotima 2D | 3D con laboratorio de orden, línea de tiempo, Kant, Benjamin; verificación 123). El texto del programa de Filosofía I-II se extrae del PDF oficial con tools/pdftxt.php (sale en temporal/fil2u2/programa_fil.txt). Sigue 2.2 «Categorías estéticas» (la estrategia del programa: Invitación a la estética de Sánchez Vázquez, siete categorías y exposición de fotografía).  Avance (2026-12-26): 2.2 «Categorías estéticas» terminada (mapa de las siete categorías 2D | 3D con laboratorio; Sánchez Vázquez desde la Antología de Filosofía de la Olimpiada UNAM 2025, que también trae a Hume, Gadamer, Schopenhauer y Benjamin: útil para 2.3 y 2.4). Sigue 2.3 «El arte y la obra de arte». Avance (2026-12-30): FIL2 U2 2.3 «El arte y la obra de arte» terminada (figura «Los indiscernibles» 2D | 3D y laboratorio de concepciones); sigue 2.4 «Experiencia estética y juicio estético». Avance (2026-12-30): FIL2 U2 2.4 «Experiencia estética y juicio estético» terminada (figura «La distancia psíquica» 2D | 3D); sigue 2.5 «Dimensiones morales y políticas del arte»."
+   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2.  Avance (2026-12-25): FIL2 U2 iniciada; 2.1 «Génesis e historicidad de la estética» terminada (escalera de Diotima 2D | 3D con laboratorio de orden, línea de tiempo, Kant, Benjamin; verificación 123). El texto del programa de Filosofía I-II se extrae del PDF oficial con tools/pdftxt.php (sale en temporal/fil2u2/programa_fil.txt). Sigue 2.2 «Categorías estéticas» (la estrategia del programa: Invitación a la estética de Sánchez Vázquez, siete categorías y exposición de fotografía).  Avance (2026-12-26): 2.2 «Categorías estéticas» terminada (mapa de las siete categorías 2D | 3D con laboratorio; Sánchez Vázquez desde la Antología de Filosofía de la Olimpiada UNAM 2025, que también trae a Hume, Gadamer, Schopenhauer y Benjamin: útil para 2.3 y 2.4). Sigue 2.3 «El arte y la obra de arte». Avance (2026-12-30): FIL2 U2 2.3 «El arte y la obra de arte» terminada (figura «Los indiscernibles» 2D | 3D y laboratorio de concepciones); sigue 2.4 «Experiencia estética y juicio estético». Avance (2026-12-30): FIL2 U2 2.4 «Experiencia estética y juicio estético» terminada (figura «La distancia psíquica» 2D | 3D); sigue 2.5 «Dimensiones morales y políticas del arte». Avance (2026-12-30): FIL2 U2 2.5 «Dimensiones morales y políticas del arte» terminada (figura «La balanza de la crítica» 2D | 3D); sigue 2.6 «Problemas contemporáneos del arte y la estética»."
   },
   {
    "id": "G21",
@@ -13475,14 +13475,14 @@
      "numeracion": "2.5",
      "titulo": "Dimensiones morales y políticas del arte",
      "archivo": "materias/fil2/u2-05-dimensiones-morales-y-politicas-del-arte.html",
-     "estado": "pendiente",
+     "estado": "hecho",
      "bloques": {
       "1": "hecho",
-      "2": "pendiente",
-      "3": "pendiente",
-      "4": "pendiente",
-      "5": "pendiente",
-      "6": "pendiente",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "hecho",
+      "5": "hecho",
+      "6": "hecho",
       "7": "hecho"
      },
      "cambios": [
@@ -13490,16 +13490,29 @@
        "fecha": "2026-12-22",
        "descripcion": "Página creada vacía con header y footer compartidos; el diseño se hará cuando el autor lo indique (verificación 111).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-30",
+       "descripcion": "Investigación cerrada (sin inventar) con lo que se leyó el 2026-12-30: programa 2024 (temática «Dimensiones morales y políticas del arte y la cultura»); N.-H. Stear, «Art and Ethical Value», SEP (autonomismo radical y moderado, moralismo moderado de Carroll con su ejemplo de Hitler y la cita de 2000, p. 377, eticismo y respuesta merecida de Gaut, inmoralismo de Kieran y Eaton, Platón y Hume como antecedentes); E. Peek, «Ethical Criticism of Art», IEP (definiciones y fichas de Carroll 1996, Gaut 1998, Anderson y Dean 1998); Platón, República III (Pressbooks); Hume, «Of the Standard of Taste», párr. 32 (davidhume.org); Wilde, prefacio de Dorian Gray (Pressbooks; fechas en Wikipedia); Schiller, carta II (Gutenberg 6798); Benjamin, epílogo (Wikipedia «Aestheticization of politics»); Gaceta UNAM 2022 sobre el manifiesto del Sindicato (1923); Wikipedia «Man at the Crossroads»; Constitución, art. 4 (gob.mx y SCJN). La cita de Carroll de 2000 se deja sin título porque la SEP no lo da en lo leído. No se repite el aura (2.1), las tres camas (2.3) ni los párrafos de Hume de 2.4; la conducta del artista y la apropiación cultural quedan para 2.6.",
+       "aplicado": false
+      },
+      {
+       "fecha": "2026-12-30",
+       "descripcion": "Página construida: 6 secciones (Platón y Hume; cinco posturas del debate; Schiller y Benjamin; muralismo, el mural de Rivera en Nueva York y el derecho a la cultura; figura y laboratorios; guía para fundamentar una postura), figura acoplada 2D | 3D «La balanza de la crítica» (cinco posturas juzgan la misma obra imaginaria; las alturas solo muestran si resta, no cambia o suma), laboratorio de tres casillas, clasificador de 6 frases, 7 ejercicios, glosario de 12 conceptos y 10 fuentes. Arnés jsdom: 0 errores; 2D a 720 y 400 de ancho y 3D revisados como imagen.",
+       "aplicado": false
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 0,
+      "estado": "hecho",
+      "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Página por construir (G20): se hará con sus figuras 2D y la versión 3D acoplada."
-     }
+      "con3d": 1,
+      "revisado": "2026-12-30",
+      "nota": "La balanza de la crítica: 2D por defecto y 3D acoplado (motor propio)."
+     },
+     "verificaciones": [
+      123
+     ]
     },
     {
      "id": "FIL2-U2-T06",
@@ -15518,7 +15531,8 @@
      "2026-12-25 · FIL2-U2-T01 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 7/7 ejercicios, laboratorio de la escalera de Diotima en 2D y 3D, texto mínimo 13.1 px. Fuentes y cotejo en el registro de la página.",
      "2026-12-26 · FIL2-U2-T02 terminada: 0 errores, 0 desbordes a 390, 768 y 1280 px, 7/7 ejercicios, mapa de las categorías en 2D y 3D con laboratorio, texto mínimo 13.1 px. Fuentes y cotejo en el registro de la página.",
      "2026-12-30 · FIL2-U2-T03 terminada: 0 errores de JS en el arnés jsdom (no hay Chromium en la nube; el desborde a 390, 768 y 1280 px queda para la PC), figura 2D revisada a 720 y 400 de ancho y 3D dibujado, 8/8 tarjetas del laboratorio, 7 ejercicios. Fuentes y cotejo en el registro de la página.",
-     "2026-12-30 · FIL2-U2-T04 terminada: 0 errores de JS en el arnés jsdom, figura 2D revisada a 720 y 400 de ancho en las tres zonas, 3D dibujado, 6/6 frases del clasificador, 7 ejercicios. Fuentes y cotejo en el registro de la página."
+     "2026-12-30 · FIL2-U2-T04 terminada: 0 errores de JS en el arnés jsdom, figura 2D revisada a 720 y 400 de ancho en las tres zonas, 3D dibujado, 6/6 frases del clasificador, 7 ejercicios. Fuentes y cotejo en el registro de la página.",
+     "2026-12-30 · FIL2-U2-T05 terminada: 0 errores de JS en el arnés jsdom, figura 2D revisada a 720 y 400 de ancho en tres casos del laboratorio, 3D dibujado, veredictos de las cinco posturas probados, 7 ejercicios."
     ]
    },
    {
@@ -16418,6 +16432,10 @@
   {
    "fecha": "2026-12-30",
    "descripcion": "FIL2-U2-T04 «Experiencia estética y juicio estético» construida (G20, verificación 123) en la rama fil2-u2-t04."
+  },
+  {
+   "fecha": "2026-12-30",
+   "descripcion": "FIL2-U2-T05 «Dimensiones morales y políticas del arte» construida (G20, verificación 123) en la rama fil2-u2-t05."
   }
  ],
  "comentarios": [
