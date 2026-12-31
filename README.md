@@ -210,7 +210,7 @@ Cuando una fracción represente una operación matemática, debe mostrarse con n
 
 ## 11. Plantilla de 7 bloques por página
 
-1. Encabezado institucional (`header.js` + `auth-modal.js`): escudos, selector de las 8 asignaturas, breadcrumbs, modal docente.
+1. Encabezado institucional (`header.js`): texto provisional en lugar de los escudos (decisión del autor, 2026-12-31), selector de las 8 asignaturas y breadcrumbs.
 2. Hero y carta descriptiva dinámica (`jsrender`): numeración `{unidad}.{consecutivo}`, título, horas y aprendizajes desde JSON, y botón del **modal literal**.
 3. Desarrollo teórico-didáctico paso a paso (tarjetas pastel, demostraciones, tablas, código).
 4. Elemento visual en SVG nativo interactivo (`viewBox` fluido, hover/focus, tooltips).

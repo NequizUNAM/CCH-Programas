@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-30",
+ "actualizado": "2026-12-31",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -62,11 +62,11 @@
    }
   },
   "tareas": {
-   "total": 81,
-   "en-progreso": 2,
-   "hecho": 68,
-   "pendiente": 8,
-   "revisar": 3
+   "total": 80,
+   "en-progreso": 1,
+   "hecho": 71,
+   "pendiente": 4,
+   "revisar": 4
   },
   "verificaciones": {
    "total": 150,
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 146
+  "bitacora": 147
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -206,21 +206,12 @@
    "id": "G09",
    "grupo": "construccion",
    "titulo": "Escudos oficiales UNAM y CCH en assets/img (pedir archivos al autor)",
-   "estado": "pendiente",
-   "fecha": null,
+   "estado": "hecho",
+   "fecha": "2026-12-31",
    "archivos": [
     "assets/img/"
-   ]
-  },
-  {
-   "id": "G10",
-   "grupo": "construccion",
-   "titulo": "auth-modal.js: modal de control docente en aula (Bloque 1)",
-   "estado": "pendiente",
-   "fecha": null,
-   "archivos": [
-    "js/views/auth-modal.js"
-   ]
+   ],
+   "notas": "Decisión de Nekiz (2026-12-31): «Deja el texto provisional». El encabezado conserva el texto provisional en lugar de los escudos; no se piden archivos."
   },
   {
    "id": "G11",
@@ -237,12 +228,12 @@
    "id": "G12",
    "grupo": "construccion",
    "titulo": "Bloque 2: hero + carta descriptiva dinámica + botón del modal literal",
-   "estado": "en-progreso",
-   "fecha": "2026-12-15",
+   "estado": "hecho",
+   "fecha": "2026-12-31",
    "archivos": [
     "js/views/tema-view.js"
    ],
-   "notas": "Título de unidad, aprendizaje y modal de carta literal listos; falta revisión del autor."
+   "notas": "Título de unidad, aprendizaje y modal de carta literal listos. Aprobado por Nekiz (2026-12-31: «Aprobarlo»)."
   },
   {
    "id": "G13",
@@ -659,7 +650,7 @@
     "materias/mat1/u1-01-significado-de-los-numeros.html",
     "materias/cib1/u1-05-sustentabilidad.html"
    ],
-   "notas": "Hallazgo V-129: de 577 ligas externas responden 563 y 2 de LibreTexts que daban 404 se corrigieron (Mat I 1.2). Quedan por abrir a mano en un navegador: 9 sitios que rechazan a los clientes automáticos con 403 (artículo de Turing en Mind de OUP, Wiley, ACM, ETHW, UMN, MIT Press, Royal Society, Banxico e ISO); un PDF de redescolar.ilce.edu.mx que no respondió en 90 s (Mat I 1.1); y el artículo de nature.com s41591-023-02419-z, que dio 502 dos veces (Cib I 1.5). No se intentó saltar esos bloqueos. El texto «http://www. unamiradaalaciencia…» viene así en el programa (data) y no es una liga: se deja igual. Sin cambio (2026-12-29): esos sitios rechazan a los navegadores automáticos, así que solo se pueden abrir a mano en el navegador del autor."
+   "notas": "Hallazgo V-129: de 577 ligas externas responden 563 y 2 de LibreTexts que daban 404 se corrigieron (Mat I 1.2). Quedan por abrir a mano en un navegador: 9 sitios que rechazan a los clientes automáticos con 403 (artículo de Turing en Mind de OUP, Wiley, ACM, ETHW, UMN, MIT Press, Royal Society, Banxico e ISO); un PDF de redescolar.ilce.edu.mx que no respondió en 90 s (Mat I 1.1); y el artículo de nature.com s41591-023-02419-z, que dio 502 dos veces (Cib I 1.5). No se intentó saltar esos bloqueos. El texto «http://www. unamiradaalaciencia…» viene así en el programa (data) y no es una liga: se deja igual. Sin cambio (2026-12-29): esos sitios rechazan a los navegadores automáticos, así que solo se pueden abrir a mano en el navegador del autor. 2026-12-31: Nekiz abre las ligas en su navegador y avisa cuáles fallan («Las abro y te aviso»)."
   },
   {
    "id": "G29",
@@ -702,13 +693,13 @@
    "id": "D13",
    "grupo": "diseno",
    "titulo": "Celular: renglones tocables de los diagramas UML (Cib II) y figuras que no dejan desplazar la página: propuesta",
-   "estado": "pendiente",
-   "fecha": null,
+   "estado": "hecho",
+   "fecha": "2026-12-31",
    "archivos": [
     "js/labs/motor-cib.js",
     "css/main.css"
    ],
-   "notas": "Hallazgo de V-130 (2026-12-24). Queda para decisión del autor porque cambia cómo se usan las figuras en el celular. (1) En 9 páginas de Cib II (1.1, 1.2, 1.3, 1.5, 2.2, 2.9, 3.1, 3.4 y 4.3), cada renglón de un diagrama UML (nombre de la clase, atributos y métodos: text.uml-nom y text.uml-txt con tabindex=0) se toca para ver su explicación. A 390 px esos renglones miden de 4 a 17 px de alto (109 en total) y están pegados, así que un área invisible no alcanza los 44 px. Opciones: (a) en celular, bajo cada diagrama, la lista de sus miembros como botones de 44 px que abren la misma explicación; (b) en celular, tocar una clase abre una ficha con sus miembros; (c) dejarlo a la vista ampliada (botón Ampliar), donde los renglones se ven más grandes. (2) .mx-fig lleva touch-action: none en todas las figuras de Matemáticas para que los puntos se puedan arrastrar. Eso impide desplazar la página cuando el dedo empieza sobre una figura que solo se toca o solo se mira. Propuesta: touch-action: none solo en las figuras con puntos arrastrables (role=slider) y manipulation en las demás. En V-130 ya se aplicó en el muro de fracciones (Mat I 1.3) y en el diagrama sagital (Mat IV 1.1). Punto 2 hecho (2026-12-29): .mx-fig pasa a touch-action: manipulation y solo .mx-fig:has(.mx-drag) y .mx-drag (puntos arrastrables, role=slider) quedan en none; ningún otro laboratorio de Matemáticas arrastra sobre .mx-fig (revisado: pointerdown solo en motor-mat.js, Cc.drag). Punto 1 (renglones UML en celular, opciones a, b o c) sigue esperando la decisión del autor."
+   "notas": "Hallazgo de V-130 (2026-12-24). Queda para decisión del autor porque cambia cómo se usan las figuras en el celular. (1) En 9 páginas de Cib II (1.1, 1.2, 1.3, 1.5, 2.2, 2.9, 3.1, 3.4 y 4.3), cada renglón de un diagrama UML (nombre de la clase, atributos y métodos: text.uml-nom y text.uml-txt con tabindex=0) se toca para ver su explicación. A 390 px esos renglones miden de 4 a 17 px de alto (109 en total) y están pegados, así que un área invisible no alcanza los 44 px. Opciones: (a) en celular, bajo cada diagrama, la lista de sus miembros como botones de 44 px que abren la misma explicación; (b) en celular, tocar una clase abre una ficha con sus miembros; (c) dejarlo a la vista ampliada (botón Ampliar), donde los renglones se ven más grandes. (2) .mx-fig lleva touch-action: none en todas las figuras de Matemáticas para que los puntos se puedan arrastrar. Eso impide desplazar la página cuando el dedo empieza sobre una figura que solo se toca o solo se mira. Propuesta: touch-action: none solo en las figuras con puntos arrastrables (role=slider) y manipulation en las demás. En V-130 ya se aplicó en el muro de fracciones (Mat I 1.3) y en el diagrama sagital (Mat IV 1.1). Punto 2 hecho (2026-12-29): .mx-fig pasa a touch-action: manipulation y solo .mx-fig:has(.mx-drag) y .mx-drag (puntos arrastrables, role=slider) quedan en none; ningún otro laboratorio de Matemáticas arrastra sobre .mx-fig (revisado: pointerdown solo en motor-mat.js, Cc.drag). Punto 1 hecho (2026-12-31, Nekiz: «Botones bajo cada diagrama», opción a): motor-cib.js (umlLista) pone bajo cada diagrama UML un botón por renglón (clase, atributo o método) que abre la misma explicación que el renglón con Tab; css/main.css los muestra solo hasta 576 px, así que en la PC no cambia nada. Arnés jsdom en las 9 páginas: 109 botones para 109 renglones, 0 errores, el globo abre y se cierra al tocar otra vez."
   },
   {
    "id": "G31",
@@ -1009,12 +1000,20 @@
    "id": "G54",
    "grupo": "contenido",
    "titulo": "Decisiones de Nekiz sobre lo que se conservó",
-   "estado": "pendiente",
-   "fecha": "2026-12-26",
+   "estado": "revisar",
+   "fecha": "2026-12-31",
    "archivos": [
-    "tools/cib/cib1_u2.php"
+    "tools/cib/cib1_u2.php",
+    "js/labs/cib1-u2.js",
+    "js/labs/est/amplitudes.js",
+    "js/labs/est/frecuencias.js",
+    "js/labs/est/cuartiles.js",
+    "js/labs/est2-u3-t02.js",
+    "tools/aula_est/",
+    "infografias/spec/cib1.json",
+    "infografias/spec/est1.json"
    ],
-   "notas": "Decidir si se dejan: la actividad de caracteres y «Decimal y binario, lado a lado» de 2.2, la tabla 0 a 15 de 2.4, los colores propios de las infografías y los distintos colores de la media en Estadística."
+   "notas": "Decidir si se dejan: la actividad de caracteres y «Decimal y binario, lado a lado» de 2.2, la tabla 0 a 15 de 2.4, los colores propios de las infografías y los distintos colores de la media en Estadística. Decisión de Nekiz (2026-12-31): «Quitar repetidos y unificar». (1) Cib I 2.4: se quitó la tabla de conversiones 0 a 15 (repetía la tabla de equivalencias interactiva de 2.1); queda una nota con liga a 2.1. (2) Cib I 2.2: se quitó la tarjeta «Decimal y binario, lado a lado» (base, dígitos, pesos y por qué binario ya están en 2.1) y la actividad de caracteres (el mapa mental de 2.2 ya pasa letras a binario y el anexo A.2 tiene la tabla ASCII y el reto de la palabra secreta); el ejercicio de códigos de carácter del banco se conserva. (3) Estadística: un color por medida en todas las páginas, con contraste AA: media #1864AB, mediana #C2410C (antes #E8590C en amplitudes y cuartiles, #C26E00 en frecuencias) y moda #5130B9 (antes #7048E8 en amplitudes, que además era el de la desviación estándar); Est II 3.2 «Para la media» pasa de #1C7ED6 a #1864AB. (4) Infografías: las tarjetas AND, OR, NOT, Octal y Hexadecimal de Cib I y Media y «Mediana y moda» de Est I toman la paleta común (G43) en los specs. Falta regenerar infografias/cib1.html y est1.html: tools/generar_infografias.py necesita katex 0.16.9 y lucide 0.468.0, que esperan el sí de Nekiz para instalarse."
   },
   {
    "id": "G55",
@@ -1044,7 +1043,7 @@
    "archivos": [
     "js/labs/cib1-u2.js"
    ],
-   "notas": "1) Resuelto (2026-12-28, Nekiz: «Agrégalos como anexo donde está el protoboard»): el 74LS74 va en la nueva sección «Datasheets de circuitos integrados» del anexo A.1, junto a la protoboard, marcado fuera del Programa 2024 (G57). 2) Confirmar que «4d» era 3D. 3) Revisar en su navegador el aspecto realista antes de unir a main: la prueba se hizo con un render sin pantalla (WebGL 1 y three 0.154), no con el navegador. 4) Resuelto (2026-12-28, Nekiz: «Deja los 7»): la sección del anexo A.1 conserva los 7 CI."
+   "notas": "1) Resuelto (2026-12-28, Nekiz: «Agrégalos como anexo donde está el protoboard»): el 74LS74 va en la nueva sección «Datasheets de circuitos integrados» del anexo A.1, junto a la protoboard, marcado fuera del Programa 2024 (G57). 2) Resuelto (2026-12-31, Nekiz: «Sí, era 3D»): «4d» era 3D. 3) Revisar en su navegador el aspecto realista antes de unir a main: la prueba se hizo con un render sin pantalla (WebGL 1 y three 0.154), no con el navegador. 4) Resuelto (2026-12-28, Nekiz: «Deja los 7»): la sección del anexo A.1 conserva los 7 CI."
   },
   {
    "id": "G57",
@@ -16892,6 +16891,10 @@
   {
    "fecha": "2026-12-31",
    "descripcion": "G39: formulario de Temas Selectos de Filosofía II (A.1, 96 conceptos); G39 y G20 pasan a «revisar»."
+  },
+  {
+   "fecha": "2026-12-31",
+   "descripcion": "Decisiones de Nekiz: G09 (texto provisional) y G12 (aprobado) hechos, G10 quitado del checklist, G56 punto 2 resuelto, D13 punto 1 hecho (botones UML en celular), G54 en «revisar» (repetidos de Cib I 2.2 y 2.4, colores de medidas en Estadística y specs de infografías; falta regenerar). G28 espera su revisión de ligas."
   }
  ],
  "comentarios": [
