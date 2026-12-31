@@ -1980,6 +1980,14 @@
       }
      ]
     }
+   ],
+   "anexos": [
+    {
+     "codigo": "TSF1-AX01",
+     "numeracion": "A.1",
+     "titulo": "Formulario de Temas Selectos de Filosofía I",
+     "archivo": "materias/tsf1/anexo-01-formulario-de-temas-selectos-de-filosofia-1.html"
+    }
    ]
   },
   {

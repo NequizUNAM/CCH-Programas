@@ -1,0 +1,98 @@
+## 1
+Conocimiento por familiaridad :: txt` Conocimiento directo de algo de lo que somos conscientes, sin pasar por una descripción. :: 1.1 :: Russell (1912), cap. V
+Conocimiento por descripción :: txt` Conocimiento de algo a través de una descripción, como «el objeto que causa estos datos de los sentidos». :: 1.1 :: Russell (1912), cap. V
+Saber que :: txt` Conocimiento proposicional: de hechos que se dicen con una oración verdadera o falsa. :: 1.1 :: SEP, «Knowledge How»
+Saber cómo :: txt` Saber hacer algo; se muestra en la acción. :: 1.1 :: Ryle (1949); SEP
+Regreso de Ryle :: txt` Si toda acción inteligente exigiera consultar una regla, aplicar la regla exigiría otra regla, sin fin. :: 1.1 :: Ryle (1949), p. 19
+Intelectualismo :: txt` Tesis de que saber cómo es una forma de saber que. :: 1.1 :: Stanley y Williamson (2001), según la SEP
+Antiintelectualismo :: txt` Tesis de que saber cómo y saber que son clases distintas de conocimiento. :: 1.1 :: Ryle, según la SEP
+Conocimiento tácito :: txt` El que tenemos sin poder decirlo del todo: «podemos saber más de lo que podemos decir». :: 1.1 :: Polanyi (1966)
+A priori :: txt` Justificación independiente, en algún sentido, de la experiencia; viene de entender o pensar. :: 1.1 :: SEP, «A Priori Justification and Knowledge»
+A posteriori :: txt` Justificación empírica: requiere observar con los sentidos o por introspección. :: 1.1 :: SEP, «A Priori Justification and Knowledge»
+Analítico :: txt` Verdadero en virtud del significado de sus palabras. :: 1.1 :: SEP, «A Priori Justification and Knowledge»
+Sintético a priori :: txt` Lo que no es analítico y aun así se conoce a priori; su existencia se discute. :: 1.1 :: SEP, «A Priori Justification and Knowledge»
+Tener por verdadero :: txt` En Kant, el acto de asentir a un juicio; incluye opinar, creer y saber. :: 1.2 :: Hanna, SEP (A820/B848)
+Opinar :: txt` Tener por verdadero con conciencia de que es insuficiente subjetiva y objetivamente. :: 1.2 :: Kant, A822/B850
+Creer :: txt` Tener por verdadero con suficiencia subjetiva, sabiendo que no es objetivamente suficiente. :: 1.2 :: Kant, A822/B850
+Saber :: txt` Tener por verdadero con suficiencia subjetiva y objetiva. :: 1.2 :: Kant, A822/B850
+Duda :: txt` Para Peirce, un estado inquieto e insatisfecho del que queremos pasar a la creencia. :: 1.2 :: Peirce (1877)
+Investigación :: txt` Para Peirce, la lucha por pasar de la irritación de la duda a la creencia. :: 1.2 :: Peirce (1877)
+Método de tenacidad :: txt` Repetirse la respuesta elegida y apartarse de lo que pueda perturbarla. :: 1.2 :: Peirce (1877)
+Método de la ciencia :: txt` Fijar la creencia por cosas reales que no dependen de nuestras opiniones. :: 1.2 :: Peirce (1877)
+Ética de la creencia :: txt` Pregunta por cuándo es correcto o incorrecto creer algo. :: 1.2 :: SEP, «The Ethics of Belief»
+Evidencialismo :: txt` Tesis de que solo se debe creer con evidencia suficiente. :: 1.2 :: SEP, «The Ethics of Belief»
+Pragmatismo (de la creencia) :: txt` Tesis de que razones prácticas pueden permitir creer más allá de la evidencia, bajo condiciones estrictas. :: 1.2 :: SEP, «The Ethics of Belief»
+Opción genuina :: txt` En James, una opción viva, forzosa y trascendental. :: 1.2 :: James (1896), según la SEP
+Verdad de razón :: txt` Para Arendt, la de la lógica, las matemáticas y las ciencias estrictas: obliga a asentir y no deja lugar al debate. :: 1.3 :: Arendt, según la SEP
+Verdad de hecho :: txt` Para Arendt, la de los acontecimientos en que participan muchas personas; se establece por testimonios. :: 1.3 :: Arendt, según la SEP
+Opinión (Arendt) :: txt` Forma de conocimiento que se forma deliberando con otros; los hechos la informan. :: 1.3 :: Arendt, según la SEP
+Mentira :: txt` Ocultar la verdad que uno conoce o cree conocer. :: 1.3 :: Frankfurt, según la Wikipedia
+Charlatanería :: txt` Traducción de esta página para «bullshit»: hablar para convencer sin que importe la verdad. :: 1.3 :: Frankfurt (1986)
+Posverdad :: txt` Situación en que los hechos pesan menos que las emociones y creencias en la opinión pública (ver Filosofía I 1.5). :: 1.3 :: Oxford Dictionaries (2016)
+Cascada :: txt` En el estudio de Science, la cadena de retuits que parte de una publicación. :: 1.3 :: Vosoughi, Roy y Aral (2018)
+Hipótesis de la novedad :: txt` Lo falso parece más nuevo y la gente comparte lo nuevo; los autores no afirman que sea la causa única. :: 1.3 :: Vosoughi, Roy y Aral (2018)
+Verificación :: txt` Comprobar la verdad de una afirmación; en el estudio, la hicieron seis organizaciones. :: 1.3 :: MIT News (2018)
+Lectura lateral :: txt` Salir del sitio y abrir otras pestañas para saber quién está detrás de una información. :: 1.3 :: Wineburg y McGrew (2017)
+Lectura vertical :: txt` Evaluar un sitio quedándose dentro de él; engaña con diseños y referencias. :: 1.3 :: Wineburg y McGrew (2017)
+Testimonio :: txt` Relato de quien presenció un hecho; base de la verdad de hecho. :: 1.3 :: Arendt, según la SEP
+Ciencias de la naturaleza :: txt` En Dilthey, las que buscan sobre todo explicaciones causales con leyes. :: 1.4 :: SEP, «Wilhelm Dilthey»
+Ciencias del espíritu :: txt` En Dilthey, las ciencias humanas, que incluyen humanidades y ciencias sociales. :: 1.4 :: SEP, «Wilhelm Dilthey»
+Explicar (Erklären) :: txt` Dar razón de un fenómeno por causas y leyes, con procesos intelectuales. :: 1.4 :: Dilthey (1894)
+Comprender (Verstehen) :: txt` Captar el sentido de la vida humana con todas las fuerzas del ánimo. :: 1.4 :: Dilthey (1894)
+Modelo nomológico-deductivo :: txt` Explicar es deducir el fenómeno de leyes y condiciones verdaderas. :: 1.4 :: Hempel y Oppenheim (1948)
+Explanandum :: txt` La oración que describe lo que se explica. :: 1.4 :: SEP, «20th Century Theories of Scientific Explanation»
+Explanans :: txt` Las oraciones que explican: al menos una ley y las condiciones. :: 1.4 :: SEP, «20th Century Theories of Scientific Explanation»
+Ciencia normal :: txt` Investigación dentro de un paradigma que resuelve rompecabezas sin poner a prueba la teoría que guía. :: 1.4 :: Kuhn (1962), SEP
+Paradigma :: txt` Matriz disciplinar compartida o ejemplar concreto que sirve de modelo. :: 1.4 :: Kuhn (1962), SEP
+Anomalía :: txt` Rompecabezas que se resiste a resolverse dentro del paradigma. :: 1.4 :: Kuhn (1962), SEP
+Revolución científica :: txt` Revisión o reemplazo del paradigma; no es acumulativa. :: 1.4 :: Kuhn (1962), SEP
+Inconmensurabilidad :: txt` Falta de una medida común para comparar teorías de paradigmas distintos. :: 1.4 :: Kuhn, según la SEP
+## 2
+Epistéme :: txt` Para Aristóteles, saber de lo que no puede ser de otro modo, que se demuestra desde primeros principios. :: 2.1 :: Ética nicomaquea VI, según la SEP
+Téchne :: txt` Para Aristóteles, disposición para producir con razonamiento verdadero; su fin es un producto. :: 2.1 :: Ética nicomaquea VI, según la SEP
+Poiesis :: txt` Hacer, producir; para Heidegger, sacar algo a la luz, como el artesano con el cáliz. :: 2.1 :: Heidegger (1954), Wikipedia
+Definición instrumental :: txt` La técnica como medio para un fin y como actividad humana; Heidegger la cuestiona. :: 2.1 :: Heidegger (1954), Wikipedia
+Provocación :: txt` Manera en que la técnica moderna exige a la naturaleza entregar recursos. :: 2.1 :: Heidegger (1954), Wikipedia
+Existencias :: txt` Lo que la técnica moderna convierte en reserva disponible para usarse. :: 2.1 :: Heidegger (1954), Wikipedia
+Gestell :: txt` Esencia de la técnica moderna: mostrar el mundo como reserva disponible. :: 2.1 :: Heidegger (1954), Wikipedia
+Dos culturas :: txt` Separación entre la cultura científica y la de las humanidades, según Snow. :: 2.1 :: Snow (1959), Wikipedia
+Ciencia :: txt` Saber que busca conocer por qué las cosas son como son. :: 2.1 :: Esta página, a partir de la epistéme
+Tecnología :: txt` Saber hacer que produce objetos y procesos con un fin. :: 2.1 :: Esta página, a partir de la téchne
+Humanidades :: txt` Saberes que preguntan por el sentido, los valores y la historia de lo humano. :: 2.1 :: Esta página, a partir de Snow
+Problematizar :: txt` Convertir en pregunta algo que se daba por obvio. :: 2.1 :: Programa 2024, aprendizaje 1
+Racionalidad instrumental :: txt` Razón que calcula los mejores medios para un fin dado, sin preguntar por el fin. :: 2.2 :: Flynn, «Critical Theory», SEP
+Con arreglo a fines :: txt` Racionalidad que calcula medios y fines según las consecuencias probables. :: 2.2 :: Weber, según la SEP
+Con arreglo a valores :: txt` Racionalidad orientada por valores últimos. :: 2.2 :: Weber, según la SEP
+Desencantamiento :: txt` Proceso por el que religión, teología y metafísica quedan empujadas hacia lo irracional. :: 2.2 :: Weber, según la SEP
+Jaula de hierro :: txt` Imagen de Weber para la racionalización formal que se extiende con eficiencia irresistible. :: 2.2 :: La ética protestante (1904-1905), según la SEP
+Dialéctica de la Ilustración :: txt` Tesis de que la Ilustración, como razón instrumental, se vuelve dominación y recae en el mito. :: 2.2 :: Horkheimer y Adorno (1944, 1947)
+Giro comunicativo :: txt` Propuesta de Habermas de una razón que nace de la comunicación cotidiana. :: 2.2 :: Flynn, SEP
+Colonización del mundo de la vida :: txt` Para Habermas, la invasión de la vida cotidiana por el dinero y el poder administrativo. :: 2.2 :: Flynn, SEP
+Análisis costo-beneficio :: txt` Comparación en dinero de lo que cuesta una medida y lo que se espera ganar con ella. :: 2.2 :: Caso del memorando de 1973
+Valor asignado a una vida :: txt` Cifra en dinero que un cálculo usa para una muerte evitada; en el memorando, $200,000. :: 2.2 :: Wikipedia, «Ford Pinto»
+Retiro (recall) :: txt` Llamado del fabricante para reparar un defecto; en 1978, 1.5 millones de Pintos y Bobcats. :: 2.2 :: Wikipedia, «Ford Pinto»
+Eficiencia :: txt` Lograr un fin con el menor gasto de medios; no dice si el fin es bueno. :: 2.2 :: Esta página
+Controversia ética :: txt` Discusión pública sobre lo que se debe hacer, con razones de peso en más de un lado. :: 2.3 :: Esta página
+Manifiesto Russell-Einstein :: txt` Texto de 1955 contra los peligros de las armas nucleares, con once firmantes. :: 2.3 :: Wikipedia en inglés
+Conferencias Pugwash :: txt` Reuniones de científicos sobre armas de destrucción masiva; la primera fue en 1957. :: 2.3 :: Wikipedia en inglés
+ADN recombinante :: txt` Técnica para combinar material genético de organismos distintos. :: 2.3 :: Wikipedia en inglés, Asilomar
+Moratoria :: txt` Pausa voluntaria o acordada en ciertas investigaciones, como antes de Asilomar. :: 2.3 :: Wikipedia en inglés, Asilomar
+Contención :: txt` Medidas para que un organismo modificado no salga del laboratorio; en Asilomar, cuatro niveles. :: 2.3 :: Wikipedia en inglés, Asilomar
+Autorregulación :: txt` Límites que la propia comunidad científica se impone. :: 2.3 :: Esta página, a partir de Asilomar
+CRISPR/Cas9 :: txt` Técnica para editar genes con precisión; la usó He Jiankui en 2018. :: 2.3 :: Wikipedia en inglés
+Edición heredable :: txt` Cambio genético que pasa a las generaciones futuras. :: 2.3 :: Wikipedia en inglés, caso He
+Mosaicismo :: txt` Cuando no todas las células de un organismo tienen el mismo cambio genético. :: 2.3 :: Wikipedia en inglés, caso He
+Mutación fuera del blanco :: txt` Cambio no buscado en otra parte del genoma al editar. :: 2.3 :: Wikipedia en inglés, caso He
+Consentimiento libre e informado :: txt` Aceptar participar entendiendo los riesgos y pudiendo retirarse sin castigo. :: 2.3 :: Wikipedia en inglés, caso He
+Desarrollo sostenible :: txt` Satisfacer las necesidades presentes sin comprometer las de las generaciones futuras. :: 2.4 :: Informe Brundtland, 1987
+Generaciones futuras :: txt` Personas que todavía no nacen y cuyas necesidades también cuentan. :: 2.4 :: Informe Brundtland, 1987
+Tres pilares :: txt` Dimensiones ambiental, social y económica, interdependientes. :: 2.4 :: Wikipedia en español
+Pilar ambiental :: txt` Cuidar agua, suelo, aire y seres vivos. :: 2.4 :: Esta página
+Pilar social :: txt` Atender las necesidades de las personas, empezando por las más pobres. :: 2.4 :: Esta página, a partir del informe Brundtland
+Pilar económico :: txt` Que una práctica se pueda sostener con recursos a lo largo del tiempo. :: 2.4 :: Esta página
+Agenda 2030 :: txt` Resolución de la ONU de 2015 con 17 objetivos y 169 metas. :: 2.4 :: Wikipedia en inglés
+Objetivos de Desarrollo Sostenible :: txt` Los 17 objetivos de la Agenda 2030. :: 2.4 :: Wikipedia en inglés
+Dignidad humana :: txt` Valor que toda persona tiene por igual, según el art. 1 de la Declaración Universal. :: 2.4 :: Declaración Universal, 1948
+Buena práctica :: txt` Acción concreta que atiende el desarrollo sostenible y respeta la dignidad. :: 2.4 :: Esta página
+Chinampa :: txt` Parcela agrícola mesoamericana construida en el fondo poco profundo de un lago. :: 2.4 :: Wikipedia en inglés
+Ámbito local y regional :: txt` La colonia, el plantel, la alcaldía, la ciudad o la región donde se vive. :: 2.4 :: Esta página

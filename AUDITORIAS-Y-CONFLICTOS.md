@@ -110,6 +110,7 @@ Cada entrada lleva fecha, alcance (archivos), qué se encontró, qué se hizo y 
 | AUD-077 | 2026-12-31 | TSF I 2.2 «Límites éticos de la racionalidad instrumental» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; cuentas del laboratorio probadas | Corregido antes de unir: la balanza se inclinaba al revés (subía el plato más pesado), los platos se salían en celular y una afirmación sobre la acción tradicional de Weber que no venía de la fuente |
 | AUD-078 | 2026-12-31 | TSF I 2.3 «Controversias éticas de la ciencia y la tecnología» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado | Corregido antes de unir: la cuadrícula 3D quedaba descentrada y los años tapaban la primera fila; la tercera línea de texto rozaba el borde en celular |
 | AUD-079 | 2026-12-31 | TSF I 2.4 «Buenas prácticas para el desarrollo sostenible y la dignidad humana» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; veredictos probados | Corregido antes de unir: el círculo superior tapaba el título en escritorio |
+| AUD-080 | 2026-12-31 | G39: formulario de Temas Selectos de Filosofía I (A.1) | 96 conceptos en 2 acordeones (48 y 48); arnés jsdom: 0 errores en el anexo | Al regenerar, formularios.php volvió a tocar los formularios de Est I, Est II, Mat I y Cib II: se restauraron |
 
 ## Pulls y conflictos (CNF)
 
