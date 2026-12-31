@@ -119,6 +119,7 @@ Cada entrada lleva fecha, alcance (archivos), qué se encontró, qué se hizo y 
 | AUD-086 | 2026-12-31 | TSF II 2.2 «Democracia y gobernanza» (G20, V-127) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; cuentas probadas | Corregido antes de unir: la etiqueta de arriba tapaba el subtítulo en escritorio y las etiquetas laterales se salían del cuadro en celular |
 | AUD-087 | 2026-12-31 | TSF II 2.3 «Valores de la democracia y cultura de la paz» (G20, V-127) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; estados probados | Corregido antes de unir: mayúscula después de dos puntos en el recuadro de información |
 | AUD-088 | 2026-12-31 | TSF II 2.4 «Género y política» (G20, V-127) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; reglas probadas | Corregido antes de unir: la etiqueta del mínimo tapaba los escaños en celular; el nombre popular «paridad en todo» se quitó del glosario porque las fuentes leídas no lo usan |
+| AUD-089 | 2026-12-31 | G39: formulario de Temas Selectos de Filosofía II (A.1); cierre de G20 | 96 conceptos en 2 acordeones (48 y 48); arnés jsdom: 0 errores en el anexo; las 39 páginas de Filosofía y Temas Selectos construidas | Al regenerar, formularios.php volvió a tocar los formularios de Est I, Est II, Mat I y Cib II: se restauraron. G20 y G39 quedan en «revisar» para el autor |
 
 ## Pulls y conflictos (CNF)
 

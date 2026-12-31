@@ -1,0 +1,98 @@
+## 1
+Ciencia política :: txt` Estudio empírico de la política: cómo fueron, son y serán los fenómenos políticos. :: 1.1 :: Wikipedia
+Filosofía política :: txt` Estudio de los fundamentos teóricos y conceptuales de la política; pregunta cómo deberían ser. :: 1.1 :: Wikipedia
+Enunciado descriptivo :: txt` Dice cómo es algo; se comprueba con datos. :: 1.1 :: Esta página
+Enunciado normativo :: txt` Dice cómo debería ser algo; se discute con razones y valores. :: 1.1 :: Esta página
+Revolución conductista :: txt` Giro de los años cincuenta para explicar científicamente el comportamiento político. :: 1.1 :: Wikipedia en inglés
+Sistema político :: txt` Para Easton, entrada, conversión, salida, retroalimentación y entorno. :: 1.1 :: Wikipedia en inglés, «David Easton»
+Asignación autoritativa de valores :: txt` Definición de política de Easton. :: 1.1 :: Wikipedia en inglés, «David Easton»
+Distinción entre hechos y valores :: txt` Separar lo que es de lo que debería ser; Strauss la consideraba dudosa. :: 1.1 :: Wikipedia en inglés, «Leo Strauss»
+Legitimidad :: txt` Derecho reconocido para mandar; concepto básico de la filosofía política. :: 1.1 :: Wikipedia en inglés
+Obligación política :: txt` Razón por la que debemos obedecer la ley. :: 1.1 :: Wikipedia en inglés
+Política comparada :: txt` Subcampo que compara instituciones y políticas entre países. :: 1.1 :: Wikipedia en inglés
+Dimensión política :: txt` Parte de la vida humana que se juega en la comunidad y sus decisiones comunes. :: 1.1 :: Programa 2024, propósito de la unidad
+Sujeto político :: txt` Persona que participa en las decisiones comunes y está sujeta a un poder. :: 1.2 :: Esta página
+Estado de naturaleza :: txt` Situación imaginada sin autoridad política común. :: 1.2 :: SEP, Hobbes y Locke
+Contrato social :: txt` Pacto con el que, según estas teorías, se funda el poder político. :: 1.2 :: SEP
+Soberano :: txt` Para Hobbes, la autoridad común a la que los individuos transfieren su derecho. :: 1.2 :: SEP, Hobbes
+Guerra de todos contra todos :: txt` Para Hobbes, la condición humana sin poder común. :: 1.2 :: SEP, Hobbes
+Leviatán :: txt` Obra de Hobbes de 1651; su frontispicio muestra a un gigante formado por personas. :: 1.2 :: Wikipedia en inglés
+Ley natural :: txt` Para Locke, rige en el estado de naturaleza; su principio es preservar a la humanidad. :: 1.2 :: SEP, Locke, §135
+Consentimiento :: txt` Para Locke, acto por el que alguien se vuelve miembro pleno de la sociedad. :: 1.2 :: SEP, Locke, §122
+Consentimiento tácito :: txt` Aceptación implícita, como usar los caminos de un país. :: 1.2 :: SEP, Locke
+Derecho de resistencia :: txt` Para Locke, el pueblo puede reemplazar a un gobierno que viola los derechos. :: 1.2 :: SEP, Locke
+Contrato sexual :: txt` Para Pateman, el pacto que da libertad a los hombres y sujeción a las mujeres. :: 1.2 :: Wikipedia en inglés
+Contrato racial :: txt` Para Mills, el pacto que permitió a los blancos dominar a las personas no blancas. :: 1.2 :: Wikipedia en inglés
+Estado :: txt` Para la Convención de Montevideo, población permanente, territorio definido, gobierno y capacidad de relaciones. :: 1.3 :: Montevideo, art. 1
+Reconocimiento :: txt` Aceptación de un Estado por otros; según Montevideo, no es requisito de su existencia. :: 1.3 :: Montevideo, art. 3
+Nación :: txt` Para Renan, principio espiritual: recuerdos compartidos y voluntad de vivir juntos. :: 1.3 :: Renan, 1882
+Plebiscito de todos los días :: txt` Metáfora de Renan: la nación existe mientras sus miembros siguen queriendo vivir juntos. :: 1.3 :: Renan, 1882
+Comunidad imaginada :: txt` Para Anderson, la nación: limitada, soberana e imaginada porque sus miembros no se conocen. :: 1.3 :: Anderson, 1983
+Capitalismo impreso :: txt` Libros y periódicos que, según Anderson, crearon la experiencia compartida de la nación. :: 1.3 :: Anderson, 1983
+Ciudadanía :: txt` Pertenencia a una comunidad política con derechos civiles, políticos y sociales. :: 1.3 :: Marshall, 1950
+Derechos civiles :: txt` Libertad personal, de expresión, pensamiento y fe; propiedad y justicia. :: 1.3 :: Marshall, 1950
+Derechos políticos :: txt` Derecho a participar en el ejercicio del poder político. :: 1.3 :: Marshall, 1950
+Derechos sociales :: txt` Derecho a un mínimo de bienestar y seguridad económica. :: 1.3 :: Marshall, 1950
+Persona de derecho internacional :: txt` Entidad con derechos y deberes ante otros Estados. :: 1.3 :: Montevideo, art. 1
+Soberanía :: txt` Para Anderson, rasgo de la nación moderna: ningún monarca dinástico manda sobre ella. :: 1.3 :: Anderson, 1983
+Filosofía de la liberación :: txt` Movimiento nacido en Argentina en los setenta que critica el colonialismo desde la periferia global. :: 1.4 :: Wikipedia en inglés, «Enrique Dussel»
+Periferia global :: txt` Los países y pueblos fuera del centro de poder económico y cultural. :: 1.4 :: Wikipedia en inglés, «Enrique Dussel»
+Transmodernidad :: txt` Propuesta de Dussel como alternativa a la posmodernidad. :: 1.4 :: Wikipedia en inglés
+El otro no reconocido :: txt` Persona o pueblo al que no se le reconoce su dignidad; tema de Dussel. :: 1.4 :: Wikipedia en español
+Modelo bancario :: txt` Para Freire, educación que trata al alumno como recipiente vacío. :: 1.4 :: Wikipedia en inglés, Freire
+Diálogo :: txt` Para Freire, acto de amor, humildad y fe entre personas. :: 1.4 :: Wikipedia en inglés, Freire
+Opresión :: txt` Para Freire, lo que deshumaniza al convertir a las personas en objetos. :: 1.4 :: Wikipedia en inglés, Freire
+Movimiento social :: txt` Acción colectiva organizada para cambiar una realidad social. :: 1.4 :: Esta página
+EZLN :: txt` Ejército Zapatista de Liberación Nacional; se dio a conocer el 1 de enero de 1994. :: 1.4 :: Wikipedia en inglés
+Mandar obedeciendo :: txt` Consigna zapatista: el pueblo manda y el gobierno obedece. :: 1.4 :: Wikipedia en español
+Caracoles :: txt` Centros zapatistas de organización con salud, educación y agroecología propias. :: 1.4 :: Wikipedia en inglés
+Un mundo donde quepan muchos mundos :: txt` Lema zapatista de convivencia en la diversidad. :: 1.4 :: Wikipedia en inglés
+## 2
+Poder soberano :: txt` Para Foucault, el poder de hacer morir o dejar vivir. :: 2.1 :: Wikipedia en inglés, «Biopower»
+Biopoder :: txt` Tecnología de poder para administrar a los humanos en grandes grupos. :: 2.1 :: Wikipedia en inglés, «Biopower»
+Anatomopolítica :: txt` Polo del biopoder que disciplina a cada cuerpo humano. :: 2.1 :: Wikipedia en inglés, «Biopower»
+Biopolítica :: txt` Polo del biopoder que regula a la población: natalidad, mortalidad, salud. :: 2.1 :: Wikipedia en inglés, «Biopower»
+Población :: txt` Para la biopolítica, el conjunto que se mide con censos y estadísticas. :: 2.1 :: Wikipedia en inglés, «Biopower»
+Necropolítica :: txt` Poder que dicta cómo algunas personas pueden vivir y otras deben morir. :: 2.1 :: Wikipedia en inglés, «Necropolitics»
+Mundos de muerte :: txt` Para Mbembe, existencias en las que poblaciones viven como «muertos vivientes». :: 2.1 :: Wikipedia en inglés, «Necropolitics»
+Geopolítica :: txt` Estudio de los efectos de la geografía en la política y las relaciones internacionales. :: 2.1 :: Wikipedia en inglés, «Geopolitics»
+Heartland :: txt` Para Mackinder (1904), la región central de la Isla Mundial. :: 2.1 :: Wikipedia en inglés, «Geopolitics»
+Isla Mundial :: txt` Para Mackinder, Eurasia y África juntas. :: 2.1 :: Wikipedia en inglés, «Geopolitics»
+Geopolítica crítica :: txt` Corriente que muestra cómo las teorías clásicas sirvieron a las grandes potencias. :: 2.1 :: Wikipedia en inglés, «Geopolitics»
+Escala del poder :: txt` Nivel en el que actúa el poder: cuerpo, población, vida y muerte, planeta. :: 2.1 :: Esta página
+Democracia procedimental :: txt` Para Bobbio, reglas que establecen quién decide y con qué procedimientos. :: 2.2 :: Wikipedia en inglés, «Norberto Bobbio»
+Reglas del juego :: txt` Expresión del subtítulo inglés de El futuro de la democracia (1984). :: 2.2 :: Wikipedia en inglés, «Norberto Bobbio»
+Decisión colectiva :: txt` Decisión que obliga a todo un grupo. :: 2.2 :: Esta página, a partir de Bobbio
+Gobierno :: txt` Órgano formal que toma decisiones obligatorias para un país. :: 2.2 :: Wikipedia en inglés, «Governance»
+Gobernanza :: txt` Sistema de procesos, reglas y normas con que se gobierna, también con mercado y redes. :: 2.2 :: Wikipedia en inglés, «Governance»
+Buena gobernanza :: txt` Término indeterminado sobre cómo deberían manejarse los asuntos públicos. :: 2.2 :: Wikipedia en inglés, «Governance»
+Rendición de cuentas :: txt` Parte de la dimensión «voz y rendición de cuentas» del Banco Mundial. :: 2.2 :: Wikipedia en inglés, WGI
+Estado de derecho :: txt` Dimensión de la gobernanza del Banco Mundial. :: 2.2 :: Wikipedia en inglés, WGI
+Control de la corrupción :: txt` Dimensión de la gobernanza del Banco Mundial. :: 2.2 :: Wikipedia en inglés, WGI
+Indicadores de gobernanza :: txt` Seis dimensiones del Banco Mundial, con datos desde 1996. :: 2.2 :: Wikipedia en inglés, WGI
+Presupuesto participativo :: txt` Proceso en que personas comunes deciden parte del gasto público. :: 2.2 :: Wikipedia en inglés
+Asamblea vecinal :: txt` Reunión en la que los vecinos proponen y discuten proyectos. :: 2.2 :: Wikipedia en inglés, «Participatory budgeting»
+Paz negativa :: txt` Ausencia de conflicto violento abierto. :: 2.3 :: Galtung, Wikipedia en inglés
+Paz positiva :: txt` Relaciones de colaboración y apoyo entre grupos antes en conflicto. :: 2.3 :: Galtung, Wikipedia en inglés
+Violencia directa :: txt` Violencia abierta y visible. :: 2.3 :: Galtung, Wikipedia en inglés
+Violencia estructural :: txt` Formas indirectas de violencia que nacen de estructuras sociales, económicas y políticas. :: 2.3 :: Galtung, Wikipedia en inglés
+Violencia cultural :: txt` Ideas y creencias que legitiman la violencia directa o estructural. :: 2.3 :: Galtung, 1990
+Triángulo de la violencia :: txt` Las tres violencias de Galtung: directa, estructural y cultural. :: 2.3 :: Wikipedia en inglés
+Cultura de paz :: txt` Paso de una cultura de guerra y violencia a una de paz y no violencia. :: 2.3 :: ONU, resolución 53/243 (1999)
+No violencia :: txt` Resolver los conflictos sin violencia; compromiso del Manifiesto 2000. :: 2.3 :: Wikipedia en inglés
+Manifiesto 2000 :: txt` Texto de premios Nobel de la Paz con compromisos personales; más de 74 millones de firmas. :: 2.3 :: Wikipedia en inglés
+Tolerancia :: txt` Aceptar que otros piensen y vivan distinto; ámbito de la declaración de 1999. :: 2.3 :: ONU, 1999
+Solidaridad :: txt` Apoyo mutuo; ámbito de la declaración de 1999. :: 2.3 :: ONU, 1999
+Valores de la democracia :: txt` Diálogo, tolerancia, igualdad, participación y solidaridad, entre otros. :: 2.3 :: Esta página, a partir de la declaración de 1999
+Interseccionalidad :: txt` Marco para entender cómo se combinan identidades y producen formas únicas de discriminación y privilegio. :: 2.4 :: Crenshaw, 1989
+Discriminación combinada :: txt` La que resulta de sumar, por ejemplo, raza y género. :: 2.4 :: Wikipedia en inglés, caso DeGraffenreid
+Simultaneidad :: txt` Idea de la Colectiva del Río Combahee: raza, clase, género y sexualidad actúan a la vez. :: 2.4 :: Wikipedia en inglés
+Cuota de género :: txt` Medida para aumentar el número de mujeres en los órganos legislativos. :: 2.4 :: Wikipedia en inglés
+Escaños reservados :: txt` Porcentaje de lugares garantizado para mujeres. :: 2.4 :: Wikipedia en inglés
+Cuota legal de candidaturas :: txt` Ley que obliga a los partidos a postular un mínimo de mujeres. :: 2.4 :: Wikipedia en inglés
+Cuota voluntaria :: txt` Cuota que cada partido decide adoptar. :: 2.4 :: Wikipedia en inglés
+Ley 24.012 :: txt` Ley argentina de 1991, la primera ley nacional de cuotas: al menos 30%. :: 2.4 :: Wikipedia en inglés
+Paridad de género :: txt` Igual número de mujeres y hombres en los cargos. :: 2.4 :: Reforma constitucional de 2019
+Alcance de la paridad :: txt` La reforma de 2019 la exige en los tres poderes, los tres niveles y los organismos autónomos. :: 2.4 :: CNDH, 2019
+Representación política :: txt` Quiénes ocupan los lugares donde se decide en nombre de todos. :: 2.4 :: Esta página
+Género :: txt` Roles y expectativas sociales asignados a mujeres y hombres. :: 2.4 :: Esta página

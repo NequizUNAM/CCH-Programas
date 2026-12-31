@@ -20,8 +20,8 @@
  },
  "resumen": {
   "paginas": {
-   "total": 286,
-   "hecho": 286
+   "total": 287,
+   "hecho": 287
   },
   "por_asignatura": {
    "mat1": {
@@ -58,15 +58,15 @@
     "hecho": 10
    },
    "tsf2": {
-    "hecho": 9
+    "hecho": 10
    }
   },
   "tareas": {
    "total": 81,
-   "en-progreso": 4,
+   "en-progreso": 2,
    "hecho": 68,
    "pendiente": 8,
-   "revisar": 1
+   "revisar": 3
   },
   "verificaciones": {
    "total": 150,
@@ -79,17 +79,17 @@
    "hecho": 199
   },
   "fig3d": {
-   "paginas": 273,
+   "paginas": 274,
    "figuras": 818,
    "con3d": 150,
    "por_estado": {
     "hecho": 84,
-    "n/a": 66,
+    "n/a": 67,
     "pendiente": 123
    }
   },
   "por_revisar": [],
-  "bitacora": 145
+  "bitacora": 146
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -408,7 +408,7 @@
    "id": "G20",
    "grupo": "construccion",
    "titulo": "Filosofía I-II y Temas Selectos de Filosofía I-II: 39 páginas con investigación a profundidad (sin inventar), bloques 2 a 6 y elementos 3D hechos desde cero",
-   "estado": "en-progreso",
+   "estado": "revisar",
    "fecha": "2026-12-22",
    "archivos": [
     "js/3d/motor3d.js",
@@ -416,7 +416,7 @@
     "css/fil/fil.css",
     "js/labs/fil/"
    ],
-   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2.  Avance (2026-12-25): FIL2 U2 iniciada; 2.1 «Génesis e historicidad de la estética» terminada (escalera de Diotima 2D | 3D con laboratorio de orden, línea de tiempo, Kant, Benjamin; verificación 123). El texto del programa de Filosofía I-II se extrae del PDF oficial con tools/pdftxt.php (sale en temporal/fil2u2/programa_fil.txt). Sigue 2.2 «Categorías estéticas» (la estrategia del programa: Invitación a la estética de Sánchez Vázquez, siete categorías y exposición de fotografía).  Avance (2026-12-26): 2.2 «Categorías estéticas» terminada (mapa de las siete categorías 2D | 3D con laboratorio; Sánchez Vázquez desde la Antología de Filosofía de la Olimpiada UNAM 2025, que también trae a Hume, Gadamer, Schopenhauer y Benjamin: útil para 2.3 y 2.4). Sigue 2.3 «El arte y la obra de arte». Avance (2026-12-30): FIL2 U2 2.3 «El arte y la obra de arte» terminada (figura «Los indiscernibles» 2D | 3D y laboratorio de concepciones); sigue 2.4 «Experiencia estética y juicio estético». Avance (2026-12-30): FIL2 U2 2.4 «Experiencia estética y juicio estético» terminada (figura «La distancia psíquica» 2D | 3D); sigue 2.5 «Dimensiones morales y políticas del arte». Avance (2026-12-30): FIL2 U2 2.5 «Dimensiones morales y políticas del arte» terminada (figura «La balanza de la crítica» 2D | 3D); sigue 2.6 «Problemas contemporáneos del arte y la estética». Avance (2026-12-30): FIL2 U2 2.6 «Problemas contemporáneos del arte y la estética» terminada (figura «¿De quién es la obra?» 2D | 3D): Filosofía II queda completa; siguen TSF I y TSF II, y G39 ya puede hacerse. Avance (2026-12-31): TSF I 1.1 «Tipos de conocimiento» terminada; sigue 1.2. Avance (2026-12-31): TSF I 1.2 «Conocimiento, creencia y opinión» terminada; sigue 1.3. Avance (2026-12-31): TSF I 1.3 «La verdad y la posverdad» terminada; sigue 1.4. Avance (2026-12-31): TSF I 1.4 terminada; la unidad 1 de TSF I queda completa; sigue la unidad 2 (2.1 «Ciencia, tecnología y humanidades»). Avance (2026-12-31): TSF I 2.1 «Ciencia, tecnología y humanidades» terminada; sigue 2.2. Avance (2026-12-31): TSF I 2.2 «Límites éticos de la racionalidad instrumental» terminada; sigue 2.3. Avance (2026-12-31): TSF I 2.3 «Controversias éticas de la ciencia y la tecnología» terminada; sigue 2.4. Avance (2026-12-31): TSF I 2.4 «Buenas prácticas para el desarrollo sostenible» terminada; TSF I completa (8 páginas). Avance (2026-12-31): TSF II 1.1 «Ciencia política y filosofía política» terminada; sigue 1.2. Avance (2026-12-31): TSF II 1.2 «El ser humano como sujeto político» terminada; sigue 1.3. Avance (2026-12-31): TSF II 1.3 «Estado, Nación y ciudadanía» terminada; sigue 1.4. Avance (2026-12-31): TSF II 1.4 «Filosofía iberoamericana y movimientos sociales» terminada; la unidad 1 de TSF II queda completa; sigue 2.1. Avance (2026-12-31): TSF II 2.1 «Poder, biopolítica, necropolítica y geopolítica» terminada; sigue 2.2. Avance (2026-12-31): TSF II 2.2 «Democracia y gobernanza» terminada; sigue 2.3. Avance (2026-12-31): TSF II 2.3 «Valores de la democracia y cultura de la paz» terminada; sigue 2.4. Avance (2026-12-31): TSF II 2.4 «Género y política» terminada; TSF II completa (8 páginas). Las 40 páginas de Filosofía y Temas Selectos quedan construidas."
+   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2.  Avance (2026-12-25): FIL2 U2 iniciada; 2.1 «Génesis e historicidad de la estética» terminada (escalera de Diotima 2D | 3D con laboratorio de orden, línea de tiempo, Kant, Benjamin; verificación 123). El texto del programa de Filosofía I-II se extrae del PDF oficial con tools/pdftxt.php (sale en temporal/fil2u2/programa_fil.txt). Sigue 2.2 «Categorías estéticas» (la estrategia del programa: Invitación a la estética de Sánchez Vázquez, siete categorías y exposición de fotografía).  Avance (2026-12-26): 2.2 «Categorías estéticas» terminada (mapa de las siete categorías 2D | 3D con laboratorio; Sánchez Vázquez desde la Antología de Filosofía de la Olimpiada UNAM 2025, que también trae a Hume, Gadamer, Schopenhauer y Benjamin: útil para 2.3 y 2.4). Sigue 2.3 «El arte y la obra de arte». Avance (2026-12-30): FIL2 U2 2.3 «El arte y la obra de arte» terminada (figura «Los indiscernibles» 2D | 3D y laboratorio de concepciones); sigue 2.4 «Experiencia estética y juicio estético». Avance (2026-12-30): FIL2 U2 2.4 «Experiencia estética y juicio estético» terminada (figura «La distancia psíquica» 2D | 3D); sigue 2.5 «Dimensiones morales y políticas del arte». Avance (2026-12-30): FIL2 U2 2.5 «Dimensiones morales y políticas del arte» terminada (figura «La balanza de la crítica» 2D | 3D); sigue 2.6 «Problemas contemporáneos del arte y la estética». Avance (2026-12-30): FIL2 U2 2.6 «Problemas contemporáneos del arte y la estética» terminada (figura «¿De quién es la obra?» 2D | 3D): Filosofía II queda completa; siguen TSF I y TSF II, y G39 ya puede hacerse. Avance (2026-12-31): TSF I 1.1 «Tipos de conocimiento» terminada; sigue 1.2. Avance (2026-12-31): TSF I 1.2 «Conocimiento, creencia y opinión» terminada; sigue 1.3. Avance (2026-12-31): TSF I 1.3 «La verdad y la posverdad» terminada; sigue 1.4. Avance (2026-12-31): TSF I 1.4 terminada; la unidad 1 de TSF I queda completa; sigue la unidad 2 (2.1 «Ciencia, tecnología y humanidades»). Avance (2026-12-31): TSF I 2.1 «Ciencia, tecnología y humanidades» terminada; sigue 2.2. Avance (2026-12-31): TSF I 2.2 «Límites éticos de la racionalidad instrumental» terminada; sigue 2.3. Avance (2026-12-31): TSF I 2.3 «Controversias éticas de la ciencia y la tecnología» terminada; sigue 2.4. Avance (2026-12-31): TSF I 2.4 «Buenas prácticas para el desarrollo sostenible» terminada; TSF I completa (8 páginas). Avance (2026-12-31): TSF II 1.1 «Ciencia política y filosofía política» terminada; sigue 1.2. Avance (2026-12-31): TSF II 1.2 «El ser humano como sujeto político» terminada; sigue 1.3. Avance (2026-12-31): TSF II 1.3 «Estado, Nación y ciudadanía» terminada; sigue 1.4. Avance (2026-12-31): TSF II 1.4 «Filosofía iberoamericana y movimientos sociales» terminada; la unidad 1 de TSF II queda completa; sigue 2.1. Avance (2026-12-31): TSF II 2.1 «Poder, biopolítica, necropolítica y geopolítica» terminada; sigue 2.2. Avance (2026-12-31): TSF II 2.2 «Democracia y gobernanza» terminada; sigue 2.3. Avance (2026-12-31): TSF II 2.3 «Valores de la democracia y cultura de la paz» terminada; sigue 2.4. Avance (2026-12-31): TSF II 2.4 «Género y política» terminada; TSF II completa (8 páginas). Las 40 páginas de Filosofía y Temas Selectos quedan construidas. Avance (2026-12-31): las 39 páginas de Filosofía I y II y de Temas Selectos I y II están construidas y unidas a main (verificaciones 120 a 127 hechas). Se probaron con el arnés jsdom (0 errores de JS) y con capturas 2D a 720 y 400 de ancho y 3D; falta que el autor las vea en un navegador real, por eso queda en «revisar»."
   },
   {
    "id": "G21",
@@ -619,7 +619,7 @@
     "materias/cib1/",
     "materias/cib2/"
    ],
-   "notas": "Hallazgos V-129. (1) 39 temáticas sin infografía, todas de Filosofía I (11), Filosofía II (12), TSF I (8) y TSF II (8); las otras 8 asignaturas la tienen en cada tema. (2) Filosofía y Temas Selectos no tienen anexos; las otras 8 asignaturas tienen de 1 a 3, de repaso (como «Todo Matemáticas I») o complementarios (como «Código ASCII»). (3) 20 páginas construidas sin SVG ni lienzo: Mat I 4.5; Cib I 2.1, 2.3, 2.9, 2.10, 2.11, 2.15, 3.10, 3.11, 3.12 y el anexo del código ASCII; Cib II 2.1, 2.3, 2.5, 2.6, 2.7, 3.2, 4.5, 4.7 y el anexo de ejercicios. Usan tablas, código o texto; valorar en cada una si ayuda una figura (diagrama de flujo de las estructuras de control, mapa de Karnaugh con sus agrupaciones, escalera de conversión de bases, arreglo bidimensional, jerarquía de menús). Hacer después de G20, con las reglas de cada asignatura y las cifras comprobadas con PHP. Punto 3 valorado (2026-12-29): Cib I 3.12 lleva ya dos diagramas de flujo (for y while con la condición antes; do-while con la condición después), con el nuevo tipo «repetir» en CIB.flujo (js/labs/motor-cib.js) y tools/cib/cib1_u3.php. En las demás páginas de la lista la figura ya existe en HTML y la cuenta de V-129 solo buscaba SVG o lienzo: mapa de Karnaugh con agrupaciones (C.kmapHTML, 2.9 a 2.11), cards y focos binarios (2.1, 2.2, A.2), cuadrícula de la matriz (Cib II 2.6 y 2.7), visor de código tipo IDE (Cib I 3.10 y 3.11, Cib II 2.x, 3.2, 4.x) y la gráfica del sistema en Mat I 4.2 (repetirla en 4.5 iría contra la regla de no repetir elementos). Los diagramas de ciclos tampoco se repiten en Cib II 2.3 por la misma regla. Puntos 1 y 2 (infografías y anexos de Filosofía y Temas Selectos) siguen esperando a G20."
+   "notas": "Hallazgos V-129. (1) 39 temáticas sin infografía, todas de Filosofía I (11), Filosofía II (12), TSF I (8) y TSF II (8); las otras 8 asignaturas la tienen en cada tema. (2) Filosofía y Temas Selectos no tienen anexos; las otras 8 asignaturas tienen de 1 a 3, de repaso (como «Todo Matemáticas I») o complementarios (como «Código ASCII»). (3) 20 páginas construidas sin SVG ni lienzo: Mat I 4.5; Cib I 2.1, 2.3, 2.9, 2.10, 2.11, 2.15, 3.10, 3.11, 3.12 y el anexo del código ASCII; Cib II 2.1, 2.3, 2.5, 2.6, 2.7, 3.2, 4.5, 4.7 y el anexo de ejercicios. Usan tablas, código o texto; valorar en cada una si ayuda una figura (diagrama de flujo de las estructuras de control, mapa de Karnaugh con sus agrupaciones, escalera de conversión de bases, arreglo bidimensional, jerarquía de menús). Hacer después de G20, con las reglas de cada asignatura y las cifras comprobadas con PHP. Punto 3 valorado (2026-12-29): Cib I 3.12 lleva ya dos diagramas de flujo (for y while con la condición antes; do-while con la condición después), con el nuevo tipo «repetir» en CIB.flujo (js/labs/motor-cib.js) y tools/cib/cib1_u3.php. En las demás páginas de la lista la figura ya existe en HTML y la cuenta de V-129 solo buscaba SVG o lienzo: mapa de Karnaugh con agrupaciones (C.kmapHTML, 2.9 a 2.11), cards y focos binarios (2.1, 2.2, A.2), cuadrícula de la matriz (Cib II 2.6 y 2.7), visor de código tipo IDE (Cib I 3.10 y 3.11, Cib II 2.x, 3.2, 4.x) y la gráfica del sistema en Mat I 4.2 (repetirla en 4.5 iría contra la regla de no repetir elementos). Los diagramas de ciclos tampoco se repiten en Cib II 2.3 por la misma regla. Puntos 1 y 2 (infografías y anexos de Filosofía y Temas Selectos) siguen esperando a G20. Avance (2026-12-31): punto 2 cubierto en parte: Filosofía I y II y Temas Selectos I y II ya tienen su anexo A.1 (formulario de conceptos, G39). Punto 1 (39 infografías de Filosofía y Temas Selectos) queda para que el autor lo pida: la regla 8 de infografias/README.md dice que se construyen una por una y solo cuando se piden, y estas materias no tienen todavía spec ni estilo de gráfica central."
   },
   {
    "id": "G26",
@@ -812,9 +812,9 @@
    "id": "G39",
    "grupo": "construccion",
    "titulo": "Anexo de formulario en todos los programas (12 asignaturas): solo formulario con conceptos",
-   "estado": "en-progreso",
-   "fecha": null,
-   "notas": "Solicitud del autor (2026-12-25): crear para todos los programas (Matemáticas, Cibernética, Estadística, todos) un anexo de formulario, solo formulario. Contenido: solo formulario con conceptos. Sin descripciones, sin ejercicios y sin repasos. Alcance, un anexo por asignatura: Matemáticas I a IV, Estadística I y II, Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Diseño (solicitud del autor, 2026-12-25): tipo acordeón, con las fórmulas separadas por unidad. Diseño aprobado por el autor (2026-12-25): «un acordeón por unidad, cerrado al inicio, con el nombre de la unidad y cuántas fórmulas trae. Al abrirlo, cada concepto con su nombre y la fórmula en un recuadro de color, como en las infografías, sin texto extra. Arriba, un buscador y un botón para abrir o cerrar todo. Fondo blanco.» Avance (2026-12-25): 8 de 12 hechos (Matemáticas I a IV, Estadística I y II, Cibernética I y II). Faltan Filosofía I y II, y Temas Selectos de Filosofía I y II. Las páginas se generan con php tools/formularios.php y después php tools/meta_paginas.php; las fórmulas están en tools/formularios/*.txt.  Avance (2026-12-25): 9 de 12; Filosofía I hecha con 199 conceptos tomados de los glosarios de sus temáticas (verificación 137). Para Filosofía y Temas Selectos: php tools/formularios_fil.php <carpeta>, luego php tools/formularios.php && php tools/meta_paginas.php. Filosofía II (solo tiene la unidad 1) y Temas Selectos I y II esperan a G20, porque el generador exige todas las unidades y sin temáticas no hay conceptos comprobados. Avance (2026-12-31): 10 de 12; Filosofía II hecha con 176 conceptos de los glosarios de sus 12 temáticas. Ojo al regenerar: php tools/formularios.php reescribe los 10 formularios y hoy quitaría cifras.js de Est I y II (agregado a mano en G68) y pondría color de «decimal» a «Fracción a decimal» (Mat I) y «Texto a decimal» (Cib II); esos cuatro archivos se dejaron como estaban. Faltan Temas Selectos de Filosofía I y II, que esperan a G20. Avance (2026-12-31): 11 de 12; Temas Selectos de Filosofía I hecha con 96 conceptos (48 y 48) de los glosarios de sus 8 temáticas. Falta Temas Selectos de Filosofía II, cuando estén sus 8 páginas. Al regenerar se restauraron otra vez los formularios de Est I, Est II, Mat I y Cib II.",
+   "estado": "revisar",
+   "fecha": "2026-12-31",
+   "notas": "Solicitud del autor (2026-12-25): crear para todos los programas (Matemáticas, Cibernética, Estadística, todos) un anexo de formulario, solo formulario. Contenido: solo formulario con conceptos. Sin descripciones, sin ejercicios y sin repasos. Alcance, un anexo por asignatura: Matemáticas I a IV, Estadística I y II, Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Diseño (solicitud del autor, 2026-12-25): tipo acordeón, con las fórmulas separadas por unidad. Diseño aprobado por el autor (2026-12-25): «un acordeón por unidad, cerrado al inicio, con el nombre de la unidad y cuántas fórmulas trae. Al abrirlo, cada concepto con su nombre y la fórmula en un recuadro de color, como en las infografías, sin texto extra. Arriba, un buscador y un botón para abrir o cerrar todo. Fondo blanco.» Avance (2026-12-25): 8 de 12 hechos (Matemáticas I a IV, Estadística I y II, Cibernética I y II). Faltan Filosofía I y II, y Temas Selectos de Filosofía I y II. Las páginas se generan con php tools/formularios.php y después php tools/meta_paginas.php; las fórmulas están en tools/formularios/*.txt.  Avance (2026-12-25): 9 de 12; Filosofía I hecha con 199 conceptos tomados de los glosarios de sus temáticas (verificación 137). Para Filosofía y Temas Selectos: php tools/formularios_fil.php <carpeta>, luego php tools/formularios.php && php tools/meta_paginas.php. Filosofía II (solo tiene la unidad 1) y Temas Selectos I y II esperan a G20, porque el generador exige todas las unidades y sin temáticas no hay conceptos comprobados. Avance (2026-12-31): 10 de 12; Filosofía II hecha con 176 conceptos de los glosarios de sus 12 temáticas. Ojo al regenerar: php tools/formularios.php reescribe los 10 formularios y hoy quitaría cifras.js de Est I y II (agregado a mano en G68) y pondría color de «decimal» a «Fracción a decimal» (Mat I) y «Texto a decimal» (Cib II); esos cuatro archivos se dejaron como estaban. Faltan Temas Selectos de Filosofía I y II, que esperan a G20. Avance (2026-12-31): 11 de 12; Temas Selectos de Filosofía I hecha con 96 conceptos (48 y 48) de los glosarios de sus 8 temáticas. Falta Temas Selectos de Filosofía II, cuando estén sus 8 páginas. Al regenerar se restauraron otra vez los formularios de Est I, Est II, Mat I y Cib II. Avance (2026-12-31): 12 de 12; Temas Selectos de Filosofía II hecha con 96 conceptos (48 y 48). Todos los formularios están hechos; queda en «revisar» hasta que el autor los vea en el navegador. Al regenerar se restauraron otra vez los formularios de Est I, Est II, Mat I y Cib II.",
    "archivos": [
     "tools/formularios.php",
     "tools/formularios/",
@@ -14450,7 +14450,43 @@
      ]
     }
    ],
-   "anexos": []
+   "anexos": [
+    {
+     "id": "TSF2-AX01",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.1",
+     "titulo": "A.1 Formulario de Temas Selectos de Filosofía II",
+     "archivo": "materias/tsf2/anexo-01-formulario-de-temas-selectos-de-filosofia-2.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      137
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-31",
+       "descripcion": "Anexo de formulario de conceptos creado (G39) con php tools/formularios_fil.php tsf2 y php tools/formularios.php: 96 conceptos (48 en la unidad 1 y 48 en la unidad 2) en acordeones por unidad, con buscador y botón para abrir o cerrar todo, tomados tal cual de los glosarios de las 8 temáticas, sin repetidos dentro de su unidad.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-31"
+     }
+    }
+   ]
   }
  ],
  "infografias": {
@@ -16852,6 +16888,10 @@
   {
    "fecha": "2026-12-31",
    "descripcion": "TSF2-U2-T04 construida (G20, verificación 127)."
+  },
+  {
+   "fecha": "2026-12-31",
+   "descripcion": "G39: formulario de Temas Selectos de Filosofía II (A.1, 96 conceptos); G39 y G20 pasan a «revisar»."
   }
  ],
  "comentarios": [

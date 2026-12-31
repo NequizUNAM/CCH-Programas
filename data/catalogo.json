@@ -2060,6 +2060,14 @@
       }
      ]
     }
+   ],
+   "anexos": [
+    {
+     "codigo": "TSF2-AX01",
+     "numeracion": "A.1",
+     "titulo": "Formulario de Temas Selectos de Filosofía II",
+     "archivo": "materias/tsf2/anexo-01-formulario-de-temas-selectos-de-filosofia-2.html"
+    }
    ]
   }
  ]
