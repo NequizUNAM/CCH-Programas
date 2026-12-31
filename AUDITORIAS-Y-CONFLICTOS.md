@@ -108,6 +108,7 @@ Cada entrada lleva fecha, alcance (archivos), qué se encontró, qué se hizo y 
 | AUD-075 | 2026-12-31 | TSF I 1.4 «Fundamentación del conocimiento en las ciencias» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; botones del laboratorio visibles y probados | Corregido antes de unir: la etapa 1 del anillo tocaba el subtítulo de la figura en PC |
 | AUD-076 | 2026-12-31 | TSF I 2.1 «Ciencia, tecnología y humanidades» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado | Corregido antes de unir: en celular la caja de Ciencia tapaba el nombre del caso y el encabezado de Humanidades se salía de su caja |
 | AUD-077 | 2026-12-31 | TSF I 2.2 «Límites éticos de la racionalidad instrumental» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; cuentas del laboratorio probadas | Corregido antes de unir: la balanza se inclinaba al revés (subía el plato más pesado), los platos se salían en celular y una afirmación sobre la acción tradicional de Weber que no venía de la fuente |
+| AUD-078 | 2026-12-31 | TSF I 2.3 «Controversias éticas de la ciencia y la tecnología» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado | Corregido antes de unir: la cuadrícula 3D quedaba descentrada y los años tapaban la primera fila; la tercera línea de texto rozaba el borde en celular |
 
 ## Pulls y conflictos (CNF)
 
