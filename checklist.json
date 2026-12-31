@@ -20,8 +20,8 @@
  },
  "resumen": {
   "paginas": {
-   "total": 284,
-   "hecho": 268,
+   "total": 285,
+   "hecho": 269,
    "pendiente": 16
   },
   "por_asignatura": {
@@ -53,7 +53,7 @@
     "hecho": 13
    },
    "fil2": {
-    "hecho": 13
+    "hecho": 14
    },
    "tsf1": {
     "hecho": 1,
@@ -83,17 +83,17 @@
    "hecho": 199
   },
   "fig3d": {
-   "paginas": 271,
+   "paginas": 272,
    "figuras": 802,
    "con3d": 134,
    "por_estado": {
     "hecho": 68,
-    "n/a": 64,
+    "n/a": 65,
     "pendiente": 139
    }
   },
   "por_revisar": [],
-  "bitacora": 126
+  "bitacora": 127
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -818,7 +818,7 @@
    "titulo": "Anexo de formulario en todos los programas (12 asignaturas): solo formulario con conceptos",
    "estado": "en-progreso",
    "fecha": null,
-   "notas": "Solicitud del autor (2026-12-25): crear para todos los programas (Matemáticas, Cibernética, Estadística, todos) un anexo de formulario, solo formulario. Contenido: solo formulario con conceptos. Sin descripciones, sin ejercicios y sin repasos. Alcance, un anexo por asignatura: Matemáticas I a IV, Estadística I y II, Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Diseño (solicitud del autor, 2026-12-25): tipo acordeón, con las fórmulas separadas por unidad. Diseño aprobado por el autor (2026-12-25): «un acordeón por unidad, cerrado al inicio, con el nombre de la unidad y cuántas fórmulas trae. Al abrirlo, cada concepto con su nombre y la fórmula en un recuadro de color, como en las infografías, sin texto extra. Arriba, un buscador y un botón para abrir o cerrar todo. Fondo blanco.» Avance (2026-12-25): 8 de 12 hechos (Matemáticas I a IV, Estadística I y II, Cibernética I y II). Faltan Filosofía I y II, y Temas Selectos de Filosofía I y II. Las páginas se generan con php tools/formularios.php y después php tools/meta_paginas.php; las fórmulas están en tools/formularios/*.txt.  Avance (2026-12-25): 9 de 12; Filosofía I hecha con 199 conceptos tomados de los glosarios de sus temáticas (verificación 137). Para Filosofía y Temas Selectos: php tools/formularios_fil.php <carpeta>, luego php tools/formularios.php && php tools/meta_paginas.php. Filosofía II (solo tiene la unidad 1) y Temas Selectos I y II esperan a G20, porque el generador exige todas las unidades y sin temáticas no hay conceptos comprobados.",
+   "notas": "Solicitud del autor (2026-12-25): crear para todos los programas (Matemáticas, Cibernética, Estadística, todos) un anexo de formulario, solo formulario. Contenido: solo formulario con conceptos. Sin descripciones, sin ejercicios y sin repasos. Alcance, un anexo por asignatura: Matemáticas I a IV, Estadística I y II, Cibernética I y II, Filosofía I y II, y Temas Selectos de Filosofía I y II. Diseño (solicitud del autor, 2026-12-25): tipo acordeón, con las fórmulas separadas por unidad. Diseño aprobado por el autor (2026-12-25): «un acordeón por unidad, cerrado al inicio, con el nombre de la unidad y cuántas fórmulas trae. Al abrirlo, cada concepto con su nombre y la fórmula en un recuadro de color, como en las infografías, sin texto extra. Arriba, un buscador y un botón para abrir o cerrar todo. Fondo blanco.» Avance (2026-12-25): 8 de 12 hechos (Matemáticas I a IV, Estadística I y II, Cibernética I y II). Faltan Filosofía I y II, y Temas Selectos de Filosofía I y II. Las páginas se generan con php tools/formularios.php y después php tools/meta_paginas.php; las fórmulas están en tools/formularios/*.txt.  Avance (2026-12-25): 9 de 12; Filosofía I hecha con 199 conceptos tomados de los glosarios de sus temáticas (verificación 137). Para Filosofía y Temas Selectos: php tools/formularios_fil.php <carpeta>, luego php tools/formularios.php && php tools/meta_paginas.php. Filosofía II (solo tiene la unidad 1) y Temas Selectos I y II esperan a G20, porque el generador exige todas las unidades y sin temáticas no hay conceptos comprobados. Avance (2026-12-31): 10 de 12; Filosofía II hecha con 176 conceptos de los glosarios de sus 12 temáticas. Ojo al regenerar: php tools/formularios.php reescribe los 10 formularios y hoy quitaría cifras.js de Est I y II (agregado a mano en G68) y pondría color de «decimal» a «Fracción a decimal» (Mat I) y «Texto a decimal» (Cib II); esos cuatro archivos se dejaron como estaban. Faltan Temas Selectos de Filosofía I y II, que esperan a G20.",
    "archivos": [
     "tools/formularios.php",
     "tools/formularios/",
@@ -13578,7 +13578,43 @@
      ]
     }
    ],
-   "anexos": []
+   "anexos": [
+    {
+     "id": "FIL2-AX01",
+     "orden": null,
+     "tipo": "anexo",
+     "numeracion": "A.1",
+     "titulo": "A.1 Formulario de Filosofía II",
+     "archivo": "materias/fil2/anexo-01-formulario-de-filosofia-2.html",
+     "estado": "hecho",
+     "bloques": {
+      "1": "hecho",
+      "2": "n/a",
+      "3": "n/a",
+      "4": "n/a",
+      "5": "n/a",
+      "6": "n/a",
+      "7": "n/a"
+     },
+     "verificaciones": [
+      137
+     ],
+     "cambios": [
+      {
+       "fecha": "2026-12-31",
+       "descripcion": "Anexo de formulario de conceptos creado (G39) con php tools/formularios_fil.php fil2 y php tools/formularios.php: 176 conceptos (101 en la unidad 1 y 75 en la unidad 2) en acordeones por unidad, con buscador y botón para abrir o cerrar todo, tomados tal cual de los glosarios de las 12 temáticas. Se omiten dos repetidos dentro de su unidad («Ética aplicada» en 1.5 y «Mímesis» en 2.3). Arnés jsdom: 0 errores.",
+       "aplicado": false
+      }
+     ],
+     "fig3d": {
+      "estado": "n/a",
+      "figuras": 0,
+      "pequenas": 0,
+      "con3d": 0,
+      "revisado": "2026-12-31"
+     }
+    }
+   ]
   },
   {
    "clave": "tsf1",
@@ -16475,6 +16511,10 @@
   {
    "fecha": "2026-12-30",
    "descripcion": "FIL2-U2-T06 «Problemas contemporáneos del arte y la estética» construida (G20, verificación 123) en la rama fil2-u2-t06; FIL2 completa."
+  },
+  {
+   "fecha": "2026-12-31",
+   "descripcion": "G39: formulario de Filosofía II (A.1, 176 conceptos) en la rama fil2-formulario-g39."
   }
  ],
  "comentarios": [

@@ -1,0 +1,178 @@
+## 1
+Moral :: txt` Normas, costumbres y valores que una comunidad o una persona acepta y vive. Sánchez Vázquez: «conjunto de normas aceptadas libre y conscientemente, que regulan la conducta individual y social de los hombres». :: 1.1 :: Sánchez Vázquez, 1969
+Ética :: txt` Rama de la filosofía que estudia la moral: no inventa los problemas morales, sino que reflexiona sobre ellos. :: 1.1 :: Wikipedia, «Ética»
+<i>Êthos</i> (ἦθος) :: txt` En griego, carácter, naturaleza moral. Heráclito: «el carácter es para el ser humano su espíritu guardián». :: 1.1 :: Wikipedia, «Ética»; Heráclito B119
+<i>Éthos</i> (ἔθος) :: txt` En griego, costumbre o hábito; según Aristóteles, de ahí viene el nombre de la virtud ética. :: 1.1 :: EN II 1
+<i>Mos, moris</i> :: txt` En latín, costumbre. Cicerón propuso llamar <i>moralis</i> a esta parte de la filosofía. :: 1.1 :: De fato 1
+Plano normativo :: txt` En la moral, las normas que enuncian lo que debe ser. :: 1.1 :: Sánchez Vázquez
+Plano fáctico :: txt` En la moral, los actos que efectivamente se realizan, independientemente de cómo debieron ser. :: 1.1 :: Sánchez Vázquez
+Problema moral :: txt` Situación en la que alguien tiene que decidir qué hacer y sus normas no alcanzan o se oponen. :: 1.1 :: Síntesis de esta página
+Problema ético :: txt` Pregunta de la reflexión sobre la moral: qué hace correcta una acción, cómo se justifica una norma, si existen los valores. :: 1.1 :: Síntesis de esta página
+Metaética :: txt` Rama que se ocupa de qué es la moralidad y de si existe; reflexión «de segundo orden». :: 1.1 :: IEP
+Ética normativa :: txt` Rama que construye y justifica los principios de la conducta correcta. :: 1.1 :: IEP; Wikipedia
+Ética aplicada :: txt` Rama que examina si son permisibles acciones y prácticas específicas. :: 1.1 :: IEP
+Dilema moral :: txt` Situación en la que se exige hacer cada una de dos acciones, se puede hacer cada una, pero no ambas. :: 1.1 :: McConnell, SEP
+Dilema genuino :: txt` Dilema en el que, además, ninguna de las exigencias prevalece sobre la otra. :: 1.1 :: McConnell; Sinnott-Armstrong, 1988
+Residuo moral :: txt` Remordimiento o culpa apropiados que quedan después de un dilema, porque se dejó de cumplir una exigencia. :: 1.1 :: Williams, 1965; Marcus, 1980
+Reciprocidad (<i>shu</i>, 恕) :: txt` Regla de Confucio: lo que no quieras que te hagan a ti, no se lo hagas a los demás. :: 1.1 :: Analectas XV 23
+<i>Tlalticpac</i> :: txt` En náhuatl, la superficie de la tierra («sobre la punta o cumbre de la tierra»): un lugar resbaladizo donde es fácil perder el equilibrio. :: 1.1 :: Maffie, IEP
+Postura ética :: txt` Manera de responder qué hace correcta una acción; la SEP distingue tres grandes enfoques: ética de la virtud, deontología y consecuencialismo. :: 1.2 :: Hursthouse y Pettigrove, SEP
+Ética de la virtud :: txt` Postura que destaca las virtudes o el carácter moral. :: 1.2 :: SEP
+<i>Areté</i> (ἀρετή) :: txt` Excelencia o virtud. :: 1.2 :: SEP
+<i>Phrónesis</i> (φρόνησις) :: txt` Sabiduría práctica o moral. :: 1.2 :: SEP
+<i>Eudaimonía</i> (εὐδαιμονία) :: txt` Suele traducirse como felicidad o florecimiento. :: 1.2 :: SEP
+Término medio :: txt` Para Aristóteles, la virtud: un medio relativo a nosotros entre dos vicios, uno por exceso y otro por defecto. :: 1.2 :: EN II 6
+Deontología :: txt` Del griego <i>déon</i>, deber: algunas elecciones no se justifican por sus efectos; lo correcto tiene prioridad sobre lo bueno. :: 1.2 :: Alexander y Moore, SEP
+Máxima :: txt` El principio subjetivo del querer: la regla que alguien se da para actuar. :: 1.2 :: Kant, 1785
+Imperativo categórico :: txt` Obra solo según aquella máxima por la cual puedas querer, al mismo tiempo, que se convierta en ley universal. :: 1.2 :: Kant, 4:421
+Consecuencialismo :: txt` Las propiedades morales dependen solo de las consecuencias. :: 1.2 :: Sinnott-Armstrong, SEP
+Utilitarismo :: txt` Las acciones son correctas en la medida en que tienden a promover la felicidad; cuenta la de todos los afectados. :: 1.2 :: Mill, 1861
+Ética del cuidado :: txt` Destaca el valor moral de las relaciones y de la dependencia; cuidar es mantener nuestro mundo y atender las necesidades propias y de los demás. :: 1.2 :: Sander-Staudt, IEP
+Relativismo descriptivo :: txt` Tesis empírica: hay desacuerdos morales profundos y extendidos entre distintas sociedades. :: 1.2 :: Gowans, SEP
+Relativismo metaético :: txt` La verdad o la justificación de los juicios morales es relativa a las tradiciones, convicciones o prácticas de un grupo. :: 1.2 :: Gowans, SEP
+Tolerancia (tesis normativa) :: txt` No interferir con acciones basadas en juicios morales que rechazamos cuando el desacuerdo no puede resolverse racionalmente. :: 1.2 :: Gowans, SEP
+Pluralismo de valores :: txt` Hay muchos valores morales distintos que no se reducen a uno; no implica relativismo. :: 1.2 :: Mason, SEP
+<i>Nómos</i> (νόμος) :: txt` En griego, ley y costumbre. Píndaro, citado por Heródoto: «la costumbre es reina de todo». :: 1.2 :: Heródoto III 38
+Libertad :: txt` Facultad natural de obrar de una manera o de otra, y de no obrar, por la que se es responsable de los actos. :: 1.3 :: RAE, DLE
+Determinismo causal :: txt` Tesis según la cual cada acontecimiento fue hecho inevitable por los hechos del pasado y las leyes de la naturaleza. :: 1.3 :: Talbert, SEP
+Argumento de la consecuencia :: txt` Si el determinismo es verdadero, nuestros actos son consecuencias de las leyes y del pasado remoto, que no dependen de nosotros; luego nuestros actos tampoco. :: 1.3 :: van Inwagen, 1983
+Compatibilismo :: txt` Tesis de que el libre albedrío es compatible con el determinismo. :: 1.3 :: McKenna y Coates, SEP
+Libertarismo :: txt` Postura según la cual ser la fuente de una acción exige que no esté determinada por factores fuera del control de quien actúa. :: 1.3 :: O’Connor y Franklin, SEP
+Determinismo absoluto :: txt` La libertad no existe, porque todo lo que sucede está determinado causalmente. :: 1.3 :: Reseña de 1969
+Dialéctica de la necesidad y la libertad :: txt` La libertad es la necesidad hecha conciencia: no excluye la necesidad, sino que la supone. :: 1.3 :: Reseña de 1969
+Forzado :: txt` Aquello cuyo principio está fuera, y en lo que no aporta nada quien actúa. :: 1.3 :: EN III 1
+Voluntario :: txt` Aquello cuyo principio está en quien actúa, que conoce las circunstancias particulares de la acción. :: 1.3 :: EN III 1
+Mixto :: txt` Lo que se hace por miedo a males mayores o por un fin noble; se parece más a lo voluntario. :: 1.3 :: EN III 1
+No voluntario :: txt` Lo hecho por ignorancia sin dolor ni arrepentimiento: ni voluntario ni involuntario. :: 1.3 :: EN III 1
+Elección :: txt` Deseo deliberado de cosas que están en nuestro poder. :: 1.3 :: EN III 3
+Conciencia (moral) :: txt` Conocimiento del bien y del mal que permite enjuiciar moralmente la realidad y los actos, sobre todo los propios. :: 1.3 :: RAE, DLE
+Tribunal interno :: txt` Imagen de Kant: la conciencia es la conciencia de un tribunal interno con un juez que nos observa. :: 1.3 :: Kant, 1797
+Acto moral :: txt` Para Sánchez Vázquez, una estructura de cinco partes con un aspecto subjetivo y otro objetivo. :: 1.3 :: Reseña de 1969
+Responsabilidad moral :: txt` Cargo u obligación moral que resulta para alguien del posible yerro en una cosa o asunto. :: 1.3 :: RAE, DLE
+Condición epistémica :: txt` Quien es responsable de un resultado debió estar al tanto de sus consecuencias probables, o pudo y debió estarlo. :: 1.3 :: Talbert, SEP
+Actitudes reactivas :: txt` Emociones como el resentimiento o la gratitud con que respondemos a la voluntad de otras personas hacia nosotros. :: 1.3 :: Strawson, 1962
+Imperativo de responsabilidad :: txt` Obra de tal modo que los efectos de tu acción sean compatibles con la permanencia de una vida humana auténtica en la Tierra. :: 1.3 :: Jonas, 1979
+Diversidad cultural :: txt` Formas diversas que adquiere la cultura a través del tiempo y del espacio; se manifiesta en la originalidad y la pluralidad de las identidades. :: 1.4 :: UNESCO, art. 1
+Pluralismo cultural :: txt` Respuesta política al hecho de la diversidad cultural, inseparable de un contexto democrático. :: 1.4 :: UNESCO, art. 2
+Etnocentrismo :: txt` Visión en la que el propio grupo es el centro de todo, y todos los demás se miden y se califican con referencia a él. :: 1.4 :: Sumner, 1906
+Nosotros y los otros :: txt` El grupo propio (we-group o in-group) y todos los demás, los grupos de los otros (others-groups u out-groups). :: 1.4 :: Sumner, 1906
+Comparación denigrante :: txt` Actitud que considera inferiores a las culturas distintas de la europea occidental: sus valores tendrían «vigencia regional». :: 1.4 :: Dascal, según Mañón Garibay
+Cultura :: txt` Conjunto de relaciones posibles entre ciertos sujetos y su mundo circundante, que da lugar a un mundo propio. :: 1.4 :: Villoro, p. 110
+Autonomía (de una cultura) :: txt` Capacidad de determinar por sí misma sus valores y preferencias, y de decidir los medios para alcanzar sus metas. :: 1.4 :: Villoro, según Ramírez
+Autenticidad (de una cultura) :: txt` Ser expresión de las disposiciones reales de los miembros de una comunidad. :: 1.4 :: Villoro, p. 121
+Finalidad :: txt` Capacidad de una cultura para señalar fines y establecer valores preferenciales. :: 1.4 :: Villoro, p. 125
+Eficacia :: txt` Exigencia de que una cultura cuente con los recursos y medios, materiales e institucionales, para realizar sus fines. :: 1.4 :: Villoro, según Ramírez
+Reconocimiento :: txt` Respuesta de los demás de la que dependemos, porque formamos nuestra identidad en diálogo con ellos. :: 1.4 :: Taylor, según Song (SEP)
+Falso reconocimiento :: txt` Imagen limitante, degradante o despreciable que la sociedad devuelve a una persona o a un grupo, y que puede causarle un daño real. :: 1.4 :: Taylor, 1994
+Sociedad multicultural :: txt` Sociedad en la que conviven pueblos diversos o comunidades significativas que se identifican con algún pueblo. :: 1.4 :: Olivé, 2003
+Necesidades básicas legítimas :: txt` Las indispensables para realizar un plan de vida, siempre que su satisfacción no impida la de las necesidades básicas de otras personas. :: 1.4 :: Olivé, 2003
+Plan de vida :: txt` Las metas, los valores y las actividades centrales en la forma de vida de una persona. :: 1.4 :: Olivé, 2003
+Aceptabilidad social :: txt` Una costumbre es aceptable si, aunque ofenda convicciones de otro grupo, no le impide satisfacer sus legítimas necesidades básicas. :: 1.4 :: Olivé, 2003
+Cultura de la interculturalidad :: txt` Conciencia de que las sociedades son multiculturales y de que todos los pueblos merecen respeto y condiciones para su desarrollo y su autonomía. :: 1.4 :: Olivé, SIPIG-UNAM
+Colonialidad del poder :: txt` Concepto de Aníbal Quijano: un patrón de poder que, con el eurocentrismo, naturaliza la experiencia de la gente dentro de él. :: 1.4 :: Lugones, 2008
+Interseccionalidad :: txt` Análisis del cruce de categorías como raza, clase, género y sexualidad; Lugones muestra que vistas por separado dejan un vacío. :: 1.4 :: Lugones, 2008
+Bioética :: txt` Término usado por primera vez por Fritz Jahr en 1927 y, de nuevo, por Van Rensselaer Potter en 1970; hoy designa sobre todo la ética de la medicina y de la investigación en seres humanos. :: 1.5 :: Wikipedia, «Bioética»
+Bioética global :: txt` Nombre que Potter prefirió en 1988, por la confusión y la apropiación del término en la medicina. :: 1.5 :: Wikipedia, «Van Rensselaer Potter»
+Autonomía :: txt` El valor de la autodirección respecto de la propia vida y las propias decisiones. :: 1.5 :: Beauchamp y Childress (SEP)
+Beneficencia :: txt` Principio que exige que mejoremos el bienestar de otras personas. :: 1.5 :: Beauchamp y Childress (SEP)
+No maleficencia :: txt` Principio que nos obliga a evitar imponer daños a otras personas. :: 1.5 :: Beauchamp y Childress (SEP)
+Justicia :: txt` Principio que establece la obligación de dar a cada persona lo que le corresponde. :: 1.5 :: Beauchamp y Childress (SEP)
+Consentimiento informado :: txt` Aceptación libre de una intervención o de un estudio, basada en información adecuada sobre su naturaleza, sus riesgos y sus alternativas. :: 1.5 :: Núremberg, punto 1; UNESCO, art. 6
+Código de Núremberg :: txt` Diez puntos para la experimentación en seres humanos, fijados en 1947 tras el juicio de los médicos. :: 1.5 :: Wikipedia, «Código de Núremberg»
+Informe Belmont :: txt` Informe de 1978 con tres principios para la investigación con seres humanos: respeto a las personas, beneficencia y justicia. :: 1.5 :: Wikipedia, «Informe Belmont»
+Comité de Bioética para la Atención de la Salud :: txt` Comité multidisciplinario de un establecimiento de salud que analiza, discute y apoya decisiones ante problemas bioéticos de la práctica clínica o la docencia. :: 1.5 :: LGS, art. 41 Bis
+Cuidados paliativos :: txt` El cuidado activo y total de las enfermedades que no responden a tratamiento curativo: control del dolor y de otros síntomas, y atención de aspectos psicológicos, sociales y espirituales. :: 1.5 :: LGS, art. 166 Bis 1
+Enfermedad en estado terminal :: txt` Padecimiento reconocido, irreversible, progresivo e incurable, en estado avanzado, con un pronóstico de vida menor a 6 meses. :: 1.5 :: LGS, art. 166 Bis 1
+Voluntad anticipada :: txt` Manifestación en la que una persona determina, para el futuro, el tratamiento que desea o su negativa a recibirlo; puede revocarse en cualquier tiempo. :: 1.5 :: LGS, arts. 75 Ter y 166 Bis 4
+Eutanasia :: txt` La LGS la entiende «como homicidio por piedad» y la prohíbe, igual que el suicidio asistido. :: 1.5 :: LGS, art. 166 Bis 21
+Imperativo de Jonas :: txt` «Obra de tal modo que los efectos de tu acción sean compatibles con la permanencia de una vida humana auténtica en la tierra». :: 1.5 :: Jonas (Wikipedia)
+Igualitarismo biocéntrico :: txt` Teoría de Paul W. Taylor: todos los seres vivos tienen igual valor inherente, y los seres humanos no son superiores por naturaleza. :: 1.5 :: Wikipedia, «Paul W. Taylor»
+Obsolescencia programada :: txt` Determinación o programación, desde el diseño, del fin de la vida útil de un producto, para que tras un tiempo calculado de antemano haya que comprar otro. :: 1.6 :: Wikipedia, «Obsolescencia programada»
+Cártel Phoebus :: txt` Acuerdo de fabricantes de focos (1924-1925 a 1939) que fijó su vida útil en 1000 horas y multaba los focos que duraban más. :: 1.6 :: Wikipedia, «Phoebus cartel»
+Vida útil :: txt` Tiempo que un producto funciona; en el laboratorio, las horas que dura un foco. :: 1.6 :: Esta página
+Consumo responsable :: txt` Título de la estrategia del programa para las temáticas 1.4 a 1.6: el consumo como «un ejercicio de la libertad». :: 1.6 :: Programa 2024
+Simplicidad voluntaria :: txt` Apartado del texto de María Mies que el programa pide leer, junto con la «liberación del consumidor». :: 1.6 :: Programa 2024
+Ecofeminismo :: txt` Campo de Maria Mies y Vandana Shiva, autoras de Ecofeminism (1993). :: 1.6 :: Wikipedia, «Maria Mies»
+Ética antropocéntrica y no antropocéntrica :: txt` Distinción que la estrategia del programa pide trabajar con la lectura de Paul Taylor. :: 1.6 :: Programa 2024
+Género :: txt` En el título del libro compilado por Marta Lamas: la construcción cultural de la diferencia sexual. :: 1.6 :: Lamas (comp.), 1996
+Trabajo no remunerado :: txt` Trabajo doméstico, de cuidados, comunitario y voluntario, o de producción para el autoconsumo, por el que no se recibe pago. :: 1.6 :: INEGI, ENUT 2024
+Poder (Arendt) :: txt` Capacidad humana no solo de actuar, sino de actuar concertadamente. :: 1.6 :: Arendt, Sobre la violencia
+Violencia (Arendt) :: txt` Lo opuesto al poder: donde una domina por completo, el otro está ausente. :: 1.6 :: Arendt, Sobre la violencia
+Participación ciudadana :: txt` Actuar con otras personas en los asuntos comunes; el programa nombra su falta como un problema contemporáneo. :: 1.6 :: Programa 2024
+Odio fabricado :: txt` Idea de Emcke: el odio no es espontáneo ni individual, sino fabricado, y requiere un marco ideológico. :: 1.6 :: Emcke, Contra el odio
+## 2
+Estética :: txt` Rama de la filosofía que estudia la esencia y la percepción de la belleza y el arte; en sentido amplio, las experiencias y los juicios estéticos. :: 2.1 :: Wikipedia, «Estética»
+<i>Aísthesis</i> :: txt` Palabra griega que significa «sensación»; de ella viene «estética». :: 2.1 :: Wikipedia, «Estética»
+Filocalía :: txt` Vocablo griego, «amor a la belleza», equiparable al actual concepto de estética. :: 2.1 :: Wikipedia, «Estética»
+Conocimiento sensible :: txt` Para Baumgarten, el que viene de los sentidos; la estética es su ciencia y su fin es perfeccionarlo. :: 2.1 :: Baumgarten, 1735 y 1750
+Escalera de Diotima :: txt` Ascenso del <i>Banquete</i>: de un cuerpo bello a todos, a las almas, a las instituciones y leyes, a las ciencias, al vasto mar de lo bello y a lo bello en sí. :: 2.1 :: Platón, Banquete 210a-212a
+Lo bello en sí :: txt` En el <i>Banquete</i>, la belleza absoluta, separada, simple y eterna, que se comunica a las cosas bellas sin cambiar. :: 2.1 :: Platón, Banquete
+Mímesis :: txt` Imitación; para Aristóteles, un instinto humano desde la infancia, y el placer en lo imitado es universal. :: 2.1 :: Aristóteles, Poética IV
+Catarsis :: txt` Purgación de la compasión y el temor que logra la tragedia. :: 2.1 :: Aristóteles, Poética VI
+Integridad, proporción y claridad :: txt` Las tres condiciones de la belleza según Tomás de Aquino. :: 2.1 :: Suma teológica I, q. 39, a. 8
+Gusto :: txt` Para Kant, la facultad de juzgar un objeto por una satisfacción o un descontento enteramente desinteresados. :: 2.1 :: Kant, Crítica del juicio, §5
+Lo sublime :: txt` Para Burke, lo que tiene el poder de someternos y destruirnos; su causa es el miedo, sobre todo a la muerte. :: 2.1 :: Wikipedia, «A Philosophical Enquiry…»
+Aura :: txt` En Benjamin, lo que la reproducción técnica devalúa: viene de la autenticidad (unicidad) y del lugar de la obra. :: 2.1 :: Wikipedia, «The Work of Art…»
+Mundo del arte :: txt` Término que acuñó Arthur Danto en «The Artworld» (1964). :: 2.1 :: Wikipedia, «Arthur Danto»
+Categoría estética :: txt` Cada una de las modalidades de lo estético: lo bello, lo feo, lo sublime, lo trágico, lo cómico, lo grotesco, entre otras. :: 2.2 :: Programa 2024; Sánchez Vázquez, Invitación a la estética
+Lo estético :: txt` Universo con múltiples regiones al que pertenece el arte, pero que no se agota en él: también se da en la naturaleza, la técnica y los objetos de uso. Es más amplio que lo bello. :: 2.2 :: Sánchez Vázquez, Invitación a la estética, cap. II
+Lo bello :: txt` Para Kant, lo que agrada universalmente, sin concepto; se liga a la forma del objeto, que tiene límites. :: 2.2 :: Kant, Crítica del juicio, §9 y §23
+Lo feo :: txt` El alejamiento del canon de belleza de una sociedad; para Eco, se define a través de la belleza. :: 2.2 :: Wikipedia, «Fealdad»
+Asco :: txt` Para Kant, la única fealdad que el arte no puede representar sin destruir toda satisfacción estética. :: 2.2 :: Kant, Crítica del juicio, §48
+Sublime matemático :: txt` Lo que es absolutamente grande. :: 2.2 :: Kant, Crítica del juicio, §25
+Sublime dinámico :: txt` La naturaleza vista como un poder que no tiene dominio sobre nosotros: volcanes, huracanes, el océano en tempestad. :: 2.2 :: Kant, Crítica del juicio, §28
+Placer negativo :: txt` La satisfacción en lo sublime: más que placer positivo, admiración o respeto. :: 2.2 :: Kant, Crítica del juicio, §23
+Lo trágico :: txt` Lo propio de la tragedia: imita a hombres mejores que en la vida real y purga la compasión y el temor. :: 2.2 :: Aristóteles, Poética II y VI
+Héroe trágico :: txt` Hombre famoso y próspero, no eminentemente bueno y justo, que cae por un error y no por maldad, como Edipo. :: 2.2 :: Aristóteles, Poética XIII
+Lo cómico :: txt` Para Aristóteles, la imitación de caracteres inferiores; para Bergson, algo mecánico incrustado en lo vivo, siempre humano. :: 2.2 :: Aristóteles, Poética V; Bergson, La risa
+Lo risible :: txt` Una parte de lo feo: un defecto o fealdad que no causa dolor ni destrucción. :: 2.2 :: Aristóteles, Poética V
+Lo grotesco :: txt` Lo de formas extrañas y deformadas, que provoca extrañeza incómoda y compasión; para Hugo, está «al revés de lo sublime». :: 2.2 :: Wikipedia, «Grotesque»; Hugo, Prefacio de Cromwell
+Grutesco :: txt` Motivo decorativo nombrado por las «grutas»: las salas de la Domus Aurea de Nerón halladas en Roma en 1480. :: 2.2 :: Wikipedia, «Grutesco»
+Lo carnavalesco :: txt` En Bajtín, la cultura popular de la risa y el carnaval, que estudió en la obra de Rabelais. :: 2.2 :: Wikipedia, «Mijaíl Bajtín»
+Concepción del arte :: txt` Una respuesta a la pregunta «¿qué es el arte?»: por ejemplo, imitación, expresión, forma o institución. :: 2.3 :: Adajian, «The Definition of Art», SEP
+Imitador :: txt` En el ejemplo de las tres camas, el pintor: copia lo que hacen otros y está tres veces alejado de la verdad. :: 2.3 :: Platón, República X
+Expresión :: txt` Para Tolstói, transmitir a otros un sentimiento vivido por medio de signos externos, de modo que se contagien de él. :: 2.3 :: Tolstói, ¿Qué es el arte?, cap. V
+Contagio :: txt` La prueba de Tolstói: si el público se contagia del sentimiento del autor, es arte. :: 2.3 :: Tolstói, ¿Qué es el arte?, cap. V
+Genio :: txt` Para Kant, el talento natural que da la regla al arte; su primera propiedad es la originalidad. :: 2.3 :: Kant, Crítica del juicio, §46
+Forma significante :: txt` Para Clive Bell, las relaciones y combinaciones de líneas y colores que conmueven estéticamente. :: 2.3 :: Bell, Art (1914)
+Ready-made :: txt` Objeto cotidiano elevado a la dignidad de obra de arte por el acto de elección del artista, como la Fuente de 1917. :: 2.3 :: Duchamp, citado en Wikipedia, «Fountain»
+Concepto abierto :: txt` Para Weitz, un concepto que no se puede definir con condiciones fijas porque siempre admite casos nuevos; así entiende el arte. :: 2.3 :: Weitz (1956), según la SEP
+Teoría institucional :: txt` Para Dickie, una obra de arte es un artefacto creado para ser presentado a un público del mundo del arte. :: 2.3 :: Dickie, The Art Circle (1984)
+Indiscernibles :: txt` Dos objetos que se ven iguales, uno obra de arte y el otro no, como las Brillo Box de Warhol y las cajas del supermercado. :: 2.3 :: Bordonaba sobre Danto (2016)
+Significado encarnado :: txt` Para Danto, lo que hace obra a un objeto: es «acerca de» algo y encarna un significado. :: 2.3 :: Danto, La transfiguración del lugar común (1981)
+Experiencia estética :: txt` Lo que nos pasa al contemplar algo por sí mismo, sin buscar un uso práctico. :: 2.4 :: Shelley, «The Concept of the Aesthetic», SEP
+Desinterés :: txt` Satisfacción que no depende de querer usar o poseer el objeto; para Kant, propia del juicio de gusto. :: 2.4 :: Kant, Crítica del juicio, §2 y §5
+Actitud estética :: txt` Para Stolnitz, atender sin otro propósito que atender y aceptar el objeto en sus propios términos. :: 2.4 :: Stolnitz (1960), según la SEP
+Distancia psíquica :: txt` Para Bullough, lo que parece estar entre nuestro yo y lo que nos afecta; permite apreciar algo fuera de nuestros asuntos prácticos. :: 2.4 :: Bullough (1912)
+Antinomia de la distancia :: txt` Lo deseable en el arte: la máxima disminución de la distancia sin que desaparezca. :: 2.4 :: Bullough (1912)
+Juicio de gusto :: txt` Juicio que dice que algo es bello por una satisfacción sin interés, con voz universal y sin concepto. :: 2.4 :: Kant, Crítica del juicio, §1-§22
+Lo agradable :: txt` Lo que deleita a alguien; vale solo para quien lo siente («es agradable para mí»). :: 2.4 :: Kant, Crítica del juicio, §5 y §7
+Lo bueno :: txt` Lo que se estima; tiene que ver con un interés de la razón. :: 2.4 :: Kant, Crítica del juicio, §5
+Finalidad sin fin :: txt` La forma de algo que parece hecho con un propósito, juzgada sin pensar en para qué sirve. :: 2.4 :: Kant, Crítica del juicio, §17
+Sentido común :: txt` Lo que el juicio de gusto presupone para esperar el acuerdo de los demás. :: 2.4 :: Kant, Crítica del juicio, §20
+Norma del gusto :: txt` Para Hume, el veredicto conjunto de los críticos con buen juicio, delicadeza, práctica, comparación y sin prejuicio. :: 2.4 :: Hume, «Of the Standard of Taste», párr. 23
+Delicadeza del gusto :: txt` La capacidad de notar detalles pequeños, como el cuero y el hierro en el vino de los parientes de Sancho. :: 2.4 :: Hume, «Of the Standard of Taste», párr. 15
+Autonomismo radical :: txt` Postura según la cual juzgar moralmente una obra es inapropiado o incoherente; solo cuentan sus cualidades estéticas. :: 2.5 :: Stear, «Art and Ethical Value», SEP
+Autonomismo moderado :: txt` Una obra puede juzgarse moralmente, pero sus méritos o defectos morales nunca cambian su valor estético. :: 2.5 :: Anderson y Dean (1998); Peek, IEP
+Moralismo moderado :: txt` A veces un defecto moral es también estético: cuando impide la respuesta que la obra pide al público. :: 2.5 :: Carroll (1996)
+Eticismo :: txt` Las actitudes morales reprobables de una obra siempre cuentan como defectos estéticos, pro tanto. :: 2.5 :: Gaut (1998)
+Pro tanto :: txt` Que pesa en la medida en que existe, pero puede ser compensado por otras razones. :: 2.5 :: Gaut, según la SEP
+Respuesta merecida :: txt` Argumento de Gaut: prescribir respuestas inmerecidas, como las inmorales, es un defecto estético. :: 2.5 :: Gaut, según la SEP
+Inmoralismo cognitivo :: txt` Un defecto moral puede sumar valor si da comprensión de una perspectiva ajena. :: 2.5 :: Kieran (2003), según la SEP
+Inmoralismo robusto :: txt` Una obra puede ser estéticamente buena por lograr que sintamos simpatía por lo que reprobamos (héroe rudo). :: 2.5 :: Eaton (2012), según la SEP
+Arte por el arte :: txt` Idea de que el arte vale por sí mismo y no por su utilidad moral; Wilde es su ejemplo clásico. :: 2.5 :: Wilde (1891); SEP
+Estetización de la política :: txt` Para Benjamin, la política convertida en espectáculo para las masas, que atribuye al fascismo. :: 2.5 :: Benjamin (1935), Wikipedia
+Politización del arte :: txt` Reconocer el arte como fuerza social y política; Benjamin la presenta como respuesta del comunismo. :: 2.5 :: Benjamin (1935), Wikipedia
+Derecho a la cultura :: txt` Derecho de toda persona al acceso a la cultura, con respeto a la diversidad cultural y a la libertad creativa. :: 2.5 :: Constitución mexicana, art. 4 (2009)
+Autoría humana :: txt` Requisito del derecho de autor en EE. UU.: los elementos expresivos de la obra deben venir de una persona. :: 2.6 :: Oficina de Derechos de Autor de EE. UU. (2023, 2025)
+Prompt :: txt` Instrucción escrita que se da a un programa de IA para generar un resultado; por sí sola no basta para ser autor. :: 2.6 :: Informe de la Oficina, parte 2 (2025)
+Selección y arreglo :: txt` Elegir y ordenar materiales en una obra; puede ser de autoría humana aunque los materiales no lo sean. :: 2.6 :: Zarya of the Dawn (2023)
+Apropiación cultural :: txt` Que personas de fuera de una cultura tomen o usen sus productos culturales. :: 2.6 :: Matthes, SEP, siguiendo a Young (2005)
+Sentido normativo :: txt` Uso de «apropiación» para nombrar solo los casos que están mal; el descriptivo deja abierta esa pregunta. :: 2.6 :: Matthes, SEP
+Explotación :: txt` Ganar con la cultura de un grupo marginado sin reciprocidad ni consentimiento. :: 2.6 :: Matthes, SEP
+Esencialismo :: txt` Suponer fronteras fijas entre quienes están dentro y fuera de una cultura. :: 2.6 :: Matthes, SEP
+Consentimiento libre, previo e informado :: txt` Lo que la ley mexicana de 2022 pide a los pueblos para que otros usen elementos de su patrimonio. :: 2.6 :: Ley de 2022, art. 8
+Patrimonio cultural :: txt` Conjunto de elementos culturales de los pueblos y comunidades que la ley de 2022 reconoce y protege. :: 2.6 :: Ley de 2022, art. 1
+Estética ambiental :: txt` Campo que estudia la apreciación estética de la naturaleza y de los entornos, naturales o hechos por personas. :: 2.6 :: Carlson, SEP
+Modelo ambiental natural :: txt` Apreciar un entorno natural como lo que es, con lo que dicen las ciencias naturales; luego, cognitivismo científico. :: 2.6 :: Carlson (1979), SEP
+Estética positiva :: txt` Idea de que toda la naturaleza, vista como se debe, es bella. :: 2.6 :: Carlson, SEP

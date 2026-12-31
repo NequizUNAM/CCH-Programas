@@ -1900,6 +1900,14 @@
       }
      ]
     }
+   ],
+   "anexos": [
+    {
+     "codigo": "FIL2-AX01",
+     "numeracion": "A.1",
+     "titulo": "Formulario de Filosofía II",
+     "archivo": "materias/fil2/anexo-01-formulario-de-filosofia-2.html"
+    }
    ]
   },
   {
