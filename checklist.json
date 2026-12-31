@@ -62,15 +62,15 @@
    }
   },
   "tareas": {
-   "total": 91,
+   "total": 92,
    "en-progreso": 1,
-   "hecho": 80,
+   "hecho": 81,
    "pendiente": 6,
    "revisar": 4
   },
   "verificaciones": {
-   "total": 157,
-   "hecho": 155,
+   "total": 158,
+   "hecho": 156,
    "pendiente": 1,
    "revisar": 1
   },
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 162
+  "bitacora": 163
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1345,6 +1345,26 @@
     "materias/est1/anexo-01-axioma-y-dogma.html"
    ],
    "notas": "Hecho (2026-12-28): figura SVG pequeña (máximo 420 px) dentro del enunciado: tres caballos al galope (dibujo original y simplificado) en sus carriles con meta a cuadros, cada uno con su color fijo (A azul, B verde, C violeta) y su abstracción P(A), P(B), P(C); flechas con las razones del enunciado, P(A) = m · P(B) y P(B) = n · P(C), sin adelantar valores. Como el enunciado es el mismo, aparece también en «Prueba tú» y cambia con las razones elegidas. ?v de axioma.js y axioma.css actualizados."
+  },
+  {
+   "id": "G82",
+   "titulo": "Matemáticas I a IV · laboratorio de juegos propio y guía de las 51 simulaciones de PhET",
+   "estado": "hecho",
+   "fecha": "2026-12-31",
+   "pedido": "replica los elemento o ejercicios creando su propio js o librerias y cdn para implementarlos como laboratiorio comienza con todo matematicas (…) ejemplo de fracciones que sea interactivo; ve que otras simulaicones hay en la pagina crea un readme detallando su funcionamiento para crearlos o replicarlos similares",
+   "archivos": [
+    "js/labs/juegos-mat.js",
+    "css/juegos-mat.css",
+    "tools/paginas_juegos.py",
+    "docs/simulaciones/README.md",
+    "data/catalogo.json",
+    "README.md",
+    "materias/mat1/anexo-04-laboratorio-de-juegos.html",
+    "materias/mat2/anexo-04-laboratorio-de-juegos.html",
+    "materias/mat3/anexo-04-laboratorio-de-juegos.html",
+    "materias/mat4/anexo-04-laboratorio-de-juegos.html"
+   ],
+   "notas": "Hecho (2026-12-31): 14 juegos propios (sin código, textos ni arte de PhET) en 25 actividades: taller de fracciones, construye, piezas, parejas (5 mazos), enteros, mezclas, términos semejantes, máquina de funciones e inversa, traza la recta, ajusta la curva (7 curvas), área algebraica, cuadriláteros, cuadrícula y círculo unitario. docs/simulaciones/README.md describe las 51 simulaciones, cómo hacer versiones propias y los siguientes recomendados (balanza con retos, proyectiles, elipse con cuerda, plinko y media)."
   }
  ],
  "portal": {
@@ -16471,6 +16491,16 @@
     "estado": "hecho",
     "avance": "Terminado (2026-12-28).",
     "resultado": "0 errores, sin desborde a 1280 y 390 px; textos de la figura de al menos 13 px a 390 px; ids del patrón de meta únicos (cb-meta1, cb-meta2); arnés general limpio."
+   },
+   {
+    "n": 158,
+    "titulo": "Laboratorio de juegos de Matemáticas I a IV (G82)",
+    "alcance": "materias/mat1 a mat4/anexo-04-laboratorio-de-juegos.html, js/labs/juegos-mat.js, css/juegos-mat.css",
+    "regla": "Todo reto generado tiene solución y la página acepta la respuesta correcta; §9.3, §10.1 y §11.1.",
+    "como": "Guion temporal/_juegos.js en el navegador: resuelve los retos de los tres niveles de cada juego moviendo los controles; revisión visual a 390 px y en computadora.",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-31).",
+    "resultado": "Los retos aceptaron su solución; 0 errores de consola y de KaTeX; sin desborde a 390 px; valores trigonométricos de las parejas comprobados con cálculo numérico; nada se guarda en localStorage."
    }
   ]
  },
@@ -17178,6 +17208,10 @@
   {
    "fecha": "2026-12-28",
    "descripcion": "G76 hecha: diagramas de flujo de Cib I como sólidos 3D de giro completo (V156)."
+  },
+  {
+   "fecha": "2026-12-31",
+   "descripcion": "G82 hecha: anexo A.4 «Laboratorio de juegos» en Matemáticas I a IV y docs/simulaciones/README.md (V158)."
   }
  ],
  "comentarios": [

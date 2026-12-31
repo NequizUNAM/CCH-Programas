@@ -197,6 +197,12 @@
      "numeracion": "A.3",
      "titulo": "Ejercicios: 46 problemas de las cuatro unidades (complementario)",
      "archivo": "materias/mat1/anexo-03-ejercicios.html"
+    },
+    {
+     "codigo": "MAT1-AX04",
+     "numeracion": "A.4",
+     "titulo": "Laboratorio de juegos: 9 actividades interactivas por niveles (complementario)",
+     "archivo": "materias/mat1/anexo-04-laboratorio-de-juegos.html"
     }
    ]
   },
@@ -461,6 +467,12 @@
      "numeracion": "A.3",
      "titulo": "Ejercicios: 46 problemas de las cuatro unidades (complementario)",
      "archivo": "materias/mat2/anexo-03-ejercicios.html"
+    },
+    {
+     "codigo": "MAT2-AX04",
+     "numeracion": "A.4",
+     "titulo": "Laboratorio de juegos: 5 actividades interactivas por niveles (complementario)",
+     "archivo": "materias/mat2/anexo-04-laboratorio-de-juegos.html"
     }
    ]
   },
@@ -727,6 +739,12 @@
      "numeracion": "A.3",
      "titulo": "Ejercicios: 44 problemas de las cinco unidades (complementario)",
      "archivo": "materias/mat3/anexo-03-ejercicios.html"
+    },
+    {
+     "codigo": "MAT3-AX04",
+     "numeracion": "A.4",
+     "titulo": "Laboratorio de juegos: 5 actividades interactivas por niveles (complementario)",
+     "archivo": "materias/mat3/anexo-04-laboratorio-de-juegos.html"
     }
    ]
   },
@@ -961,6 +979,12 @@
      "numeracion": "A.3",
      "titulo": "Ejercicios: 49 problemas de las cuatro unidades (complementario)",
      "archivo": "materias/mat4/anexo-03-ejercicios.html"
+    },
+    {
+     "codigo": "MAT4-AX04",
+     "numeracion": "A.4",
+     "titulo": "Laboratorio de juegos: 6 actividades interactivas por niveles (complementario)",
+     "archivo": "materias/mat4/anexo-04-laboratorio-de-juegos.html"
     }
    ]
   },
