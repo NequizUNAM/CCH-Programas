@@ -12,15 +12,6 @@ $fIEEE = 'IEEE. ' . enlace('https://standards.ieee.org/ieee/754/6210/', '<i>IEEE
 $fUni = 'The Unicode Consortium. ' . enlace('https://www.unicode.org/charts/PDF/U0000.pdf', '<i>C0 Controls and Basic Latin</i> (tabla de códigos U+0000–U+007F)') . '.';
 $fTink = 'Autodesk. ' . enlace('https://www.tinkercad.com/circuits', '<i>Tinkercad Circuits</i>') . ' (simulador gratuito en línea).';
 
-/* Tabla de conversiones 0–15 en modal de consulta (2.4). Colores por base (homologados con 2.1, punto 38): binario azul, octal verde, decimal violeta, hexadecimal naranja */
-$consConv = function () {
-  $filas = '';
-  for ($n = 0; $n <= 15; $n++) $filas .= '<tr><td class="b10">' . $n . '</td><td class="b2">' . str_pad(decbin($n), 4, '0', STR_PAD_LEFT) . '</td><td class="b8">' . decoct($n) . '</td><td class="b16">' . strtoupper(dechex($n)) . '</td></tr>';
-  return consulta('conv', 'Tabla de conversiones', 'bi-table',
-    '<p>Equivalencias de 0 a 15. Pasa el puntero (o toca) una fila para resaltarla.</p>' .
-    '<div class="tabla-wrap"><table class="tabla-eq tabla-conv"><thead><tr><th scope="col" class="b10">Decimal</th><th scope="col" class="b2">Binario (4 bits)</th><th scope="col" class="b8">Octal</th><th scope="col" class="b16">Hexadecimal</th></tr></thead><tbody>' . $filas . '</tbody></table></div>' .
-    '<ul class="mb-0"><li><b class="b8">Octal ↔ binario:</b> cada dígito octal equivale a <b>3 bits</b> (8 = 2<sup>3</sup>).</li><li><b class="b16">Hexadecimal ↔ binario:</b> cada dígito hexadecimal equivale a <b>4 bits</b> (16 = 2<sup>4</sup>).</li><li>Para convertir, agrupa los bits desde la derecha y completa con ceros a la izquierda.</li></ul>');
-};
 /* figura de compuerta para los catálogos (la dibuja motor-cib) */
 $gate = function ($t) { return '<svg class="mx-fig gate-mini" viewBox="0 0 128 70" role="img" aria-label="Símbolo de la compuerta ' . $t . '" data-gate="' . $t . '"></svg>'; };
 
@@ -112,10 +103,6 @@ return [
       st('Un mismo binario, muchos significados', 'bm-sec') .
       tarjetas([
         tarjeta('def', '¿Qué es un binario?', '<p>Un <b>número binario</b> es una cadena de <b>bits</b> (0 y 1). Por sí solo no «es» nada: <b>el tipo de dato</b> dice cómo leerlo. Los mismos 24 bits pueden ser un número, tres letras, un color, un píxel de una foto o tres notas musicales. La computadora solo guarda bits; el programa decide su significado.</p>'),
-        tarjeta('ctx', 'Decimal y binario, lado a lado', '<div class="tabla-wrap"><table class="tabla-eq bm-comp"><thead><tr><th scope="col">Característica</th><th scope="col" class="b10">Decimal</th><th scope="col" class="b2">Binario</th></tr></thead><tbody>' .
-          '<tr><th scope="row">Base</th><td>10</td><td>2</td></tr><tr><th scope="row">Dígitos</th><td>0 a 9</td><td>0 y 1</td></tr>' .
-          '<tr><th scope="row">Pesos</th><td>1, 10, 100, 1000…</td><td>1, 2, 4, 8, 16…</td></tr><tr><th scope="row">Ejemplo</th><td class="b10">13</td><td class="b2">1101</td></tr>' .
-          '<tr><th scope="row">Quién lo usa</th><td>Las personas</td><td>Los circuitos (encendido/apagado)</td></tr><tr><th scope="row">Ventaja</th><td>Corto de escribir</td><td>Fácil de construir con dos estados y resistente al ruido</td></tr></tbody></table></div>'),
       ]) .
       '<article class="tarjeta tarjeta--lab bm-lab" id="bm-lab"><h3 class="h5">Mapa mental: coloca tu binario de 24 bits</h3><p>Pulsa los bits para cambiarlos, elige un ejemplo, escribe 3 letras o escoge un color. Todas las ramas se recalculan con el <b>mismo</b> binario.</p>' .
       '<div class="mx-chips" role="group" aria-label="Ejemplos"><button type="button" class="chipx" data-bm="txt:Sol">«Sol»</button><button type="button" class="chipx" data-bm="txt:Hi!">«Hi!»</button><button type="button" class="chipx" data-bm="txt:CCH">«CCH»</button><button type="button" class="chipx" data-bm="hex:FF0000">Rojo puro</button><button type="button" class="chipx" data-bm="hex:FD7E14">Naranja</button><button type="button" class="chipx" data-bm="hex:000000">Todo en 0</button></div>' .
@@ -158,8 +145,7 @@ char \'A\' = 65
 (byte) 130 = -126') .
       ejemplo('ej-c2', 'Ejemplo interactivo: un entero en n bits', 'Escribe un entero y el número de bits, o toca los focos: el foco de borde punteado es el del signo y pesa negativo. Los pasos obtienen su representación sin signo o en complemento a dos e indican si cabe (desbordamiento). Tus datos se guardan.',
         [campo('x', 'Entero', '-75', 'number'), campo('n', 'Bits', [['8', '8 (byte)'], ['16', '16 (short)'], ['4', '4']], 'select'), campo('modo', 'Representación', [['con', 'Con signo (complemento a 2)'], ['sin', 'Sin signo']], 'select')],
-        '<div id="c2-fig"></div>', '', '', null, 'Representar') .
-      actividad('act-char', '<p>Escribe una palabra: verás el código Unicode (decimal) de cada carácter y su binario de 8 bits (letras básicas sin acento).</p><label class="lab-form d-block">Palabra <input id="char-in" type="text" value="CCH" maxlength="12" autocomplete="off" spellcheck="false"></label><div id="char-out" aria-live="polite"></div>');
+        '<div id="c2-fig"></div>', '', '', null, 'Representar');
     return leccion('a1', '1. Tipos de datos', $C2, '1', $a, 1, null, 'Enteros con y sin signo · Punto flotante · Caracteres · Booleanos · Rango y precisión') .
       ejercicios() . fuentes([F('prog'), $fTypes, $aac('chpt-2/negative-binary-numbers/', 'Negative Binary Numbers'), $fIEEE, $fUni, F('jls'), F('nequiz')]);
   },
@@ -188,8 +174,8 @@ char \'A\' = 65
 /* ===================== 2.4 ===================== */
 'CIB1-U2-T04' => [
   'sub' => '7₈ + 1₈ = 10₈ · F₁₆ + 1₁₆ = 10₁₆', 'sub_aria' => 'Siete más uno en octal es uno cero; F más uno en hexadecimal es uno cero',
-  'cuerpo' => function () use ($C3, $aac, $consConv) {
-    $a = $consConv() . '<div class="setdef">' . tex('\\text{si } d_a+d_b+c \\ge b:\\quad \\text{escribe } (d_a+d_b+c)-b,\\ \\text{lleva } 1', true) . '</div>' .
+  'cuerpo' => function () use ($C3, $aac) {
+    $a = '<p class="mx-nota">La tabla de equivalencias entre decimal, binario, octal y hexadecimal está en <a href="u2-01-sistemas-de-numeracion-y-conversiones.html#tabla-eq16">2.1 Sistemas de numeración y conversiones</a>.</p><div class="setdef">' . tex('\\text{si } d_a+d_b+c \\ge b:\\quad \\text{escribe } (d_a+d_b+c)-b,\\ \\text{lleva } 1', true) . '</div>' .
       st('Conceptos y descripciones formales') .
       tarjetas([
         tarjeta('def', 'La misma regla en cualquier base', '<p>En toda base ' . tex('b') . ', al sumar una columna: si el resultado es menor que ' . tex('b') . ' se escribe tal cual; si llega a ' . tex('b') . ' o más, se escribe el resultado menos ' . tex('b') . ' y se lleva 1. En la resta, el préstamo vale ' . tex('b') . ' (8 en octal, 16 en hexadecimal).</p>', $aac('chpt-1/octal-and-hexadecimal-numeration/', 'Octal and Hexadecimal Numeration')),
