@@ -118,6 +118,7 @@ Cada entrada lleva fecha, alcance (archivos), qué se encontró, qué se hizo y 
 | AUD-085 | 2026-12-31 | TSF II 2.1 «Poder, biopolítica, necropolítica y geopolítica» (G20, V-127) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado | Corregido antes de unir: en 3D el anillo elegido tapaba a los de adentro; ahora es una pirámide escalonada y el elegido se resalta |
 | AUD-086 | 2026-12-31 | TSF II 2.2 «Democracia y gobernanza» (G20, V-127) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; cuentas probadas | Corregido antes de unir: la etiqueta de arriba tapaba el subtítulo en escritorio y las etiquetas laterales se salían del cuadro en celular |
 | AUD-087 | 2026-12-31 | TSF II 2.3 «Valores de la democracia y cultura de la paz» (G20, V-127) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; estados probados | Corregido antes de unir: mayúscula después de dos puntos en el recuadro de información |
+| AUD-088 | 2026-12-31 | TSF II 2.4 «Género y política» (G20, V-127) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; reglas probadas | Corregido antes de unir: la etiqueta del mínimo tapaba los escaños en celular; el nombre popular «paridad en todo» se quitó del glosario porque las fuentes leídas no lo usan |
 
 ## Pulls y conflictos (CNF)
 
