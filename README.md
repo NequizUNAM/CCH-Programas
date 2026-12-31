@@ -399,6 +399,22 @@ Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre 
 - **Interruptor 2D | 3D deslizante** (`css/c3d.css`, idea de «Segmented Control» de affectUI, MIT): una píldora azul se desliza bajo la opción elegida siguiendo `data-modo` del envoltorio. Solo CSS; `c3d.js` no cambia.
 - Las tres respetan `prefers-reduced-motion` y no cargan React. Las piezas de affectUI se reescribieron; no se copió su código.
 
+### 11.7 Laboratorio de mapas de Karnaugh (Cib I 2.11, G83 y G85)
+
+**Versión 1.1.0 · 31 de diciembre de 2026.** Página `materias/cib1/u2-11-mapas-de-karnaugh.html`, código en `js/labs/cib1-karnaugh.js` y estilos en `css/cib-karnaugh.css`. Es la réplica del laboratorio de `CCH-Docs/Cibernetica/compuertas_logicas.html` (mismo autor), en 2D con CSS y KaTeX, sin three.js.
+
+- **Un solo reloj para mapa y fórmula.** En cada paso la ecuación KaTeX va justo debajo del mapa y usa los mismos retrasos que las celdas: filas en 1 cada 140 ms, unos que caen cada 130 ms y celdas del grupo una tras otra (300 ms o menos, para no pasar de 2.4 s). «Reproducir» avanza cada 3.6 s.
+- **Forma del grupo:** `forma(n, cov)` distingue fila, columna, cuadrícula o celda sola; el rótulo lo dice y la trama del recuadro lo muestra (rayas horizontales, verticales o cuadrícula).
+- **Origen de cada variable:** en la extracción se recorre A, B, C, D (620 ms por variable). Su bit se ilumina en los encabezados; si no cambia, el literal viaja a la fórmula; si cambia, se tacha.
+- **Elementos por grupo:** una columna por grupo, con los negados (valen 0) separados de los afirmados (valen 1), en el color del grupo.
+- **Movimiento reducido:** se muestra el estado final, sin recorridos ni viajes.
+- Los colores de grupo son los de `COL` en el código; el texto usa el mismo color oscurecido para conservar el contraste.
+
+| Versión | Fecha | Cambios |
+|---|---|---|
+| 1.1.0 | 2026-12-31 | G85: laboratorio igualado al original y ampliado (fórmula literal por literal sincronizada con el mapa, forma del grupo, origen de variables, columnas de negados y afirmados, controles junto al mapa en celular). |
+| 1.0.0 | 2026-12-31 | G83: guía de 6 pasos, laboratorio animado, actividad con mapa propio e indiferentes (X). |
+
 ## 12. Flujo de trabajo y checklist
 
 1. Leer la temática en el JSON (`programa-2024-unificado.json`); el texto oficial manda.

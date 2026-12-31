@@ -62,10 +62,10 @@
    }
   },
   "tareas": {
-   "total": 92,
+   "total": 94,
    "en-progreso": 1,
-   "hecho": 81,
-   "pendiente": 6,
+   "hecho": 82,
+   "pendiente": 7,
    "revisar": 4
   },
   "verificaciones": {
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 163
+  "bitacora": 164
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1365,6 +1365,31 @@
     "materias/mat4/anexo-04-laboratorio-de-juegos.html"
    ],
    "notas": "Hecho (2026-12-31): 14 juegos propios (sin código, textos ni arte de PhET) en 25 actividades: taller de fracciones, construye, piezas, parejas (5 mazos), enteros, mezclas, términos semejantes, máquina de funciones e inversa, traza la recta, ajusta la curva (7 curvas), área algebraica, cuadriláteros, cuadrícula y círculo unitario. docs/simulaciones/README.md describe las 51 simulaciones, cómo hacer versiones propias y los siguientes recomendados (balanza con retos, proyectiles, elipse con cuerda, plinko y media)."
+  },
+  {
+   "id": "G84",
+   "grupo": "general",
+   "titulo": "Candado del sitio con usuario y contraseña (MD5) de prueba",
+   "estado": "pendiente",
+   "fecha": "2026-12-31",
+   "pedido": "modifica la contraseña del index sera con usuario y contraseña te las doy de pruebas cifralas en md5 despues las cambio en codigo para usuario nequiz para contraseña [retirada] dejalas asi son de pruebas despues las cambiare",
+   "archivos": [],
+   "notas": "El autor interrumpió el trabajo; se retoma con su confirmación. Archivos: js/config.js (accesoMd5, accesoPrueba), js/acceso.js (candado con campo de usuario), llamadas en index-view, asignatura-view, header y cib1-conversiones."
+  },
+  {
+   "id": "G85",
+   "grupo": "cib1",
+   "titulo": "Cib I 2.11 — laboratorio de Karnaugh igual al de CCH-Docs, con mapa y fórmula sincronizados",
+   "estado": "hecho",
+   "fecha": "2026-12-31",
+   "pedido": "replica tal cual el laboratorio paso a paso de Karnaugh de CCH-Docs (mismo diseño, retrasos y coloración) y agrega: literales y + que entran uno por uno, rótulo de fila, columna o cuadrícula, origen de cada variable en los encabezados, columna de negados y afirmados por grupo, y mapa y ecuación KaTeX sincronizados en cada paso",
+   "archivos": [
+    "js/labs/cib1-karnaugh.js",
+    "css/cib-karnaugh.css",
+    "materias/cib1/u2-11-mapas-de-karnaugh.html",
+    "README.md"
+   ],
+   "notas": "Hecho (2026-12-31), versión 1.1.0 (README 11.7). Probado a 1280 y 375 px: 9 cuadros del ejemplo guiado y reproducción completa; funciones propias por fila, por columna, 8 grupos sueltos, todo en 1, todo en 0 y con indiferentes; 0 errores, 0 desbordes, 0 katex-error y verificación completa contra la tabla de verdad. Commit local, sin push."
   }
  ],
  "portal": {
@@ -9872,6 +9897,11 @@
        "fecha": "2026-12-17",
        "descripcion": "Contenido completo: conversiones, aritmética en columna, álgebra de Boole, tablas de verdad, Karnaugh y circuitos simulados (CIB.circuito); ejemplo interactivo, actividad y banco (tools/cib/cib1_u2.php + js/labs/cib1-u2.js). Sin errores de consola, sin katex-error y sin desborde a 390 px.",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-31",
+       "descripcion": "G85: laboratorio igualado al original y ampliado (fórmula KaTeX sincronizada con el mapa, forma del grupo, origen de variables, columnas de negados y afirmados).",
+       "aplicado": true
       }
      ],
      "fig3d": {
@@ -17212,6 +17242,10 @@
   {
    "fecha": "2026-12-31",
    "descripcion": "G82 hecha: anexo A.4 «Laboratorio de juegos» en Matemáticas I a IV y docs/simulaciones/README.md (V158)."
+  },
+  {
+   "fecha": "2026-12-31",
+   "descripcion": "G85 hecha: laboratorio de Karnaugh de Cib I 2.11 igual al de CCH-Docs, con mapa y fórmula sincronizados (README 11.7, versión 1.1.0). Commit local, sin push."
   }
  ],
  "comentarios": [

@@ -474,19 +474,9 @@
       preparar: function (d) { var n = +d.n, L = listaNums(d.m, 1 << n), Dc = d.x.trim() ? listaNums(d.x, 1 << n) : [], vals = []; for (var m = 0; m < (1 << n); m++) vals.push(L.indexOf(m) >= 0 ? 1 : Dc.indexOf(m) >= 0 ? 'X' : 0); var q = C.qm(n, L, Dc); return { n: n, vs: VS(n), L: L, Dc: Dc, vals: vals, sol: q.sol }; },
       resumen: function (v) { return MD('F=' + C.sumaM(v.L) + (v.Dc.length ? '+d(' + v.Dc.join(',') + ')' : '') + '=' + C.solTex(v.sol, v.vs)); },
       pasos: function (v) { return [['Acomodar', 'Se escribe 1 en las celdas de los mintérminos' + (v.Dc.length ? ' y X en las indiferentes' : '') + '. Filas y columnas siguen el código Gray.']].concat(v.sol.map(function (p, i) { return ['Grupo ' + (i + 1), grupoDesc(p, v.vs)]; })).concat([['Expresión mínima', MD('F=' + C.solTex(v.sol, v.vs))]]); },
-      dibujar: function (v, i, raiz) { var g = i < 0 ? v.sol : v.sol.slice(0, Math.max(0, i)); $('#km-fig', raiz).innerHTML = C.kmapHTML(v.n, v.vals, v.vs, g) + (g.length ? '<div>' + g.map(function (p, k) { return '<span class="grupo-chip" style="--gc:' + C.GCOL[k % C.GCOL.length] + '">' + M(C.impTex(p, v.vs)) + '</span>'; }).join('') + '</div>' : ''); Util.tex($('#km-fig', raiz)); }
+      dibujar: function (v, i, raiz) { if (window.KMAPA) { KMAPA.figura($('#km-fig', raiz), v.n, v.vals, v.sol, i < 0 || i > v.sol.length ? -1 : i); return; } /* G83: recuadros animados (js/labs/cib1-karnaugh.js) */ var g = i < 0 ? v.sol : v.sol.slice(0, Math.max(0, i)); $('#km-fig', raiz).innerHTML = C.kmapHTML(v.n, v.vals, v.vs, g) + (g.length ? '<div>' + g.map(function (p, k) { return '<span class="grupo-chip" style="--gc:' + C.GCOL[k % C.GCOL.length] + '">' + M(C.impTex(p, v.vs)) + '</span>'; }).join('') + '</div>' : ''); Util.tex($('#km-fig', raiz)); }
     });
-    var n = 4, vals = [];
-    function reset() { vals = []; for (var m = 0; m < (1 << n); m++) vals.push(0); }
-    function pinta() {
-      var L = [], Dc = []; vals.forEach(function (x, m) { if (x === 1) L.push(m); if (x === 'X') Dc.push(m); });
-      var sol = C.qm(n, L, Dc).sol, vs = VS(n); $('#km-edit').innerHTML = C.kmapHTML(n, vals, vs, sol, { editable: true });
-      $('#km-edit-res').innerHTML = MD('F=' + (L.length ? C.sumaM(L) : '0') + (Dc.length ? '+d(' + Dc.join(',') + ')' : '') + '=' + C.solTex(sol, vs)); Util.tex($('#km-edit-res'));
-    }
-    $('#km-edit').addEventListener('click', function (e) { var c = e.target.closest('[data-m]'); if (!c) return; var m = +c.dataset.m; vals[m] = vals[m] === 0 ? 1 : vals[m] === 1 ? 'X' : 0; pinta(); var q = $('#km-edit [data-m="' + m + '"]'); if (q) q.focus(); });
-    $('#km-edit').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.closest('[data-m]')) { e.preventDefault(); e.target.click(); } });
-    $$('[data-kn]').forEach(function (b) { b.addEventListener('click', function () { $$('[data-kn]').forEach(function (x) { x.classList.toggle('on', x === b); }); n = +b.dataset.kn; reset(); pinta(); }); });
-    reset(); [1, 5, 7, 13, 15].forEach(function (m) { vals[m] = 1; }); pinta();
+    /* G83: el mapa editable de la actividad pasó a js/labs/cib1-karnaugh.js (recuadros animados, tira de mintérminos y guía) */
     var gK = function () { var nn = R.pick([3, 4]), vs = VS(nn), all = Array.from({ length: 1 << nn }, function (x, i) { return i; }), mins = R.shuffle(all).slice(0, R.int(3, nn === 3 ? 5 : 8)).sort(function (a, b) { return a - b; }), sol = C.qm(nn, mins).sol, ok = M(C.solTex(sol, vs)), ds = [], vals2 = all.map(function (m) { return mins.indexOf(m) >= 0 ? 1 : 0; });
       for (var t = 0; t < 20 && ds.length < 4; t++) { var m2 = mins.slice(), k = R.int(0, all.length - 1); if (m2.indexOf(k) >= 0) m2.splice(m2.indexOf(k), 1); else m2.push(k); if (!m2.length) continue; var d = M(C.solTex(C.qm(nn, m2.sort(function (a, b) { return a - b; })).sol, vs)); if (d !== ok && ds.indexOf(d) < 0) ds.push(d); }
       return X.opcion('Simplifica con el mapa de Karnaugh:' + C.kmapHTML(nn, vals2, vs, []), ok, ds, [['Grupos', C.kmapHTML(nn, vals2, vs, sol) + sol.map(function (p) { return grupoDesc(p, vs); }).join('<br>')], ['Resultado', MD('F=' + C.solTex(sol, vs))]], { tag: 'Karnaugh' }); };
