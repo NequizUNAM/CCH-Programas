@@ -21,8 +21,8 @@
  "resumen": {
   "paginas": {
    "total": 285,
-   "hecho": 274,
-   "pendiente": 11
+   "hecho": 275,
+   "pendiente": 10
   },
   "por_asignatura": {
    "mat1": {
@@ -56,8 +56,8 @@
     "hecho": 14
    },
    "tsf1": {
-    "hecho": 6,
-    "pendiente": 3
+    "hecho": 7,
+    "pendiente": 2
    },
    "tsf2": {
     "hecho": 1,
@@ -84,16 +84,16 @@
   },
   "fig3d": {
    "paginas": 272,
-   "figuras": 807,
-   "con3d": 139,
+   "figuras": 808,
+   "con3d": 140,
    "por_estado": {
-    "hecho": 73,
+    "hecho": 74,
     "n/a": 65,
-    "pendiente": 134
+    "pendiente": 133
    }
   },
   "por_revisar": [],
-  "bitacora": 132
+  "bitacora": 133
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -420,7 +420,7 @@
     "css/fil/fil.css",
     "js/labs/fil/"
    ],
-   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2.  Avance (2026-12-25): FIL2 U2 iniciada; 2.1 «Génesis e historicidad de la estética» terminada (escalera de Diotima 2D | 3D con laboratorio de orden, línea de tiempo, Kant, Benjamin; verificación 123). El texto del programa de Filosofía I-II se extrae del PDF oficial con tools/pdftxt.php (sale en temporal/fil2u2/programa_fil.txt). Sigue 2.2 «Categorías estéticas» (la estrategia del programa: Invitación a la estética de Sánchez Vázquez, siete categorías y exposición de fotografía).  Avance (2026-12-26): 2.2 «Categorías estéticas» terminada (mapa de las siete categorías 2D | 3D con laboratorio; Sánchez Vázquez desde la Antología de Filosofía de la Olimpiada UNAM 2025, que también trae a Hume, Gadamer, Schopenhauer y Benjamin: útil para 2.3 y 2.4). Sigue 2.3 «El arte y la obra de arte». Avance (2026-12-30): FIL2 U2 2.3 «El arte y la obra de arte» terminada (figura «Los indiscernibles» 2D | 3D y laboratorio de concepciones); sigue 2.4 «Experiencia estética y juicio estético». Avance (2026-12-30): FIL2 U2 2.4 «Experiencia estética y juicio estético» terminada (figura «La distancia psíquica» 2D | 3D); sigue 2.5 «Dimensiones morales y políticas del arte». Avance (2026-12-30): FIL2 U2 2.5 «Dimensiones morales y políticas del arte» terminada (figura «La balanza de la crítica» 2D | 3D); sigue 2.6 «Problemas contemporáneos del arte y la estética». Avance (2026-12-30): FIL2 U2 2.6 «Problemas contemporáneos del arte y la estética» terminada (figura «¿De quién es la obra?» 2D | 3D): Filosofía II queda completa; siguen TSF I y TSF II, y G39 ya puede hacerse. Avance (2026-12-31): TSF I 1.1 «Tipos de conocimiento» terminada; sigue 1.2. Avance (2026-12-31): TSF I 1.2 «Conocimiento, creencia y opinión» terminada; sigue 1.3. Avance (2026-12-31): TSF I 1.3 «La verdad y la posverdad» terminada; sigue 1.4. Avance (2026-12-31): TSF I 1.4 terminada; la unidad 1 de TSF I queda completa; sigue la unidad 2 (2.1 «Ciencia, tecnología y humanidades»). Avance (2026-12-31): TSF I 2.1 «Ciencia, tecnología y humanidades» terminada; sigue 2.2."
+   "notas": "Solicitud del autor (2026-12-22): «investiga a profundidad los temas no inventes nada y velos realizando cuando termines analiza de nuevo cada materia y unidad auditando agrega elementos 3d realizados desde cero los elementos 3d para que se renderizen bien las animaciones y elementos». Orden: FIL1 U1, FIL1 U2, FIL2 U1, FIL2 U2, TSF1 U1, TSF1 U2, TSF2 U1, TSF2 U2 (verificaciones 120 a 127). Figuras: 2D por defecto con interruptor a 3D acoplado («acopla los diseños 2d por defecto y ajusta a que se cambien a 3d»). Avance (2026-12-23): FIL1 U1 completa (verificación 120); FIL1 U2 con 2.1, 2.2 y 2.3 terminadas; siguen 2.4 y 2.5. Avance (2026-12-23): FIL1 U2 con 2.1 a 2.4 terminadas; sigue 2.5. Avance (2026-12-23): FIL1 U2 completa, de 2.1 a 2.5 (verificación 121); sigue FIL2 U1 (verificación 122). Relación (2026-12-24, V-129): mientras se construyen, las 24 páginas que faltan se ven vacías; ver G24 (aviso «En preparación») y G25 (infografías y anexos de Filosofía y Temas Selectos). Avance (2026-12-24): FIL2 U1 con 1.1 a 1.5 terminadas (1.5 «Ética aplicada y bioética»: balanza de principios 2D | 3D y laboratorio de 6 casos resueltos con la LGS, Núremberg y Belmont); sigue 1.6. Avance (2026-12-24): FIL2 U1 terminada (1.6 «Problemas éticos de la sociedad contemporánea»: repisas de focos 2D | 3D y laboratorio de 3 escenarios con las vidas útiles del cártel Phoebus); sigue FIL2 U2.  Avance (2026-12-25): FIL2 U2 iniciada; 2.1 «Génesis e historicidad de la estética» terminada (escalera de Diotima 2D | 3D con laboratorio de orden, línea de tiempo, Kant, Benjamin; verificación 123). El texto del programa de Filosofía I-II se extrae del PDF oficial con tools/pdftxt.php (sale en temporal/fil2u2/programa_fil.txt). Sigue 2.2 «Categorías estéticas» (la estrategia del programa: Invitación a la estética de Sánchez Vázquez, siete categorías y exposición de fotografía).  Avance (2026-12-26): 2.2 «Categorías estéticas» terminada (mapa de las siete categorías 2D | 3D con laboratorio; Sánchez Vázquez desde la Antología de Filosofía de la Olimpiada UNAM 2025, que también trae a Hume, Gadamer, Schopenhauer y Benjamin: útil para 2.3 y 2.4). Sigue 2.3 «El arte y la obra de arte». Avance (2026-12-30): FIL2 U2 2.3 «El arte y la obra de arte» terminada (figura «Los indiscernibles» 2D | 3D y laboratorio de concepciones); sigue 2.4 «Experiencia estética y juicio estético». Avance (2026-12-30): FIL2 U2 2.4 «Experiencia estética y juicio estético» terminada (figura «La distancia psíquica» 2D | 3D); sigue 2.5 «Dimensiones morales y políticas del arte». Avance (2026-12-30): FIL2 U2 2.5 «Dimensiones morales y políticas del arte» terminada (figura «La balanza de la crítica» 2D | 3D); sigue 2.6 «Problemas contemporáneos del arte y la estética». Avance (2026-12-30): FIL2 U2 2.6 «Problemas contemporáneos del arte y la estética» terminada (figura «¿De quién es la obra?» 2D | 3D): Filosofía II queda completa; siguen TSF I y TSF II, y G39 ya puede hacerse. Avance (2026-12-31): TSF I 1.1 «Tipos de conocimiento» terminada; sigue 1.2. Avance (2026-12-31): TSF I 1.2 «Conocimiento, creencia y opinión» terminada; sigue 1.3. Avance (2026-12-31): TSF I 1.3 «La verdad y la posverdad» terminada; sigue 1.4. Avance (2026-12-31): TSF I 1.4 terminada; la unidad 1 de TSF I queda completa; sigue la unidad 2 (2.1 «Ciencia, tecnología y humanidades»). Avance (2026-12-31): TSF I 2.1 «Ciencia, tecnología y humanidades» terminada; sigue 2.2. Avance (2026-12-31): TSF I 2.2 «Límites éticos de la racionalidad instrumental» terminada; sigue 2.3."
   },
   {
    "id": "G21",
@@ -13884,14 +13884,14 @@
      "numeracion": "2.2",
      "titulo": "Límites éticos de la racionalidad instrumental",
      "archivo": "materias/tsf1/u2-02-limites-eticos-de-la-racionalidad-instrumental.html",
-     "estado": "pendiente",
+     "estado": "hecho",
      "bloques": {
       "1": "hecho",
-      "2": "pendiente",
-      "3": "pendiente",
-      "4": "pendiente",
-      "5": "pendiente",
-      "6": "pendiente",
+      "2": "hecho",
+      "3": "hecho",
+      "4": "hecho",
+      "5": "hecho",
+      "6": "hecho",
       "7": "hecho"
      },
      "cambios": [
@@ -13899,16 +13899,29 @@
        "fecha": "2026-12-22",
        "descripcion": "Página creada vacía con header y footer compartidos; el diseño se hará cuando el autor lo indique (verificación 111).",
        "aplicado": false
+      },
+      {
+       "fecha": "2026-12-31",
+       "descripcion": "Investigación cerrada (sin inventar) con lo que se leyó el 2026-12-31: programa 2024 de TSF I (unidad 2: aprendizajes y temática «Fines, consecuencias y límites éticos de la racionalidad instrumental en la ciencia y la tecnología»); S. H. Kim, «Max Weber», SEP (fines y valores, desencantamiento, jaula de hierro, petrificación mecanizada); J. Flynn, «Critical Theory», SEP (Dialéctica de la Ilustración 1944/1947, razón instrumental, vuelta al mito, «la Ilustración es totalitaria» p. 50; Habermas: giro comunicativo y colonización del mundo de la vida); Wikipedia «Ford Pinto» (memorando Grush y Saunby 1973: 1 por vehículo, 12.5 millones, 37 millones contra 9.5 millones, 180 muertes y 180 lesiones, 00,000 por vida; Mother Jones 1977; NHTSA y retiro de 1978; Grimshaw; Schwartz 1991). Se aclara en la página que el memorando abarcaba a todos los fabricantes y se escribió para objetar una norma, y la crítica de Schwartz. La fórmula del laboratorio es de esta página.",
+       "aplicado": false
+      },
+      {
+       "fecha": "2026-12-31",
+       "descripcion": "Página construida: 6 secciones (la pregunta; Weber; Horkheimer y Adorno con Habermas; el caso del memorando; figura y laboratorios; límites éticos), figura acoplada 2D | 3D «La balanza del cálculo» (costo contra beneficio según el valor asignado a una vida; cruce cerca de 86,000), laboratorio con deslizador y casilla de racionalidad con arreglo a valores, clasificador de 6 razonamientos, 7 ejercicios, glosario de 12 conceptos y 4 fuentes. Arnés jsdom: 0 errores; 2D a 720 y 400 de ancho y 3D revisados como imagen.",
+       "aplicado": false
       }
      ],
      "fig3d": {
-      "estado": "pendiente",
-      "figuras": 0,
+      "estado": "hecho",
+      "figuras": 1,
       "pequenas": 0,
-      "con3d": 0,
-      "revisado": "2026-12-23",
-      "nota": "Página por construir (G20): se hará con sus figuras 2D y la versión 3D acoplada."
-     }
+      "con3d": 1,
+      "revisado": "2026-12-31",
+      "nota": "La balanza del cálculo: 2D por defecto y 3D acoplado (motor propio)."
+     },
+     "verificaciones": [
+      123
+     ]
     },
     {
      "id": "TSF1-U2-T03",
@@ -15669,7 +15682,8 @@
      "2026-12-31 · TSF1-U1-T02 terminada: 0 errores de JS en el arnés jsdom, figura 2D revisada a 720 y 400 de ancho, 3D dibujado, sincronía laboratorio y figura probada en las cuatro casillas, 7 ejercicios.",
      "2026-12-31 · TSF1-U1-T03 terminada: 0 errores de JS en el arnés jsdom, figura 2D revisada a 720 y 400 de ancho, 3D dibujado, cuentas del laboratorio probadas (250, 750 y 1,500 personas en t = 1, 3 y 6), 7 ejercicios.",
      "2026-12-31 · TSF1-U1-T04 terminada: 0 errores de JS en el arnés jsdom, figura 2D revisada a 720 y 400 de ancho, 3D dibujado, botones del laboratorio probados (avance, retroceso y vuelta del ciclo), 7 ejercicios. Unidad 1 de TSF I completa.",
-     "2026-12-31 · TSF1-U2-T01 terminada: 0 errores de JS en el arnés jsdom, figura 2D revisada a 720 y 400 de ancho, 3D dibujado, selección y laboratorio probados, 7 ejercicios."
+     "2026-12-31 · TSF1-U2-T01 terminada: 0 errores de JS en el arnés jsdom, figura 2D revisada a 720 y 400 de ancho, 3D dibujado, selección y laboratorio probados, 7 ejercicios.",
+     "2026-12-31 · TSF1-U2-T02 terminada: 0 errores de JS en el arnés jsdom, figura 2D revisada a 720 y 400 de ancho, 3D dibujado, cuentas del laboratorio probadas (9.5, 39.5 y 5.5 millones con 00,000, 00,000 y 00,000 por vida), 7 ejercicios."
     ]
    },
    {
@@ -16605,6 +16619,10 @@
   {
    "fecha": "2026-12-31",
    "descripcion": "TSF1-U2-T01 construida (G20, verificación 123)."
+  },
+  {
+   "fecha": "2026-12-31",
+   "descripcion": "TSF1-U2-T02 construida (G20, verificación 123)."
   }
  ],
  "comentarios": [
