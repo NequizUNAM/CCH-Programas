@@ -1,7 +1,7 @@
 /* EST2-U3-T02 · Intervalos de confianza para μ y p. Usa js/labs/est/motor-est.js. */
 (() => {
   MOTOR.clave = 'est2-32';
-  MOTOR.grupos = [['c', 'Conceptos', '#2f9e44', 'bi-1-circle-fill'], ['m', 'Para la media', '#1c7ed6', 'bi-rulers'], ['p', 'Para la proporción', '#e8590c', 'bi-pie-chart-fill'], ['a', 'Problemas', '#7048e8', 'bi-trophy-fill'], ['f', 'Formulario', '#c2255c', 'bi-journal-richtext'], ['all', 'Todo', '#0f172a', 'bi-grid-fill']];
+  MOTOR.grupos = [['c', 'Conceptos', '#2f9e44', 'bi-1-circle-fill'], ['m', 'Para la media', '#1864ab', 'bi-rulers'], ['p', 'Para la proporción', '#e8590c', 'bi-pie-chart-fill'], ['a', 'Problemas', '#7048e8', 'bi-trophy-fill'], ['f', 'Formulario', '#c2255c', 'bi-journal-richtext'], ['all', 'Todo', '#0f172a', 'bi-grid-fill']];
   const ZC = { 90: 1.645, 95: 1.96, 99: 2.576 };   /* valores de la tabla Z: Φ(z) = 0.95, 0.975, 0.995 */
   const g4 = v => String(+(+v).toFixed(4));
 
@@ -101,7 +101,7 @@
   ACT.iaV = el => { const i = +el.dataset.i, b = $('#ia-' + i); if (b.innerHTML) { b.innerHTML = ''; return; } b.innerHTML = PB[i].f().h + (PB[i].extra ? `<div class="tbox mt-2">${PB[i].extra}</div>` : ''); math(b); };
   RENDERS.push(s5R);
 
-  MOTOR.formCats = [['c', 'Conceptos', '#2f9e44'], ['m', 'Para la media', '#1c7ed6'], ['p', 'Para la proporción', '#e8590c']];
+  MOTOR.formCats = [['c', 'Conceptos', '#2f9e44'], ['m', 'Para la media', '#1864ab'], ['p', 'Para la proporción', '#e8590c']];
   MOTOR.manual = () => [
     { k: 'ic', cat: 'c', t: 'Intervalo de confianza', c: '#2f9e44', def: 'Rango de valores, calculado con una muestra, que contiene al parámetro con un nivel de confianza dado.', thm: ['El nivel de confianza es el porcentaje de intervalos que, construidos de la misma forma con muchas muestras, contienen al parámetro.'], f: ['\\text{estimador} \\pm E'], use: 'Reporta el intervalo y su nivel; interprétalo en el contexto.', ex: () => 'IC 95 %: (48.08, 55.92) min para el traslado medio.' },
     { k: 'me', cat: 'c', t: 'Margen de error y tamaño de muestra', c: '#7048e8', def: 'E es la mitad de la longitud del intervalo.', thm: ['Más confianza → mayor E; más muestra → menor E.'], f: ['E = z_{\\alpha/2} \\frac{\\sigma}{\\sqrt{n}}', 'n = \\left(\\frac{z_{\\alpha/2}\\,\\sigma}{E}\\right)^2'], dn: [['z_{\\alpha/2}', '1.645 (90 %), 1.96 (95 %), 2.576 (99 %)']], use: 'Para planear un estudio, despeja n y redondea hacia arriba.', ex: () => 'σ = 12, E = 2, 95 %: n = (1.96·12/2)² = 138.3 → 139.' },

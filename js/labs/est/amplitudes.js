@@ -74,7 +74,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
     const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
     /* ---------- Colores y fórmulas ---------- */
-    const CL = { n: '#343a40', xi: '#2f9e44', fi: '#d6336c', A: '#0ca678', Li: '#1c7ed6', Ls: '#e03131', fa: '#e03131', fmed: '#f08c00', d1: '#7048e8', d2: '#0c8599', sup: '#e03131', inf: '#1c7ed6', R: '#495057', mean: '#1864ab', median: '#e8590c', mode: '#7048e8' };
+    const CL = { n: '#343a40', xi: '#2f9e44', fi: '#d6336c', A: '#0ca678', Li: '#1c7ed6', Ls: '#e03131', fa: '#e03131', fmed: '#f08c00', d1: '#7048e8', d2: '#0c8599', sup: '#e03131', inf: '#1c7ed6', R: '#495057', mean: '#1864ab', median: '#c2410c', mode: '#5130b9' };
     const MC = { mean: CL.mean, median: CL.median, mode: CL.mode };
     const MS = [{ k: 'mean', name: 'Media', ic: 'bi-graph-up' }, { k: 'median', name: 'Mediana', ic: 'bi-distribute-vertical' }, { k: 'mode', name: 'Moda', ic: 'bi-bar-chart-fill' }];
     const K = (c, s) => T`\textcolor{${c}}{${s}}`;
