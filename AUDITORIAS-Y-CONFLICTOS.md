@@ -106,6 +106,7 @@ Cada entrada lleva fecha, alcance (archivos), qué se encontró, qué se hizo y 
 | AUD-073 | 2026-12-31 | TSF I 1.2 «Conocimiento, creencia y opinión» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; laboratorio y figura sincronizados | Corregido antes de unir: la figura leía FIL.labs antes de que existiera el laboratorio (error de JS al cargar); se protegió también en TSF I 1.1, donde el mismo caso podía darse al elegir una región |
 | AUD-074 | 2026-12-31 | TSF I 1.3 «La verdad y la posverdad» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; cuentas del deslizador probadas | Corregido antes de unir: el título que se suponía de la nota del Stanford Report se cambió por una descripción, porque no se leyó el titular |
 | AUD-075 | 2026-12-31 | TSF I 1.4 «Fundamentación del conocimiento en las ciencias» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; botones del laboratorio visibles y probados | Corregido antes de unir: la etapa 1 del anillo tocaba el subtítulo de la figura en PC |
+| AUD-076 | 2026-12-31 | TSF I 2.1 «Ciencia, tecnología y humanidades» (G20, V-123) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado | Corregido antes de unir: en celular la caja de Ciencia tapaba el nombre del caso y el encabezado de Humanidades se salía de su caja |
 
 ## Pulls y conflictos (CNF)
 
