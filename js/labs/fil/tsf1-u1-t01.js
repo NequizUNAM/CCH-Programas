@@ -111,7 +111,7 @@
   function selM(id, api, origen) {
     if (origen === 'lab') return;
     if (EJ[LAB.i].r === id) return;
-    for (var i = 0; i < EJ.length; i++) if (EJ[i].r === id) { if (FIL.labs.mapa) FIL.labs.mapa.pon(i); break; }
+    for (var i = 0; i < EJ.length; i++) if (EJ[i].r === id) { if (FIL.labs && FIL.labs.mapa) FIL.labs.mapa.pon(i); break; }
   }
   function modoM(m, api) { if (m === '3d' && api.esc && api.esc.datos) api.esc.datos.pon(false); }
   function labMapa(el) {
