@@ -1,0 +1,16 @@
+/* GIRO3D · visor 3D de giro completo (G77 JDK en Cib I 3.8, G78 caja negra en Cib I 2.8). js/3d/giro3d.js */
+.g3d{margin:.4rem 0 1rem;min-width:0}
+.g3d__barra{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.45rem}
+.g3d__b{min-height:46px;min-width:46px;padding:.35rem .8rem;border-radius:999px;border:1px solid #cbd5e1;background:#fff;color:#0f172a;font-weight:600;font-size:.92rem;display:inline-flex;align-items:center;gap:.35rem;cursor:pointer}
+.g3d__b:hover{background:#f1f5f9}
+.g3d__b:focus-visible,.g3d__lienzo:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+.g3d__b[aria-pressed="true"]{background:#0f172a;color:#fff;border-color:#0f172a}
+.g3d__b--2d{margin-left:auto}
+.g3d__lienzo{position:relative;width:100%;height:clamp(300px,52vw,470px);border-radius:16px;overflow:hidden;cursor:grab;touch-action:none;
+  background:radial-gradient(120% 90% at 50% 18%,#ffffff 0%,#f1f4f8 55%,#dde3ea 100%);box-shadow:inset 0 0 0 1px #e2e8f0,0 10px 25px rgba(15,23,42,.10)}
+.g3d__lienzo:active{cursor:grabbing}
+.g3d__lienzo canvas{display:block;width:100%;height:100%}
+.g3d__carga{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;margin:0;color:#475569;font-weight:600}
+.g3d__ayuda{margin:.4rem .2rem 0;color:#475569;font-size:.9rem}
+.g3d-oculto{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important}
+@media (max-width:575.98px){.g3d__b--2d{margin-left:0}.g3d__b{padding:.35rem .65rem;font-size:.88rem}}

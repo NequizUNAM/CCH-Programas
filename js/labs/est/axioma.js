@@ -1,5 +1,6 @@
 /* Est I · Anexo A.1 «Axioma y dogma» (EST1-AX01).
-   Axioma de Kolmogorov P(Ω) = 1, hoja que se corta en pedazos y carrera de tres caballos.
+   Axioma de Kolmogorov P(Ω) = 1, hoja que se corta en pedazos y carrera de tres caballos
+   (con una figura pequeña de los tres caballos en el enunciado: cada caballo pasa a su probabilidad, 2026-12-28).
    Los valores se verificaron con código (PHP) para las 9 combinaciones de razones 2–4 antes de publicarse. */
 (function () {
   'use strict';
@@ -116,8 +117,42 @@
     pasos(raiz, textoHoja(m, n), function (k) { H.fase(Math.max(0, k)); });
     return H;
   }
+  /* ---------- figura pequeña de la carrera: cada caballo pasa a su probabilidad (abstracción) ----------
+     Solo repite lo que dice el enunciado: P(A) = m·P(B) y P(B) = n·P(C); no adelanta valores. Dibujo original y simplificado. */
+  var TXT = { A: '#186BB6', B: '#247834', C: '#7048e8' };
+  function caballo(x, y, k) {
+    var f = COL[k];
+    return '<g transform="translate(' + x + ' ' + y + ')">' +
+      '<path d="M-12 12h9M-16 19h11M-10 26h7" stroke="#cbd5e1" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M16 13Q7 10 2 21Q8 17 16 18Z" fill="' + f + '"/>' +
+      '<ellipse cx="30" cy="16" rx="15" ry="6.5" fill="' + f + '"/>' +
+      '<path d="M38 12L45 1L51 3L45 18Z" fill="' + f + '"/>' +
+      '<path d="M44 0Q52 1 60 6Q62 9 59 10L50 8Z" fill="' + f + '"/><path d="M46 1L47 -4L49 1Z" fill="' + f + '"/>' +
+      '<path d="M40 12L45 2" stroke="#1e293b" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M40 20L46 28L48 36M37 21L41 30L39 38M21 20L14 28L8 31M24 21L20 30L16 38" fill="none" stroke="' + f + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<circle cx="53" cy="4" r="1.1" fill="#fff"/></g>';
+  }
+  var nFig = 0;
+  function figCarrera(m, n) {
+    var id = 'cb-meta' + (++nFig), o = '<svg class="cb-fig" viewBox="0 0 400 156" role="img" aria-label="Tres caballos en sus carriles: A azul, B verde y C violeta. Cada caballo se representa con su probabilidad: P(A) es ' + VEZ[m] + ' de P(B) y P(B) es ' + VEZ[n] + ' de P(C).">';
+    o += '<rect x="196" y="4" width="8" height="148" fill="url(#' + id + ')"/><defs><pattern id="' + id + '" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="4" height="4" fill="#334155"/><rect x="4" y="4" width="4" height="4" fill="#334155"/></pattern></defs>';
+    ['A', 'B', 'C'].forEach(function (k, i) {
+      var t = 6 + i * 48, cy = t + 24;
+      if (i) o += '<line x1="4" y1="' + t + '" x2="200" y2="' + t + '" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6 5"/>';
+      o += '<circle cx="18" cy="' + cy + '" r="13" fill="' + COL[k] + '"/><text x="18" y="' + (cy + 5) + '" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">' + k + '</text>';
+      o += caballo(52 + i * 6, t + 5, k);
+      o += '<text x="124" y="' + (cy + 6) + '" font-size="17" font-weight="800" fill="' + TXT[k] + '">P(' + k + ')</text>';
+    });
+    /* flechas de la razón: de C a B (× n) y de B a A (× m) */
+    function flecha(y1, y2, txt, k) {
+      return '<path d="M214 ' + y1 + 'C246 ' + y1 + ' 246 ' + y2 + ' 218 ' + y2 + '" fill="none" stroke="' + COL[k] + '" stroke-width="2.4"/><path d="M218 ' + (y2 - 6) + 'L210 ' + y2 + 'L218 ' + (y2 + 6) + 'Z" fill="' + COL[k] + '"/>' +
+        '<text x="250" y="' + ((y1 + y2) / 2 + 6) + '" font-size="16" font-weight="800" fill="' + TXT[k] + '">' + txt + '</text>';
+    }
+    o += flecha(126, 80, 'P(B) = ' + n + ' · P(C)', 'B') + flecha(76, 30, 'P(A) = ' + m + ' · P(B)', 'A');
+    return o + '</svg>';
+  }
   function enunciado(m, n) {
-    return '<b>Problema.</b> Tres caballos, <span class="ax-A">A</span>, <span class="ax-B">B</span> y <span class="ax-C">C</span>, intervienen en una carrera. <span class="ax-A">A</span> tiene <b>' + VEZ[m] + '</b> de probabilidad de ganar que <span class="ax-B">B</span>, y <span class="ax-B">B</span> <b>' + VEZ[n] + '</b> que <span class="ax-C">C</span>. No hay empates (<i>photo finish</i>). Calcula la probabilidad de que:<ol><li>gane A, gane B, gane C;</li><li>gane B o gane C;</li><li>no gane B.</li></ol>';
+    return '<b>Problema.</b> Tres caballos, <span class="ax-A">A</span>, <span class="ax-B">B</span> y <span class="ax-C">C</span>, intervienen en una carrera. <span class="ax-A">A</span> tiene <b>' + VEZ[m] + '</b> de probabilidad de ganar que <span class="ax-B">B</span>, y <span class="ax-B">B</span> <b>' + VEZ[n] + '</b> que <span class="ax-C">C</span>. No hay empates (<i>photo finish</i>). Calcula la probabilidad de que:<ol><li>gane A, gane B, gane C;</li><li>gane B o gane C;</li><li>no gane B.</li></ol>' + figCarrera(m, n);
   }
 
   /* ---------- lectura de respuestas (fracción o decimal) ---------- */

@@ -1,4 +1,4 @@
-/* ACCESO: candado de la página principal y del menú «Asignaturas».
+/* ACCESO: candado de la página principal, del menú «Asignaturas» y de las temáticas del índice de cada asignatura.
    Se calcula el MD5 de lo que se escribe y se compara con APP.accesoMd5 (config.js); la contraseña no se guarda en el sitio.
    Al acertar, la sesión del navegador queda abierta (sessionStorage) hasta cerrar la pestaña o pulsar «Bloquear de nuevo».
    Aviso: es un candado de interfaz en un sitio estático; quien conozca la URL de una página puede abrirla directamente. */
@@ -34,15 +34,20 @@
     return h.map(function (v) { var r = ''; for (var j = 0; j < 4; j++) r += ('0' + ((v >>> (j * 8)) & 255).toString(16)).slice(-2); return r; }).join('');
   }
 
-  /* Muestra el candado en lugar de la lista de asignaturas; al acertar llama a alAbrir(). */
-  function candado(alAbrir) {
-    var host = document.getElementById('lista-materias'), ocultos = [document.getElementById('chips'), document.querySelector('.buscador')];
+  /* Muestra el candado en lugar de la lista de asignaturas; al acertar llama a alAbrir().
+     op (opcional): { host: elemento donde va el candado, texto: indicación, ocultos: elementos que se esconden mientras tanto }.
+     Sin op es el candado de la página principal. */
+  function candado(alAbrir, op) {
+    op = op || {};
+    var host = op.host || document.getElementById('lista-materias'),
+      ocultos = op.ocultos || [document.getElementById('chips'), document.querySelector('.buscador')],
+      texto = op.texto || 'Escribe la contraseña para ver las asignaturas y usar el menú «Asignaturas».';
     ocultos.forEach(function (e) { if (e) e.style.display = 'none'; });
     host.innerHTML =
       '<section class="candado rv" id="acceso" aria-labelledby="candado-t">' +
         '<span class="candado__ico" aria-hidden="true"><i class="bi bi-lock-fill"></i></span>' +
         '<h2 id="candado-t">Contenido protegido</h2>' +
-        '<p>Escribe la contraseña para ver las asignaturas y usar el menú «Asignaturas».</p>' +
+        '<p>' + texto + '</p>' +
         '<form class="candado__form" novalidate>' +
           '<input type="text" name="usuario" value="aula" autocomplete="username" class="visually-hidden" tabindex="-1" aria-hidden="true" readonly>' +
           '<label class="visually-hidden" for="clave">Contraseña</label>' +

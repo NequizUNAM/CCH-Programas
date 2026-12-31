@@ -25,6 +25,8 @@
 /* enunciado y pasos */
 .ax-enun{background:#e7f1fb;border:1px solid #b9d5f1;border-left:5px solid #1c7ed6;border-radius:14px;padding:.7rem .9rem;margin:.5rem 0}
 .ax-enun ol{margin:.3rem 0 0;padding-left:1.3rem}
+/* figura pequeña de la carrera (caballos → probabilidades) */
+.cb-fig{display:block;width:100%;max-width:420px;height:auto;margin:.6rem auto .1rem}
 .ax-steps{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.45rem}
 .ax-steps li{border:1px solid #e2e8f0;border-left:5px solid var(--k,#94a3b8);background:var(--kb,#fff);border-radius:12px;padding:.45rem .7rem;animation:axIn .4s both;min-width:0}
 .ax-steps li .h{display:flex;gap:.45rem;align-items:baseline;font-weight:800;color:#0f172a}

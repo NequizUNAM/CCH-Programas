@@ -40,7 +40,8 @@ return [
 
 /* ===================== 2.1 ===================== */
 'CIB1-U2-T01' => [
-  'css' => ['focos-binarios.css'], 'js' => ['focos-binarios.js', 'cib1-u2.js'],
+  /* G70 (2026-12-28): estructura de CCH-Docs «conversiones.html» replicada y adaptada (js/labs/cib1-conversiones.js) */
+  'css' => ['cib-conversiones.css'], 'js' => ['cib1-conversiones.js'],
   'sub' => '13₁₀ = 1101₂ = 15₈ = D₁₆', 'sub_aria' => 'Trece en decimal es uno uno cero uno en binario, quince en octal y D en hexadecimal',
   'cuerpo' => function () use ($C1, $C2, $aac) {
     $nbCards = function () {
@@ -55,8 +56,7 @@ return [
         list($b, $nom, $ic, $dig, $que, $pes, $uso, $tip, $ej) = $x;
         $o .= "<div class=\"nb-col\"><article class=\"card base-card b$b nb-c$b h-100\"><header class=\"card-top d-flex align-items-center gap-3\"><div class=\"icon-circle\"><i class=\"bi $ic\" aria-hidden=\"true\"></i></div><div><h4 class=\"fw-bold fs-5 mb-0\">$nom</h4><small>Base $b · dígitos $dig</small></div></header>" .
           "<div class=\"card-body d-flex flex-column\"><p class=\"small\">$que</p><p class=\"small mb-2\"><i class=\"bi bi-gear-fill me-1\" aria-hidden=\"true\"></i><strong>Uso:</strong> $uso</p><p class=\"small mb-2\"><button type=\"button\" class=\"nb-pesos\" data-bs-toggle=\"popover\" data-bs-trigger=\"hover focus\" data-bs-placement=\"top\" data-bs-html=\"true\" data-bs-title=\"Pesos de cada posición\" data-bs-content=\"" . htmlspecialchars($pes) . "\"><i class=\"bi bi-bar-chart-steps me-1\" aria-hidden=\"true\"></i><strong>Pesos</strong> <i class=\"bi bi-info-circle text-muted\" aria-hidden=\"true\"></i></button></p><div class=\"tip-box soft-b$b mb-3\"><i class=\"bi bi-lightbulb-fill me-1\" aria-hidden=\"true\"></i>$tip</div>" .
-          "<p class=\"small nb-card__ej\">Ejemplo: <span class=\"nbx b$b\"><code>$ej</code><sub>$b</sub></span> <span class=\"nb-card__eq\" data-nb-eq=\"$b|$ej\"></span></p>" .
-          "<button type=\"button\" class=\"btn mt-auto bg-b$b shadow-sm fw-bold\" data-nb-abrir=\"$b\" data-nb-ej=\"$ej\"><i class=\"bi bi-list-ol me-1\" aria-hidden=\"true\"></i>Convertir $ej paso a paso</button></div></article></div>";
+          "<button type=\"button\" class=\"btn mt-auto bg-b$b shadow-sm fw-bold\" data-cv-modal=\"$b\" aria-haspopup=\"dialog\"><i class=\"bi bi-window-stack me-1\" aria-hidden=\"true\"></i>Ver ejemplo: $nom → los otros 3</button></div></article></div>";
       }
       return $o . '</div>';
     };
@@ -68,22 +68,46 @@ return [
         tarjeta('ctx', 'Octal y hexadecimal: abreviaturas del binario', '<p>Como ' . tex('8=2^3') . ' y ' . tex('16=2^4') . ', cada dígito octal equivale exactamente a <b>3 bits</b> y cada dígito hexadecimal a <b>4 bits</b>. Por eso se usan para escribir números binarios largos de forma corta (colores web #FF8800, direcciones de memoria, permisos 755).</p>', $aac('chpt-1/octal-and-hexadecimal-numeration/', 'Octal and Hexadecimal Numeration')),
         tarjeta('def', 'Métodos de conversión', lista(['<b>Base b → decimal:</b> suma de cada dígito por su peso ' . tex('b^k') . ' (valor posicional).', '<b>Decimal → base b:</b> divisiones sucesivas entre ' . tex('b') . '; los residuos, leídos <b>de abajo hacia arriba</b>, son los dígitos (escalera).', '<b>Binario ↔ octal/hex:</b> agrupar de 3 o de 4 bits desde la derecha.', '<b>Octal ↔ hexadecimal:</b> pasar por binario.']), $aac('chpt-1/decimal-versus-binary-numeration/', 'Decimal versus Binary Numeration') . ' ' . $aac('chpt-1/conversion-from-decimal-numeration/', 'Conversion From Decimal Numeration')),
       ]) .
-      st('Conoce cada sistema', 'nb-conoce') . '<p>Cada sistema tiene su <b>color</b>, el mismo en toda la página: <span class="nb-chip nb-c2">binario</span> <span class="nb-chip nb-c8">octal</span> <span class="nb-chip nb-c10">decimal</span> <span class="nb-chip nb-c16">hexadecimal</span>. El botón de cada tarjeta lleva su ejemplo al convertidor con pasos.</p>' .
+      '<div class="cv" id="cv">' .
+      st('1. Conoce cada sistema', 'nb-conoce') . '<p class="cv-intro">Cada sistema tiene su <b>color</b>, el mismo en toda la página: <span class="nb-chip nb-c2">binario</span> <span class="nb-chip nb-c8">octal</span> <span class="nb-chip nb-c10">decimal</span> <span class="nb-chip nb-c16">hexadecimal</span>. Pulsa el botón de cada tarjeta para abrir un ejemplo completo: ese sistema convertido a los otros tres, con el procedimiento detallado.</p>' .
       $nbCards() .
-      st('Cards de conversión y focos binarios', 'nb-focos') .
-      '<div class="fb" id="fb-panel"><p>Cambia el número en cualquier card: las otras tres se actualizan y los focos lo forman en binario. También puedes tocar los focos: cada foco encendido suma su <b>peso</b>.</p><div class="fb-cards">' .
-      implode('', array_map(function ($c) { return '<label class="fb-card nb-c' . $c[0] . ($c[0] === 2 ? ' fb-card--ancha' : '') . '"><span>' . $c[1] . '</span><input type="text" data-fb-base="' . $c[0] . '" value="' . $c[2] . '" maxlength="' . $c[3] . '" inputmode="' . ($c[0] === 16 ? 'text' : 'numeric') . '" autocomplete="off" spellcheck="false" aria-describedby="fb-msg"></label>'; },
-        [[10, 'Decimal', '173', 5], [16, 'Hexadecimal', 'AD', 4], [2, 'Binario', '10101101', 16], [8, 'Octal', '255', 6]])) .
-      '</div><p class="fb-msg" id="fb-msg" role="alert"></p><div class="fb-caja"></div><p class="fb-suma" aria-live="polite"></p>' .
-      '<div class="fb-acc"><button type="button" data-fb="cero">Apagar todo</button><button type="button" data-fb="todo">Encender todo</button><button type="button" data-fb="azar">Al azar</button><button type="button" data-fb="cont" aria-pressed="false">Contar de 1 en 1</button><button type="button" data-fb="reto">Reto</button></div><p class="fb-reto" aria-live="polite" hidden></p></div>' .
-      st('Tabla de equivalencias interactiva') .
-      '<div class="nb-eq-ctl"><span class="nb-eq-ctl__l"><i class="bi bi-sliders" aria-hidden="true"></i> Rango:</span><div class="nb-rango" role="group" aria-label="Rango de la tabla"><button type="button" class="on" data-max="15" aria-pressed="true">0 – 15</button><button type="button" data-max="31" aria-pressed="false">0 – 31</button><button type="button" data-max="63" aria-pressed="false">0 – 63</button></div><small>Pasa el puntero (o toca) una fila: se colorea y abajo se explica. Pulsa una fila para dejarla marcada.</small></div>' .
-      '<div id="tabla-eq16"></div><p class="nb-lee" id="nb-lee" aria-live="polite"></p>' .
-      ejemplo('ej-conv', 'Ejemplo interactivo: convertidor con pasos', 'Escribe un número, su base y la base a la que quieres convertir. Los pasos muestran el método adecuado (escalera, valor posicional o agrupación). Tus datos se guardan en este navegador.',
-        [campo('n', 'Número', '173', 'text', ['ancho' => '10ch']), campo('de', 'Base de origen', [['10', 'Decimal (10)'], ['2', 'Binario (2)'], ['8', 'Octal (8)'], ['16', 'Hexadecimal (16)']], 'select'), campo('a', 'Convertir a', [['2', 'Binario (2)'], ['8', 'Octal (8)'], ['16', 'Hexadecimal (16)'], ['10', 'Decimal (10)']], 'select')],
-        '<div id="conv-fig"></div>', '', '', [['173₁₀ → binario', ['n' => '173', 'de' => '10', 'a' => '2']], ['10110111₂ → hex', ['n' => '10110111', 'de' => '2', 'a' => '16']], ['7F₁₆ → decimal', ['n' => '7F', 'de' => '16', 'a' => '10']], ['345₈ → hex', ['n' => '345', 'de' => '8', 'a' => '16']]], 'Convertir');
+      st('2. Tabla de equivalencias interactiva', 'cv-tabla') .
+      '<div class="nb-eq-ctl"><span class="nb-eq-ctl__l"><i class="bi bi-sliders" aria-hidden="true"></i> Rango:</span><div class="nb-rango" id="cv-rango" role="group" aria-label="Rango de la tabla"><button type="button" class="on" data-max="15" aria-pressed="true">0 – 15</button><button type="button" data-max="31" aria-pressed="false">0 – 31</button><button type="button" data-max="63" aria-pressed="false">0 – 63</button></div><small><i class="bi bi-hand-index" aria-hidden="true"></i> Pasa el cursor por el binario para ver sus pesos. Pulsa una fila para resaltarla.</small></div>' .
+      '<div id="cv-eq"></div><p class="nb-lee" id="cv-lee" aria-live="polite"></p>' .
+      st('3. Conversor en vivo', 'cv-vivo') .
+      '<div class="cv-live"><div class="cv-live__f"><div><label class="form-label fw-semibold" for="cv-live-in">Escribe un número</label><input type="text" id="cv-live-in" class="form-control form-control-lg mono" value="45" autocomplete="off" spellcheck="false" aria-describedby="cv-live-err"></div>' .
+      '<div><label class="form-label fw-semibold" for="cv-live-base">Está en base</label><select id="cv-live-base" class="form-select form-select-lg"><option value="10">Decimal (10)</option><option value="2">Binario (2)</option><option value="8">Octal (8)</option><option value="16">Hexadecimal (16)</option></select></div>' .
+      '<div class="d-grid"><button type="button" class="btn btn-dark btn-lg" id="cv-live-azar"><i class="bi bi-shuffle me-1" aria-hidden="true"></i>Azar</button></div></div>' .
+      '<p id="cv-live-err" class="cv-err small mt-2 mb-0" role="alert"></p><div class="cv-live__res" id="cv-live-res" aria-live="polite"></div></div>' .
+      st('3.5. Simulador de interruptores y focos', 'cv-focos') .
+      '<p>Haz clic en los interruptores o focos para encenderlos (1) o apagarlos (0). Observa la conversión automática a decimal, hexadecimal y octal en tiempo real. Puedes elegir fondo oscuro o claro para los focos.</p>' .
+      '<div class="cv-sw" id="cv-sw"><div class="cv-sw__top"><h4 class="cv-sw__tit"><i class="bi bi-lightbulb-fill" aria-hidden="true"></i>Panel de 8 bits (1 byte)</h4>' .
+      '<div class="cv-fondo" role="group" aria-label="Fondo de los focos"><button type="button" data-fondo="oscuro" aria-pressed="true"><i class="bi bi-moon-stars-fill me-1" aria-hidden="true"></i>Oscuro</button><button type="button" data-fondo="claro" aria-pressed="false"><i class="bi bi-sun-fill me-1" aria-hidden="true"></i>Claro</button></div>' .
+      '<div class="cv-sw__acc"><button type="button" class="btn btn-outline-info" id="cv-sw-alt"><i class="bi bi-arrow-repeat me-1" aria-hidden="true"></i>Alternar (10101010)</button><button type="button" class="btn btn-outline-success" id="cv-sw-azar"><i class="bi bi-shuffle me-1" aria-hidden="true"></i>Aleatorio</button><button type="button" class="btn btn-primary" id="cv-sw-anim" aria-pressed="false"><i class="bi bi-play-fill me-1" aria-hidden="true"></i><span>Contador +1</span></button></div></div>' .
+      '<div class="cv-bulbs" id="cv-bulbs" role="group" aria-label="Ocho focos: del bit 7 (peso 128) al bit 0 (peso 1)"></div>' .
+      '<div class="cv-pills4" aria-live="polite"><div class="cv-pill cv-p2"><small><i class="bi bi-toggles me-1" aria-hidden="true"></i>BINARIO (base 2)</small><span id="cv-sw-bin">00000000</span></div><div class="cv-pill cv-p10"><small><i class="bi bi-123 me-1" aria-hidden="true"></i>DECIMAL (base 10)</small><span id="cv-sw-dec">0</span></div><div class="cv-pill cv-p16"><small><i class="bi bi-type me-1" aria-hidden="true"></i>HEXADECIMAL (base 16)</small><span id="cv-sw-hex">0x00</span></div><div class="cv-pill cv-p8"><small><i class="bi bi-hash me-1" aria-hidden="true"></i>OCTAL (base 8)</small><span id="cv-sw-oct">000</span></div></div>' .
+      '<div class="cv-pill cv-desglose"><small class="d-block fw-bold mb-1"><i class="bi bi-calculator me-1" aria-hidden="true"></i>DESGLOSE POSICIONAL DE PESOS SUMADOS:</small><div id="cv-sw-math">(0×128) + (0×64) + (0×32) + (0×16) + (0×8) + (0×4) + (0×2) + (0×1) = 0</div></div></div>' .
+      st('4. Mapa de métodos', 'cv-mapa') .
+      '<p>Qué método usar para ir de un sistema a otro. Pulsa cualquier etiqueta para ver un recordatorio.</p>' .
+      '<div class="cv-mapa"><table><thead><tr><th scope="col">De ↓ / A →</th><th scope="col">Binario</th><th scope="col">Octal</th><th scope="col">Decimal</th><th scope="col">Hexadecimal</th></tr></thead><tbody id="cv-rutas"></tbody></table></div>' .
+      '<p class="cv-ruta-lee" id="cv-ruta-lee" aria-live="polite">Pulsa una etiqueta para leer aquí el método.</p>' .
+      '</div>';
+    $tabEj = function ($b, $nom, $ic, $on) { return '<li class="nav-item" role="presentation"><button class="nav-link t' . $b . ($on ? ' active' : '') . '" id="cv-tab-' . $b . '" data-bs-toggle="pill" data-bs-target="#cv-pane-' . $b . '" type="button" role="tab" aria-controls="cv-pane-' . $b . '" aria-selected="' . ($on ? 'true' : 'false') . '"><i class="bi ' . $ic . ' me-1" aria-hidden="true"></i>Desde ' . $nom . ' <span class="badge" id="cv-badge-' . $b . '">0/4</span></button></li>'; };
+    $paneEj = function ($b, $on) { return '<div class="tab-pane fade' . ($on ? ' show active' : '') . '" id="cv-pane-' . $b . '" role="tabpanel" aria-labelledby="cv-tab-' . $b . '"><div class="cv-exs" id="cv-ex-' . $b . '"></div><div class="cv-gen"><button type="button" class="btn btn-outline-success fw-bold" data-gen="' . $b . '"><i class="bi bi-shuffle me-1" aria-hidden="true"></i>Generar otro ejercicio aleatorio</button></div></div>'; };
+    $cvEjer = '<div class="cv">' . st('5. Ejercicios prácticos', 'cv-ejercicios') .
+      '<div class="cv-prog"><div class="cv-prog__top"><strong><i class="bi bi-trophy-fill text-warning me-1" aria-hidden="true"></i>Progreso total: <span id="cv-score">0</span>/<span id="cv-score-max">16</span></strong><button type="button" class="btn btn-outline-secondary" id="cv-reset"><i class="bi bi-arrow-counterclockwise me-1" aria-hidden="true"></i>Reiniciar</button></div>' .
+      '<div class="progress" role="progressbar" aria-label="Ejercicios resueltos" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="cv-score-bar" class="progress-bar bg-success progress-bar-striped" style="width:0%"></div></div></div>' .
+      '<ul class="nav nav-pills nav-justified cv-tabs" role="tablist">' . $tabEj(2, 'Binario', 'bi-toggles', true) . $tabEj(8, 'Octal', 'bi-hash', false) . $tabEj(16, 'Hexadecimal', 'bi-type', false) . $tabEj(10, 'Decimal', 'bi-123', false) . '</ul>' .
+      '<div class="tab-content">' . $paneEj(2, true) . $paneEj(8, false) . $paneEj(16, false) . $paneEj(10, false) . '</div>' .
+      st('6. Actividades', 'cv-actividades') .
+      '<button class="cv-act-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#cv-act-body" aria-expanded="false" aria-controls="cv-act-body"><i class="bi bi-clipboard2-check-fill text-primary fs-3" aria-hidden="true"></i><span>Palabra secreta en ASCII<small>Planteamientos de problemas con ejercicios similares. La solución paso a paso aparece con la contraseña del sitio.</small></span><i class="bi bi-chevron-down chev fs-5" aria-hidden="true"></i></button>' .
+      '<div class="collapse" id="cv-act-body"><div class="pt-3" id="cv-act-list"></div><div class="cv-act-azar"><button class="btn btn-primary fw-bold rounded-pill px-4" id="cv-act-azar" type="button"><i class="bi bi-shuffle me-1" aria-hidden="true"></i>Generar actividad aleatoria</button></div></div></div>';
+    $cvModal = '<div class="modal fade cv-modal" id="cv-modal" tabindex="-1" aria-labelledby="cv-modal-t" aria-hidden="true"><div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down"><div class="modal-content">' .
+      '<div class="modal-header cv-mh b10"><h2 class="modal-title fs-5" id="cv-modal-t">Sistema</h2><button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>' .
+      '<div class="modal-body cv" id="cv-modal-body"></div><div class="modal-footer"><button type="button" class="btn btn-dark" data-bs-dismiss="modal"><i class="bi bi-check2 me-1" aria-hidden="true"></i>Entendido</button></div></div></div></div>';
     return leccion('a1', '1. Numeración', $C1, '1', $a, 1, null, 'Binario · Octal · Decimal · Hexadecimal · Conversiones') .
-      ejercicios() . fuentes([F('prog'), $aac('chpt-1/systems-of-numeration/', 'Systems of Numeration'), $aac('chpt-1/decimal-versus-binary-numeration/', 'Decimal versus Binary Numeration'), $aac('chpt-1/octal-and-hexadecimal-numeration/', 'Octal and Hexadecimal Numeration'), $aac('chpt-1/conversion-from-decimal-numeration/', 'Conversion From Decimal Numeration'), F('portal1'), F('nequiz')]);
+      leccion('ejercicios', 'Ejercicios', '#880E4F', '✎', $cvEjer, null, 'Ejercicios prácticos y actividades', 'Tu avance no se guarda al recargar la página.') .
+      fuentes([F('prog'), $aac('chpt-1/systems-of-numeration/', 'Systems of Numeration'), $aac('chpt-1/decimal-versus-binary-numeration/', 'Decimal versus Binary Numeration'), $aac('chpt-1/octal-and-hexadecimal-numeration/', 'Octal and Hexadecimal Numeration'), $aac('chpt-1/conversion-from-decimal-numeration/', 'Conversion From Decimal Numeration'), F('portal1'), F('nequiz')]) . $cvModal;
   },
 ],
 
@@ -381,6 +405,7 @@ char \'A\' = 65
 /* ===================== 2.14 ===================== */
 'CIB1-U2-T14' => [
   'sub' => 'FA → FA → FA → FA', 'sub_aria' => 'Cuatro sumadores completos conectados en cadena',
+  'css' => ['cib-display7.css'], 'js' => ['cib1-u2.js', 'cib1-display7.js'],
   'cuerpo' => function () use ($C5, $aac) {
     $a = st('Conceptos y descripciones formales') .
       tarjetas([
@@ -391,8 +416,17 @@ char \'A\' = 65
       ejemplo('ej-rca', 'Ejemplo interactivo: sumador y restador de 4 bits', 'Escribe dos números de 4 bits y elige sumar o restar. Los pasos recorren las etapas del sumador en cadena, de la menos significativa a la más significativa. Tus datos se guardan.',
         [campo('a', 'A (4 bits)', '1011', 'text', ['ancho' => '8ch', 'maxlength' => '4']), campo('b', 'B (4 bits)', '0110', 'text', ['ancho' => '8ch', 'maxlength' => '4']), campo('m', 'Operación (M)', [['0', 'Sumar (M = 0)'], ['1', 'Restar (M = 1)']], 'select')],
         svg('Sumador de cuatro bits en cadena', '0 0 640 240', 'mx-fig', ' id="rca-svg"') . '<div id="rca-fig"></div>', '', '', [['11 + 6', ['a' => '1011', 'b' => '0110', 'm' => '0']], ['13 − 5', ['a' => '1101', 'b' => '0101', 'm' => '1']], ['15 + 1', ['a' => '1111', 'b' => '0001', 'm' => '0']]], 'Calcular');
+    /* G75: simulador 2D en protoboard (js/labs/cib1-display7.js, css/cib-display7.css) con datos de las hojas de datos TI CD4511B y Kingbright SC56-11EWA */
+    $a .= st('Simulador: encender un display de 7 segmentos en una protoboard', 'sim-display') .
+      tarjetas([
+        tarjeta('def', 'Decodificador BCD a 7 segmentos', '<p>El <b>CD4511B</b> es un circuito complejo hecho de compuertas: recibe un número BCD de 4 bits (' . tex('D\\,C\\,B\\,A') . ', pesos 8 4 2 1) y activa las salidas <b>a–g</b> que dibujan ese dígito. Para los códigos 1010 a 1111 (mayores que 9) deja el display en blanco.</p><p class="mb-0">Tres entradas de control: ' . tex('\\overline{LT}=0') . ' enciende todo (prueba), ' . tex('\\overline{BL}=0') . ' apaga todo y ' . tex('LE=1') . ' retiene el último código.</p>'),
+        tarjeta('def', 'Display de cátodo común', '<p class="mb-0">Cada segmento es un LED. En el <b>SC56-11EWA</b> los ánodos salen por patas separadas (a = 7, b = 6, c = 4, d = 2, e = 1, f = 9, g = 10, punto = 5) y los cátodos se unen en las patas 3 y 8, que van a tierra. Un segmento enciende cuando su salida vale 1.</p>'),
+        tarjeta('ctx', 'Una resistencia por segmento', '<p class="mb-0">La hoja de datos del CD4511B calcula la resistencia con ' . tex('R=\\dfrac{V_{OH}-V_F}{I_{SEG}}') . '. Con 5 V y 10 mA la salida da ' . tex('V_{OH}\\approx4.10\\text{ V}') . ' (típico) y el LED ' . tex('V_F\\approx1.9\\text{ V}') . ', así que con 220 Ω: ' . tex('I=\\dfrac{4.10-1.9}{220}=\\textcolor{#c92a2a}{10\\text{ mA}}') . '.</p>'),
+      ], 3) .
+      '<p>Arma el circuito <b>paso a paso</b> o ve directo al circuito completo. Cambia los interruptores <b>D C B A</b>, prueba <b>LT̅</b>, <b>BL̅</b> y <b>LE</b>, cambia la resistencia y toca las patas con la <b>sonda</b> para medir voltajes y corrientes. Los cables se iluminan cuando llevan un 1 y la corriente se anima hacia cada segmento encendido.</p>' .
+      '<div class="d7" id="d7"><p class="text-muted">El simulador necesita JavaScript.</p></div>';
     return leccion('a6', '6. Circuitos complejos', $C5, '6', $a, 6, null, 'Semisumador → sumador completo → sumador de n bits · Restador') .
-      ejercicios() . fuentes([F('prog'), $aac('chpt-9/half-adder/', 'Half-Adder'), $aac('chpt-9/full-adder/', 'Full-Adder'), 'Texas Instruments. ' . enlace('https://www.ti.com/lit/ds/symlink/sn74ls283.pdf', 'Hoja de datos SN74LS283 (sumador binario de 4 bits)') . '.', F('nequiz')]);
+      ejercicios() . fuentes([F('prog'), $aac('chpt-9/half-adder/', 'Half-Adder'), $aac('chpt-9/full-adder/', 'Full-Adder'), 'Texas Instruments. ' . enlace('https://www.ti.com/lit/ds/symlink/sn74ls283.pdf', 'Hoja de datos SN74LS283 (sumador binario de 4 bits)') . '.', 'Texas Instruments. ' . enlace('https://www.ti.com/lit/ds/symlink/cd4511b.pdf', 'Hoja de datos CD4511B (decodificador BCD a 7 segmentos con memoria), SCHS072B') . '.', 'Kingbright. ' . enlace('https://www.kingbrightusa.com/images/catalog/SPEC/SC56-11EWA.pdf', 'Hoja de datos SC56-11EWA (display de 7 segmentos de 14.2 mm, cátodo común)') . '.', F('nequiz')]);
   },
 ],
 

@@ -12,6 +12,14 @@
    ========================================================================== */
 (function () {
   'use strict';
+  /* G77 y G78: el JDK (3.8) y la caja negra (2.8) tienen su propio modelo de giro completo (js/3d/giro3d.js);
+     se marcan antes de que c3d.js recorra la página (espera a DOMContentLoaded) para que no las convierta. */
+  /* G76: también los diagramas de flujo (svg.fl-svg y svg.fl-mini, CIB.flujo en js/labs/motor-cib.js) */
+  var G3 = ["jdk-svg", "caja-svg"].map(function (id) { return document.getElementById(id); }).concat([].slice.call(document.querySelectorAll("svg.fl-svg, svg.fl-mini"))).filter(Boolean);
+  if (G3.length && document.currentScript) {
+    G3.forEach(function (s) { s.setAttribute("data-c3d", "no"); });
+    var g3 = document.createElement("script"); g3.src = new URL("giro3d.js", document.currentScript.src).href; document.head.appendChild(g3);
+  }
   if (!window.C3D) return;
   var PED = 9, RES = 25, ZC = PED + RES + 1;          /* alto del pedestal, radio de la esfera y altura de su centro */
   /* la red se ve mejor desde más abajo que el giro general (56°): así las esferas y los pedestales se notan */

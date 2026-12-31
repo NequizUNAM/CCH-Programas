@@ -62,15 +62,15 @@
    }
   },
   "tareas": {
-   "total": 80,
+   "total": 91,
    "en-progreso": 1,
-   "hecho": 71,
-   "pendiente": 4,
+   "hecho": 80,
+   "pendiente": 6,
    "revisar": 4
   },
   "verificaciones": {
-   "total": 150,
-   "hecho": 148,
+   "total": 157,
+   "hecho": 155,
    "pendiente": 1,
    "revisar": 1
   },
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 147
+  "bitacora": 162
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1206,6 +1206,145 @@
     "materias/est2/"
    ],
    "notas": "Petición del autor (2026-12-30), tras la auditoría de Motion y affectUI: «Integrar las tres». (1) Infografías: al abrir una en el visor, el encabezado, las tarjetas, la gráfica y el pie aparecen uno tras otro; en la galería, las miniaturas que aún no se ven entran escalonadas al llegar a ellas. Usa Motion 15.0.3 (MIT) autoalojado, solo animate (mini), stagger e inView: 4.6 KB comprimido, se descarga en paralelo sin frenar la página; al exportar PNG o PDF se termina la animación. (2) Estadística I y II: js/views/cifras.js hace rodar como odómetro los números de las tarjetas de resultado (.kpi .kv, .est-kpi .kv) y de las píldoras de datos (.stat-pill b); idea de «Number Ticker» de affectUI (MIT), reescrita en JS sin React; el texto final es el mismo que escribe el laboratorio (Regla 10.2). Se agregó a las 33 páginas de Est I y II y a tools/paginas_est.py. (3) css/c3d.css: el interruptor 2D | 3D es un control segmentado con píldora que se desliza (solo CSS, idea de «Segmented Control» de affectUI); se ve en Cib II y, en Cib I, cuando el 3D falla. Todo respeta prefers-reduced-motion. Auditoría de carga: Est I y II +2.8 KB comprimidos por página (1 archivo con defer); Cib II +0.4 KB; infografías +0.9 KB más 4.6 KB de Motion en paralelo. Queda en «revisar» hasta que el autor lo vea en el navegador: no se pudo probar con un navegador real, solo con jsdom."
+  },
+  {
+   "id": "G69",
+   "titulo": "Candado en el índice de cada asignatura: temáticas ocultas hasta escribir la contraseña",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "pedido": "en los index de cada materia tambien estaran bloequeadas las tematicas a no se que s eingrese previamente la contraseña la cual e sla misma que esta actualmente de prueba",
+   "archivos": [
+    "js/views/asignatura-view.js",
+    "js/acceso.js",
+    "css/main.css"
+   ],
+   "notas": "Hecho (2026-12-28). Los 12 índices (materias/*/index.html) muestran el nombre de la asignatura y el candado en lugar de las unidades, temáticas y anexos mientras la sesión no esté abierta. Mismas contraseñas que la portada (APP.claveValida: la principal y la de prueba, MD5 cc66bc63aa72adbc8b22ff56c8d2c99d); al acertar se pintan las temáticas y se abre el menú «Asignaturas»; la sesión abierta en la portada o en un índice sirve para todos. Acceso.candado acepta host, texto y elementos ocultos; asignatura-view.js carga js/acceso.js y Bootstrap Icons 1.11.3 si la página no los trae, así que no se editaron las 12 páginas ni los generadores. Botón «Mostrar la contraseña» a 44 px (antes 40, también en la portada). Es un candado de interfaz: la URL directa de una temática sigue abriendo."
+  },
+  {
+   "id": "G70",
+   "titulo": "Cib I 2.1: estructura de CCH-Docs «conversiones» replicada y adaptada (tarjetas, laboratorios, ejercicios y actividades)",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "pedido": "en la pagina de CCH DOCS quiero replizar exactamente y adapatar esta estrucutra de binarios para la materia de cibernetica en CCH programas analiza nuevament ey adapta el diseño cards laboratorios etc. https://nequizunam.github.io/CCH-Docs/conversiones.html (página: u2-01-sistemas-de-numeracion-y-conversiones.html)",
+   "archivos": [
+    "tools/cib/cib1_u2.php",
+    "js/labs/cib1-conversiones.js",
+    "css/cib-conversiones.css",
+    "js/labs/cib1-u2.js",
+    "materias/cib1/u2-01-sistemas-de-numeracion-y-conversiones.html"
+   ],
+   "notas": "Hecho (2026-12-28). Fuente: copia local c:/xampp/htdocs/CCH-Docs/conversiones.html (no se descargó de internet). El autor eligió «Réplica exacta» (revierte a propósito lo que G42 había quitado por repetido: ventana por base y panel oscuro de interruptores) y «Bloquear con la contraseña» para las soluciones. Orden de CCH-Docs: 1 tarjetas con ventana (pestañas a las otras tres bases, escalera animada paso a paso, tabla de divisiones y lectura), 2 tabla de equivalencias 0-15/31/63 con pesos, 3 conversor en vivo con botón copiar, 3.5 panel de 8 focos (fondo oscuro por defecto o claro, G67, misma clave fb-fondo), 4 mapa de métodos (popover y línea de lectura), 5 ejercicios por pestaña con progreso, comprobación y solución, 6 actividades «palabra secreta» (hex → binario → resta con complemento a dos → división binaria → ASCII; pasos 6 a 10) con la solución tras la contraseña del sitio (APP.abierto; se puede escribir ahí mismo con Acceso.candado). Se conservan los conceptos formales con fuentes. Se quitaron de 2.1 las cards con focos (Focos.panel), el convertidor con pasos y el banco genérico; el bloque 2.1 de cib1-u2.js se borró. Generador: tools/cib/cib1_u2.php (se regeneró solo 2.1 y se repusieron las tres líneas de tools/meta_paginas.php). Adaptaciones: resultados finales en rojo, controles de 44 px, clases cv- y «Paso k de n» empieza en 1."
+  },
+  {
+   "id": "G71",
+   "titulo": "Glosario: vínculos de «Dónde se ve» solo con la contraseña",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "pedido": "en los glodarios solo se habilitaran los vinculos de donde se ve si la contraseña ya fue ingresada previamente de lo contrario solo se dejara el numero de unidad como esta actualmente",
+   "archivos": [
+    "js/views/glosario.js",
+    "css/glosario.css"
+   ],
+   "notas": "Hecho (2026-12-28). Sin la sesión abierta (APP.abierto) los números de las temáticas quedan como texto (chip gris, sin href) con la nota «Los números se vuelven vínculos al escribir la contraseña del sitio»; con la sesión abierta toman la ruta del catálogo. Se vuelve a revisar al abrir el glosario y con el evento acceso:abierto. ?v= actualizado en las 22 páginas con tools/glosario.php."
+  },
+  {
+   "id": "G72",
+   "titulo": "Glosario: refactor y nuevo diseño (índice de conceptos y ficha por materia)",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "pedido": "refactoriza y dale un mejor diseño al glosario busca con UX darle un mejor aspecto visual de la informacion",
+   "archivos": [
+    "js/views/glosario.js",
+    "css/glosario.css"
+   ],
+   "notas": "Hecho (2026-12-28). Antes: lista de acordeones con una tabla de cuatro columnas. Ahora: encabezado oscuro con leyenda de colores por materia; en PC índice de conceptos a la izquierda (flechas, Inicio y Fin) y ficha a la derecha; en celular el índice es una fila de chips fija arriba. Ficha: ícono, definición, «Un concepto, tres materias» con una tarjeta por materia (Filosofía crema, Estadística menta, Cibernética lavanda, colores de [data-area]); en AND, OR y NOT un selector cambia la operación y la tabla de casos a la vez; ejemplo destacado; tabla de casos con resumen «se cumple en k de n casos»; animación 3D sin cambios; «Dónde se ve» en chips por materia y unidad. Mismos datos (DATOS) y mismo callout «y / o»."
+  },
+  {
+   "id": "G73",
+   "titulo": "Circuitos en 2D: revisar circuitsimlab.com/es como referencia",
+   "estado": "pendiente",
+   "fecha": "2026-12-28",
+   "pedido": "agrega la checklis que para el apartado de circuitos en 2D revisa la pagina https://circuitsimlab.com/es",
+   "archivos": [],
+   "notas": "Pendiente (2026-12-28): revisar https://circuitsimlab.com/es (con el agente web-fetch) como referencia para el apartado de circuitos en 2D; sin copiar diseño ni recursos, solo ideas de interacción; investigar a fondo y no inventar."
+  },
+  {
+   "id": "G74",
+   "titulo": "Cib I 2.12 y 2.13: elementos 3D hiperrealistas",
+   "estado": "pendiente",
+   "fecha": "2026-12-28",
+   "pedido": "para l apagina u2-13-construccion-o-simulacion-del-circuito-logico.html los elementos 3d rediseñalos con algo hiper realista · aplica lo smimso en u2-12-implementacion-de-circuitos-digitales.html",
+   "archivos": [
+    "materias/cib1/u2-12-implementacion-de-circuitos-digitales.html",
+    "materias/cib1/u2-13-construccion-o-simulacion-del-circuito-logico.html"
+   ],
+   "notas": "Pendiente (2026-12-28): rediseñar con aspecto hiperrealista los elementos 3D de 2.12 y 2.13 (motor propio js/3d/c3d.js y c3d-cib1.js); investigar a fondo las piezas reales (dimensiones de CI DIP, protoboard, LED, cables) sin inventar."
+  },
+  {
+   "id": "G75",
+   "titulo": "Cib I 2.14: simulador 2D en protoboard que enciende un display de 7 segmentos",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "pedido": "en la pagina se puede simular un encendido de un display? mediante una protoboard u2-14-circuitos-complejos-a-partir-de-circuitos-simples.html toma de referencia el diseño 2d con https://circuitsimlab.com/es",
+   "archivos": [
+    "js/labs/cib1-display7.js",
+    "css/cib-display7.css",
+    "tools/cib/cib1_u2.php",
+    "materias/cib1/u2-14-circuitos-complejos-a-partir-de-circuitos-simples.html"
+   ],
+   "notas": "En progreso (2026-12-28): protoboard 2D con CD4511B (datasheet TI SCHS072B) y display SC56-11EWA cátodo común (Kingbright); tabla de verdad, LT/BL/LE y corrientes según datasheet. Hecho (2026-12-28): protoboard 2D (rejilla, rieles, canal) con fuente de 5 V, DIP D C B A con 10 kΩ a tierra, CD4511B (TI SCHS072B), 7 resistencias seleccionables (1 kΩ a 0 Ω) y display SC56-11EWA cátodo común (Kingbright); cables coloreados por nivel con corriente animada, segmentos con brillo, sonda por pata (zonas y selector accesible), armado en 6 pasos, contador 0→9, LT̅/BL̅/LE, tabla de verdad con fila activa y corrientes I=(VOH−VF)/R con la tabla VOH–I. circuitsimlab solo como referencia de estilo (G73 cubierta para esta página)."
+  },
+  {
+   "id": "G76",
+   "titulo": "Diagramas de flujo 3D rehechos desde cero: prismas o cubos que se puedan rotar",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "pedido": "los diagramas de flujo en 3D modificalos desde cero y que sean tipo prima o cubo se puedan rotar en formato 3d",
+   "archivos": [
+    "js/3d/giro3d.js",
+    "css/giro3d.css",
+    "js/3d/c3d-cib1.js"
+   ],
+   "notas": "Pendiente (2026-12-28): localizar los diagramas de flujo en 3D (Cib I u3) y rehacerlos como prismas/cubos rotables. Hecho (2026-12-28): los diagramas de flujo de Cib I (CIB.flujo en svg.fl-svg y svg.fl-mini: 3.2, 3.3, 3.5 y 3.6) se rehicieron desde cero con el visor de giro completo: Inicio/Fin = cápsula, proceso = caja con el texto en sus 6 caras, entrada/salida = prisma de paralelogramo, decisión = prisma de rombo, flechas = tubos con punta, Sí/No legibles por ambos lados; el paso marcado en el 2D se ilumina y sale al frente; se rehace cuando el laboratorio redibuja; mini diagramas con barra compacta (Frente y Atrás)."
+  },
+  {
+   "id": "G77",
+   "titulo": "Cib I 3.8: el 3D del JDK (Conceptos y descripciones formales) rotativo e hiperrealista",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "pedido": "en la pagina  u3-08-entorno-de-desarrollo-de-java.html ebn la seccion Conceptos y descripciones formales hay un elemento jdk tambien refactoriza solo el 3d y que se vea rotativo hiper realista s epueda torar viendo cada lago de las figuras y nombres",
+   "archivos": [
+    "js/3d/giro3d.js",
+    "css/giro3d.css",
+    "js/3d/c3d-cib1.js"
+   ],
+   "notas": "Pendiente (2026-12-28): solo el 3D del JDK; figuras sólidas que se puedan rotar y ver cada cara con su nombre. Hecho (2026-12-28): visor propio js/3d/giro3d.js (giro de 360°, arriba y abajo, teclado, pellizco, vistas Frente/Derecha/Atrás/Izquierda/Arriba/Abajo, «Girar solo», «Ver en 2D»); JDK como vitrina de acrílico con canto morado: javac, java, javadoc y jshell con su nombre en cada cara, bandeja «Entorno de ejecución», JVM como prisma hexagonal con texto en sus 6 caras y biblioteca estándar como libros con paquetes reales (java.lang, java.util, java.io, java.math, java.time). Luz de estudio de realista.js. c3d-cib1.js marca la figura con data-c3d=\"no\" y carga el visor; no hubo que regenerar páginas."
+  },
+  {
+   "id": "G78",
+   "titulo": "Cib I 2.8: el 3D de la caja negra rotativo e hiperrealista (igual que G77)",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "pedido": "aplica  lo mismo en el de caja negra u2-08-modelo-de-caja-negra.html",
+   "archivos": [
+    "js/3d/giro3d.js",
+    "css/giro3d.css",
+    "js/3d/c3d-cib1.js"
+   ],
+   "notas": "Pendiente (2026-12-28): mismo tratamiento que G77 para la caja negra. Hecho (2026-12-28): caja negra 3D con el mismo visor: caja mate con «?» dorado, caras «entradas A·B·C» y «salida F», tres interruptores de palanca con la letra en cada cara de su base, cables verdes cuando valen 1 y foco que brilla con F = 1; el estado se lee del 2D y tocar un interruptor 3D pulsa su botón del laboratorio."
+  },
+  {
+   "id": "G79",
+   "titulo": "Est I A.1 (#x4): figura SVG pequeña de los tres caballos para abstraer el problema",
+   "estado": "hecho",
+   "fecha": "2026-12-28",
+   "pedido": "en la pagina anexo-01-axioma-y-dogma.html#x4 coloca con svg la imagne de los 3 caballos en pequeño para tener algo de abstraccion al calcular el problema",
+   "archivos": [
+    "js/labs/est/axioma.js",
+    "css/est/axioma.css",
+    "materias/est1/anexo-01-axioma-y-dogma.html"
+   ],
+   "notas": "Hecho (2026-12-28): figura SVG pequeña (máximo 420 px) dentro del enunciado: tres caballos al galope (dibujo original y simplificado) en sus carriles con meta a cuadros, cada uno con su color fijo (A azul, B verde, C violeta) y su abstracción P(A), P(B), P(C); flechas con las razones del enunciado, P(A) = m · P(B) y P(B) = n · P(C), sin adelantar valores. Como el enunciado es el mismo, aparece también en «Prueba tú» y cambia con las razones elegidas. ?v de axioma.js y axioma.css actualizados."
   }
  ],
  "portal": {
@@ -16250,6 +16389,88 @@
     "estado": "hecho",
     "resultado": "293 páginas: 0 errores de JavaScript (solo las fuentes de Google Fonts y sweetalert2 de CDN, que el arnés no descarga), 0 archivos locales faltantes, 0 enlaces internos rotos. php tools/huellas.php --revisar: 0 referencias por cambiar.",
     "correcciones": []
+   },
+   {
+    "n": 151,
+    "titulo": "Candado en los índices de asignatura (G69)",
+    "alcance": "js/views/asignatura-view.js, js/acceso.js, css/main.css, materias/*/index.html",
+    "regla": "Petición del autor: bloquear las temáticas de cada índice de materia con la misma contraseña de prueba.",
+    "como": "Arnés temporal/g69/h.html en Chrome sin pantalla (iframe, sessionStorage limpio): Cib I, Fil I, Mat III, TSF II, Est II y portada a 1280, 768 y 390 px; contraseña vacía, incorrecta y la de prueba; sesión ya abierta; MD5 de (contraseña de prueba) comprobado con PHP; capturas a 390 px; arnés general temporal/_haud.html del índice de Cib I a 1280 y 390 px.",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-28).",
+    "resultado": "Bloqueado: 0 temáticas y 0 asignaturas en el menú; vacía → «Escribe la contraseña.»; incorrecta → mensaje de error; (contraseña de prueba) → Cib I 39 enlaces (34 temáticas + 5 anexos), Fil I 12, TSF II 8, menú con 12 asignaturas y sesión guardada; sesión abierta → temáticas directas (Est II 15); portada sin cambios; 0 errores de JS, 0 desbordes, controles de 44 px; arnés general limpio.",
+    "correcciones": [
+     "Los índices de asignatura no cargaban Bootstrap Icons: el candado y el ojo salían vacíos (se cargan con el candado).",
+     "Botón «Mostrar la contraseña» de 40 px de ancho: ahora 44 px."
+    ]
+   },
+   {
+    "n": 152,
+    "titulo": "Cib I 2.1: réplica de CCH-Docs «conversiones» (G70)",
+    "alcance": "materias/cib1/u2-01-sistemas-de-numeracion-y-conversiones.html, js/labs/cib1-conversiones.js, css/cib-conversiones.css, tools/cib/cib1_u2.php",
+    "regla": "Petición del autor; comprobar todas las cifras con código.",
+    "como": "Guion temporal/g70/t.html (37 comprobaciones) a 1280, 768 y 390 px con sesión abierta y cerrada; temporal/g70/t2.html (desbloqueo dentro de la actividad); arnés general temporal/_haud.html a 1280 y 390; capturas; 2.2, 2.3 y 2.4 sin errores tras recortar cib1-u2.js.",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-28).",
+    "resultado": "Conversiones del banco (40) y 300 al azar iguales a la conversión independiente; cifra final en rojo de cada método coincide; actividades: las 5 fijas y 300 palabras al azar se resuelven exactas (resta, cociente, residuo 0 y código ASCII); serie original CyBernetiCs = 19C 2E0 196 268 2B6 29E 268 2C2 280 19C 2BC (comprobada con PHP); focos 10000001 = 129 = 0x81 = 201₈; 0 errores, 0 desbordes, 0 controles chicos, 0 ids repetidos; arnés general limpio (contraste incluido).",
+    "correcciones": [
+     "La escalera de CCH-Docs decía «Paso 0 de n»: ahora cuenta desde 1.",
+     "El generador no estaba sincronizado con las páginas (faltaban las líneas de meta_paginas.php y glosario.php): se regeneró solo 2.1 y se repusieron."
+    ]
+   },
+   {
+    "n": 153,
+    "titulo": "Glosario: vínculos con contraseña y rediseño (G71, G72)",
+    "alcance": "js/views/glosario.js, css/glosario.css y las 22 páginas que lo cargan",
+    "regla": "Peticiones del autor (vínculos solo con contraseña; mejor diseño con UX).",
+    "como": "Guion temporal/g71/t.html en Cib I 2.6, 1.4 y A.4 (formulario), Fil I 2.3 y Est I 3.3 a 1280, 768 y 390 px, con sesión abierta y cerrada; capturas a 1280 y 390.",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-28).",
+    "resultado": "Cerrada: 0 de 15 números con vínculo y nota visible; abierta: 15 de 15 con vínculo y sin nota; casos: AND 1 de 4, OR 3 de 4, NOT 1 de 2, «o» incluyente 3 de 4, exclusiva 2 de 4 (correctos); índice con 6 conceptos en el formulario y oculto con uno solo (1.4); 0 errores, 0 desbordes, 0 controles chicos, 0 ids repetidos.",
+    "correcciones": []
+   },
+   {
+    "n": 154,
+    "titulo": "G75: display de 7 segmentos en protoboard (Cib I 2.14)",
+    "alcance": "js/labs/cib1-display7.js, css/cib-display7.css, u2-14",
+    "regla": "Comprobar con código toda cifra; datos solo de las hojas de datos",
+    "como": "temporal/g75/t.html (29 pruebas) a 1280, 768 y 390 px; temporal/g75/corr.php (cálculo independiente); _haud idx 36",
+    "estado": "hecho",
+    "avance": "100%",
+    "resultado": "16 códigos = tabla de verdad TI (6 y 9 sin colita, 10–15 en blanco) en el display de la protoboard y en el ampliado; LT̅=0 → 8 aun con BL̅=0; BL̅=0 → blanco; LE=1 retiene 3 con entrada 7 y al soltar muestra 7; corrientes típ./mín. iguales a PHP (330 Ω: 6.94/5.14 mA; 220 Ω: 10.00/7.50 mA); lectura 8 con 220 Ω = 70.0 mA; sonda pata 13 = 4.19 V y resistencia a = 2.29 V (= 4.19 − 1.9); 0 Ω avisa y apaga; 0 errores, 0 desbordes, 0 controles < 44 px, 0 ids repetidos, texto SVG ≥ 13 px; _haud sin contraste ni desborde",
+    "correcciones": "Texto SVG de 12 px subido a 13 (el sitio ponía «Ampliar» a 768 px); selector «Medir con la sonda» como alternativa a las zonas de 16 px; finales de línea LF del generador pasados a CRLF"
+   },
+   {
+    "n": 155,
+    "titulo": "G77 y G78: modelos 3D de giro completo (JDK en 3.8, caja negra en 2.8)",
+    "alcance": "js/3d/giro3d.js, css/giro3d.css, js/3d/c3d-cib1.js; u3-08 y u2-08",
+    "regla": "Giro completo, nombres en cada cara, sin desbordes y controles ≥ 44 px",
+    "como": "temporal/g77/t.html a 1280 y 390 px; _haud idx 17, 30 y 45",
+    "estado": "hecho",
+    "avance": "100%",
+    "resultado": "Visor creado y la figura fuera de c3d (data-c3d=no); lienzo dibujado; vistas Atrás (az = π) y Arriba (el = 1.45) exactas; 24 pasos de teclado = vuelta completa; Ver en 2D / 3D alterna; caja: botón B del laboratorio → B = 1 en el 3D, F del 3D = F del 2D, interruptor C del 3D → C = 1 en el laboratorio; 0 errores, 0 desbordes, 0 ids repetidos, 0 controles < 44 px; _haud sin errores ni contraste en 1.2, 2.8 y 3.8",
+    "correcciones": "Encuadre por caja envolvente; vitrina menos opaca (se empañaba lo de adentro); núcleo y halo del foco; botones de 46 px (43.99 px por subpíxeles); CRLF restaurado en css/giro3d.css"
+   },
+   {
+    "n": 156,
+    "titulo": "G76: diagramas de flujo 3D como prismas que giran (Cib I unidad 3)",
+    "alcance": "js/3d/giro3d.js (flujoDef), js/3d/c3d-cib1.js; u3-02, u3-03, u3-05, u3-06",
+    "regla": "Cada figura del 2D tiene su sólido; giro completo; sin desbordes; controles ≥ 44 px",
+    "como": "temporal/g77/t2.html en 5 páginas a 1280 y 390 px",
+    "estado": "hecho",
+    "avance": "100%",
+    "resultado": "9 diagramas con visor propio, ninguno en c3d; piezas ≥ nodos del 2D; visor oculto cuando el 2D está oculto; CIB.flujoMarca rehace el modelo y adelanta la pieza marcada (z = 0.45); 0 errores, 0 desbordes, 0 controles < 44 px, 0 ids repetidos",
+    "correcciones": "Encuadre con la inclinación inicial de cada escena (los diagramas altos quedaban chicos)"
+   },
+   {
+    "n": 157,
+    "titulo": "Est I A.1: figura de los tres caballos (G79)",
+    "alcance": "materias/est1/anexo-01-axioma-y-dogma.html, js/labs/est/axioma.js, css/est/axioma.css",
+    "regla": "Petición del autor (2026-12-28): imagen pequeña de los 3 caballos en SVG para abstraer el problema.",
+    "como": "Prueba aislada (temporal/axcab/t.html) con razones 2-3 y 4-2; página real en Chrome sin pantalla a 1280 y 390 px (secciones 4 y 5, botón «Al azar»); arnés general temporal/_haud.html.",
+    "estado": "hecho",
+    "avance": "Terminado (2026-12-28).",
+    "resultado": "0 errores, sin desborde a 1280 y 390 px; textos de la figura de al menos 13 px a 390 px; ids del patrón de meta únicos (cb-meta1, cb-meta2); arnés general limpio."
    }
   ]
  },
@@ -16901,6 +17122,62 @@
   {
    "fecha": "2026-12-31",
    "descripcion": "G54: infografías de Cib I y Est I regeneradas con la paleta común (AND, OR, NOT, octal, hexadecimal, media, mediana)."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G79 hecha: figura de los tres caballos en el enunciado de la carrera (Est I A.1)."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G69 hecha: candado en el índice de cada asignatura con la misma contraseña."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G70 hecha: Cib I 2.1 con la estructura de CCH-Docs «conversiones»."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G71 hecha: los vínculos del glosario requieren la contraseña."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G72 hecha: glosario con índice y fichas por materia."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G73 anotada (pendiente): revisar circuitsimlab.com para los circuitos 2D."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G74 anotada (pendiente): 3D hiperrealista en Cib I 2.12 y 2.13."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G75 anotada (en progreso): display de 7 segmentos en protoboard 2D en Cib I 2.14."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G76 anotada (pendiente): diagramas de flujo 3D como prismas rotables."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G77 anotada (pendiente): 3D rotable del JDK en Cib I 3.8."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G78 anotada (pendiente): 3D rotable de la caja negra en Cib I 2.8."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G75 hecha: simulador 2D de display de 7 segmentos en protoboard en Cib I 2.14 (V154)."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G77 y G78 hechas: JDK y caja negra en 3D de giro completo con nombres en cada cara (V155)."
+  },
+  {
+   "fecha": "2026-12-28",
+   "descripcion": "G76 hecha: diagramas de flujo de Cib I como sólidos 3D de giro completo (V156)."
   }
  ],
  "comentarios": [

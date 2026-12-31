@@ -1,5 +1,7 @@
 /* GLOSARIO COMÚN DE FILOSOFÍA, ESTADÍSTICA Y CIBERNÉTICA (G44, G45). Fuente única: el contenido vive aquí y cada página solo carga este archivo.
    - DATOS: conceptos; DONDE: en qué página se ve cada uno (decide qué conceptos trae el modal de esa página).
+   - G72 (2026-12-28): modal con índice de conceptos y ficha (definición, una tarjeta por materia, ejemplo, tabla de casos y «Dónde se ve»).
+   - G71: los números de «Dónde se ve» son vínculos solo con la contraseña del sitio (APP.abierto); sin ella queda el número.
    - Animación con three.js: «tablero de casos». Se descarga solo al pedirla; sin ella queda la tabla de casos.
    - [data-pareja]: callout «torta y refresco» con nombres editables (Estadística I 3.3 y Cibernética I 2.6).
    Colores: css/main.css, «Paleta común». */
@@ -51,26 +53,45 @@
       filas: [['Nombre', '<b>Pendiente resbaladiza</b>: cada eslabón «si pasa esto, pasará aquello» necesita su propio apoyo.', '<b>Correlación</b>: dos variables cambian juntas; eso no prueba causalidad.', '<b>Retroalimentación</b>: la salida de un sistema regresa e influye en su entrada; la causa forma un ciclo.']],
       ej: 'En días de calor se venden más helados y más ventiladores: están relacionados, pero uno no causa el otro.' }
   ];
-  /* páginas sin ruta escrita: la da el catálogo por su código; mientras, se muestra solo el número */
+  /* ---------- ficha de cada concepto (G72: índice + ficha, una tarjeta por materia) ---------- */
+  var MAT = [['Filosofía I', 'Filosofía', 'fil', 'bi-chat-quote'], ['Estadística I', 'Estadística', 'est', 'bi-bar-chart-line'], ['Cibernética I', 'Cibernética', 'cib', 'bi-cpu']];
+  var ICO = { conectivos: 'bi-diagram-3', proposicion: 'bi-toggle2-on', casos: 'bi-grid-3x3-gap', condicional: 'bi-signpost-split', exclusiva: 'bi-intersect', causa: 'bi-arrow-repeat' };
+  function abierto() { try { return !!(window.APP && APP.abierto && APP.abierto()); } catch (e) { return false; } }
+  /* «Dónde se ve»: chips por materia y unidad. G71: solo son vínculos con la contraseña del sitio (APP.abierto); sin ella queda el número */
   function donde(c) {
-    var g = {}; c.en.forEach(function (k) { var p = P[k]; (g[p[0]] = g[p[0]] || {}); (g[p[0]][p[1]] = g[p[0]][p[1]] || []).push(k === cod ? '<b>' + p[2] + ' (esta página)</b>' : '<a data-gl-ir="' + k + '">' + p[2] + '</a>'); });
-    return '<ul class="gl-donde">' + ['Filosofía I', 'Estadística I', 'Cibernética I'].map(function (m) { return g[m] ? '<li><b>' + m + ':</b> ' + Object.keys(g[m]).map(function (u) { return 'Unidad ' + u + ', ' + g[m][u].join(', '); }).join(' · ') + '</li>' : ''; }).join('') + '</ul>';
+    var g = {}; c.en.forEach(function (k) { var p = P[k]; (g[p[0]] = g[p[0]] || {}); (g[p[0]][p[1]] = g[p[0]][p[1]] || []).push(k); });
+    return '<div class="gl-donde">' + MAT.map(function (m) {
+      if (!g[m[0]]) return '';
+      return '<div class="gl-dm gl-m--' + m[2] + '"><p class="gl-dm__t"><i class="bi ' + m[3] + '" aria-hidden="true"></i> ' + m[0] + '</p><ul>' +
+        Object.keys(g[m[0]]).map(function (u) {
+          return '<li><span class="gl-dm__u">Unidad ' + u + '</span>' + g[m[0]][u].map(function (k) {
+            return k === cod ? '<span class="gl-tema gl-tema--aqui">' + P[k][2] + ' <small>esta página</small></span>' : '<a class="gl-tema" data-gl-ir="' + k + '">' + P[k][2] + '</a>';
+          }).join('') + '</li>';
+        }).join('') + '</ul></div>';
+    }).join('') + '</div><p class="gl-candado"><i class="bi bi-lock-fill" aria-hidden="true"></i> Los números se vuelven vínculos al escribir la contraseña del sitio.</p>';
   }
   function casosHTML(v) {
-    var L = v[3] ? [[1], [0]] : [[1, 1], [1, 0], [0, 1], [0, 0]], uno = v[3] || v[2].length < 2 && v[0] === 'not';
-    if (uno) L = [[1], [0]];
-    return '<ul class="gl-casos op-' + v[0] + '">' + L.map(function (c) { var r = !!v[2](c[0], c[1]); return '<li class="' + (r ? 'si' : '') + '"><span>' + (c.length > 1 ? 'p = ' + 'FV'[c[0]] + ' · q = ' + 'FV'[c[1]] : 'p = ' + 'FV'[c[0]]) + '</span><b>' + (r ? 'V · ocurre · 1' : 'F · no ocurre · 0') + '</b></li>'; }).join('') + '</ul>';
+    var L = v[3] || (v[2].length < 2 && v[0] === 'not') ? [[1], [0]] : [[1, 1], [1, 0], [0, 1], [0, 0]], k = 0;
+    var li = L.map(function (c) { var r = !!v[2](c[0], c[1]); if (r) k++; return '<li class="' + (r ? 'si' : '') + '"><span>' + (c.length > 1 ? 'p = ' + 'FV'[c[0]] + ' · q = ' + 'FV'[c[1]] : 'p = ' + 'FV'[c[0]]) + '</span><b>' + (r ? 'V · ocurre · 1' : 'F · no ocurre · 0') + '</b></li>'; }).join('');
+    return '<p class="gl-res op-' + v[0] + '"><b>' + v[1] + '</b>: se cumple en <b>' + k + ' de ' + L.length + '</b> casos.</p><ul class="gl-casos op-' + v[0] + '">' + li + '</ul>';
   }
-  function cuboHTML() { var s = ''; for (var i = 0; i < 8; i++) s += '<li class="si"><span>caso ' + (i + 1) + '</span><b>' + (i + 8).toString(2).slice(1) + '</b></li>'; return '<ul class="gl-casos gl-casos--8 op-si">' + s + '</ul>'; }
-  function concepto(c, abierto) {
-    var f = c.filas.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td data-m="Filosofía">' + r[1] + '</td><td data-m="Estadística">' + r[2] + '</td><td data-m="Cibernética">' + r[3] + '</td></tr>'; }).join('');
-    var an = c.vistas || c.cubo;
-    return '<details class="gl-c" id="gl-' + c.id + '" data-gl="' + c.id + '" name="glosario"' + (abierto ? ' open' : '') + '><summary>' + c.t + '</summary><div class="gl-cu"><p>' + c.def + '</p>' +
-      '<table class="gl-t"><thead><tr><th scope="col"></th><th scope="col">Filosofía</th><th scope="col">Estadística</th><th scope="col">Cibernética</th></tr></thead><tbody>' + f + '</tbody></table>' +
-      '<p class="gl-ej"><b>Ejemplo.</b> ' + c.ej + '</p>' +
-      (c.vistas && c.vistas.length > 1 ? '<div class="gl-ops" role="group" aria-label="Elige qué ver">' + c.vistas.map(function (v, i) { return '<button type="button" class="op-' + v[0] + '" data-gl-v="' + i + '" aria-pressed="' + (!i) + '">' + v[1] + '</button>'; }).join('') + '</div>' : '') +
-      (an ? '<div class="gl-3d" hidden></div><div class="gl-lista" aria-live="polite">' + (c.cubo ? cuboHTML() : casosHTML(c.vistas[0])) + '</div><button type="button" class="gl-anima">Ver la animación en 3D</button>' : '') +
-      '<p class="gl-dt"><b>Dónde se ve</b></p>' + donde(c) + '</div></details>';
+  function cuboHTML() { var s = ''; for (var i = 0; i < 8; i++) s += '<li class="si"><span>caso ' + (i + 1) + '</span><b>' + (i + 8).toString(2).slice(1) + '</b></li>'; return '<p class="gl-res op-si">Tres elementos de dos estados: <b>2 × 2 × 2 = 8</b> casos.</p><ul class="gl-casos gl-casos--8 op-si">' + s + '</ul>'; }
+  function materias(r) {
+    return '<div class="gl-materias">' + MAT.map(function (m, j) { return '<section class="gl-m gl-m--' + m[2] + '"><h4><i class="bi ' + m[3] + '" aria-hidden="true"></i> ' + m[1] + '</h4><p>' + r[j + 1] + '</p></section>'; }).join('') + '</div>';
+  }
+  function concepto(c, i) {
+    var sinc = c.filas.length > 1 && c.vistas && c.vistas.length === c.filas.length, an = c.vistas || c.cubo, f0 = c.filas[0];
+    var seg = c.filas.length > 1 ? '<div class="gl-seg" role="group" aria-label="Elige la operación">' + c.filas.map(function (r, k) {
+      var o = /op-(\w+)/.exec(r[0]); return '<button type="button" class="' + (o ? 'op-' + o[1] : '') + '" data-gl-f="' + k + '"' + (sinc ? ' data-gl-v="' + k + '"' : '') + ' aria-pressed="' + (!k) + '">' + r[0].replace(/<[^>]+>/g, '') + '</button>';
+    }).join('') + '</div>' : '';
+    var etq = c.filas.length === 1 && f0[0] !== 'Nombre' ? '<p class="gl-etq">' + f0[0] + '</p>' : '';
+    var ctl = c.vistas && c.vistas.length > 1 && !sinc ? '<div class="gl-ops" role="group" aria-label="Elige qué ver">' + c.vistas.map(function (v, k) { return '<button type="button" class="op-' + v[0] + '" data-gl-v="' + k + '" aria-pressed="' + (!k) + '">' + v[1] + '</button>'; }).join('') + '</div>' : '';
+    return '<article class="gl-c" id="gl-' + c.id + '" data-gl="' + c.id + '" aria-labelledby="gl-' + c.id + '-t"' + (i ? ' hidden' : '') + '>' +
+      '<header class="gl-c__h"><span class="gl-c__ico" aria-hidden="true"><i class="bi ' + (ICO[c.id] || 'bi-bookmark') + '"></i></span><div><h3 id="gl-' + c.id + '-t" tabindex="-1">' + c.t + '</h3><p class="gl-c__def">' + c.def + '</p></div></header>' +
+      '<h4 class="gl-sub">Un concepto, tres materias</h4>' + seg + etq + '<div class="gl-fila">' + materias(f0) + '</div>' +
+      '<div class="gl-ej"><i class="bi bi-lightbulb-fill" aria-hidden="true"></i><p><b>Ejemplo.</b> ' + c.ej + '</p></div>' +
+      (an ? '<h4 class="gl-sub">' + (c.cubo ? 'Los 8 casos' : 'Tabla de casos') + '</h4>' + ctl + '<div class="gl-3d" hidden></div><div class="gl-lista" aria-live="polite">' + (c.cubo ? cuboHTML() : casosHTML(c.vistas[0])) + '</div><button type="button" class="gl-anima">Ver la animación en 3D</button>' : '') +
+      '<h4 class="gl-sub">Dónde se ve</h4>' + donde(c) + '</article>';
   }
 
   /* ---------- animación: tablero de casos ---------- */
@@ -112,11 +133,17 @@
     (T ? Promise.resolve(T) : window.C3D ? C3D.carga() : import(URL3)).then(function (m) { T = m; enciende(caja, c, p ? +p.dataset.glV : 0); bt.textContent = 'Repetir la animación'; }).catch(function () { apaga(); bt.textContent = 'No se pudo abrir el 3D: usa la tabla de casos'; }).then(function () { bt.disabled = false; });
   }
 
-  /* ---------- modal ---------- */
+  /* ---------- modal: índice de conceptos y ficha (G72) ---------- */
   var mios = FORM.indexOf(cod) >= 0 ? DATOS : DATOS.filter(function (c) { return c.en.indexOf(cod) >= 0; });
+  var RUTAS = null;
   function monta() {
     var m = document.createElement('div'); m.className = 'modal fade'; m.id = 'glosario'; m.tabIndex = -1; m.setAttribute('aria-labelledby', 'glosario-t'); m.setAttribute('aria-hidden', 'true'); m.setAttribute('data-c3d', 'no');
-    m.innerHTML = '<div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down"><div class="modal-content"><div class="modal-header"><h2 class="modal-title" id="glosario-t">Glosario: un concepto, tres materias</h2><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div><div class="modal-body gl">' + mios.map(function (c, i) { return concepto(c, !i); }).join('') + '</div></div></div>';
+    var ind = '<nav class="gl-ind" aria-label="Conceptos del glosario"><p class="gl-ind__t">' + mios.length + (mios.length === 1 ? ' concepto' : ' conceptos') + '</p><ul>' + mios.map(function (c, i) {
+      return '<li><button type="button" class="gl-ind__b" data-gl-sel="' + c.id + '" aria-controls="gl-' + c.id + '"' + (i ? '' : ' aria-current="true"') + '><i class="bi ' + (ICO[c.id] || 'bi-bookmark') + '" aria-hidden="true"></i><span>' + c.t + '</span></button></li>';
+    }).join('') + '</ul></nav>';
+    m.innerHTML = '<div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down"><div class="modal-content">' +
+      '<div class="modal-header gl-head"><div><h2 class="modal-title" id="glosario-t"><i class="bi bi-journal-bookmark-fill" aria-hidden="true"></i> Glosario</h2><p class="gl-head__sub">Un concepto, tres materias: ' + MAT.map(function (x) { return '<span class="gl-leyenda gl-m--' + x[2] + '"><i class="bi ' + x[3] + '" aria-hidden="true"></i> ' + x[1] + '</span>'; }).join(' ') + '</p></div><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button></div>' +
+      '<div class="modal-body gl"><div class="gl-app' + (mios.length === 1 ? ' gl-app--uno' : '') + '">' + ind + '<div class="gl-vista">' + mios.map(concepto).join('') + '</div></div></div></div></div>';
     document.body.appendChild(m);
     function boton() {
       if (document.getElementById('gl-abrir')) return;
@@ -125,20 +152,52 @@
       b.innerHTML = '<i class="bi bi-journal-bookmark" aria-hidden="true"></i> Glosario'; z.appendChild(b);
     }
     boton(); var nav = document.getElementById('sec-nav'); if (nav && window.MutationObserver) new MutationObserver(boton).observe(nav, { childList: true, subtree: true });
+    function reAnima() { apaga(); [].forEach.call(m.querySelectorAll('.gl-anima'), function (b) { b.textContent = 'Ver la animación en 3D'; }); }
+    function elige(id, foco) {
+      var d = document.getElementById('gl-' + id); if (!d) return;
+      reAnima();
+      [].forEach.call(m.querySelectorAll('.gl-c'), function (x) { x.hidden = x !== d; });
+      [].forEach.call(m.querySelectorAll('[data-gl-sel]'), function (b) { if (b.dataset.glSel === id) { b.setAttribute('aria-current', 'true'); if (b.scrollIntoView && m.classList.contains('show')) b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else b.removeAttribute('aria-current'); });
+      var cuerpo = m.querySelector('.modal-body'); if (cuerpo) cuerpo.scrollTop = 0;
+      if (foco) d.querySelector('h3').focus({ preventScroll: true });
+    }
     m.addEventListener('click', function (e) {
-      var v = e.target.closest('[data-gl-v]'), a = e.target.closest('.gl-anima'), d = e.target.closest('.gl-c'); if (!d) return;
-      if (v) { [].forEach.call(d.querySelectorAll('[data-gl-v]'), function (b) { b.setAttribute('aria-pressed', b === v); }); var c = DATOS.filter(function (x) { return x.id === d.dataset.gl; })[0]; d.querySelector('.gl-lista').innerHTML = casosHTML(c.vistas[+v.dataset.glV]); if (esc3) anima(d); }
+      var s = e.target.closest('[data-gl-sel]'); if (s) { elige(s.dataset.glSel, true); return; }
+      var d = e.target.closest('.gl-c'); if (!d) return;
+      var c = DATOS.filter(function (x) { return x.id === d.dataset.gl; })[0];
+      var f = e.target.closest('[data-gl-f]'), v = e.target.closest('[data-gl-v]'), a = e.target.closest('.gl-anima');
+      if (f) { [].forEach.call(d.querySelectorAll('[data-gl-f]'), function (b) { b.setAttribute('aria-pressed', b === f); }); d.querySelector('.gl-fila').innerHTML = materias(c.filas[+f.dataset.glF]); }
+      if (v) { [].forEach.call(d.querySelectorAll('[data-gl-v]'), function (b) { b.setAttribute('aria-pressed', b === v); }); d.querySelector('.gl-lista').innerHTML = casosHTML(c.vistas[+v.dataset.glV]); if (esc3) anima(d); }
       if (a) anima(d);
     });
-    m.addEventListener('toggle', function (e) { if (esc3 && !e.target.contains(esc3.caja) === false && !e.target.open) { var b = e.target.querySelector('.gl-anima'); apaga(); b.textContent = 'Ver la animación en 3D'; } }, true);
-    m.addEventListener('hidden.bs.modal', function () { apaga(); [].forEach.call(m.querySelectorAll('.gl-anima'), function (b) { b.textContent = 'Ver la animación en 3D'; }); });
+    /* flechas arriba y abajo (o izquierda y derecha) en el índice */
+    m.addEventListener('keydown', function (e) {
+      var b = e.target.closest('[data-gl-sel]'); if (!b || ['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) < 0) return;
+      var L = [].slice.call(m.querySelectorAll('[data-gl-sel]')), i = L.indexOf(b);
+      i = e.key === 'Home' ? 0 : e.key === 'End' ? L.length - 1 : (i + (e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : -1) + L.length) % L.length;
+      e.preventDefault(); L[i].focus(); elige(L[i].dataset.glSel, false);
+    });
+    m.addEventListener('hidden.bs.modal', reAnima);
     /* botones de la temática que abren un concepto concreto */
-    document.addEventListener('click', function (e) { var b = e.target.closest('[data-gl-abre]'); if (!b) return; var d = document.getElementById('gl-' + b.dataset.glAbre); if (d) d.open = true; bootstrap.Modal.getOrCreateInstance(m).show(); });
-    /* enlaces: la ruta de cada página sale del catálogo del sitio */
-    fetch(base + 'data/catalogo.json').then(function (r) { return r.json(); }).then(function (j) {
-      var R = {}; (j.asignaturas || []).forEach(function (a) { (a.unidades || []).forEach(function (u) { (u.temas || []).forEach(function (t) { R[t.codigo || t.id] = [t.pagina || t.archivo || t.ruta, t.titulo]; }); }); });
-      [].forEach.call(m.querySelectorAll('[data-gl-ir]'), function (a) { var p = R[a.dataset.glIr]; if (p && p[0]) { a.href = base + p[0]; a.title = p[1]; } });
-    }).catch(function () { /* sin catálogo quedan los números */ });
+    document.addEventListener('click', function (e) { var b = e.target.closest('[data-gl-abre]'); if (!b) return; elige(b.dataset.glAbre, false); bootstrap.Modal.getOrCreateInstance(m).show(); });
+    /* G71: los números de «Dónde se ve» son vínculos solo con la sesión abierta; la ruta de cada página sale del catálogo del sitio */
+    function enlaces() {
+      var si = abierto();
+      m.classList.toggle('gl--cerrado', !si);
+      [].forEach.call(m.querySelectorAll('.gl-candado'), function (p) { p.hidden = si; });
+      [].forEach.call(m.querySelectorAll('[data-gl-ir]'), function (a) {
+        var p = RUTAS && RUTAS[a.dataset.glIr];
+        if (si && p && p[0]) { a.href = base + p[0]; a.title = p[1]; a.setAttribute('aria-label', P[a.dataset.glIr][0] + ', temática ' + P[a.dataset.glIr][2] + ': ' + p[1]); }
+        else { a.removeAttribute('href'); a.removeAttribute('title'); a.removeAttribute('aria-label'); }
+      });
+      if (si && !RUTAS) fetch(base + 'data/catalogo.json').then(function (r) { return r.json(); }).then(function (j) {
+        RUTAS = {}; (j.asignaturas || []).forEach(function (a) { (a.unidades || []).forEach(function (u) { (u.temas || []).forEach(function (t) { RUTAS[t.codigo || t.id] = [t.pagina || t.archivo || t.ruta, t.titulo]; }); }); });
+        enlaces();
+      }).catch(function () { /* sin catálogo quedan los números */ });
+    }
+    enlaces();
+    document.addEventListener('acceso:abierto', enlaces);
+    m.addEventListener('show.bs.modal', enlaces);
   }
 
   /* ---------- callout «torta y refresco» ---------- */
