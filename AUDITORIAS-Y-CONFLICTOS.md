@@ -116,6 +116,7 @@ Cada entrada lleva fecha, alcance (archivos), qué se encontró, qué se hizo y 
 | AUD-083 | 2026-12-31 | TSF II 1.3 «Estado, Nación y ciudadanía» (G20, V-126) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; veredictos probados | Corregido antes de unir: el nombre de la columna que falta flotaba en el aire y el recuadro de información repetía la palabra |
 | AUD-084 | 2026-12-31 | TSF II 1.4 «Filosofía iberoamericana y movimientos sociales» (G20, V-126) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado | Corregido antes de unir: la primera versión ponía al educando arriba del educador y a la periferia arriba del centro, algo que Freire y Dussel no dicen; ahora quedan al mismo nivel y solo el zapatismo invierte el orden |
 | AUD-085 | 2026-12-31 | TSF II 2.1 «Poder, biopolítica, necropolítica y geopolítica» (G20, V-127) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado | Corregido antes de unir: en 3D el anillo elegido tapaba a los de adentro; ahora es una pirámide escalonada y el elegido se resalta |
+| AUD-086 | 2026-12-31 | TSF II 2.2 «Democracia y gobernanza» (G20, V-127) | Arnés jsdom: 0 errores de JS; figura 2D revisada a 720 y 400 de ancho y 3D dibujado; cuentas probadas | Corregido antes de unir: la etiqueta de arriba tapaba el subtítulo en escritorio y las etiquetas laterales se salían del cuadro en celular |
 
 ## Pulls y conflictos (CNF)
 
