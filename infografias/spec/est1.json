@@ -310,7 +310,7 @@
         {
           "n": 1,
           "concepto": "Media",
-          "color": "#0F9D8A",
+          "color": "#1864AB",
           "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\bar{x}=\\dfrac{\\sum x_i}{n}",
           "definicion": "Promedio de los datos."
@@ -318,7 +318,7 @@
         {
           "n": 2,
           "concepto": "Mediana y moda",
-          "color": "#F27D24",
+          "color": "#C2410C",
           "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\tilde{x},\\quad Mo",
           "definicion": "Dato central; dato más frecuente."

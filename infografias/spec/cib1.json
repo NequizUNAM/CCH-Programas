@@ -828,7 +828,7 @@
         {
           "n": 2,
           "concepto": "Octal",
-          "color": "#F27D24",
+          "color": "#16784B",
           "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "7_8+1_8=10_8",
           "definicion": "Equivale a grupos de 3 bits."
@@ -836,7 +836,7 @@
         {
           "n": 3,
           "concepto": "Hexadecimal",
-          "color": "#7C4DFF",
+          "color": "#A75100",
           "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "F_{16}+1_{16}=10_{16}",
           "definicion": "Equivale a grupos de 4 bits."
@@ -970,7 +970,7 @@
         {
           "n": 1,
           "concepto": "NOT",
-          "color": "#0F9D8A",
+          "color": "#C0392B",
           "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "\\overline{0}=1,\\ \\overline{1}=0",
           "definicion": "Complemento.",
@@ -979,7 +979,7 @@
         {
           "n": 2,
           "concepto": "AND",
-          "color": "#F27D24",
+          "color": "#0E7490",
           "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "A\\cdot B=1\\iff A=B=1",
           "definicion": "Producto lógico.",
@@ -988,7 +988,7 @@
         {
           "n": 3,
           "concepto": "OR",
-          "color": "#7C4DFF",
+          "color": "#A8327A",
           "icono": "elegir ícono lineal acorde al concepto",
           "formula_latex": "A+B=0\\iff A=B=0",
           "definicion": "Suma lógica.",
