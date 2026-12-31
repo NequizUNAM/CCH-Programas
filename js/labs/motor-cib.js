@@ -611,10 +611,33 @@
     umlPop.style.left = (L + window.scrollX) + 'px'; umlPop.style.top = (T + window.scrollY) + 'px';
   }
   function umlOculta() { if (umlPop) umlPop.classList.remove('on'); $$('.uml-hl').forEach(function (e) { e.classList.remove('uml-hl'); }); umlFijo = null; }
+  /* D13 punto 1 (decisión de Nekiz, 2026-12-31: «Botones bajo cada diagrama»): en celular, bajo cada diagrama UML,
+     un botón de 44 px por renglón (nombre de la clase, atributo o método) que abre la misma explicación que el
+     renglón al recorrerlo con Tab. css/main.css solo los muestra hasta 576 px: en la PC no cambia nada. */
+  function umlLista(svg) {
+    var fig = svg.closest('figure'), ref = fig || svg, sig = ref.nextElementSibling;
+    var vieja = fig ? fig.querySelector('.uml-lista') : (sig && sig.classList.contains('uml-lista') ? sig : null);
+    if (vieja) vieja.remove();
+    var filas = $$('text.uml-nom, text.uml-txt', svg); if (!filas.length) return;
+    var caja = document.createElement('div'); caja.className = 'uml-lista' + ($$('text.uml-txt', svg).length ? ' uml-lista--miembros' : ''); caja.setAttribute('role', 'group'); caja.setAttribute('aria-label', 'Elementos del diagrama: toca uno para ver qué significa');
+    filas.forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'uml-lista__b' + (t.classList.contains('uml-nom') ? ' uml-lista__b--c' : ''); b.textContent = t.textContent;
+      b.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var s = t.querySelector('[data-pop]:not([data-pop="vis"])'), obj = t.classList.contains('uml-nom') ? t : (s || t);
+        if (umlFijo === obj) { umlOculta(); return; }
+        umlMuestra(obj); umlFijo = obj;
+        if (umlPop && umlPop.classList.contains('on')) { var r = b.getBoundingClientRect(), W = umlPop.offsetWidth, H = umlPop.offsetHeight, L = Math.max(8, Math.min(window.innerWidth - W - 8, r.left + r.width / 2 - W / 2)), T = r.top - H - 8; if (T < 8) T = r.bottom + 8; umlPop.style.left = (L + window.scrollX) + 'px'; umlPop.style.top = (T + window.scrollY) + 'px'; }
+      });
+      caja.appendChild(b);
+    });
+    if (fig) fig.appendChild(caja); else svg.parentNode.insertBefore(caja, svg.nextSibling);
+  }
   function umlPops(svg) {
     umlCreaPop();
     svg.classList.add('uml-pops'); if (svg.getAttribute('role') === 'img') svg.setAttribute('role', 'group');
     $$('text.uml-txt, text.uml-nom', svg).forEach(function (t) { t.setAttribute('tabindex', '0'); t.setAttribute('aria-describedby', 'uml-pop'); t.setAttribute('aria-label', t.textContent); });
+    umlLista(svg);
     if (svg.dataset.pops) return; svg.dataset.pops = '1';
     var obj = function (e) { var t = e.target; return t && t.closest ? t.closest('[data-pop]') : null; };
     svg.addEventListener('mouseover', function (e) { var t = obj(e); if (t && !umlFijo) umlMuestra(t); });

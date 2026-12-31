@@ -1368,6 +1368,9 @@ main .tarjeta--lab .form-select,main .tarjeta--lab select{min-height:44px}
 .uml-pop{position:absolute;z-index:1080;max-width:300px;background:#0f172a;color:#f8fafc;border-radius:12px;padding:.55rem .75rem;font-size:.86rem;line-height:1.35;box-shadow:0 10px 25px rgba(15,23,42,.25);opacity:0;pointer-events:none;transform:translateY(4px);transition:opacity .15s,transform .15s}
 .uml-pop.on{opacity:1;transform:none}
 .uml-pop b{display:block;color:#FDBA74;margin-bottom:.15rem}
+/* D13 punto 1: botones bajo cada diagrama UML, solo en celular (motor-cib.js, umlLista) */
+.uml-lista{display:none}
+@media (max-width:576px){.uml-lista{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0 0}.uml-lista__b{min-height:44px;min-width:44px;padding:.35rem .65rem;border:1px solid #CBD5E1;border-radius:10px;background:var(--blanco,#fff);color:#1E293B;font:500 .85rem Consolas,"Courier New",monospace;text-align:left}.uml-lista__b--c{font:800 .9rem system-ui,sans-serif;color:#3B1A57;background:#F3E8FF;border-color:#C4B5FD}.uml-lista--miembros .uml-lista__b--c{flex-basis:100%}.uml-lista__b:focus-visible{outline:3px solid #C9A227;outline-offset:2px}}
 .uml-pop code{color:#BAE6FD;background:rgba(255,255,255,.08);padding:0 .25em;border-radius:4px}
 .uml-ayuda{font-size:.85rem;color:var(--muted,#5B6A7F);text-align:center;margin-top:.4rem}
 .uml-ayuda kbd{font-size:.75rem}
