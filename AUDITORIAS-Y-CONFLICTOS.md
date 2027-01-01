@@ -129,6 +129,7 @@ Cada entrada lleva fecha, alcance (archivos), qué se encontró, qué se hizo y 
 | AUD-096 | 2026-12-28 | Simulador de display de 7 segmentos en protoboard, Cib I 2.14 (G75) | 29 pruebas a 1280, 768 y 390 px: 16 códigos = tabla de verdad TI CD4511B, LT̅/BL̅/LE, corrientes iguales al cálculo en PHP (220 Ω: 10.00 mA; 330 Ω: 6.94 mA), sonda 4.19 V y 2.29 V; 0 errores, 0 desbordes, 0 controles < 44 px; _haud sin contraste | Texto SVG subido a 13 px; selector de sonda accesible; CRLF del generador corregido |
 | AUD-097 | 2026-12-28 | JDK (3.8) y caja negra (2.8) en 3D de giro completo (G77, G78) | Arnés a 1280 y 390 px: vistas exactas, vuelta completa con teclado, 2D/3D, caja sincronizada en ambos sentidos con el laboratorio; 0 errores, 0 desbordes, 0 controles < 44 px; _haud limpio en 1.2, 2.8 y 3.8 | Botones a 46 px por subpíxeles; CRLF restaurado tras un sed |
 | AUD-098 | 2026-12-28 | Diagramas de flujo de Cib I como sólidos 3D de giro completo (G76) | 5 páginas a 1280 y 390 px: 9 diagramas con visor propio, piezas ≥ nodos, paso marcado → pieza iluminada al frente; 0 errores, 0 desbordes, 0 controles < 44 px | Encuadre con la inclinación inicial; #cafe-flujo (cafe-excel.js) queda fuera por ser otro laboratorio |
+| AUD-099 | 2026-12-31 | Cib I 2.11: mapas de Karnaugh interactivos y animados, réplica adaptada de CCH-Docs (G83) | Solucionador comparado en 19 005 funciones (todas las de 2 y 3 variables con 0, 1 y X; 9 363 de 4 variables y 3 000 con X al azar): 0 coberturas erróneas, todos los grupos primos y el mismo número de términos y literales que CIB.qm; casos a mano: Σm(0,1,2,5,8,9,10) = B̄D̄ + B̄C̄ + ĀC̄D (16 de 16 filas). Arnés a 1280, 768 y 390 px: 6 pasos, 9 cuadros del laboratorio, actividad y ejemplo; 0 errores, 0 desbordes, 0 katex-error, 0 controles < 44 px a 390 | En el modo sin ventana los recuadros de la actividad se dibujan al entrar en pantalla (ResizeObserver), comprobado desplazando |
 
 ## Pulls y conflictos (CNF)
 
@@ -195,6 +196,7 @@ Cada entrada lleva fecha, alcance (archivos), qué se encontró, qué se hizo y 
 | CNF-059 | 2026-12-28 | `git fetch` después de G75 | Funcionó: HEAD = origin/main = e37fea7, sin commits remotos nuevos; 0 marcadores de conflicto | Sin commit: G79, G69 a G75, el checklist y las auditorías |
 | CNF-060 | 2026-12-28 | `git fetch` después de G77 y G78 | Funcionó: HEAD = origin/main = e37fea7, sin commits remotos nuevos; 0 marcadores de conflicto | Sin commit: G79, G69 a G78, el checklist y las auditorías |
 | CNF-061 | 2026-12-28 | `git fetch` después de G76 | Funcionó: HEAD = origin/main = e37fea7, sin commits remotos nuevos; 0 marcadores de conflicto | Sin commit: G79, G69 a G78, el checklist y las auditorías |
+| CNF-062 | 2026-12-31 | `git fetch` después de G83 | Funcionó: HEAD = origin/main = e41a840, sin commits remotos nuevos; 0 marcadores de conflicto | Sin commit: G83, el registro de G84 y los archivos de G80 en js/juego/ |
 
 ## Lecciones técnicas (LEC)
 

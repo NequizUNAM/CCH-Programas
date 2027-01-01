@@ -62,9 +62,9 @@
    }
   },
   "tareas": {
-   "total": 94,
+   "total": 95,
    "en-progreso": 1,
-   "hecho": 82,
+   "hecho": 83,
    "pendiente": 7,
    "revisar": 4
   },
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 164
+  "bitacora": 165
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1365,6 +1365,22 @@
     "materias/mat4/anexo-04-laboratorio-de-juegos.html"
    ],
    "notas": "Hecho (2026-12-31): 14 juegos propios (sin código, textos ni arte de PhET) en 25 actividades: taller de fracciones, construye, piezas, parejas (5 mazos), enteros, mezclas, términos semejantes, máquina de funciones e inversa, traza la recta, ajusta la curva (7 curvas), área algebraica, cuadriláteros, cuadrícula y círculo unitario. docs/simulaciones/README.md describe las 51 simulaciones, cómo hacer versiones propias y los siguientes recomendados (balanza con retos, proyectiles, elipse con cuerda, plinko y media)."
+  },
+  {
+   "id": "G83",
+   "grupo": "cib1",
+   "titulo": "Cib I 2.11 · mapas de Karnaugh interactivos y animados (réplica adaptada de CCH-Docs, compuertas_logicas.html sección 5)",
+   "estado": "hecho",
+   "fecha": "2026-12-31",
+   "pedido": "mejora l apagina /cib1/u2-11-mapas-de-karnaugh.html vamos a tomar el diseño interactivo de esta pagina analiza solo mapas de karnaught como tiene el diseño interactivo https://nequizunam.github.io/CCH-Docs/Cibernetica/compuertas_logicas.html la seccion 5. Mapas de Karnaugh (K-Maps) es animada e interactiv ay se entiende mejor le paso a paso replicalo",
+   "archivos": [
+    "js/labs/cib1-karnaugh.js",
+    "css/cib-karnaugh.css",
+    "js/labs/cib1-u2.js",
+    "tools/cib/cib1_u2.php",
+    "materias/cib1/u2-11-mapas-de-karnaugh.html"
+   ],
+   "notas": "Leído de la copia local CCH-Docs/Cibernetica/compuertas_logicas.html: mapa con recuadros de color animados (grupos que dan la vuelta en línea punteada), lista de grupos, tira de mintérminos con bits animados y guía de 6 pasos (¿Qué es?, Tablero Gray con vecinos, Colocar 1s, Agrupar, Ecuación, Laboratorio animado con verificación por tabla de verdad). Se adapta en línea en la página, con indiferentes y el estilo del sitio. Hecho (2026-12-31): guía de 6 pasos en línea (¿Qué es?, Tablero con explorador de vecinas, Colocar 1s con tabla de verdad conmutable, Agrupar con casos y reglas, Ecuación con la tabla «qué cambia y qué queda», Laboratorio animado de 9 cuadros con reproducir y verificación); la actividad pasó a «mapa de tu función» con recuadros animados, tira de mintérminos, bits animados, lista de grupos y botón que la resuelve en la guía; el ejemplo interactivo dibuja sus grupos con los mismos recuadros. Se agregaron las indiferentes (X) y se corrigió «el mapa es esférico» del original: las orillas opuestas son vecinas (la hoja se enrolla), no es una esfera. Auditoría AUD-099: 19 005 funciones sin error y mínimas como CIB.qm; 0 errores ni desbordes a 1280, 768 y 390 px."
   },
   {
    "id": "G84",
@@ -9900,6 +9916,11 @@
       },
       {
        "fecha": "2026-12-31",
+       "descripcion": "G83: mapas de Karnaugh interactivos y animados (réplica adaptada de CCH-Docs, compuertas_logicas.html sección 5): guía de 6 pasos, laboratorio animado con verificación, actividad con recuadros de grupo y ejemplo con los mismos recuadros.",
+       "aplicado": true
+      },
+      {
+       "fecha": "2026-12-31",
        "descripcion": "G85: laboratorio igualado al original y ampliado (fórmula KaTeX sincronizada con el mapa, forma del grupo, origen de variables, columnas de negados y afirmados).",
        "aplicado": true
       }
@@ -17242,6 +17263,10 @@
   {
    "fecha": "2026-12-31",
    "descripcion": "G82 hecha: anexo A.4 «Laboratorio de juegos» en Matemáticas I a IV y docs/simulaciones/README.md (V158)."
+  },
+  {
+   "fecha": "2026-12-31",
+   "descripcion": "G83: Cib I 2.11 con el diseño interactivo de Karnaugh de CCH-Docs (guía de 6 pasos, laboratorio animado, indiferentes); AUD-099 y CNF-062. G84 (usuario y contraseña del candado) queda pendiente de confirmación."
   },
   {
    "fecha": "2026-12-31",

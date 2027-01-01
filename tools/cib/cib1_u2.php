@@ -349,6 +349,8 @@ char \'A\' = 65
 
 /* ===================== 2.11 ===================== */
 'CIB1-U2-T11' => [
+  /* G83 (2026-12-31): diseño interactivo de CCH-Docs «compuertas_logicas.html», sección 5, replicado y adaptado (js/labs/cib1-karnaugh.js) */
+  'css' => ['cib-karnaugh.css'], 'js' => ['cib1-karnaugh.js', 'cib1-u2.js'],
   'sub' => '00 · 01 · 11 · 10', 'sub_aria' => 'Código Gray: cero cero, cero uno, uno uno, uno cero',
   'cuerpo' => function () use ($C3, $C1, $aac, $fKarn) {
     $a = st('Conceptos y descripciones formales') .
@@ -356,10 +358,11 @@ char \'A\' = 65
         tarjeta('def', 'Mapa de Karnaugh', '<p>Maurice Karnaugh (Laboratorios Bell, 1953) propuso acomodar la tabla de verdad en una cuadrícula donde las filas y columnas siguen el <b>código Gray</b> (00, 01, 11, 10): dos celdas vecinas difieren en <b>una sola variable</b>. Así la regla ' . tex('XY+X\\overline{Y}=X') . ' se aplica «a simple vista».</p>', $fKarn),
         tarjeta('def', 'Reglas para agrupar', lista(['Se agrupan solo unos (y, si se quiere, condiciones indiferentes X).', 'Los grupos son rectángulos de <b>1, 2, 4, 8 o 16</b> celdas (potencias de 2).', 'Los grupos deben ser <b>lo más grandes posible</b> y usar los <b>menos posibles</b>.', 'Los bordes se tocan: el mapa «da la vuelta» (izquierda con derecha, arriba con abajo).', 'Cada grupo da un producto: se quedan solo las variables que <b>no cambian</b> dentro del grupo.']), $aac('chpt-8/introduction-to-karnaugh-mapping/', 'Introduction to Karnaugh Mapping')),
       ]) .
+      st('Guía paso a paso: cómo resolver un mapa de Karnaugh') . '<p>Seis pasos, de la definición al laboratorio animado. Cada paso trae su definición, su explicación y una práctica: explora el tablero, coloca los 1, agrupa y extrae la ecuación.</p><div class="kg" id="kg"></div>' .
       ejemplo('ej-km', 'Ejemplo interactivo: simplifica con el mapa', 'Escribe los mintérminos (y, si hay, las condiciones indiferentes). Los pasos acomodan los unos en el mapa, forman los grupos uno por uno y escriben la expresión mínima. Tus datos se guardan.',
         [campo('n', 'Variables', [['4', '4 (A, B, C, D)'], ['3', '3 (A, B, C)'], ['2', '2 (A, B)']], 'select'), campo('m', 'Mintérminos', '0, 2, 5, 7, 8, 10, 13, 15', 'text', ['ancho' => '22ch']), campo('x', 'Indiferentes (opcional)', '', 'text', ['ancho' => '12ch'])],
         '<div id="km-fig"></div>', '', '', [['Esquinas y centro', ['n' => '4', 'm' => '0, 2, 5, 7, 8, 10, 13, 15', 'x' => '']], ['Mayoría', ['n' => '3', 'm' => '3, 5, 6, 7', 'x' => '']], ['Con indiferentes', ['n' => '4', 'm' => '1, 3, 7, 11, 15', 'x' => '0, 2, 5']], ['BCD > 4', ['n' => '4', 'm' => '5, 6, 7, 8, 9', 'x' => '10, 11, 12, 13, 14, 15']]], 'Simplificar') .
-      actividad('act-km', '<p>Toca las celdas para cambiar su valor (0 → 1 → X → 0). El mapa se resuelve al instante.</p><div class="mx-chips" role="group" aria-label="Variables"><button type="button" class="mbtn" data-kn="2" style="--c:#00838F">2 variables</button><button type="button" class="mbtn" data-kn="3" style="--c:#00838F">3 variables</button><button type="button" class="mbtn on" data-kn="4" style="--c:#00838F">4 variables</button></div><div id="km-edit"></div><div class="mx-resumen" id="km-edit-res" aria-live="polite"></div>');
+      actividad('act-km', '<p>Toca las celdas del mapa para cambiar su valor (0 → 1 → X → 0). El mapa se resuelve al instante: los recuadros de color son los grupos y a un lado aparece la expresión mínima. Con el botón azul ves tu función resuelta paso a paso en la guía.</p><div id="kmx-fn"></div>');
     return leccion('a5', '5. Mapas de Karnaugh', $C3, '5', $a, 5, null, 'Código Gray · Agrupaciones · Expresión mínima') .
       ejercicios() . fuentes([F('prog'), $fKarn, $aac('chpt-8/introduction-to-karnaugh-mapping/', 'Introduction to Karnaugh Mapping'), $aac('chpt-8/larger-4-variable-karnaugh-maps/', 'Larger 4-variable Karnaugh Maps'), $aac('chpt-8/dont-care-cells-karnaugh-map/', 'Don\'t Care Cells in the Karnaugh Map'), F('nequiz')]);
   },
