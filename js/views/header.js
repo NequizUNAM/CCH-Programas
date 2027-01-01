@@ -60,12 +60,12 @@
       oculto = debe;
       h.classList.toggle('oculto', debe);
       document.documentElement.classList.toggle('hdr-oculto', debe);
+      medir();   /* solo al cambiar de estado: desplazarse no fuerza a medir el layout */
     }
-    medir();
   }
   function pedir() { if (!pend) { pend = true; (window.requestAnimationFrame || setTimeout)(aplicar); } }
   window.addEventListener('scroll', pedir, { passive: true });
-  window.addEventListener('resize', pedir);
+  window.addEventListener('resize', function () { pedir(); medir(); });
   if (mq) { if (mq.addEventListener) mq.addEventListener('change', pedir); else if (mq.addListener) mq.addListener(pedir); }
   document.addEventListener('show.bs.collapse', function (e) { if (e.target && e.target.id === 'menu-principal') { menuAbierto = true; pedir(); } });
   document.addEventListener('hidden.bs.collapse', function (e) { if (e.target && e.target.id === 'menu-principal') { menuAbierto = false; pedir(); } });
@@ -100,7 +100,7 @@
       host.innerHTML = T.render({ base: base, marca: APP.marca, grupos: bloqueado ? [] : grupos(cat, base, activa), migas: migas, bloqueado: bloqueado, candado: !!APP.accesoMd5 });
       if (oculto) host.classList.add('oculto');
       if (!ro && window.ResizeObserver) { ro = new ResizeObserver(medir); ro.observe(host); }
-      aplicar();
+      aplicar(); medir();
       var bq = host.querySelector('[data-accion="bloquear"]');
       if (bq) bq.addEventListener('click', function () { APP.cerrar(); location.href = base + 'index.html'; });
     }

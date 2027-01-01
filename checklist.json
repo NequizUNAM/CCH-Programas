@@ -1421,7 +1421,7 @@
     "css/main.css",
     "README.md"
    ],
-   "notas": "Hecho en la rama feat/headers-celular (README §6, versión 1.0.0). Probado con jsdom a 390 y 1280 px en las 292 páginas (estado del header y --header-h al inicio y desplazado, menú abierto, giro a escritorio); sin navegador real en la nube. Pendiente de Nekiz: verlo en su celular y autorizar unir a main."
+   "notas": "Hecho en la rama feat/headers-celular (README §6, versión 1.0.0). Probado con jsdom a 390 y 1280 px: 290 de 292 páginas sin fallas (header visible al inicio, oculto al desplazarse con --header-h en 0, visible con el menú abierto, sin cambios en escritorio); Est I 3.2 y 3.4 no terminan de cargar en jsdom, igual que en main. Sin navegador real en la nube: alturas estimadas por CSS. Carga: sin archivos ni peticiones nuevas; +1.4 KB comprimidos por página (header.js y main.css); el desplazamiento no fuerza a medir el layout. Pendiente de Nekiz: verlo en su celular y autorizar unir a main."
   }
  ],
  "portal": {
