@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 166
+  "bitacora": 167
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1421,7 +1421,7 @@
     "css/main.css",
     "README.md"
    ],
-   "notas": "Hecho en la rama feat/headers-celular (README §6, versión 1.0.0). Probado con jsdom a 390 y 1280 px: 290 de 292 páginas sin fallas (header visible al inicio, oculto al desplazarse con --header-h en 0, visible con el menú abierto, sin cambios en escritorio); Est I 3.2 y 3.4 no terminan de cargar en jsdom, igual que en main. Sin navegador real en la nube: alturas estimadas por CSS. Carga: sin archivos ni peticiones nuevas; +1.4 KB comprimidos por página (header.js y main.css); el desplazamiento no fuerza a medir el layout. Pendiente de Nekiz: verlo en su celular y autorizar unir a main."
+   "notas": "Hecho en la rama feat/headers-celular (README §6, versión 1.0.0). Probado con jsdom a 390 y 1280 px: 290 de 292 páginas sin fallas (header visible al inicio, oculto al desplazarse con --header-h en 0, visible con el menú abierto, sin cambios en escritorio); Est I 3.2 y 3.4 no terminan de cargar en jsdom, igual que en main. Sin navegador real en la nube: alturas estimadas por CSS. Carga: sin archivos ni peticiones nuevas; +1.4 KB comprimidos por página (header.js y main.css); el desplazamiento no fuerza a medir el layout. Unido a main con autorización de Nekiz («Une Programas a main», 2027-01-01). Pendiente de Nekiz: verlo en su celular."
   }
  ],
  "portal": {
@@ -17291,6 +17291,10 @@
   {
    "fecha": "2027-01-01",
    "descripcion": "G86: header que se oculta al desplazarse en celular (< 768 px) con barras pegajosas compactas; --header-h lo mantiene header.js en todas las páginas. Rama feat/headers-celular, sin unir a main."
+  },
+  {
+   "fecha": "2027-01-01",
+   "descripcion": "G86 unida a main con autorización de Nekiz («Une Programas a main»)."
   }
  ],
  "comentarios": [
