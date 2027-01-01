@@ -83,7 +83,7 @@ a{color:var(--unam-azul)}
 @media (min-width:768px){.inicio-hero{padding:3.2rem 0 2.6rem}.inicio-hero .fl{display:block}}
 
 /* chips de área: se pegan debajo del header (navbar 56px + filete 3px) */
-.chips{position:sticky;top:calc(var(--nav-h) + 3px);z-index:1020;background:rgba(248,250,252,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--borde)}
+.chips{position:sticky;top:var(--header-h,calc(var(--nav-h) + 3px));z-index:1020;background:rgba(248,250,252,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--borde)}
 .chips__scroller{display:flex;gap:.5rem;overflow-x:auto;padding:.65rem 0;scrollbar-width:thin}
 .chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;border:1px solid var(--borde);background:var(--blanco);
   border-radius:999px;padding:.35rem .9rem;font-size:.85rem;font-weight:600;color:var(--texto);box-shadow:var(--sombra-sm);transition:transform .15s,background .15s}
@@ -263,6 +263,35 @@ blockquote.def{margin:.25rem 0;padding:.5rem .75rem;border-left:3px solid var(--
 .convenciones{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 1.5rem}
 .convenciones .katex-display{margin:.4rem 0}
 .tarjeta,.paso>div{min-width:0}
+/* ===== Celular (< 768 px): header que se oculta al desplazarse (js/views/header.js) =====
+   Al inicio de la página se ve completo; al desplazarse, la barra de título, el menú y las migas se ocultan por completo
+   y las barras pegajosas (secciones, chips, controles de Estadística) suben a top:0 con el texto reducido.
+   Escritorio y tableta (≥ 768 px) sin cambios. */
+@media (max-width:767.98px){
+  #site-header{transition:transform .22s ease,visibility 0s linear 0s}
+  #site-header.oculto{transform:translateY(-100%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s}
+  .sec-nav,.chips,body.est-aula .ctl,.sw-volver{transition:top .22s ease}
+  html.hdr-oculto .sec-nav a{min-height:36px;padding:.3rem .7rem;font-size:.76rem}
+  html.hdr-oculto .sec-nav__btn{min-height:32px;padding:.15rem .7rem;font-size:.76rem;margin-block:.15rem}
+  html.hdr-oculto .chips__scroller{padding:.3rem 0}
+  html.hdr-oculto .chip{min-height:34px;padding:.15rem .7rem;font-size:.76rem}
+  html.hdr-oculto .chip .n{font-size:.68rem}
+  /* Estadística (diseño Aula): grupos, Manual y Animaciones en una sola línea deslizable */
+  html.hdr-oculto body.est-aula .ctl-row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:.4rem;padding:.3rem 0 .1rem}
+  html.hdr-oculto body.est-aula .ctl-row::-webkit-scrollbar{display:none}
+  html.hdr-oculto body.est-aula .ctl-row>*,html.hdr-oculto body.est-aula .ctl-row .flex-wrap{flex-wrap:nowrap!important;flex:0 0 auto}
+  html.hdr-oculto body.est-aula .grp-bar{flex-wrap:nowrap}
+  html.hdr-oculto body.est-aula .grp-bar button{font-size:.74rem;padding:.15rem .65rem;white-space:nowrap}
+  html.hdr-oculto body.est-aula .ctl .btn-sm{font-size:.74rem;padding:.1rem .6rem;white-space:nowrap}
+  html.hdr-oculto body.est-aula .pie-sw{font-size:.74rem;padding:.05rem .6rem .05rem .4rem;white-space:nowrap}
+  html.hdr-oculto body.est-aula .sec-nav a{padding:.3rem .7rem;font-size:.76rem;min-height:0}
+  html.hdr-oculto .sw-volver .contenedor{min-height:40px}
+  html.hdr-oculto .sw-volver__btn{min-height:34px;padding:.15rem .7rem;font-size:.8rem}
+  html.hdr-oculto .sw-volver__tit{font-size:.85rem}
+}
+@media (max-width:767.98px) and (prefers-reduced-motion:reduce){
+  #site-header,#site-header.oculto,.sec-nav,.chips,body.est-aula .ctl,.sw-volver{transition:none}
+}
 @media (max-width:575px){
   .migas ol{flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
   .migas li:last-child{overflow:hidden;text-overflow:ellipsis;min-width:0}

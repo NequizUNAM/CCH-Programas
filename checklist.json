@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2026-12-31",
+ "actualizado": "2027-01-01",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -62,9 +62,9 @@
    }
   },
   "tareas": {
-   "total": 95,
+   "total": 96,
    "en-progreso": 1,
-   "hecho": 83,
+   "hecho": 84,
    "pendiente": 7,
    "revisar": 4
   },
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 165
+  "bitacora": 166
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1406,6 +1406,22 @@
     "README.md"
    ],
    "notas": "Hecho (2026-12-31), versión 1.1.0 (README 11.7). Probado a 1280 y 375 px: 9 cuadros del ejemplo guiado y reproducción completa; funciones propias por fila, por columna, 8 grupos sueltos, todo en 1, todo en 0 y con indiferentes; 0 errores, 0 desbordes, 0 katex-error y verificación completa contra la tabla de verdad. Commit local, sin push."
+  },
+  {
+   "id": "G86",
+   "grupo": "diseno",
+   "titulo": "Headers en celular: la barra de título y menú se oculta al desplazarse; secciones, chips y controles compactos",
+   "estado": "hecho",
+   "fecha": "2027-01-01",
+   "pedido": "Nekiz (2027-01-01): auditar los headers solo para celular como en CCH-Docs; al desplazarse, la barra de título y el menú hamburguesa se ocultan por completo y solo se muestran al inicio de la página; los nombres de sección en tamaño reducido; en escritorio nada cambia.",
+   "archivos": [
+    "js/views/header.js",
+    "js/views/tema-view.js",
+    "js/labs/est/correlacion.js",
+    "css/main.css",
+    "README.md"
+   ],
+   "notas": "Hecho en la rama feat/headers-celular (README §6, versión 1.0.0). Probado con jsdom a 390 y 1280 px en las 292 páginas (estado del header y --header-h al inicio y desplazado, menú abierto, giro a escritorio); sin navegador real en la nube. Pendiente de Nekiz: verlo en su celular y autorizar unir a main."
   }
  ],
  "portal": {
@@ -17271,6 +17287,10 @@
   {
    "fecha": "2026-12-31",
    "descripcion": "G85 hecha: laboratorio de Karnaugh de Cib I 2.11 igual al de CCH-Docs, con mapa y fórmula sincronizados (README 11.7, versión 1.1.0). Commit local, sin push."
+  },
+  {
+   "fecha": "2027-01-01",
+   "descripcion": "G86: header que se oculta al desplazarse en celular (< 768 px) con barras pegajosas compactas; --header-h lo mantiene header.js en todas las páginas. Rama feat/headers-celular, sin unir a main."
   }
  ],
  "comentarios": [

@@ -41,11 +41,43 @@
     return out;
   }
 
+  /* Celular (< 768 px): al desplazarse, la barra de título y menú (con las migas) se oculta por completo;
+     solo se ve al inicio de la página. --header-h vale 0 mientras está oculta, así las barras pegajosas
+     (secciones, chips, controles) suben hasta arriba. En escritorio no cambia nada. */
+  var mq = window.matchMedia ? window.matchMedia('(max-width: 767.98px)') : null, oculto = false, menuAbierto = false, pend = false;
+  function hostH() { return document.getElementById('site-header'); }
+  function medir() {
+    var h = hostH(); if (!h) return;
+    document.documentElement.style.setProperty('--header-h', (oculto ? 0 : h.offsetHeight) + 'px');
+  }
+  function conFoco(h) { try { return !!h.querySelector(':focus-visible'); } catch (e) { return false; } }
+  function aplicar() {
+    pend = false;
+    var h = hostH(); if (!h) return;
+    var y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    var debe = !!(mq && mq.matches) && !menuAbierto && !conFoco(h) && y > 8;
+    if (debe !== oculto) {
+      oculto = debe;
+      h.classList.toggle('oculto', debe);
+      document.documentElement.classList.toggle('hdr-oculto', debe);
+    }
+    medir();
+  }
+  function pedir() { if (!pend) { pend = true; (window.requestAnimationFrame || setTimeout)(aplicar); } }
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  if (mq) { if (mq.addEventListener) mq.addEventListener('change', pedir); else if (mq.addListener) mq.addListener(pedir); }
+  document.addEventListener('show.bs.collapse', function (e) { if (e.target && e.target.id === 'menu-principal') { menuAbierto = true; pedir(); } });
+  document.addEventListener('hidden.bs.collapse', function (e) { if (e.target && e.target.id === 'menu-principal') { menuAbierto = false; pedir(); } });
+  document.addEventListener('focusin', function (e) { var h = hostH(); if (h && h.contains(e.target)) pedir(); });
+  var ro = null;
+
   var ultimo = null;
   /* al desbloquear desde el índice se vuelve a pintar el menú con las asignaturas */
   document.addEventListener('acceso:abierto', function () { if (ultimo) VistaHeader.render(ultimo[0], ultimo[1]); });
 
   window.VistaHeader = {
+    medir: medir,
     render: function (cat, ctx) {
       ultimo = [cat, ctx];
       var base = Modelo.base(), ub = ctx.ubicacion, migas = null, activa = ub.asignatura && ub.asignatura.codigo;
@@ -66,6 +98,9 @@
       host.className = 'site-header';
       var bloqueado = !APP.abierto();
       host.innerHTML = T.render({ base: base, marca: APP.marca, grupos: bloqueado ? [] : grupos(cat, base, activa), migas: migas, bloqueado: bloqueado, candado: !!APP.accesoMd5 });
+      if (oculto) host.classList.add('oculto');
+      if (!ro && window.ResizeObserver) { ro = new ResizeObserver(medir); ro.observe(host); }
+      aplicar();
       var bq = host.querySelector('[data-accion="bloquear"]');
       if (bq) bq.addEventListener('click', function () { APP.cerrar(); location.href = base + 'index.html'; });
     }

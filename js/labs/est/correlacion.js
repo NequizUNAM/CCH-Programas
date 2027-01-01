@@ -618,7 +618,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
             offset = Math.round(fixed.getBoundingClientRect().height);
           }
         }
-        nav.style.top = offset + 'px';
+        nav.style.top = 'var(--header-h, ' + offset + 'px)';   /* 0 cuando en celular el header se oculta al desplazarse */
         document.documentElement.style.setProperty('--sec-nav-h', nav.offsetHeight + 'px');
       }
       computeTop();
@@ -629,7 +629,7 @@ window.AulaDatos||(window.AulaDatos={link(){},controls(){},dirty(){}});
         if (ticking) return;
         ticking = true;
         requestAnimationFrame(() => {
-          const topOffset = parseFloat(nav.style.top) || 0;
+          const topOffset = parseFloat(getComputedStyle(nav).top) || 0;
           nav.classList.toggle('is-stuck', nav.getBoundingClientRect().top <= topOffset + 1);
           ticking = false;
         });

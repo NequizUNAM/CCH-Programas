@@ -62,11 +62,9 @@
         b.innerHTML = [30, 48, 70, 92, 100, 80, 58, 38, 22].map(function (h, i) { return '<span style="--h:' + h + '%;--i:' + i + '"></span>'; }).join('');
         hero.insertBefore(b, hero.firstChild);
       }
-      /* La barra de secciones se pega justo debajo del header (cuya altura cambia con las migas). */
-      var header = document.getElementById('site-header');
-      function alto() { if (header) document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px'); }
-      alto(); window.addEventListener('resize', alto);
-      if (window.ResizeObserver && header) new ResizeObserver(alto).observe(header);
+      /* La barra de secciones se pega justo debajo del header: --header-h lo mantiene js/views/header.js
+         (altura con migas; 0 cuando en celular la barra se oculta al desplazarse). */
+      if (window.VistaHeader && VistaHeader.medir) VistaHeader.medir();
 
       var nav = document.getElementById('sec-nav'), secs = [].slice.call(document.querySelectorAll('section[data-nav][id]'));
       if (nav && secs.length) {
