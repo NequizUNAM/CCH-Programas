@@ -1,0 +1,49 @@
+/* G90: Formulario Integral CCH (anexos/formulario-integral.html). Reutiliza css/formulario.css (acordeones .fml-u,
+   tarjetas .fml-c y recuadros de color .c1–.c6) y agrega: barra pegajosa con buscador y chips por materia, y un
+   encabezado por materia con el color de su área. Fondo blanco. */
+[data-area="FIS"]{--gc:#0369A1;--gp:#E6F2FA;--gb:#7DB9DE}
+[data-area="QUI"]{--gc:#4D7C0F;--gp:#F1F7E6;--gb:#B5D28A}
+.fmi{max-width:1200px;margin-inline:auto;padding:1.5rem 1rem 3rem}
+.fmi h1{margin:0 0 .35rem;font-weight:800;font-size:clamp(1.5rem,4.2vw,2.3rem);text-align:center}
+.fmi-sub{margin:0 0 1rem;text-align:center;color:var(--texto-suave);font-size:1.02rem}
+.fmi-barra{position:sticky;top:var(--header-h,var(--nav-h));z-index:1010;margin:0 -1rem .5rem;padding:.6rem 1rem .5rem;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--borde)}
+.fmi-buscar{display:flex;flex-wrap:wrap;gap:.6rem}
+.fmi-buscar input{flex:1 1 160px;min-width:0;min-height:46px;padding:.5rem .9rem;font:inherit;color:var(--texto);background:#fff;border:1.5px solid #8292A8;border-radius:.6rem}
+.fmi-buscar input::placeholder{color:#5B6B80;opacity:1}
+.fmi-buscar button{min-height:46px;padding:.5rem 1.1rem;font:inherit;font-weight:700;color:#fff;background:var(--unam-azul);border:0;border-radius:.6rem;flex:0 0 auto}
+.fmi-buscar button:hover{background:#0B3B8C}
+.fmi-buscar button:disabled{opacity:.5}
+.fmi-chips{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .45rem;margin-top:.55rem}
+.fmi-chips__a{flex:0 0 auto;margin-left:.35rem;font-size:.72rem;font-weight:800;letter-spacing:.03em;text-transform:uppercase;color:var(--gc)}
+.fmi-chip{flex:0 0 auto;display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding:.2rem .75rem;font:inherit;font-size:.9rem;font-weight:600;
+  color:var(--gc,var(--unam-azul));background:#fff;border:1.5px solid var(--gb,var(--borde));border-radius:999px;cursor:pointer}
+.fmi-chip .n{font-size:.75rem;font-weight:700;padding:.05rem .4rem;border-radius:999px;background:var(--gp,var(--pastel-azul));color:inherit}
+.fmi-chip:hover{background:var(--gp,var(--pastel-azul))}
+.fmi-chip.on{color:#fff;background:var(--gc,var(--unam-azul));border-color:var(--gc,var(--unam-azul))}
+.fmi-chip.on .n{background:rgba(255,255,255,.25)}
+.fmi-chip[data-vacio]{opacity:.45}
+.fmi-m{margin:1.4rem 0 0;scroll-margin-top:calc(var(--header-h,var(--nav-h)) + 9rem)}
+.fmi-m[hidden]{display:none}
+.fmi-m__h{display:flex;align-items:center;gap:.8rem;margin-bottom:.7rem;padding:.7rem .9rem;background:var(--gp);border:1.5px solid var(--gb);border-left:6px solid var(--gc);border-radius:.8rem}
+.fmi-m__ico{flex:none;display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:.6rem;background:var(--gc);color:#fff;font-size:1.25rem}
+.fmi-m__t{flex:1 1 auto;min-width:0}
+.fmi-m__t h2{margin:0;font-size:clamp(1.15rem,3vw,1.45rem);font-weight:800;color:var(--gc)}
+.fmi-m__c{font-size:.9rem;color:#3A4659}
+.fmi-m__ir{flex:none;display:inline-flex;align-items:center;gap:.25rem;min-height:44px;padding:.3rem .8rem;font-size:.88rem;font-weight:700;color:var(--gc);text-decoration:none;background:#fff;border:1.5px solid var(--gb);border-radius:.6rem}
+.fmi-m__ir:hover{background:var(--gp)}
+/* las tarjetas del integral usan h3 (el h2 es la materia) */
+.fmi .fml-c h3{margin:0 0 .3rem;font-size:1rem;font-weight:700;line-height:1.3;color:var(--cd)}
+.fmi .fml-f>.fml-t+.fml-t,.fmi .fml-f>div+.fml-t{margin-top:-.15rem}
+.fmi .fml-f>div:empty{min-height:1.6em;min-width:6em}
+@media (max-width:767.98px){
+  .fmi-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:.2rem;margin-inline:-1rem;padding-inline:1rem}
+  html.hdr-oculto .fmi-chip{min-height:34px;font-size:.8rem;padding:.1rem .6rem}
+  html.hdr-oculto .fmi-buscar input,html.hdr-oculto .fmi-buscar button{min-height:40px}
+}
+@media (max-width:575.98px){
+  .fmi-buscar button{padding-inline:.8rem}
+  .fmi-m__h{flex-wrap:wrap}
+  .fmi-m__ir{flex-basis:100%;justify-content:center}
+}
+@media print{.fmi-barra{position:static;border:0}.fmi-chips,.fmi-buscar button,.fmi-m__ir{display:none}}

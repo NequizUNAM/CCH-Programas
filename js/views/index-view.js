@@ -80,6 +80,20 @@
         '<div><h2>' + esc(ar.nombre) + '</h2><p>' + ms.length + (ms.length === 1 ? ' asignatura' : ' asignaturas') + ' · ' + nu + ' unidades</p></div></div>' +
         '<div class="materias">' + T_MATERIA.render(ms) + '</div>';
     });
+    /* G90: anexo general con las fórmulas de todas las materias; se ve con «Todo» o si la búsqueda lo nombra.
+       Usa las clases de la tarjeta de asignatura (sin CSS nuevo) con los colores del sitio: azul UNAM y oro. */
+    var qi = norm(estado.q.trim());
+    if (estado.area === 'todo' && (!qi || 'formulario integral formulas conceptos todas las materias fisica quimica'.indexOf(qi) >= 0)) {
+      var hi = Modelo.base() + 'anexos/formulario-integral.html';
+      html += '<div class="sec-h" style="--gc:var(--unam-azul)"><span class="sec-h__badge" aria-hidden="true"><i class="bi bi-journal-text"></i></span>' +
+        '<div><h2>Anexo general</h2><p>Para todas las materias</p></div></div>' +
+        '<div class="materias"><section class="materia rv" style="--gc:var(--oro);--gp:var(--pastel-crema)" aria-labelledby="h-integral"><div class="materia__head">' +
+        '<span class="materia__ico" aria-hidden="true" style="color:var(--unam-azul)"><i class="bi bi-journal-text"></i></span>' +
+        '<div class="materia__tit"><h3 id="h-integral"><a href="' + hi + '">Formulario Integral CCH</a></h3>' +
+        '<span class="materia__meta">Fórmulas y conceptos de todas las materias, más Física y Química, con buscador por materia</span></div>' +
+        '<a class="materia__ir" style="color:var(--unam-azul)" href="' + hi + '" aria-label="Abrir el Formulario Integral CCH"><span>Abrir</span><i class="bi bi-chevron-right" aria-hidden="true"></i></a>' +
+        '</div></section></div>';
+    }
     if (!html) html = '<div class="vacio rv"><i class="bi bi-search" aria-hidden="true"></i><h2>Sin resultados</h2><p>No hay asignaturas, unidades ni temáticas que coincidan con «' + esc(estado.q) + '».</p></div>';
     host.innerHTML = html;
   }

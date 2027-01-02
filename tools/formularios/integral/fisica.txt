@@ -1,0 +1,134 @@
+## Cinemática: movimiento rectilíneo
+Rapidez media :: v=\dfrac{d}{t} :: distancia tiempo recorrida
+Velocidad media :: \vec v=\dfrac{\Delta\vec x}{\Delta t}=\dfrac{\vec x_f-\vec x_i}{t_f-t_i} :: desplazamiento
+Ecuación itinerario (MRU) :: x_f=x_i+v\,t :: movimiento rectilíneo uniforme posición
+Aceleración media :: \vec a=\dfrac{\Delta\vec v}{\Delta t}=\dfrac{\vec v_f-\vec v_i}{\Delta t} :: variación de velocidad
+Velocidad en el MRUA :: v_f=v_i+a\,t :: movimiento rectilíneo uniformemente acelerado
+Posición en el MRUA :: x_f=x_i+v_i\,t+\dfrac{1}{2}a\,t^2 :: desplazamiento movimiento uniformemente acelerado
+Velocidad sin el tiempo (MRUA) :: v_f^{2}=v_i^{2}+2\,a\,d :: independiente del tiempo
+Desplazamiento con la velocidad promedio (MRUA) :: d=\dfrac{v_i+v_f}{2}\,t
+Tiempo máximo de frenado :: t_{\text{máx}}=\left|\dfrac{v_i}{a}\right| :: detenerse
+Distancia máxima de frenado :: d_{\text{máx}}=\left|\dfrac{v_i^{2}}{2a}\right| :: detenerse
+Aceleración de la gravedad :: g\approx9.8\ \dfrac{\text{m}}{\text{s}^2} :: constante
+Caída libre :: d=\dfrac{1}{2}g\,t^2 ;; v_f=g\,t ;; v_f^{2}=2\,g\,d
+Lanzamiento vertical hacia abajo :: d=v_i\,t+\dfrac{1}{2}g\,t^2 ;; v_f=v_i+g\,t ;; v_f^{2}=v_i^{2}+2\,g\,d
+Lanzamiento vertical hacia arriba :: h=v_i\,t-\dfrac{1}{2}g\,t^2 ;; v_f=v_i-g\,t ;; v_f^{2}=v_i^{2}-2\,g\,h :: tiro vertical
+Tiempo de subida :: t_s=\dfrac{v_i}{g} :: tiro vertical
+Tiempo de vuelo vertical :: t_v=2\,t_s=\dfrac{2\,v_i}{g} :: tiro vertical
+Altura máxima vertical :: h_{\text{máx}}=\dfrac{v_i^{2}}{2g} :: tiro vertical
+## Tiro parabólico y movimiento circular
+Componentes de la velocidad inicial :: v_{0x}=v_0\cos\alpha ;; v_{0y}=v_0\operatorname{sen}\alpha :: tiro parabólico proyectil
+Posición en el tiro parabólico :: x=v_0\cos\alpha\;t ;; y=v_0\operatorname{sen}\alpha\;t-\dfrac{1}{2}g\,t^2 :: proyectil
+Tiempo de vuelo parabólico :: t_v=\dfrac{2\,v_0\operatorname{sen}\alpha}{g} :: proyectil
+Altura máxima parabólica :: H_{\text{máx}}=\dfrac{v_0^{2}\operatorname{sen}^2\alpha}{2g} :: proyectil
+Alcance horizontal :: D=\dfrac{v_0^{2}\operatorname{sen}2\alpha}{g} :: proyectil
+Periodo y frecuencia :: T=\dfrac{1}{f}\qquad f=\dfrac{1}{T} :: hertz vuelta
+Desplazamiento angular :: \theta=\omega\,t :: ángulo barrido
+Rapidez angular :: \omega=\dfrac{\theta}{t}=\dfrac{2\pi}{T}=2\pi f :: velocidad angular
+Rapidez tangencial :: v=\omega\,R=\dfrac{2\pi R}{T}=2\pi R\,f :: velocidad lineal
+Longitud de arco :: s=\theta\,R=v\,t :: desplazamiento lineal radianes
+Aceleración centrípeta :: a_c=\dfrac{v^{2}}{R}=\omega^{2}R :: movimiento circular uniforme
+Fuerza centrípeta :: F_c=m\,a_c=m\,\dfrac{v^{2}}{R}=m\,\omega^{2}R
+Transmisión de movimiento :: v_A=v_B ;; \omega_A\,R_A=\omega_B\,R_B :: poleas engranes
+## Dinámica
+Segunda ley de Newton :: \vec F_{\text{neta}}=m\,\vec a :: fuerza newton
+Peso :: \vec W=m\,\vec g
+Componentes del peso en un plano inclinado :: W_x=m\,g\operatorname{sen}\theta ;; W_y=m\,g\cos\theta :: normal
+Ley de gravitación universal :: F_g=G\,\dfrac{m_1\,m_2}{r^{2}} :: Newton
+Constante de gravitación universal :: G=6.67\times10^{-11}\ \dfrac{\text{N}\cdot\text{m}^2}{\text{kg}^2}
+Fuerza de rozamiento :: f_r=\mu\,N :: roce fricción normal coeficiente
+Ley de Hooke :: F_e=-k\,\Delta x :: fuerza elástica resorte deformación
+Cantidad de movimiento :: \vec p=m\,\vec v :: momentum lineal
+Impulso :: \vec I=\vec F\,\Delta t=\Delta\vec p :: momentum
+Conservación de la cantidad de movimiento :: \sum\vec p_{\text{antes}}=\sum\vec p_{\text{después}} ;; m_1v_1+m_2v_2=m_1v_1'+m_2v_2' :: choque colisión momentum
+## Trabajo, energía y potencia
+Trabajo mecánico :: W=F\,d\cos\alpha :: joule
+Potencia mecánica :: P=\dfrac{W}{t}=F\,v :: watt
+Energía cinética :: E_c=\dfrac{1}{2}m\,v^{2}
+Energía potencial gravitatoria :: E_p=m\,g\,h
+Energía potencial elástica :: E_e=\dfrac{1}{2}k\,x^{2} :: resorte
+Energía mecánica :: E_M=E_c+E_p+E_e
+Conservación de la energía mecánica :: E_{M,\text{inicial}}=E_{M,\text{final}}
+Teorema del trabajo y la energía :: W_{\text{neto}}=\Delta E_c=E_{c,f}-E_{c,i}
+Trabajo de la fuerza de rozamiento :: W_{f_r}=\Delta E_M=E_{M,\text{final}}-E_{M,\text{inicial}} :: roce fricción
+Eficiencia :: \eta=\dfrac{P_u}{P_E}\times100\,\% ;; P_E=P_u+P_p :: rendimiento potencia útil entregada perdida
+## Rotación, equilibrio y universo
+Torque (momento de una fuerza) :: \tau=F\,d\operatorname{sen}\alpha=F_\perp\,b :: brazo
+Equilibrio de un cuerpo :: \sum\vec F=0\qquad\sum\tau=0 :: estática
+Momento angular :: \vec L=I\,\vec\omega :: momentum angular inercia
+Conservación del momento angular :: I_i\,\omega_i=I_f\,\omega_f
+Tercera ley de Kepler :: \dfrac{T^{2}}{R^{3}}=k\quad(\text{constante}) :: periodos planetas
+Rapidez orbital :: v=\sqrt{\dfrac{G\,M}{r}} :: satélite órbita circular
+## Fluidos
+Densidad :: \rho=\dfrac{m}{V} :: densidad absoluta masa volumen
+Densidad relativa :: \rho_r=\dfrac{\rho_{\text{sustancia}}}{\rho_{\text{patrón}}} :: agua
+Peso específico :: \gamma=\dfrac{W}{V}=\rho\,g
+Presión :: P=\dfrac{F}{A} :: pascal
+Presión hidrostática :: P_h=\rho\,g\,h :: fluido en reposo profundidad
+Presión absoluta :: P_{\text{abs}}=P_0+\rho\,g\,h :: atmosférica bajo el nivel del mar
+Presión a cierta altitud (aproximación) :: P\approx P_0-\rho_{\text{aire}}\,g\,h :: sobre el nivel del mar atmosférica
+Vasos comunicantes :: \rho_1\,g\,h_1=\rho_2\,g\,h_2
+Principio de Pascal :: \dfrac{F_1}{A_1}=\dfrac{F_2}{A_2} :: prensa hidráulica
+Empuje (principio de Arquímedes) :: E=\rho_{\text{fluido}}\,g\,V_{\text{sumergido}} :: volumen desplazado
+Peso aparente :: W_{\text{ap}}=W-E :: real
+Flotación :: \rho_{\text{fluido}}>\rho_{\text{cuerpo}}\Rightarrow\text{flota: }E=W ;; \rho_{\text{fluido}}=\rho_{\text{cuerpo}}\Rightarrow\text{equilibrio sumergido} ;; \rho_{\text{fluido}}<\rho_{\text{cuerpo}}\Rightarrow\text{se hunde: }E<W :: emerge
+Caudal :: Q=\dfrac{V}{t}=A\,v :: gasto
+Ecuación de continuidad :: A_1\,v_1=A_2\,v_2 :: conservación del caudal
+Teorema de Bernoulli :: P_1+\dfrac{1}{2}\rho v_1^{2}+\rho g h_1=P_2+\dfrac{1}{2}\rho v_2^{2}+\rho g h_2
+Teorema de Torricelli :: v=\sqrt{2\,g\,h} :: orificio
+Tubo de Venturi :: v_2^{2}-v_1^{2}=2\,g\,\Delta h
+## Calor y temperatura
+Conversión de escalas de temperatura :: \dfrac{C}{5}=\dfrac{F-32}{9}=\dfrac{K-273.15}{5}=\dfrac{R-491.67}{9} :: Celsius Fahrenheit Kelvin Rankine
+Celsius y Fahrenheit :: T_C=\dfrac{5}{9}\,(T_F-32) ;; T_F=\dfrac{9}{5}\,T_C+32
+Celsius y Kelvin :: T_K=T_C+273.15
+Dilatación lineal :: \Delta L=L_0\,\alpha\,\Delta T ;; L_f=L_0\,(1+\alpha\,\Delta T)
+Dilatación superficial :: S_f=S_0\,(1+\beta\,\Delta T),\quad\beta=2\alpha
+Dilatación volumétrica :: V_f=V_0\,(1+\gamma\,\Delta T),\quad\gamma=3\alpha
+Capacidad calorífica :: C=\dfrac{Q}{\Delta T}
+Calor específico :: c=\dfrac{C}{m}=\dfrac{Q}{m\,\Delta T}
+Calor sensible :: Q=m\,c\,\Delta T
+Calor latente :: L=\dfrac{Q}{m} ;; Q=\pm\,m\,L :: cambio de estado fusión vaporización
+Principio calorimétrico :: Q_{\text{cedido}}+Q_{\text{absorbido}}=0 :: mezclas equilibrio
+Temperatura de equilibrio :: T_e=\dfrac{m_1c_1T_1+m_2c_2T_2+\cdots}{m_1c_1+m_2c_2+\cdots} :: mezclas
+Equivalente mecánico del calor :: 1\ \text{cal}=4.186\ \text{J} ;; 1\ \text{J}\approx0.24\ \text{cal} :: caloría joule
+Primera ley de la termodinámica :: \Delta U=Q-W :: energía interna
+## Ondas y óptica
+Longitud de onda :: \lambda=\dfrac{\text{longitud del tren de ondas}}{\text{número de ondas}}
+Periodo de una onda :: T=\dfrac{t}{\text{número de ondas}}
+Frecuencia de una onda :: f=\dfrac{\text{número de ondas}}{t} ;; 1\ \text{Hz}=\dfrac{1}{\text{s}} :: hertz
+Rapidez de propagación :: v=\lambda\,f=\dfrac{\lambda}{T}
+Ondas estacionarias en una cuerda :: f_n=\dfrac{n}{2L}\sqrt{\dfrac{T}{\mu}},\quad\mu=\dfrac{m}{L} :: tensión armónicos
+Efecto Doppler :: f=f_0\left(\dfrac{v\pm v_R}{v\mp v_F}\right) :: receptor fuente sonido acercamiento alejamiento
+Velocidad de la luz :: c=3\times10^{8}\ \dfrac{\text{m}}{\text{s}}
+Índice de refracción :: n=\dfrac{c}{v}
+Ley de Snell :: n_1\operatorname{sen}\theta_1=n_2\operatorname{sen}\theta_2 :: refracción
+Lentes y espejos :: \dfrac{1}{f}=\dfrac{1}{d_o}+\dfrac{1}{d_i} ;; A=-\dfrac{d_i}{d_o} :: distancia focal aumento imagen objeto
+Energía de un fotón :: E=h\,f,\quad h=6.63\times10^{-34}\ \text{J}\cdot\text{s} :: Planck
+## Electricidad
+Ley de Coulomb :: F_e=k\,\dfrac{q_1\,q_2}{r^{2}} :: fuerza eléctrica electrostática
+Constante de Coulomb :: k=9\times10^{9}\ \dfrac{\text{N}\cdot\text{m}^2}{\text{C}^2} :: constante eléctrica
+Conservación de la carga :: q_A+q_B=q_A'+q_B'
+Campo eléctrico :: E=\dfrac{F}{q}=k\,\dfrac{Q}{d^{2}} :: intensidad
+Potencial eléctrico :: V=\dfrac{W}{q}=k\,\dfrac{Q}{d} :: voltaje
+Intensidad de corriente :: I=\dfrac{q}{t} :: ampere
+Ley de Ohm :: V=I\,R :: voltaje resistencia
+Resistencia de un conductor :: R=\rho\,\dfrac{L}{A} :: resistividad
+Resistencia y temperatura :: R_f=R_0\,(1+\alpha\,\Delta T) :: coeficiente térmico
+Resistencias en serie :: R_T=R_1+R_2+R_3 ;; I_T=I_1=I_2=I_3 ;; V_T=V_1+V_2+V_3 :: circuito
+Resistencias en paralelo :: \dfrac{1}{R_T}=\dfrac{1}{R_1}+\dfrac{1}{R_2}+\dfrac{1}{R_3} ;; V_T=V_1=V_2=V_3 ;; I_T=I_1+I_2+I_3 :: circuito
+Potencia eléctrica :: P=V\,I=I^{2}R=\dfrac{V^{2}}{R} :: watt Joule
+Energía eléctrica consumida :: E=P\,t :: kilowatt hora
+Efecto Joule :: Q=I^{2}R\,t ;; Q\,[\text{cal}]\approx0.24\,I^{2}R\,t :: calor eléctrico
+## Magnetismo
+Campo de un conductor recto :: B=\dfrac{\mu_0\,I}{2\pi r} :: Oersted inducción magnética
+Campo en el centro de una espira :: B=\dfrac{\mu_0\,I}{2R} :: conductor circular
+Campo de un solenoide :: B=\dfrac{\mu_0\,N\,I}{L} :: bobina espiras
+Permeabilidad magnética del vacío :: \mu_0=4\pi\times10^{-7}\ \dfrac{\text{T}\cdot\text{m}}{\text{A}}
+Fuerza magnética sobre una carga :: \vec F_m=q\,\vec v\times\vec B ;; F_m=q\,v\,B\operatorname{sen}\alpha :: Lorentz
+Radio de la trayectoria de una carga :: r=\dfrac{m\,v}{q\,B}
+Fuerza magnética sobre un conductor :: F=B\,I\,L\operatorname{sen}\alpha
+Fuerza entre conductores paralelos :: F=I_2\,L\,B_1=\dfrac{\mu_0\,I_1\,I_2\,L}{2\pi d}
+Flujo magnético :: \Phi=B\,A\cos\alpha :: weber
+Ley de Faraday y Lenz :: \varepsilon=-N\,\dfrac{\Delta\Phi}{\Delta t} :: fuerza electromotriz inducida
+Fuerza electromotriz en un conductor móvil :: \varepsilon=B\,v\,L\operatorname{sen}\alpha :: inducida
+Transformador :: \dfrac{V_p}{V_s}=\dfrac{N_p}{N_s} :: primario secundario espiras
