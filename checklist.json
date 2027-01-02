@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 174
+  "bitacora": 175
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1494,7 +1494,7 @@
     "materias/cib1/u2-11-mapas-de-karnaugh.html",
     "README.md"
    ],
-   "notas": "Hecho en la rama feat/karnaugh-guardado-dia (README 11.7, versión 1.4.0). Probado con jsdom: guardado al escribir, registro por día sin repetir, recarga tras volver a abrir la página, otro día, borrar día y mapa de la actividad; 1366 y 390 px sin errores. La auditoría de celular se hizo revisando los anchos en el CSS (tabla compacta cabe en 360 px, controles en rejilla); no hay navegador real en la nube, falta verlo en su celular. Pendiente de Nekiz: verlo y autorizar la unión a main."
+   "notas": "Hecho en la rama feat/karnaugh-guardado-dia (README 11.7, versión 1.4.0). Probado con jsdom: guardado al escribir, registro por día sin repetir, recarga tras volver a abrir la página, otro día, borrar día y mapa de la actividad; 1366 y 390 px sin errores. La auditoría de celular se hizo revisando los anchos en el CSS (tabla compacta cabe en 360 px, controles en rejilla); no hay navegador real en la nube, falta verlo en su celular. Unido a main con autorización de Nekiz («Sí, únela a main», 2027-01-01). Pendiente de Nekiz: verlo en su celular."
   }
  ],
  "portal": {
@@ -17411,6 +17411,10 @@
   {
    "fecha": "2027-01-01",
    "descripcion": "G89 en la rama feat/karnaugh-guardado-dia (sin unir a main)."
+  },
+  {
+   "fecha": "2027-01-01",
+   "descripcion": "G89 unida a main con autorización de Nekiz («Sí, únela a main»)."
   }
  ],
  "comentarios": [
