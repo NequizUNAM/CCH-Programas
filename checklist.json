@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 168
+  "bitacora": 169
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1436,7 +1436,7 @@
     "materias/cib1/u2-11-mapas-de-karnaugh.html",
     "README.md"
    ],
-   "notas": "Hecho en la rama feat/karnaugh-tabla-verdad-pc (README 11.7, versión 1.2.0). Probado con jsdom a 1366 y 390 px con los cuatro ejemplos (4 variables, 3 variables, con indiferentes, BCD): 0 errores nuevos; a 390 px la figura es idéntica a la de main. Sin navegador real en la nube: falta verlo en computadora. Carga: sin archivos ni peticiones nuevas; +3.7 KB comprimidos en archivos que ya cargaba la página; solo retrasos de CSS. «Reproducir» espera lo que tarda en armarse la tabla (9.6 s con 16 filas). Pendiente de Nekiz: verlo y autorizar la unión a main. Encontrado: en celular la fórmula del resumen (F = Σm(...) = B̄D̄ + BD) no cabe a lo ancho y queda cortada con desplazamiento lateral; no se cambió porque no se pidió."
+   "notas": "Hecho en la rama feat/karnaugh-tabla-verdad-pc (README 11.7, versión 1.2.0). Probado con jsdom a 1366 y 390 px con los cuatro ejemplos (4 variables, 3 variables, con indiferentes, BCD): 0 errores nuevos; a 390 px la figura es idéntica a la de main. Sin navegador real en la nube: falta verlo en computadora. Carga: sin archivos ni peticiones nuevas; +3.7 KB comprimidos en archivos que ya cargaba la página; solo retrasos de CSS. «Reproducir» espera lo que tarda en armarse la tabla (9.6 s con 16 filas). Unido a main con autorización de Nekiz («Sí, únela a main», 2027-01-01). Pendiente de Nekiz: verlo en su computadora. Encontrado: en celular la fórmula del resumen (F = Σm(...) = B̄D̄ + BD) no cabe a lo ancho y queda cortada con desplazamiento lateral; no se cambió porque no se pidió."
   }
  ],
  "portal": {
@@ -17319,6 +17319,10 @@
   {
    "fecha": "2027-01-01",
    "descripcion": "G87 en la rama feat/karnaugh-tabla-verdad-pc (sin unir a main)."
+  },
+  {
+   "fecha": "2027-01-01",
+   "descripcion": "G87 unida a main con autorización de Nekiz («Sí, únela a main»)."
   }
  ],
  "comentarios": [
