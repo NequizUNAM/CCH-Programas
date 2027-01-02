@@ -2,7 +2,7 @@
  "titulo": "Checklist único · CCH-Programas",
  "proyecto": "Pagina Web CCH (0056 · plataforma-git-programa-2024)",
  "version": 2,
- "actualizado": "2027-01-01",
+ "actualizado": "2027-01-02",
  "como_usar": [
   "Es el único checklist del repositorio: reúne construcción de páginas, tareas generales y de diseño, verificaciones, infografías y bitácora. Reemplaza a CHECKLIST.md, checklist-aplicar.json, infografias/CHECKLIST.md e infografias/checklist.json.",
   "Cada cambio se anota en el mismo momento: en «cambios» de su página o, si es general, en «bitacora», con fecha.",
@@ -62,9 +62,9 @@
    }
   },
   "tareas": {
-   "total": 98,
+   "total": 99,
    "en-progreso": 1,
-   "hecho": 86,
+   "hecho": 87,
    "pendiente": 7,
    "revisar": 4
   },
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 170
+  "bitacora": 173
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1439,6 +1439,32 @@
    "notas": "Hecho en la rama feat/karnaugh-tabla-verdad-pc (README 11.7, versión 1.2.0). Probado con jsdom a 1366 y 390 px con los cuatro ejemplos (4 variables, 3 variables, con indiferentes, BCD): 0 errores nuevos; a 390 px la figura es idéntica a la de main. Sin navegador real en la nube: falta verlo en computadora. Carga: sin archivos ni peticiones nuevas; +3.7 KB comprimidos en archivos que ya cargaba la página; solo retrasos de CSS. «Reproducir» espera lo que tarda en armarse la tabla (9.6 s con 16 filas). Unido a main con autorización de Nekiz («Sí, únela a main», 2027-01-01). Pendiente de Nekiz: verlo en su computadora. Encontrado: en celular la fórmula del resumen (F = Σm(...) = B̄D̄ + BD) no cabe a lo ancho y queda cortada con desplazamiento lateral; no se cambió porque no se pidió."
   },
   {
+   "id": "G90",
+   "grupo": "construccion",
+   "titulo": "Formulario Integral CCH: anexo general con el formulario de todas las materias, seccionado y con buscador por materia",
+   "estado": "hecho",
+   "fecha": "2027-01-02",
+   "pedido": "Nekiz (2027-01-02): «crea un nuevo anexo, dame un nombre, será un formulario completo de todas las materias, organizado, secciónalo para poder buscar por materia, mantén la estructura de colores; te paso algunas imágenes de más fórmulas, realizado lo más completo posible».",
+   "archivos": [
+    "anexos/formulario-integral.html",
+    "tools/formulario_integral.php",
+    "tools/formularios/integral/fisica.txt",
+    "tools/formularios/integral/quimica.txt",
+    "css/formulario-integral.css",
+    "js/views/formulario-integral.js",
+    "js/views/index-view.js",
+    "index.html",
+    "tools/huellas.php",
+    "tools/meta_paginas.php",
+    "README.md"
+   ],
+   "notas": "Hecho en la rama feat/formulario-integral (README §6, versión 1.0.0). 14 materias: 12 asignaturas (fuentes G39) + Física (124 fórmulas en 10 bloques) + Química (38 en 5 bloques); 922 fórmulas y 567 conceptos. Correcciones a las imágenes: peso específico γ = W/V = ρg (decía presión/volumen); flotación con ρ fluido > ρ cuerpo, con = es equilibrio sumergido (decía ≥); fuerza magnética q v⃗ × B⃗ (decía q v⃗ * B⃗); fem inducida con signo menos y N espiras, Δt en lugar de ΔT; eficiencia con η (usaba ξ, la misma letra de la fem); dilatación volumétrica con V (los rótulos decían S de superficie); aceleración centrípeta con ω (usaba W, la letra del peso); impulso con Δt; Kelvin con 273.15 y Rankine con 491.67; ondas estacionarias con μ = m/L; presión «sobre el nivel del mar» rotulada como aproximación con la densidad del aire; energía mecánica incluye la elástica; Química: anhídridos con prefijo y sufijo (decía preposición), hidrácidos sin nomenclatura Stock (el hidrógeno tiene una sola valencia), hidróxidos y oxisales con los pasos y ejemplos correctos. Probado con jsdom: 831 fórmulas KaTeX sin errores, 0 pintadas al arrancar, chips, búsqueda, enlaces #materia y #unidad, abrir todo, impresión y la tarjeta del inicio con el candado abierto; 0 errores JS. Sin navegador real en la nube: falta verlo a 390 y 1280 px. Carga: la página pesa 66.6 KB comprimida y no trae three.js. Unido a main con autorización de Nekiz («Sí, únelo a main», 2027-01-02), con el nombre «Formulario Integral CCH».",
+   "pendiente": [
+    "Nekiz: verla en celular y computadora",
+    "Nekiz: decidir si va también en el menú «Asignaturas» del header y como liga en cada formulario de materia (toca js/views/header.js y las 290 páginas por las huellas)"
+   ]
+  },
+  {
    "id": "G88",
    "grupo": "cib1",
    "titulo": "Cib I 2.11 — un solo ejemplo paso a paso en primera vista, mapa a la izquierda y pasos a la derecha; conceptos en pestañas tipo pill",
@@ -1453,7 +1479,7 @@
     "materias/cib1/u2-11-mapas-de-karnaugh.html",
     "README.md"
    ],
-   "notas": "Hecho en la rama feat/karnaugh-guia-unificada (README 11.7, versión 1.3.0). Página regenerada con tools/cib/generar.php y meta_paginas.php (solo la 2.11; las demás de la unidad 2 quedan como estaban porque tienen cambios a mano que el generador no conoce). Probado con jsdom a 1366 y 390 px: 6 pasos y sus subpasos con los cuatro ejemplos, 2 y 3 variables, una celda sola, sin unos y con indiferentes; comprobación 16 de 16; pestañas; actividad → guía; 0 errores propios. Sin navegador real: falta verlo en computadora y celular. Carga: 7 KB comprimidos menos (JS y CSS). La fórmula final ya no se corta en celular (se parte en renglones). Pendiente de Nekiz: verlo y autorizar la unión a main."
+   "notas": "Hecho en la rama feat/karnaugh-guia-unificada (README 11.7, versión 1.3.0). Página regenerada con tools/cib/generar.php y meta_paginas.php (solo la 2.11; las demás de la unidad 2 quedan como estaban porque tienen cambios a mano que el generador no conoce). Probado con jsdom a 1366 y 390 px: 6 pasos y sus subpasos con los cuatro ejemplos, 2 y 3 variables, una celda sola, sin unos y con indiferentes; comprobación 16 de 16; pestañas; actividad → guía; 0 errores propios. Sin navegador real: falta verlo en computadora y celular. Carga: 7 KB comprimidos menos (JS y CSS). La fórmula final ya no se corta en celular (se parte en renglones). Unido a main con autorización de Nekiz (por voz, 2027-01-01: «únelo a main»). Pendiente de Nekiz: verlo en computadora y celular."
   }
  ],
  "portal": {
@@ -17347,8 +17373,20 @@
    "descripcion": "G87 unida a main con autorización de Nekiz («Sí, únela a main»)."
   },
   {
+   "fecha": "2027-01-02",
+   "descripcion": "G90 en la rama feat/formulario-integral (sin unir a main)."
+  },
+  {
+   "fecha": "2027-01-02",
+   "descripcion": "G90 unida a main con autorización de Nekiz («Sí, únelo a main»)."
+  },
+  {
    "fecha": "2027-01-01",
    "descripcion": "G88 en la rama feat/karnaugh-guia-unificada (sin unir a main)."
+  },
+  {
+   "fecha": "2027-01-01",
+   "descripcion": "G88 unida a main con autorización de Nekiz (por voz)."
   }
  ],
  "comentarios": [

@@ -15,7 +15,7 @@ $huella = function ($ruta) use (&$cache) {
   if (!isset($cache[$ruta])) $cache[$ruta] = is_file($ruta) ? substr(md5(str_replace("\r\n", "\n", file_get_contents($ruta))), 0, 8) : null;
   return $cache[$ruta];
 };
-$paginas = array_merge(['index.html', '404.html'], glob('materias/*/*.html'), glob('infografias/*.html'), glob('infografias/*/*.html'));
+$paginas = array_merge(['index.html', '404.html'], glob('materias/*/*.html'), glob('infografias/*.html'), glob('infografias/*/*.html'), glob('anexos/*.html'));
 $paginas = array_values(array_unique(array_filter($paginas, function ($p) use ($fuera) { return is_file($p) && !in_array($p, $fuera, true); })));
 $nPag = 0; $nRef = 0; $faltan = [];
 foreach ($paginas as $p) {

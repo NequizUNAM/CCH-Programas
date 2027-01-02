@@ -1,0 +1,43 @@
+## Materia, mol y estequiometría
+Número de neutrones :: N=A-Z :: número de masa número atómico protones
+Masa molar :: M=\sum(\text{subíndice}\times\text{masa atómica}) :: peso molecular g/mol
+Número de moles :: n=\dfrac{m}{M} :: mol masa
+Número de Avogadro :: N_A=6.022\times10^{23}\ \text{mol}^{-1} ;; N=n\,N_A :: partículas átomos moléculas
+Composición porcentual :: \%\,X=\dfrac{\text{masa de }X\text{ en la fórmula}}{M}\times100 :: porcentaje en masa elemento
+Ley de la conservación de la masa :: \sum m_{\text{reactivos}}=\sum m_{\text{productos}} :: Lavoisier
+Rendimiento de una reacción :: \%\,R=\dfrac{\text{cantidad real}}{\text{cantidad teórica}}\times100 :: reactivo limitante
+## Disoluciones
+Porcentaje en masa :: \%\,m/m=\dfrac{m_{\text{soluto}}}{m_{\text{disolución}}}\times100 :: concentración
+Porcentaje en volumen :: \%\,v/v=\dfrac{V_{\text{soluto}}}{V_{\text{disolución}}}\times100 :: concentración
+Porcentaje masa-volumen :: \%\,m/v=\dfrac{m_{\text{soluto}}\,(\text{g})}{V_{\text{disolución}}\,(\text{mL})}\times100 :: concentración
+Molaridad :: M=\dfrac{n_{\text{soluto}}}{V_{\text{disolución}}\,(\text{L})} :: concentración molar
+Molalidad :: m=\dfrac{n_{\text{soluto}}}{m_{\text{disolvente}}\,(\text{kg})} :: concentración molal
+Fracción molar :: X_A=\dfrac{n_A}{n_{\text{total}}} ;; X_A+X_B+\cdots=1
+Partes por millón :: \text{ppm}=\dfrac{m_{\text{soluto}}\,(\text{mg})}{V_{\text{disolución}}\,(\text{L})} :: concentración
+Dilución :: C_1\,V_1=C_2\,V_2 :: concentración
+## Gases
+Ley de Boyle :: P_1\,V_1=P_2\,V_2\quad(T\ \text{constante}) :: isotérmico
+Ley de Charles :: \dfrac{V_1}{T_1}=\dfrac{V_2}{T_2}\quad(P\ \text{constante}) :: isobárico
+Ley de Gay-Lussac :: \dfrac{P_1}{T_1}=\dfrac{P_2}{T_2}\quad(V\ \text{constante}) :: isocórico
+Ley combinada de los gases :: \dfrac{P_1\,V_1}{T_1}=\dfrac{P_2\,V_2}{T_2}
+Ecuación del gas ideal :: P\,V=n\,R\,T ;; R=0.082\ \dfrac{\text{atm}\cdot\text{L}}{\text{mol}\cdot\text{K}} :: constante universal
+Ley de Dalton :: P_T=P_1+P_2+P_3+\cdots :: presiones parciales
+Volumen molar (TPN) :: 1\ \text{mol de gas}=22.4\ \text{L}\quad(0\ ^\circ\text{C},\ 1\ \text{atm}) :: condiciones normales
+## Ácidos y bases
+Potencial de hidrógeno :: \text{pH}=-\log\,[\text{H}^+] :: acidez
+Potencial de hidroxilo :: \text{pOH}=-\log\,[\text{OH}^-] :: basicidad
+Relación pH y pOH :: \text{pH}+\text{pOH}=14 ;; [\text{H}^+]\,[\text{OH}^-]=1\times10^{-14} :: producto iónico del agua 25 °C
+Escala de pH :: \text{pH}<7\ \text{ácido}\qquad\text{pH}=7\ \text{neutro}\qquad\text{pH}>7\ \text{básico}
+Neutralización :: \text{ácido}+\text{base}\to\text{sal}+\text{agua} ;; \mathrm{HCl+NaOH\to NaCl+H_2O}
+## Nomenclatura inorgánica
+Prefijos numerales :: txt` mono 1 · di 2 · tri 3 · tetra 4 · penta 5 · hexa 6 · hepta 7 :: sistemática
+Prefijos y sufijos por número de valencias :: txt` Dos valencias: -oso (menor) e -ico (mayor). Cuatro valencias: hipo…oso, …oso, …ico y per…ico. :: tradicional terminación
+Del ácido a la sal :: txt` -hídrico → -uro · -oso → -ito · -ico → -ato :: terminaciones oxisal sal binaria
+Óxido básico :: \text{metal}+\mathrm{O_2}\to\mathrm{M_2O_n} ;; txt` Tradicional: óxido + metal con -oso o -ico. Fe₂O₃: óxido férrico. ;; txt` Sistemática: prefijo + óxido de + prefijo + metal. Fe₂O₃: trióxido de dihierro. ;; txt` Stock: óxido de + metal + valencia en romanos. Fe₂O₃: óxido de hierro(III). :: nomenclatura función química
+Óxido ácido (anhídrido) :: \text{no metal}+\mathrm{O_2}\to\mathrm{X_2O_n} ;; txt` Tradicional: anhídrido + no metal con prefijo y sufijo. SO₃: anhídrido sulfúrico. ;; txt` Sistemática: prefijo + óxido de + prefijo + no metal. SO₃: trióxido de azufre. ;; txt` Stock: óxido de + no metal + valencia en romanos. SO₃: óxido de azufre(VI). :: nomenclatura función química
+Hidruro metálico :: \text{metal}+\mathrm{H_2}\to\mathrm{MH_n} ;; txt` Tradicional: hidruro + metal con -oso o -ico. FeH₂: hidruro ferroso. ;; txt` Sistemática: prefijo + hidruro de + metal. FeH₂: dihidruro de hierro. ;; txt` Stock: hidruro de + metal + valencia en romanos. FeH₂: hidruro de hierro(II). :: nomenclatura función química
+Hidrácido :: \mathrm{H_2}+\text{no metal (grupos 16 y 17)}\to\mathrm{H_nX} ;; txt` Tradicional (en disolución): ácido + raíz del no metal + -hídrico. HCl: ácido clorhídrico. ;; txt` Sistemática (gas): raíz del no metal + -uro de hidrógeno. HCl: cloruro de hidrógeno; H₂S: sulfuro de hidrógeno. :: nomenclatura función química
+Sal binaria :: \text{metal}+\text{no metal}\to\mathrm{M_aX_b} ;; txt` Tradicional: no metal con -uro + metal con -oso o -ico. FeCl₃: cloruro férrico. ;; txt` Sistemática: prefijo + no metal con -uro de + prefijo + metal. FeCl₃: tricloruro de hierro. ;; txt` Stock: no metal con -uro de + metal + valencia en romanos. FeCl₃: cloruro de hierro(III). :: nomenclatura función química haloidea
+Hidróxido :: \text{óxido básico}+\mathrm{H_2O}\to\mathrm{M(OH)_n} ;; txt` Tradicional: hidróxido + metal con -oso o -ico. Fe(OH)₃: hidróxido férrico. ;; txt` Sistemática: prefijo + hidróxido de + metal. Fe(OH)₃: trihidróxido de hierro. ;; txt` Stock: hidróxido de + metal + valencia en romanos. Fe(OH)₃: hidróxido de hierro(III). :: nomenclatura función química base
+Oxácido :: \text{óxido ácido}+\mathrm{H_2O}\to\mathrm{H_aXO_b} ;; txt` Tradicional: ácido + no metal con prefijo y sufijo. H₂SO₄: ácido sulfúrico. ;; txt` Sistemática: prefijo + oxo + no metal con -ato + valencia en romanos + de hidrógeno. H₂SO₄: tetraoxosulfato(VI) de hidrógeno. ;; txt` Stock: ácido + prefijo + oxo + no metal con -ico + valencia en romanos. H₂SO₄: ácido tetraoxosulfúrico(VI). :: nomenclatura función química
+Oxisal :: \text{oxácido}+\text{hidróxido}\to\text{oxisal}+\mathrm{H_2O} ;; txt` Tradicional: no metal con -ito o -ato + metal con -oso o -ico. FeSO₄: sulfato ferroso. ;; txt` Sistemática: prefijo + oxo + no metal con -ato + valencia + de + metal y su valencia. FeSO₄: tetraoxosulfato(VI) de hierro(II). ;; txt` Stock: nombre del ion + de + metal + valencia en romanos. FeSO₄: sulfato de hierro(II). :: nomenclatura función química sal ternaria

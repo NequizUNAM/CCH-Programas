@@ -25,7 +25,7 @@ foreach ($cat['asignaturas'] as $a) {
 }
 $NOMBRE = []; foreach ($cat['asignaturas'] as $a) $NOMBRE[$a['carpeta']] = $a['nombre'];
 
-$archivos = array_merge(['index.html', '404.html'], glob('materias/*/*.html'), glob('infografias/*.html'));
+$archivos = array_merge(['index.html', '404.html'], glob('materias/*/*.html'), glob('infografias/*.html'), glob('anexos/*.html'));
 $hechos = 0; $sinDato = [];
 foreach ($archivos as $p) {
   if (!is_file($p)) continue;
@@ -40,7 +40,7 @@ foreach ($archivos as $p) {
     $k = basename($p, '.html');
     if (isset($NOMBRE[$k])) $desc = 'Infografías de ' . $NOMBRE[$k] . ': una infografía por unidad. ' . $SITIO . '.';
   } elseif (preg_match('/data-codigo="([^"]*)"/', $t, $m) && isset($D[$m[1]])) $desc = $D[$m[1]];
-  if ($desc === null && $p !== 'index.html') { $sinDato[] = $p; }
+  if ($desc === null && $p !== 'index.html' && strpos($p, 'anexos/') !== 0) { $sinDato[] = $p; } /* anexos/ (G90): su generador escribe la descripción */
 
   $icono = '<link rel="icon" href="' . $base . 'assets/icono.svg" type="image/svg+xml">';
   $apple = '<link rel="apple-touch-icon" href="' . $base . 'assets/icono-512.png">';
