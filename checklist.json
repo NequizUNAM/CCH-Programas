@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 170
+  "bitacora": 171
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1458,12 +1458,10 @@
     "tools/meta_paginas.php",
     "README.md"
    ],
-   "notas": "Hecho en la rama feat/formulario-integral (README §6, versión 1.0.0). 14 materias: 12 asignaturas (fuentes G39) + Física (124 fórmulas en 10 bloques) + Química (38 en 5 bloques); 922 fórmulas y 567 conceptos. Correcciones a las imágenes: peso específico γ = W/V = ρg (decía presión/volumen); flotación con ρ fluido > ρ cuerpo, con = es equilibrio sumergido (decía ≥); fuerza magnética q v⃗ × B⃗ (decía q v⃗ * B⃗); fem inducida con signo menos y N espiras, Δt en lugar de ΔT; eficiencia con η (usaba ξ, la misma letra de la fem); dilatación volumétrica con V (los rótulos decían S de superficie); aceleración centrípeta con ω (usaba W, la letra del peso); impulso con Δt; Kelvin con 273.15 y Rankine con 491.67; ondas estacionarias con μ = m/L; presión «sobre el nivel del mar» rotulada como aproximación con la densidad del aire; energía mecánica incluye la elástica; Química: anhídridos con prefijo y sufijo (decía preposición), hidrácidos sin nomenclatura Stock (el hidrógeno tiene una sola valencia), hidróxidos y oxisales con los pasos y ejemplos correctos. Probado con jsdom: 831 fórmulas KaTeX sin errores, 0 pintadas al arrancar, chips, búsqueda, enlaces #materia y #unidad, abrir todo, impresión y la tarjeta del inicio con el candado abierto; 0 errores JS. Sin navegador real en la nube: falta verlo a 390 y 1280 px. Carga: la página pesa 66.6 KB comprimida y no trae three.js.",
+   "notas": "Hecho en la rama feat/formulario-integral (README §6, versión 1.0.0). 14 materias: 12 asignaturas (fuentes G39) + Física (124 fórmulas en 10 bloques) + Química (38 en 5 bloques); 922 fórmulas y 567 conceptos. Correcciones a las imágenes: peso específico γ = W/V = ρg (decía presión/volumen); flotación con ρ fluido > ρ cuerpo, con = es equilibrio sumergido (decía ≥); fuerza magnética q v⃗ × B⃗ (decía q v⃗ * B⃗); fem inducida con signo menos y N espiras, Δt en lugar de ΔT; eficiencia con η (usaba ξ, la misma letra de la fem); dilatación volumétrica con V (los rótulos decían S de superficie); aceleración centrípeta con ω (usaba W, la letra del peso); impulso con Δt; Kelvin con 273.15 y Rankine con 491.67; ondas estacionarias con μ = m/L; presión «sobre el nivel del mar» rotulada como aproximación con la densidad del aire; energía mecánica incluye la elástica; Química: anhídridos con prefijo y sufijo (decía preposición), hidrácidos sin nomenclatura Stock (el hidrógeno tiene una sola valencia), hidróxidos y oxisales con los pasos y ejemplos correctos. Probado con jsdom: 831 fórmulas KaTeX sin errores, 0 pintadas al arrancar, chips, búsqueda, enlaces #materia y #unidad, abrir todo, impresión y la tarjeta del inicio con el candado abierto; 0 errores JS. Sin navegador real en la nube: falta verlo a 390 y 1280 px. Carga: la página pesa 66.6 KB comprimida y no trae three.js. Unido a main con autorización de Nekiz («Sí, únelo a main», 2027-01-02), con el nombre «Formulario Integral CCH».",
    "pendiente": [
-    "Nekiz: elegir el nombre definitivo (propuesto: «Formulario Integral CCH»)",
     "Nekiz: verla en celular y computadora",
-    "Nekiz: decidir si va también en el menú «Asignaturas» del header y como liga en cada formulario de materia (toca js/views/header.js y las 290 páginas por las huellas)",
-    "Nekiz: autorizar la unión a main"
+    "Nekiz: decidir si va también en el menú «Asignaturas» del header y como liga en cada formulario de materia (toca js/views/header.js y las 290 páginas por las huellas)"
    ]
   }
  ],
@@ -17355,6 +17353,10 @@
   {
    "fecha": "2027-01-02",
    "descripcion": "G90 en la rama feat/formulario-integral (sin unir a main)."
+  },
+  {
+   "fecha": "2027-01-02",
+   "descripcion": "G90 unida a main con autorización de Nekiz («Sí, únelo a main»)."
   }
  ],
  "comentarios": [
