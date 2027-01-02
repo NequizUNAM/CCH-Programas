@@ -751,19 +751,103 @@
     kmxSet(4, [1, 5, 7, 13, 15]); kmxRender();
   }
 
-  /* Figura del ejemplo interactivo (cib1-u2.js): paso < 0 = todos los grupos; si no, los primeros «paso» con el último activo */
+  /* ---------- Tabla de verdad del ejemplo interactivo (solo computadora, G87 · 2027-01-01) ----------
+     Pedido de Nekiz: en computadora la tabla de verdad se arma de forma asíncrona. En «Acomodar» entran, fila por fila,
+     el binario, la ecuación que da el número de la fila (bit × peso), la salida F y el mintérmino; los 1 caen al mapa al
+     mismo tiempo que su mintérmino. Cada «Grupo» agrega su columna y la «Expresión mínima» agrega la comprobación.
+     Todo con retrasos de CSS (sin temporizadores ni bibliotecas). En celular (< 992 px) la figura no cambia. */
+  const ES_PC = () => !!(window.matchMedia && matchMedia('(min-width: 992px)').matches);
+  function ritmoTT(n, N, unos) {
+    const fila = N > 8 ? 110 : 170, ec = N > 8 ? 130 : 200, fF = N > 8 ? 80 : 120, tok = 55, uno = 170;
+    const a0 = 200, b0 = a0 + N * fila + 250, c0 = b0 + N * ec + (n + 1) * tok + 300, d0 = c0 + N * fF + 250;
+    return { fila, ec, fF, tok, uno, a0, b0, c0, d0, fin: d0 + unos * uno + 600 };
+  }
+  const GR0 = 300, GRP = 200, VER0 = 250, VERP = 70;
+  /* d = retraso en ms, o null si ya está (sin animación) */
+  const at = d => (d === null || d === undefined ? { c: '', s: '' } : { c: ' ejk-a', s: ` style="--d:${Math.round(d)}ms"` });
+  const litTT = (v, b) => (b ? `<span class="ejk-l">${V[v]}</span>` : `<span class="ejk-l ov">${V[v]}</span>`);
+  const termTT = pat => pat.map((p, v) => (p === 2 ? '' : litTT(v, p))).join('') || '1';
+  function tablaVerdad(n, vals, groups, paso) {
+    const N = 1 << n, G = groups.length, ones = [], R = ritmoTT(n, N, vals.filter(v => v === 1).length);
+    for (let m = 0; m < N; m++) if (vals[m] === 1) ones.push(m);
+    const a0 = paso === 0, k = paso < 0 ? G : Math.min(G, Math.max(0, paso)), gAct = paso >= 1 && paso <= G ? paso - 1 : -1, ver = paso < 0 || paso > G;
+    const orden = gAct >= 0 ? groups[gAct].cov.slice().sort((x, y) => x - y) : [];
+    const th = (txt, cls, d, extra) => { const a = at(d); return `<th scope="col" class="${cls}${a.c}"${a.s}${extra || ''}>${txt}</th>`; };
+    let h = `<table class="ejk-tabla" aria-label="Tabla de verdad de F con ${N} filas"><caption>Tabla de verdad: cada bit se multiplica por su peso y la suma da el número <b>m</b> de la fila</caption><thead><tr>` +
+      th('m', 'ejk-hm', a0 ? R.a0 - 120 : null) +
+      V.slice(0, n).map((x, v) => th(`${x}<small>×${1 << (n - 1 - v)}</small>`, 'ejk-hbin', a0 ? R.a0 - 120 + v * 35 : null)).join('') +
+      th('Valor decimal', 'ejk-hdec', a0 ? R.b0 - 150 : null) + th('F', 'ejk-hf', a0 ? R.c0 - 150 : null) + th('Mintérmino', 'ejk-hmin', a0 ? R.d0 - 150 : null) +
+      th('Grupo', 'ejk-hg' + (k ? '' : ' ejk-oculta'), paso === 1 && k ? GR0 - 150 : null, k ? '' : ' aria-hidden="true"') +
+      th('F mínima', 'ejk-hver' + (ver ? '' : ' ejk-oculta'), paso === G + 1 ? VER0 - 150 : null, ver ? '' : ' aria-hidden="true"') + '</tr></thead><tbody>';
+    for (let m = 0; m < N; m++) {
+      const b = bin(m, n), f = vals[m], rk = ones.indexOf(m), enAct = orden.indexOf(m);
+      const cls = (f === 1 ? ' ejk-uno' : f === 'X' ? ' ejk-x' : '') + (a0 && f === 1 ? ' ejk-ua' : '') + (enAct >= 0 ? ' ejk-gact' : '');
+      const st = [a0 && f === 1 ? `--df:${R.c0 + m * R.fF}ms` : '', enAct >= 0 ? `--gc:${groups[gAct].color};--dg:${GR0 + enAct * GRP}ms` : ''].filter(Boolean).join(';');
+      const am = at(a0 ? R.a0 + m * R.fila : null);
+      h += `<tr data-fila="${m}" class="${cls.trim()}"${st ? ` style="${st}"` : ''}><td class="ejk-m${am.c}"${am.s}>${m}</td>`;
+      b.split('').forEach((x, v) => { const a = at(a0 ? R.a0 + m * R.fila + v * 35 : null); h += `<td class="ejk-bit${x === '1' ? ' uno' : ''}${a.c}"${a.s}>${x}</td>`; });
+      const t0 = R.b0 + m * R.ec, ec = b.split('').map((x, v) => {
+        const a = at(a0 ? t0 + v * R.tok : null);
+        return `<span class="ejk-t${x === '1' ? ' on' : ''}${a.c}"${a.s}>${v ? '<span class="ejk-mas">+</span>' : ''}<b>${x}</b>·<i>${1 << (n - 1 - v)}</i></span>`;
+      }).join(''), ar = at(a0 ? t0 + n * R.tok : null);
+      h += `<td class="ejk-ec">${ec}<span class="ejk-t ejk-res${ar.c}"${ar.s}>= <b>${m}</b></span></td>`;
+      const af = at(a0 ? R.c0 + m * R.fF : null);
+      h += `<td class="ejk-f ejk-f${f === 'X' ? 'x' : f}${af.c}"${af.s}>${vtx(f)}</td>`;
+      const an = at(a0 && f === 1 ? R.d0 + rk * R.uno : null);
+      h += `<td class="ejk-min${an.c}"${an.s}>${f === 1 ? termTT(b.split('').map(Number)) : f === 'X' ? '<span class="ejk-nada">indiferente</span>' : ''}</td>`;
+      h += `<td class="ejk-g${k ? '' : ' ejk-oculta'}">${groups.slice(0, k).map((g, gi) => {
+        if (!g.cov.includes(m)) return '';
+        const a = at(gi === gAct ? GR0 + enAct * GRP : null);
+        return `<span class="ejk-gchip${a.c}"${a.s ? a.s.replace('"', `"--c:${g.color};`) : ` style="--c:${g.color}"`} title="Grupo ${gi + 1}">${termTT(g.pat)}</span>`;
+      }).join('')}</td>`;
+      if (ver) {
+        const e = evalua({ groups }, m), ok = f === 'X' ? null : e === f, a = at(paso === G + 1 ? VER0 + m * VERP : null);
+        h += `<td class="ejk-ver${a.c}"${a.s}>${e}${ok === null ? '<small> (X)</small>' : ok ? ' <span class="ejk-ok" aria-label="coincide">✔</span>' : ' <span class="ejk-no" aria-label="no coincide">✘</span>'}</td>`;
+      } else h += '<td class="ejk-ver ejk-oculta"></td>';
+      h += '</tr>';
+    }
+    h += '</tbody></table>';
+    const fin = paso === 0 ? R.fin : gAct >= 0 ? GR0 + orden.length * GRP + 500 : 0;
+    return { html: h, R, ones, fin };
+  }
+  /* enlace tabla ↔ mapa: pasar por una fila marca su celda y al revés; tocar una fila la selecciona en el mapa */
+  function enlazaTT(el) {
+    if (el._ejk) return; el._ejk = 1;
+    const marca = (m, on) => {
+      const td = el.querySelector(`#ejk-c-${m}`), tr = el.querySelector(`tr[data-fila="${m}"]`);
+      if (td) td.classList.toggle('km-hl', on); if (tr) tr.classList.toggle('ejk-hl', on);
+    };
+    const de = e => { const tr = e.target.closest && e.target.closest('tr[data-fila]'); if (tr) return +tr.dataset.fila; const td = e.target.closest && e.target.closest('.ejk-dos td[data-m]'); return td ? +td.dataset.m : null; };
+    el.addEventListener('mouseover', e => { const m = de(e); if (m !== null) marca(m, true); });
+    el.addEventListener('mouseout', e => { const m = de(e); if (m !== null) marca(m, false); });
+    el.addEventListener('click', e => { const tr = e.target.closest('tr[data-fila]'); if (!tr) return; const blk = el.querySelector('.km-block'); if (blk) selecciona(blk, +tr.dataset.fila); });
+  }
+  const FIG = { ult: null, pausa: 1600 };
+  if (window.matchMedia) { const mq = matchMedia('(min-width: 992px)'), cb = () => { if (FIG.ult && FIG.ult[0].isConnected) figura.apply(null, FIG.ult); }; if (mq.addEventListener) mq.addEventListener('change', cb); else if (mq.addListener) mq.addListener(cb); }
+
+  /* Figura del ejemplo interactivo (cib1-u2.js): paso < 0 = todos los grupos; si no, los primeros «paso» con el último activo.
+     En computadora va acompañada de la tabla de verdad que se arma por pasos (tablaVerdad). */
   function figura(el, n, vals, solQM, paso) {
     cerrarPops();
+    FIG.ult = [el, n, vals, solQM, paso];
     const groups = desdeQM(n, vals, solQM), k = paso < 0 ? groups.length : Math.min(groups.length, Math.max(0, paso));
     const show = groups.map((_, i) => i).filter(i => i < k), act = paso >= 0 && paso <= groups.length && k ? k - 1 : undefined;
-    el.innerHTML = `<div class="km-block">${mapa(n, vals, { prefix: 'ejk', bin: true })}<div class="km-sel-out" aria-live="polite">${PISTA}</div></div>` +
+    const pc = ES_PC(), tt = pc ? tablaVerdad(n, vals, groups, paso) : null, cae = !!tt && paso === 0 && !quieto();
+    const blk = `<div class="km-block">${mapa(n, vals, { prefix: 'ejk', bin: true, drop: cae })}<div class="km-sel-out" aria-live="polite">${PISTA}</div></div>` +
       (k ? `<div class="mt-2 text-center">${groups.slice(0, k).map(g => chipG(g)).join('')}</div>` : '');
-    const blk = el.querySelector('.km-block'); blk._sol = { groups: groups.slice(0, k) };
-    dibujar(blk.querySelector('.km-wrap'), n, groups, { show, active: act, dim: act === undefined ? [] : show.filter(i => i < act) });
+    el.innerHTML = tt ? `<div class="ejk-dos"><div class="ejk-tt">${tt.html}</div><div class="ejk-mapa">${blk}</div></div>` : blk;
+    /* cada 1 cae en su celda cuando aparece su mintérmino en la tabla */
+    if (cae) tt.ones.forEach((m, i) => { const td = el.querySelector(`#ejk-c-${m}`); if (td) td.style.setProperty('--d', `${tt.R.d0 + i * tt.R.uno}ms`); });
+    if (tt) enlazaTT(el);
+    FIG.pausa = tt && !quieto() ? Math.max(1600, tt.fin + 1200) : 1600;
+    const kb = el.querySelector('.km-block'); kb._sol = { groups: groups.slice(0, k) };
+    dibujar(kb.querySelector('.km-wrap'), n, groups, { show, active: act, dim: act === undefined ? [] : show.filter(i => i < act) });
     pintaTex(el);
   }
+  /* tiempo que «Reproducir» deja en el paso recién mostrado: en computadora, lo que tarda en armarse la tabla */
+  const pausa = () => FIG.pausa;
 
-  window.KMAPA = { resolver, evalua, desdeQM, lay, segs, term, forma, figura };
+  window.KMAPA = { resolver, evalua, desdeQM, lay, segs, term, forma, figura, pausa };
   function inicia() { eventos(); iniciaGuia(); iniciaActividad(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
 })();

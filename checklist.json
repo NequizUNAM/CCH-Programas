@@ -62,9 +62,9 @@
    }
   },
   "tareas": {
-   "total": 96,
+   "total": 97,
    "en-progreso": 1,
-   "hecho": 84,
+   "hecho": 85,
    "pendiente": 7,
    "revisar": 4
   },
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 167
+  "bitacora": 168
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -274,7 +274,6 @@
    "estado": "hecho",
    "fecha": "2026-12-15",
    "archivos": [
-    "js/labs/motor-mat.js",
     "js/views/util.js (Util.ejemplo, Util.Pasos)"
    ],
    "notas": "Motor compartido window.MX: MX.ejemplo (EJ con localStorage y pasos), MX.banco (PR con ícono de respuesta, Reiniciar y Otro), fracciones exactas, plano cartesiano y recta numérica."
@@ -1422,6 +1421,22 @@
     "README.md"
    ],
    "notas": "Hecho en la rama feat/headers-celular (README §6, versión 1.0.0). Probado con jsdom a 390 y 1280 px: 290 de 292 páginas sin fallas (header visible al inicio, oculto al desplazarse con --header-h en 0, visible con el menú abierto, sin cambios en escritorio); Est I 3.2 y 3.4 no terminan de cargar en jsdom, igual que en main. Sin navegador real en la nube: alturas estimadas por CSS. Carga: sin archivos ni peticiones nuevas; +1.4 KB comprimidos por página (header.js y main.css); el desplazamiento no fuerza a medir el layout. Unido a main con autorización de Nekiz («Une Programas a main», 2027-01-01). Pendiente de Nekiz: verlo en su celular."
+  },
+  {
+   "id": "G87",
+   "grupo": "cib1",
+   "titulo": "Cib I 2.11 — en computadora, la tabla de verdad del ejemplo interactivo se arma por pasos junto al mapa",
+   "estado": "hecho",
+   "fecha": "2027-01-01",
+   "pedido": "Nekiz (2027-01-01): «para versión computadora que se vea en asíncrona la tabla de verdad, la que es en binario, y cómo se calcula tipo ecuación cada fila, y posteriormente conforme va avanzando se muestren los demás elementos de la tabla de verdad».",
+   "archivos": [
+    "js/labs/cib1-karnaugh.js",
+    "js/labs/cib1-u2.js",
+    "css/cib-karnaugh.css",
+    "materias/cib1/u2-11-mapas-de-karnaugh.html",
+    "README.md"
+   ],
+   "notas": "Hecho en la rama feat/karnaugh-tabla-verdad-pc (README 11.7, versión 1.2.0). Probado con jsdom a 1366 y 390 px con los cuatro ejemplos (4 variables, 3 variables, con indiferentes, BCD): 0 errores nuevos; a 390 px la figura es idéntica a la de main. Sin navegador real en la nube: falta verlo en computadora. Carga: sin archivos ni peticiones nuevas; +3.7 KB comprimidos en archivos que ya cargaba la página; solo retrasos de CSS. «Reproducir» espera lo que tarda en armarse la tabla (9.6 s con 16 filas). Pendiente de Nekiz: verlo y autorizar la unión a main. Encontrado: en celular la fórmula del resumen (F = Σm(...) = B̄D̄ + BD) no cabe a lo ancho y queda cortada con desplazamiento lateral; no se cambió porque no se pidió."
   }
  ],
  "portal": {
@@ -9939,6 +9954,11 @@
        "fecha": "2026-12-31",
        "descripcion": "G85: laboratorio igualado al original y ampliado (fórmula KaTeX sincronizada con el mapa, forma del grupo, origen de variables, columnas de negados y afirmados).",
        "aplicado": true
+      },
+      {
+       "fecha": "2027-01-01",
+       "descripcion": "G87: en computadora, tabla de verdad por pasos junto al mapa en el ejemplo interactivo (binario, ecuación por fila, F, mintérmino, grupos y comprobación). Celular sin cambios.",
+       "aplicado": false
       }
      ],
      "fig3d": {
@@ -17295,6 +17315,10 @@
   {
    "fecha": "2027-01-01",
    "descripcion": "G86 unida a main con autorización de Nekiz («Une Programas a main»)."
+  },
+  {
+   "fecha": "2027-01-01",
+   "descripcion": "G87 en la rama feat/karnaugh-tabla-verdad-pc (sin unir a main)."
   }
  ],
  "comentarios": [

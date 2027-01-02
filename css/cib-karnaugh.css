@@ -267,3 +267,55 @@ button.wz-chip:hover{transform:translateY(-2px) scale(1.05)}
 @media (prefers-reduced-motion:reduce){
   .km-box,.km-cell-drop .km-v,.wz-panel,.wz-tt tr.wz-on td,.kb,.km-ping,.km-ping::after,.kg-step,.wz-tok,.wz-elem,.wz-q,.wz-arma,.kmap-table td.wz-brilla,.wz-forma,.wz-origen .nueva,.kmap-table td.wz-tinte,.kmap-table td.km-sel .km-bb,.kmap-table td.km-sel .km-b{animation-duration:.01ms!important;animation-delay:0ms!important;animation-iteration-count:1!important}
 }
+
+/* ===== G87 (2027-01-01) · Ejemplo interactivo en computadora: tabla de verdad que se arma por pasos junto al mapa =====
+   Solo existe en computadora (la crea js/labs/cib1-karnaugh.js desde 992 px); en celular la figura no cambia.
+   Colores de la paleta común: binario --nb2t (azul), decimal --nb10t (morado), negación --op-not (rojo NOT). */
+.ejk-dos{display:flex;flex-wrap:wrap;gap:1.2rem 1.6rem;align-items:flex-start;justify-content:center}
+.ejk-tt{flex:0 1 auto;min-width:0;max-width:100%;overflow-x:auto}
+.ejk-mapa{flex:0 0 auto;text-align:center;position:sticky;top:calc(var(--header-h,64px) + 60px)}
+.ejk-tabla{border-collapse:collapse;font-family:'Courier New',monospace;font-size:1.05rem;background:#fff;color:#0f172a;margin:0 auto}
+.ejk-tabla caption{caption-side:top;font-family:inherit;font-size:.9rem;color:#475569;text-align:center;padding:0 0 .45rem}
+.ejk-tabla caption b{color:var(--nb10t)}
+.ejk-tabla th{background:#1e293b;color:#fff;font-weight:800;padding:.35rem .55rem;text-align:center;white-space:nowrap;border:1px solid #1e293b}
+.ejk-tabla th small{display:block;font-size:.7rem;font-weight:700;color:#e0e7ff;line-height:1}
+.ejk-tabla th.ejk-hbin{background:var(--rc2)}
+.ejk-tabla th.ejk-hdec{background:var(--rc10)}
+.ejk-tabla td{padding:.2rem .5rem;border:1px solid #e2e8f0;text-align:center;white-space:nowrap;transition:background .2s}
+.ejk-tabla td.ejk-m{color:var(--nb10t);font-weight:800}
+.ejk-tabla td.ejk-bit{color:#64748b;font-weight:700;min-width:2.2ch}
+.ejk-tabla td.ejk-bit.uno{color:var(--nb2t);font-weight:900}
+.ejk-tabla td.ejk-ec{text-align:left;font-size:.95rem;letter-spacing:-.01em}
+.ejk-t{display:inline-block;color:#94a3b8}
+.ejk-t b{color:#64748b}
+.ejk-t.on{color:#334155}.ejk-t.on b{color:var(--nb2t)}.ejk-t.on i{color:var(--nb10t);font-weight:800}
+.ejk-t i{font-style:normal}
+.ejk-mas{margin:0 .3em;color:#94a3b8}
+.ejk-res{margin-left:.35em;color:#334155}.ejk-res b{color:var(--nb10t);font-size:1.08em}
+.ejk-tabla td.ejk-f{font-weight:900;font-size:1.15rem;min-width:2.5ch}
+.ejk-f1{color:#166534}.ejk-f0{color:#94a3b8}.ejk-fx{color:#475569;font-style:italic}
+.ejk-tabla td.ejk-min{font-weight:800;font-size:1.1rem;letter-spacing:.04em;min-width:7ch}
+.ejk-l{color:#0f172a}.ejk-l.ov{color:var(--op-not)}
+.ejk-nada{font-size:.78rem;font-weight:600;color:#64748b;letter-spacing:0}
+.ejk-tabla td.ejk-g{min-width:11ch;white-space:normal}
+.ejk-gchip{display:inline-block;padding:.05rem .45rem;margin:.08rem;border-radius:999px;font-weight:800;font-size:.95rem;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 12%,#fff)}
+.ejk-tabla td.ejk-ver{font-weight:900;min-width:6ch}
+.ejk-ok{color:#15803d}.ejk-no{color:var(--op-not)}
+.ejk-tabla .ejk-oculta{visibility:hidden}
+/* filas con F = 1 (verde, como el mapa) e indiferentes */
+.ejk-tabla tr.ejk-uno>td{background:#f0fdf4}
+.ejk-tabla tr.ejk-x>td{background:#f8fafc}
+.ejk-tabla tr.ejk-gact>td{background:color-mix(in srgb,var(--gc) 13%,#fff)}
+.ejk-tabla tr.ejk-hl>td{background:#fef08a}
+.ejk-tabla tr[data-fila]{cursor:pointer}
+/* animaciones: cada pieza entra en su turno (--d); las filas se tiñen al aparecer su F (--df) o su grupo (--dg) */
+.ejk-a{animation:ejkIn .38s cubic-bezier(.2,.9,.3,1.4) both;animation-delay:var(--d,0ms)}
+td.ejk-a,th.ejk-a{animation-name:ejkCelda}
+.ejk-tabla tr.ejk-ua>td{animation:ejkVerde .5s both;animation-delay:var(--df,0ms)}
+.ejk-tabla tr.ejk-gact>td{animation:ejkGrupo .5s both;animation-delay:var(--dg,0ms)}
+.ejk-tabla tr.ejk-ua>td.ejk-a{animation:ejkCelda .38s both,ejkVerde .5s both;animation-delay:var(--d,0ms),var(--df,0ms)}
+@keyframes ejkIn{from{opacity:0;transform:translateY(-10px) scale(.6)}to{opacity:1;transform:none}}
+@keyframes ejkCelda{from{opacity:0}to{opacity:1}}
+@keyframes ejkVerde{from{background:#fff}to{background:#f0fdf4}}
+@keyframes ejkGrupo{from{background:#fff}to{background:color-mix(in srgb,var(--gc) 13%,#fff)}}
+@media (prefers-reduced-motion:reduce){.ejk-a,.ejk-tabla tr.ejk-ua>td,.ejk-tabla tr.ejk-gact>td{animation-duration:.01ms!important;animation-delay:0ms!important}}

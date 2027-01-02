@@ -468,7 +468,7 @@
   /* ================= 2.11 Mapas de Karnaugh ================= */
   function grupoDesc(p, vs) { var n = vs.length, celdas = []; for (var m = 0; m < (1 << n); m++) if (C.cubre(p, m)) celdas.push('m' + m); var quedan = [], van = []; vs.forEach(function (v, k) { var bit = 1 << (n - 1 - k); if (p.d & bit) van.push(v); else quedan.push(v); }); return 'Grupo de ' + celdas.length + ' (' + celdas.join(', ') + '): ' + (van.length ? 'cambian ' + van.join(', ') + ' y se eliminan; ' : '') + 'queda ' + M(C.impTex(p, vs)) + '.'; }
   C.pagina('CIB1-U2-T11', function () {
-    X.ejemplo({
+    var ejKm = X.ejemplo({
       raiz: '#ej-km', id: 'CIB1-U2-T11-km', propuesta: { n: '4', m: '0, 2, 5, 7, 8, 10, 13, 15', x: '' },
       validar: function (d) { var n = +d.n, L = listaNums(d.m, 1 << n), Dc = d.x.trim() ? listaNums(d.x, 1 << n) : []; if (!L) return 'Escribe mintérminos entre 0 y ' + ((1 << n) - 1) + '.'; if (!Dc) return 'Los indiferentes también deben estar entre 0 y ' + ((1 << n) - 1) + '.'; if (L.some(function (m) { return Dc.indexOf(m) >= 0; })) return 'Un número no puede ser mintérmino e indiferente a la vez.'; return null; },
       preparar: function (d) { var n = +d.n, L = listaNums(d.m, 1 << n), Dc = d.x.trim() ? listaNums(d.x, 1 << n) : [], vals = []; for (var m = 0; m < (1 << n); m++) vals.push(L.indexOf(m) >= 0 ? 1 : Dc.indexOf(m) >= 0 ? 'X' : 0); var q = C.qm(n, L, Dc); return { n: n, vs: VS(n), L: L, Dc: Dc, vals: vals, sol: q.sol }; },
@@ -476,6 +476,8 @@
       pasos: function (v) { return [['Acomodar', 'Se escribe 1 en las celdas de los mintérminos' + (v.Dc.length ? ' y X en las indiferentes' : '') + '. Filas y columnas siguen el código Gray.']].concat(v.sol.map(function (p, i) { return ['Grupo ' + (i + 1), grupoDesc(p, v.vs)]; })).concat([['Expresión mínima', MD('F=' + C.solTex(v.sol, v.vs))]]); },
       dibujar: function (v, i, raiz) { if (window.KMAPA) { KMAPA.figura($('#km-fig', raiz), v.n, v.vals, v.sol, i < 0 || i > v.sol.length ? -1 : i); return; } /* G83: recuadros animados (js/labs/cib1-karnaugh.js) */ var g = i < 0 ? v.sol : v.sol.slice(0, Math.max(0, i)); $('#km-fig', raiz).innerHTML = C.kmapHTML(v.n, v.vals, v.vs, g) + (g.length ? '<div>' + g.map(function (p, k) { return '<span class="grupo-chip" style="--gc:' + C.GCOL[k % C.GCOL.length] + '">' + M(C.impTex(p, v.vs)) + '</span>'; }).join('') + '</div>' : ''); Util.tex($('#km-fig', raiz)); }
     });
+    /* G87: en computadora «Reproducir» espera a que se arme la tabla de verdad (KMAPA.pausa); en celular sigue en 1.6 s */
+    if (ejKm && ejKm.pasos && ejKm.pasos.op) ejKm.pasos.op.pausa = function () { return window.KMAPA && KMAPA.pausa ? KMAPA.pausa() : 1600; };
     /* G83: el mapa editable de la actividad pasó a js/labs/cib1-karnaugh.js (recuadros animados, tira de mintérminos y guía) */
     var gK = function () { var nn = R.pick([3, 4]), vs = VS(nn), all = Array.from({ length: 1 << nn }, function (x, i) { return i; }), mins = R.shuffle(all).slice(0, R.int(3, nn === 3 ? 5 : 8)).sort(function (a, b) { return a - b; }), sol = C.qm(nn, mins).sol, ok = M(C.solTex(sol, vs)), ds = [], vals2 = all.map(function (m) { return mins.indexOf(m) >= 0 ? 1 : 0; });
       for (var t = 0; t < 20 && ds.length < 4; t++) { var m2 = mins.slice(), k = R.int(0, all.length - 1); if (m2.indexOf(k) >= 0) m2.splice(m2.indexOf(k), 1); else m2.push(k); if (!m2.length) continue; var d = M(C.solTex(C.qm(nn, m2.sort(function (a, b) { return a - b; })).sol, vs)); if (d !== ok && ds.indexOf(d) < 0) ds.push(d); }

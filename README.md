@@ -406,7 +406,7 @@ Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre 
 
 ### 11.7 Laboratorio de mapas de Karnaugh (Cib I 2.11, G83 y G85)
 
-**Versión 1.1.0 · 31 de diciembre de 2026.** Página `materias/cib1/u2-11-mapas-de-karnaugh.html`, código en `js/labs/cib1-karnaugh.js` y estilos en `css/cib-karnaugh.css`. Es la réplica del laboratorio de `CCH-Docs/Cibernetica/compuertas_logicas.html` (mismo autor), en 2D con CSS y KaTeX, sin three.js.
+**Versión 1.2.0 · 1 de enero de 2027.** Página `materias/cib1/u2-11-mapas-de-karnaugh.html`, código en `js/labs/cib1-karnaugh.js` y estilos en `css/cib-karnaugh.css`. Es la réplica del laboratorio de `CCH-Docs/Cibernetica/compuertas_logicas.html` (mismo autor), en 2D con CSS y KaTeX, sin three.js.
 
 - **Un solo reloj para mapa y fórmula.** En cada paso la ecuación KaTeX va justo debajo del mapa y usa los mismos retrasos que las celdas: filas en 1 cada 140 ms, unos que caen cada 130 ms y celdas del grupo una tras otra (300 ms o menos, para no pasar de 2.4 s). «Reproducir» avanza cada 3.6 s.
 - **Forma del grupo:** `forma(n, cov)` distingue fila, columna, cuadrícula o celda sola; el rótulo lo dice y la trama del recuadro lo muestra (rayas horizontales, verticales o cuadrícula).
@@ -414,9 +414,11 @@ Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre 
 - **Elementos por grupo:** una columna por grupo, con los negados (valen 0) separados de los afirmados (valen 1), en el color del grupo.
 - **Movimiento reducido:** se muestra el estado final, sin recorridos ni viajes.
 - Los colores de grupo son los de `COL` en el código; el texto usa el mismo color oscurecido para conservar el contraste.
+- **Tabla de verdad por pasos en computadora (G87):** desde 992 px, el ejemplo interactivo («Simplifica con el mapa») pone la tabla de verdad junto al mapa. En «Acomodar» se arma de forma asíncrona: primero entra el binario fila por fila, luego la ecuación de cada fila (bit × peso, p. ej. 0·8 + 1·4 + 0·2 + 1·1 = 5), después la salida F y al final el mintérmino de cada 1, que cae en su celda del mapa en ese mismo momento. Cada paso «Grupo» agrega la columna Grupo con el término en su color, y la «Expresión mínima» agrega la columna «F mínima» con la comprobación (✔). Las columnas que faltan ocupan su lugar sin verse, así el mapa no se mueve. Colores de la paleta común: binario en azul, pesos y decimal en morado, negados en rojo NOT. Solo retrasos de CSS, sin bibliotecas; «Reproducir» espera a que se arme la tabla (`KMAPA.pausa`). Pasar por una fila marca su celda y tocarla la selecciona. En celular la figura no cambia.
 
 | Versión | Fecha | Cambios |
 |---|---|---|
+| 1.2.0 | 2027-01-01 | G87: en computadora, el ejemplo interactivo arma la tabla de verdad por pasos junto al mapa (binario, ecuación por fila, F, mintérmino, grupos y comprobación). Celular sin cambios. |
 | 1.1.0 | 2026-12-31 | G85: laboratorio igualado al original y ampliado (fórmula literal por literal sincronizada con el mapa, forma del grupo, origen de variables, columnas de negados y afirmados, controles junto al mapa en celular). |
 | 1.0.0 | 2026-12-31 | G83: guía de 6 pasos, laboratorio animado, actividad con mapa propio e indiferentes (X). |
 
