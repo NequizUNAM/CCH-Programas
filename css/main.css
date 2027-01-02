@@ -2105,3 +2105,18 @@ h1,h2,h3,h4,.seccion-titulo{break-after:avoid;page-break-after:avoid}
 figure,img,svg,tr,.aprendizaje{break-inside:avoid;page-break-inside:avoid}
 main a[href^="http"]:not(.btn)::after{content:" (" attr(href) ")";font-size:.8em;overflow-wrap:anywhere;color:#475569}
 }
+
+/* Pestañas tipo pill por aprendizaje (G92 · motor-cib.js): Ejemplo (abierta), Reglas y Explora.
+   Mismos colores que las de Karnaugh (css/cib-karnaugh.css). En celular van en una fila que se desliza de lado. */
+.pills-apr{margin:.25rem 0 1.25rem}
+.pills-apr__tabs{display:flex;flex-wrap:nowrap;gap:.45rem;margin:0 0 .9rem;padding:2px 2px 4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.pill-apr{flex:0 0 auto;display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.35rem 1.05rem;border-radius:999px;border:2px solid #cbd5e1;background:#fff;color:#334155;font-weight:700;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.pill-apr:hover{border-color:#0F4C5C}
+.pill-apr.on{background:#0F4C5C;border-color:#0F4C5C;color:#fff}
+.pill-apr:focus-visible{outline:3px solid #7048e8;outline-offset:2px}
+.pills-apr__panel > .seccion-titulo:first-child{margin-top:.25rem}
+.pills-apr__panel:not([hidden]){animation:pillsApr .25s ease}
+@keyframes pillsApr{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pills-apr__panel:not([hidden]){animation:none}.pill-apr{transition:none}}
+@media (max-width:575.98px){.pill-apr{padding:.3rem .85rem}}
+@media print{.pills-apr__tabs{display:none}.pills-apr__panel[hidden]{display:block!important}}

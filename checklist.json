@@ -62,9 +62,9 @@
    }
   },
   "tareas": {
-   "total": 101,
+   "total": 102,
    "en-progreso": 1,
-   "hecho": 89,
+   "hecho": 90,
    "pendiente": 7,
    "revisar": 4
   },
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 177
+  "bitacora": 178
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1511,6 +1511,22 @@
     "README.md"
    ],
    "notas": "Hecho en la rama feat/karnaugh-dos-columnas (README 11.7 v1.5.0; patrón v1.0 en docs/diseno-interactivo-cib1.md). Probado con jsdom a 1366 y 390 px: cada paso trae su tabla de verdad parcial (F = 1, todas con binario, la completa que se arma, filas del grupo, filas del grupo con cambia/se queda, completa con comprobación) sincronizada con la figura; 0 errores propios; guardado por día intacto. Sin navegador real. Unido a main con autorización de Nekiz («Sí, únela a main», 2027-01-01). Pendiente de Nekiz: verlo en computadora y celular. Pendiente después: adaptar el patrón a otros temas solo donde aplique."
+  },
+  {
+   "id": "G92",
+   "grupo": "cib",
+   "titulo": "Cib I y Cib II — pestañas tipo pill por aprendizaje: Ejemplo (abierta), Reglas y Explora",
+   "estado": "hecho",
+   "fecha": "2027-01-02",
+   "pedido": "Nekiz (2027-01-02), de la auditoría de redundancia: eligió «Pills en Cibernética». Patrón pedido por voz: la primera vista es el ejemplo, directo a la solución paso a paso con la animación; otra pill con las reglas, la parte textual con conceptos y descripciones; celular correcto.",
+   "archivos": [
+    "js/labs/motor-cib.js",
+    "css/main.css",
+    "README.md",
+    "materias/cib1/*.html",
+    "materias/cib2/*.html (solo huellas ?v=)"
+   ],
+   "notas": "Hecho en la rama feat/pills-cibernetica (README 11.8, versión 1.0.0). Probado con jsdom en las 60 temáticas de Cib I y Cib II: 68 aprendizajes de 57 páginas con pestañas, Ejemplo abierta al entrar, cambio de pestaña correcto en las 68, la actividad «Inténtalo tú mismo» queda debajo, 0 errores. Sin pestañas a propósito: Karnaugh, autores y numeración. Sin navegador real en la nube: falta verlo en su celular. Pendiente: que Nekiz autorice unir a main."
   }
  ],
  "portal": {
@@ -17444,6 +17460,10 @@
   {
    "fecha": "2027-01-01",
    "descripcion": "G91 unida a main con autorización de Nekiz («Sí, únela a main»)."
+  },
+  {
+   "fecha": "2027-01-02",
+   "descripcion": "G92 en la rama feat/pills-cibernetica (sin unir a main): pestañas Ejemplo, Reglas y Explora en Cibernética I y II."
   }
  ],
  "comentarios": [

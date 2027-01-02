@@ -434,6 +434,20 @@ Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre 
 | 1.1.0 | 2026-12-31 | G85: laboratorio igualado al original y ampliado (fórmula literal por literal sincronizada con el mapa, forma del grupo, origen de variables, columnas de negados y afirmados, controles junto al mapa en celular). |
 | 1.0.0 | 2026-12-31 | G83: guía de 6 pasos, laboratorio animado, actividad con mapa propio e indiferentes (X). |
 
+### 11.8 Pestañas tipo pill por aprendizaje en Cibernética I y II (G92)
+
+**Versión 1.0.0 · 2 de enero de 2027.** Pedido de Nekiz (2 de enero de 2027): en la primera vista va el ejemplo, directo a la solución paso a paso con su animación, y en otra pestaña las reglas, «la parte textual», con los conceptos y descripciones. Lo arma `CIB.pills()` en `js/labs/motor-cib.js` al cargar la página, después de que los laboratorios se dibujaron; los estilos son `.pills-apr` y `.pill-apr` en `css/main.css` (mismos colores que las de Karnaugh). El HTML de las páginas y los generadores de `tools/cib/` no cambian.
+
+- **Dónde:** en cada lección (`.leccion__body`) que tiene «Conceptos y descripciones formales». Hoy son 57 páginas y 68 aprendizajes de Cib I y Cib II. Cada aprendizaje de una misma página lleva sus propias pestañas.
+- **Pestañas:** **Ejemplo** (abierta siempre al entrar): los bloques «Ejemplo interactivo…», con su formulario editable y su guardado de siempre. **Reglas:** el recuadro de definición, «Conceptos y descripciones formales» y los bloques sin controles (tablas, catálogos, jerarquías). **Explora:** simuladores, laboratorios y galerías que no son el ejemplo; solo aparece si hay. Si una lección no tiene «Ejemplo interactivo», sus bloques con controles toman el lugar del ejemplo.
+- **Debajo de las pestañas**, siempre visibles: la actividad «Inténtalo tú mismo», los ejercicios y las fuentes.
+- **Quedan fuera:** Cib I 2.11 Karnaugh (ya trae su guía y sus pestañas), Cib I 1.2 autoras y autores (fichas) y Cib I 2.1 sistemas de numeración (secuencia numerada 1 a 6 del laboratorio original), además de los anexos. Una página o lección se excluye con `data-sin-pills`.
+- **Comportamiento:** al cambiar de pestaña se lanza `resize` para que figuras y 3D se reacomoden; un enlace o un `#` de la dirección que apunta a algo dentro de una pestaña cerrada la abre; flechas, Inicio y Fin mueven entre pestañas. En celular las pestañas van en una sola fila que se desliza de lado; al imprimir se muestran todas.
+
+| Versión | Fecha | Cambios |
+|---|---|---|
+| 1.0.0 | 2027-01-02 | G92: pestañas Ejemplo, Reglas y Explora en 57 páginas de Cibernética; Karnaugh, autores y numeración quedan como estaban. |
+
 ## 12. Flujo de trabajo y checklist
 
 1. Leer la temática en el JSON (`programa-2024-unificado.json`); el texto oficial manda.

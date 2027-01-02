@@ -1145,5 +1145,87 @@
     regs.forEach(function (r) { if (r[0] === c) { try { r[1](); } catch (e) { console.error(e); } } });
   });
 
+  /* =====================================================================
+     PESTAÑAS TIPO PILL POR APRENDIZAJE (G92, pedido de Nekiz el 2 de enero de 2027)
+     En cada lección (.leccion__body) con «Conceptos y descripciones formales» se agrupan los bloques
+     (cada h3.seccion-titulo con lo que sigue hasta el siguiente) en pestañas:
+       · Ejemplo (abierta por defecto): los «Ejemplo interactivo…», directo a la solución paso a paso.
+       · Reglas: la parte textual (el recuadro de definición, los conceptos y los bloques sin controles).
+       · Explora: simuladores, laboratorios y galerías que no son el ejemplo (solo si hay).
+     La actividad «Inténtalo tú mismo» queda debajo de las pestañas, siempre visible.
+     Se arma después de que los laboratorios se dibujaron (así miden su tamaño visibles).
+     Una página o lección puede quedar fuera con data-sin-pills (Karnaugh ya trae las suyas).
+     ===================================================================== */
+  var PILL = { ej: ['Ejemplo', 'bi-play-circle'], reg: ['Reglas', 'bi-journal-text'], exp: ['Explora', 'bi-sliders'] };
+  function bloqueInteractivo(els) {
+    return els.some(function (el) {
+      if (el.matches && el.matches('.tarjeta--lab, form, canvas')) return true;
+      return !!(el.querySelector && el.querySelector('form, input, select, textarea, canvas, .tarjeta--lab, [role="slider"]'));
+    });
+  }
+  function armaPills(body, n) {
+    if (body.hasAttribute('data-sin-pills') || body.closest('[data-sin-pills]') || $('.ku-pills, .pills-apr', body)) return;
+    var hijos = [].slice.call(body.children), grupos = [], antes = [], resto = [], g = null;
+    hijos.forEach(function (el) {
+      if (resto.length || el.matches('section.intenta, .intenta')) { resto.push(el); return; }
+      if (el.matches('h3.seccion-titulo')) { g = { h: el, els: [el], t: el.textContent.trim() }; grupos.push(g); return; }
+      if (g) g.els.push(el); else antes.push(el);
+    });
+    if (!grupos.some(function (x) { return /^Conceptos y descripciones formales/.test(x.t); })) return;
+    grupos.forEach(function (x) {
+      x.k = /^Ejemplo interactivo/.test(x.t) ? 'ej' : /^Conceptos y descripciones formales/.test(x.t) ? 'reg' : bloqueInteractivo(x.els.slice(1)) ? 'exp' : 'reg';
+    });
+    if (!grupos.some(function (x) { return x.k === 'ej'; })) grupos.forEach(function (x) { if (x.k === 'exp') x.k = 'ej'; });
+    var usa = { ej: 0, reg: 0, exp: 0 }; grupos.forEach(function (x) { usa[x.k]++; });
+    if (!usa.ej || !usa.reg) return;
+    var sec = body.closest('section'), base = 'pa-' + ((sec && sec.id) || ('l' + n)), caja = document.createElement('div');
+    caja.className = 'pills-apr';
+    var tabs = document.createElement('div'); tabs.className = 'pills-apr__tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Partes de este aprendizaje');
+    caja.appendChild(tabs);
+    var paneles = {};
+    ['ej', 'reg', 'exp'].forEach(function (k) {
+      if (!usa[k]) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'pill-apr'; b.id = base + '-t-' + k; b.setAttribute('role', 'tab');
+      b.setAttribute('aria-controls', base + '-' + k); b.dataset.pill = k;
+      b.innerHTML = '<i class="bi ' + PILL[k][1] + '" aria-hidden="true"></i><span>' + PILL[k][0] + '</span>';
+      tabs.appendChild(b);
+      var p = document.createElement('div'); p.className = 'pills-apr__panel'; p.id = base + '-' + k; p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', b.id);
+      paneles[k] = p; caja.appendChild(p);
+    });
+    var ancla = antes[0] || grupos[0].h;
+    body.insertBefore(caja, ancla);
+    antes.forEach(function (el) { paneles.reg.appendChild(el); });
+    ['ej', 'reg', 'exp'].forEach(function (k) { grupos.forEach(function (x) { if (x.k === k) x.els.forEach(function (el) { paneles[k].appendChild(el); }); }); });
+    var lista = $$('[role="tab"]', tabs);
+    function ir(t, foco) {
+      lista.forEach(function (x) { var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; x.classList.toggle('on', on); var p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on; });
+      if (foco) t.focus();
+      try { window.dispatchEvent(new Event('resize')); } catch (e) { /* navegador viejo */ }
+    }
+    lista.forEach(function (t, k) {
+      t.addEventListener('click', function () { ir(t); });
+      t.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (e.key === 'Home') d = -k; if (e.key === 'End') d = lista.length - 1 - k; if (!d) return; e.preventDefault(); ir(lista[(k + d + lista.length) % lista.length], true); });
+    });
+    caja._ir = function (k) { var t = $('[data-pill="' + k + '"]', tabs); if (t) ir(t); };
+    ir(lista[0]);
+  }
+  /* Si un enlace o el # de la dirección lleva a algo dentro de una pestaña cerrada, se abre esa pestaña */
+  function abrePillDe(el) {
+    var p = el && el.closest && el.closest('.pills-apr__panel'); if (!p || !p.hidden) return;
+    var caja = p.closest('.pills-apr'), t = caja && $('[aria-controls="' + p.id + '"]', caja); if (t) t.click();
+  }
+  CIB.pills = function () { $$('.leccion__body').forEach(function (b, i) { try { armaPills(b, i); } catch (e) { console.error(e); } }); };
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+      CIB.pills();
+      if (location.hash && location.hash.length > 1) { var d = document.getElementById(location.hash.slice(1)); if (d) { abrePillDe(d); } }
+    }, 0);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+      var h = a.getAttribute('href'); if (h.length < 2) return;
+      abrePillDe(document.getElementById(h.slice(1)));
+    }, true);
+  });
+
   window.CIB = CIB;
 })();
