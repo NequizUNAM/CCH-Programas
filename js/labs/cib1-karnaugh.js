@@ -279,12 +279,6 @@
   }
   /* ritmo de las celdas de un grupo: una tras otra, sin pasar de 2.4 s */
   const ritmo = size => Math.min(300, 2400 / size);
-  /* suma de mintérminos del grupo: cada m entra al iluminarse su celda */
-  function ecGrupo(n, g, k) {
-    const dt = ritmo(g.size), o = enOrden(n, g.cov);
-    return ecuacion(pieza(`\\text{Grupo }${k + 1}=`, null) + `<span class="wz-term wz-term--suma" style="--c:${tinta(g.color)}">${o.map((m, i) => pieza((i ? '+' : '') + `m_{${m}}`, INI + Math.round(i * dt))).join('')}</span>`,
-      INI + o.length * dt + 400, `Grupo ${k + 1} igual a ${o.map(m => 'm' + m).join(' más ')}`);
-  }
   /* barrido: enciende las celdas del grupo una tras otra a partir de t0 */
   function barre(stage, n, g, t0, dur) {
     if (quieto()) return;
@@ -429,6 +423,28 @@
     return { html: h, R, ones, fin: a0 ? R.fin : fin ? VER0 + N * VERP + 400 : 0 };
   }
 
+  /* ---------- Tabla de verdad solo con los elementos del paso (G91 · 2027-01-01) ----------
+     Pedido de Nekiz: en cada paso, a la derecha del mapa (en celular, debajo) va la tabla de verdad solo con las filas que
+     ese paso usa, y entran una por una al mismo tiempo que su celda se ilumina en el mapa.
+     filas = mintérminos en el orden en que entran; o.d(k) = retraso de la fila k (null = ya está); o.g = grupo (agrega su columna y tiñe);
+     o.soloBin = sin columna F. */
+  function ttParcial(n, vals, filas, o) {
+    o = o || {};
+    const d = k => (o.d ? o.d(k) : null), g = o.g;
+    let h = `<table class="ejk-tabla ejk-parcial" aria-label="Tabla de verdad: ${filas.length} ${filas.length === 1 ? 'fila' : 'filas'} de este paso"><thead><tr><th scope="col" class="ejk-hm">m</th>` +
+      V.slice(0, n).map((x, v) => `<th scope="col" class="ejk-hbin">${x}<small>×${1 << (n - 1 - v)}</small></th>`).join('') +
+      (o.soloBin ? '' : '<th scope="col" class="ejk-hf">F</th>') + (g ? '<th scope="col" class="ejk-hg">Grupo</th>' : '') + '</tr></thead><tbody>';
+    filas.forEach((m, k) => {
+      const f = vals[m], a = at(d(k)), dg = d(k);
+      const cls = g ? 'ejk-gact' + (dg === null ? ' ya' : '') : f === 1 ? 'ejk-uno' : f === 'X' ? 'ejk-x' : '';
+      h += `<tr data-fila="${m}" class="${cls}"${g ? ` style="--gc:${g.color};--dg:${dg || 0}ms"` : ''}><td class="ejk-m${a.c}"${a.s}>${m}</td>` +
+        bin(m, n).split('').map(x => `<td class="ejk-bit${x === '1' ? ' uno' : ''}${a.c}"${a.s}>${x}</td>`).join('') +
+        (o.soloBin ? '' : `<td class="ejk-f ejk-f${f === 'X' ? 'x' : f}${a.c}"${a.s}>${vtx(f)}</td>`) +
+        (g ? `<td class="ejk-g${a.c}"${a.s}><span class="ejk-gchip" style="--c:${g.color}">${termTT(g.pat)}</span></td>` : '') + '</tr>';
+    });
+    return `<div class="ku-tt">${h}</tbody></table></div>`;
+  }
+
   /* ---------- Guía unificada (G88 · 2027-01-01) ----------
      Pedido de Nekiz: un solo ejemplo, en primera vista, con la estructura de la guía (¿Qué es? · Tablero · Colocar 1s ·
      Agrupar · Ecuación · Resultado), el diseño, los colores y la animación del antiguo ejemplo interactivo, el mapa fijo a
@@ -556,19 +572,20 @@
     const tF = { ini: [], dur: [] };
     if (f.t === 'que') {
       title = '¿Qué es un mapa de Karnaugh?';
-      body = `<p>Es la tabla de verdad acomodada en una cuadrícula: los 1 que quedan juntos se <b>agrupan</b> y cada grupo da un término corto. Así sale la expresión mínima sin aplicar ley por ley.</p>
+      const el = sol.ones.concat(sol.dcs); fin = 200 + el.length * 120;
+      body = `${el.length ? ttParcial(n, vals, el, { d: k => 200 + k * 120 }) : ''}<p class="ku-nota">Estas son las filas de la tabla de verdad donde <b>F = 1</b>${sol.dcs.length ? ' (y las X)' : ''}. El mapa de Karnaugh las acomoda en una cuadrícula: los 1 que quedan juntos se <b>agrupan</b> y cada grupo da un término corto.</p>
         <div class="kg-route" aria-label="Ruta de trabajo"><span><i class="bi bi-table"></i>Tabla de verdad</span><i class="bi bi-chevron-right"></i><span><i class="bi bi-grid-3x3"></i>Mapa</span><i class="bi bi-chevron-right"></i><span><i class="bi bi-bounding-box"></i>Grupos</span><i class="bi bi-chevron-right"></i><span><i class="bi bi-flag-fill"></i>Ecuación mínima</span></div>
-        <div class="ku-lbl">Función a simplificar</div>${ecSuma(n, sol.ones, sol.dcs, () => null)}`;
+        ${ecSuma(n, sol.ones, sol.dcs, () => null)}`;
     } else if (f.t === 'tablero') {
-      title = 'El tablero: mintérminos y código Gray'; fin = 300 + 450 * (lay(n).C + 1);
-      body = `<p>Cada celda es una fila de la tabla de verdad: trae su número <b>m</b> y su binario. Filas y columnas siguen el <b>código Gray</b>: de una a la siguiente cambia <b>un solo bit</b>, también de una orilla a la otra.</p>${grayTira(n)}`;
+      title = 'El tablero: mintérminos y código Gray'; fin = Math.max(300 + 450 * (lay(n).C + 1), 150 + (1 << n) * 110);
+      body = `${ttParcial(n, vals, Array.from({ length: 1 << n }, (_, m) => m), { d: k => 150 + k * 110, soloBin: true })}<p class="ku-nota">Cada celda es una fila de la tabla de verdad: trae su número <b>m</b> y su binario. Filas y columnas siguen el <b>código Gray</b>: de una a la siguiente cambia <b>un solo bit</b>, también de una orilla a la otra.</p>${grayTira(n)}`;
     } else if (f.t === 'unos') {
       title = 'Colocar los 1: de la tabla de verdad al mapa'; fin = tt.fin;
-      body = `<p>${pc ? 'Cada fila: bit × peso, y la suma da su número <b>m</b>. ' : ''}Donde <b>F = 1</b>, su 1 cae en la celda <b>m</b> del mapa${sol.dcs.length ? '; las X son indiferentes' : ''}.</p><div class="ku-tt">${tt.html}</div>`;
+      body = `<div class="ku-tt">${tt.html}</div><p class="ku-nota">${pc ? 'Cada fila: bit × peso, y la suma da su número <b>m</b>. ' : ''}Donde <b>F = 1</b>, su 1 cae en la celda <b>m</b> del mapa${sol.dcs.length ? '; las X son indiferentes' : ''}.</p>`;
     } else if (f.t === 'grupo') {
       color = g.color; title = `Agrupar · grupo ${f.g + 1} de ${G}`; fin = INI + g.size * ritmo(g.size) + 400;
       const fm = forma(n, g.cov), extra = [fm.vuelta ? 'cruza el borde: el mapa da la vuelta' : '', g.x.length ? `usa ${g.x.map(m => 'm' + m).join(', ')} (X) como 1` : '', sol.groups.slice(0, f.g).some(h => h.cov.some(m => g.cov.includes(m))) ? 'comparte celdas con otro grupo' : ''].filter(Boolean);
-      body = `${rotulo(n, g, f.g)}${ecGrupo(n, g, f.g)}<p class="ku-nota">${g.size === 1 ? '1 celda sola: no se elimina ninguna variable' : `${g.size} = 2<sup>${g.p}</sup> celdas → se ${g.p === 1 ? 'elimina' : 'eliminan'} <b>${g.p}</b> variable${g.p === 1 ? '' : 's'}`}${extra.length ? ' · ' + extra.join(' · ') : ''}.</p>`;
+      body = `${rotulo(n, g, f.g)}${ttParcial(n, vals, enOrden(n, g.cov), { g, d: k => INI + Math.round(k * ritmo(g.size)) })}<p class="ku-nota">${g.size === 1 ? '1 celda sola: no se elimina ninguna variable' : `${g.size} = 2<sup>${g.p}</sup> celdas → se ${g.p === 1 ? 'elimina' : 'eliminan'} <b>${g.p}</b> variable${g.p === 1 ? '' : 's'}`}${extra.length ? ' · ' + extra.join(' · ') : ''}.</p>`;
     } else if (f.t === 'ecuacion') {
       color = g.color; title = `Ecuación · término del grupo ${f.g + 1}`; fin = retraso(n) + VUELO;
       body = `${tablaExtrae(n, g.cov, g.color, true)}<p class="ku-nota"><span class="wz-keep px-2 rounded">no cambia</span> se queda (1 → directa, 0 → <span class="ov ku-neg">negada</span>) · <span class="wz-drop px-2 rounded">cambia</span> se elimina</p>${ecExtrae(sol, f.g)}`;
@@ -584,8 +601,8 @@
           tF.dur[k] = Math.round(dt * q) - tF.ini[k]; return `${mas}<span class="wz-term" style="--c:${tinta(x.color)}">${t}</span>`;
         }).join('');
         body = `${ecuacion(pieza('F=', 0) + piezas, dt * q + 400, leeF(sol.groups), ' wz-final')}
-          <p class="ku-nota"><i class="bi bi-graph-down-arrow me-1"></i>De <b>${sol.ones.length} ${sol.ones.length === 1 ? 'mintérmino' : 'mintérminos'} (${sol.ones.length * n} literales)</b> a <b>${G} ${G === 1 ? 'término' : 'términos'} (${lits} ${lits === 1 ? 'literal' : 'literales'})</b>. La columna <b>F mínima</b> comprueba que coincide con la tabla.</p>
-          <div class="ku-tt">${tt.html}</div>`;
+          <div class="ku-tt">${tt.html}</div>
+          <p class="ku-nota"><i class="bi bi-graph-down-arrow me-1"></i>De <b>${sol.ones.length} ${sol.ones.length === 1 ? 'mintérmino' : 'mintérminos'} (${sol.ones.length * n} literales)</b> a <b>${G} ${G === 1 ? 'término' : 'términos'} (${lits} ${lits === 1 ? 'literal' : 'literales'})</b>. La columna <b>F mínima</b> comprueba que coincide con la tabla.</p>`;
         fin = Math.max(dt * q + 400, tt.fin);
       }
     }
@@ -598,6 +615,8 @@
     else if (f.t === 'ecuacion') dibujar(wrap, n, sol.groups, { show: [f.g], active: f.g });
     else if (f.t === 'final') dibujar(wrap, n, sol.groups, { stagger: true, turnos: tF.ini });
     else dibujar(wrap, n, [], {});
+    if (f.t === 'que' && !quieto()) sol.ones.concat(sol.dcs).forEach((m, k) => { const td = $(`#ku-c-${m}`); if (td) { td.classList.add('wz-tinte'); td.style.setProperty('--b', '#2f9e44'); td.style.setProperty('--d', `${200 + k * 120}ms`); } });
+    if (f.t === 'tablero' && !quieto()) for (let m = 0; m < 1 << n; m++) { const td = $(`#ku-c-${m}`); if (td) { td.classList.add('wz-tinte'); td.style.setProperty('--b', 'var(--rc2)'); td.style.setProperty('--d', `${150 + m * 110}ms`); } }
     if (cae) tt.ones.forEach((m, k) => { const td = $(`#ku-c-${m}`); if (td) td.style.setProperty('--d', `${tt.R.d0 + k * tt.R.uno}ms`); });
     if (g) {
       const L = lay(n), mix = a => `color-mix(in srgb, ${g.color} ${a}%, #fff)`, dt = f.t === 'grupo' ? ritmo(g.size) : 0;

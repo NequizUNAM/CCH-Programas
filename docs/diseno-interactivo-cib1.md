@@ -26,6 +26,28 @@ Propuesta de animaciones y diseños interactivos por temática. Cada propuesta p
   - El tema oscuro o claro se cambia con clases.
   - En la U3, la salida esperada en consola se verificó paso a paso (JLS y API).
 
+## Patrón: paso a paso en dos columnas (versión 1.0 · 1 de enero de 2027)
+
+Pedido de Nekiz (G91). Se aplicó primero en **2.11 Mapas de Karnaugh** (`js/labs/cib1-karnaugh.js`, `css/cib-karnaugh.css`); se adaptará a otras materias y unidades **solo donde aplique** (un tema con una figura que se anima y una tabla que la explica).
+
+| Vista | Disposición |
+|---|---|
+| Computadora (≥ 992 px) | Siempre dos columnas. **Izquierda:** la figura animada (el mapa), fija al desplazarse. **Derecha:** la tabla de verdad **solo con los elementos del paso**, en asíncrono, y debajo un texto corto. |
+| Celular (< 992 px) | Una sola columna por paso: primero la figura, debajo su tabla. Al avanzar se repite: figura y tabla del siguiente conjunto. Así cada paso cabe en una sola vista. |
+
+Reglas:
+
+1. **Una tabla por paso, solo con sus filas.** En Karnaugh: ¿Qué es? → filas con F = 1 (y X); Tablero → todas con su binario; Colocar 1s → la tabla completa que se arma (binario, ecuación bit × peso, F, mintérmino); Agrupar → solo las filas del grupo, con su color; Ecuación → las filas del grupo con lo que cambia y lo que se queda; Resultado → la tabla completa con la columna de comprobación.
+2. **Mismo reloj.** Cada fila entra (retraso de CSS `--d`) al mismo tiempo que su celda se ilumina en la figura; «Reproducir» espera lo que tarda la animación del paso.
+3. **La tabla va primero** en la columna derecha (o debajo de la figura en celular); el texto, después y en una o dos frases.
+4. **Colores de la paleta común:** binario en azul (`--nb2t`), pesos y decimal en morado (`--nb10t`), negación en rojo NOT (`--op-not`), cada grupo con su color.
+5. **Ligero:** 2D con CSS, sin bibliotecas nuevas; en celular la tabla es compacta (sin columnas de ecuación ni mintérmino) para caber en 360 px; con movimiento reducido se muestra el estado final.
+6. **Pasos arriba, conceptos después:** los pasos van en primera vista; definiciones, reglas y recomendaciones en pestañas tipo pill, cada una con su fuente.
+
+| Versión | Fecha | Cambios |
+|---|---|---|
+| 1.0 | 2027-01-01 | Patrón creado en Karnaugh (G91). |
+
 ## Unidad 1. La cibernética
 
 | Temática | Animaciones e interacciones | Base |
@@ -52,7 +74,7 @@ Propuesta de animaciones y diseños interactivos por temática. Cada propuesta p
 | 2.8 Caja negra | (M) Datasheets: compuertas 7400, 7402, 7404, 7408, 7432 y 7486 con distribución de terminales e interruptores. (M) La caja negra misteriosa: deducir la función probando entradas **(P)**. (EJ) Del problema a la función. | All About Circuits, cap. 7 |
 | 2.9 Suma de productos | (EJ) De la tabla de verdad a los mintérminos. | All About Circuits, cap. 7 |
 | 2.10 Simplificación | (EJ) Simplificación paso a paso con la ley aplicada. (M) Comprobador de equivalencia. | All About Circuits, cap. 7 |
-| 2.11 Mapas de Karnaugh | (EJ) Simplifica con el mapa. (M) Celdas 0 → 1 → X con agrupación automática. | Karnaugh (1953); All About Circuits, cap. 8 |
+| 2.11 Mapas de Karnaugh | (EJ) Guía paso a paso en dos columnas (mapa animado y tabla de verdad del paso; ver «Patrón: paso a paso en dos columnas»), con guardado por día. (M) Celdas 0 → 1 → X con agrupación automática. | Karnaugh (1953); All About Circuits, cap. 8 |
 | 2.12 Implementación | (EJ) De la expresión a la lista de material: circuitos 74LS08, 74LS32 y 74LS04. | Hojas de datos de TI |
 | 2.13 Construcción o simulación | (M) Simulador de semisumador, sumador completo y restadores. (EJ) Guía de armado en la protoboard **(P)**. | All About Circuits, cap. 9; Tinkercad |
 | 2.14 Circuitos complejos | (EJ) Sumador y restador de 4 bits con acarreo en cascada. | All About Circuits, cap. 9; hoja de datos SN74LS283 |

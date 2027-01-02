@@ -258,7 +258,6 @@ td.ejk-a,th.ejk-a{animation-name:ejkCelda}
 .ku-der>p{font-size:1.05rem}
 .ku-entra{animation:wzIn .35s both}
 .ku-nota{font-size:.98rem;color:#334155;margin:.7rem 0}
-.ku-lbl{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#475569;margin-top:1rem}
 .ku-tt{overflow-x:auto;max-width:100%;margin-top:.6rem}
 .ku-neg{color:var(--op-not)}
 .ku .wz-origen{min-height:5rem}
@@ -318,3 +317,11 @@ td.ejk-a,th.ejk-a{animation-name:ejkCelda}
   .ku-pill{flex:1 1 auto;padding:.3rem .8rem}
   .kg-route span{padding:.3rem .55rem;font-size:.9rem}
 }
+
+/* ===== G91 (2027-01-01) · Paso a paso en dos columnas: mapa animado y tabla de verdad solo con las filas del paso ===== */
+.ejk-tabla tr.ejk-gact>td{background:color-mix(in srgb,var(--gc) 13%,#fff);animation:ejkGrupo .5s both;animation-delay:var(--dg,0ms)}
+.ejk-tabla tr.ejk-gact>td.ejk-a{animation:ejkCelda .38s both,ejkGrupo .5s both;animation-delay:var(--d,0ms),var(--dg,0ms)}
+.ejk-tabla tr.ejk-gact.ya>td{animation:none}
+.ejk-parcial{margin:0 0 .4rem}
+.ku-der>.ku-tt:first-of-type,.ku-der>.wz-forma+.ku-tt{margin-top:.2rem}
+@media (prefers-reduced-motion:reduce){.ejk-tabla tr.ejk-gact>td{animation-duration:.01ms!important;animation-delay:0ms!important}}

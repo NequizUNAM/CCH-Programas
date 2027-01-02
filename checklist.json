@@ -62,9 +62,9 @@
    }
   },
   "tareas": {
-   "total": 100,
+   "total": 101,
    "en-progreso": 1,
-   "hecho": 88,
+   "hecho": 89,
    "pendiente": 7,
    "revisar": 4
   },
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 175
+  "bitacora": 176
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1495,6 +1495,22 @@
     "README.md"
    ],
    "notas": "Hecho en la rama feat/karnaugh-guardado-dia (README 11.7, versión 1.4.0). Probado con jsdom: guardado al escribir, registro por día sin repetir, recarga tras volver a abrir la página, otro día, borrar día y mapa de la actividad; 1366 y 390 px sin errores. La auditoría de celular se hizo revisando los anchos en el CSS (tabla compacta cabe en 360 px, controles en rejilla); no hay navegador real en la nube, falta verlo en su celular. Unido a main con autorización de Nekiz («Sí, únela a main», 2027-01-01). Pendiente de Nekiz: verlo en su celular."
+  },
+  {
+   "id": "G91",
+   "grupo": "cib1",
+   "titulo": "Cib I 2.11 — patrón paso a paso en dos columnas: mapa animado y tabla de verdad solo con las filas del paso",
+   "estado": "hecho",
+   "fecha": "2027-01-01",
+   "pedido": "Nekiz (2027-01-01): «para karnaugh siempre se ve una vista de dos columnas, lado izquierdo la tabla animada, lado derecho la tabla de verdad pero solo de los elementos en asíncrona manteniendo el paso a paso; para vista celular solo se verá una columna: primero la tabla, después la tabla de verdad, de nuevo la tabla para el siguiente conjunto… y documenta este diseño». Primero en Karnaugh; después en otros temas solo si es el caso.",
+   "archivos": [
+    "js/labs/cib1-karnaugh.js",
+    "css/cib-karnaugh.css",
+    "materias/cib1/u2-11-mapas-de-karnaugh.html",
+    "docs/diseno-interactivo-cib1.md",
+    "README.md"
+   ],
+   "notas": "Hecho en la rama feat/karnaugh-dos-columnas (README 11.7 v1.5.0; patrón v1.0 en docs/diseno-interactivo-cib1.md). Probado con jsdom a 1366 y 390 px: cada paso trae su tabla de verdad parcial (F = 1, todas con binario, la completa que se arma, filas del grupo, filas del grupo con cambia/se queda, completa con comprobación) sincronizada con la figura; 0 errores propios; guardado por día intacto. Sin navegador real. Pendiente de Nekiz: verlo y autorizar la unión a main. Pendiente después: adaptar el patrón a otros temas solo donde aplique."
   }
  ],
  "portal": {
@@ -10027,6 +10043,11 @@
        "fecha": "2027-01-01",
        "descripcion": "G89: guardado por día en localStorage de las funciones editadas y auditoría de la guía en celular.",
        "aplicado": false
+      },
+      {
+       "fecha": "2027-01-01",
+       "descripcion": "G91: patrón paso a paso en dos columnas (mapa animado y tabla de verdad solo con las filas del paso); en celular una columna por paso.",
+       "aplicado": false
       }
      ],
      "fig3d": {
@@ -17415,6 +17436,10 @@
   {
    "fecha": "2027-01-01",
    "descripcion": "G89 unida a main con autorización de Nekiz («Sí, únela a main»)."
+  },
+  {
+   "fecha": "2027-01-01",
+   "descripcion": "G91 en la rama feat/karnaugh-dos-columnas (sin unir a main); patrón documentado en docs/diseno-interactivo-cib1.md."
   }
  ],
  "comentarios": [
