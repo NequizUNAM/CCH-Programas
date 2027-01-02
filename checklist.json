@@ -62,9 +62,9 @@
    }
   },
   "tareas": {
-   "total": 102,
+   "total": 103,
    "en-progreso": 1,
-   "hecho": 90,
+   "hecho": 91,
    "pendiente": 7,
    "revisar": 4
   },
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 179
+  "bitacora": 180
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1527,6 +1527,23 @@
     "materias/cib2/*.html (solo huellas ?v=)"
    ],
    "notas": "Hecho en la rama feat/pills-cibernetica (README 11.8, versión 1.0.0). Probado con jsdom en las 60 temáticas de Cib I y Cib II: 68 aprendizajes de 57 páginas con pestañas, Ejemplo abierta al entrar, cambio de pestaña correcto en las 68, la actividad «Inténtalo tú mismo» queda debajo, 0 errores. Sin pestañas a propósito: Karnaugh, autores y numeración. Sin navegador real en la nube: falta verlo en su celular. Unido a main con autorización de Nekiz («Sí, únela a main», 2027-01-02). Pendiente de Nekiz: verlo en su celular."
+  },
+  {
+   "id": "G93",
+   "grupo": "est2",
+   "titulo": "Est II 1.3 y 1.4 — cada temática con su parte, sin repetir secciones, y ejercicios nuevos de repaso",
+   "estado": "hecho",
+   "fecha": "2027-01-02",
+   "pedido": "Nekiz (2027-01-02): «No elimines las páginas de las temáticas, solo unifica o secciona el contenido de una mejor manera y si se repite la información crea nuevos ejercicios como de repaso».",
+   "archivos": [
+    "js/labs/est/tema.js",
+    "js/labs/est2-u1-t03-ej.js",
+    "js/labs/est2-u1-t04-ej.js",
+    "materias/est2/u1-03-variables-aleatorias-continuas-y-sus-funciones-de-densidad.html",
+    "materias/est2/u1-04-distribucion-normal.html",
+    "README.md"
+   ],
+   "notas": "Hecho en la rama feat/est2-normal-secciones (README 11.4, G93 v1.0.0). 1.3: solo «La probabilidad como área bajo la curva» + 5 ejercicios (1 nuevo: del histograma a la densidad). 1.4: las 10 secciones de la normal + «Repaso y práctica» con 4 ejercicios nuevos (Regla empírica, simetría, complemento, ≤ y <). Cifras verificadas con Python. Probado con jsdom a 1366 y 390 px: grupos ocultos, barra de secciones solo con lo propio, tarjetas de enlace entre 1.3 y 1.4, 0 errores. Est I 3.1–3.4 y Est II 1.1 no usan solo: sin cambios. Sin navegador real: falta verlo en su celular. Pendiente: que Nekiz autorice unir a main."
   }
  ],
  "portal": {
@@ -17468,6 +17485,10 @@
   {
    "fecha": "2027-01-02",
    "descripcion": "G92 unida a main con autorización de Nekiz («Sí, únela a main»)."
+  },
+  {
+   "fecha": "2027-01-02",
+   "descripcion": "G93 en la rama feat/est2-normal-secciones (sin unir a main): Est II 1.3 y 1.4 sin secciones repetidas, con ejercicios de repaso."
   }
  ],
  "comentarios": [

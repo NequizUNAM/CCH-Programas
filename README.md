@@ -383,6 +383,12 @@ Las páginas de Matemáticas I (1.1 ampliada y 1.3 a 4.6) se construyeron sobre 
 - `scrollWidth === innerWidth` a 390 px y a 1280 px.
 - Resultados comprobados a mano contra la salida del código.
 
+- **Temáticas sin contenido repetido (G93, versión 1.0.0 · 2 de enero de 2027):** pedido de Nekiz: «No elimines las páginas de las temáticas; solo unifica o secciona el contenido de una mejor manera y, si se repite la información, crea nuevos ejercicios como de repaso». Con `EST_TEMA.solo` (`js/labs/est/tema.js`) una página que comparte app con otra muestra solo sus secciones: se ocultan los otros grupos y «Todo el material», la barra de secciones y el contador «Sección i de n» cuentan solo las suyas, y `EST_TEMA.ver` pone al final una tarjeta que lleva a la temática donde vive lo demás. Primer caso, Est II 1.3 y 1.4 (antes compartían diez secciones casi iguales): 1.3 se queda con «La probabilidad como área bajo la curva» y sus actividades, más un ejercicio nuevo de repaso «del histograma a la densidad»; 1.4 se queda con las diez secciones de la normal y estrena «Repaso y práctica» (`js/labs/est2-u1-t04-ej.js`, 4 ejercicios que repasan el área como probabilidad con la campana y la Regla empírica). Ninguna página ni sección se borró; los enlaces «Se trabaja en» de 1.3 ahora llevan a sus ejercicios.
+
+  | Versión | Fecha | Cambios |
+  |---|---|---|
+  | 1.0.0 | 2027-01-02 | G93: `EST_TEMA.solo` y `EST_TEMA.ver`; Est II 1.3 y 1.4 sin repetir secciones, con ejercicios de repaso. |
+
 ### 11.5 Modelos 3D de Cibernética I con three.js (G29)
 
 - **Regla:** cada figura se ve en 2D por defecto y el interruptor «2D | 3D» la cambia (verificación 120). `?vista=3d` en la dirección abre todas en 3D (pruebas y clase) y `?vista=2d`, todas en 2D con el interruptor.

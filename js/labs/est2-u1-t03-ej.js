@@ -2,7 +2,9 @@
    Áreas verificadas con PHP por integración numérica (Simpson) además de las figuras (verificación 119):
    U(0, 6): área 1, P(X ≤ 2) = 1/3, P(1.5 ≤ X ≤ 4.5) = 0.5, E(X) = 3; triangular 0–4–8: f(4) = 0.25, P(X ≤ 2) = 0.125,
    P(2 ≤ X ≤ 6) = 0.75, P(X > 5) = 0.28125; f(x) = kx en [0, 5]: k = 0.08, P(X ≤ 2.5) = 0.25, P(1 ≤ X ≤ 3) = 0.32;
-   U(2, 8): P(X < 5) = 0.5, P(3 < X < 7) = 2/3, P(X = 5) = 0. */
+   U(2, 8): P(X < 5) = 0.5, P(3 < X < 7) = 2/3, P(X = 5) = 0.
+   G93, repaso del histograma (clases de 2 min, fr 0.10, 0.25, 0.35, 0.20, 0.10): densidad de [4, 6) = 0.175, área total 1,
+   P(2 ≤ X < 6) = 0.6, P(3 ≤ X < 5) = 0.3 (verificado con Python). */
 (function () {
   'use strict';
   if (!window.EJP) return;
@@ -25,6 +27,22 @@
   var u6 = function (x) { return x >= 0 && x <= 6 ? 1 / 6 : 0; }, tri = function (x) { return x < 0 || x > 8 ? 0 : x <= 4 ? x / 16 : (8 - x) / 16; };
   var kx = function (x) { return x >= 0 && x <= 5 ? 0.08 * x : 0; }, u28 = function (x) { return x >= 2 && x <= 8 ? 1 / 6 : 0; };
   var YU = [[0, '0'], [1 / 6, '1/6']], YT = [[0, '0'], [0.125, '0.125'], [0.25, '0.25']], YK = [[0, '0'], [0.2, '0.2'], [0.4, '0.4']];
+
+  /* G93 · histograma de frecuencias relativas con la altura como densidad (fr ÷ ancho); [a, b] sombreado si se da */
+  var histo = function (fr, w, a, b, lab) {
+    var W = 330, H = 190, L = 44, B = 30, n = fr.length, x1 = n * w, ym = 0.2;
+    var sx = function (v) { return L + v / x1 * (W - L - 14); }, sy = function (v) { return H - B - v / ym * (H - B - 14); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + (lab || 'Histograma de densidad') + '">';
+    [[0.05, '0.05'], [0.1, '0.1'], [0.15, '0.15']].forEach(function (v) { s += '<line x1="' + L + '" x2="' + (W - 10) + '" y1="' + sy(v[0]) + '" y2="' + sy(v[0]) + '" stroke="#e2e8f0"/><text x="' + (L - 5) + '" y="' + (sy(v[0]) + 4) + '" text-anchor="end" font-size="10" fill="#64748b">' + v[1] + '</text>'; });
+    fr.forEach(function (f, i) {
+      var h = f / w, x0 = i * w;
+      s += '<rect class="est-grow" x="' + sx(x0) + '" y="' + sy(h) + '" width="' + (sx(x0 + w) - sx(x0)) + '" height="' + (sy(0) - sy(h)) + '" fill="#dbeafe" stroke="#1c7ed6"/>';
+      if (a != null) { var p = Math.max(a, x0), q = Math.min(b, x0 + w); if (q > p) s += '<rect x="' + sx(p) + '" y="' + sy(h) + '" width="' + (sx(q) - sx(p)) + '" height="' + (sy(0) - sy(h)) + '" fill="#e8590c" fill-opacity=".45"/>'; }
+    });
+    for (var i = 0; i <= n; i++) s += '<text x="' + sx(i * w) + '" y="' + (H - B + 15) + '" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">' + (i * w) + '</text>';
+    return s + '<line x1="' + (L - 4) + '" x2="' + (W - 8) + '" y1="' + sy(0) + '" y2="' + sy(0) + '" stroke="#334155" stroke-width="1.5"/><text x="12" y="' + ((H - B) / 2) + '" transform="rotate(-90 12 ' + ((H - B) / 2) + ')" text-anchor="middle" font-size="10" fill="#64748b">densidad</text></svg>';
+  };
+  var FR = [0.10, 0.25, 0.35, 0.20, 0.10];
 
   EJP.monta({
     sub: 'Contextos ficticios. La probabilidad es un área: resuélvela con rectángulos, triángulos y trapecios',
@@ -73,7 +91,17 @@
           ['c', 'a) Rectángulos', [dens(u28, 1, 9, 0.24, 3, 7, NA, [2, 3, 5, 7, 8], YU, 'Área de 3 a 7'), 'P(X < 5) = ' + C(AZ, '(5 - 2)') + ' \\cdot ' + C(NA, '\\tfrac{1}{6}') + ' = ' + C(RO, '0.5'), 'P(3 < X < 7) = ' + C(AZ, '4') + ' \\cdot ' + C(NA, '\\tfrac{1}{6}') + ' = ' + C(RO, '\\tfrac{2}{3}') + ' \\approx 0.67']],
           ['v', 'b) Un punto tiene ancho 0', ['P(X = 5) = ' + C(AZ, '0') + ' \\cdot \\tfrac{1}{6} = ' + C(RO, '0'), '\\Rightarrow\\; P(X < 5) = P(X \\le 5) = 0.5']],
           ['d', 'c) Discreta: se cuenta; continua: se mide', '<div class="small">El número de libros se <b>cuenta</b> (0, 1, 2, …): es <b style="color:' + RO + '">discreta (1)</b>. El peso se <b>mide</b> y puede tomar cualquier valor de un intervalo: es continua. En una discreta sí importa la diferencia entre &lt; y ≤.</div>']],
-        res: 'a) 0.5 y 2/3 ≈ 0.67 · b) 0 · c) 1 (discreta)' }
+        res: 'a) 0.5 y 2/3 ≈ 0.67 · b) 0 · c) 1 (discreta)' },
+      { t: 'Repaso: del histograma a la densidad', tema: 'Histograma', c: AZ,
+        enun: 'Se midió la <b class="ejp-va">X = minutos que tarda un alumno en llegar a su salón</b> desde la entrada (datos ficticios). Las frecuencias relativas por clase de 2 minutos son: [0, 2) 0.10 · [2, 4) 0.25 · [4, 6) 0.35 · [6, 8) 0.20 · [8, 10] 0.10. En el histograma, la altura de cada barra es su <b>densidad</b>: frecuencia relativa ÷ ancho de la clase.',
+        fig: histo(FR, 2, null, null, 'Histograma de densidad de 0 a 10 minutos'),
+        qs: [{ l: 'a) Altura (densidad) de la clase [4, 6)', a: 0.175, tol: 0.002 }, { l: 'b) Suma de las áreas de todas las barras', a: 1, tol: 0.003 }, { l: 'c) P(2 ≤ X < 6)', a: 0.6, tol: 0.003 }, { l: 'd) P(3 ≤ X < 5)', a: 0.3, tol: 0.003 }],
+        pasos: [
+          ['f', 'a) La altura es la densidad', C(NA, '\text{altura}') + ' = \frac{\text{frecuencia relativa}}{' + C(AZ, '\text{ancho}') + '} = \frac{0.35}{' + C(AZ, '2') + '} = ' + C(RO, '0.175'), 'Así el área de la barra (ancho · altura) vuelve a ser su frecuencia relativa.'],
+          ['v', 'b) El área total es 1, como en una densidad', C(AZ, '2') + '(0.05 + 0.125 + 0.175 + 0.1 + 0.05) = ' + C(VE, '1')],
+          ['c', 'c) Suma las áreas de [2, 4) y [4, 6)', [histo(FR, 2, 2, 6, 'Área de 2 a 6'), 'P(2 \le X < 6) = ' + C(AZ, '2') + ' \cdot ' + C(NA, '0.125') + ' + ' + C(AZ, '2') + ' \cdot ' + C(NA, '0.175'), '= 0.25 + 0.35 = ' + C(RO, '0.6')]],
+          ['c', 'd) Un intervalo que corta dos barras: solo la parte de cada una', [histo(FR, 2, 3, 5, 'Área de 3 a 5'), 'P(3 \le X < 5) = ' + C(AZ, '1') + ' \cdot ' + C(NA, '0.125') + ' + ' + C(AZ, '1') + ' \cdot ' + C(NA, '0.175'), '= 0.125 + 0.175 = ' + C(RO, '0.3')], 'Con clases cada vez más angostas, el contorno del histograma se suaviza en una curva de densidad; en 1.4 se ve cómo nace la campana.']],
+        res: 'a) 0.175 · b) 1 · c) 0.6 · d) 0.3' }
     ]
   });
 })();
