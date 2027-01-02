@@ -342,7 +342,7 @@
 
   /* ---------- Mapa de tu función (actividad) ---------- */
   const KMX = { n: 4, vals: [], sol: null };
-  function kmxSet(n, ones) { KMX.n = n; KMX.vals = Array.from({ length: 1 << n }, (_, m) => (ones.includes(m) ? 1 : 0)); }
+  function kmxSet(n, ones, quieto) { KMX.n = n; KMX.vals = Array.from({ length: 1 << n }, (_, m) => (ones.includes(m) ? 1 : 0)); if (!quieto) alm.guardar(KMX_ID, { n, vals: KMX.vals }); }
   function kmxRender(sel) {
     const blk = $('#kmx-block'); if (!blk) return;
     cerrarPops();
@@ -366,6 +366,7 @@
   function kmxToggle(m) {
     const foco = document.activeElement && document.activeElement.closest && document.activeElement.closest('#kmx-block');
     const v = KMX.vals[m]; KMX.vals[m] = v === 0 ? 1 : v === 1 ? 'X' : 0;
+    alm.guardar(KMX_ID, { n: KMX.n, vals: KMX.vals });
     kmxRender(m);
     const td = $(`#kmx-c-${m}`); if (td && foco) td.focus({ preventScroll: true });
   }
@@ -442,6 +443,32 @@
     for (const x of String(s || '').split(/[\s,;]+/).filter(Boolean)) { if (!/^\d+$/.test(x) || +x >= N) return null; if (!out.includes(+x)) out.push(+x); }
     return out.sort((a, b) => a - b);
   }
+  /* ---------- Guardado por día (G89, pedido de Nekiz por voz el 1 de enero de 2027) ----------
+     «Los ejemplos, cuando yo los edite, que se guarden en el localStorage … por día». Lo que escribes se guarda al momento
+     (último estado) y cada función que resuelves queda en un registro por fecha: hasta 20 por día y los últimos 60 días,
+     solo en este navegador. Desde ahí se vuelve a cargar con un toque. */
+  const DIA_ID = 'CIB1-U2-T11-km-dias', KMX_ID = 'CIB1-U2-T11-kmx', MAX_DIA = 20, MAX_DIAS = 60;
+  const alm = { leer: id => (window.Util && Util.ejemplo ? Util.ejemplo.leer(id) : null), guardar: (id, v) => { if (window.Util && Util.ejemplo) Util.ejemplo.guardar(id, v); } };
+  const dos = x => String(x).padStart(2, '0');
+  const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`; };
+  const diaTxt = k => { try { return new Date(k + 'T12:00:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return k; } };
+  function diasLeer() { const r = alm.leer(DIA_ID); return r && typeof r === 'object' && !Array.isArray(r) ? r : {}; }
+  function diaAgrega(d) {
+    const reg = diasLeer(), k = hoy(), t = new Date();
+    reg[k] = [{ n: d.n, m: d.m, x: d.x, h: `${dos(t.getHours())}:${dos(t.getMinutes())}` }].concat((reg[k] || []).filter(e => !(e.n === d.n && e.m === d.m && e.x === d.x))).slice(0, MAX_DIA);
+    Object.keys(reg).sort().reverse().slice(MAX_DIAS).forEach(x => { delete reg[x]; });
+    alm.guardar(DIA_ID, reg); kuDias(k);
+  }
+  function kuDias(dia) {
+    const box = $('#ku-dias'); if (!box) return;
+    const reg = diasLeer(), dias = Object.keys(reg).filter(k => Array.isArray(reg[k]) && reg[k].length).sort().reverse();
+    if (!dias.length) { box.innerHTML = '<span class="ku-dias__t"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>Guardados por día</span><span class="ku-dias__vacio">Cada función que resuelvas se guarda aquí con su fecha, en este navegador.</span>'; return; }
+    const k = dias.includes(dia) ? dia : dias[0];
+    box.innerHTML = `<label class="ku-dias__t" for="ku-dia"><i class="bi bi-clock-history me-1" aria-hidden="true"></i>Guardados por día</label>
+      <select id="ku-dia">${dias.map(x => `<option value="${x}"${x === k ? ' selected' : ''}>${diaTxt(x)} (${reg[x].length})</option>`).join('')}</select>
+      <span class="ku-dias__l" role="group" aria-label="Funciones guardadas el ${diaTxt(k)}">${reg[k].map((e, j) => `<button type="button" class="chipx ku-dchip" data-kudia="${k}|${j}" title="Guardada a las ${esc(e.h || '')}">${esc(e.n)} var · Σm(${esc(e.m || '—')})${e.x ? ` + d(${esc(e.x)})` : ''}</button>`).join('')}</span>
+      <button type="button" class="ku-dias__borra" id="ku-dia-borra" aria-label="Borrar las funciones guardadas el ${diaTxt(k)}" title="Borrar este día"><i class="bi bi-trash3" aria-hidden="true"></i></button>`;
+  }
   function kuHTML() {
     return `<form class="ku-fn" id="ku-fn" novalidate>
   <div class="mx-chips" role="group" aria-label="Funciones de ejemplo">${EJEMPLOS.map((e, k) => `<button type="button" class="chipx" data-kuej="${k}">${e[0]}</button>`).join('')}</div>
@@ -450,7 +477,7 @@
     <label for="ku-m" class="mx-ancho" style="--w:22ch">Mintérminos<input id="ku-m" name="m" type="text" autocomplete="off" spellcheck="false"></label>
     <label for="ku-x" class="mx-ancho" style="--w:12ch">Indiferentes (opcional)<input id="ku-x" name="x" type="text" autocomplete="off" spellcheck="false"></label>
     <button type="submit" class="btn-lab">Resolver</button><button type="button" class="btn-lab btn-lab--sec" id="ku-reset">Restablecer propuesta</button>
-  </div><p class="lab-msg" id="ku-msg" role="alert"></p></form>
+  </div><p class="lab-msg" id="ku-msg" role="alert"></p><div class="ku-dias" id="ku-dias"></div></form>
 <nav class="kg-steps" id="kg-steps" aria-label="Pasos de la guía de Karnaugh"></nav>
 <div class="kg-nav ku-ctl">
   <button type="button" class="mbtn" style="--c:#475569" id="ku-prev"><i class="bi bi-chevron-left me-1"></i>Anterior</button>
@@ -461,13 +488,15 @@
 <div class="ku-grid"><div class="ku-izq" id="ku-izq"></div><div class="ku-der" id="ku-der" aria-live="polite"></div></div>`;
   }
   function kuPoner(d) { $('#ku-n').value = d.n; $('#ku-m').value = d.m; $('#ku-x').value = d.x || ''; }
-  function kuLeer(guardar, frame) {
+  function kuLeer(guardar, frame, registrar) {
     const d = { n: $('#ku-n').value, m: $('#ku-m').value, x: $('#ku-x').value }, n = +d.n, N = 1 << n, msg = $('#ku-msg');
     const L = nums(d.m, N), X = d.x.trim() ? nums(d.x, N) : [];
     const err = !L ? `Escribe mintérminos entre 0 y ${N - 1}, separados por comas.` : !X ? `Los indiferentes también deben estar entre 0 y ${N - 1}.` : L.some(m => X.includes(m)) ? 'Un número no puede ser mintérmino e indiferente a la vez.' : '';
     msg.textContent = err; msg.classList.toggle('lab-msg--err', !!err);
     if (err) return false;
-    if (guardar && window.Util && Util.ejemplo) Util.ejemplo.guardar(KU_ID, d);
+    const dn = { n: d.n, m: L.join(', '), x: X.join(', ') };
+    if (guardar) alm.guardar(KU_ID, dn);
+    if (registrar) diaAgrega(dn);
     KU.n = n; KU.vals = Array.from({ length: N }, (_, m) => (L.includes(m) ? 1 : X.includes(m) ? 'X' : 0)); KU.sol = resolver(n, KU.vals);
     const G = KU.sol.groups.length;
     KU.frames = [{ t: 'que', p: 0 }, { t: 'tablero', p: 1 }, { t: 'unos', p: 2 }].concat(KU.sol.groups.map((_, g) => ({ t: 'grupo', g, p: 3 })), KU.sol.groups.map((_, g) => ({ t: 'ecuacion', g, p: 4 })), [{ t: 'final', p: 5 }]);
@@ -600,7 +629,16 @@
     const raiz = $('#kg'); if (!raiz) return;
     raiz.innerHTML = kuHTML();
     kuPoner((window.Util && Util.ejemplo && Util.ejemplo.leer(KU_ID)) || PROP);
-    $('#ku-fn').addEventListener('submit', e => { e.preventDefault(); if (kuLeer(true, 2)) kuPlay(true); });
+    $('#ku-fn').addEventListener('submit', e => { e.preventDefault(); if (kuLeer(true, 2, true)) kuPlay(true); });
+    /* lo que escribes se guarda al momento, aunque no presiones Resolver */
+    $('#ku-fn').addEventListener('input', e => { if (e.target.name === 'm' || e.target.name === 'x') alm.guardar(KU_ID, { n: $('#ku-n').value, m: $('#ku-m').value, x: $('#ku-x').value }); });
+    $('#ku-dias').addEventListener('change', e => { if (e.target.id === 'ku-dia') kuDias(e.target.value); });
+    $('#ku-dias').addEventListener('click', e => {
+      const c = e.target.closest('[data-kudia]');
+      if (c) { const [k, j] = c.dataset.kudia.split('|'), it = (diasLeer()[k] || [])[+j]; if (it) { kuPoner(it); if (kuLeer(true, 2)) kuPlay(true); } return; }
+      if (e.target.closest('#ku-dia-borra')) { const k = $('#ku-dia').value; if (!window.confirm(`¿Borrar las funciones guardadas el ${diaTxt(k)}?`)) return; const reg = diasLeer(); delete reg[k]; alm.guardar(DIA_ID, reg); kuDias(); }
+    });
+    kuDias();
     $('#ku-n').addEventListener('change', () => kuLeer(true, KU.i));
     $('#ku-reset').onclick = () => { if (window.Util && Util.ejemplo && Util.ejemplo.borrar) Util.ejemplo.borrar(KU_ID); kuPoner(PROP); kuLeer(false, 0); };
     $('#ku-prev').onclick = () => { kuStop(); kuGo(KU.i - 1, true); };
@@ -664,10 +702,14 @@
       if (!$('#kg')) return;
       const uno = [], x = []; KMX.vals.forEach((v, m) => { if (v === 1) uno.push(m); else if (v === 'X') x.push(m); });
       if (!uno.length) return;
-      kuPoner({ n: String(KMX.n), m: uno.join(', '), x: x.join(', ') }); kuLeer(true, 2);
+      kuPoner({ n: String(KMX.n), m: uno.join(', '), x: x.join(', ') }); kuLeer(true, 2, true);
       $('#kg').scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' });
     };
-    kmxSet(4, [1, 5, 7, 13, 15]); kmxRender();
+    /* G89: la actividad vuelve como la dejaste */
+    const g = alm.leer(KMX_ID);
+    if (g && [2, 3, 4].includes(g.n) && Array.isArray(g.vals) && g.vals.length === 1 << g.n && g.vals.every(v => v === 0 || v === 1 || v === 'X')) { KMX.n = g.n; KMX.vals = g.vals.slice(); }
+    else kmxSet(4, [1, 5, 7, 13, 15], true);
+    kmxRender();
   }
 
   window.KMAPA = { resolver, evalua, desdeQM, lay, segs, term, forma };

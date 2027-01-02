@@ -184,15 +184,9 @@ button.wz-chip:hover{transform:translateY(-2px) scale(1.05)}
 @media (max-width:575px){
   .kmap-table th,.kmap-table td{width:46px;height:46px}
   .kmap-table th.km-corner{width:48px;font-size:.6rem}
-  
-  
-  
   .kg-nav{padding:.7rem}
   .wz-stage{padding:.6rem;min-height:0}
-  
   .wz-arma,.wz-final{font-size:1.25rem}
-  
-  
   .wz-origen{font-size:.85rem}
   .kb b{width:34px;height:42px;font-size:1.3rem}
 }
@@ -286,3 +280,41 @@ td.ejk-a,th.ejk-a{animation-name:ejkCelda}
 .ku-panel .tarjeta{margin:0}
 .ejk-compacta{font-size:1rem}
 @media (prefers-reduced-motion:reduce){.ku-entra,.ku-panel{animation:none}}
+
+/* ===== G89 (2027-01-01) · Guardados por día (localStorage) ===== */
+.ku-dias{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.2rem 0 .7rem;padding:.55rem .7rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px}
+.ku-dias__t{font-size:.85rem;font-weight:800;color:#334155;margin:0}
+.ku-dias__vacio{font-size:.85rem;color:#475569}
+.ku-dias select{min-height:44px;padding:.3rem .5rem;border:1px solid #cbd5e1;border-radius:.4rem;font-size:.95rem;background:#fff;max-width:100%}
+.ku-dias__l{display:flex;flex-wrap:wrap;gap:.35rem;min-width:0}
+.ku-dchip{min-height:44px;max-width:100%;overflow-wrap:anywhere;text-align:left;font-size:.85rem}
+.ku-dias__borra{min-width:44px;min-height:44px;border:1px solid #cbd5e1;border-radius:999px;background:#fff;color:#C0392B;margin-left:auto}
+.ku-dias__borra:hover{background:#fdecea}
+/* ===== G89 · Auditoría en celular (≤ 575 px): nada se corta ni obliga a desplazar a lo ancho ===== */
+.wz-forma{max-width:100%;flex-wrap:wrap}
+.ku-der,.ku-izq,.ku-fn{overflow-wrap:anywhere}
+@media (max-width:575px){
+  .ku .ku-fn{padding:.75rem .75rem .2rem}
+  .ku-grid{padding:.75rem;gap:1rem}
+  .ku-ctl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45rem}
+  .ku-ctl .kg-count{grid-column:1/-1;order:-1;text-align:center}
+  .ku-ctl>span.d-flex{display:contents!important}
+  .ku-ctl .mbtn{padding:.3rem .45rem;font-size:.82rem;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+  .ku-der h4{font-size:1.12rem}
+  .ku-der>p{font-size:1rem}
+  .ku-g{font-size:1.15rem}
+  .ku-dias{padding:.5rem}
+  .ku-dias select{flex:1 1 100%}
+  .ku-dias__borra{margin-left:0}
+  /* tabla compacta: cabe en 360 px sin desplazamiento */
+  .ejk-compacta{font-size:.95rem}
+  .ejk-compacta th,.ejk-compacta td{padding:.18rem .3rem}
+  .ejk-compacta td.ejk-bit{min-width:0}
+  .ejk-compacta td.ejk-g{min-width:0;white-space:normal}
+  .ejk-compacta .ejk-gchip{font-size:.82rem;padding:0 .3rem}
+  .ejk-compacta td.ejk-ver{min-width:0}
+  .ejk-compacta th small{font-size:.62rem}
+  .wz-bin th,.wz-bin td{padding:.25rem .45rem}
+  .ku-pill{flex:1 1 auto;padding:.3rem .8rem}
+  .kg-route span{padding:.3rem .55rem;font-size:.9rem}
+}
