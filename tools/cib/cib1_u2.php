@@ -353,15 +353,27 @@ char \'A\' = 65
   'css' => ['cib-karnaugh.css'], 'js' => ['cib1-karnaugh.js', 'cib1-u2.js'],
   'sub' => '00 · 01 · 11 · 10', 'sub_aria' => 'Código Gray: cero cero, cero uno, uno uno, uno cero',
   'cuerpo' => function () use ($C3, $C1, $aac, $fKarn) {
-    $a = st('Conceptos y descripciones formales') .
-      tarjetas([
-        tarjeta('def', 'Mapa de Karnaugh', '<p>Maurice Karnaugh (Laboratorios Bell, 1953) propuso acomodar la tabla de verdad en una cuadrícula donde las filas y columnas siguen el <b>código Gray</b> (00, 01, 11, 10): dos celdas vecinas difieren en <b>una sola variable</b>. Así la regla ' . tex('XY+X\\overline{Y}=X') . ' se aplica «a simple vista».</p>', $fKarn),
-        tarjeta('def', 'Reglas para agrupar', lista(['Se agrupan solo unos (y, si se quiere, condiciones indiferentes X).', 'Los grupos son rectángulos de <b>1, 2, 4, 8 o 16</b> celdas (potencias de 2).', 'Los grupos deben ser <b>lo más grandes posible</b> y usar los <b>menos posibles</b>.', 'Los bordes se tocan: el mapa «da la vuelta» (izquierda con derecha, arriba con abajo).', 'Cada grupo da un producto: se quedan solo las variables que <b>no cambian</b> dentro del grupo.']), $aac('chpt-8/introduction-to-karnaugh-mapping/', 'Introduction to Karnaugh Mapping')),
-      ]) .
-      st('Guía paso a paso: cómo resolver un mapa de Karnaugh') . '<p>Seis pasos, de la definición al laboratorio animado. Cada paso trae su definición, su explicación y una práctica: explora el tablero, coloca los 1, agrupa y extrae la ecuación.</p><div class="kg" id="kg"></div>' .
-      ejemplo('ej-km', 'Ejemplo interactivo: simplifica con el mapa', 'Escribe los mintérminos (y, si hay, las condiciones indiferentes). Los pasos acomodan los unos en el mapa, forman los grupos uno por uno y escriben la expresión mínima. Tus datos se guardan.',
-        [campo('n', 'Variables', [['4', '4 (A, B, C, D)'], ['3', '3 (A, B, C)'], ['2', '2 (A, B)']], 'select'), campo('m', 'Mintérminos', '0, 2, 5, 7, 8, 10, 13, 15', 'text', ['ancho' => '22ch']), campo('x', 'Indiferentes (opcional)', '', 'text', ['ancho' => '12ch'])],
-        '<div id="km-fig"></div>', '', '', [['Esquinas y centro', ['n' => '4', 'm' => '0, 2, 5, 7, 8, 10, 13, 15', 'x' => '']], ['Mayoría', ['n' => '3', 'm' => '3, 5, 6, 7', 'x' => '']], ['Con indiferentes', ['n' => '4', 'm' => '1, 3, 7, 11, 15', 'x' => '0, 2, 5']], ['BCD > 4', ['n' => '4', 'm' => '5, 6, 7, 8, 9', 'x' => '10, 11, 12, 13, 14, 15']]], 'Simplificar') .
+    /* G88 (2027-01-01, pedido de Nekiz): el ejemplo va en primera vista y es uno solo (la guía unificada de js/labs/cib1-karnaugh.js:
+       mapa a la izquierda, paso a paso a la derecha); los conceptos, reglas y recomendaciones se alternan en pestañas tipo pill. */
+    $u = 'background:#dcfce7;box-shadow:inset 0 0 0 3px #16a34a'; $r = 'background:#fee2e2;box-shadow:inset 0 0 0 2px #C0392B'; $am = 'background:#fff3bf;box-shadow:inset 0 0 0 3px #f08c00';
+    $mini = function ($filas) { return '<table class="kg-mini" aria-hidden="true">' . implode('', array_map(function ($f) { return '<tr>' . implode('', array_map(function ($c) { return '<td' . (isset($c[1]) ? ' class="u" style="' . $c[1] . '"' : '') . '>' . $c[0] . '</td>'; }, $f)) . '</tr>'; }, $filas)) . '</table>'; };
+    $casos = '<div class="kg-casos">' .
+      '<div class="kg-caso"><b>✔ Bloque de 2 × 2</b>' . $mini([[['1', $u], ['1', $u], ['0']], [['1', $u], ['1', $u], ['0']]]) . '</div>' .
+      '<div class="kg-caso"><b>✘ En diagonal</b>' . $mini([[['1', $r], ['0']], [['0'], ['1', $r]]]) . '</div>' .
+      '<div class="kg-caso"><b>✔ Dar la vuelta por el borde</b>' . $mini([[['1', $am], ['0'], ['0'], ['1', $am]], [['0'], ['0'], ['0'], ['0']]]) . '</div>' .
+      '<div class="kg-caso"><b>✔ Las cuatro esquinas</b>' . $mini([[['1', $am], ['0'], ['0'], ['1', $am]], [['0'], ['0'], ['0'], ['0']], [['0'], ['0'], ['0'], ['0']], [['1', $am], ['0'], ['0'], ['1', $am]]]) . '</div></div>';
+    $pills = [
+      ['Definición', tarjeta('def', 'Mapa de Karnaugh', '<p>Maurice Karnaugh (Laboratorios Bell, 1953) propuso acomodar la tabla de verdad en una cuadrícula donde las filas y columnas siguen el <b>código Gray</b> (00, 01, 11, 10): dos celdas vecinas difieren en <b>una sola variable</b>. Así la regla ' . tex('XY+X\\overline{Y}=X') . ' se aplica «a simple vista».</p>', $fKarn)],
+      ['Reglas para agrupar', tarjeta('def', 'Reglas para agrupar', lista(['Se agrupan solo unos (y, si se quiere, condiciones indiferentes X).', 'Los grupos son rectángulos de <b>1, 2, 4, 8 o 16</b> celdas (potencias de 2).', 'Los grupos deben ser <b>lo más grandes posible</b> y usar los <b>menos posibles</b>.', 'Los bordes se tocan: el mapa «da la vuelta» (izquierda con derecha, arriba con abajo).', 'Cada grupo da un producto: se quedan solo las variables que <b>no cambian</b> dentro del grupo.']), $aac('chpt-8/introduction-to-karnaugh-mapping/', 'Introduction to Karnaugh Mapping'))],
+      ['Casos permitidos y prohibidos', tarjeta('def', 'Casos permitidos y prohibidos', $casos . '<p class="small mb-0">Dos celdas en diagonal difieren en dos bits, por eso no se agrupan.</p>', $aac('chpt-8/larger-4-variable-karnaugh-maps/', 'Larger 4-variable Karnaugh Maps'))],
+      ['Recomendaciones', tarjeta('def', 'Recomendaciones', lista(['Empieza por los 1 que solo se pueden agrupar de una manera: esos grupos son obligatorios.', 'Busca primero los grupos más grandes (8, luego 4, luego 2).', 'Revisa los bordes y las cuatro esquinas: también son vecinos.', 'Usa una X solo si agranda un grupo; no hace falta cubrirla.', 'Comprueba el resultado con la tabla de verdad.']), $aac('chpt-8/dont-care-cells-karnaugh-map/', 'Don\'t Care Cells in the Karnaugh Map'))]
+    ];
+    $tabs = ''; $paneles = '';
+    foreach ($pills as $k => $pl) { $on = $k === 0;
+      $tabs .= '<button type="button" role="tab" class="ku-pill' . ($on ? ' on' : '') . '" id="kr-t' . $k . '" aria-controls="kr-p' . $k . '" aria-selected="' . ($on ? 'true' : 'false') . '" tabindex="' . ($on ? '0' : '-1') . '">' . $pl[0] . '</button>';
+      $paneles .= '<div role="tabpanel" class="ku-panel" id="kr-p' . $k . '" aria-labelledby="kr-t' . $k . '"' . ($on ? '' : ' hidden') . '>' . $pl[1] . '</div>'; }
+    $a = st('Guía paso a paso: cómo resolver un mapa de Karnaugh') . '<p>Escribe tu función o elige un ejemplo. El mapa se queda a la izquierda y cada paso cambia a la derecha.</p><div class="kg ku" id="kg"></div>' .
+      st('Conceptos y descripciones formales') . '<div class="ku-pills"><div class="ku-pills__tabs" role="tablist" aria-label="Conceptos y reglas">' . $tabs . '</div>' . $paneles . '</div>' .
       actividad('act-km', '<p>Toca las celdas del mapa para cambiar su valor (0 → 1 → X → 0). El mapa se resuelve al instante: los recuadros de color son los grupos y a un lado aparece la expresión mínima. Con el botón azul ves tu función resuelta paso a paso en la guía.</p><div id="kmx-fn"></div>');
     return leccion('a5', '5. Mapas de Karnaugh', $C3, '5', $a, 5, null, 'Código Gray · Agrupaciones · Expresión mínima') .
       ejercicios() . fuentes([F('prog'), $fKarn, $aac('chpt-8/introduction-to-karnaugh-mapping/', 'Introduction to Karnaugh Mapping'), $aac('chpt-8/larger-4-variable-karnaugh-maps/', 'Larger 4-variable Karnaugh Maps'), $aac('chpt-8/dont-care-cells-karnaugh-map/', 'Don\'t Care Cells in the Karnaugh Map'), F('nequiz')]);

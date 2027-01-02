@@ -238,8 +238,8 @@
     pintaTex(out);
   }
 
-  /* ---------- Paso 2 de la guía: explorador del tablero ---------- */
-  const KX = { n: 4 };
+
+  /* ---------- Vecinas de una celda (cambia un bit, también al otro lado del borde) ---------- */
   function vecinas(m, n) {
     const L = lay(n), p = L.pos(m), out = new Map();
     [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => {
@@ -247,46 +247,6 @@
       if (q !== m && !out.has(q)) out.set(q, V[n - 1 - Math.log2(q ^ m)]);
     });
     return out;
-  }
-  function kxRender() {
-    cerrarPops();
-    $('#kx-block').innerHTML = mapa(KX.n, null, { prefix: 'kx', label: true }) + tira(KX.n, null, 'kx');
-    $$('#kx-n [data-n]').forEach(b => { const on = +b.dataset.n === KX.n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    kxRead(null);
-  }
-  function kxRead(m) {
-    const n = KX.n, box = $('#kx-read'); if (!box) return;
-    $$('#kx-block .km-nb').forEach(x => x.classList.remove('km-nb'));
-    if (m === null) { box.innerHTML = '<div>Cada celda muestra su número <b>m</b> y su <b>valor binario</b>. Toca o pasa el cursor sobre una: se marcan sus <span class="nb">vecinas</span> (también las del otro lado del borde) y verás que entre vecinas <b>solo cambia un bit</b>.</div>'; return; }
-    const b = bin(m, n).split(''), nb = vecinas(m, n);
-    nb.forEach((v, q) => $$(`#kx-block [data-m="${q}"]`).forEach(x => x.classList.add('km-nb')));
-    box.innerHTML = `${bitsH(m, n)}<div class="fw-bold fs-5 mono mt-1">m${m} = ${b.join('')}₂</div>
-      <div class="mono small">${pesos(m, n)}</div>
-      <div class="mt-1">Término: <span class="mono fw-bold">${termH(m, n)}</span></div>
-      <div class="mt-2 small">Vecinas (cambia un bit): ${Array.from(nb).map(([q, v]) => `<span class="nb">m${q} · cambia ${v}</span>`).join('')}</div>`;
-  }
-
-  /* ---------- Paso 3 de la guía: «pon los 1s» ---------- */
-  const KP = { n: 3, tt: [] };
-  function kpSet(n, ones) { KP.n = n; KP.tt = Array.from({ length: 1 << n }, (_, m) => (ones.includes(m) ? 1 : 0)); }
-  function kpRender(drop) {
-    cerrarPops();
-    const n = KP.n, tt = KP.tt;
-    $('#kp-tt').innerHTML = `<table class="kp-tt"><caption class="visually-hidden">Tabla de verdad: toca F para cambiarla</caption><thead><tr><th scope="col">m</th>${V.slice(0, n).map(v => `<th scope="col">${v}</th>`).join('')}<th scope="col">F</th></tr></thead><tbody>` +
-      tt.map((v, m) => `<tr data-row="${m}"><td>${m}</td>${bin(m, n).split('').map(b => `<td>${b}</td>`).join('')}<td><button type="button" class="kp-f${v ? ' one' : ''}" data-tog="${m}" aria-pressed="${!!v}" aria-label="Salida de m${m}: ${v}">${v}</button></td></tr>`).join('') + '</tbody></table>';
-    $('#kp-block').innerHTML = mapa(n, tt, { prefix: 'kp', drop }) + tira(n, tt, 'kp');
-    $$('#kp-n [data-n]').forEach(b => { const on = +b.dataset.n === n; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    const ones = tt.map((v, m) => (v ? m : -1)).filter(m => m >= 0);
-    $('#kp-read').innerHTML = ones.length
-      ? `<div>${T(`F(${vars(n)})=\\sum m(${ones.join(',')})`)}</div><div class="small">${ones.length} ${ones.length === 1 ? 'uno' : 'unos'} de ${tt.length} celdas. Cada 1 de la tabla cae en la celda con su mismo número <b>m</b>.</div>`
-      : '<div class="small">Todavía no hay unos: la función vale 0 en todas las combinaciones. Toca la columna <b>F</b> o una celda del mapa.</div>';
-    pintaTex($('#kp-read'));
-  }
-  function kpToggle(m, desde) {
-    const foco = document.activeElement && document.activeElement.closest && document.activeElement.closest('#kp-tt, #kp-block');
-    KP.tt[m] = KP.tt[m] ? 0 : 1; kpRender(false);
-    const t = desde === 'tt' ? $(`#kp-tt [data-tog="${m}"]`) : $(`#kp-c-${m}`);
-    if (t && foco) t.focus({ preventScroll: true });
   }
 
   /* ---------- Tabla «qué cambia y qué queda» (paso 5 y laboratorio) ---------- */
@@ -309,17 +269,6 @@
   const pieza = (tex, d, extra) => `<span class="wz-tok${d === null ? ' ya' : ''}" style="--d:${d || 0}ms"${extra || ''}>${T(tex)}</span>`;
   const leeLit = x => (x.p ? '' : 'no ') + V[x.v];
   const leeF = gs => 'F igual a ' + gs.map(g => literales(g).map(leeLit).join(' ') || '1').join(', más ');
-  /* columnas: una por grupo, con los negados (valen 0) y los afirmados (valen 1) por separado; dl(k, x) = retraso o null si ya está */
-  function columnas(n, gs, dl) {
-    const rb = lay(n).rb;
-    const lista = (g, k, p) => literales(g).filter(x => x.p === p).map(x => {
-      const d = dl(k, x);
-      return `<span class="wz-elem${d === null ? ' ya' : ''}" style="--d:${d || 0}ms">${T(lit(x.v, x.p))}<small>${x.v < rb ? 'fila' : 'columna'}</small></span>`;
-    }).join('') || '<span class="wz-nada">ninguno</span>';
-    return `<div class="wz-cols" role="group" aria-label="Elementos de cada grupo">${gs.map((g, k) => `<div class="wz-col" style="--c:${g.color}"><b class="wz-col-t">Grupo ${k + 1}</b>` +
-      `<span class="wz-col-s">Negados <small>(valen 0)</small></span><div class="wz-col-l">${lista(g, k, 0)}</div>` +
-      `<span class="wz-col-s">Afirmados <small>(valen 1)</small></span><div class="wz-col-l">${lista(g, k, 1)}</div></div>`).join('')}</div>`;
-  }
   /* ecuación acumulada del paso de extracción: lo anterior ya está; entran el + y los literales del grupo actual */
   const ecuacion = (html, fin, aria, cls) => `<div class="wz-eq wz-arma${cls || ''}" id="wz-arma" role="img" aria-label="${aria}" style="--fin:${Math.round(fin)}ms">${html}</div>`;
   /* F = Σm(…): cada número entra cuando se pinta su fila o cae su 1; dl(m) = retraso de ese mintérmino */
@@ -390,147 +339,6 @@
     }, retraso(v))));
     turnos.push(setTimeout(() => $$('.ahora', stage).forEach(x => x.classList.remove('ahora')), retraso(n) + 200));
   }
-  /* ---------- Paso 6: laboratorio animado por cuadros ---------- */
-  const WZ = { src: 'ejemplo', n: 4, vals: [], sol: null, frames: [], i: 0, timer: null };
-  function wzLoad(src) {
-    let n, vals;
-    if (src === 'mia' && KMX.vals.length) { n = KMX.n; vals = KMX.vals.slice(); WZ.src = 'mia'; }
-    else { n = 4; vals = Array.from({ length: 16 }, (_, m) => (EJ[4].includes(m) ? 1 : 0)); WZ.src = 'ejemplo'; }
-    WZ.n = n; WZ.vals = vals; WZ.sol = resolver(n, vals);
-    const G = WZ.sol.groups;
-    WZ.frames = [{ t: 'tabla' }, { t: 'mapa' }].concat(G.map((_, g) => ({ t: 'grupo', g })), G.map((_, g) => ({ t: 'extrae', g })), [{ t: 'final' }]);
-    WZ.i = 0; wzStop(); wzRender();
-  }
-  function wzStop() { clearInterval(WZ.timer); WZ.timer = null; const b = $('#wz-play'); if (b) { b.innerHTML = '<i class="bi bi-play-fill me-1"></i>Reproducir'; b.setAttribute('aria-pressed', 'false'); } }
-  function wzGo(i) { WZ.i = Math.max(0, Math.min(WZ.frames.length - 1, i)); wzRender(); }
-  function wzPlay() {
-    if (WZ.timer) { wzStop(); return; }
-    if (WZ.i >= WZ.frames.length - 1) WZ.i = -1;
-    const b = $('#wz-play'); b.innerHTML = '<i class="bi bi-pause-fill me-1"></i>Pausar'; b.setAttribute('aria-pressed', 'true');
-    const tick = () => { if (WZ.i >= WZ.frames.length - 1) { wzStop(); return; } wzGo(WZ.i + 1); };
-    tick(); WZ.timer = setInterval(tick, 3600);
-  }
-  const wzChip = (m, color) => `<span class="wz-chip" style="--c:${color || '#6f42c1'}">m${m}</span>`;
-  function wzRender() {
-    const stage = $('#wz-stage'), panel = $('#wz-panel'); if (!stage || !WZ.sol) return;
-    cerrarPops(); limpiaTurnos();
-    const { n, vals, sol, frames, i } = WZ, f = frames[i], G = sol.groups.length, N = 1 << n, ones = sol.ones, dcs = sol.dcs;
-    $$('[data-wzsrc]').forEach(b => { const on = b.dataset.wzsrc === WZ.src; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    $('#wz-prev').disabled = i === 0; $('#wz-next').disabled = i === frames.length - 1;
-    $('#wz-count').textContent = `Animación: paso ${i + 1} de ${frames.length}`;
-    $('#wz-fn').innerHTML = T(`F(${vars(n)})=\\sum m(${ones.join(',') || '\\,'})` + (dcs.length ? `+d(${dcs.join(',')})` : ''));
-    const icono = fr => ({ tabla: '<i class="bi bi-table"></i>', mapa: '<i class="bi bi-grid-3x3"></i>', final: '<i class="bi bi-flag-fill"></i>' }[fr.t] || (fr.t === 'grupo' ? fr.g + 1 : '<i class="bi bi-scissors"></i>'));
-    $('#wz-progress').innerHTML = frames.map((fr, k) => {
-      const col = fr.g !== undefined ? sol.groups[fr.g].color : '#6f42c1';
-      const ttl = { tabla: 'Mintérminos', mapa: 'Colocar los 1', grupo: 'Agrupar ' + ((fr.g || 0) + 1), extrae: 'Extraer el término del grupo ' + ((fr.g || 0) + 1), final: 'Función final' }[fr.t];
-      return `<button type="button" class="wz-dot${k === i ? ' on' : k < i ? ' done' : ''}" style="--c:${col}" data-jump="${k}" title="${ttl}" aria-label="Paso ${k + 1}: ${ttl}"${k === i ? ' aria-current="step"' : ''}>${icono(fr)}</button>`;
-    }).join('');
-    const g = f.g !== undefined ? sol.groups[f.g] : null;
-    let st = '', body = '', title = '', color = '#6f42c1';
-    const tF = { ini: [], dur: [], lit: {} };
-    if (f.t === 'tabla') {
-      title = '1 · De la tabla de verdad a los mintérminos';
-      let k = 0;
-      st = `<table class="wz-tt"><thead><tr><th scope="col">m</th>${V.slice(0, n).map(v => `<th scope="col">${v}</th>`).join('')}<th scope="col">F</th></tr></thead><tbody>` +
-        vals.map((v, m) => `<tr class="${v === 1 ? 'wz-on' : v === 'X' ? 'wz-x' : ''}" style="--d:${v === 1 ? (k++) * 140 : 0}ms"><td>${m}</td>${bin(m, n).split('').map(b => `<td>${b}</td>`).join('')}<td>${vtx(v)}</td></tr>`).join('') + '</tbody></table>' + ecSuma(n, ones, dcs, m => Math.max(0, ones.indexOf(m)) * 140);
-      body = `<p>Cada fila de la tabla es un <b>mintérmino</b> m<sub>i</sub>: el número <i>i</i> es el valor decimal de las entradas. Solo interesan las filas donde <b>F = 1</b>${dcs.length ? ' (y las X, que se pueden usar si ayudan)' : ''}.</p>
-        <div class="small">${ones.map(m => `${wzChip(m)} <span class="mono">${bin(m, n)}</span> → ${T(term(bin(m, n).split('').map(Number)))}`).join('<br>') || 'No hay ningún 1.'}</div>
-        ${ones.length ? `<p class="small mt-3 mb-0"><i class="bi bi-calculator me-1"></i>Sin simplificar: ${ones.length} ${ones.length === 1 ? 'término' : 'términos'} × ${n} variables = <b>${ones.length * n} literales</b>. Veamos cuánto se reduce.</p>` : ''}`;
-    } else if (f.t === 'mapa') {
-      title = '2 · Colocar los 1s en el mapa';
-      const Lm = lay(n), caen = [].concat(...Lm.ro.map((_, r) => Lm.co.map((__, c) => Lm.idx(r, c)))).filter(m => vals[m] === 1); /* orden en que caen los 1 */
-      st = `<div class="km-block" id="wz-block">${mapa(n, vals, { prefix: 'wz', drop: !quieto() })}${ecSuma(n, ones, dcs, m => Math.max(0, caen.indexOf(m)) * 130)}${tira(n, vals, 'wz')}</div><div class="wz-hover" id="wz-hover" aria-live="polite">Pasa el cursor sobre una celda…</div>`;
-      body = `<p>Cada celda del mapa es un mintérmino: m<sub>i</sub> ya trae su lugar. Los encabezados usan <b>código Gray</b> (00, 01, 11, 10) para que <i>entre vecinas solo cambie un bit</i>.</p>
-        <p>Los <b>${ones.length} ${ones.length === 1 ? 'uno cae' : 'unos caen'}</b> en: ${ones.map(m => wzChip(m)).join('') || '—'}</p>
-        ${dcs.length ? `<p>Las <b>indiferentes</b> (X) ${dcs.map(m => wzChip(m, '#64748b')).join('')} se marcan con X: valen 0 o 1, lo que más convenga.</p>` : ''}
-        <div class="wz-nota"><i class="bi bi-hand-index-thumb me-1"></i><b>Interactivo:</b> toca o pasa el cursor sobre una celda para ver su mintérmino y el valor de cada variable.</div>`;
-    } else if (f.t === 'grupo') {
-      color = g.color; title = `3 · Agrupar — Grupo ${f.g + 1} de ${G}`;
-      st = `${rotulo(n, g, f.g)}${mapa(n, vals, { prefix: 'wz' })}${ecGrupo(n, g, f.g)}<div class="wz-hover" id="wz-hover" aria-live="polite"></div>`;
-      const L = lay(n), fm = forma(n, g.cov), vuelta = fm.vuelta;
-      const fijas = desde => { const h = desde ? L.cb : L.rb, v0 = desde ? L.rb : 0; return V.slice(v0, v0 + h).join(' y ') + (h > 1 ? ' no cambian' : ' no cambia'); };
-      const porque = { sola: 'no tiene vecinas con 1, así que conserva todas las variables.', fila: `todas sus celdas están en la fila ${bin(L.ro[fm.rs[0]], L.rb)}: ${fijas(0)}.`,
-        columna: `todas sus celdas están en la columna ${bin(L.co[fm.cs[0]], L.cb)}: ${fijas(1)}.`, cuadricula: `abarca ${fm.R} filas y ${fm.C} columnas.` }[fm.t];
-      const comp = sol.groups.slice(0, f.g).map((h, hi) => ({ hi, h, s: g.cov.filter(m => h.cov.includes(m)) })).filter(x => x.s.length);
-      body = `<p>Encerramos un bloque rectangular de <b style="color:${tinta(color)}">${g.size} ${g.size === 1 ? 'celda' : 'celdas'}</b> (2<sup>${g.p}</sup>), sin diagonales.</p>
-        <div class="wz-eq"><div class="small mb-1">Este grupo equivale a la suma de mintérminos:</div><div>${g.cov.map(m => wzChip(m, vals[m] === 'X' ? '#64748b' : color)).join(' + ')}</div>
-          <div class="small mt-2">${T(`=\\sum m(${g.cov.join(',')})`)}</div></div>
-        <ul class="small mb-0 lh-lg">
-          <li><i class="bi ${fm.ic} me-1" aria-hidden="true"></i><b>${fm.txt}:</b> ${porque}</li>
-          ${vuelta ? '<li>🟡 <b>Efecto Pac-Man:</b> cruza el borde del mapa (recuadro punteado): los extremos son vecinos porque solo cambia un bit.</li>' : ''}
-          ${comp.map(x => `<li>🔗 Comparte ${x.s.map(m => 'm' + m).join(', ')} con el <span class="wz-chip" style="--c:${x.h.color}">grupo ${x.hi + 1}</span>. Solapar está permitido si agranda el grupo.</li>`).join('')}
-          ${g.x.length ? `<li>Usa ${g.x.length === 1 ? 'la indiferente' : 'las indiferentes'} ${g.x.map(m => 'm' + m).join(', ')} como si valiera${g.x.length === 1 ? '' : 'n'} 1, para que el grupo sea más grande.</li>` : ''}
-          ${g.unique.length ? `<li>⭐ <b>Esencial:</b> ${g.unique.map(m => 'm' + m).join(', ')} solo ${g.unique.length > 1 ? 'pueden' : 'puede'} cubrirse con este grupo.</li>` : ''}
-          <li>Al agrupar 2<sup>${g.p}</sup> ${g.size === 1 ? 'celda' : 'celdas'} se ${g.p === 1 ? 'podrá' : 'podrán'} eliminar <b>${g.p}</b> variable${g.p === 1 ? '' : 's'}.</li>
-        </ul>`;
-    } else if (f.t === 'extrae') {
-      color = g.color; title = `4 · Extraer el término — Grupo ${f.g + 1} de ${G}`;
-      const ec = ecExtrae(sol, f.g);
-      st = `${rotulo(n, g, f.g)}${mapa(n, vals, { prefix: 'wz' })}${ec}<div class="wz-origen" id="wz-origen"></div>`;
-      body = `<p>Revisamos qué bits <b>cambian</b> y cuáles <b>permanecen constantes</b> dentro del grupo:</p>${tablaExtrae(n, g.cov, color, true)}
-        <p class="small mb-2"><span class="wz-keep px-2 rounded">verde</span> = constante, se conserva (1 → afirmada, 0 → negada) · <span class="wz-drop px-2 rounded">rojo</span> = cambia, <b>se elimina</b>.</p>
-        ${columnas(n, sol.groups.slice(0, f.g + 1), (k, x) => (k < f.g ? null : retraso(x.v) + VUELO))}`;
-    } else {
-      title = '5 · Función final simplificada'; color = '#212529';
-      /* turno de cada pieza: +, literales de un grupo y, a la vez, su recuadro y sus celdas en el mapa */
-      const lits = sol.groups.reduce((s, x) => s + x.lits, 0), dt = Math.max(120, Math.min(260, 4200 / (lits + G + 1)));
-      let q = 1, final = ecuacion(T('F=0'), 0, 'F igual a cero', ' wz-final');
-      if (G) {
-        const piezas = sol.groups.map((x, k) => {
-          const mas = k ? pieza('+', Math.round(dt * q++)) : ''; tF.ini[k] = Math.round(dt * q);
-          const t = literales(x).map(l => { const d = Math.round(dt * q++); tF.lit[k + '-' + l.v] = d; return pieza(lit(l.v, l.p), d); }).join('') || pieza('1', Math.round(dt * q++));
-          tF.dur[k] = Math.round(dt * q) - tF.ini[k]; return `${mas}<span class="wz-term" style="--c:${tinta(x.color)}">${t}</span>`;
-        }).join('');
-        final = ecuacion(pieza('F=', 0) + piezas, dt * q + 400, leeF(sol.groups), ' wz-final');
-      }
-      st = `${mapa(n, vals, { prefix: 'wz' })}${final}<div class="wz-hover" id="wz-hover" aria-live="polite">Pasa el cursor sobre un término para ver su grupo.</div>`;
-      if (!G) body = `<p class="small mb-0">No hay ningún 1: la función siempre vale 0.</p>`;
-      else {
-        body = `<p class="small text-center mt-2 mb-2">Pasa el cursor o toca un término para ver cómo se obtuvo ↓</p>
-          <div class="text-center mb-2">${sol.groups.map((x, k) => `<button type="button" class="wz-chip" style="--c:${x.color}" data-kg data-g="${k}" data-target="#wz-stage" data-jump="${2 + G + k}" aria-label="Grupo ${k + 1}">${T(x.term)}</button>`).join('')}</div>
-          ${columnas(n, sol.groups, (k, l) => tF.lit[k + '-' + l.v])}
-          <table class="wz-tabla"><thead><tr><th scope="col">Grupo</th><th scope="col">Forma</th><th scope="col">Mintérminos</th><th scope="col" class="text-center">Término</th></tr></thead><tbody>
-            ${sol.groups.map((x, k) => `<tr><td><span class="wz-chip" style="--c:${x.color}">${k + 1}</span></td><td><i class="bi ${forma(n, x.cov).ic} me-1" aria-hidden="true"></i><span class="fo-t">${{ sola: 'Celda sola', fila: 'Fila', columna: 'Columna', cuadricula: 'Cuadrícula' }[forma(n, x.cov).t]}</span></td><td class="mono">${x.cov.map(m => 'm' + m + (vals[m] === 'X' ? '(X)' : '')).join(' + ')}</td><td class="text-center">${T(x.term)}</td></tr>`).join('')}
-          </tbody></table>
-          <div class="wz-nota"><i class="bi bi-graph-down-arrow me-1"></i>De <b>${ones.length} ${ones.length === 1 ? 'mintérmino' : 'mintérminos'} (${ones.length * n} literales)</b> a <b>${G} ${G === 1 ? 'término' : 'términos'} (${lits} ${lits === 1 ? 'literal' : 'literales'})</b>.</div>
-          <button type="button" class="mbtn" style="--c:#1e293b" data-act="verifica"><i class="bi bi-patch-check me-1"></i>Verificar con la tabla de verdad</button>
-          <div id="wz-verify" class="mt-2 small" aria-live="polite"></div>`;
-      }
-    }
-    stage.innerHTML = st;
-    panel.style.setProperty('--c', color);
-    panel.style.animation = 'none'; void panel.offsetWidth; panel.style.animation = '';
-    panel.innerHTML = `<h4 style="color:${color === '#212529' ? '#0f172a' : `color-mix(in srgb,${color} 78%,#000)`}">${title}</h4>${body}`;
-    const wrap = stage.querySelector('.km-wrap');
-    if (wrap) {
-      const all = sol.groups.map((_, k) => k);
-      if (f.t === 'grupo') dibujar(wrap, n, sol.groups, { show: all.filter(k => k <= f.g), active: f.g, dim: all.filter(k => k < f.g) });
-      else if (f.t === 'extrae') dibujar(wrap, n, sol.groups, { show: [f.g], active: f.g });
-      else if (f.t === 'final') dibujar(wrap, n, sol.groups, { stagger: true, turnos: tF.ini });
-      else dibujar(wrap, n, [], {});
-      if (g) {
-        const L = lay(n), mix = a => `color-mix(in srgb, ${g.color} ${a}%, #fff)`;
-        /* las celdas se iluminan una tras otra, al mismo tiempo que su mintérmino entra en la fórmula */
-        const dt = f.t === 'grupo' ? ritmo(g.size) : 0;
-        enOrden(n, g.cov).forEach((m, k) => { const td = $(`#wz-c-${m}`); td.style.background = mix(28); if (dt) { td.classList.add('wz-tinte'); td.style.setProperty('--b', g.color); td.style.setProperty('--d', INI + Math.round(k * dt) + 'ms'); } });
-        if (f.t === 'extrae') {
-          new Set(g.cov.map(m => L.pos(m).r)).forEach(r => { const th = stage.querySelector(`th[data-r="${r}"]`); th.style.background = mix(35); th.style.color = `color-mix(in srgb,${g.color} 75%,#000)`; });
-          new Set(g.cov.map(m => L.pos(m).c)).forEach(c => { const th = stage.querySelector(`th[data-c="${c}"]`); th.style.background = mix(35); th.style.color = `color-mix(in srgb,${g.color} 75%,#000)`; });
-        }
-      }
-    }
-    const blk = $('#wz-block'); if (blk) blk._sol = sol;
-    pintaTex(stage); pintaTex(panel); pintaTex($('#wz-fn'));
-    if (f.t === 'extrae') origen(stage, n, g);
-    if (f.t === 'final') sol.groups.forEach((x, k) => barre(stage, n, x, tF.ini[k], Math.max(tF.dur[k], 300)));
-  }
-  function wzVerifica() {
-    const { n, vals, sol } = WZ, N = 1 << n; let ok = 0, def = 0;
-    for (let m = 0; m < N; m++) { if (vals[m] === 'X') continue; def++; if (evalua(sol, m) === vals[m]) ok++; }
-    const el = $('#wz-verify'), x = N - def;
-    el.className = 'mt-2 small ' + (ok === def ? 'wz-ok' : 'wz-mal');
-    el.textContent = (ok === def ? '✔ ' : '✘ ') + `${ok} de ${def} combinaciones coinciden con la tabla de verdad` + (x ? ` (las ${x} indiferentes pueden valer 0 o 1).` : '.');
-  }
 
   /* ---------- Mapa de tu función (actividad) ---------- */
   const KMX = { n: 4, vals: [], sol: null };
@@ -562,119 +370,252 @@
     const td = $(`#kmx-c-${m}`); if (td && foco) td.focus({ preventScroll: true });
   }
 
-  /* ---------- Guía en pasos ---------- */
-  const KG = { i: 0, visto: new Set(), pasos: [['¿Qué es?', '#6f42c1'], ['Tablero', '#1c7ed6'], ['Colocar 1s', '#2f9e44'], ['Agrupar', '#6f42c1'], ['Ecuación', '#212529'], ['Laboratorio', '#0d6efd']] };
-  const btnN = (id, ns, c) => `<div class="kg-ctl" role="group" aria-label="Número de variables" id="${id}"><span class="small fw-bold">Variables:</span>${ns.map(n => `<button type="button" class="mbtn" style="--c:${c}" data-n="${n}" aria-pressed="false">${n}</button>`).join('')}</div>`;
-  const mini = (filas, extra) => `<table class="kg-mini" aria-hidden="true">${filas.map(f => `<tr>${f.map(c => `<td${c[1] ? ` class="u" style="${c[1]}"` : ''}>${c[0]}</td>`).join('')}</tr>`).join('')}</table>${extra || ''}`;
-  function guiaHTML() {
-    const verde = 'background:#d3f9d8;box-shadow:inset 0 0 0 3px #2f9e44', rojo = 'background:#ffe3e3;box-shadow:inset 0 0 0 2px #e03131', az = 'background:#d0ebff;box-shadow:inset 0 0 0 2px #1c7ed6', am = 'background:#fff3bf;box-shadow:inset 0 0 0 3px #f08c00';
-    const casos = [
-      ['✔ Permitido: bloque de 2×2', mini([[['1', verde], ['1', verde], ['0']], [['1', verde], ['1', verde], ['0']]])],
-      ['✘ Prohibido: en diagonal', '<div class="position-relative d-inline-block">' + mini([[['1', rojo], ['0']], [['0'], ['1', rojo]]]) + '<span class="position-absolute top-50 start-50 translate-middle fw-bold" style="font-size:2rem;color:#c92a2a;pointer-events:none">✘</span></div>'],
-      ['✔ Compartir (solapamiento)', mini([[['1', az], ['1', 'background:linear-gradient(135deg,#d0ebff 50%,#ffe3e3 50%);box-shadow:inset 0 0 0 2px #7048e8']], [['0'], ['1', rojo]]])],
-      ['✔ Dar la vuelta por el borde', mini([[['1', am], ['0'], ['0'], ['1', am]], [['0'], ['0'], ['0'], ['0']]])],
-      ['✔ Las cuatro esquinas (4 variables)', mini([[['1', am], ['0'], ['0'], ['1', am]], [['0'], ['0'], ['0'], ['0']], [['0'], ['0'], ['0'], ['0']], [['1', am], ['0'], ['0'], ['1', am]]])]
-    ];
-    const ejCov = [0, 1, 8, 9];
-    return `<nav class="kg-steps" id="kg-steps" aria-label="Pasos de la guía de Karnaugh"></nav>
-<div class="kg-body" id="kg-scroll">
-<article class="kg-step" data-step="0" hidden>
-  <header class="kg-head"><span class="kg-num" style="--c:#6f42c1">1</span><div><h4>¿Qué es un mapa de Karnaugh?</h4><p>Primero la definición y después la explicación.</p></div></header>
-  <div class="kg-def"><span class="kg-tag def"><i class="bi bi-book-fill"></i>Definición</span>
-    <p class="mb-0">El <b>mapa de Karnaugh</b> es una cuadrícula donde cada celda representa una combinación de las variables de entrada (un <i>mintérmino</i>). Las celdas se ordenan de modo que <b>dos vecinas difieren en un solo bit</b>. Sirve para simplificar funciones booleanas de forma visual; en este curso se usa con 2, 3 y 4 variables.</p></div>
-  <div class="kg-exp"><span class="kg-tag exp"><i class="bi bi-lightbulb-fill"></i>Explicación</span>
-    <p>En lugar de aplicar las leyes del álgebra de Boole una por una, se pasan los 1 de la tabla de verdad al mapa, se <b>agrupan las celdas vecinas</b> y cada grupo da un término sencillo. Agrupar dos vecinas es aplicar ${T('XY+X\\overline{Y}=X')} a simple vista. El resultado es la <b>expresión mínima en suma de productos</b>: menos compuertas y menos conexiones en el circuito.</p>
-    <div class="kg-route" aria-label="Ruta de trabajo"><span><i class="bi bi-table"></i>Tabla de verdad</span><i class="bi bi-chevron-right"></i><span><i class="bi bi-grid-3x3"></i>Mapa</span><i class="bi bi-chevron-right"></i><span><i class="bi bi-bounding-box"></i>Grupos</span><i class="bi bi-chevron-right"></i><span><i class="bi bi-flag-fill"></i>Ecuación mínima</span></div></div>
-</article>
-<article class="kg-step" data-step="1" hidden>
-  <header class="kg-head"><span class="kg-num" style="--c:#1c7ed6">2</span><div><h4>El tablero: mintérminos y código Gray</h4><p>Cada celda es una fila de la tabla de verdad.</p></div></header>
-  <div class="kg-def"><span class="kg-tag def"><i class="bi bi-book-fill"></i>Definición</span>
-    <p>Un <b>mintérmino</b> m<sub>i</sub> es el producto (AND) de <i>todas</i> las variables, cada una directa o negada, que vale 1 en una sola combinación. El subíndice <i>i</i> es el <b>valor decimal</b> de esa combinación. Ejemplo: ABC = 101 → ${T('m_5=A\\overline{B}C')}.</p>
-    <p class="mb-0">El <b>código Gray</b> es una secuencia binaria en la que de un valor al siguiente cambia <b>un solo bit</b>: 00, 01, 11, 10.</p></div>
-  <div class="kg-exp"><span class="kg-tag exp"><i class="bi bi-lightbulb-fill"></i>Explicación</span>
-    <p class="mb-0">Los encabezados del mapa no van en orden natural (00, 01, 10, 11) sino en Gray. Por eso m<sub>3</sub> aparece antes que m<sub>2</sub>. Gracias a esto, <b>dos celdas vecinas cambian solo una variable</b>, y esa variable es justo la que se elimina al agruparlas. Las orillas opuestas también son vecinas: el mapa «da la vuelta», como si su hoja se enrollara.</p></div>
-  <div class="kg-lab"><span class="kg-tag lab"><i class="bi bi-joystick"></i>Practica · Explorador</span>
-    ${btnN('kx-n', [2, 3, 4], '#1c7ed6')}
-    <div class="kg-dos"><div class="text-center"><div class="km-block" id="kx-block"></div></div><div class="kg-read" id="kx-read" aria-live="polite"></div></div></div>
-</article>
-<article class="kg-step" data-step="2" hidden>
-  <header class="kg-head"><span class="kg-num" style="--c:#2f9e44">3</span><div><h4>Colocar los 1 en el mapa</h4><p>De la tabla de verdad al tablero.</p></div></header>
-  <div class="kg-def"><span class="kg-tag def"><i class="bi bi-book-fill"></i>Definición</span>
-    <p class="mb-0">Pasar la tabla de verdad al mapa consiste en escribir un 1 en la celda de cada mintérmino donde la salida <b>F</b> vale 1 y un 0 donde vale 0. La función queda descrita como ${T('F=\\sum m(\\dots)')}, la suma de los mintérminos que valen 1.</p></div>
-  <div class="kg-exp"><span class="kg-tag exp"><i class="bi bi-lightbulb-fill"></i>Explicación</span>
-    <p class="mb-0">Solo interesan los 1: son los que se encierran en grupos. Lo importante es colocar cada 1 en la celda correcta; para eso sirve el número <b>m</b> de cada celda.</p></div>
-  <div class="kg-lab"><span class="kg-tag lab"><i class="bi bi-joystick"></i>Practica · Pon los 1 tú mismo</span>
-    <div class="kg-ctl">${btnN('kp-n', [2, 3, 4], '#2f9e44').replace('<div class="kg-ctl" ', '<div class="d-flex flex-wrap align-items-center gap-2" ')}<button type="button" class="mbtn" style="--c:#475569" id="kp-ex"><i class="bi bi-bookmark-star me-1"></i>Ejemplo</button><button type="button" class="mbtn" style="--c:#475569" id="kp-clear"><i class="bi bi-eraser me-1"></i>Limpiar</button></div>
-    <p class="kg-ayuda small">Toca un valor de <b>F</b> en la tabla o una celda del mapa para cambiarlo.</p>
-    <div class="kg-dos kg-dos--tt"><div class="kp-tt-wrap" id="kp-tt"></div><div class="text-center"><div class="km-block" id="kp-block"></div><div class="kg-read mt-3 text-start" id="kp-read" aria-live="polite"></div></div></div></div>
-</article>
-<article class="kg-step" data-step="3" hidden>
-  <header class="kg-head"><span class="kg-num" style="--c:#6f42c1">4</span><div><h4>Agrupar: reglas y casos</h4><p>Encierra todos los 1 con los grupos más grandes posibles.</p></div></header>
-  <div class="kg-def"><span class="kg-tag def"><i class="bi bi-book-fill"></i>Definición</span>
-    <p class="mb-0">Un <b>grupo</b> (implicante) es un bloque rectangular de celdas con 1 adyacentes cuyo tamaño es una potencia de 2 (1, 2, 4, 8 o 16). Un grupo que no se puede agrandar más sin incluir ceros se llama <b>implicante primo</b>. Los grupos pueden compartir unos (<i>solapamiento</i>).</p></div>
-  <div class="kg-exp"><span class="kg-tag exp"><i class="bi bi-lightbulb-fill"></i>Explicación</span>
-    <p>La misión es cubrir <b>todos</b> los unos con la menor cantidad de grupos, y que cada grupo sea lo más grande posible: cada vez que el grupo duplica su tamaño, <b>se elimina una variable</b>.</p>
-    <p class="small mb-2">Casos permitidos y prohibidos:</p>
-    <div class="kg-casos">${casos.map(c => `<div class="kg-caso"><b>${c[0]}</b>${c[1]}</div>`).join('')}</div>
-    <div class="kg-reglas4">
-      <div class="kg-regla"><i class="bi bi-aspect-ratio" style="color:#1c7ed6"></i><h5>Tamaños exactos</h5><p>Los grupos solo tienen <b>1, 2, 4, 8 o 16</b> celdas (potencias de 2). Nunca 3, 5 o 6.</p></div>
-      <div class="kg-regla"><i class="bi bi-arrows-move" style="color:#e03131"></i><h5>Sin diagonales</h5><p>Los grupos son rectángulos <b>horizontales o verticales</b>; dos celdas en diagonal difieren en dos bits.</p></div>
-      <div class="kg-regla"><i class="bi bi-arrows-angle-expand" style="color:#2f9e44"></i><h5>Lo más grande</h5><p>Un grupo de 4 es mejor que dos grupos de 2: mientras más grande el grupo, <b>más se simplifica</b>.</p></div>
-      <div class="kg-regla"><i class="bi bi-arrow-repeat" style="color:#f08c00"></i><h5>Dar la vuelta</h5><p>Las orillas izquierda y derecha (y arriba y abajo) son vecinas, así que un grupo puede cruzar el borde.</p></div>
-      <div class="kg-regla"><i class="bi bi-question-square" style="color:#475569"></i><h5>Indiferentes (X)</h5><p>Una X se puede incluir como si fuera 1 cuando agranda un grupo, pero no hace falta cubrirla.</p></div>
-    </div></div>
-</article>
-<article class="kg-step" data-step="4" hidden>
-  <header class="kg-head"><span class="kg-num" style="--c:#212529">5</span><div><h4>Extraer la ecuación final</h4><p>De cada grupo sale un término; todos se suman.</p></div></header>
-  <div class="kg-def"><span class="kg-tag def"><i class="bi bi-book-fill"></i>Definición</span>
-    <p class="mb-0">La <b>suma de productos</b> es una expresión formada por términos AND unidos con OR. Cada grupo del mapa produce <b>un término producto</b>, y la función simplificada es la suma (OR) de esos términos.</p></div>
-  <div class="kg-exp"><span class="kg-tag exp"><i class="bi bi-lightbulb-fill"></i>Explicación</span>
-    <p class="mb-2">Para cada grupo, observa los valores de las variables en las celdas que abarca:</p>
-    <ul class="kg-rules">
-      <li><span class="kg-pill drop">cambia</span> Si una variable pasa de 0 a 1 dentro del grupo, <b>se elimina</b>.</li>
-      <li><span class="kg-pill keep">1 constante</span> Si vale siempre 1, se escribe <b>directa</b> (por ejemplo, ${T('A')}).</li>
-      <li><span class="kg-pill keep">0 constante</span> Si vale siempre 0, se escribe <b>negada</b> (por ejemplo, ${T('\\overline{A}')}).</li>
-    </ul>
-    <div class="kg-example"><div class="small fw-bold mb-1">Ejemplo: grupo de 4 celdas con ${ejCov.map(m => 'm<sub>' + m + '</sub>').join(', ')} (4 variables)</div>${tablaExtrae(4, ejCov, '#212529')}</div></div>
-</article>
-<article class="kg-step" data-step="5" hidden>
-  <header class="kg-head"><span class="kg-num" style="--c:#0d6efd">6</span><div><h4>Laboratorio paso a paso</h4><p>Todo el proceso animado, con el ejemplo guiado o con tu función.</p></div></header>
-  <div id="wz-root" class="wz-card">
-    <div class="wz-fuente" role="group" aria-label="Función a resolver"><span class="small fw-bold">Función a resolver:</span>
-      <button type="button" class="mbtn" style="--c:#0d6efd" data-wzsrc="ejemplo" aria-pressed="true"><i class="bi bi-bookmark-star me-1"></i>Ejemplo guiado</button>
-      <button type="button" class="mbtn" style="--c:#0d6efd" data-wzsrc="mia" aria-pressed="false"><i class="bi bi-pencil-square me-1"></i>Mi función (actividad)</button></div>
-    <div class="wz-eq small mb-3"><span id="wz-fn"></span> <span class="d-block mt-1">El ejemplo guiado incluye grupos de 4 y de 2, <b>solapamiento</b> y <b>efecto Pac-Man</b>. «Mi función» toma el mapa que llenas en la actividad de abajo. Usa los controles o toca los círculos para navegar.</span></div>
-    <div class="wz-progress" id="wz-progress" aria-label="Cuadros de la animación"></div>
-    <div class="wz-grid"><div class="wz-stage" id="wz-stage"></div><div class="wz-panel" id="wz-panel" aria-live="polite"></div></div>
-    <div class="wz-ctl">
-      <button type="button" class="mbtn" style="--c:#475569" id="wz-restart" title="Reiniciar" aria-label="Reiniciar"><i class="bi bi-skip-start-fill"></i></button>
-      <button type="button" class="mbtn" style="--c:#0d6efd" id="wz-prev"><i class="bi bi-chevron-left me-1"></i>Atrás</button>
-      <button type="button" class="mbtn on" style="--c:#0d6efd" id="wz-next">Avanzar<i class="bi bi-chevron-right ms-1"></i></button>
-      <button type="button" class="mbtn on" style="--c:#1e293b" id="wz-play" aria-pressed="false"><i class="bi bi-play-fill me-1"></i>Reproducir</button>
-      <span class="wz-count" id="wz-count" aria-live="polite"></span>
-    </div>
-    <p class="wz-pie">Autor: Pedro Nequiz · 2026</p>
-  </div>
-</article>
-</div>
-<div class="kg-nav"><button type="button" class="mbtn" style="--c:#475569" id="kg-prev"><i class="bi bi-chevron-left me-1"></i>Anterior</button><span class="kg-count" id="kg-count" aria-live="polite"></span><button type="button" class="mbtn on" style="--c:#0d6efd" id="kg-next">Siguiente<i class="bi bi-chevron-right ms-1"></i></button></div>`;
+
+  /* ---------- Tabla de verdad que se arma por pasos (G87, reutilizada en la guía unificada G88) ----------
+     Pedido de Nekiz (2027-01-01): la tabla se arma de forma asíncrona: binario fila por fila, la ecuación de cada fila
+     (bit × peso = m), la salida F y el mintérmino; cada 1 cae en su celda del mapa al mismo tiempo que su mintérmino.
+     Solo retrasos de CSS. En celular (< 992 px) la tabla es compacta: sin las columnas de ecuación y mintérmino. */
+  const ES_PC = () => !!(window.matchMedia && matchMedia('(min-width: 992px)').matches);
+  function ritmoTT(n, N, unos, compacto) {
+    const fila = N > 8 ? 110 : 170, ec = compacto ? 0 : N > 8 ? 130 : 200, fF = N > 8 ? 80 : 120, tok = compacto ? 0 : 55, uno = 170;
+    const a0 = 200, b0 = a0 + N * fila + 250, c0 = b0 + N * ec + (n + 1) * tok + (compacto ? 0 : 300), d0 = c0 + N * fF + 250;
+    return { fila, ec, fF, tok, uno, a0, b0, c0, d0, fin: d0 + unos * uno + 600 };
   }
-  function kgGo(i, desplaza) {
-    i = Math.max(0, Math.min(KG.pasos.length - 1, i)); KG.i = i;
-    $$('#kg .kg-step').forEach(a => { a.hidden = +a.dataset.step !== i; });
-    const nav = $('#kg-steps');
-    nav.innerHTML = KG.pasos.map(([t, c], k) => `<button type="button" class="kg-pill-step${k === i ? ' on' : k < i ? ' done' : ''}" style="--c:${c}" data-kgo="${k}"${k === i ? ' aria-current="step"' : ''} aria-label="Paso ${k + 1}: ${t}"><span class="n">${k < i ? '<i class="bi bi-check-lg"></i>' : k + 1}</span><span class="t">${t}</span></button>`).join('');
-    const on = nav.querySelector('.on'); if (on) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
-    $('#kg-count').textContent = `Paso ${i + 1} de ${KG.pasos.length}`;
-    $('#kg-prev').disabled = i === 0;
-    $('#kg-next').innerHTML = i === KG.pasos.length - 1 ? '<i class="bi bi-arrow-up-circle me-1"></i>Al inicio' : 'Siguiente<i class="bi bi-chevron-right ms-1"></i>';
-    if (i !== 5) { wzStop(); limpiaTurnos(); }
-    if (i === 1 && !KG.visto.has(1)) kxRender();
-    if (i === 2 && !KG.visto.has(2)) { kpSet(3, []); kpRender(false); }
-    if (i === 5) wzRender();
-    if (!KG.visto.has(i)) pintaTex($(`#kg .kg-step[data-step="${i}"]`));
-    KG.visto.add(i);
-    if (desplaza) { const kg = $('#kg'), r = kg.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.6) kg.scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' }); }
+  const VER0 = 250, VERP = 70;
+  /* d = retraso en ms, o null si ya está (sin animación) */
+  const at = d => (d === null || d === undefined ? { c: '', s: '' } : { c: ' ejk-a', s: ` style="--d:${Math.round(d)}ms"` });
+  const litTT = (v, b) => (b ? `<span class="ejk-l">${V[v]}</span>` : `<span class="ejk-l ov">${V[v]}</span>`);
+  const termTT = pat => pat.map((p, v) => (p === 2 ? '' : litTT(v, p))).join('') || '1';
+  /* modo 'unos': se arma (binario, ecuación, F, mintérmino); modo 'final': ya armada, con los grupos y la comprobación que entra fila por fila */
+  function tablaVerdad(n, vals, groups, modo, compacto) {
+    const N = 1 << n, ones = [], a0 = modo === 'unos', fin = modo === 'final';
+    for (let m = 0; m < N; m++) if (vals[m] === 1) ones.push(m);
+    const R = ritmoTT(n, N, ones.length, compacto);
+    const th = (txt, cls, d) => { const a = at(d); return `<th scope="col" class="${cls}${a.c}"${a.s}>${txt}</th>`; };
+    let h = `<table class="ejk-tabla${compacto ? ' ejk-compacta' : ''}" aria-label="Tabla de verdad de F con ${N} filas"><thead><tr>` +
+      th('m', 'ejk-hm', a0 ? R.a0 - 120 : null) +
+      V.slice(0, n).map((x, v) => th(`${x}<small>×${1 << (n - 1 - v)}</small>`, 'ejk-hbin', a0 ? R.a0 - 120 + v * 35 : null)).join('') +
+      (compacto ? '' : th('Valor decimal', 'ejk-hdec', a0 ? R.b0 - 150 : null)) + th('F', 'ejk-hf', a0 ? R.c0 - 150 : null) +
+      (compacto ? '' : th('Mintérmino', 'ejk-hmin', a0 ? R.d0 - 150 : null)) +
+      (fin ? th('Grupo', 'ejk-hg', null) + th('F mínima', 'ejk-hver', VER0 - 150) : '') + '</tr></thead><tbody>';
+    for (let m = 0; m < N; m++) {
+      const b = bin(m, n), f = vals[m], rk = ones.indexOf(m);
+      const cls = (f === 1 ? 'ejk-uno' : f === 'X' ? 'ejk-x' : '') + (a0 && f === 1 ? ' ejk-ua' : '');
+      const am = at(a0 ? R.a0 + m * R.fila : null);
+      h += `<tr data-fila="${m}" class="${cls.trim()}"${a0 && f === 1 ? ` style="--df:${R.c0 + m * R.fF}ms"` : ''}><td class="ejk-m${am.c}"${am.s}>${m}</td>`;
+      b.split('').forEach((x, v) => { const a = at(a0 ? R.a0 + m * R.fila + v * 35 : null); h += `<td class="ejk-bit${x === '1' ? ' uno' : ''}${a.c}"${a.s}>${x}</td>`; });
+      if (!compacto) {
+        const t0 = R.b0 + m * R.ec, ec = b.split('').map((x, v) => {
+          const a = at(a0 ? t0 + v * R.tok : null);
+          return `<span class="ejk-t${x === '1' ? ' on' : ''}${a.c}"${a.s}>${v ? '<span class="ejk-mas">+</span>' : ''}<b>${x}</b>·<i>${1 << (n - 1 - v)}</i></span>`;
+        }).join(''), ar = at(a0 ? t0 + n * R.tok : null);
+        h += `<td class="ejk-ec">${ec}<span class="ejk-t ejk-res${ar.c}"${ar.s}>= <b>${m}</b></span></td>`;
+      }
+      const af = at(a0 ? R.c0 + m * R.fF : null);
+      h += `<td class="ejk-f ejk-f${f === 'X' ? 'x' : f}${af.c}"${af.s}>${vtx(f)}</td>`;
+      if (!compacto) {
+        const an = at(a0 && f === 1 ? R.d0 + rk * R.uno : null);
+        h += `<td class="ejk-min${an.c}"${an.s}>${f === 1 ? termTT(b.split('').map(Number)) : f === 'X' ? '<span class="ejk-nada">indiferente</span>' : ''}</td>`;
+      }
+      if (fin) {
+        h += `<td class="ejk-g">${groups.map((g, gi) => (g.cov.includes(m) ? `<span class="ejk-gchip" style="--c:${g.color}" title="Grupo ${gi + 1}">${termTT(g.pat)}</span>` : '')).join('')}</td>`;
+        const e = evalua({ groups }, m), ok = f === 'X' ? null : e === f, a = at(VER0 + m * VERP);
+        h += `<td class="ejk-ver${a.c}"${a.s}>${e}${ok === null ? '<small> (X)</small>' : ok ? ' <span class="ejk-ok" aria-label="coincide">✔</span>' : ' <span class="ejk-no" aria-label="no coincide">✘</span>'}</td>`;
+      }
+      h += '</tr>';
+    }
+    h += '</tbody></table>';
+    return { html: h, R, ones, fin: a0 ? R.fin : fin ? VER0 + N * VERP + 400 : 0 };
+  }
+
+  /* ---------- Guía unificada (G88 · 2027-01-01) ----------
+     Pedido de Nekiz: un solo ejemplo, en primera vista, con la estructura de la guía (¿Qué es? · Tablero · Colocar 1s ·
+     Agrupar · Ecuación · Resultado), el diseño, los colores y la animación del antiguo ejemplo interactivo, el mapa fijo a
+     la izquierda y el paso a paso a la derecha, en paralelo; poco texto y sin repetir. En celular se apila: mapa y después el paso. */
+  const PASOS = [['¿Qué es?', '#6f42c1'], ['Tablero', '#1c7ed6'], ['Colocar 1s', '#2f9e44'], ['Agrupar', '#7048e8'], ['Ecuación', '#212529'], ['Resultado', '#0d6efd']];
+  const KU_ID = 'CIB1-U2-T11-km', PROP = { n: '4', m: '0, 2, 5, 7, 8, 10, 13, 15', x: '' };
+  const EJEMPLOS = [['Esquinas y centro', PROP], ['Mayoría', { n: '3', m: '3, 5, 6, 7', x: '' }], ['Con indiferentes', { n: '4', m: '1, 3, 7, 11, 15', x: '0, 2, 5' }], ['BCD > 4', { n: '4', m: '5, 6, 7, 8, 9', x: '10, 11, 12, 13, 14, 15' }]];
+  const KU = { n: 4, vals: [], sol: null, frames: [], i: 0, timer: null, pausa: 1600 };
+  const PISTA_NB = '<span class="kg-ayuda"><i class="bi bi-hand-index-thumb me-1"></i>Toca o pasa el cursor por una celda: se marcan sus <span class="nb">vecinas</span>.</span>';
+  function nums(s, N) {
+    const out = [];
+    for (const x of String(s || '').split(/[\s,;]+/).filter(Boolean)) { if (!/^\d+$/.test(x) || +x >= N) return null; if (!out.includes(+x)) out.push(+x); }
+    return out.sort((a, b) => a - b);
+  }
+  function kuHTML() {
+    return `<form class="ku-fn" id="ku-fn" novalidate>
+  <div class="mx-chips" role="group" aria-label="Funciones de ejemplo">${EJEMPLOS.map((e, k) => `<button type="button" class="chipx" data-kuej="${k}">${e[0]}</button>`).join('')}</div>
+  <div class="lab-form">
+    <label for="ku-n">Variables<select id="ku-n" name="n"><option value="4">4 (A, B, C, D)</option><option value="3">3 (A, B, C)</option><option value="2">2 (A, B)</option></select></label>
+    <label for="ku-m" class="mx-ancho" style="--w:22ch">Mintérminos<input id="ku-m" name="m" type="text" autocomplete="off" spellcheck="false"></label>
+    <label for="ku-x" class="mx-ancho" style="--w:12ch">Indiferentes (opcional)<input id="ku-x" name="x" type="text" autocomplete="off" spellcheck="false"></label>
+    <button type="submit" class="btn-lab">Resolver</button><button type="button" class="btn-lab btn-lab--sec" id="ku-reset">Restablecer propuesta</button>
+  </div><p class="lab-msg" id="ku-msg" role="alert"></p></form>
+<nav class="kg-steps" id="kg-steps" aria-label="Pasos de la guía de Karnaugh"></nav>
+<div class="kg-nav ku-ctl">
+  <button type="button" class="mbtn" style="--c:#475569" id="ku-prev"><i class="bi bi-chevron-left me-1"></i>Anterior</button>
+  <span class="kg-count" id="ku-count" aria-live="polite"></span>
+  <span class="d-flex gap-2"><button type="button" class="mbtn" style="--c:#1e293b" id="ku-play" aria-pressed="false"><i class="bi bi-play-fill me-1"></i>Reproducir</button>
+  <button type="button" class="mbtn on" style="--c:#0d6efd" id="ku-next">Siguiente<i class="bi bi-chevron-right ms-1"></i></button></span>
+</div>
+<div class="ku-grid"><div class="ku-izq" id="ku-izq"></div><div class="ku-der" id="ku-der" aria-live="polite"></div></div>`;
+  }
+  function kuPoner(d) { $('#ku-n').value = d.n; $('#ku-m').value = d.m; $('#ku-x').value = d.x || ''; }
+  function kuLeer(guardar, frame) {
+    const d = { n: $('#ku-n').value, m: $('#ku-m').value, x: $('#ku-x').value }, n = +d.n, N = 1 << n, msg = $('#ku-msg');
+    const L = nums(d.m, N), X = d.x.trim() ? nums(d.x, N) : [];
+    const err = !L ? `Escribe mintérminos entre 0 y ${N - 1}, separados por comas.` : !X ? `Los indiferentes también deben estar entre 0 y ${N - 1}.` : L.some(m => X.includes(m)) ? 'Un número no puede ser mintérmino e indiferente a la vez.' : '';
+    msg.textContent = err; msg.classList.toggle('lab-msg--err', !!err);
+    if (err) return false;
+    if (guardar && window.Util && Util.ejemplo) Util.ejemplo.guardar(KU_ID, d);
+    KU.n = n; KU.vals = Array.from({ length: N }, (_, m) => (L.includes(m) ? 1 : X.includes(m) ? 'X' : 0)); KU.sol = resolver(n, KU.vals);
+    const G = KU.sol.groups.length;
+    KU.frames = [{ t: 'que', p: 0 }, { t: 'tablero', p: 1 }, { t: 'unos', p: 2 }].concat(KU.sol.groups.map((_, g) => ({ t: 'grupo', g, p: 3 })), KU.sol.groups.map((_, g) => ({ t: 'ecuacion', g, p: 4 })), [{ t: 'final', p: 5 }]);
+    kuStop(); KU.i = Math.min(frame || 0, KU.frames.length - 1); kuRender();
+    return true;
+  }
+  function kuStop() { clearTimeout(KU.timer); KU.timer = null; const b = $('#ku-play'); if (b) { b.innerHTML = '<i class="bi bi-play-fill me-1"></i>Reproducir'; b.setAttribute('aria-pressed', 'false'); } }
+  function kuGo(i, desplaza) {
+    KU.i = Math.max(0, Math.min(KU.frames.length - 1, i)); kuRender();
+    if (desplaza) { const c = $('#kg .ku-ctl'), r = c.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.75) $('#kg-steps').scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' }); }
+  }
+  /* aqui = el paso que ya se ve cuenta como el primero (al resolver o elegir un ejemplo) */
+  function kuPlay(aqui) {
+    if (KU.timer) { kuStop(); return; }
+    if (!aqui && KU.i >= KU.frames.length - 1) KU.i = -1;
+    const b = $('#ku-play'); b.innerHTML = '<i class="bi bi-pause-fill me-1"></i>Pausar'; b.setAttribute('aria-pressed', 'true');
+    const espera = () => (quieto() ? 1500 : KU.pausa);
+    const tick = () => { if (KU.i >= KU.frames.length - 1) { kuStop(); return; } kuGo(KU.i + 1); KU.timer = setTimeout(tick, espera()); };
+    if (aqui === true) KU.timer = setTimeout(tick, espera()); else tick();
+  }
+  /* código Gray de las columnas: de un valor al siguiente cambia un bit (se marca), y el último vuelve al primero */
+  function grayTira(n) {
+    const cb = n - lay(n).rb, seq = lay(n).co.map(v => bin(v, cb)), full = seq.concat([seq[0]]);
+    return `<div class="ku-gray" aria-label="Código Gray de las columnas: ${seq.join(', ')}">${full.map((s, k) => {
+      const prev = k ? full[k - 1] : null, d = 300 + k * 450;
+      return (k ? `<i class="bi bi-arrow-right ejk-a" style="--d:${d - 200}ms" aria-hidden="true"></i>` : '') +
+        `<span class="ku-g ejk-a${k === full.length - 1 ? ' vuelta' : ''}" style="--d:${d}ms">${s.split('').map((b, i) => `<b class="${prev && prev[i] !== b ? 'cambia' : ''}">${b}</b>`).join('')}</span>`;
+    }).join('')}<span class="ku-g-nota">${V.slice(lay(n).rb, n).join('')}</span></div>`;
+  }
+  function kuVecinas(m) {
+    const blk = $('#ku-block'); if (!blk) return;
+    $$('.km-nb', blk).forEach(x => x.classList.remove('km-nb'));
+    if (m === null || KU.frames[KU.i].t !== 'tablero') return;
+    vecinas(m, KU.n).forEach((v, q) => $$(`[data-m="${q}"]`, blk).forEach(x => x.classList.add('km-nb')));
+    const out = blk.querySelector('.km-sel-out'); if (!out) return;
+    const nb = vecinas(m, KU.n);
+    out.innerHTML = `${bitsH(m, KU.n)}<div class="mono fw-bold mt-1">m${m} = ${bin(m, KU.n)}₂ <span class="fw-normal">· ${pesos(m, KU.n)}</span></div>
+      <div class="small mt-1">Vecinas: ${Array.from(nb).map(([q, v]) => `<span class="nb">m${q} · cambia ${v}</span>`).join('')}</div>`;
+  }
+  function kuRender() {
+    const izq = $('#ku-izq'), der = $('#ku-der'); if (!izq || !KU.sol) return;
+    cerrarPops(); limpiaTurnos();
+    const { n, vals, sol, frames, i } = KU, f = frames[i], G = sol.groups.length, g = f.g !== undefined ? sol.groups[f.g] : null, pc = ES_PC();
+    const primero = p => frames.findIndex(x => x.p === p);
+    $('#kg-steps').innerHTML = PASOS.map(([t, c], p) => { const j = primero(p), on = p === f.p;
+      return `<button type="button" class="kg-pill-step${on ? ' on' : p < f.p ? ' done' : ''}" style="--c:${c}" data-kugo="${j}"${j < 0 ? ' disabled' : ''}${on ? ' aria-current="step"' : ''} aria-label="Paso ${p + 1}: ${t}"><span class="n">${p < f.p ? '<i class="bi bi-check-lg"></i>' : p + 1}</span><span class="t">${t}</span></button>`; }).join('');
+    const on = $('#kg-steps .on'); if (on) $('#kg-steps').scrollLeft = on.offsetLeft - ($('#kg-steps').clientWidth - on.offsetWidth) / 2;
+    $('#ku-prev').disabled = i === 0; $('#ku-next').disabled = i === frames.length - 1;
+    $('#ku-count').textContent = `Paso ${f.p + 1} de 6` + (g ? ` · grupo ${f.g + 1} de ${G}` : '');
+    /* izquierda: el mapa */
+    const lbl = f.t === 'que' || f.t === 'tablero', cae = f.t === 'unos' && !quieto();
+    const tt = f.t === 'unos' || f.t === 'final' ? tablaVerdad(n, vals, sol.groups, f.t === 'unos' ? 'unos' : 'final', !pc) : null;
+    izq.innerHTML = `<div class="km-block" id="ku-block">${mapa(n, vals, { prefix: 'ku', label: lbl, bin: !lbl, drop: cae })}` +
+      (f.t === 'ecuacion' ? '<div class="wz-origen" id="wz-origen" aria-live="polite"></div>' : `<div class="km-sel-out" aria-live="polite">${f.t === 'tablero' ? PISTA_NB : PISTA}</div>`) + '</div>';
+    /* derecha: el paso */
+    let title = '', body = '', color = PASOS[f.p][1], fin = 2600;
+    const tF = { ini: [], dur: [] };
+    if (f.t === 'que') {
+      title = '¿Qué es un mapa de Karnaugh?';
+      body = `<p>Es la tabla de verdad acomodada en una cuadrícula: los 1 que quedan juntos se <b>agrupan</b> y cada grupo da un término corto. Así sale la expresión mínima sin aplicar ley por ley.</p>
+        <div class="kg-route" aria-label="Ruta de trabajo"><span><i class="bi bi-table"></i>Tabla de verdad</span><i class="bi bi-chevron-right"></i><span><i class="bi bi-grid-3x3"></i>Mapa</span><i class="bi bi-chevron-right"></i><span><i class="bi bi-bounding-box"></i>Grupos</span><i class="bi bi-chevron-right"></i><span><i class="bi bi-flag-fill"></i>Ecuación mínima</span></div>
+        <div class="ku-lbl">Función a simplificar</div>${ecSuma(n, sol.ones, sol.dcs, () => null)}`;
+    } else if (f.t === 'tablero') {
+      title = 'El tablero: mintérminos y código Gray'; fin = 300 + 450 * (lay(n).C + 1);
+      body = `<p>Cada celda es una fila de la tabla de verdad: trae su número <b>m</b> y su binario. Filas y columnas siguen el <b>código Gray</b>: de una a la siguiente cambia <b>un solo bit</b>, también de una orilla a la otra.</p>${grayTira(n)}`;
+    } else if (f.t === 'unos') {
+      title = 'Colocar los 1: de la tabla de verdad al mapa'; fin = tt.fin;
+      body = `<p>${pc ? 'Cada fila: bit × peso, y la suma da su número <b>m</b>. ' : ''}Donde <b>F = 1</b>, su 1 cae en la celda <b>m</b> del mapa${sol.dcs.length ? '; las X son indiferentes' : ''}.</p><div class="ku-tt">${tt.html}</div>`;
+    } else if (f.t === 'grupo') {
+      color = g.color; title = `Agrupar · grupo ${f.g + 1} de ${G}`; fin = INI + g.size * ritmo(g.size) + 400;
+      const fm = forma(n, g.cov), extra = [fm.vuelta ? 'cruza el borde: el mapa da la vuelta' : '', g.x.length ? `usa ${g.x.map(m => 'm' + m).join(', ')} (X) como 1` : '', sol.groups.slice(0, f.g).some(h => h.cov.some(m => g.cov.includes(m))) ? 'comparte celdas con otro grupo' : ''].filter(Boolean);
+      body = `${rotulo(n, g, f.g)}${ecGrupo(n, g, f.g)}<p class="ku-nota">${g.size === 1 ? '1 celda sola: no se elimina ninguna variable' : `${g.size} = 2<sup>${g.p}</sup> celdas → se ${g.p === 1 ? 'elimina' : 'eliminan'} <b>${g.p}</b> variable${g.p === 1 ? '' : 's'}`}${extra.length ? ' · ' + extra.join(' · ') : ''}.</p>`;
+    } else if (f.t === 'ecuacion') {
+      color = g.color; title = `Ecuación · término del grupo ${f.g + 1}`; fin = retraso(n) + VUELO;
+      body = `${tablaExtrae(n, g.cov, g.color, true)}<p class="ku-nota"><span class="wz-keep px-2 rounded">no cambia</span> se queda (1 → directa, 0 → <span class="ov ku-neg">negada</span>) · <span class="wz-drop px-2 rounded">cambia</span> se elimina</p>${ecExtrae(sol, f.g)}`;
+    } else {
+      title = 'Resultado: expresión mínima'; color = '#0d6efd';
+      if (!G) { body = `${ecuacion(T('F=0'), 0, 'F igual a cero', ' wz-final')}<p class="ku-nota">No hay ningún 1: la función siempre vale 0.</p>`; fin = 800; }
+      else {
+        const lits = sol.groups.reduce((s, x) => s + x.lits, 0), dt = Math.max(120, Math.min(260, 4200 / (lits + G + 1)));
+        let q = 1;
+        const piezas = sol.groups.map((x, k) => {
+          const mas = k ? pieza('+', Math.round(dt * q++)) : ''; tF.ini[k] = Math.round(dt * q);
+          const t = literales(x).map(l => pieza(lit(l.v, l.p), Math.round(dt * q++))).join('') || pieza('1', Math.round(dt * q++));
+          tF.dur[k] = Math.round(dt * q) - tF.ini[k]; return `${mas}<span class="wz-term" style="--c:${tinta(x.color)}">${t}</span>`;
+        }).join('');
+        body = `${ecuacion(pieza('F=', 0) + piezas, dt * q + 400, leeF(sol.groups), ' wz-final')}
+          <p class="ku-nota"><i class="bi bi-graph-down-arrow me-1"></i>De <b>${sol.ones.length} ${sol.ones.length === 1 ? 'mintérmino' : 'mintérminos'} (${sol.ones.length * n} literales)</b> a <b>${G} ${G === 1 ? 'término' : 'términos'} (${lits} ${lits === 1 ? 'literal' : 'literales'})</b>. La columna <b>F mínima</b> comprueba que coincide con la tabla.</p>
+          <div class="ku-tt">${tt.html}</div>`;
+        fin = Math.max(dt * q + 400, tt.fin);
+      }
+    }
+    der.style.setProperty('--c', color);
+    der.innerHTML = `<h4 style="color:${color === '#212529' ? '#0f172a' : `color-mix(in srgb,${color} 78%,#000)`}">${title}</h4>${body}`;
+    der.classList.remove('ku-entra'); void der.offsetWidth; der.classList.add('ku-entra');
+    /* mapa: recuadros y celdas según el paso */
+    const wrap = izq.querySelector('.km-wrap'), all = sol.groups.map((_, k) => k);
+    if (f.t === 'grupo') dibujar(wrap, n, sol.groups, { show: all.filter(k => k <= f.g), active: f.g, dim: all.filter(k => k < f.g) });
+    else if (f.t === 'ecuacion') dibujar(wrap, n, sol.groups, { show: [f.g], active: f.g });
+    else if (f.t === 'final') dibujar(wrap, n, sol.groups, { stagger: true, turnos: tF.ini });
+    else dibujar(wrap, n, [], {});
+    if (cae) tt.ones.forEach((m, k) => { const td = $(`#ku-c-${m}`); if (td) td.style.setProperty('--d', `${tt.R.d0 + k * tt.R.uno}ms`); });
+    if (g) {
+      const L = lay(n), mix = a => `color-mix(in srgb, ${g.color} ${a}%, #fff)`, dt = f.t === 'grupo' ? ritmo(g.size) : 0;
+      enOrden(n, g.cov).forEach((m, k) => { const td = $(`#ku-c-${m}`); td.style.background = mix(28); if (dt) { td.classList.add('wz-tinte'); td.style.setProperty('--b', g.color); td.style.setProperty('--d', INI + Math.round(k * dt) + 'ms'); } });
+      if (f.t === 'ecuacion') {
+        new Set(g.cov.map(m => L.pos(m).r)).forEach(r => { const th = izq.querySelector(`th[data-r="${r}"]`); th.style.background = mix(35); th.style.color = tinta(g.color); });
+        new Set(g.cov.map(m => L.pos(m).c)).forEach(c => { const th = izq.querySelector(`th[data-c="${c}"]`); th.style.background = mix(35); th.style.color = tinta(g.color); });
+      }
+    }
+    $('#ku-block')._sol = f.p >= 3 ? sol : null;
+    pintaTex(izq); pintaTex(der);
+    if (f.t === 'ecuacion') origen(izq, n, g);
+    if (f.t === 'final') sol.groups.forEach((x, k) => barre(izq, n, x, tF.ini[k], Math.max(tF.dur[k], 300)));
+    KU.pausa = Math.max(2200, fin + 1600);
+  }
+  /* enlace tabla ↔ mapa: pasar por una fila marca su celda y al revés; tocar una fila la selecciona en el mapa */
+  function enlazaKU(raiz) {
+    const marca = (m, on) => { const td = $(`#ku-c-${m}`), tr = raiz.querySelector(`tr[data-fila="${m}"]`); if (td) td.classList.toggle('km-hl', on); if (tr) tr.classList.toggle('ejk-hl', on); };
+    const de = e => { const tr = e.target.closest && e.target.closest('tr[data-fila]'); if (tr) return +tr.dataset.fila; const td = e.target.closest && e.target.closest('#ku-block td[data-m]'); return td ? +td.dataset.m : null; };
+    raiz.addEventListener('mouseover', e => { const m = de(e); if (m !== null) { marca(m, true); if (e.target.closest('#ku-block')) kuVecinas(m); } });
+    raiz.addEventListener('mouseout', e => { const m = de(e); if (m !== null) marca(m, false); });
+    raiz.addEventListener('click', e => {
+      const tr = e.target.closest('tr[data-fila]'); if (tr) { const blk = $('#ku-block'); if (blk) selecciona(blk, +tr.dataset.fila); return; }
+      const p = e.target.closest('[data-kugo]'); if (p && !p.disabled) { kuStop(); kuGo(+p.dataset.kugo, true); return; }
+      const ej = e.target.closest('[data-kuej]'); if (ej) { kuPoner(EJEMPLOS[+ej.dataset.kuej][1]); if (kuLeer(true, 2)) kuPlay(true); }
+    });
+  }
+  function iniciaGuia() {
+    const raiz = $('#kg'); if (!raiz) return;
+    raiz.innerHTML = kuHTML();
+    kuPoner((window.Util && Util.ejemplo && Util.ejemplo.leer(KU_ID)) || PROP);
+    $('#ku-fn').addEventListener('submit', e => { e.preventDefault(); if (kuLeer(true, 2)) kuPlay(true); });
+    $('#ku-n').addEventListener('change', () => kuLeer(true, KU.i));
+    $('#ku-reset').onclick = () => { if (window.Util && Util.ejemplo && Util.ejemplo.borrar) Util.ejemplo.borrar(KU_ID); kuPoner(PROP); kuLeer(false, 0); };
+    $('#ku-prev').onclick = () => { kuStop(); kuGo(KU.i - 1, true); };
+    $('#ku-next').onclick = () => { kuStop(); kuGo(KU.i + 1, true); };
+    $('#ku-play').onclick = () => kuPlay();
+    enlazaKU(raiz);
+    if (!kuLeer(false, 0)) { kuPoner(PROP); kuLeer(false, 0); }
+    if (window.matchMedia) { const mq = matchMedia('(min-width: 992px)'), cb = () => kuRender(); if (mq.addEventListener) mq.addEventListener('change', cb); else if (mq.addListener) mq.addListener(cb); }
+  }
+  /* pestañas tipo pill de «Conceptos y reglas» (HTML del generador) */
+  function iniciaPills() {
+    $$('.ku-pills').forEach(box => {
+      const tabs = $$('[role="tab"]', box), ir = t => tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; x.classList.toggle('on', on); const p = document.getElementById(x.getAttribute('aria-controls')); if (p) p.hidden = !on; });
+      tabs.forEach((t, k) => { t.addEventListener('click', () => ir(t)); t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return; e.preventDefault(); const n = tabs[(k + d + tabs.length) % tabs.length]; ir(n); n.focus(); }); });
+    });
   }
 
   /* ---------- Eventos ---------- */
@@ -684,8 +625,7 @@
       const block = t.closest('.km-block'); if (!block) return;
       const m = +t.dataset.m;
       if (block.id === 'kmx-block' && t.tagName === 'TD') { kmxToggle(m); return; }
-      if (block.id === 'kp-block' && t.tagName === 'TD') { kpToggle(m, 'mapa'); return; }
-      if (block.id === 'kx-block') kxRead(m);
+      if (block.id === 'ku-block' && KU.frames[KU.i] && KU.frames[KU.i].t === 'tablero') { kuVecinas(m); return; }
       selecciona(block, m);
     });
     document.addEventListener('keydown', e => {
@@ -694,48 +634,20 @@
     });
     ['mouseover', 'focusin'].forEach(ev => document.addEventListener(ev, e => {
       const el = e.target.closest && e.target.closest('[data-m]');
-      if (el && el.closest('.km-block, .wz-stage')) {
-        resalta(el, true);
-        if (el.closest('#kx-block')) kxRead(+el.dataset.m);
-        if (el.closest('#kp-block')) { const tr = $(`#kp-tt tr[data-row="${el.dataset.m}"]`); if (tr) tr.classList.add('hl'); }
-        const info = $('#wz-hover');
-        if (info && el.closest('.wz-stage')) { const m = +el.dataset.m, b = bin(m, WZ.n).split(''); info.innerHTML = `m${m} → ${V.slice(0, WZ.n).map((v, k) => `${v}=${b[k]}`).join(' ')} → <b>F=${vtx(WZ.vals[m])}</b>`; }
-      }
+      if (el && el.closest('.km-block')) resalta(el, true);
       const g = e.target.closest && e.target.closest('[data-kg]');
       $$('.km-box.pulse').forEach(b => b.classList.remove('pulse'));
       if (g) $$(`${g.dataset.target} .km-box[data-g="${g.dataset.g}"]`).forEach(b => b.classList.add('pulse'));
     }));
     ['mouseout', 'focusout'].forEach(ev => document.addEventListener(ev, e => {
       const el = e.target.closest && e.target.closest('[data-m]');
-      if (el && el.closest('.km-block, .wz-stage')) { resalta(el, false); const tr = $(`#kp-tt tr[data-row="${el.dataset.m}"]`); if (tr) tr.classList.remove('hl'); }
+      if (el && el.closest('.km-block')) resalta(el, false);
     }));
-  }
-  function iniciaGuia() {
-    const raiz = $('#kg'); if (!raiz) return;
-    raiz.innerHTML = guiaHTML();
-    $('#kg-prev').onclick = () => kgGo(KG.i - 1, true);
-    $('#kg-next').onclick = () => kgGo(KG.i === KG.pasos.length - 1 ? 0 : KG.i + 1, true);
-    $('#kg-steps').addEventListener('click', e => { const b = e.target.closest('[data-kgo]'); if (b) kgGo(+b.dataset.kgo, true); });
-    $('#kx-n').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { KX.n = +b.dataset.n; kxRender(); } });
-    $('#kp-n').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { kpSet(+b.dataset.n, []); kpRender(false); } });
-    $('#kp-ex').onclick = () => { kpSet(KP.n, EJ[KP.n]); kpRender(!quieto()); };
-    $('#kp-clear').onclick = () => { kpSet(KP.n, []); kpRender(false); };
-    $('#kp-tt').addEventListener('click', e => { const b = e.target.closest('[data-tog]'); if (b) kpToggle(+b.dataset.tog, 'tt'); });
-    $('#wz-root').addEventListener('click', e => {
-      const j = e.target.closest('[data-jump]'); if (j) { wzStop(); wzGo(+j.dataset.jump); return; }
-      const s = e.target.closest('[data-wzsrc]'); if (s) { wzLoad(s.dataset.wzsrc); return; }
-      if (e.target.closest('[data-act="verifica"]')) wzVerifica();
-    });
-    $('#wz-prev').onclick = () => { wzStop(); wzGo(WZ.i - 1); };
-    $('#wz-next').onclick = () => { wzStop(); wzGo(WZ.i + 1); };
-    $('#wz-restart').onclick = () => { wzStop(); wzGo(0); };
-    $('#wz-play').onclick = wzPlay;
-    wzLoad('ejemplo');
-    kgGo(0, false);
   }
   function iniciaActividad() {
     const raiz = $('#kmx-fn'); if (!raiz) return;
-    raiz.innerHTML = `<div class="d-flex flex-wrap align-items-center gap-2">${btnN('kmx-n', [2, 3, 4], '#00838F').replace('<div class="kg-ctl" ', '<div class="d-flex flex-wrap align-items-center gap-2" ')}
+    const btnN = (id, ns, c) => `<div class="d-flex flex-wrap align-items-center gap-2" role="group" aria-label="Número de variables" id="${id}"><span class="small fw-bold">Variables:</span>${ns.map(n => `<button type="button" class="mbtn" style="--c:${c}" data-n="${n}" aria-pressed="false">${n}</button>`).join('')}</div>`;
+    raiz.innerHTML = `<div class="d-flex flex-wrap align-items-center gap-2">${btnN('kmx-n', [2, 3, 4], '#00838F')}
       <button type="button" class="mbtn" style="--c:#475569" id="kmx-ej"><i class="bi bi-bookmark-star me-1"></i>Ejemplo</button>
       <button type="button" class="mbtn" style="--c:#475569" id="kmx-clear"><i class="bi bi-eraser me-1"></i>Limpiar</button></div>
       <div class="kmx-grid"><div class="kmx-izq"><div class="km-block" id="kmx-block"></div></div>
@@ -747,107 +659,18 @@
     $('#kmx-n').addEventListener('click', e => { const b = e.target.closest('[data-n]'); if (b) { kmxSet(+b.dataset.n, []); kmxRender(); } });
     $('#kmx-ej').onclick = () => { kmxSet(KMX.n, EJ[KMX.n]); kmxRender(); };
     $('#kmx-clear').onclick = () => { kmxSet(KMX.n, []); kmxRender(); };
-    $('#kmx-guia').onclick = () => { if (!$('#kg')) return; wzLoad('mia'); kgGo(5, false); $('#kg').scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' }); };
+    /* lleva la función de la actividad a la guía de arriba, en el paso «Colocar 1s» */
+    $('#kmx-guia').onclick = () => {
+      if (!$('#kg')) return;
+      const uno = [], x = []; KMX.vals.forEach((v, m) => { if (v === 1) uno.push(m); else if (v === 'X') x.push(m); });
+      if (!uno.length) return;
+      kuPoner({ n: String(KMX.n), m: uno.join(', '), x: x.join(', ') }); kuLeer(true, 2);
+      $('#kg').scrollIntoView({ behavior: quieto() ? 'auto' : 'smooth', block: 'start' });
+    };
     kmxSet(4, [1, 5, 7, 13, 15]); kmxRender();
   }
 
-  /* ---------- Tabla de verdad del ejemplo interactivo (solo computadora, G87 · 2027-01-01) ----------
-     Pedido de Nekiz: en computadora la tabla de verdad se arma de forma asíncrona. En «Acomodar» entran, fila por fila,
-     el binario, la ecuación que da el número de la fila (bit × peso), la salida F y el mintérmino; los 1 caen al mapa al
-     mismo tiempo que su mintérmino. Cada «Grupo» agrega su columna y la «Expresión mínima» agrega la comprobación.
-     Todo con retrasos de CSS (sin temporizadores ni bibliotecas). En celular (< 992 px) la figura no cambia. */
-  const ES_PC = () => !!(window.matchMedia && matchMedia('(min-width: 992px)').matches);
-  function ritmoTT(n, N, unos) {
-    const fila = N > 8 ? 110 : 170, ec = N > 8 ? 130 : 200, fF = N > 8 ? 80 : 120, tok = 55, uno = 170;
-    const a0 = 200, b0 = a0 + N * fila + 250, c0 = b0 + N * ec + (n + 1) * tok + 300, d0 = c0 + N * fF + 250;
-    return { fila, ec, fF, tok, uno, a0, b0, c0, d0, fin: d0 + unos * uno + 600 };
-  }
-  const GR0 = 300, GRP = 200, VER0 = 250, VERP = 70;
-  /* d = retraso en ms, o null si ya está (sin animación) */
-  const at = d => (d === null || d === undefined ? { c: '', s: '' } : { c: ' ejk-a', s: ` style="--d:${Math.round(d)}ms"` });
-  const litTT = (v, b) => (b ? `<span class="ejk-l">${V[v]}</span>` : `<span class="ejk-l ov">${V[v]}</span>`);
-  const termTT = pat => pat.map((p, v) => (p === 2 ? '' : litTT(v, p))).join('') || '1';
-  function tablaVerdad(n, vals, groups, paso) {
-    const N = 1 << n, G = groups.length, ones = [], R = ritmoTT(n, N, vals.filter(v => v === 1).length);
-    for (let m = 0; m < N; m++) if (vals[m] === 1) ones.push(m);
-    const a0 = paso === 0, k = paso < 0 ? G : Math.min(G, Math.max(0, paso)), gAct = paso >= 1 && paso <= G ? paso - 1 : -1, ver = paso < 0 || paso > G;
-    const orden = gAct >= 0 ? groups[gAct].cov.slice().sort((x, y) => x - y) : [];
-    const th = (txt, cls, d, extra) => { const a = at(d); return `<th scope="col" class="${cls}${a.c}"${a.s}${extra || ''}>${txt}</th>`; };
-    let h = `<table class="ejk-tabla" aria-label="Tabla de verdad de F con ${N} filas"><caption>Tabla de verdad: cada bit se multiplica por su peso y la suma da el número <b>m</b> de la fila</caption><thead><tr>` +
-      th('m', 'ejk-hm', a0 ? R.a0 - 120 : null) +
-      V.slice(0, n).map((x, v) => th(`${x}<small>×${1 << (n - 1 - v)}</small>`, 'ejk-hbin', a0 ? R.a0 - 120 + v * 35 : null)).join('') +
-      th('Valor decimal', 'ejk-hdec', a0 ? R.b0 - 150 : null) + th('F', 'ejk-hf', a0 ? R.c0 - 150 : null) + th('Mintérmino', 'ejk-hmin', a0 ? R.d0 - 150 : null) +
-      th('Grupo', 'ejk-hg' + (k ? '' : ' ejk-oculta'), paso === 1 && k ? GR0 - 150 : null, k ? '' : ' aria-hidden="true"') +
-      th('F mínima', 'ejk-hver' + (ver ? '' : ' ejk-oculta'), paso === G + 1 ? VER0 - 150 : null, ver ? '' : ' aria-hidden="true"') + '</tr></thead><tbody>';
-    for (let m = 0; m < N; m++) {
-      const b = bin(m, n), f = vals[m], rk = ones.indexOf(m), enAct = orden.indexOf(m);
-      const cls = (f === 1 ? ' ejk-uno' : f === 'X' ? ' ejk-x' : '') + (a0 && f === 1 ? ' ejk-ua' : '') + (enAct >= 0 ? ' ejk-gact' : '');
-      const st = [a0 && f === 1 ? `--df:${R.c0 + m * R.fF}ms` : '', enAct >= 0 ? `--gc:${groups[gAct].color};--dg:${GR0 + enAct * GRP}ms` : ''].filter(Boolean).join(';');
-      const am = at(a0 ? R.a0 + m * R.fila : null);
-      h += `<tr data-fila="${m}" class="${cls.trim()}"${st ? ` style="${st}"` : ''}><td class="ejk-m${am.c}"${am.s}>${m}</td>`;
-      b.split('').forEach((x, v) => { const a = at(a0 ? R.a0 + m * R.fila + v * 35 : null); h += `<td class="ejk-bit${x === '1' ? ' uno' : ''}${a.c}"${a.s}>${x}</td>`; });
-      const t0 = R.b0 + m * R.ec, ec = b.split('').map((x, v) => {
-        const a = at(a0 ? t0 + v * R.tok : null);
-        return `<span class="ejk-t${x === '1' ? ' on' : ''}${a.c}"${a.s}>${v ? '<span class="ejk-mas">+</span>' : ''}<b>${x}</b>·<i>${1 << (n - 1 - v)}</i></span>`;
-      }).join(''), ar = at(a0 ? t0 + n * R.tok : null);
-      h += `<td class="ejk-ec">${ec}<span class="ejk-t ejk-res${ar.c}"${ar.s}>= <b>${m}</b></span></td>`;
-      const af = at(a0 ? R.c0 + m * R.fF : null);
-      h += `<td class="ejk-f ejk-f${f === 'X' ? 'x' : f}${af.c}"${af.s}>${vtx(f)}</td>`;
-      const an = at(a0 && f === 1 ? R.d0 + rk * R.uno : null);
-      h += `<td class="ejk-min${an.c}"${an.s}>${f === 1 ? termTT(b.split('').map(Number)) : f === 'X' ? '<span class="ejk-nada">indiferente</span>' : ''}</td>`;
-      h += `<td class="ejk-g${k ? '' : ' ejk-oculta'}">${groups.slice(0, k).map((g, gi) => {
-        if (!g.cov.includes(m)) return '';
-        const a = at(gi === gAct ? GR0 + enAct * GRP : null);
-        return `<span class="ejk-gchip${a.c}"${a.s ? a.s.replace('"', `"--c:${g.color};`) : ` style="--c:${g.color}"`} title="Grupo ${gi + 1}">${termTT(g.pat)}</span>`;
-      }).join('')}</td>`;
-      if (ver) {
-        const e = evalua({ groups }, m), ok = f === 'X' ? null : e === f, a = at(paso === G + 1 ? VER0 + m * VERP : null);
-        h += `<td class="ejk-ver${a.c}"${a.s}>${e}${ok === null ? '<small> (X)</small>' : ok ? ' <span class="ejk-ok" aria-label="coincide">✔</span>' : ' <span class="ejk-no" aria-label="no coincide">✘</span>'}</td>`;
-      } else h += '<td class="ejk-ver ejk-oculta"></td>';
-      h += '</tr>';
-    }
-    h += '</tbody></table>';
-    const fin = paso === 0 ? R.fin : gAct >= 0 ? GR0 + orden.length * GRP + 500 : 0;
-    return { html: h, R, ones, fin };
-  }
-  /* enlace tabla ↔ mapa: pasar por una fila marca su celda y al revés; tocar una fila la selecciona en el mapa */
-  function enlazaTT(el) {
-    if (el._ejk) return; el._ejk = 1;
-    const marca = (m, on) => {
-      const td = el.querySelector(`#ejk-c-${m}`), tr = el.querySelector(`tr[data-fila="${m}"]`);
-      if (td) td.classList.toggle('km-hl', on); if (tr) tr.classList.toggle('ejk-hl', on);
-    };
-    const de = e => { const tr = e.target.closest && e.target.closest('tr[data-fila]'); if (tr) return +tr.dataset.fila; const td = e.target.closest && e.target.closest('.ejk-dos td[data-m]'); return td ? +td.dataset.m : null; };
-    el.addEventListener('mouseover', e => { const m = de(e); if (m !== null) marca(m, true); });
-    el.addEventListener('mouseout', e => { const m = de(e); if (m !== null) marca(m, false); });
-    el.addEventListener('click', e => { const tr = e.target.closest('tr[data-fila]'); if (!tr) return; const blk = el.querySelector('.km-block'); if (blk) selecciona(blk, +tr.dataset.fila); });
-  }
-  const FIG = { ult: null, pausa: 1600 };
-  if (window.matchMedia) { const mq = matchMedia('(min-width: 992px)'), cb = () => { if (FIG.ult && FIG.ult[0].isConnected) figura.apply(null, FIG.ult); }; if (mq.addEventListener) mq.addEventListener('change', cb); else if (mq.addListener) mq.addListener(cb); }
-
-  /* Figura del ejemplo interactivo (cib1-u2.js): paso < 0 = todos los grupos; si no, los primeros «paso» con el último activo.
-     En computadora va acompañada de la tabla de verdad que se arma por pasos (tablaVerdad). */
-  function figura(el, n, vals, solQM, paso) {
-    cerrarPops();
-    FIG.ult = [el, n, vals, solQM, paso];
-    const groups = desdeQM(n, vals, solQM), k = paso < 0 ? groups.length : Math.min(groups.length, Math.max(0, paso));
-    const show = groups.map((_, i) => i).filter(i => i < k), act = paso >= 0 && paso <= groups.length && k ? k - 1 : undefined;
-    const pc = ES_PC(), tt = pc ? tablaVerdad(n, vals, groups, paso) : null, cae = !!tt && paso === 0 && !quieto();
-    const blk = `<div class="km-block">${mapa(n, vals, { prefix: 'ejk', bin: true, drop: cae })}<div class="km-sel-out" aria-live="polite">${PISTA}</div></div>` +
-      (k ? `<div class="mt-2 text-center">${groups.slice(0, k).map(g => chipG(g)).join('')}</div>` : '');
-    el.innerHTML = tt ? `<div class="ejk-dos"><div class="ejk-tt">${tt.html}</div><div class="ejk-mapa">${blk}</div></div>` : blk;
-    /* cada 1 cae en su celda cuando aparece su mintérmino en la tabla */
-    if (cae) tt.ones.forEach((m, i) => { const td = el.querySelector(`#ejk-c-${m}`); if (td) td.style.setProperty('--d', `${tt.R.d0 + i * tt.R.uno}ms`); });
-    if (tt) enlazaTT(el);
-    FIG.pausa = tt && !quieto() ? Math.max(1600, tt.fin + 1200) : 1600;
-    const kb = el.querySelector('.km-block'); kb._sol = { groups: groups.slice(0, k) };
-    dibujar(kb.querySelector('.km-wrap'), n, groups, { show, active: act, dim: act === undefined ? [] : show.filter(i => i < act) });
-    pintaTex(el);
-  }
-  /* tiempo que «Reproducir» deja en el paso recién mostrado: en computadora, lo que tarda en armarse la tabla */
-  const pausa = () => FIG.pausa;
-
-  window.KMAPA = { resolver, evalua, desdeQM, lay, segs, term, forma, figura, pausa };
-  function inicia() { eventos(); iniciaGuia(); iniciaActividad(); }
+  window.KMAPA = { resolver, evalua, desdeQM, lay, segs, term, forma };
+  function inicia() { eventos(); iniciaGuia(); iniciaPills(); iniciaActividad(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
 })();

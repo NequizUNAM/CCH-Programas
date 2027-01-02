@@ -62,9 +62,9 @@
    }
   },
   "tareas": {
-   "total": 97,
+   "total": 98,
    "en-progreso": 1,
-   "hecho": 85,
+   "hecho": 86,
    "pendiente": 7,
    "revisar": 4
   },
@@ -89,7 +89,7 @@
    }
   },
   "por_revisar": [],
-  "bitacora": 169
+  "bitacora": 170
  },
  "reglas": [
   "Toda modificacion debe indicar fecha, archivo, cambio realizado y validacion.",
@@ -1437,6 +1437,23 @@
     "README.md"
    ],
    "notas": "Hecho en la rama feat/karnaugh-tabla-verdad-pc (README 11.7, versión 1.2.0). Probado con jsdom a 1366 y 390 px con los cuatro ejemplos (4 variables, 3 variables, con indiferentes, BCD): 0 errores nuevos; a 390 px la figura es idéntica a la de main. Sin navegador real en la nube: falta verlo en computadora. Carga: sin archivos ni peticiones nuevas; +3.7 KB comprimidos en archivos que ya cargaba la página; solo retrasos de CSS. «Reproducir» espera lo que tarda en armarse la tabla (9.6 s con 16 filas). Unido a main con autorización de Nekiz («Sí, únela a main», 2027-01-01). Pendiente de Nekiz: verlo en su computadora. Encontrado: en celular la fórmula del resumen (F = Σm(...) = B̄D̄ + BD) no cabe a lo ancho y queda cortada con desplazamiento lateral; no se cambió porque no se pidió."
+  },
+  {
+   "id": "G88",
+   "grupo": "cib1",
+   "titulo": "Cib I 2.11 — un solo ejemplo paso a paso en primera vista, mapa a la izquierda y pasos a la derecha; conceptos en pestañas tipo pill",
+   "estado": "hecho",
+   "fecha": "2027-01-01",
+   "pedido": "Nekiz (2027-01-01): usar la animación, colores y diseño del ejemplo interactivo en el tablero de arriba; la «Guía paso a paso» tiene prioridad en cómo se arma; mapa a la izquierda y el paso a paso a la derecha, en paralelo; eliminar la sección de ejemplo interactivo y unificar en una sola, sin información redundante ni tanto texto. Después: «colocar en primera vista el ejemplo y alternar la sección de reglas y recomendaciones tipo pill».",
+   "archivos": [
+    "js/labs/cib1-karnaugh.js",
+    "js/labs/cib1-u2.js",
+    "css/cib-karnaugh.css",
+    "tools/cib/cib1_u2.php",
+    "materias/cib1/u2-11-mapas-de-karnaugh.html",
+    "README.md"
+   ],
+   "notas": "Hecho en la rama feat/karnaugh-guia-unificada (README 11.7, versión 1.3.0). Página regenerada con tools/cib/generar.php y meta_paginas.php (solo la 2.11; las demás de la unidad 2 quedan como estaban porque tienen cambios a mano que el generador no conoce). Probado con jsdom a 1366 y 390 px: 6 pasos y sus subpasos con los cuatro ejemplos, 2 y 3 variables, una celda sola, sin unos y con indiferentes; comprobación 16 de 16; pestañas; actividad → guía; 0 errores propios. Sin navegador real: falta verlo en computadora y celular. Carga: 7 KB comprimidos menos (JS y CSS). La fórmula final ya no se corta en celular (se parte en renglones). Pendiente de Nekiz: verlo y autorizar la unión a main."
   }
  ],
  "portal": {
@@ -9959,6 +9976,11 @@
        "fecha": "2027-01-01",
        "descripcion": "G87: en computadora, tabla de verdad por pasos junto al mapa en el ejemplo interactivo (binario, ecuación por fila, F, mintérmino, grupos y comprobación). Celular sin cambios.",
        "aplicado": false
+      },
+      {
+       "fecha": "2027-01-01",
+       "descripcion": "G88: un solo ejemplo paso a paso en primera vista (mapa a la izquierda, pasos a la derecha), sin el ejemplo interactivo aparte; conceptos y reglas en pestañas tipo pill.",
+       "aplicado": false
       }
      ],
      "fig3d": {
@@ -17323,6 +17345,10 @@
   {
    "fecha": "2027-01-01",
    "descripcion": "G87 unida a main con autorización de Nekiz («Sí, únela a main»)."
+  },
+  {
+   "fecha": "2027-01-01",
+   "descripcion": "G88 en la rama feat/karnaugh-guia-unificada (sin unir a main)."
   }
  ],
  "comentarios": [
